@@ -13,10 +13,10 @@
 #include "AllocationSize.hpp"
 #include "AtomicStack.hpp"
 #include "CustomFinalizerProcessor.hpp"
-#include "mm/ExtraObjectData.hpp"
-#include "gc/GC.hpp"
-#include "gc/GCStatistics.hpp"
-#include "alloc/HeapObject.hpp"
+#include "ExtraObjectData.hpp"
+#include "GC.hpp"
+#include "GCStatistics.hpp"
+#include "HeapObject.hpp"
 #include "Memory.h"
 #include "TypeLayout.hpp"
 
@@ -50,6 +50,16 @@ void* SafeAlloc(uint64_t size) noexcept;
 void Free(void* ptr, size_t size) noexcept;
 
 size_t GetAllocatedBytes() noexcept;
+
+constexpr uintptr_t RoundDown(uintptr_t x, uintptr_t n) {
+    return x & -n;
+}
+
+constexpr uintptr_t RoundUp(uintptr_t x, uintptr_t n) {
+    return RoundDown(x + n - 1, n);
+}
+
+void ZeroAndReleasePages(void* address, size_t length) noexcept;
 
 } // namespace kotlin::alloc
 

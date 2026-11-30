@@ -1,6 +1,5 @@
 Resolved constructor:
   KaConstructorSymbol:
-    anchorPsi: KtTypeAlias
     annotations: []
     callableId: null
     containingClassId: test/MyTypeAlias
@@ -16,8 +15,6 @@ Resolved constructor:
     location: CLASS
     modality: FINAL
     origin: TYPEALIASED_CONSTRUCTOR
-    psi: KtTypeAlias
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -30,12 +27,10 @@ Resolved constructor:
     getContainingJvmClassName: null
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: null
     importableFqName: test.MyTypeAlias
 
 Original constructor if type aliased:
   KaConstructorSymbol:
-    anchorPsi: KtClass
     annotations: []
     callableId: null
     containingClassId: test/MyClass
@@ -51,8 +46,6 @@ Original constructor if type aliased:
     location: CLASS
     modality: FINAL
     origin: SOURCE_MEMBER_GENERATED
-    psi: KtClass
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -65,5 +58,4 @@ Original constructor if type aliased:
     getContainingJvmClassName: test.MyClass
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: null
     importableFqName: test.MyClass

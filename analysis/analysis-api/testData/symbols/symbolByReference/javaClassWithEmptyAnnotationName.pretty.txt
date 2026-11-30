@@ -1,2 +1,2 @@
-@ERROR_ANNOTATION
+@`<error>`
 open class JavaClass

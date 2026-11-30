@@ -24,7 +24,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinUsages
  * Example:
  * ```
  * projectTests {
- *     testTask {
+ *     testTask(jUnitMode = JUnitMode.JUnit5) {
  *         @OptIn(KotlinCompilerDistUsage::class)
  *         withDist()  // only this task declares dist as an input
  *     }
@@ -261,17 +261,6 @@ fun Test.withScriptingPlugin() {
                 add(project.dependencies.project(":kotlin-scripting-jvm"))
             }
         ), TestCompilePaths.KOTLIN_SCRIPTING_PLUGIN_CLASSPATH
-    )
-}
-
-fun Test.withScriptingTestsRuntime() {
-    addClasspathProperty(
-        configurationElements(
-            "scriptingTestsRuntimeTests",
-            dependencies = {
-                add(project.dependencies.project(":plugins:scripting:scripting-tests:runtime"))
-            }
-        ), TestCompilePaths.KOTLIN_SCRIPTING_TESTS_RUNTIME_CLASSPATH
     )
 }
 

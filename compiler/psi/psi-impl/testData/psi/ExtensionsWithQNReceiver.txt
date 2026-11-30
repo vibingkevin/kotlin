@@ -38,7 +38,7 @@ KtFile: ExtensionsWithQNReceiver.kt
         REFERENCE_EXPRESSION
           PsiElement(IDENTIFIER)('Int')
   PsiWhiteSpace('\n\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     TYPE_REFERENCE

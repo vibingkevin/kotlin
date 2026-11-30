@@ -2,10 +2,12 @@ description = "Kotlin AllOpen Compiler Plugin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -43,7 +45,7 @@ javadocJar()
 testsJar()
 
 projectTests {
-    testTask(defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_17_0))
+    testTask(jUnitMode = JUnitMode.JUnit5, defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_17_0))
 
     testGenerator("org.jetbrains.kotlin.allopen.TestGeneratorKt", generateTestsInBuildDirectory = true)
 

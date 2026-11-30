@@ -8,10 +8,6 @@
 package org.jetbrains.kotlin.buildtools.tests.arguments.model.js
 
 import org.jetbrains.kotlin.buildtools.api.arguments.ExperimentalCompilerArgument
-import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerKlibArguments
-import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerKlibArguments.Companion.X_ENABLE_EXTENSION_FUNCTIONS_IN_EXTERNALS
-import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerKlibArguments.Companion.X_ENABLE_IMPLEMENTING_INTERFACES_FROM_TYPESCRIPT
-import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerKlibArguments.Companion.X_ENABLE_SUSPEND_FUNCTION_EXPORTING
 import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerLinkingArguments
 import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerLinkingArguments.Companion.MODULE_KIND
 import org.jetbrains.kotlin.buildtools.api.arguments.JsCompilerLinkingArguments.Companion.TARGET
@@ -20,8 +16,6 @@ import org.jetbrains.kotlin.buildtools.api.arguments.enums.JsEcmaVersion
 import org.jetbrains.kotlin.buildtools.api.arguments.enums.JsIrDiagnosticMode
 import org.jetbrains.kotlin.buildtools.api.arguments.enums.JsModuleKind
 import org.jetbrains.kotlin.buildtools.tests.CompilerExecutionStrategyConfiguration
-import org.jetbrains.kotlin.buildtools.tests.arguments.model.js.JsArgumentOperationKind.KLIB
-import org.jetbrains.kotlin.buildtools.tests.arguments.model.js.JsArgumentOperationKind.LINKING
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.BtaV2StrategyAgnosticCompilationTestArgumentProvider
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.BtaVersionsCompilationTestArgumentProvider
 import org.junit.jupiter.api.Named
@@ -29,32 +23,29 @@ import org.junit.jupiter.api.Named.named
 import org.junit.jupiter.api.extension.ExtensionContext
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.ArgumentsProvider
-import org.junit.jupiter.params.support.ParameterDeclarations
 import java.util.stream.Stream
 
 internal class AllJsCompilerArgumentsWithBtaVersionsArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedArgumentConfiguration().map { Arguments.of(it) }.stream()
     }
 }
 
 internal class InvalidRawValueJsCompilerArgumentsBtaV2StrategyAgnosticArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedInvalidRawValueBtaV2ArgumentConfigurations().map { Arguments.of(it) }.stream()
     }
 }
 
 internal class NullableJsCompilerArgumentsWithBtaVersionsArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedArgumentConfiguration { it.runsNullableTest }.map { Arguments.of(it) }.stream()
     }
 }
 
 private fun namedInvalidRawValueBtaV2ArgumentConfigurations(): List<Named<Pair<JsArgumentConfiguration<*>, CompilerExecutionStrategyConfiguration>>> {
     val btaV2Strategies = BtaV2StrategyAgnosticCompilationTestArgumentProvider.namedStrategyArguments()
-    val compilerArguments = jsCompilerArguments.filter { it.runsInvalidRawValueTest }.map {
-        named("[${it.operationKind.displayName}][${it.argumentName}]", it)
-    }
+    val compilerArguments = jsCompilerArguments.filter { it.runsInvalidRawValueTest }.map { named("[${it.argumentName}]", it) }
 
     return btaV2Strategies.flatMap { namedStrategy ->
         compilerArguments.map { namedArgumentDescriptor ->
@@ -69,16 +60,14 @@ private fun namedInvalidRawValueBtaV2ArgumentConfigurations(): List<Named<Pair<J
 private fun namedArgumentConfiguration(
     argumentPredicate: (JsArgumentTestDescriptor<*>) -> Boolean = { true },
 ): List<Named<JsArgumentConfiguration<*>>> {
-    val btaVersions = BtaVersionsCompilationTestArgumentProvider.namedToolchainProviders()
-    val compilerArguments = jsCompilerArguments.filter { argumentPredicate(it) }.map {
-        named("[${it.operationKind.displayName}][${it.argumentName}]", it)
-    }
+    val btaVersions = BtaVersionsCompilationTestArgumentProvider.namedStrategyArguments()
+    val compilerArguments = jsCompilerArguments.filter { argumentPredicate(it) }.map { named("[${it.argumentName}]", it) }
 
     return btaVersions.flatMap { namedKotlinToolchains ->
         compilerArguments.map { namedArgumentDescriptor ->
             named(
                 namedKotlinToolchains.name + namedArgumentDescriptor.name,
-                JsArgumentConfiguration(namedKotlinToolchains.payload(), namedArgumentDescriptor.payload)
+                JsArgumentConfiguration(namedKotlinToolchains.payload, namedArgumentDescriptor.payload)
             )
         }
     }
@@ -90,7 +79,6 @@ private val jsCompilerArguments: List<JsArgumentTestDescriptor<*>> = listOf(
         argumentName = "target",
         argument = TARGET,
         availableSinceVersion = TARGET.availableSinceVersion,
-        operationKind = LINKING,
         argumentValues = JsEcmaVersion.entries.toList(),
         argumentRawValues = JsEcmaVersion.entries.map { it.stringValue },
         invalidRawValues = listOf("es15"),
@@ -104,7 +92,6 @@ private val jsCompilerArguments: List<JsArgumentTestDescriptor<*>> = listOf(
         argumentName = "module-kind",
         argument = MODULE_KIND,
         availableSinceVersion = MODULE_KIND.availableSinceVersion,
-        operationKind = LINKING,
         argumentValues = JsModuleKind.entries.toList(),
         argumentRawValues = JsModuleKind.entries.map { it.stringValue },
         invalidRawValues = listOf("emd"),
@@ -118,7 +105,6 @@ private val jsCompilerArguments: List<JsArgumentTestDescriptor<*>> = listOf(
         argumentName = "Xir-safe-external-boolean-diagnostic",
         argument = X_IR_SAFE_EXTERNAL_BOOLEAN_DIAGNOSTIC,
         availableSinceVersion = X_IR_SAFE_EXTERNAL_BOOLEAN_DIAGNOSTIC.availableSinceVersion,
-        operationKind = LINKING,
         argumentValues = JsIrDiagnosticMode.entries.toList(),
         argumentRawValues = JsIrDiagnosticMode.entries.map { it.stringValue },
         invalidRawValues = listOf("error"),
@@ -127,44 +113,5 @@ private val jsCompilerArguments: List<JsArgumentTestDescriptor<*>> = listOf(
         expectedArgumentStringsFor = { value -> listOf("-Xir-safe-external-boolean-diagnostic=$value") },
         setArgumentValue = { value -> (this as JsCompilerLinkingArguments.Builder)[X_IR_SAFE_EXTERNAL_BOOLEAN_DIAGNOSTIC] = value },
         getArgumentValue = { (this as JsCompilerLinkingArguments)[X_IR_SAFE_EXTERNAL_BOOLEAN_DIAGNOSTIC] },
-    ),
-
-    JsArgumentTestDescriptor(
-        argumentName = "Xenable-extension-functions-in-externals",
-        argument = X_ENABLE_EXTENSION_FUNCTIONS_IN_EXTERNALS,
-        availableSinceVersion = X_ENABLE_EXTENSION_FUNCTIONS_IN_EXTERNALS.availableSinceVersion,
-        operationKind = KLIB,
-        argumentValues = listOf(true),
-        argumentRawValues = listOf("true"),
-        valueString = { value -> value?.toString() },
-        expectedArgumentStringsFor = { _ -> listOf("-Xenable-extension-functions-in-externals") },
-        setArgumentValue = { value -> (this as JsCompilerKlibArguments.Builder)[X_ENABLE_EXTENSION_FUNCTIONS_IN_EXTERNALS] = value },
-        getArgumentValue = { (this as JsCompilerKlibArguments)[X_ENABLE_EXTENSION_FUNCTIONS_IN_EXTERNALS] },
-    ),
-
-    JsArgumentTestDescriptor(
-        argumentName = "Xenable-implementing-interfaces-from-typescript",
-        argument = X_ENABLE_IMPLEMENTING_INTERFACES_FROM_TYPESCRIPT,
-        availableSinceVersion = X_ENABLE_IMPLEMENTING_INTERFACES_FROM_TYPESCRIPT.availableSinceVersion,
-        operationKind = KLIB,
-        argumentValues = listOf(true),
-        argumentRawValues = listOf("true"),
-        valueString = { value -> value?.toString() },
-        expectedArgumentStringsFor = { _ -> listOf("-Xenable-implementing-interfaces-from-typescript") },
-        setArgumentValue = { value -> (this as JsCompilerKlibArguments.Builder)[X_ENABLE_IMPLEMENTING_INTERFACES_FROM_TYPESCRIPT] = value },
-        getArgumentValue = { (this as JsCompilerKlibArguments)[X_ENABLE_IMPLEMENTING_INTERFACES_FROM_TYPESCRIPT] },
-    ),
-
-    JsArgumentTestDescriptor(
-        argumentName = "Xenable-suspend-function-exporting",
-        argument = X_ENABLE_SUSPEND_FUNCTION_EXPORTING,
-        availableSinceVersion = X_ENABLE_SUSPEND_FUNCTION_EXPORTING.availableSinceVersion,
-        operationKind = KLIB,
-        argumentValues = listOf(true),
-        argumentRawValues = listOf("true"),
-        valueString = { value -> value?.toString() },
-        expectedArgumentStringsFor = { _ -> listOf("-Xenable-suspend-function-exporting") },
-        setArgumentValue = { value -> (this as JsCompilerKlibArguments.Builder)[X_ENABLE_SUSPEND_FUNCTION_EXPORTING] = value },
-        getArgumentValue = { (this as JsCompilerKlibArguments)[X_ENABLE_SUSPEND_FUNCTION_EXPORTING] },
     ),
 )

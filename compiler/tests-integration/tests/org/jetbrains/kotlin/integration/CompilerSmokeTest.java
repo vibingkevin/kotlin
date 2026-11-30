@@ -73,7 +73,7 @@ public class CompilerSmokeTest extends CompilerSmokeTestBase {
     public void testCompanionExtensionMain() throws Exception {
         String jar = tmpdir.getAbsolutePath() + File.separator + "hello.jar";
 
-        assertEquals(0, runCompiler("hello.compile", "-include-runtime", "-XXLanguage:+CompanionBlocks", "-XXLanguage:+CompanionExtensions", "hello.kt", "-d", jar), "compilation failed");
+        assertEquals(0, runCompiler("hello.compile", "-include-runtime", "-XXLanguage:+CompanionBlocksAndExtensions", "hello.kt", "-d", jar), "compilation failed");
         run("hello.run", "-cp", jar, "Hello.HelloKt");
     }
 
@@ -137,6 +137,33 @@ public class CompilerSmokeTest extends CompilerSmokeTestBase {
         String jar = tmpdir.getAbsolutePath() + File.separator + "smoke.jar";
 
         runCompiler("test.compile", "test.kt", "-d", jar);
+    }
+
+    @Test
+    public void testSimpleScript() throws Exception {
+        runCompiler("script", "-script", "script.kts", "hi", "there");
+    }
+
+    @Test
+    public void testScriptDashedArgs() throws Exception {
+        runCompiler("script", "-script", "script.kts", "--", "hi", "-name", "Marty", "--", "there");
+    }
+
+    @Test
+    public void testScriptException() throws Exception {
+        runCompiler("script", "-script", "script.kts");
+    }
+
+    @Test
+    public void testScriptFlushBeforeShutdown() throws Exception {
+        runCompiler("script", "-script", "script.kts");
+    }
+
+    @Test
+    public void testCompileScript() throws Exception {
+        String jar = tmpdir.getAbsolutePath() + File.separator + "script.jar";
+
+        runCompiler("script", "-Xallow-any-scripts-in-source-roots", "script.kts", "-d", jar);
     }
 
     @Test

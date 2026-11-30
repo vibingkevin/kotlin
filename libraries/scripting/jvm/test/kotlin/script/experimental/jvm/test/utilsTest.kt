@@ -5,16 +5,14 @@
 
 package kotlin.script.experimental.jvm.test
 
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.fail
+import junit.framework.TestCase
+import org.junit.Test
 import java.io.File
 import java.util.jar.JarFile
 import java.util.jar.JarInputStream
 import kotlin.script.experimental.jvm.util.*
 
-class UtilsTest {
+class UtilsTest : TestCase() {
 
     @Test
     fun testPatternConversionWildcards() {
@@ -55,7 +53,7 @@ class UtilsTest {
 
             res.forEach { [path, bytes] ->
                 val data = File(path).readText()
-                assertEquals(data, bytes, "Mismatching data for $path")
+                assertEquals("Mismatching data for $path", data, bytes)
             }
         }
 
@@ -116,7 +114,7 @@ class UtilsTest {
         }
 
         fun assertMatchingFilesInJarTwoWay(jar: File, pattern: String, vararg expected: Pair<String, String>) {
-            assertFiles( JarFile(jar).use { it.filesBy(pattern) }, *expected)
+            assertFiles( JarFile(jar).filesBy(pattern), *expected)
             assertFiles( JarInputStream(jar.inputStream()).use { it.filesBy(pattern) }, *expected)
         }
 

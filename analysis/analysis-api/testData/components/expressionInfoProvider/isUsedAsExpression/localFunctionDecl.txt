@@ -1,4 +1,4 @@
-expression: FUNCTION
+expression: FUN
 text: fun function () {
 
     }

@@ -9,13 +9,31 @@ import org.gradle.api.Action
 import org.gradle.process.ExecOperations
 import org.gradle.process.ExecResult
 import org.gradle.process.ExecSpec
+import org.jetbrains.kotlin.konan.target.Family
+import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.konan.target.PlatformManager
 
-fun PlatformManager.resolveLlvmUtility(utility: String) = "${hostPlatform.absoluteLlvmHome}/bin/$utility"
+fun PlatformManager.resolveLlvmUtility(utility: String): String =
+        resolveLlvmUtility(utility, target = null)
 
-fun ExecOperations.execLlvmUtility(platformManager: PlatformManager, utility: String, action: Action<in ExecSpec>): ExecResult {
-    return exec {
-        action.execute(this)
-        executable = platformManager.resolveLlvmUtility(utility)
+fun PlatformManager.resolveLlvmUtility(utility: String, target: KonanTarget?): String {
+    val llvmHome = if (target?.family == Family.OHOS) {
+        platform(target).absoluteLlvmHome
+    } else {
+        hostPlatform.absoluteLlvmHome
     }
+    return "$llvmHome/bin/$utility"
+}
+
+fun ExecOperations.execLlvmUtility(platformManager: PlatformManager, utility: String, action: Action<in ExecSpec>): ExecResult =
+        execLlvmUtility(platformManager, utility, target = null, action)
+
+fun ExecOperations.execLlvmUtility(
+        platformManager: PlatformManager,
+        utility: String,
+        target: KonanTarget?,
+        action: Action<in ExecSpec>,
+): ExecResult = exec {
+    action.execute(this)
+    executable = platformManager.resolveLlvmUtility(utility, target)
 }

@@ -7,12 +7,13 @@ package org.jetbrains.kotlin.js.engine
 
 class ScriptEngineV8(doTrace: Boolean = true) : ProcessBasedScriptEngine(
     System.getProperty("javascript.engine.path.V8"),
-    ScriptEngineV8::class.java.classLoader.getResource("org/jetbrains/kotlin/js/engine/repl.js")!!.readText(),
+    System.getProperty("javascript.engine.path.repl"),
     doTrace
 )
 
 fun main() {
 //    System.setProperty("javascript.engine.path.V8", "<path-to-d8>")
+//    System.setProperty("javascript.engine.path.repl", "<path-to-repl-script>")
     val vm = ScriptEngineV8(doTrace = false)
     println("Welcome!")
     while (true) {

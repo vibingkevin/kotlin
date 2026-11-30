@@ -15,8 +15,8 @@ import org.jetbrains.kotlin.test.CompilerTestUtil
 import org.jetbrains.kotlin.test.KotlinTestUtils
 import org.jetbrains.kotlin.test.backend.handlers.JvmNewKotlinReflectCompatibilityCheck
 import org.jetbrains.kotlin.test.compileJavaFiles
-import org.jetbrains.kotlin.test.services.JUnit5Assertions
 import org.jetbrains.kotlin.test.services.StandardLibrariesPathProviderForKotlinProject
+import org.jetbrains.kotlin.test.util.JUnit4Assertions
 import org.jetbrains.kotlin.test.util.KtTestUtil
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
@@ -30,7 +30,7 @@ import java.util.concurrent.atomic.AtomicReference
 import kotlin.concurrent.thread
 import kotlin.metadata.internal.common.KotlinCommonMetadata
 import kotlin.reflect.KClass
-import kotlin.test.fail
+import kotlin.test.junit.JUnitAsserter.fail
 
 class ReflectionIntegrationTest {
     private lateinit var testInfo: TestInfo
@@ -150,29 +150,6 @@ class ReflectionIntegrationTest {
     }
 
     @Test
-    fun testDifferentClassLoaders() {
-        val tmpdir = KotlinTestUtils.tmpDirForTest(testInfo)
-        val root = KtTestUtil.getTestDataFileLocatedInCompilerTestData("reflection/differentClassLoaders").path
-
-        compileJavaFiles(
-            listOf(File("$root/Main.java")),
-            listOf("-d", tmpdir.absolutePath)
-        ).assertSuccessful()
-
-        val lib = CompilerTestUtil.compileJvmLibrary(File("$root/test.kt"))
-
-        runJava(
-            "-ea",
-            "-classpath",
-            tmpdir.absolutePath,
-            "Main",
-            lib.absolutePath,
-            ForTestCompileRuntime.runtimeJarForTests().absolutePath,
-            ForTestCompileRuntime.reflectJarForTests().absolutePath,
-        )
-    }
-
-    @Test
     fun testBuiltinClasses() {
         val fqNames = mutableListOf<String>()
         val classLoader = ForTestCompileRuntime.runtimeJarClassLoader()
@@ -201,8 +178,8 @@ class ReflectionIntegrationTest {
         )
         val k1ReflectDump = k1ReflectDumpResult.getOrThrow()
         val newReflectDump = newReflectDumpResult.getOrThrow()
-        JUnit5Assertions.assertEquals(k1ReflectDump, newReflectDump)
-        JUnit5Assertions.assertEqualsToFile(
+        JUnit4Assertions.assertEquals(k1ReflectDump, newReflectDump)
+        JUnit4Assertions.assertEqualsToFile(
             KtTestUtil.getTestDataFileLocatedInCompilerTestData("reflection/builtin-classes.txt"), k1ReflectDump,
         )
     }

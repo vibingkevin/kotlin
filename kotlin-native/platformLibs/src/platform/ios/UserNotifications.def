@@ -2,7 +2,6 @@ depends = CFCGTypes CFNetwork CoreFoundation CoreFoundationBase Foundation Secur
 language = Objective-C
 package = platform.UserNotifications
 modules = UserNotifications
-apiNotesSwiftName = true
 
 compilerOpts = -framework UserNotifications
 linkerOpts = -framework UserNotifications

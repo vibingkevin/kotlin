@@ -1,0 +1,20 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.glesCommon>
+final const val platform.glescommon/KHRONOS_BOOLEAN_ENUM_FORCE_SIZE // platform.glescommon/KHRONOS_BOOLEAN_ENUM_FORCE_SIZE|{}KHRONOS_BOOLEAN_ENUM_FORCE_SIZE[100]
+    final fun platform.glescommon/<get-KHRONOS_BOOLEAN_ENUM_FORCE_SIZE>(): kotlin/UInt // platform.glescommon/KHRONOS_BOOLEAN_ENUM_FORCE_SIZE.<get-KHRONOS_BOOLEAN_ENUM_FORCE_SIZE>|<get-KHRONOS_BOOLEAN_ENUM_FORCE_SIZE>(){}[100]
+final const val platform.glescommon/KHRONOS_FALSE // platform.glescommon/KHRONOS_FALSE|{}KHRONOS_FALSE[100]
+    final fun platform.glescommon/<get-KHRONOS_FALSE>(): kotlin/UInt // platform.glescommon/KHRONOS_FALSE.<get-KHRONOS_FALSE>|<get-KHRONOS_FALSE>(){}[100]
+final const val platform.glescommon/KHRONOS_MAX_ENUM // platform.glescommon/KHRONOS_MAX_ENUM|{}KHRONOS_MAX_ENUM[100]
+    final fun platform.glescommon/<get-KHRONOS_MAX_ENUM>(): kotlin/Int // platform.glescommon/KHRONOS_MAX_ENUM.<get-KHRONOS_MAX_ENUM>|<get-KHRONOS_MAX_ENUM>(){}[100]
+final const val platform.glescommon/KHRONOS_SUPPORT_FLOAT // platform.glescommon/KHRONOS_SUPPORT_FLOAT|{}KHRONOS_SUPPORT_FLOAT[100]
+    final fun platform.glescommon/<get-KHRONOS_SUPPORT_FLOAT>(): kotlin/Int // platform.glescommon/KHRONOS_SUPPORT_FLOAT.<get-KHRONOS_SUPPORT_FLOAT>|<get-KHRONOS_SUPPORT_FLOAT>(){}[100]
+final const val platform.glescommon/KHRONOS_SUPPORT_INT64 // platform.glescommon/KHRONOS_SUPPORT_INT64|{}KHRONOS_SUPPORT_INT64[100]
+    final fun platform.glescommon/<get-KHRONOS_SUPPORT_INT64>(): kotlin/Int // platform.glescommon/KHRONOS_SUPPORT_INT64.<get-KHRONOS_SUPPORT_INT64>|<get-KHRONOS_SUPPORT_INT64>(){}[100]
+final const val platform.glescommon/KHRONOS_TRUE // platform.glescommon/KHRONOS_TRUE|{}KHRONOS_TRUE[100]
+    final fun platform.glescommon/<get-KHRONOS_TRUE>(): kotlin/UInt // platform.glescommon/KHRONOS_TRUE.<get-KHRONOS_TRUE>|<get-KHRONOS_TRUE>(){}[100]

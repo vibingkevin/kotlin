@@ -9,6 +9,7 @@ import org.jetbrains.kotlin.K1Deprecation
 import org.jetbrains.kotlin.builtins.BuiltInsPackageFragment
 import org.jetbrains.kotlin.descriptors.ModuleDescriptor
 import org.jetbrains.kotlin.descriptors.SourceElement
+import org.jetbrains.kotlin.library.KotlinLibrary
 import org.jetbrains.kotlin.library.components.KlibMetadataComponent
 import org.jetbrains.kotlin.library.metadataVersion
 import org.jetbrains.kotlin.metadata.ProtoBuf
@@ -25,7 +26,9 @@ import java.lang.ref.SoftReference
 
 open class KlibMetadataDeserializedPackageFragment(
     fqName: FqName,
+    private val library: KotlinLibrary,
     private val metadata: KlibMetadataComponent,
+    private val customMetadataProtoLoader: CustomMetadataProtoLoader?,
     storageManager: StorageManager,
     module: ModuleDescriptor,
     private val partName: String,
@@ -41,26 +44,33 @@ open class KlibMetadataDeserializedPackageFragment(
     private fun ensureStorage(): ProtoBuf.PackageFragment {
         var tmp = protoForNamesStorage.get()
         if (tmp == null) {
-            tmp = parsePackageFragment(metadata.getPackageFragment(fqName.asString(), partName))
+            tmp = customMetadataProtoLoader?.loadPackageFragment(library, fqName.asString(), partName)
+                ?: parsePackageFragment(metadata.getPackageFragment(fqName.asString(), partName))
             protoForNamesStorage = SoftReference(tmp)
         }
         return tmp
     }
 
     override val proto: ProtoBuf.PackageFragment
-        get() = protoForNames
+        get() {
+            return protoForNames
+        }
 }
 
 class BuiltInKlibMetadataDeserializedPackageFragment(
     fqName: FqName,
+    library: KotlinLibrary,
     metadata: KlibMetadataComponent,
+    customMetadataProtoLoader: CustomMetadataProtoLoader?,
     storageManager: StorageManager,
     module: ModuleDescriptor,
     partName: String,
     containerSource: KlibDeserializedContainerSource
 ) : KlibMetadataDeserializedPackageFragment(
     fqName = fqName,
+    library = library,
     metadata = metadata,
+    customMetadataProtoLoader = customMetadataProtoLoader,
     storageManager = storageManager,
     module = module,
     partName = partName,

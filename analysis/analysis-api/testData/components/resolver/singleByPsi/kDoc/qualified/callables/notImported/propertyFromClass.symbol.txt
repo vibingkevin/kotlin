@@ -1,5 +1,5 @@
 KDocName(46,57): 'foo.Foo.foo'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val foo: kotlin.Int
     ]

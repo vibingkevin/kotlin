@@ -51,9 +51,31 @@ internal class BitcodeCompiler(
         } else {
             platform.targetTriple
         }
+        fun List<String>.stripStackmapMllvmFlags(): List<String> {
+            if (config.enableStackmap) return this
+            val stackmapOnlyFlags = setOf(
+                "-enable-compressed-bitmap-stackmap=true",
+                "-enable-kotlin-stub-generator=true",
+                "-enable-machine-outliner=never",
+                "-aarch64-mark-kotlin-function=true",
+            )
+            return buildList {
+                var index = 0
+                while (index < this@stripStackmapMllvmFlags.size) {
+                    val current = this@stripStackmapMllvmFlags[index]
+                    val next = this@stripStackmapMllvmFlags.getOrNull(index + 1)
+                    if (current == "-mllvm" && next in stackmapOnlyFlags) {
+                        index += 2
+                    } else {
+                        add(current)
+                        index++
+                    }
+                }
+            }
+        }
         val flags = overrideClangOptions.takeIf(List<String>::isNotEmpty)
                 ?: mutableListOf<String>().apply {
-                    addNonEmpty(configurables.clangFlags)
+                    addNonEmpty(configurables.clangFlags.stripStackmapMllvmFlags())
                     addNonEmpty(listOf("-triple", targetTriple.toString()))
                     addNonEmpty(when {
                         optimize -> configurables.clangOptFlags

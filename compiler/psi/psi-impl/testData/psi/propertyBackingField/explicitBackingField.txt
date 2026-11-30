@@ -203,7 +203,7 @@ KtFile: explicitBackingField.kt
     PsiErrorElement:Property getter or setter expected
       <empty list>
   PsiWhiteSpace(' ')
-  FUNCTION
+  FUN
     PsiErrorElement:Expecting a top level declaration
       <empty list>
     BLOCK

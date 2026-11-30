@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: A
   classKind: CLASS
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: A
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -33,7 +30,6 @@ KaNamedClassSymbol:
   importableFqName: A
 
 KaTypeAliasSymbol:
-  anchorPsi: KtTypeAlias
   annotations: []
   classId: TypeAlias
   expandedType: KaUsualClassType:
@@ -47,8 +43,6 @@ KaTypeAliasSymbol:
   modality: FINAL
   name: TypeAlias
   origin: SOURCE
-  psi: KtTypeAlias
-  realPsi: KtTypeAlias
   typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(functionWithTypeAlias.kt)
@@ -57,7 +51,6 @@ KaTypeAliasSymbol:
   importableFqName: TypeAlias
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /function
   contextParameters: []
@@ -81,8 +74,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: function
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -91,11 +82,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -113,15 +104,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: t
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: {TypeAlias=} A
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(functionWithTypeAlias.kt)
       getContainingJvmClassName: FunctionWithTypeAliasKt
@@ -136,11 +123,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: function
   importableFqName: function
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /function
   contextParameters: []
@@ -164,8 +149,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: function
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -174,11 +157,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -196,15 +179,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: t
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: A
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(functionWithTypeAlias.kt)
       getContainingJvmClassName: FunctionWithTypeAliasKt
@@ -219,5 +198,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: function
   importableFqName: function

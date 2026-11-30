@@ -15,7 +15,7 @@ fun main(args: Array<String>) {
             testClass<AbstractNativeImageBoxTest> {
                 model("box")
             }
-            testClass<AbstractReachabilityMetadataBoxTest> {
+            testClass<AbstractNativeImageReachabilityMetadataTest> {
                 model("box")
             }
         }
@@ -26,24 +26,11 @@ fun main(args: Array<String>) {
             testClass<AbstractNativeImageLegacyPluginBoxTest> {
                 model("")
             }
-            testClass<AbstractReachabilityMetadataPluginBoxTest> {
+            testClass<AbstractNativeImagePluginReachabilityMetadataTest> {
                 model("")
             }
-            testClass<AbstractReachabilityMetadataLegacyPluginBoxTest> {
+            testClass<AbstractNativeImageLegacyPluginReachabilityMetadataTest> {
                 model("")
-            }
-        }
-        testGroup(testsRoot = args[0], testDataRoot = "prepare/compiler-native-image/testData/projects/dynamicPlugins") {
-            testClass<AbstractNativeImageDynamicPluginBoxTest> {
-                model("")
-            }
-            testClass<AbstractNativeImageDynamicLegacyPluginBoxTest> {
-                model("")
-            }
-        }
-        testGroup(testsRoot = args[0], testDataRoot = "prepare/compiler-native-image/testData/projects/scripting") {
-            testClass<AbstractNativeImageScriptingTest> {
-                model("", extension = "kts")
             }
         }
     }

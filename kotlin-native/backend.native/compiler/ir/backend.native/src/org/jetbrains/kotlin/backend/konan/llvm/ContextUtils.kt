@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
+ * Copyright 2010-2018 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
  * that can be found in the LICENSE file.
  */
 
@@ -9,12 +9,12 @@ import kotlinx.cinterop.toCValues
 import kotlinx.cinterop.toKString
 import llvm.*
 import org.jetbrains.kotlin.backend.konan.*
-import org.jetbrains.kotlin.backend.konan.NativeBackendContext
+import org.jetbrains.kotlin.backend.konan.Context
+import org.jetbrains.kotlin.backend.konan.ir.externalSymbolOrThrow
 import org.jetbrains.kotlin.backend.konan.lower.originalConstructor
 import org.jetbrains.kotlin.ir.declarations.*
-import org.jetbrains.kotlin.ir.declarations.path
 import org.jetbrains.kotlin.ir.util.*
-import org.jetbrains.kotlin.ir.util.file
+import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.library.KotlinLibrary
 
@@ -135,11 +135,14 @@ internal sealed class Lifetime(val slotType: SlotType) {
 internal interface ContextUtils : RuntimeAware {
     val generationState: NativeGenerationState
 
-    val context: NativeBackendContext
+    val context: Context
         get() = generationState.context
 
     override val runtime: Runtime
         get() = generationState.llvm.runtime
+
+    override val enableStackmap: Boolean
+        get() = context.config.enableStackmap
 
     val argumentAbiInfo: TargetAbiInfo
         get() = context.targetAbiInfo
@@ -166,6 +169,37 @@ internal interface ContextUtils : RuntimeAware {
         return !generationState.llvmModuleSpecification.containsDeclaration(declaration)
     }
 
+    /**
+     * If [calleeName] is a K2R-manifest runtime helper and StackMap is on,
+     * return `<calleeName>Stub`; otherwise return [calleeName] unchanged.
+     * StackMap OFF and names outside the manifest are explicit negative controls.
+     */
+    fun maybeK2RStubName(calleeName: String): String =
+            if (context.config.enableStackmap && calleeName in K2RStubFunctions.namesFor(context.config.target)) {
+                K2RStubFunctions.stubNameOf(calleeName)
+            } else {
+                calleeName
+            }
+
+    /**
+     * LLVM callee for a Kotlin `external` `@GCUnsafeCall`.
+     *
+     * When precise stackmap is on and the annotation callee is in the K2R stub
+     * manifest, the call must target `<callee>Stub` so FpUnwind sees a K2R
+     * return address. Returns `null` when the function is not `@GCUnsafeCall`,
+     * so callers keep exported-vs-private naming for other externals.
+     *
+     * Shared by in-module declaration generation and out-of-module
+     * `llvmFunctionOrNull`. Both retain context-aware implementation naming;
+     * do not apply [maybeK2RStubName] to unannotated externals.
+     */
+    fun llvmSymbolNameForGcUnsafeCallOrNull(irFunction: IrSimpleFunction): String? {
+        irFunction.annotations.findAnnotation(KonanFqNames.gcUnsafeCall) ?: return null
+        val calleeName = irFunction.externalSymbolOrThrow()
+                ?: error("GCUnsafeCall must have an external symbol")
+        return maybeK2RStubName(calleeName)
+    }
+
     fun linkageOf(irFunction: IrSimpleFunction): LLVMLinkage {
         if (isExternal(irFunction) || irFunction.isExported())
             return LLVMLinkage.LLVMExternalLinkage
@@ -182,17 +216,19 @@ internal interface ContextUtils : RuntimeAware {
      * LLVM function generated from the Kotlin function.
      * It may be declared as external function prototype.
      */
-    val IrSimpleFunction.llvmFunction: LlvmFunction
-        get() = llvmFunctionOrNull ?: error("$name in ${file.name}/${parent.fqNameForIrSerialization}")
+    val IrSimpleFunction.llvmFunction: LlvmCallable
+        get() = llvmFunctionOrNull
+                ?: error("$name in ${file.name}/${parent.fqNameForIrSerialization}")
 
-    val IrSimpleFunction.llvmFunctionOrNull: LlvmFunction?
+    val IrSimpleFunction.llvmFunctionOrNull: LlvmCallable?
         get() {
             assert(this.isReal) {
                 this.computeFullName()
             }
             return if (isExternal(this)) {
                 runtime.addedLLVMExternalFunctions.getOrPut(this) {
-                    val symbolName = this.computeSymbolName(context, forImplementation = true)
+                    val symbolName = llvmSymbolNameForGcUnsafeCallOrNull(this)
+                            ?: this.computeSymbolName(context, forImplementation = true)
                     val proto = LlvmFunctionProto(this, symbolName, this@ContextUtils, LLVMLinkage.LLVMExternalLinkage)
                     llvm.externalFunction(proto)
                 }
@@ -213,7 +249,7 @@ internal interface ContextUtils : RuntimeAware {
                 val typeInfoSymbolName = if (KonanBinaryInterface.isExported(this)) {
                     this.computeTypeInfoSymbolName()
                 } else {
-                    this.computePrivateTypeInfoSymbolName(file.path)
+                    this.computePrivateTypeInfoSymbolName(context.externalDeclarationFileNameProvider.getExternalDeclarationFileName(this))
                 }
 
                 constPointer(importGlobal(typeInfoSymbolName, runtime.typeInfoType, this))
@@ -328,7 +364,9 @@ internal open class BasicLlvmHelpers(bitcodeContext: BitcodePostProcessingContex
 internal class CodegenLlvmHelpers(private val generationState: NativeGenerationState, module: LLVMModuleRef) : BasicLlvmHelpers(generationState, module), RuntimeAware {
     private val context = generationState.context
 
-    private fun importFunction(name: String, otherModule: LLVMModuleRef, returnsObjectType: Boolean): LlvmFunction {
+    override val enableStackmap: Boolean = context.config.enableStackmap
+
+    private fun importFunction(name: String, otherModule: LLVMModuleRef, returnsObjectType: Boolean): LlvmCallable {
         if (LLVMGetNamedFunction(module, name) != null) {
             throw IllegalArgumentException("function $name already exists")
         }
@@ -342,7 +380,16 @@ internal class CodegenLlvmHelpers(private val generationState: NativeGenerationS
 
         attributesCopier.addFunctionAttributes(function)
 
-        return LlvmFunction.Declaration(functionType, returnsObjectType, function, attributesCopier)
+        return LlvmCallable(functionType, returnsObjectType, function, attributesCopier)
+    }
+
+    private fun importStubFunction(name: String, otherModule: LLVMModuleRef, returnsObjectType: Boolean): LlvmCallable {
+        val externalFunction = LLVMGetNamedFunction(otherModule, name) ?: throw Error("function $name not found")
+        val attributesCopier = LlvmFunctionAttributeProvider.copyFromExternal(externalFunction)
+        val functionType = getGlobalFunctionType(externalFunction)
+        val function = LLVMAddFunction(module, K2RStubFunctions.stubNameOf(name), functionType)!!
+        attributesCopier.addFunctionAttributes(function)
+        return LlvmCallable(functionType, returnsObjectType, function, attributesCopier)
     }
 
     private fun importMemset(): LlvmCallable {
@@ -353,27 +400,27 @@ internal class CodegenLlvmHelpers(private val generationState: NativeGenerationS
                 functionType)
     }
 
-    private fun llvmIntrinsic(name: String, type: LLVMTypeRef, vararg attributes: String): LlvmFunction.Declaration {
+    private fun llvmIntrinsic(name: String, type: LLVMTypeRef, vararg attributes: String): LlvmCallable {
         val result = LLVMAddFunction(module, name, type)!!
         attributes.forEach {
             val kindId = getLlvmAttributeKindId(it)
             addLlvmFunctionEnumAttribute(result, kindId)
         }
-        return LlvmFunction.Declaration(type, false, result, LlvmFunctionAttributeProvider.copyFromExternal(result))
+        return LlvmCallable(type, false, result, LlvmFunctionAttributeProvider.copyFromExternal(result))
     }
 
-    internal fun externalFunction(llvmFunctionProto: LlvmFunctionProto): LlvmFunction {
+    internal fun externalFunction(llvmFunctionProto: LlvmFunctionProto): LlvmCallable {
         if (llvmFunctionProto.origin != null) {
             this.dependenciesTracker.add(llvmFunctionProto.origin, onlyBitcode = llvmFunctionProto.independent)
         }
         val found = LLVMGetNamedFunction(module, llvmFunctionProto.name)
         if (found != null) {
             require(getGlobalFunctionType(found) == llvmFunctionProto.signature.llvmFunctionType) {
-                "Inconsistent function type of ${llvmFunctionProto.name}. Expected: ${llvmFunctionProto.signature.llvmFunctionType.toTypeString()}, " +
-                        "found: ${getGlobalFunctionType(found).toTypeString()}"
+                "Inconsistent function type of ${llvmFunctionProto.name}. Expected: ${LLVMPrintTypeToString(llvmFunctionProto.signature.llvmFunctionType)!!.toKString()}, " +
+                        "found: ${LLVMPrintTypeToString(getGlobalFunctionType(found))!!.toKString()}"
             }
             require(LLVMGetLinkage(found) == llvmFunctionProto.linkage)
-            return LlvmFunction.Declaration(found, llvmFunctionProto.signature)
+            return LlvmCallable(found, llvmFunctionProto.signature)
         } else {
             return llvmFunctionProto.createLlvmFunction(context, module)
         }
@@ -412,12 +459,22 @@ internal class CodegenLlvmHelpers(private val generationState: NativeGenerationS
         LLVMSetTarget(module, runtime.target)
     }
 
-    private fun importRtFunction(name: String, returnsObjectType: Boolean) = importFunction(name, runtime.llvmModule, returnsObjectType)
+    private fun importRtFunction(name: String, returnsObjectType: Boolean) =
+            if (context.config.enableStackmap && name in K2RStubFunctions.namesFor(target)) {
+                importStubFunction(name, runtime.llvmModule, returnsObjectType)
+            } else {
+                importFunction(name, runtime.llvmModule, returnsObjectType)
+            }
 
-    val allocInstanceFunction = importRtFunction("AllocInstance", true)
-    val allocArrayFunction = importRtFunction("AllocArrayInstance", true)
+    val allocInstanceFunction = importRtFunction("AllocInstanceForCI", true)
+    val allocArrayFunction = importRtFunction("AllocArrayInstanceForCI", true)
     val registerGlobalFunction = importRtFunction("RegisterGlobal", false)
+    val readHeapRefFunction = importRtFunction("ReadHeapRef", false)
+    val readStaticRefFunction = importRtFunction("ReadStaticRef", false)
+    val readVolatileHeapRefFunction = importRtFunction("ReadVolatileHeapRef", false)
+    val readVolatileStaticRefFunction = importRtFunction("ReadVolatileStaticRef", false)
     val updateHeapRefFunction = importRtFunction("UpdateHeapRef", false)
+    val updateStaticRefFunction = importRtFunction("UpdateStaticRef", false)
     val updateStackRefFunction = importRtFunction("UpdateStackRef", false)
     val updateReturnRefFunction = importRtFunction("UpdateReturnRef", false)
     val zeroHeapRefFunction = importRtFunction("ZeroHeapRef", false)
@@ -455,6 +512,9 @@ internal class CodegenLlvmHelpers(private val generationState: NativeGenerationS
                 false
         )
     }
+    val Kotlin_mm_switchThreadStateNativeWithStackAnchor by lazy {
+        importRtFunction("Kotlin_mm_switchThreadStateNativeWithStackAnchor", false)
+    }
     val Kotlin_mm_switchThreadStateRunnable by lazy {
         importRtFunction(
                 if (generationState.shouldOptimize()) "Kotlin_mm_switchThreadStateRunnable" else "Kotlin_mm_switchThreadStateRunnable_debug",
@@ -488,11 +548,20 @@ internal class CodegenLlvmHelpers(private val generationState: NativeGenerationS
     val Kotlin_mm_safePointFunctionPrologue by lazy { importRtFunction("Kotlin_mm_safePointFunctionPrologue", false) }
     val Kotlin_mm_safePointWhileLoopBody by lazy { importRtFunction("Kotlin_mm_safePointWhileLoopBody", false) }
 
+    // CRT fastpath register brackets for foreign-to-Kotlin bridges that are not
+    // owned by the precise-stack boundary stubs.
+    val saveX28 by lazy { importRtFunction("SaveX28", false) }
+    val restoreX28 by lazy { importRtFunction("RestoreX28", false) }
+
     val Kotlin_processObjectInMark by lazy { importRtFunction("Kotlin_processObjectInMark", false) }
     val Kotlin_processArrayInMark by lazy { importRtFunction("Kotlin_processArrayInMark", false) }
     val Kotlin_processEmptyObjectInMark by lazy { importRtFunction("Kotlin_processEmptyObjectInMark", false) }
 
     val UpdateVolatileHeapRef by lazy { importRtFunction("UpdateVolatileHeapRef", false) }
+    val UpdateVolatileStaticRef by lazy { importRtFunction("UpdateVolatileStaticRef", false) }
+    val CompareAndSetVolatileStaticRef by lazy { importRtFunction("CompareAndSetVolatileStaticRef", false) }
+    val CompareAndSwapVolatileStaticRef by lazy { importRtFunction("CompareAndSwapVolatileStaticRef", true) }
+    val GetAndSetVolatileStaticRef by lazy { importRtFunction("GetAndSetVolatileStaticRef", true) }
     val CompareAndSetVolatileHeapRef by lazy { importRtFunction("CompareAndSetVolatileHeapRef", false) }
     val CompareAndSwapVolatileHeapRef by lazy { importRtFunction("CompareAndSwapVolatileHeapRef", true) }
     val GetAndSetVolatileHeapRef by lazy { importRtFunction("GetAndSetVolatileHeapRef", true) }
@@ -504,6 +573,7 @@ internal class CodegenLlvmHelpers(private val generationState: NativeGenerationS
 
     val usedFunctions = mutableListOf<LlvmCallable>()
     val usedGlobals = mutableListOf<LLVMValueRef>()
+    val splitSoTypeInfoUsedGlobals = mutableListOf<LLVMValueRef>()
     val compilerUsedGlobals = mutableListOf<LLVMValueRef>()
     val irStaticInitializers = mutableListOf<IrStaticInitializer>()
     val otherStaticInitializers = mutableListOf<LlvmCallable>()
@@ -521,6 +591,78 @@ internal class CodegenLlvmHelpers(private val generationState: NativeGenerationS
     val vector128Type = LLVMVectorType(floatType, 4)!!
     val voidType = LLVMVoidTypeInContext(llvmContext)!!
     val pointerType = runtime.pointerType
+    val objectPointerType = runtime.objectPointerType
+
+    /**
+     * Removes TypeInfo entries that were temporarily added to "llvm.used" for split SO mode.
+     * Should be called after all optimization passes have completed.
+     */
+    fun stripSplitSoTypeInfoFromLlvmUsed() {
+        if (splitSoTypeInfoUsedGlobals.isEmpty()) return
+        val toRemove = splitSoTypeInfoUsedGlobals.toHashSet()
+
+        val llvmUsedGlobal = LLVMGetNamedGlobal(module, "llvm.used") ?: return
+        val initializer = LLVMGetInitializer(llvmUsedGlobal) ?: run {
+            LLVMDeleteGlobal(llvmUsedGlobal)
+            return
+        }
+
+        val count = LLVMGetNumOperands(initializer)
+        val kept = (0 until count).mapNotNull { i ->
+            val entry = LLVMGetOperand(initializer, i)!!
+            // Each entry is a bitcast ConstantExpr of the form `bitcast(global to i8*)`;
+            // operand 0 is the underlying global pointer.
+            val underlying = unwrapLlvmUsedEntry(entry)
+            if (underlying in toRemove) null else entry
+        }
+
+        LLVMDeleteGlobal(llvmUsedGlobal)
+        if (kept.isEmpty()) return
+
+        val i8PtrType = LLVMPointerType(LLVMInt8TypeInContext(llvmContext), 0)!!
+        val arrayType = LLVMArrayType(i8PtrType, kept.size)!!
+        val newArray = LLVMConstArray(i8PtrType, kept.toCValues(), kept.size)!!
+        val newGlobal = LLVMAddGlobal(module, arrayType, "llvm.used")!!
+        LLVMSetInitializer(newGlobal, newArray)
+        LLVMSetLinkage(newGlobal, LLVMLinkage.LLVMAppendingLinkage)
+        LLVMSetSection(newGlobal, "llvm.metadata")
+    }
+
+    fun stripSplitSoTypeInfoFromLlvmUsed(targetModule: LLVMModuleRef, namesToRemove: Set<String>) {
+        if (namesToRemove.isEmpty()) return
+        val llvmUsedGlobal = LLVMGetNamedGlobal(targetModule, "llvm.used") ?: return
+        val initializer = LLVMGetInitializer(llvmUsedGlobal) ?: run {
+            LLVMDeleteGlobal(llvmUsedGlobal)
+            return
+        }
+    
+        val count = LLVMGetNumOperands(initializer)
+        val kept = (0 until count).mapNotNull { i ->
+            val entry = LLVMGetOperand(initializer, i)!!
+            val name = LLVMGetValueName(unwrapLlvmUsedEntry(entry))?.toKString()
+            if (name != null && name in namesToRemove) null else entry
+        }
+    
+        LLVMDeleteGlobal(llvmUsedGlobal)
+        if (kept.isEmpty()) return
+    
+        val targetContext = LLVMGetModuleContext(targetModule)!!
+        val i8PtrType = LLVMPointerType(LLVMInt8TypeInContext(targetContext), 0)!!
+        val arrayType = LLVMArrayType(i8PtrType, kept.size)!!
+        val newArray = LLVMConstArray(i8PtrType, kept.toCValues(), kept.size)!!
+        val newGlobal = LLVMAddGlobal(targetModule, arrayType, "llvm.used")!!
+        LLVMSetInitializer(newGlobal, newArray)
+        LLVMSetLinkage(newGlobal, LLVMLinkage.LLVMAppendingLinkage)
+        LLVMSetSection(newGlobal, "llvm.metadata")
+    }
+
+    private fun unwrapLlvmUsedEntry(value: LLVMValueRef): LLVMValueRef {
+        var current = value
+        while (LLVMIsAConstantExpr(current) != null) {
+            current = LLVMGetOperand(current, 0) ?: return current
+        }
+        return current
+    }
 
     fun structType(vararg types: LLVMTypeRef): LLVMTypeRef = structType(types.toList())
 
@@ -623,6 +765,11 @@ internal class CodegenLlvmHelpers(private val generationState: NativeGenerationS
             "__cxa_end_catch",
             returnType = LlvmRetType(voidType, isObjectType = false),
             functionAttributes = listOf(LlvmFunctionAttribute.NoUnwind)
+    )
+
+    val cxaRethrowFunction = externalNativeRuntimeFunction(
+            "__cxa_rethrow",
+            returnType = LlvmRetType(voidType, isObjectType = false)
     )
 
     private fun getSizeOfTypeInBits(type: LLVMTypeRef): Long {

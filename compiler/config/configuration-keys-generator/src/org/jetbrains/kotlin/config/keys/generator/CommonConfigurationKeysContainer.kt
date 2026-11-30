@@ -6,7 +6,6 @@
 package org.jetbrains.kotlin.config.keys.generator
 
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
-import org.jetbrains.kotlin.components.ClassLoadersCache
 import org.jetbrains.kotlin.config.HmppCliModuleStructure
 import org.jetbrains.kotlin.config.IrVerificationMode
 import org.jetbrains.kotlin.config.LanguageVersionSettings
@@ -46,6 +45,7 @@ object CommonConfigurationKeysContainer : KeysContainer("org.jetbrains.kotlin.co
     val DUMP_MODEL by key<String>()
     val INCREMENTAL_COMPILATION by key<Boolean>()
     val ALLOW_ANY_SCRIPTS_IN_SOURCE_ROOTS by key<Boolean>()
+    val IGNORE_CONST_OPTIMIZATION_ERRORS by key<Boolean>()
 
     val MESSAGE_COLLECTOR_KEY by key<MessageCollector>(
         defaultValue = "MessageCollector.NONE",
@@ -73,6 +73,4 @@ object CommonConfigurationKeysContainer : KeysContainer("org.jetbrains.kotlin.co
     )
 
     val TARGET_PLATFORM by key<TargetPlatform>()
-
-    val CLASSLOADERS_CACHE by key<ClassLoadersCache>("Cache for classloaders to be used by compiler plugins (e.g. Kapt)", throwOnNull = false)
 }

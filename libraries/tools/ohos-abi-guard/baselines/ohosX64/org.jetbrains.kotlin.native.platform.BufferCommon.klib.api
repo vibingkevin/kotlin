@@ -1,0 +1,317 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.BufferCommon>
+final enum class platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey : kotlin/Enum<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey>, kotlinx.cinterop/CEnum { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey|null[100]
+    enum entry OH_VIDEO_DIM_TYPE // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.OH_VIDEO_DIM_TYPE|null[100]
+
+    final val entries // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey> // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey> // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.Var.value|{}value[100]
+            final fun <get-value>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.Var.value.<set-value>|<set-value>(platform.ArkGraphics2D.BufferCommon.OH_NativeBuffer_3D_MetadataKey){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_3D_MetadataKey.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace : kotlin/Enum<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace>, kotlinx.cinterop/CEnum { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace|null[100]
+    enum entry OH_COLORSPACE_ADOBERGB_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_ADOBERGB_FULL|null[100]
+    enum entry OH_COLORSPACE_ADOBERGB_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_ADOBERGB_LIMIT|null[100]
+    enum entry OH_COLORSPACE_BT2020_HLG_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT2020_HLG_FULL|null[100]
+    enum entry OH_COLORSPACE_BT2020_HLG_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT2020_HLG_LIMIT|null[100]
+    enum entry OH_COLORSPACE_BT2020_LOG_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT2020_LOG_FULL|null[100]
+    enum entry OH_COLORSPACE_BT2020_LOG_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT2020_LOG_LIMIT|null[100]
+    enum entry OH_COLORSPACE_BT2020_PQ_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT2020_PQ_FULL|null[100]
+    enum entry OH_COLORSPACE_BT2020_PQ_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT2020_PQ_LIMIT|null[100]
+    enum entry OH_COLORSPACE_BT601_EBU_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT601_EBU_FULL|null[100]
+    enum entry OH_COLORSPACE_BT601_EBU_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT601_EBU_LIMIT|null[100]
+    enum entry OH_COLORSPACE_BT601_SMPTE_C_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT601_SMPTE_C_FULL|null[100]
+    enum entry OH_COLORSPACE_BT601_SMPTE_C_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT601_SMPTE_C_LIMIT|null[100]
+    enum entry OH_COLORSPACE_BT709_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT709_FULL|null[100]
+    enum entry OH_COLORSPACE_BT709_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_BT709_LIMIT|null[100]
+    enum entry OH_COLORSPACE_DISPLAY_BT2020_HLG // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_DISPLAY_BT2020_HLG|null[100]
+    enum entry OH_COLORSPACE_DISPLAY_BT2020_PQ // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_DISPLAY_BT2020_PQ|null[100]
+    enum entry OH_COLORSPACE_DISPLAY_BT2020_SRGB // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_DISPLAY_BT2020_SRGB|null[100]
+    enum entry OH_COLORSPACE_DISPLAY_P3_HLG // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_DISPLAY_P3_HLG|null[100]
+    enum entry OH_COLORSPACE_DISPLAY_P3_PQ // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_DISPLAY_P3_PQ|null[100]
+    enum entry OH_COLORSPACE_DISPLAY_P3_SRGB // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_DISPLAY_P3_SRGB|null[100]
+    enum entry OH_COLORSPACE_DISPLAY_SRGB // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_DISPLAY_SRGB|null[100]
+    enum entry OH_COLORSPACE_LINEAR_BT2020 // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_LINEAR_BT2020|null[100]
+    enum entry OH_COLORSPACE_LINEAR_BT709 // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_LINEAR_BT709|null[100]
+    enum entry OH_COLORSPACE_LINEAR_P3 // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_LINEAR_P3|null[100]
+    enum entry OH_COLORSPACE_LINEAR_SRGB // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_LINEAR_SRGB|null[100]
+    enum entry OH_COLORSPACE_NONE // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_NONE|null[100]
+    enum entry OH_COLORSPACE_P3_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_P3_FULL|null[100]
+    enum entry OH_COLORSPACE_P3_HLG_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_P3_HLG_FULL|null[100]
+    enum entry OH_COLORSPACE_P3_HLG_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_P3_HLG_LIMIT|null[100]
+    enum entry OH_COLORSPACE_P3_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_P3_LIMIT|null[100]
+    enum entry OH_COLORSPACE_P3_PQ_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_P3_PQ_FULL|null[100]
+    enum entry OH_COLORSPACE_P3_PQ_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_P3_PQ_LIMIT|null[100]
+    enum entry OH_COLORSPACE_SRGB_FULL // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_SRGB_FULL|null[100]
+    enum entry OH_COLORSPACE_SRGB_LIMIT // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.OH_COLORSPACE_SRGB_LIMIT|null[100]
+
+    final val entries // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace> // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace> // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.Var.value|{}value[100]
+            final fun <get-value>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.Var.value.<set-value>|<set-value>(platform.ArkGraphics2D.BufferCommon.OH_NativeBuffer_ColorSpace){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorSpace.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey : kotlin/Enum<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey>, kotlinx.cinterop/CEnum { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey|null[100]
+    enum entry OH_HDR_DYNAMIC_METADATA // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.OH_HDR_DYNAMIC_METADATA|null[100]
+    enum entry OH_HDR_METADATA_TYPE // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.OH_HDR_METADATA_TYPE|null[100]
+    enum entry OH_HDR_STATIC_METADATA // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.OH_HDR_STATIC_METADATA|null[100]
+    enum entry OH_REGION_OF_INTEREST_METADATA // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.OH_REGION_OF_INTEREST_METADATA|null[100]
+
+    final val entries // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey> // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey> // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.Var.value|{}value[100]
+            final fun <get-value>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.Var.value.<set-value>|<set-value>(platform.ArkGraphics2D.BufferCommon.OH_NativeBuffer_MetadataKey){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_MetadataKey.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final class platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var x // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY.x|{}x[100]
+        final fun <get-x>(): kotlin/Float // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY.x.<get-x>|<get-x>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-x>(kotlin/Float) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY.x.<set-x>|<set-x>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var y // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY.y|{}y[100]
+        final fun <get-y>(): kotlin/Float // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY.y.<get-y>|<get-y>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-y>(kotlin/Float) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY.y.<set-y>|<set-y>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861 : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var maxContentLightLevel // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861.maxContentLightLevel|{}maxContentLightLevel[100]
+        final fun <get-maxContentLightLevel>(): kotlin/Float // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861.maxContentLightLevel.<get-maxContentLightLevel>|<get-maxContentLightLevel>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-maxContentLightLevel>(kotlin/Float) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861.maxContentLightLevel.<set-maxContentLightLevel>|<set-maxContentLightLevel>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var maxFrameAverageLightLevel // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861.maxFrameAverageLightLevel|{}maxFrameAverageLightLevel[100]
+        final fun <get-maxFrameAverageLightLevel>(): kotlin/Float // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861.maxFrameAverageLightLevel.<get-maxFrameAverageLightLevel>|<get-maxFrameAverageLightLevel>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-maxFrameAverageLightLevel>(kotlin/Float) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861.maxFrameAverageLightLevel.<set-maxFrameAverageLightLevel>|<set-maxFrameAverageLightLevel>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086 : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val displayPrimaryBlue // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.displayPrimaryBlue|{}displayPrimaryBlue[100]
+        final fun <get-displayPrimaryBlue>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.displayPrimaryBlue.<get-displayPrimaryBlue>|<get-displayPrimaryBlue>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val displayPrimaryGreen // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.displayPrimaryGreen|{}displayPrimaryGreen[100]
+        final fun <get-displayPrimaryGreen>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.displayPrimaryGreen.<get-displayPrimaryGreen>|<get-displayPrimaryGreen>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final val displayPrimaryRed // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.displayPrimaryRed|{}displayPrimaryRed[100]
+        final fun <get-displayPrimaryRed>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.displayPrimaryRed.<get-displayPrimaryRed>|<get-displayPrimaryRed>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val whitePoint // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.whitePoint|{}whitePoint[100]
+        final fun <get-whitePoint>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_ColorXY // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.whitePoint.<get-whitePoint>|<get-whitePoint>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final var maxLuminance // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.maxLuminance|{}maxLuminance[100]
+        final fun <get-maxLuminance>(): kotlin/Float // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.maxLuminance.<get-maxLuminance>|<get-maxLuminance>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-maxLuminance>(kotlin/Float) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.maxLuminance.<set-maxLuminance>|<set-maxLuminance>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var minLuminance // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.minLuminance|{}minLuminance[100]
+        final fun <get-minLuminance>(): kotlin/Float // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.minLuminance.<get-minLuminance>|<get-minLuminance>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+        final fun <set-minLuminance>(kotlin/Float) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.minLuminance.<set-minLuminance>|<set-minLuminance>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=40) */
+}
+
+final class platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_StaticMetadata : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_StaticMetadata|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_StaticMetadata.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val cta861 // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_StaticMetadata.cta861|{}cta861[100]
+        final fun <get-cta861>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Cta861 // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_StaticMetadata.cta861.<get-cta861>|<get-cta861>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final val smpte2086 // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_StaticMetadata.smpte2086|{}smpte2086[100]
+        final fun <get-smpte2086>(): platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_Smpte2086 // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_StaticMetadata.smpte2086.<get-smpte2086>|<get-smpte2086>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.BufferCommon/OH_NativeBuffer_StaticMetadata.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=48) */
+}
+
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H|{}NATIVEBUFFER_FLIP_H[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_FLIP_H>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H.<get-NATIVEBUFFER_FLIP_H>|<get-NATIVEBUFFER_FLIP_H>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT180 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT180|{}NATIVEBUFFER_FLIP_H_ROT180[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_FLIP_H_ROT180>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT180.<get-NATIVEBUFFER_FLIP_H_ROT180>|<get-NATIVEBUFFER_FLIP_H_ROT180>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT270 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT270|{}NATIVEBUFFER_FLIP_H_ROT270[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_FLIP_H_ROT270>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT270.<get-NATIVEBUFFER_FLIP_H_ROT270>|<get-NATIVEBUFFER_FLIP_H_ROT270>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT90 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT90|{}NATIVEBUFFER_FLIP_H_ROT90[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_FLIP_H_ROT90>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_H_ROT90.<get-NATIVEBUFFER_FLIP_H_ROT90>|<get-NATIVEBUFFER_FLIP_H_ROT90>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V|{}NATIVEBUFFER_FLIP_V[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_FLIP_V>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V.<get-NATIVEBUFFER_FLIP_V>|<get-NATIVEBUFFER_FLIP_V>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT180 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT180|{}NATIVEBUFFER_FLIP_V_ROT180[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_FLIP_V_ROT180>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT180.<get-NATIVEBUFFER_FLIP_V_ROT180>|<get-NATIVEBUFFER_FLIP_V_ROT180>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT270 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT270|{}NATIVEBUFFER_FLIP_V_ROT270[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_FLIP_V_ROT270>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT270.<get-NATIVEBUFFER_FLIP_V_ROT270>|<get-NATIVEBUFFER_FLIP_V_ROT270>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT90 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT90|{}NATIVEBUFFER_FLIP_V_ROT90[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_FLIP_V_ROT90>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_FLIP_V_ROT90.<get-NATIVEBUFFER_FLIP_V_ROT90>|<get-NATIVEBUFFER_FLIP_V_ROT90>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_4444 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_4444|{}NATIVEBUFFER_PIXEL_FMT_BGRA_4444[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BGRA_4444>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_4444.<get-NATIVEBUFFER_PIXEL_FMT_BGRA_4444>|<get-NATIVEBUFFER_PIXEL_FMT_BGRA_4444>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_5551 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_5551|{}NATIVEBUFFER_PIXEL_FMT_BGRA_5551[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BGRA_5551>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_5551.<get-NATIVEBUFFER_PIXEL_FMT_BGRA_5551>|<get-NATIVEBUFFER_PIXEL_FMT_BGRA_5551>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_8888 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_8888|{}NATIVEBUFFER_PIXEL_FMT_BGRA_8888[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BGRA_8888>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRA_8888.<get-NATIVEBUFFER_PIXEL_FMT_BGRA_8888>|<get-NATIVEBUFFER_PIXEL_FMT_BGRA_8888>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_4444 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_4444|{}NATIVEBUFFER_PIXEL_FMT_BGRX_4444[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BGRX_4444>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_4444.<get-NATIVEBUFFER_PIXEL_FMT_BGRX_4444>|<get-NATIVEBUFFER_PIXEL_FMT_BGRX_4444>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_5551 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_5551|{}NATIVEBUFFER_PIXEL_FMT_BGRX_5551[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BGRX_5551>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_5551.<get-NATIVEBUFFER_PIXEL_FMT_BGRX_5551>|<get-NATIVEBUFFER_PIXEL_FMT_BGRX_5551>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_8888 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_8888|{}NATIVEBUFFER_PIXEL_FMT_BGRX_8888[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BGRX_8888>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGRX_8888.<get-NATIVEBUFFER_PIXEL_FMT_BGRX_8888>|<get-NATIVEBUFFER_PIXEL_FMT_BGRX_8888>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGR_565 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGR_565|{}NATIVEBUFFER_PIXEL_FMT_BGR_565[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BGR_565>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BGR_565.<get-NATIVEBUFFER_PIXEL_FMT_BGR_565>|<get-NATIVEBUFFER_PIXEL_FMT_BGR_565>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BLOB // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BLOB|{}NATIVEBUFFER_PIXEL_FMT_BLOB[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BLOB>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BLOB.<get-NATIVEBUFFER_PIXEL_FMT_BLOB>|<get-NATIVEBUFFER_PIXEL_FMT_BLOB>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BUTT // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BUTT|{}NATIVEBUFFER_PIXEL_FMT_BUTT[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_BUTT>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_BUTT.<get-NATIVEBUFFER_PIXEL_FMT_BUTT>|<get-NATIVEBUFFER_PIXEL_FMT_BUTT>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT1 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT1|{}NATIVEBUFFER_PIXEL_FMT_CLUT1[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_CLUT1>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT1.<get-NATIVEBUFFER_PIXEL_FMT_CLUT1>|<get-NATIVEBUFFER_PIXEL_FMT_CLUT1>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT4 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT4|{}NATIVEBUFFER_PIXEL_FMT_CLUT4[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_CLUT4>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT4.<get-NATIVEBUFFER_PIXEL_FMT_CLUT4>|<get-NATIVEBUFFER_PIXEL_FMT_CLUT4>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT8 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT8|{}NATIVEBUFFER_PIXEL_FMT_CLUT8[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_CLUT8>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_CLUT8.<get-NATIVEBUFFER_PIXEL_FMT_CLUT8>|<get-NATIVEBUFFER_PIXEL_FMT_CLUT8>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RAW10 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RAW10|{}NATIVEBUFFER_PIXEL_FMT_RAW10[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RAW10>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RAW10.<get-NATIVEBUFFER_PIXEL_FMT_RAW10>|<get-NATIVEBUFFER_PIXEL_FMT_RAW10>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT|{}NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT.<get-NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT>|<get-NATIVEBUFFER_PIXEL_FMT_RGBA16_FLOAT>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_1010102 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_1010102|{}NATIVEBUFFER_PIXEL_FMT_RGBA_1010102[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBA_1010102>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_1010102.<get-NATIVEBUFFER_PIXEL_FMT_RGBA_1010102>|<get-NATIVEBUFFER_PIXEL_FMT_RGBA_1010102>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_4444 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_4444|{}NATIVEBUFFER_PIXEL_FMT_RGBA_4444[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBA_4444>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_4444.<get-NATIVEBUFFER_PIXEL_FMT_RGBA_4444>|<get-NATIVEBUFFER_PIXEL_FMT_RGBA_4444>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_5551 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_5551|{}NATIVEBUFFER_PIXEL_FMT_RGBA_5551[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBA_5551>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_5551.<get-NATIVEBUFFER_PIXEL_FMT_RGBA_5551>|<get-NATIVEBUFFER_PIXEL_FMT_RGBA_5551>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_5658 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_5658|{}NATIVEBUFFER_PIXEL_FMT_RGBA_5658[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBA_5658>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_5658.<get-NATIVEBUFFER_PIXEL_FMT_RGBA_5658>|<get-NATIVEBUFFER_PIXEL_FMT_RGBA_5658>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_8888 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_8888|{}NATIVEBUFFER_PIXEL_FMT_RGBA_8888[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBA_8888>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBA_8888.<get-NATIVEBUFFER_PIXEL_FMT_RGBA_8888>|<get-NATIVEBUFFER_PIXEL_FMT_RGBA_8888>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_4444 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_4444|{}NATIVEBUFFER_PIXEL_FMT_RGBX_4444[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBX_4444>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_4444.<get-NATIVEBUFFER_PIXEL_FMT_RGBX_4444>|<get-NATIVEBUFFER_PIXEL_FMT_RGBX_4444>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_5551 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_5551|{}NATIVEBUFFER_PIXEL_FMT_RGBX_5551[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBX_5551>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_5551.<get-NATIVEBUFFER_PIXEL_FMT_RGBX_5551>|<get-NATIVEBUFFER_PIXEL_FMT_RGBX_5551>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_8888 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_8888|{}NATIVEBUFFER_PIXEL_FMT_RGBX_8888[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGBX_8888>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGBX_8888.<get-NATIVEBUFFER_PIXEL_FMT_RGBX_8888>|<get-NATIVEBUFFER_PIXEL_FMT_RGBX_8888>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_444 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_444|{}NATIVEBUFFER_PIXEL_FMT_RGB_444[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGB_444>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_444.<get-NATIVEBUFFER_PIXEL_FMT_RGB_444>|<get-NATIVEBUFFER_PIXEL_FMT_RGB_444>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_555 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_555|{}NATIVEBUFFER_PIXEL_FMT_RGB_555[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGB_555>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_555.<get-NATIVEBUFFER_PIXEL_FMT_RGB_555>|<get-NATIVEBUFFER_PIXEL_FMT_RGB_555>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_565 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_565|{}NATIVEBUFFER_PIXEL_FMT_RGB_565[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGB_565>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_565.<get-NATIVEBUFFER_PIXEL_FMT_RGB_565>|<get-NATIVEBUFFER_PIXEL_FMT_RGB_565>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_888 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_888|{}NATIVEBUFFER_PIXEL_FMT_RGB_888[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_RGB_888>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_RGB_888.<get-NATIVEBUFFER_PIXEL_FMT_RGB_888>|<get-NATIVEBUFFER_PIXEL_FMT_RGB_888>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_UYVY_422_PKG // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_UYVY_422_PKG|{}NATIVEBUFFER_PIXEL_FMT_UYVY_422_PKG[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_UYVY_422_PKG>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_UYVY_422_PKG.<get-NATIVEBUFFER_PIXEL_FMT_UYVY_422_PKG>|<get-NATIVEBUFFER_PIXEL_FMT_UYVY_422_PKG>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_VENDER_MASK // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_VENDER_MASK|{}NATIVEBUFFER_PIXEL_FMT_VENDER_MASK[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_VENDER_MASK>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_VENDER_MASK.<get-NATIVEBUFFER_PIXEL_FMT_VENDER_MASK>|<get-NATIVEBUFFER_PIXEL_FMT_VENDER_MASK>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_VYUY_422_PKG // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_VYUY_422_PKG|{}NATIVEBUFFER_PIXEL_FMT_VYUY_422_PKG[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_VYUY_422_PKG>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_VYUY_422_PKG.<get-NATIVEBUFFER_PIXEL_FMT_VYUY_422_PKG>|<get-NATIVEBUFFER_PIXEL_FMT_VYUY_422_PKG>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_Y16 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_Y16|{}NATIVEBUFFER_PIXEL_FMT_Y16[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_Y16>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_Y16.<get-NATIVEBUFFER_PIXEL_FMT_Y16>|<get-NATIVEBUFFER_PIXEL_FMT_Y16>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_Y8 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_Y8|{}NATIVEBUFFER_PIXEL_FMT_Y8[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_Y8>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_Y8.<get-NATIVEBUFFER_PIXEL_FMT_Y8>|<get-NATIVEBUFFER_PIXEL_FMT_Y8>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_420_P // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_420_P|{}NATIVEBUFFER_PIXEL_FMT_YCBCR_420_P[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_420_P>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_420_P.<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_420_P>|<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_420_P>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP|{}NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP.<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP>|<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_420_SP>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_422_P // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_422_P|{}NATIVEBUFFER_PIXEL_FMT_YCBCR_422_P[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_422_P>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_422_P.<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_422_P>|<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_422_P>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_422_SP // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_422_SP|{}NATIVEBUFFER_PIXEL_FMT_YCBCR_422_SP[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_422_SP>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_422_SP.<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_422_SP>|<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_422_SP>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_P010 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_P010|{}NATIVEBUFFER_PIXEL_FMT_YCBCR_P010[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_P010>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCBCR_P010.<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_P010>|<get-NATIVEBUFFER_PIXEL_FMT_YCBCR_P010>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_420_P // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_420_P|{}NATIVEBUFFER_PIXEL_FMT_YCRCB_420_P[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_420_P>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_420_P.<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_420_P>|<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_420_P>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP|{}NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP.<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP>|<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_420_SP>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_422_P // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_422_P|{}NATIVEBUFFER_PIXEL_FMT_YCRCB_422_P[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_422_P>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_422_P.<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_422_P>|<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_422_P>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_422_SP // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_422_SP|{}NATIVEBUFFER_PIXEL_FMT_YCRCB_422_SP[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_422_SP>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_422_SP.<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_422_SP>|<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_422_SP>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_P010 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_P010|{}NATIVEBUFFER_PIXEL_FMT_YCRCB_P010[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_P010>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YCRCB_P010.<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_P010>|<get-NATIVEBUFFER_PIXEL_FMT_YCRCB_P010>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YUV_422_I // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YUV_422_I|{}NATIVEBUFFER_PIXEL_FMT_YUV_422_I[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YUV_422_I>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YUV_422_I.<get-NATIVEBUFFER_PIXEL_FMT_YUV_422_I>|<get-NATIVEBUFFER_PIXEL_FMT_YUV_422_I>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YUYV_422_PKG // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YUYV_422_PKG|{}NATIVEBUFFER_PIXEL_FMT_YUYV_422_PKG[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YUYV_422_PKG>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YUYV_422_PKG.<get-NATIVEBUFFER_PIXEL_FMT_YUYV_422_PKG>|<get-NATIVEBUFFER_PIXEL_FMT_YUYV_422_PKG>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YVYU_422_PKG // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YVYU_422_PKG|{}NATIVEBUFFER_PIXEL_FMT_YVYU_422_PKG[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_PIXEL_FMT_YVYU_422_PKG>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_PIXEL_FMT_YVYU_422_PKG.<get-NATIVEBUFFER_PIXEL_FMT_YVYU_422_PKG>|<get-NATIVEBUFFER_PIXEL_FMT_YVYU_422_PKG>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_180 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_180|{}NATIVEBUFFER_ROTATE_180[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_ROTATE_180>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_180.<get-NATIVEBUFFER_ROTATE_180>|<get-NATIVEBUFFER_ROTATE_180>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_270 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_270|{}NATIVEBUFFER_ROTATE_270[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_ROTATE_270>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_270.<get-NATIVEBUFFER_ROTATE_270>|<get-NATIVEBUFFER_ROTATE_270>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_90 // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_90|{}NATIVEBUFFER_ROTATE_90[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_ROTATE_90>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_90.<get-NATIVEBUFFER_ROTATE_90>|<get-NATIVEBUFFER_ROTATE_90>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_NONE // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_NONE|{}NATIVEBUFFER_ROTATE_NONE[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-NATIVEBUFFER_ROTATE_NONE>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/NATIVEBUFFER_ROTATE_NONE.<get-NATIVEBUFFER_ROTATE_NONE>|<get-NATIVEBUFFER_ROTATE_NONE>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_ISO_DUAL // platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_ISO_DUAL|{}OH_IMAGE_HDR_ISO_DUAL[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_IMAGE_HDR_ISO_DUAL>(): kotlin/Int // platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_ISO_DUAL.<get-OH_IMAGE_HDR_ISO_DUAL>|<get-OH_IMAGE_HDR_ISO_DUAL>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_ISO_SINGLE // platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_ISO_SINGLE|{}OH_IMAGE_HDR_ISO_SINGLE[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_IMAGE_HDR_ISO_SINGLE>(): kotlin/Int // platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_ISO_SINGLE.<get-OH_IMAGE_HDR_ISO_SINGLE>|<get-OH_IMAGE_HDR_ISO_SINGLE>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_VIVID_DUAL // platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_VIVID_DUAL|{}OH_IMAGE_HDR_VIVID_DUAL[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_IMAGE_HDR_VIVID_DUAL>(): kotlin/Int // platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_VIVID_DUAL.<get-OH_IMAGE_HDR_VIVID_DUAL>|<get-OH_IMAGE_HDR_VIVID_DUAL>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_VIVID_SINGLE // platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_VIVID_SINGLE|{}OH_IMAGE_HDR_VIVID_SINGLE[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_IMAGE_HDR_VIVID_SINGLE>(): kotlin/Int // platform.ArkGraphics2D.BufferCommon/OH_IMAGE_HDR_VIVID_SINGLE.<get-OH_IMAGE_HDR_VIVID_SINGLE>|<get-OH_IMAGE_HDR_VIVID_SINGLE>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_2D // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_2D|{}OH_VIDEO_DIM_TYPE_2D[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_VIDEO_DIM_TYPE_2D>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_2D.<get-OH_VIDEO_DIM_TYPE_2D>|<get-OH_VIDEO_DIM_TYPE_2D>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_3D_SBS // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_3D_SBS|{}OH_VIDEO_DIM_TYPE_3D_SBS[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_VIDEO_DIM_TYPE_3D_SBS>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_3D_SBS.<get-OH_VIDEO_DIM_TYPE_3D_SBS>|<get-OH_VIDEO_DIM_TYPE_3D_SBS>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_3D_TAB // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_3D_TAB|{}OH_VIDEO_DIM_TYPE_3D_TAB[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_VIDEO_DIM_TYPE_3D_TAB>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_3D_TAB.<get-OH_VIDEO_DIM_TYPE_3D_TAB>|<get-OH_VIDEO_DIM_TYPE_3D_TAB>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_BUTT // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_BUTT|{}OH_VIDEO_DIM_TYPE_BUTT[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_VIDEO_DIM_TYPE_BUTT>(): kotlin/UInt // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_DIM_TYPE_BUTT.<get-OH_VIDEO_DIM_TYPE_BUTT>|<get-OH_VIDEO_DIM_TYPE_BUTT>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_HDR10 // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_HDR10|{}OH_VIDEO_HDR_HDR10[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_VIDEO_HDR_HDR10>(): kotlin/Int // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_HDR10.<get-OH_VIDEO_HDR_HDR10>|<get-OH_VIDEO_HDR_HDR10>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_HLG // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_HLG|{}OH_VIDEO_HDR_HLG[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_VIDEO_HDR_HLG>(): kotlin/Int // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_HLG.<get-OH_VIDEO_HDR_HLG>|<get-OH_VIDEO_HDR_HLG>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_VIVID // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_VIVID|{}OH_VIDEO_HDR_VIVID[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_VIDEO_HDR_VIVID>(): kotlin/Int // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_HDR_VIVID.<get-OH_VIDEO_HDR_VIVID>|<get-OH_VIDEO_HDR_VIVID>(){}[100]
+final const val platform.ArkGraphics2D.BufferCommon/OH_VIDEO_NONE // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_NONE|{}OH_VIDEO_NONE[100]
+    final fun platform.ArkGraphics2D.BufferCommon/<get-OH_VIDEO_NONE>(): kotlin/Int // platform.ArkGraphics2D.BufferCommon/OH_VIDEO_NONE.<get-OH_VIDEO_NONE>|<get-OH_VIDEO_NONE>(){}[100]

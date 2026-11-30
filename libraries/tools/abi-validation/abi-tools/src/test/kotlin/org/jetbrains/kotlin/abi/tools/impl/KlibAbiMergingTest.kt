@@ -8,22 +8,25 @@ package org.jetbrains.kotlin.abi.tools.impl
 import org.jetbrains.kotlin.abi.tools.KlibTarget
 import org.jetbrains.kotlin.abi.tools.impl.klib.DeclarationType
 import org.jetbrains.kotlin.abi.tools.impl.klib.KlibAbiDumpMerger
-import org.junit.jupiter.api.io.TempDir
+import org.junit.Rule
+import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.io.FileWriter
 import java.nio.file.Files
-import java.util.*
+import java.util.UUID
 import kotlin.random.Random
 import kotlin.test.*
+import kotlin.test.Test
 
 class KlibAbiMergingTest {
-    @field:TempDir
-    lateinit var tempDir: File
+    @JvmField
+    @Rule
+    val tempDir = TemporaryFolder()
 
     private fun file(name: String): File {
         val res = KlibAbiMergingTest::class.java.getResourceAsStream(name)
             ?: throw IllegalStateException("Resource not found: $name")
-        val tempFile = File(tempDir, UUID.randomUUID().toString())
+        val tempFile = File(tempDir.root, UUID.randomUUID().toString())
         Files.copy(res, tempFile.toPath())
         return tempFile
     }
@@ -35,7 +38,7 @@ class KlibAbiMergingTest {
     }
 
     private fun dumpToFile(klib: KlibAbiDumpMerger): File {
-        val file = Files.createTempFile(tempDir.toPath(), "tmp", null).toFile()
+        val file = tempDir.newFile()
         FileWriter(file).use {
             klib.dump(it)
         }
@@ -342,7 +345,7 @@ class KlibAbiMergingTest {
             "androidNativeArm32", "androidNativeArm64", "androidNativeX64", "androidNativeX86",
             "iosArm64", "iosSimulatorArm64", "iosX64", "linuxArm32Hfp", "linuxArm64", "linuxX64",
             "macosArm64", "macosX64", "mingwX64", "tvosArm64", "tvosSimulatorArm64", "tvosX64",
-            "watchosArm64", "watchosDeviceArm64", "watchosSimulatorArm64", "watchosX64"
+            "watchosArm32", "watchosArm64", "watchosDeviceArm64", "watchosSimulatorArm64", "watchosX64"
         )
         val expectedTargets = expectedTargetNames.asSequence().map(KlibTarget.Companion::parse).toSet()
         assertEquals(expectedTargets, lib.targets)

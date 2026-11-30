@@ -53,7 +53,13 @@ internal constructor(
         }
 
         if (target.wasmTargetType != KotlinWasmTargetType.WASI) {
-            test.dependsOnNpmTooling(binary.compilation)
+            test.dependsOn(
+                nodeJsRoot.npmInstallTaskProvider,
+            )
+            if (target.webTargetVariant(jsVariant = false, wasmVariant = true)) {
+                test.dependsOn((nodeJsRoot as WasmNodeJsRootExtension).toolingInstallTaskProvider)
+            }
+            test.dependsOn(nodeJsRoot.packageManagerExtension.map { it.postInstallTasks })
             test.dependsOn(binary.linkSyncTask)
         }
         test.dependsOn(binary.linkTask)

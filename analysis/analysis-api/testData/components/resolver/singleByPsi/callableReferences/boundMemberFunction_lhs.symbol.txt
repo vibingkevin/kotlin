@@ -1,8 +1,7 @@
 KtNameReferenceExpression(72,75): 'obj'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       obj: Foo
     ]

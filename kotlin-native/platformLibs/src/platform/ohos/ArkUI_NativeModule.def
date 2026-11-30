@@ -1,0 +1,9 @@
+package = platform.ArkUI.ArkUI_NativeModule
+headers = arkui/common_type.h arkui/drag_and_drop.h arkui/drawable_descriptor.h arkui/error_code.h arkui/native_animate.h arkui/native_dialog.h arkui/native_gesture.h arkui/native_interface.h arkui/native_interface_focus.h arkui/native_key_event.h arkui/native_material.h arkui/native_node.h arkui/native_node_napi.h arkui/native_type.h arkui/native_type_visual.h arkui/node_attributes/button.h arkui/node_attributes/checkbox.h arkui/node_attributes/common_attributes.h arkui/node_attributes/custom_attributes.h arkui/node_attributes/custom_span.h arkui/node_attributes/embedded_component.h arkui/node_attributes/grid.h arkui/node_attributes/image.h arkui/node_attributes/image_animator.h arkui/node_attributes/image_span.h arkui/node_attributes/layout.h arkui/node_attributes/list.h arkui/node_attributes/list_item.h arkui/node_attributes/navigation_router.h arkui/node_attributes/picker.h arkui/node_attributes/progress.h arkui/node_attributes/rich_editor.h arkui/node_attributes/scroll.h arkui/node_attributes/slider.h arkui/node_attributes/swiper.h arkui/node_attributes/text.h arkui/node_attributes/text_area.h arkui/node_attributes/text_common.h arkui/node_attributes/text_input.h arkui/node_attributes/water_flow.h arkui/node_attributes/xcomponent.h arkui/styled_string.h arkui/ui_input_event.h
+headerFilter = arkui/** arkui/node_attributes/**
+depends = ArkTS_Napi_NativeModule Drawing Image_NativeModule UDMF
+linkerOpts = -lace_ndk.z
+strictEnums = ArkUI_AnimationStatus
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

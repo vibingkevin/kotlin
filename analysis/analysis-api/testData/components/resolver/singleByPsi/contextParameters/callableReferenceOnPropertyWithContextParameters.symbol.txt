@@ -1,5 +1,5 @@
 KtCallableReferenceExpression(87,92): '::foo'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       val foo: kotlin.Boolean
     ]

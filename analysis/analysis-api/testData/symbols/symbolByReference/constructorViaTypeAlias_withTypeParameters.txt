@@ -1,5 +1,4 @@
 KaConstructorSymbol:
-  anchorPsi: KtTypeAlias
   annotations: []
   callableId: null
   containingClassId: test/MyAlias
@@ -15,8 +14,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: TYPEALIASED_CONSTRUCTOR
-  psi: KtTypeAlias
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -28,7 +25,6 @@ KaConstructorSymbol:
     type: {test/MyAlias<TT>=} test/MyClass<TT>
   typeParameters: [
     KaTypeParameterSymbol:
-      anchorPsi: KtTypeParameter
       annotations: []
       isActual: false
       isExpect: false
@@ -38,8 +34,6 @@ KaConstructorSymbol:
       modality: FINAL
       name: TT
       origin: SOURCE
-      psi: KtTypeParameter
-      realPsi: KtTypeParameter
       upperBounds: []
       variance: INVARIANT
       visibility: LOCAL
@@ -50,11 +44,11 @@ KaConstructorSymbol:
   ]
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtClass
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -72,14 +66,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: t
       origin: TYPEALIASED_CONSTRUCTOR
-      primaryConstructorProperty: null
-      psi: KtClass
-      realPsi: null
       receiverParameter: null
       returnType: KaTypeParameterType:
         annotations: []
         type: TT
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(constructorViaTypeAlias_withTypeParameters.kt)
       getContainingJvmClassName: null
@@ -92,5 +82,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: null
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: test.MyAlias

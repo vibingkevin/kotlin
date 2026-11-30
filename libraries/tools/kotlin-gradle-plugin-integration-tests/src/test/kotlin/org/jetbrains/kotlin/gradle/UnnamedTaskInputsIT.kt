@@ -66,7 +66,12 @@ class UnnamedTaskInputsIT : KGPBaseTest() {
         ) {
             enableLocalBuildCache(localBuildCacheDir)
 
-            build("assemble", buildOptions = buildOptions.suppressingGradlePluginErrors("KotlinTargetAlreadyDeclaredError")) {
+            if (!isWithJavaSupported) {
+                subProject("bottom-mpp").buildGradle.replaceText("withJava()", "")
+                subProject("top-mpp").buildGradle.replaceText("withJava()", "")
+            }
+
+            build("assemble", "-Pkotlin.internal.suppressGradlePluginErrors=KotlinTargetAlreadyDeclaredError") {
                 assertNoUnnamedInputsOutputs()
             }
         }
@@ -76,7 +81,7 @@ class UnnamedTaskInputsIT : KGPBaseTest() {
     @DisplayName("Kapt")
     @GradleTest
     fun inputsKapt(gradleVersion: GradleVersion) {
-        project("kapt/simple", gradleVersion) {
+        project("kapt2/simple", gradleVersion) {
             enableLocalBuildCache(localBuildCacheDir)
 
             build("assemble") {

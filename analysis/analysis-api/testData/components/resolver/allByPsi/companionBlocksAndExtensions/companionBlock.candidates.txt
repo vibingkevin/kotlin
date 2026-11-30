@@ -1,67 +1,67 @@
 KtFile: 'companionBlock.kt'
   NO_CANDIDATES
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   NO_CANDIDATES
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   NO_CANDIDATES
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   NO_CANDIDATES
 
-KtClass(65,229): 'class C {'
+KtClass(57,221): 'class C {'
   NO_CANDIDATES
 
-KtClassBody(73,229): '{'
+KtClassBody(65,221): '{'
   NO_CANDIDATES
 
-KtCompanionBlock(79,163): 'companion {'
+KtCompanionBlock(71,155): 'companion {'
   NO_CANDIDATES
 
-KtDeclarationModifierList(79,88): 'companion'
+KtDeclarationModifierList(71,80): 'companion'
   NO_CANDIDATES
 
-KtClassBody(89,163): '{'
+KtClassBody(81,155): '{'
   NO_CANDIDATES
 
-KtNamedFunction(99,111): 'fun foo() {}'
+KtNamedFunction(91,103): 'fun foo() {}'
   NO_CANDIDATES
 
-KtParameterList(106,108): '()'
+KtParameterList(98,100): '()'
   NO_CANDIDATES
 
-KtBlockExpression(109,111): '{}'
+KtBlockExpression(101,103): '{}'
   NO_CANDIDATES
 
-KtProperty(120,131): 'val bar = 1'
+KtProperty(112,123): 'val bar = 1'
   NO_CANDIDATES
 
-KtConstantExpression(130,131): '1'
+KtConstantExpression(122,123): '1'
   NO_CANDIDATES
 
-KtProperty(140,157): 'val baz get() = 2'
+KtProperty(132,149): 'val baz get() = 2'
   NO_CANDIDATES
 
-KtPropertyAccessor(148,157): 'get() = 2'
+KtPropertyAccessor(140,149): 'get() = 2'
   NO_CANDIDATES
 
-KtParameterList(151,153): '()'
+KtParameterList(143,145): '()'
   NO_CANDIDATES
 
-KtConstantExpression(156,157): '2'
+KtConstantExpression(148,149): '2'
   NO_CANDIDATES
 
-KtNamedFunction(169,227): 'fun inside() {'
+KtNamedFunction(161,219): 'fun inside() {'
   NO_CANDIDATES
 
-KtParameterList(179,181): '()'
+KtParameterList(171,173): '()'
   NO_CANDIDATES
 
-KtBlockExpression(182,227): '{'
+KtBlockExpression(174,219): '{'
   NO_CANDIDATES
 
-KtCallExpression(192,197): 'foo()'
+KtCallExpression(184,189): 'foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -81,7 +81,7 @@ KtCallExpression(192,197): 'foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(192,195): 'foo'
+KtNameReferenceExpression(184,187): 'foo'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -101,10 +101,10 @@ KtNameReferenceExpression(192,195): 'foo'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(195,197): '()'
+KtValueArgumentList(187,189): '()'
   NO_CANDIDATES
 
-KtNameReferenceExpression(206,209): 'bar'
+KtNameReferenceExpression(198,201): 'bar'
   KaApplicableCallCandidate:
     candidate = KaSimpleVariableAccessCall:
       contextArguments = []
@@ -124,7 +124,7 @@ KtNameReferenceExpression(206,209): 'bar'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(218,221): 'baz'
+KtNameReferenceExpression(210,213): 'baz'
   KaApplicableCallCandidate:
     candidate = KaSimpleVariableAccessCall:
       contextArguments = []
@@ -144,16 +144,16 @@ KtNameReferenceExpression(218,221): 'baz'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtNamedFunction(231,319): 'fun usage() {'
+KtNamedFunction(223,311): 'fun usage() {'
   NO_CANDIDATES
 
-KtParameterList(240,242): '()'
+KtParameterList(232,234): '()'
   NO_CANDIDATES
 
-KtBlockExpression(243,319): '{'
+KtBlockExpression(235,311): '{'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(249,256): 'C.foo()'
+KtDotQualifiedExpression(241,248): 'C.foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -174,7 +174,7 @@ KtDotQualifiedExpression(249,256): 'C.foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(249,250): 'C'
+KtNameReferenceExpression(241,242): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -193,7 +193,7 @@ KtNameReferenceExpression(249,250): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(251,256): 'foo()'
+KtCallExpression(243,248): 'foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -214,7 +214,7 @@ KtCallExpression(251,256): 'foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(251,254): 'foo'
+KtNameReferenceExpression(243,246): 'foo'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -235,10 +235,10 @@ KtNameReferenceExpression(251,254): 'foo'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(254,256): '()'
+KtValueArgumentList(246,248): '()'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(261,266): 'C.bar'
+KtDotQualifiedExpression(253,258): 'C.bar'
   KaApplicableCallCandidate:
     candidate = KaSimpleVariableAccessCall:
       contextArguments = []
@@ -259,7 +259,7 @@ KtDotQualifiedExpression(261,266): 'C.bar'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(261,262): 'C'
+KtNameReferenceExpression(253,254): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -278,7 +278,7 @@ KtNameReferenceExpression(261,262): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtNameReferenceExpression(263,266): 'bar'
+KtNameReferenceExpression(255,258): 'bar'
   KaApplicableCallCandidate:
     candidate = KaSimpleVariableAccessCall:
       contextArguments = []
@@ -299,47 +299,7 @@ KtNameReferenceExpression(263,266): 'bar'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtDotQualifiedExpression(271,276): 'C.baz'
-  KaApplicableCallCandidate:
-    candidate = KaSimpleVariableAccessCall:
-      contextArguments = []
-      dispatchReceiver = KaExplicitReceiverValue:
-        expression = C
-        isSafeNavigation = false
-        type = kotlin.Unit
-      extensionReceiver = null
-      isContextSensitive = false
-      kind = Read
-      signature = KaVariableSignature:
-        name = baz
-        receiverType = null
-        returnType = kotlin.Int
-        symbol = val baz: kotlin.Int
-        contextParameters = []
-        callableId = test/C.baz
-      typeArgumentsMapping = {}
-    isInBestCandidates = true
-
-KtNameReferenceExpression(271,272): 'C'
-  KaInapplicableCallCandidate:
-    candidate = KaSimpleFunctionCall:
-      contextArgumentMapping = {}
-      contextArguments = []
-      dispatchReceiver = null
-      extensionReceiver = null
-      signature = KaFunctionSignature:
-        receiverType = null
-        returnType = test.C
-        symbol = <constructor>(): test.C
-        valueParameters = []
-        contextParameters = []
-        callableId = null
-      typeArgumentsMapping = {}
-      valueArgumentMapping = {}
-    diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
-    isInBestCandidates = false
-
-KtNameReferenceExpression(273,276): 'baz'
+KtDotQualifiedExpression(263,268): 'C.baz'
   KaApplicableCallCandidate:
     candidate = KaSimpleVariableAccessCall:
       contextArguments = []
@@ -360,26 +320,7 @@ KtNameReferenceExpression(273,276): 'baz'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtCallableReferenceExpression(282,288): 'C::foo'
-  KaApplicableCallCandidate:
-    candidate = KaCallableReferenceCall:
-      contextArguments = []
-      dispatchReceiver = KaExplicitReceiverValue:
-        expression = C
-        isSafeNavigation = false
-        type = kotlin.Unit
-      extensionReceiver = null
-      signature = KaFunctionSignature:
-        receiverType = null
-        returnType = kotlin.Unit
-        symbol = test/C.foo(): kotlin.Unit
-        valueParameters = []
-        contextParameters = []
-        callableId = test/C.foo
-      typeArgumentsMapping = {}
-    isInBestCandidates = true
-
-KtNameReferenceExpression(282,283): 'C'
+KtNameReferenceExpression(263,264): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -398,7 +339,28 @@ KtNameReferenceExpression(282,283): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtNameReferenceExpression(285,288): 'foo'
+KtNameReferenceExpression(265,268): 'baz'
+  KaApplicableCallCandidate:
+    candidate = KaSimpleVariableAccessCall:
+      contextArguments = []
+      dispatchReceiver = KaExplicitReceiverValue:
+        expression = C
+        isSafeNavigation = false
+        type = kotlin.Unit
+      extensionReceiver = null
+      isContextSensitive = false
+      kind = Read
+      signature = KaVariableSignature:
+        name = baz
+        receiverType = null
+        returnType = kotlin.Int
+        symbol = val baz: kotlin.Int
+        contextParameters = []
+        callableId = test/C.baz
+      typeArgumentsMapping = {}
+    isInBestCandidates = true
+
+KtCallableReferenceExpression(274,280): 'C::foo'
   KaApplicableCallCandidate:
     candidate = KaCallableReferenceCall:
       contextArguments = []
@@ -417,7 +379,45 @@ KtNameReferenceExpression(285,288): 'foo'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtCallableReferenceExpression(293,299): 'C::bar'
+KtNameReferenceExpression(274,275): 'C'
+  KaInapplicableCallCandidate:
+    candidate = KaSimpleFunctionCall:
+      contextArgumentMapping = {}
+      contextArguments = []
+      dispatchReceiver = null
+      extensionReceiver = null
+      signature = KaFunctionSignature:
+        receiverType = null
+        returnType = test.C
+        symbol = <constructor>(): test.C
+        valueParameters = []
+        contextParameters = []
+        callableId = null
+      typeArgumentsMapping = {}
+      valueArgumentMapping = {}
+    diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
+    isInBestCandidates = false
+
+KtNameReferenceExpression(277,280): 'foo'
+  KaApplicableCallCandidate:
+    candidate = KaCallableReferenceCall:
+      contextArguments = []
+      dispatchReceiver = KaExplicitReceiverValue:
+        expression = C
+        isSafeNavigation = false
+        type = kotlin.Unit
+      extensionReceiver = null
+      signature = KaFunctionSignature:
+        receiverType = null
+        returnType = kotlin.Unit
+        symbol = test/C.foo(): kotlin.Unit
+        valueParameters = []
+        contextParameters = []
+        callableId = test/C.foo
+      typeArgumentsMapping = {}
+    isInBestCandidates = true
+
+KtCallableReferenceExpression(285,291): 'C::bar'
   KaApplicableCallCandidate:
     candidate = KaCallableReferenceCall:
       contextArguments = []
@@ -436,7 +436,7 @@ KtCallableReferenceExpression(293,299): 'C::bar'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(293,294): 'C'
+KtNameReferenceExpression(285,286): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -455,7 +455,7 @@ KtNameReferenceExpression(293,294): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtNameReferenceExpression(296,299): 'bar'
+KtNameReferenceExpression(288,291): 'bar'
   KaApplicableCallCandidate:
     candidate = KaCallableReferenceCall:
       contextArguments = []
@@ -474,7 +474,7 @@ KtNameReferenceExpression(296,299): 'bar'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtDotQualifiedExpression(305,317): 'test.C.foo()'
+KtDotQualifiedExpression(297,309): 'test.C.foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -495,7 +495,7 @@ KtDotQualifiedExpression(305,317): 'test.C.foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtDotQualifiedExpression(305,311): 'test.C'
+KtDotQualifiedExpression(297,303): 'test.C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -514,10 +514,7 @@ KtDotQualifiedExpression(305,311): 'test.C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtNameReferenceExpression(305,309): 'test'
-  NO_CANDIDATES
-
-KtNameReferenceExpression(310,311): 'C'
+KtNameReferenceExpression(297,301): 'test'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -536,7 +533,26 @@ KtNameReferenceExpression(310,311): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(312,317): 'foo()'
+KtNameReferenceExpression(302,303): 'C'
+  KaInapplicableCallCandidate:
+    candidate = KaSimpleFunctionCall:
+      contextArgumentMapping = {}
+      contextArguments = []
+      dispatchReceiver = null
+      extensionReceiver = null
+      signature = KaFunctionSignature:
+        receiverType = null
+        returnType = test.C
+        symbol = <constructor>(): test.C
+        valueParameters = []
+        contextParameters = []
+        callableId = null
+      typeArgumentsMapping = {}
+      valueArgumentMapping = {}
+    diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
+    isInBestCandidates = false
+
+KtCallExpression(304,309): 'foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -557,7 +573,7 @@ KtCallExpression(312,317): 'foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(312,315): 'foo'
+KtNameReferenceExpression(304,307): 'foo'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -578,5 +594,5 @@ KtNameReferenceExpression(312,315): 'foo'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(315,317): '()'
+KtValueArgumentList(307,309): '()'
   NO_CANDIDATES

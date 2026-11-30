@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: PsiMethodImpl
   annotations: []
   callableId: /B.setFoo
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: setFoo
   origin: JAVA_SOURCE
-  psi: PsiMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -33,11 +30,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: PsiParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -55,15 +52,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: foo
       origin: JAVA_SOURCE
-      primaryConstructorProperty: null
-      psi: PsiParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: B
@@ -82,5 +75,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: setFoo
   importableFqName: null

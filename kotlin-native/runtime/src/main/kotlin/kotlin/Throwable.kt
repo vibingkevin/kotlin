@@ -34,7 +34,11 @@ public actual constructor(
     public actual constructor() : this(null, null)
 
     @get:ExportForCppRuntime("Kotlin_Throwable_getStackTrace")
-    private val stackTrace: NativePtrArray = getCurrentStackTrace()
+    private val stackTrace: NativePtrArray = if (shouldKeepStackTrace()) {
+        getCurrentStackTrace()
+    } else {
+        emptyNativePtrArray
+    }
 
     private val stackTraceStrings: Array<String> by lazy {
         getStackTraceStrings(stackTrace)
@@ -148,15 +152,27 @@ public actual constructor(
     }
 
     internal var suppressedExceptionsList: MutableList<Throwable>? = null
+
+    private fun shouldKeepStackTrace(): Boolean =
+            this !is kotlin.coroutines.cancellation.CancellationException ||
+                    message?.startsWith(keepStackTracePrefixMessage) == true
 }
 
 @GCUnsafeCall("Kotlin_getCurrentStackTrace")
 @Escapes.Nothing
 private external fun getCurrentStackTrace(): NativePtrArray
 
+@GCUnsafeCall("Kotlin_getEmptyStackTrace")
+@Escapes.Nothing
+private external fun getEmptyStackTrace(): NativePtrArray
+
+private val emptyNativePtrArray: NativePtrArray = getEmptyStackTrace()
+
 @GCUnsafeCall("Kotlin_getStackTraceStrings")
 @Escapes.Nothing
 private external fun getStackTraceStrings(stackTrace: NativePtrArray): Array<String>
+
+private const val keepStackTracePrefixMessage = "[Keep_Stack_Trace]"
 
 /**
  * Returns the detailed description of this throwable with its stack trace.

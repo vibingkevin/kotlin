@@ -1,6 +1,6 @@
 // RUN_PIPELINE_TILL: FRONTEND
 // ISSUE: KT-80492
-// LANGUAGE: +NestedTypeAliases
+// LANGUAGE: +CollectionLiterals, +NestedTypeAliases
 
 object Obj
 typealias Irrelevant = Obj

@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.NetworkBoostKit.NetworkBoost
+headers = NetworkBoostKit/network_boost.h NetworkBoostKit/network_boost_handover.h NetworkBoostKit/network_boost_quality.h
+headerFilter = NetworkBoostKit/**
+linkerOpts = -lnetwork_boost
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

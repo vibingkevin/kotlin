@@ -1,5 +1,5 @@
 // TARGET_BACKEND: JVM_IR
-// LANGUAGE: +CompanionBlocks
+// LANGUAGE: +CompanionBlocksAndExtensions
 // FILE: J.java
 public class J {
     public static String invoke(String s) {

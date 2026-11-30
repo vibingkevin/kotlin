@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 // WITH_STDLIB
 // ISSUE: KT-85679
 class B(p: String, l: Lazy<String>) {

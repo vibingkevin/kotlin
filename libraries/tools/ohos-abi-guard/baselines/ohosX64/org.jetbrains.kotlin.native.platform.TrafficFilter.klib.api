@@ -1,0 +1,340 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.TrafficFilter>
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val dstIp // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.dstIp|{}dstIp[100]
+        final fun <get-dstIp>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.dstIp.<get-dstIp>|<get-dstIp>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final val srcIp // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.srcIp|{}srcIp[100]
+        final fun <get-srcIp>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.srcIp.<get-srcIp>|<get-srcIp>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final var dstPort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.dstPort|{}dstPort[100]
+        final fun <get-dstPort>(): kotlin/UShort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.dstPort.<get-dstPort>|<get-dstPort>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-dstPort>(kotlin/UShort) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.dstPort.<set-dstPort>|<set-dstPort>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var protocol // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.protocol|{}protocol[100]
+        final fun <get-protocol>(): kotlin/UByte // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.protocol.<get-protocol>|<get-protocol>(){}[100] /* native-layout: CStruct.MemberAt(offset=50) */
+        final fun <set-protocol>(kotlin/UByte) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.protocol.<set-protocol>|<set-protocol>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=50) */
+    final var size // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-size>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var srcPort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.srcPort|{}srcPort[100]
+        final fun <get-srcPort>(): kotlin/UShort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.srcPort.<get-srcPort>|<get-srcPort>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-srcPort>(kotlin/UShort) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.srcPort.<set-srcPort>|<set-srcPort>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=52) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val addr // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress.addr|{}addr[100]
+        final fun <get-addr>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress.addr.<get-addr>|<get-addr>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var family // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress.family|{}family[100]
+        final fun <get-family>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress.family.<get-family>|<get-family>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-family>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress.family.<set-family>|<set-family>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val base // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr.base|{}base[100]
+        final fun <get-base>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr.base.<get-base>|<get-base>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var prefixLen // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr.prefixLen|{}prefixLen[100]
+        final fun <get-prefixLen>(): kotlin/UByte // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr.prefixLen.<get-prefixLen>|<get-prefixLen>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-prefixLen>(kotlin/UByte) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr.prefixLen.<set-prefixLen>|<set-prefixLen>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=24) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val value // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.value|{}value[100]
+        final fun <get-value>(): platform.NetworkKit.TrafficFilter/anonymousStruct1 // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var invert // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.invert|{}invert[100]
+        final fun <get-invert>(): kotlin/Boolean // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.invert.<get-invert>|<get-invert>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-invert>(kotlin/Boolean) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.invert.<set-invert>|<set-invert>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=332) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ips // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti.ips|{}ips[100]
+        final fun <get-ips>(): kotlinx.cinterop/CPointer<platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress> // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti.ips.<get-ips>|<get-ips>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var ipCount // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti.ipCount|{}ipCount[100]
+        final fun <get-ipCount>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti.ipCount.<get-ipCount>|<get-ipCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-ipCount>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti.ipCount.<set-ipCount>|<set-ipCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=324) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val end // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange.end|{}end[100]
+        final fun <get-end>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange.end.<get-end>|<get-end>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final val start // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange.start|{}start[100]
+        final fun <get-start>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange.start.<get-start>|<get-start>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=40) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ifName // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.ifName|{}ifName[100]
+        final fun <get-ifName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.ifName.<get-ifName>|<get-ifName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=3) */
+
+    final var enabled // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.enabled|{}enabled[100]
+        final fun <get-enabled>(): kotlin/Boolean // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.enabled.<get-enabled>|<get-enabled>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-enabled>(kotlin/Boolean) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.enabled.<set-enabled>|<set-enabled>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var invert // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.invert|{}invert[100]
+        final fun <get-invert>(): kotlin/Boolean // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.invert.<get-invert>|<get-invert>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-invert>(kotlin/Boolean) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.invert.<set-invert>|<set-invert>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+    final var isPrefix // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.isPrefix|{}isPrefix[100]
+        final fun <get-isPrefix>(): kotlin/Boolean // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.isPrefix.<get-isPrefix>|<get-isPrefix>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-isPrefix>(kotlin/Boolean) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.isPrefix.<set-isPrefix>|<set-isPrefix>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=35) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val value // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.value|{}value[100]
+        final fun <get-value>(): platform.NetworkKit.TrafficFilter/anonymousStruct2 // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var invert // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.invert|{}invert[100]
+        final fun <get-invert>(): kotlin/Boolean // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.invert.<get-invert>|<get-invert>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-invert>(kotlin/Boolean) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.invert.<set-invert>|<set-invert>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=140) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ports // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti.ports|{}ports[100]
+        final fun <get-ports>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UShortVarOf<kotlin/UShort>> // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti.ports.<get-ports>|<get-ports>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var portCount // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti.portCount|{}portCount[100]
+        final fun <get-portCount>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti.portCount.<get-portCount>|<get-portCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-portCount>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti.portCount.<set-portCount>|<set-portCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=132) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var endPort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange.endPort|{}endPort[100]
+        final fun <get-endPort>(): kotlin/UShort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange.endPort.<get-endPort>|<get-endPort>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-endPort>(kotlin/UShort) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange.endPort.<set-endPort>|<set-endPort>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var startPort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange.startPort|{}startPort[100]
+        final fun <get-startPort>(): kotlin/UShort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange.startPort.<get-startPort>|<get-startPort>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-startPort>(kotlin/UShort) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange.startPort.<set-startPort>|<set-startPort>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange.Companion|null[100] /* native-layout: CStruct.VarType(align=2, size=4) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var pid // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.pid|{}pid[100]
+        final fun <get-pid>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.pid.<get-pid>|<get-pid>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-pid>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.pid.<set-pid>|<set-pid>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var size // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-size>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var uid // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.uid|{}uid[100]
+        final fun <get-uid>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.uid.<get-uid>|<get-uid>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-uid>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.uid.<set-uid>|<set-uid>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val dstIp // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.dstIp|{}dstIp[100]
+        final fun <get-dstIp>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.dstIp.<get-dstIp>|<get-dstIp>(){}[100] /* native-layout: CStruct.MemberAt(offset=488) */
+    final val dstPort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.dstPort|{}dstPort[100]
+        final fun <get-dstPort>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.dstPort.<get-dstPort>|<get-dstPort>(){}[100] /* native-layout: CStruct.MemberAt(offset=820) */
+    final val inInterface // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.inInterface|{}inInterface[100]
+        final fun <get-inInterface>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.inInterface.<get-inInterface>|<get-inInterface>(){}[100] /* native-layout: CStruct.MemberAt(offset=960) */
+    final val outInterface // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.outInterface|{}outInterface[100]
+        final fun <get-outInterface>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_InterfaceMatch // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.outInterface.<get-outInterface>|<get-outInterface>(){}[100] /* native-layout: CStruct.MemberAt(offset=995) */
+    final val proxyIp // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.proxyIp|{}proxyIp[100]
+        final fun <get-proxyIp>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.proxyIp.<get-proxyIp>|<get-proxyIp>(){}[100] /* native-layout: CStruct.MemberAt(offset=1040) */
+    final val srcIp // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.srcIp|{}srcIp[100]
+        final fun <get-srcIp>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMatch // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.srcIp.<get-srcIp>|<get-srcIp>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val srcPort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.srcPort|{}srcPort[100]
+        final fun <get-srcPort>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMatch // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.srcPort.<get-srcPort>|<get-srcPort>(){}[100] /* native-layout: CStruct.MemberAt(offset=348) */
+
+    final var hookPoint // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.hookPoint|{}hookPoint[100]
+        final fun <get-hookPoint>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.hookPoint.<get-hookPoint>|<get-hookPoint>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-hookPoint>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.hookPoint.<set-hookPoint>|<set-hookPoint>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var priority // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.priority|{}priority[100]
+        final fun <get-priority>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.priority.<get-priority>|<get-priority>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-priority>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.priority.<set-priority>|<set-priority>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var protocol // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.protocol|{}protocol[100]
+        final fun <get-protocol>(): kotlin/UByte // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.protocol.<get-protocol>|<get-protocol>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-protocol>(kotlin/UByte) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.protocol.<set-protocol>|<set-protocol>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var proxyPort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.proxyPort|{}proxyPort[100]
+        final fun <get-proxyPort>(): kotlin/UShort // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.proxyPort.<get-proxyPort>|<get-proxyPort>(){}[100] /* native-layout: CStruct.MemberAt(offset=1060) */
+        final fun <set-proxyPort>(kotlin/UShort) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.proxyPort.<set-proxyPort>|<set-proxyPort>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=1060) */
+    final var size // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-size>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var uidEnd // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.uidEnd|{}uidEnd[100]
+        final fun <get-uidEnd>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.uidEnd.<get-uidEnd>|<get-uidEnd>(){}[100] /* native-layout: CStruct.MemberAt(offset=1036) */
+        final fun <set-uidEnd>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.uidEnd.<set-uidEnd>|<set-uidEnd>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=1036) */
+    final var uidStart // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.uidStart|{}uidStart[100]
+        final fun <get-uidStart>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.uidStart.<get-uidStart>|<get-uidStart>(){}[100] /* native-layout: CStruct.MemberAt(offset=1032) */
+        final fun <set-uidStart>(kotlin/UInt) // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.uidStart.<set-uidStart>|<set-uidStart>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=1032) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=1064) */
+}
+
+final class platform.NetworkKit.TrafficFilter/anonymousStruct1 : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/anonymousStruct1|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/anonymousStruct1.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val cidr // platform.NetworkKit.TrafficFilter/anonymousStruct1.cidr|{}cidr[100]
+        final fun <get-cidr>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPCidr // platform.NetworkKit.TrafficFilter/anonymousStruct1.cidr.<get-cidr>|<get-cidr>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val multi // platform.NetworkKit.TrafficFilter/anonymousStruct1.multi|{}multi[100]
+        final fun <get-multi>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPMulti // platform.NetworkKit.TrafficFilter/anonymousStruct1.multi.<get-multi>|<get-multi>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val range // platform.NetworkKit.TrafficFilter/anonymousStruct1.range|{}range[100]
+        final fun <get-range>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPRange // platform.NetworkKit.TrafficFilter/anonymousStruct1.range.<get-range>|<get-range>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val single // platform.NetworkKit.TrafficFilter/anonymousStruct1.single|{}single[100]
+        final fun <get-single>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_IPAddress // platform.NetworkKit.TrafficFilter/anonymousStruct1.single.<get-single>|<get-single>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/anonymousStruct1.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=324) */
+}
+
+final class platform.NetworkKit.TrafficFilter/anonymousStruct2 : kotlinx.cinterop/CStructVar { // platform.NetworkKit.TrafficFilter/anonymousStruct2|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.TrafficFilter/anonymousStruct2.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val multi // platform.NetworkKit.TrafficFilter/anonymousStruct2.multi|{}multi[100]
+        final fun <get-multi>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortMulti // platform.NetworkKit.TrafficFilter/anonymousStruct2.multi.<get-multi>|<get-multi>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val range // platform.NetworkKit.TrafficFilter/anonymousStruct2.range|{}range[100]
+        final fun <get-range>(): platform.NetworkKit.TrafficFilter/OH_TrafficFilter_PortRange // platform.NetworkKit.TrafficFilter/anonymousStruct2.range.<get-range>|<get-range>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var single // platform.NetworkKit.TrafficFilter/anonymousStruct2.single|{}single[100]
+        final fun <get-single>(): kotlin/UShort // platform.NetworkKit.TrafficFilter/anonymousStruct2.single.<get-single>|<get-single>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-single>(kotlin/UShort) // platform.NetworkKit.TrafficFilter/anonymousStruct2.single.<set-single>|<set-single>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.TrafficFilter/anonymousStruct2.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=132) */
+}
+
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_DEFAULT_COPY_LEN // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_DEFAULT_COPY_LEN|{}OH_TRAFFICFILTER_DEFAULT_COPY_LEN[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_DEFAULT_COPY_LEN>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_DEFAULT_COPY_LEN.<get-OH_TRAFFICFILTER_DEFAULT_COPY_LEN>|<get-OH_TRAFFICFILTER_DEFAULT_COPY_LEN>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_DEFAULT_QUEUE_MAXLEN // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_DEFAULT_QUEUE_MAXLEN|{}OH_TRAFFICFILTER_DEFAULT_QUEUE_MAXLEN[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_DEFAULT_QUEUE_MAXLEN>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_DEFAULT_QUEUE_MAXLEN.<get-OH_TRAFFICFILTER_DEFAULT_QUEUE_MAXLEN>|<get-OH_TRAFFICFILTER_DEFAULT_QUEUE_MAXLEN>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_GROUP_ID_IN_USE // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_GROUP_ID_IN_USE|{}OH_TRAFFICFILTER_ERROR_GROUP_ID_IN_USE[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_ERROR_GROUP_ID_IN_USE>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_GROUP_ID_IN_USE.<get-OH_TRAFFICFILTER_ERROR_GROUP_ID_IN_USE>|<get-OH_TRAFFICFILTER_ERROR_GROUP_ID_IN_USE>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_INVALID_PARAM // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_INVALID_PARAM|{}OH_TRAFFICFILTER_ERROR_INVALID_PARAM[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_ERROR_INVALID_PARAM>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_INVALID_PARAM.<get-OH_TRAFFICFILTER_ERROR_INVALID_PARAM>|<get-OH_TRAFFICFILTER_ERROR_INVALID_PARAM>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR|{}OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR.<get-OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR>|<get-OH_TRAFFICFILTER_ERROR_NFQUEUE_ERROR>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_NOT_FOUND // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_NOT_FOUND|{}OH_TRAFFICFILTER_ERROR_NOT_FOUND[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_ERROR_NOT_FOUND>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_NOT_FOUND.<get-OH_TRAFFICFILTER_ERROR_NOT_FOUND>|<get-OH_TRAFFICFILTER_ERROR_NOT_FOUND>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED|{}OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED.<get-OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED>|<get-OH_TRAFFICFILTER_ERROR_PERMISSION_DENIED>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES|{}OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES.<get-OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES>|<get-OH_TRAFFICFILTER_ERROR_TOO_MANY_RULES>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_E_BASE // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_E_BASE|{}OH_TRAFFICFILTER_E_BASE[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_E_BASE>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_E_BASE.<get-OH_TRAFFICFILTER_E_BASE>|<get-OH_TRAFFICFILTER_E_BASE>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_FORWARD // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_FORWARD|{}OH_TRAFFICFILTER_HOOK_FORWARD[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_HOOK_FORWARD>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_FORWARD.<get-OH_TRAFFICFILTER_HOOK_FORWARD>|<get-OH_TRAFFICFILTER_HOOK_FORWARD>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_INPUT // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_INPUT|{}OH_TRAFFICFILTER_HOOK_INPUT[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_HOOK_INPUT>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_INPUT.<get-OH_TRAFFICFILTER_HOOK_INPUT>|<get-OH_TRAFFICFILTER_HOOK_INPUT>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_OUTPUT // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_OUTPUT|{}OH_TRAFFICFILTER_HOOK_OUTPUT[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_HOOK_OUTPUT>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_OUTPUT.<get-OH_TRAFFICFILTER_HOOK_OUTPUT>|<get-OH_TRAFFICFILTER_HOOK_OUTPUT>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_POSTROUTING // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_POSTROUTING|{}OH_TRAFFICFILTER_HOOK_POSTROUTING[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_HOOK_POSTROUTING>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_POSTROUTING.<get-OH_TRAFFICFILTER_HOOK_POSTROUTING>|<get-OH_TRAFFICFILTER_HOOK_POSTROUTING>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_PREROUTING // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_PREROUTING|{}OH_TRAFFICFILTER_HOOK_PREROUTING[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_HOOK_PREROUTING>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_HOOK_PREROUTING.<get-OH_TRAFFICFILTER_HOOK_PREROUTING>|<get-OH_TRAFFICFILTER_HOOK_PREROUTING>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IFNAMSIZ // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IFNAMSIZ|{}OH_TRAFFICFILTER_IFNAMSIZ[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IFNAMSIZ>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IFNAMSIZ.<get-OH_TRAFFICFILTER_IFNAMSIZ>|<get-OH_TRAFFICFILTER_IFNAMSIZ>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_ADDRLEN // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_ADDRLEN|{}OH_TRAFFICFILTER_IP_ADDRLEN[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_ADDRLEN>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_ADDRLEN.<get-OH_TRAFFICFILTER_IP_ADDRLEN>|<get-OH_TRAFFICFILTER_IP_ADDRLEN>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_UNSPEC // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_UNSPEC|{}OH_TRAFFICFILTER_IP_FAMILY_UNSPEC[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_FAMILY_UNSPEC>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_UNSPEC.<get-OH_TRAFFICFILTER_IP_FAMILY_UNSPEC>|<get-OH_TRAFFICFILTER_IP_FAMILY_UNSPEC>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_V4 // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_V4|{}OH_TRAFFICFILTER_IP_FAMILY_V4[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_FAMILY_V4>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_V4.<get-OH_TRAFFICFILTER_IP_FAMILY_V4>|<get-OH_TRAFFICFILTER_IP_FAMILY_V4>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_V6 // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_V6|{}OH_TRAFFICFILTER_IP_FAMILY_V6[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_FAMILY_V6>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_FAMILY_V6.<get-OH_TRAFFICFILTER_IP_FAMILY_V6>|<get-OH_TRAFFICFILTER_IP_FAMILY_V6>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_ANY // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_ANY|{}OH_TRAFFICFILTER_IP_MATCH_ANY[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_MATCH_ANY>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_ANY.<get-OH_TRAFFICFILTER_IP_MATCH_ANY>|<get-OH_TRAFFICFILTER_IP_MATCH_ANY>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_CIDR // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_CIDR|{}OH_TRAFFICFILTER_IP_MATCH_CIDR[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_MATCH_CIDR>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_CIDR.<get-OH_TRAFFICFILTER_IP_MATCH_CIDR>|<get-OH_TRAFFICFILTER_IP_MATCH_CIDR>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_MULTI // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_MULTI|{}OH_TRAFFICFILTER_IP_MATCH_MULTI[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_MATCH_MULTI>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_MULTI.<get-OH_TRAFFICFILTER_IP_MATCH_MULTI>|<get-OH_TRAFFICFILTER_IP_MATCH_MULTI>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_RANGE // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_RANGE|{}OH_TRAFFICFILTER_IP_MATCH_RANGE[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_MATCH_RANGE>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_RANGE.<get-OH_TRAFFICFILTER_IP_MATCH_RANGE>|<get-OH_TRAFFICFILTER_IP_MATCH_RANGE>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_SINGLE // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_SINGLE|{}OH_TRAFFICFILTER_IP_MATCH_SINGLE[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_IP_MATCH_SINGLE>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_IP_MATCH_SINGLE.<get-OH_TRAFFICFILTER_IP_MATCH_SINGLE>|<get-OH_TRAFFICFILTER_IP_MATCH_SINGLE>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_GROUP_ID // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_GROUP_ID|{}OH_TRAFFICFILTER_MAX_GROUP_ID[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_MAX_GROUP_ID>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_GROUP_ID.<get-OH_TRAFFICFILTER_MAX_GROUP_ID>|<get-OH_TRAFFICFILTER_MAX_GROUP_ID>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT|{}OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT.<get-OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT>|<get-OH_TRAFFICFILTER_MAX_MULTI_IP_COUNT>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_MULTI_PORT_COUNT // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_MULTI_PORT_COUNT|{}OH_TRAFFICFILTER_MAX_MULTI_PORT_COUNT[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_MAX_MULTI_PORT_COUNT>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_MULTI_PORT_COUNT.<get-OH_TRAFFICFILTER_MAX_MULTI_PORT_COUNT>|<get-OH_TRAFFICFILTER_MAX_MULTI_PORT_COUNT>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_PRIORITY // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_PRIORITY|{}OH_TRAFFICFILTER_MAX_PRIORITY[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_MAX_PRIORITY>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MAX_PRIORITY.<get-OH_TRAFFICFILTER_MAX_PRIORITY>|<get-OH_TRAFFICFILTER_MAX_PRIORITY>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MIN_GROUP_ID // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MIN_GROUP_ID|{}OH_TRAFFICFILTER_MIN_GROUP_ID[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_MIN_GROUP_ID>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MIN_GROUP_ID.<get-OH_TRAFFICFILTER_MIN_GROUP_ID>|<get-OH_TRAFFICFILTER_MIN_GROUP_ID>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MIN_PRIORITY // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MIN_PRIORITY|{}OH_TRAFFICFILTER_MIN_PRIORITY[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_MIN_PRIORITY>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_MIN_PRIORITY.<get-OH_TRAFFICFILTER_MIN_PRIORITY>|<get-OH_TRAFFICFILTER_MIN_PRIORITY>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_COPY_META // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_COPY_META|{}OH_TRAFFICFILTER_NFQUEUE_COPY_META[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_NFQUEUE_COPY_META>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_COPY_META.<get-OH_TRAFFICFILTER_NFQUEUE_COPY_META>|<get-OH_TRAFFICFILTER_NFQUEUE_COPY_META>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_COPY_PACKET // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_COPY_PACKET|{}OH_TRAFFICFILTER_NFQUEUE_COPY_PACKET[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_NFQUEUE_COPY_PACKET>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_COPY_PACKET.<get-OH_TRAFFICFILTER_NFQUEUE_COPY_PACKET>|<get-OH_TRAFFICFILTER_NFQUEUE_COPY_PACKET>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_FLAG_FAIL_OPEN // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_FLAG_FAIL_OPEN|{}OH_TRAFFICFILTER_NFQUEUE_FLAG_FAIL_OPEN[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_NFQUEUE_FLAG_FAIL_OPEN>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_NFQUEUE_FLAG_FAIL_OPEN.<get-OH_TRAFFICFILTER_NFQUEUE_FLAG_FAIL_OPEN>|<get-OH_TRAFFICFILTER_NFQUEUE_FLAG_FAIL_OPEN>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_OK // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_OK|{}OH_TRAFFICFILTER_OK[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_OK>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_OK.<get-OH_TRAFFICFILTER_OK>|<get-OH_TRAFFICFILTER_OK>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_ANY // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_ANY|{}OH_TRAFFICFILTER_PORT_MATCH_ANY[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PORT_MATCH_ANY>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_ANY.<get-OH_TRAFFICFILTER_PORT_MATCH_ANY>|<get-OH_TRAFFICFILTER_PORT_MATCH_ANY>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_MULTI // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_MULTI|{}OH_TRAFFICFILTER_PORT_MATCH_MULTI[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PORT_MATCH_MULTI>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_MULTI.<get-OH_TRAFFICFILTER_PORT_MATCH_MULTI>|<get-OH_TRAFFICFILTER_PORT_MATCH_MULTI>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_RANGE // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_RANGE|{}OH_TRAFFICFILTER_PORT_MATCH_RANGE[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PORT_MATCH_RANGE>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_RANGE.<get-OH_TRAFFICFILTER_PORT_MATCH_RANGE>|<get-OH_TRAFFICFILTER_PORT_MATCH_RANGE>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_SINGLE // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_SINGLE|{}OH_TRAFFICFILTER_PORT_MATCH_SINGLE[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PORT_MATCH_SINGLE>(): kotlin/UInt // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PORT_MATCH_SINGLE.<get-OH_TRAFFICFILTER_PORT_MATCH_SINGLE>|<get-OH_TRAFFICFILTER_PORT_MATCH_SINGLE>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ANY // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ANY|{}OH_TRAFFICFILTER_PROTO_ANY[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PROTO_ANY>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ANY.<get-OH_TRAFFICFILTER_PROTO_ANY>|<get-OH_TRAFFICFILTER_PROTO_ANY>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ICMP // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ICMP|{}OH_TRAFFICFILTER_PROTO_ICMP[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PROTO_ICMP>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ICMP.<get-OH_TRAFFICFILTER_PROTO_ICMP>|<get-OH_TRAFFICFILTER_PROTO_ICMP>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ICMPV6 // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ICMPV6|{}OH_TRAFFICFILTER_PROTO_ICMPV6[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PROTO_ICMPV6>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_ICMPV6.<get-OH_TRAFFICFILTER_PROTO_ICMPV6>|<get-OH_TRAFFICFILTER_PROTO_ICMPV6>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_TCP // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_TCP|{}OH_TRAFFICFILTER_PROTO_TCP[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PROTO_TCP>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_TCP.<get-OH_TRAFFICFILTER_PROTO_TCP>|<get-OH_TRAFFICFILTER_PROTO_TCP>(){}[100]
+final const val platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_UDP // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_UDP|{}OH_TRAFFICFILTER_PROTO_UDP[100]
+    final fun platform.NetworkKit.TrafficFilter/<get-OH_TRAFFICFILTER_PROTO_UDP>(): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TRAFFICFILTER_PROTO_UDP.<get-OH_TRAFFICFILTER_PROTO_UDP>|<get-OH_TRAFFICFILTER_PROTO_UDP>(){}[100]
+
+final fun platform.NetworkKit.TrafficFilter/OH_TrafficFilter_AddRedirectRule(kotlinx.cinterop/CValuesRef<cnames.structs/OH_TrafficFilter_Redirector>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.TrafficFilter/OH_TrafficFilter_RedirectRule>?): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_AddRedirectRule|OH_TrafficFilter_AddRedirectRule(kotlinx.cinterop.CValuesRef<cnames.structs.OH_TrafficFilter_Redirector>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.TrafficFilter.OH_TrafficFilter_RedirectRule>?){}[100]
+final fun platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ClearRedirectRule(kotlinx.cinterop/CValuesRef<cnames.structs/OH_TrafficFilter_Redirector>?): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ClearRedirectRule|OH_TrafficFilter_ClearRedirectRule(kotlinx.cinterop.CValuesRef<cnames.structs.OH_TrafficFilter_Redirector>?){}[100]
+final fun platform.NetworkKit.TrafficFilter/OH_TrafficFilter_CreateRedirector(kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_TrafficFilter_Redirector>>>?): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_CreateRedirector|OH_TrafficFilter_CreateRedirector(kotlin.UInt;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_TrafficFilter_Redirector>>>?){}[100]
+final fun platform.NetworkKit.TrafficFilter/OH_TrafficFilter_DestroyRedirector(kotlinx.cinterop/CValuesRef<cnames.structs/OH_TrafficFilter_Redirector>?): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_DestroyRedirector|OH_TrafficFilter_DestroyRedirector(kotlinx.cinterop.CValuesRef<cnames.structs.OH_TrafficFilter_Redirector>?){}[100]
+final fun platform.NetworkKit.TrafficFilter/OH_TrafficFilter_QueryProcess(kotlinx.cinterop/CValuesRef<platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ConnectionInfo>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.TrafficFilter/OH_TrafficFilter_ProcessInfo>?): kotlin/Int // platform.NetworkKit.TrafficFilter/OH_TrafficFilter_QueryProcess|OH_TrafficFilter_QueryProcess(kotlinx.cinterop.CValuesRef<platform.NetworkKit.TrafficFilter.OH_TrafficFilter_ConnectionInfo>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.TrafficFilter.OH_TrafficFilter_ProcessInfo>?){}[100]

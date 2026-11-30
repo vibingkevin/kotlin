@@ -1,0 +1,179 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Wifi>
+final enum class platform.ConnectivityKit.Wifi/OH_WifiConnState : kotlin/Enum<platform.ConnectivityKit.Wifi/OH_WifiConnState>, kotlinx.cinterop/CEnum { // platform.ConnectivityKit.Wifi/OH_WifiConnState|null[100]
+    enum entry OH_WIFI_CONN_AUTHENTICATING // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_AUTHENTICATING|null[100]
+    enum entry OH_WIFI_CONN_CONNECTED // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_CONNECTED|null[100]
+    enum entry OH_WIFI_CONN_CONNECTING // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_CONNECTING|null[100]
+    enum entry OH_WIFI_CONN_DISCONNECTED // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_DISCONNECTED|null[100]
+    enum entry OH_WIFI_CONN_DISCONNECTING // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_DISCONNECTING|null[100]
+    enum entry OH_WIFI_CONN_OBTAINING_IPADDR // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_OBTAINING_IPADDR|null[100]
+    enum entry OH_WIFI_CONN_SCANNING // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_SCANNING|null[100]
+    enum entry OH_WIFI_CONN_SPECIAL_CONNECT // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_SPECIAL_CONNECT|null[100]
+    enum entry OH_WIFI_CONN_UNKNOWN // platform.ConnectivityKit.Wifi/OH_WifiConnState.OH_WIFI_CONN_UNKNOWN|null[100]
+
+    final val entries // platform.ConnectivityKit.Wifi/OH_WifiConnState.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.ConnectivityKit.Wifi/OH_WifiConnState> // platform.ConnectivityKit.Wifi/OH_WifiConnState.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.ConnectivityKit.Wifi/OH_WifiConnState.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WifiConnState.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.ConnectivityKit.Wifi/OH_WifiConnState // platform.ConnectivityKit.Wifi/OH_WifiConnState.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.ConnectivityKit.Wifi/OH_WifiConnState> // platform.ConnectivityKit.Wifi/OH_WifiConnState.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.ConnectivityKit.Wifi/OH_WifiConnState.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.ConnectivityKit.Wifi/OH_WifiConnState.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.ConnectivityKit.Wifi/OH_WifiConnState.Var.value|{}value[100]
+            final fun <get-value>(): platform.ConnectivityKit.Wifi/OH_WifiConnState // platform.ConnectivityKit.Wifi/OH_WifiConnState.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.ConnectivityKit.Wifi/OH_WifiConnState) // platform.ConnectivityKit.Wifi/OH_WifiConnState.Var.value.<set-value>|<set-value>(platform.ConnectivityKit.Wifi.OH_WifiConnState){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.ConnectivityKit.Wifi/OH_WifiConnState.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.ConnectivityKit.Wifi/OH_WifiConnState.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.ConnectivityKit.Wifi/OH_WifiConnState // platform.ConnectivityKit.Wifi/OH_WifiConnState.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final class platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo : kotlinx.cinterop/CStructVar { // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val bssid // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.bssid|{}bssid[100]
+        final fun <get-bssid>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.bssid.<get-bssid>|<get-bssid>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=33) */
+    final val macAddress // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.macAddress|{}macAddress[100]
+        final fun <get-macAddress>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.macAddress.<get-macAddress>|<get-macAddress>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=88) */
+    final val ssid // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.ssid|{}ssid[100]
+        final fun <get-ssid>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.ssid.<get-ssid>|<get-ssid>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var band // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.band|{}band[100]
+        final fun <get-band>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.band.<get-band>|<get-band>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-band>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.band.<set-band>|<set-band>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var channelWidth // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.channelWidth|{}channelWidth[100]
+        final fun <get-channelWidth>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.channelWidth.<get-channelWidth>|<get-channelWidth>(){}[100] /* native-layout: CStruct.MemberAt(offset=116) */
+        final fun <set-channelWidth>(kotlin/UInt) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.channelWidth.<set-channelWidth>|<set-channelWidth>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=116) */
+    final var connState // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.connState|{}connState[100]
+        final fun <get-connState>(): platform.ConnectivityKit.Wifi/OH_WifiConnState // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.connState.<get-connState>|<get-connState>(){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+        final fun <set-connState>(platform.ConnectivityKit.Wifi/OH_WifiConnState) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.connState.<set-connState>|<set-connState>(platform.ConnectivityKit.Wifi.OH_WifiConnState){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+    final var frequency // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.frequency|{}frequency[100]
+        final fun <get-frequency>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.frequency.<get-frequency>|<get-frequency>(){}[100] /* native-layout: CStruct.MemberAt(offset=76) */
+        final fun <set-frequency>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.frequency.<set-frequency>|<set-frequency>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=76) */
+    final var ipAddress // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.ipAddress|{}ipAddress[100]
+        final fun <get-ipAddress>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.ipAddress.<get-ipAddress>|<get-ipAddress>(){}[100] /* native-layout: CStruct.MemberAt(offset=108) */
+        final fun <set-ipAddress>(kotlin/UInt) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.ipAddress.<set-ipAddress>|<set-ipAddress>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=108) */
+    final var isHiLinkNetwork // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isHiLinkNetwork|{}isHiLinkNetwork[100]
+        final fun <get-isHiLinkNetwork>(): kotlin/Boolean // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isHiLinkNetwork.<get-isHiLinkNetwork>|<get-isHiLinkNetwork>(){}[100] /* native-layout: CStruct.MemberAt(offset=128) */
+        final fun <set-isHiLinkNetwork>(kotlin/Boolean) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isHiLinkNetwork.<set-isHiLinkNetwork>|<set-isHiLinkNetwork>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=128) */
+    final var isHidden // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isHidden|{}isHidden[100]
+        final fun <get-isHidden>(): kotlin/Boolean // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isHidden.<get-isHidden>|<get-isHidden>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-isHidden>(kotlin/Boolean) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isHidden.<set-isHidden>|<set-isHidden>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var isRestricted // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isRestricted|{}isRestricted[100]
+        final fun <get-isRestricted>(): kotlin/Boolean // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isRestricted.<get-isRestricted>|<get-isRestricted>(){}[100] /* native-layout: CStruct.MemberAt(offset=81) */
+        final fun <set-isRestricted>(kotlin/Boolean) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.isRestricted.<set-isRestricted>|<set-isRestricted>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=81) */
+    final var linkSpeed // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.linkSpeed|{}linkSpeed[100]
+        final fun <get-linkSpeed>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.linkSpeed.<get-linkSpeed>|<get-linkSpeed>(){}[100] /* native-layout: CStruct.MemberAt(offset=60) */
+        final fun <set-linkSpeed>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.linkSpeed.<set-linkSpeed>|<set-linkSpeed>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=60) */
+    final var macType // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.macType|{}macType[100]
+        final fun <get-macType>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.macType.<get-macType>|<get-macType>(){}[100] /* native-layout: CStruct.MemberAt(offset=84) */
+        final fun <set-macType>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.macType.<set-macType>|<set-macType>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=84) */
+    final var maxSupportedRxLinkSpeed // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.maxSupportedRxLinkSpeed|{}maxSupportedRxLinkSpeed[100]
+        final fun <get-maxSupportedRxLinkSpeed>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.maxSupportedRxLinkSpeed.<get-maxSupportedRxLinkSpeed>|<get-maxSupportedRxLinkSpeed>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-maxSupportedRxLinkSpeed>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.maxSupportedRxLinkSpeed.<set-maxSupportedRxLinkSpeed>|<set-maxSupportedRxLinkSpeed>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var maxSupportedTxLinkSpeed // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.maxSupportedTxLinkSpeed|{}maxSupportedTxLinkSpeed[100]
+        final fun <get-maxSupportedTxLinkSpeed>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.maxSupportedTxLinkSpeed.<get-maxSupportedTxLinkSpeed>|<get-maxSupportedTxLinkSpeed>(){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+        final fun <set-maxSupportedTxLinkSpeed>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.maxSupportedTxLinkSpeed.<set-maxSupportedTxLinkSpeed>|<set-maxSupportedTxLinkSpeed>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+    final var rssi // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.rssi|{}rssi[100]
+        final fun <get-rssi>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.rssi.<get-rssi>|<get-rssi>(){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+        final fun <set-rssi>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.rssi.<set-rssi>|<set-rssi>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+    final var rxLinkSpeed // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.rxLinkSpeed|{}rxLinkSpeed[100]
+        final fun <get-rxLinkSpeed>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.rxLinkSpeed.<get-rxLinkSpeed>|<get-rxLinkSpeed>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-rxLinkSpeed>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.rxLinkSpeed.<set-rxLinkSpeed>|<set-rxLinkSpeed>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var supportedWifiCategory // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.supportedWifiCategory|{}supportedWifiCategory[100]
+        final fun <get-supportedWifiCategory>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.supportedWifiCategory.<get-supportedWifiCategory>|<get-supportedWifiCategory>(){}[100] /* native-layout: CStruct.MemberAt(offset=124) */
+        final fun <set-supportedWifiCategory>(kotlin/UInt) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.supportedWifiCategory.<set-supportedWifiCategory>|<set-supportedWifiCategory>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=124) */
+    final var wifiLinkType // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.wifiLinkType|{}wifiLinkType[100]
+        final fun <get-wifiLinkType>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.wifiLinkType.<get-wifiLinkType>|<get-wifiLinkType>(){}[100] /* native-layout: CStruct.MemberAt(offset=132) */
+        final fun <set-wifiLinkType>(kotlin/Int) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.wifiLinkType.<set-wifiLinkType>|<set-wifiLinkType>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=132) */
+    final var wifiStandard // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.wifiStandard|{}wifiStandard[100]
+        final fun <get-wifiStandard>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.wifiStandard.<get-wifiStandard>|<get-wifiStandard>(){}[100] /* native-layout: CStruct.MemberAt(offset=120) */
+        final fun <set-wifiStandard>(kotlin/UInt) // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.wifiStandard.<set-wifiStandard>|<set-wifiStandard>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=120) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=136) */
+}
+
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_DEFAULT // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_DEFAULT|{}OH_WIFI_CATEGORY_DEFAULT[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_CATEGORY_DEFAULT>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_DEFAULT.<get-OH_WIFI_CATEGORY_DEFAULT>|<get-OH_WIFI_CATEGORY_DEFAULT>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI6 // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI6|{}OH_WIFI_CATEGORY_WIFI6[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_CATEGORY_WIFI6>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI6.<get-OH_WIFI_CATEGORY_WIFI6>|<get-OH_WIFI_CATEGORY_WIFI6>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI6_PLUS // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI6_PLUS|{}OH_WIFI_CATEGORY_WIFI6_PLUS[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_CATEGORY_WIFI6_PLUS>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI6_PLUS.<get-OH_WIFI_CATEGORY_WIFI6_PLUS>|<get-OH_WIFI_CATEGORY_WIFI6_PLUS>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI7 // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI7|{}OH_WIFI_CATEGORY_WIFI7[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_CATEGORY_WIFI7>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI7.<get-OH_WIFI_CATEGORY_WIFI7>|<get-OH_WIFI_CATEGORY_WIFI7>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI7_PLUS // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI7_PLUS|{}OH_WIFI_CATEGORY_WIFI7_PLUS[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_CATEGORY_WIFI7_PLUS>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_CATEGORY_WIFI7_PLUS.<get-OH_WIFI_CATEGORY_WIFI7_PLUS>|<get-OH_WIFI_CATEGORY_WIFI7_PLUS>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_LINK_DEFAULT_LINK // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_DEFAULT_LINK|{}OH_WIFI_LINK_DEFAULT_LINK[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_LINK_DEFAULT_LINK>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_DEFAULT_LINK.<get-OH_WIFI_LINK_DEFAULT_LINK>|<get-OH_WIFI_LINK_DEFAULT_LINK>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_LINK_DISCONNECT // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_DISCONNECT|{}OH_WIFI_LINK_DISCONNECT[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_LINK_DISCONNECT>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_DISCONNECT.<get-OH_WIFI_LINK_DISCONNECT>|<get-OH_WIFI_LINK_DISCONNECT>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_EMLSR // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_EMLSR|{}OH_WIFI_LINK_WIFI7_EMLSR[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_LINK_WIFI7_EMLSR>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_EMLSR.<get-OH_WIFI_LINK_WIFI7_EMLSR>|<get-OH_WIFI_LINK_WIFI7_EMLSR>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_LEGACY // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_LEGACY|{}OH_WIFI_LINK_WIFI7_LEGACY[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_LINK_WIFI7_LEGACY>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_LEGACY.<get-OH_WIFI_LINK_WIFI7_LEGACY>|<get-OH_WIFI_LINK_WIFI7_LEGACY>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_MLSR // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_MLSR|{}OH_WIFI_LINK_WIFI7_MLSR[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_LINK_WIFI7_MLSR>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_MLSR.<get-OH_WIFI_LINK_WIFI7_MLSR>|<get-OH_WIFI_LINK_WIFI7_MLSR>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_SINGLE_LINK // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_SINGLE_LINK|{}OH_WIFI_LINK_WIFI7_SINGLE_LINK[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_LINK_WIFI7_SINGLE_LINK>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_SINGLE_LINK.<get-OH_WIFI_LINK_WIFI7_SINGLE_LINK>|<get-OH_WIFI_LINK_WIFI7_SINGLE_LINK>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_STR // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_STR|{}OH_WIFI_LINK_WIFI7_STR[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_LINK_WIFI7_STR>(): kotlin/Int // platform.ConnectivityKit.Wifi/OH_WIFI_LINK_WIFI7_STR.<get-OH_WIFI_LINK_WIFI7_STR>|<get-OH_WIFI_LINK_WIFI7_STR>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11A // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11A|{}OH_WIFI_STANDARD_11A[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_STANDARD_11A>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11A.<get-OH_WIFI_STANDARD_11A>|<get-OH_WIFI_STANDARD_11A>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AC // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AC|{}OH_WIFI_STANDARD_11AC[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_STANDARD_11AC>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AC.<get-OH_WIFI_STANDARD_11AC>|<get-OH_WIFI_STANDARD_11AC>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AD // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AD|{}OH_WIFI_STANDARD_11AD[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_STANDARD_11AD>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AD.<get-OH_WIFI_STANDARD_11AD>|<get-OH_WIFI_STANDARD_11AD>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AX // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AX|{}OH_WIFI_STANDARD_11AX[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_STANDARD_11AX>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11AX.<get-OH_WIFI_STANDARD_11AX>|<get-OH_WIFI_STANDARD_11AX>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11B // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11B|{}OH_WIFI_STANDARD_11B[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_STANDARD_11B>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11B.<get-OH_WIFI_STANDARD_11B>|<get-OH_WIFI_STANDARD_11B>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11G // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11G|{}OH_WIFI_STANDARD_11G[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_STANDARD_11G>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11G.<get-OH_WIFI_STANDARD_11G>|<get-OH_WIFI_STANDARD_11G>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11N // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11N|{}OH_WIFI_STANDARD_11N[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_STANDARD_11N>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_11N.<get-OH_WIFI_STANDARD_11N>|<get-OH_WIFI_STANDARD_11N>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_UNDEFINED // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_UNDEFINED|{}OH_WIFI_STANDARD_UNDEFINED[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_STANDARD_UNDEFINED>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_STANDARD_UNDEFINED.<get-OH_WIFI_STANDARD_UNDEFINED>|<get-OH_WIFI_STANDARD_UNDEFINED>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_160MHZ // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_160MHZ|{}OH_WIFI_WIDTH_160MHZ[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_WIDTH_160MHZ>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_160MHZ.<get-OH_WIFI_WIDTH_160MHZ>|<get-OH_WIFI_WIDTH_160MHZ>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_20MHZ // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_20MHZ|{}OH_WIFI_WIDTH_20MHZ[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_WIDTH_20MHZ>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_20MHZ.<get-OH_WIFI_WIDTH_20MHZ>|<get-OH_WIFI_WIDTH_20MHZ>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_40MHZ // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_40MHZ|{}OH_WIFI_WIDTH_40MHZ[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_WIDTH_40MHZ>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_40MHZ.<get-OH_WIFI_WIDTH_40MHZ>|<get-OH_WIFI_WIDTH_40MHZ>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_80MHZ // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_80MHZ|{}OH_WIFI_WIDTH_80MHZ[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_WIDTH_80MHZ>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_80MHZ.<get-OH_WIFI_WIDTH_80MHZ>|<get-OH_WIFI_WIDTH_80MHZ>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_80MHZ_PLUS // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_80MHZ_PLUS|{}OH_WIFI_WIDTH_80MHZ_PLUS[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_WIDTH_80MHZ_PLUS>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_80MHZ_PLUS.<get-OH_WIFI_WIDTH_80MHZ_PLUS>|<get-OH_WIFI_WIDTH_80MHZ_PLUS>(){}[100]
+final const val platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_INVALID // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_INVALID|{}OH_WIFI_WIDTH_INVALID[100]
+    final fun platform.ConnectivityKit.Wifi/<get-OH_WIFI_WIDTH_INVALID>(): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_WIFI_WIDTH_INVALID.<get-OH_WIFI_WIDTH_INVALID>|<get-OH_WIFI_WIDTH_INVALID>(){}[100]
+final const val platform.ConnectivityKit.Wifi/WIFI_INVALID_PARAM // platform.ConnectivityKit.Wifi/WIFI_INVALID_PARAM|{}WIFI_INVALID_PARAM[100]
+    final fun platform.ConnectivityKit.Wifi/<get-WIFI_INVALID_PARAM>(): kotlin/UInt // platform.ConnectivityKit.Wifi/WIFI_INVALID_PARAM.<get-WIFI_INVALID_PARAM>|<get-WIFI_INVALID_PARAM>(){}[100]
+final const val platform.ConnectivityKit.Wifi/WIFI_MAC_LEN // platform.ConnectivityKit.Wifi/WIFI_MAC_LEN|{}WIFI_MAC_LEN[100]
+    final fun platform.ConnectivityKit.Wifi/<get-WIFI_MAC_LEN>(): kotlin/Int // platform.ConnectivityKit.Wifi/WIFI_MAC_LEN.<get-WIFI_MAC_LEN>|<get-WIFI_MAC_LEN>(){}[100]
+final const val platform.ConnectivityKit.Wifi/WIFI_MAX_SSID_LEN // platform.ConnectivityKit.Wifi/WIFI_MAX_SSID_LEN|{}WIFI_MAX_SSID_LEN[100]
+    final fun platform.ConnectivityKit.Wifi/<get-WIFI_MAX_SSID_LEN>(): kotlin/Int // platform.ConnectivityKit.Wifi/WIFI_MAX_SSID_LEN.<get-WIFI_MAX_SSID_LEN>|<get-WIFI_MAX_SSID_LEN>(){}[100]
+final const val platform.ConnectivityKit.Wifi/WIFI_NOT_SUPPORTED // platform.ConnectivityKit.Wifi/WIFI_NOT_SUPPORTED|{}WIFI_NOT_SUPPORTED[100]
+    final fun platform.ConnectivityKit.Wifi/<get-WIFI_NOT_SUPPORTED>(): kotlin/UInt // platform.ConnectivityKit.Wifi/WIFI_NOT_SUPPORTED.<get-WIFI_NOT_SUPPORTED>|<get-WIFI_NOT_SUPPORTED>(){}[100]
+final const val platform.ConnectivityKit.Wifi/WIFI_OPERATION_FAILED // platform.ConnectivityKit.Wifi/WIFI_OPERATION_FAILED|{}WIFI_OPERATION_FAILED[100]
+    final fun platform.ConnectivityKit.Wifi/<get-WIFI_OPERATION_FAILED>(): kotlin/UInt // platform.ConnectivityKit.Wifi/WIFI_OPERATION_FAILED.<get-WIFI_OPERATION_FAILED>|<get-WIFI_OPERATION_FAILED>(){}[100]
+final const val platform.ConnectivityKit.Wifi/WIFI_PERMISSION_DENIED // platform.ConnectivityKit.Wifi/WIFI_PERMISSION_DENIED|{}WIFI_PERMISSION_DENIED[100]
+    final fun platform.ConnectivityKit.Wifi/<get-WIFI_PERMISSION_DENIED>(): kotlin/UInt // platform.ConnectivityKit.Wifi/WIFI_PERMISSION_DENIED.<get-WIFI_PERMISSION_DENIED>|<get-WIFI_PERMISSION_DENIED>(){}[100]
+final const val platform.ConnectivityKit.Wifi/WIFI_STA_DISABLED // platform.ConnectivityKit.Wifi/WIFI_STA_DISABLED|{}WIFI_STA_DISABLED[100]
+    final fun platform.ConnectivityKit.Wifi/<get-WIFI_STA_DISABLED>(): kotlin/UInt // platform.ConnectivityKit.Wifi/WIFI_STA_DISABLED.<get-WIFI_STA_DISABLED>|<get-WIFI_STA_DISABLED>(){}[100]
+final const val platform.ConnectivityKit.Wifi/WIFI_SUCCESS // platform.ConnectivityKit.Wifi/WIFI_SUCCESS|{}WIFI_SUCCESS[100]
+    final fun platform.ConnectivityKit.Wifi/<get-WIFI_SUCCESS>(): kotlin/UInt // platform.ConnectivityKit.Wifi/WIFI_SUCCESS.<get-WIFI_SUCCESS>|<get-WIFI_SUCCESS>(){}[100]
+
+final fun platform.ConnectivityKit.Wifi/OH_Wifi_GetDeviceMacAddress(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_Wifi_GetDeviceMacAddress|OH_Wifi_GetDeviceMacAddress(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.ConnectivityKit.Wifi/OH_Wifi_GetLinkedInfo(kotlinx.cinterop/CValuesRef<platform.ConnectivityKit.Wifi/OH_WifiLinkedInfo>?): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_Wifi_GetLinkedInfo|OH_Wifi_GetLinkedInfo(kotlinx.cinterop.CValuesRef<platform.ConnectivityKit.Wifi.OH_WifiLinkedInfo>?){}[100]
+final fun platform.ConnectivityKit.Wifi/OH_Wifi_IsWifiEnabled(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/UInt // platform.ConnectivityKit.Wifi/OH_Wifi_IsWifiEnabled|OH_Wifi_IsWifiEnabled(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]

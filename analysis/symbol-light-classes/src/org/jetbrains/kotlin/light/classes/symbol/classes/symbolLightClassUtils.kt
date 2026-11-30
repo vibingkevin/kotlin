@@ -11,26 +11,22 @@ import com.intellij.psi.*
 import org.jetbrains.kotlin.analysis.api.KaContextParameterApi
 import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.KaSession
-import org.jetbrains.kotlin.analysis.api.annotations.KaAnnotationValue
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaSourceModule
-import org.jetbrains.kotlin.analysis.api.projectStructure.baseContextModuleOrSelf
 import org.jetbrains.kotlin.analysis.api.projectStructure.kaModule
-import org.jetbrains.kotlin.analysis.api.scopes.combinedDeclaredMemberScope
-import org.jetbrains.kotlin.analysis.api.scopes.staticDeclaredMemberScope
-import org.jetbrains.kotlin.analysis.api.session.canBeAnalysed
 import org.jetbrains.kotlin.analysis.api.symbols.*
-import org.jetbrains.kotlin.analysis.api.symbols.markers.KaAnnotatedSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.markers.KaDeclarationContainerSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
-import org.jetbrains.kotlin.analysis.api.types.*
-import org.jetbrains.kotlin.asJava.KotlinAsJavaSupport
+import org.jetbrains.kotlin.analysis.api.types.KaClassErrorType
+import org.jetbrains.kotlin.analysis.api.types.KaClassType
+import org.jetbrains.kotlin.analysis.api.types.KaType
+import org.jetbrains.kotlin.analysis.api.types.KaTypeMappingMode
+import org.jetbrains.kotlin.asJava.KotlinAsJavaSupportBase
 import org.jetbrains.kotlin.asJava.classes.KotlinSuperTypeListBuilder
 import org.jetbrains.kotlin.asJava.classes.KtLightClass
 import org.jetbrains.kotlin.asJava.classes.METHOD_INDEX_BASE
 import org.jetbrains.kotlin.asJava.classes.findEntry
 import org.jetbrains.kotlin.asJava.hasInterfaceDefaultImpls
-import org.jetbrains.kotlin.asJava.mangleInternalName
 import org.jetbrains.kotlin.asJava.toLightClass
 import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.config.JvmDefaultMode
@@ -77,7 +73,7 @@ internal fun createLightClassNoCache(
 }
 
 internal fun KtClassOrObject.contentModificationTrackers(): List<ModificationTracker> {
-    val outOfBlockTracker = KotlinAsJavaSupport.getInstance(project).sourceModificationTracker()
+    val outOfBlockTracker = KotlinAsJavaSupportBase.getInstance(project).outOfBlockModificationTracker(this)
     return if (isLocal) {
         val file = containingKtFile
         listOf(outOfBlockTracker, ModificationTracker { file.modificationStamp })
@@ -125,8 +121,7 @@ private fun lightClassForEnumEntry(ktEnumEntry: KtEnumEntry): KtLightClass? {
  * @param staticsFromCompanion whether this function was called to materialize static members from a companion object
  * inside the containing class
  */
-context(_: KaSession)
-internal fun createMethods(
+internal fun KaSession.createMethods(
     lightClass: SymbolLightClassBase,
     declarations: Sequence<KaCallableSymbol>,
     result: MutableList<PsiMethod>,
@@ -134,12 +129,9 @@ internal fun createMethods(
     suppressStatic: Boolean = false,
     staticsFromCompanion: Boolean = false,
 ) {
-    val [ctorProperties, regularMembers] = declarations.partition {
-        it is KaKotlinPropertySymbol && it.primaryConstructorParameter != null
-    }
+    val [ctorProperties, regularMembers] = declarations.partition { it is KaPropertySymbol && it.isFromPrimaryConstructor }
 
-    context(_: KaSession)
-    fun handleDeclaration(declaration: KaCallableSymbol) {
+    fun KaSession.handleDeclaration(declaration: KaCallableSymbol) {
         when (declaration) {
             is KaNamedFunctionSymbol -> createSimpleMethods(
                 containingClass = lightClass,
@@ -168,11 +160,11 @@ internal fun createMethods(
 
     // Regular members
     regularMembers.forEach {
-        handleDeclaration(it)
+        this@createMethods.handleDeclaration(it)
     }
     // Then, properties from the primary constructor parameters
     ctorProperties.forEach {
-        handleDeclaration(it)
+        this@createMethods.handleDeclaration(it)
     }
 }
 
@@ -192,8 +184,7 @@ internal fun interface LightMethodCreator {
 }
 
 /** @see LightMethodCreator */
-context(_: KaSession)
-internal fun <T : KaFunctionSymbol> createMethodsJvmOverloadsAware(
+internal fun <T : KaFunctionSymbol> KaSession.createMethodsJvmOverloadsAware(
     declaration: T,
     methodIndexBase: Int,
     lightMethodCreator: LightMethodCreator,
@@ -506,7 +497,7 @@ private fun hasBackingField(property: KaPropertySymbol): Boolean {
     )
 
     if (property.origin.cannotHasBackingField() || property.isStatic) return false
-    if (property.isLateInit || property.isDelegated || property.primaryConstructorParameter != null) return true
+    if (property.isLateInit || property.isDelegated || property.isFromPrimaryConstructor) return true
     val hasBackingFieldByPsi: Boolean? = property.psi?.hasBackingField()
     if (hasBackingFieldByPsi == false) {
         return hasBackingFieldByPsi
@@ -533,8 +524,7 @@ private fun PsiElement.hasBackingField(): Boolean {
     return hasInitializer() || getter?.takeIf { it.hasBody() } == null || setter?.takeIf { it.hasBody() } == null && isVar
 }
 
-context(session: KaSession)
-internal fun createInheritanceList(
+internal fun KaSession.createInheritanceList(
     lightClass: SymbolLightClassForClassLike<*>,
     forExtendsList: Boolean,
     superTypes: List<KaType>,
@@ -551,7 +541,7 @@ internal fun createInheritanceList(
 
     fun KaType.needToAddTypeIntoList(): Boolean {
         // Do not add redundant "extends java.lang.Object" anywhere
-        if (this.classId == KaStandardTypeClassIds.ANY) return false
+        if (this.isAnyType) return false
         // Interfaces have only extends lists
         if (lightClass.isInterface) return forExtendsList
 
@@ -615,8 +605,7 @@ internal fun createInheritanceList(
     return listBuilder
 }
 
-context(session: KaSession)
-internal fun createInnerClasses(
+internal fun KaSession.createInnerClasses(
     declarationContainer: KaDeclarationContainerSymbol,
     manager: PsiManager,
     containingClass: SymbolLightClassBase,
@@ -654,12 +643,7 @@ internal fun createInnerClasses(
     return result
 }
 
-context(session: KaSession)
-internal fun checkIsInheritor(
-    classOrObject: KtClassOrObject,
-    superClassOrigin: KtClassOrObject,
-    checkDeep: Boolean,
-): Boolean {
+internal fun KaSession.checkIsInheritor(classOrObject: KtClassOrObject, superClassOrigin: KtClassOrObject, checkDeep: Boolean): Boolean {
     if (classOrObject == superClassOrigin) return false
     if (superClassOrigin is KtEnumEntry) {
         return false // enum entry cannot have inheritors
@@ -700,8 +684,7 @@ internal fun checkIsInheritor(
 internal val KaDeclarationSymbol.hasReifiedParameters: Boolean
     get() = typeParameters.any { it.isReified }
 
-context(session: KaSession)
-internal fun addPropertyBackingFields(
+internal fun KaSession.addPropertyBackingFields(
     lightClass: SymbolLightClassBase,
     result: MutableList<PsiField>,
     containerSymbol: KaDeclarationContainerSymbol,
@@ -717,9 +700,7 @@ internal fun addPropertyBackingFields(
             filter { lightClass.containingClass?.isInterface == true && !it.isJvmField }
         }
 
-    val [ctorProperties, memberProperties] = propertySymbols.partition {
-        it is KaKotlinPropertySymbol && it.primaryConstructorParameter != null
-    }
+    val [ctorProperties, memberProperties] = propertySymbols.partition { it.isFromPrimaryConstructor }
     val containerIsObject = containerSymbol is KaClassSymbol && containerSymbol.classKind.isObject
     fun addPropertyBackingField(propertySymbol: KaPropertySymbol) {
         @OptIn(KaExperimentalApi::class)
@@ -747,56 +728,29 @@ internal fun addPropertyBackingFields(
  * @param valueParameterPickMask a bit mask specifying which value parameters of the callable symbol should be picked during the check
  * @param skipReturnTypeCheck whether to skip the return type of the callable symbol during the check
  */
-context(_: KaSession)
-internal fun hasValueClassInSignature(
+internal fun KaSession.hasValueClassInSignature(
     callableSymbol: KaCallableSymbol,
     skipValueParametersCheck: Boolean = false,
     valueParameterPickMask: BitSet? = null,
     skipReturnTypeCheck: Boolean = false,
-): Boolean = !skipReturnTypeCheck && hasValueClassInReturnType(callableSymbol) || hasValueClassInParameterPosition(
-    callableSymbol = callableSymbol,
-    skipValueParametersCheck = skipValueParametersCheck,
-    valueParameterPickMask = valueParameterPickMask,
-) { typeForValueClass(it) }
-
-/**
- * Whether the name of the [callableSymbol] is mangled because of a value class in a parameter position: a value parameter,
- * an extension receiver, or a context parameter.
- *
- * @param valueParameterPickMask a bit mask specifying which value parameters of the callable symbol should be picked during the check
- */
-context(_: KaSession)
-internal fun hasManglingValueClassInParameterPosition(
-    callableSymbol: KaCallableSymbol,
-    valueParameterPickMask: BitSet? = null,
-): Boolean = hasValueClassInParameterPosition(
-    callableSymbol = callableSymbol,
-    skipValueParametersCheck = false,
-    valueParameterPickMask = valueParameterPickMask,
-) { parameterTypeRequiresMangling(it) }
-
-context(_: KaSession)
-private inline fun hasValueClassInParameterPosition(
-    callableSymbol: KaCallableSymbol,
-    skipValueParametersCheck: Boolean,
-    valueParameterPickMask: BitSet?,
-    predicate: (KaType) -> Boolean,
 ): Boolean {
-    if (callableSymbol.receiverType?.let { predicate(it) } == true) return true
-    if (callableSymbol.contextParameters.any { predicate(it.returnType) }) return true
+    if (!skipReturnTypeCheck && hasValueClassInReturnType(callableSymbol)) {
+        return true
+    }
+
+    if (callableSymbol.receiverType?.let { typeForValueClass(it) } == true) return true
+    if (callableSymbol.contextParameters.any { typeForValueClass(it.returnType) }) return true
     if (!skipValueParametersCheck && callableSymbol is KaFunctionSymbol) {
         return callableSymbol.valueParameters.withIndex().any { [index, valueParameter] ->
-            valueParameterPickMask?.get(index) != false && predicate(valueParameter.returnType)
+            valueParameterPickMask?.get(index) != false && typeForValueClass(valueParameter.returnType)
         }
     }
 
     return false
 }
 
-context(_: KaSession)
-internal fun hasValueClassInReturnType(callableSymbol: KaCallableSymbol): Boolean {
-    // A declaration without real PSI, e.g., a library or a generated one, always has its type at hand
-    val psiDeclaration = callableSymbol.realPsi as? KtCallableDeclaration
+internal fun KaSession.hasValueClassInReturnType(callableSymbol: KaCallableSymbol): Boolean {
+    val psiDeclaration = callableSymbol.psi as? KtCallableDeclaration
     val shouldCheckType = psiDeclaration == null || psiDeclaration.typeReference != null
     // Only explicitly declared types can be checked to avoid contract violations
     return shouldCheckType && typeForValueClass(callableSymbol.returnType)
@@ -804,17 +758,14 @@ internal fun hasValueClassInReturnType(callableSymbol: KaCallableSymbol): Boolea
 
 /**
  * Whether a declaration would have a mangled name due to value classes in its signature
- *
- * @param hasManglingValueClassInParameterType whether there is a value class in a parameter position that mangles the name
- * @see hasManglingValueClassInParameterPosition
  */
 internal fun hasMangledNameDueValueClassesInSignature(
-    hasManglingValueClassInParameterType: Boolean,
+    hasValueClassInParameterType: Boolean,
     hasValueClassInReturnType: Boolean,
     isTopLevel: Boolean,
 ): Boolean = when {
     // Non-return type is a value class -> mangled name
-    hasManglingValueClassInParameterType -> true
+    hasValueClassInParameterType -> true
 
     // No value class in signature at all -> no mangling
     !hasValueClassInReturnType -> false
@@ -823,128 +774,9 @@ internal fun hasMangledNameDueValueClassesInSignature(
     else -> !isTopLevel
 }
 
-/**
- * Applies [JvmName] and `internal` mangling to [defaultName].
- *
- * @param ignoreValueClassMangling whether to compute the name as if value classes did not require mangling
- * @return the computed Java method name, or `null` if value-class mangling is required and
- * [ignoreValueClassMangling] is `false`
- */
-context(_: KaSession)
-internal fun computeJavaMethodName(symbol: KaCallableSymbol, defaultName: String, ignoreValueClassMangling: Boolean): String? {
-    symbol.jvmNameFromAnnotation?.let { return it }
-
-    // 'JvmName' above wins over value class mangling, so the check has to be performed afterwards
-    if (!ignoreValueClassMangling && hasMangledNameDueToValueClasses(symbol)) return null
-
-    // Top-level declarations are placed into a file facade class, and their names are never mangled.
-    // Note: script declarations are members of a script class, so they are affected by mangling
-    if (jvmMethodOwner(symbol) == null) return defaultName
-
-    // Only the current module has a name to mangle with; library declarations already have mangled names
-    val module = symbol.containingModule.baseContextModuleOrSelf as? KaSourceModule ?: return defaultName
-    if (StandardClassIds.Annotations.PublishedApi in symbol.annotations) return defaultName
-    if (symbol.visibility != KaSymbolVisibility.INTERNAL) return defaultName
-
-    return mangleInternalName(defaultName, module.stableModuleName ?: module.name)
-}
-
-private val KaAnnotatedSymbol.jvmNameFromAnnotation: String?
-    get() = stringArgumentFromAnnotation(JvmStandardClassIds.Annotations.JvmName)
-
-private fun KaAnnotatedSymbol.stringArgumentFromAnnotation(classId: ClassId): String? {
-    val annotation = annotations[classId].firstOrNull() ?: return null
-    return (annotation.arguments.firstOrNull()?.expression as? KaAnnotationValue.ConstantValue)?.value?.value as? String
-}
-
-/**
- * Whether the JVM name of [symbol] is mangled because of value classes.
- *
- * The suffix is either a hash of the signature, as in `classFunInParameter-5lyY9Q4`, or `impl` for a member of a value class,
- * as in `funWithoutParameters-impl`. Both are computed by `org.jetbrains.kotlin.backend.jvm.InlineClassAbi`.
- *
- * Unlike [hasMangledNameDueValueClassesInSignature], the entire decision is made from [symbol] alone, so there is no way
- * to narrow the checked value parameters down.
- */
-context(_: KaSession)
-private fun hasMangledNameDueToValueClasses(symbol: KaCallableSymbol): Boolean {
-    // On the JVM, an accessor has the receiver, the context parameters, and the type of its property, while the symbol
-    // itself only has the receiver
-    val declaration = (symbol as? KaPropertyAccessorSymbol)?.containingDeclaration as? KaCallableSymbol ?: symbol
-    val hasValueClassInReturnType = hasValueClassInReturnType(declaration)
-    val isSetter = symbol is KaPropertySetterSymbol
-
-    val owner = jvmMethodOwner(symbol)
-    val isMangledBySignature = hasMangledNameDueValueClassesInSignature(
-        hasManglingValueClassInParameterType = hasManglingValueClassInParameterPosition(declaration) ||
-                // The type of a property is the parameter type of its setter
-                isSetter && hasValueClassInReturnType && parameterTypeRequiresMangling(declaration.returnType),
-        // A setter has a 'Unit' return type
-        hasValueClassInReturnType = !isSetter && hasValueClassInReturnType,
-        // Note: script declarations are members of a script class, so they are affected by mangling
-        isTopLevel = owner == null,
-    )
-
-    return isMangledBySignature || isNonMaterializedValueClassMember(symbol, owner)
-}
-
-/**
- * The declaration that owns the JVM method for [symbol], or `null` if the method is placed into a file facade class.
- *
- * For a property accessor, the owner of the property is used, as an accessor is never owned by its property on the JVM.
- */
-context(_: KaSession)
-private fun jvmMethodOwner(symbol: KaCallableSymbol): KaDeclarationSymbol? {
-    val containingDeclaration = symbol.containingDeclaration
-    return if (containingDeclaration is KaPropertySymbol) containingDeclaration.containingDeclaration else containingDeclaration
-}
-
-/**
- * Whether [symbol] is a member of a value class that is replaced with a static `-impl` method instead of being materialized as is.
- */
-context(_: KaSession)
-private fun isNonMaterializedValueClassMember(symbol: KaCallableSymbol, owner: KaDeclarationSymbol?): Boolean {
-    if (owner !is KaNamedClassSymbol || !owner.isInline) return false
-
-    // A member that implements a supertype member keeps an unmangled bridge method
-    val isOverride = when (symbol) {
-        is KaNamedFunctionSymbol -> symbol.isOverride
-        is KaPropertyAccessorSymbol -> (symbol.containingDeclaration as? KaPropertySymbol)?.isOverride == true
-        else -> false
-    }
-
-    if (isOverride) return false
-
-    // The underlying property is materialized as a field, so its getter is not replaced
-    val property = (symbol as? KaPropertyAccessorSymbol)?.containingDeclaration
-    return property !is KaKotlinPropertySymbol || property.primaryConstructorParameter == null
-}
-
-/**
- * The value class behind [type] after erasure, or `null` if [type] is not represented by a value class.
- */
-context(_: KaSession)
-private fun valueClassSymbol(type: KaType): KaNamedClassSymbol? {
-    // A value class is final, so it can only be an upper bound of a type parameter as is
-    val candidates = if (type is KaTypeParameterType) type.symbol.upperBounds else listOf(type)
-    return candidates.firstNotNullOfOrNull { candidate ->
-        (candidate.expandedSymbol as? KaNamedClassSymbol)?.takeIf { it.isInline }
-    }
-}
-
-context(_: KaSession)
-internal fun typeForValueClass(type: KaType): Boolean = valueClassSymbol(type) != null
-
-/**
- * Whether the [type] in a parameter position mangles the name of a declaration.
- *
- * Unlike a return type, such a position doesn't mangle a name because of `kotlin.Result`, as the JVM backend excludes it there.
- * The same check is performed by `org.jetbrains.kotlin.backend.jvm.getRequiresMangling`.
- */
-context(_: KaSession)
-internal fun parameterTypeRequiresMangling(type: KaType): Boolean {
-    val symbol = valueClassSymbol(type) ?: return false
-    return symbol.classId != StandardClassIds.Result
+internal fun KaSession.typeForValueClass(type: KaType): Boolean {
+    val symbol = type.expandedSymbol as? KaNamedClassSymbol ?: return false
+    return symbol.isInline
 }
 
 internal inline fun <reified T : KaClassSymbol> KtClassOrObject.createSymbolPointer(
@@ -961,5 +793,5 @@ internal inline fun <reified T : KaClassSymbol> KtClassOrObject.createSymbolPoin
     symbol.createPointer() as KaSymbolPointer<T>
 }
 
-internal inline val SymbolLightClassBase.isKotlinValueClass: Boolean
-    get() = this is SymbolLightClassForClassOrObject && isKotlinValueClass
+internal inline val SymbolLightClassBase.isValueClass: Boolean
+    get() = this is SymbolLightClassForClassOrObject && isValueClass

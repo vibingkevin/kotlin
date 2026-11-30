@@ -39,7 +39,7 @@ import org.jetbrains.kotlin.utils.addToStdlib.assignFrom
 import org.jetbrains.kotlin.utils.memoryOptimizedMap
 
 interface VisibilityPolicy {
-    fun forClass(declaration: IrClass, inPublicInlineScope: Boolean): DescriptorVisibility = DescriptorVisibilities.PRIVATE
+    fun forClass(declaration: IrClass, inInlineFunctionScope: Boolean): DescriptorVisibility = DescriptorVisibilities.PRIVATE
     fun forConstructor(declaration: IrConstructor, inInlineFunctionScope: Boolean): DescriptorVisibility = DescriptorVisibilities.PRIVATE
     fun forCapturedField(value: IrValueSymbol): DescriptorVisibility = DescriptorVisibilities.PRIVATE
     fun forSimpleFunction(declaration: IrSimpleFunction): DescriptorVisibility = DescriptorVisibilities.PRIVATE
@@ -230,7 +230,7 @@ open class LocalDeclarationsLowering(
 
     private inner class LocalClassContext(
         val declaration: IrClass,
-        val inPublicInlineScope: Boolean,
+        val inInlineFunctionScope: Boolean,
         val constructorContext: LocalContext?,
         override val sourceFileWhenInlined: IrFileEntry?,
     ) : LocalContext() {
@@ -746,7 +746,7 @@ open class LocalDeclarationsLowering(
 
             localClasses.values.forEach {
                 it.declaration.isOriginallyLocalDeclaration = true
-                it.declaration.visibility = visibilityPolicy.forClass(it.declaration, it.inPublicInlineScope)
+                it.declaration.visibility = visibilityPolicy.forClass(it.declaration, it.inInlineFunctionScope)
                 it.closure.capturedValues.associateTo(it.capturedValueToField) { capturedValue ->
                     capturedValue.owner to PotentiallyUnusedField()
                 }
@@ -760,23 +760,6 @@ open class LocalDeclarationsLowering(
 
             localClassConstructors.values.forEach {
                 createTransformedConstructorDeclaration(it)
-            }
-
-            // Transformed local functions replace their originals in the IR tree during `rewriteDeclarations()`,
-            // so parents captured from the original declarations must be remapped to the transformed ones.
-            // Otherwise declarations nested inside a transformed function keep dangling references to the replaced
-            // original until `LocalDeclarationPopupLowering` moves them to their final container.
-            patchParents()
-        }
-
-        private fun patchParents() {
-            localFunctions.values.forEach {
-                val newDeclaration = it.transformedDeclaration
-                (newDeclaration.parent as? IrFunction)?.transformed?.let { newParent -> newDeclaration.parent = newParent }
-            }
-            localClasses.values.forEach {
-                val declaration = it.declaration
-                (declaration.parent as? IrFunction)?.transformed?.let { newParent -> declaration.parent = newParent }
             }
         }
 
@@ -1113,7 +1096,6 @@ open class LocalDeclarationsLowering(
         private fun collectLocalDeclarations() {
             class Data(
                 val isInInlineFunction: Boolean,
-                val isInPublicInlineScope: Boolean,
                 val sourceFileWhenInlined: IrFileEntry? = null,
             )
 
@@ -1128,7 +1110,6 @@ open class LocalDeclarationsLowering(
                         inlinedBlock,
                         Data(
                             isInInlineFunction = inlinedBlock.isFunctionInlining(),
-                            isInPublicInlineScope = inlinedBlock.inlinedFunctionSymbol?.owner?.isInPublicInlineScope ?: false,
                             sourceFileWhenInlined = inlinedBlock.inlinedFunctionFileEntry
                         )
                     )
@@ -1163,7 +1144,7 @@ open class LocalDeclarationsLowering(
                         localFunctions[declaration] = LocalFunctionContext(declaration, data.sourceFileWhenInlined)
                     }
 
-                    val newData = Data(declaration.isInline, declaration.isInPublicInlineScope, data.sourceFileWhenInlined)
+                    val newData = Data(declaration.isInline, data.sourceFileWhenInlined)
                     super.visitSimpleFunction(declaration, newData)
                 }
 
@@ -1195,16 +1176,13 @@ open class LocalDeclarationsLowering(
                         .singleOrNull()
 
                     localClasses[declaration] =
-                        LocalClassContext(declaration, data.inPublicInlineScope, constructorContext, data.sourceFileWhenInlined)
+                        LocalClassContext(declaration, data.inInlineFunctionScope, constructorContext, data.sourceFileWhenInlined)
                 }
 
                 private val Data.inInlineFunctionScope: Boolean
                     get() = isInInlineFunction ||
                             generateSequence(container) { it.parent as? IrDeclaration }.any { it is IrFunction && it.isInline }
-
-                private val Data.inPublicInlineScope: Boolean
-                    get() = isInPublicInlineScope || container.isInPublicInlineScope
-            }, Data(false, false, null))
+            }, Data( false, null))
         }
     }
 

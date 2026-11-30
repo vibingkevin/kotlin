@@ -7,8 +7,7 @@ KtPackageDirective(0,11): 'package one'
 KtNameReferenceExpression(8,11): 'one'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one
     ]
@@ -29,25 +28,25 @@ KtDeclarationModifierList(36,41): '@Anno'
   null
 
 KtAnnotationEntry(36,41): '@Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): one.Anno
     ]
 
 KtConstructorCalleeExpression(37,41): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): one.Anno
     ]
 
 KtTypeReference(37,41): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/Anno
     ]
 
 KtUserType(37,41): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/Anno
     ]
@@ -55,8 +54,7 @@ KtUserType(37,41): 'Anno'
 KtNameReferenceExpression(37,41): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/Anno
     ]

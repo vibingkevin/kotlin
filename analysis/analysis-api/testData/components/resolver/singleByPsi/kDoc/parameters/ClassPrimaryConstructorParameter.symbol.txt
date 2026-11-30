@@ -1,5 +1,5 @@
 KDocName(8,10): 'aa'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       aa: kotlin.Int
     ]

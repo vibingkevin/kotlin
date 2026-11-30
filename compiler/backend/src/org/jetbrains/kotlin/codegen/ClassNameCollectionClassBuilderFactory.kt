@@ -16,17 +16,17 @@
 
 package org.jetbrains.kotlin.codegen
 
-import org.jetbrains.kotlin.ir.declarations.IrClass
+import org.jetbrains.kotlin.resolve.jvm.diagnostics.JvmDeclarationOrigin
 
 abstract class ClassNameCollectionClassBuilderFactory(delegate: ClassBuilderFactory) : DelegatingClassBuilderFactory(delegate) {
-    protected abstract fun handleClashingNames(internalName: String, origin: IrClass?)
+    protected abstract fun handleClashingNames(internalName: String, origin: JvmDeclarationOrigin)
 
-    override fun newClassBuilder(origin: IrClass?): DelegatingClassBuilder {
+    override fun newClassBuilder(origin: JvmDeclarationOrigin): DelegatingClassBuilder {
         return ClassNameCollectionClassBuilder(origin, delegate.newClassBuilder(origin))
     }
 
     private inner class ClassNameCollectionClassBuilder(
-        private val classCreatedFor: IrClass?,
+        private val classCreatedFor: JvmDeclarationOrigin,
         private val delegate: ClassBuilder,
     ) : DelegatingClassBuilder() {
         override fun getDelegate() = delegate

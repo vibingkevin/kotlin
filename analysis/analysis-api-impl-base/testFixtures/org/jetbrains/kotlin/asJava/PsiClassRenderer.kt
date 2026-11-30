@@ -50,7 +50,6 @@ class PsiClassRenderer private constructor(
             psiClass.isAnnotationType -> "@interface"
             psiClass.isInterface -> "interface"
             psiClass.isEnum -> "enum"
-            psiClass.isValueClass -> "value class"
             else -> "class"
         }
 
@@ -214,7 +213,6 @@ class PsiClassRenderer private constructor(
     private fun PsiMethod.renderMethod() =
         renderModifiers() +
                 (if (isVarArgs) "/* vararg */ " else "") +
-                (if (isDefaultConstructor) "/* default ctor */ " else "") +
                 typeParameters.renderTypeParams() +
                 (returnType?.renderType() ?: "") + " " +
                 name +
@@ -306,7 +304,7 @@ class PsiClassRenderer private constructor(
 
         val renderedAttributesString = renderedAttributes.joinToString()
         if (qualifiedName == null && renderedAttributesString.isEmpty()) {
-            return "@EMPTY_FQN"
+            return ""
         }
         return "@$qualifiedName(${renderedAttributes.joinToString()})"
     }

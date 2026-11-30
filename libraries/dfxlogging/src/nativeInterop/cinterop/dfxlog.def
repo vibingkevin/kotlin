@@ -1,0 +1,6 @@
+# DFX log bridge cinterop definition.
+# Binds the runtime's existing C exports (debug_agent.bc / noop_debugAgent.bc).
+# The header mirrors kotlin-native/runtime/src/dfx/debug_agent/cpp/export/kotlin_debug_agent.h.
+package = dfxlog
+headers = dfxlog.h
+headerFilter = dfxlog.h

@@ -33,7 +33,7 @@ class MapBuilderTest {
             }
         }
 
-        val _ = buildMap {
+        buildMap {
             repeat(builderSize) { put(-it, "value") }
 
             assertFails { putAll(giantMap) }

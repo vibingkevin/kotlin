@@ -1,4 +1,4 @@
-// STDLIB_JDK8
+// WITH_STDLIB
 // FULL_JDK
 // LIBRARY_PLATFORMS: JVM
 package test

@@ -5,20 +5,18 @@
 
 package kotlin.script.experimental.test
 
+import junit.framework.TestCase
 import org.apache.maven.settings.Mirror
 import org.apache.maven.settings.Server
 import org.apache.maven.settings.Settings
 import org.eclipse.aether.repository.RemoteRepository
 import org.eclipse.aether.util.repository.AuthenticationBuilder
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
 import kotlin.script.experimental.dependencies.maven.impl.AetherResolveSession
 
-class AetherResolveSessionTest {
+class AetherResolveSessionTest : TestCase() {
 
     private fun sessionFrom(settings: Settings) = AetherResolveSession(settingsFactory = { settings })
 
-    @Test
     fun testWorksWithEmptySettings() {
         val aether = sessionFrom(Settings())
 
@@ -30,7 +28,6 @@ class AetherResolveSessionTest {
         assertEquals("http://example.org", result.url)
     }
 
-    @Test
     fun testMirror() {
         val aether = sessionFrom(Settings().apply {
             mirrors = listOf(Mirror().apply {
@@ -48,7 +45,6 @@ class AetherResolveSessionTest {
         assertEquals("http://myMirror.org", result.url)
     }
 
-    @Test
     fun testAuthenticateBasedOnId() {
         val aether = sessionFrom(Settings().apply {
             servers = listOf(Server().apply {
@@ -72,7 +68,6 @@ class AetherResolveSessionTest {
         )
     }
 
-    @Test
     fun testAuthenticateBasedOnIdWithMirror() {
         val aether = sessionFrom(Settings().apply {
             servers = listOf(
@@ -110,7 +105,6 @@ class AetherResolveSessionTest {
         )
     }
 
-    @Test
     fun testDoNotOverwriteCredentials() {
         val aether = sessionFrom(Settings().apply {
             servers = listOf(Server().apply {

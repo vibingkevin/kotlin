@@ -1,5 +1,5 @@
 KtSuperTypeCallEntry(93,106): 'Foo<String>()'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       <constructor>(x: T): Foo<T>
     ]

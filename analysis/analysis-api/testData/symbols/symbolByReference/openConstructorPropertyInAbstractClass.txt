@@ -1,8 +1,6 @@
 KaKotlinPropertySymbol:
-  anchorPsi: KtParameter
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: KtParameter
     annotations: []
     callableId: null
     contextParameters: []
@@ -20,14 +18,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(/Check.prop)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -42,7 +37,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtParameter
     annotations: []
     callableId: null
     contextParameters: []
@@ -59,14 +53,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: OPEN
     origin: SOURCE
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -77,7 +68,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: Check
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getProp
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -90,6 +80,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: true
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -98,53 +89,12 @@ KaKotlinPropertySymbol:
   modality: OPEN
   name: prop
   origin: SOURCE
-  primaryConstructorParameter: KaValueParameterSymbol:
-    anchorPsi: KtParameter
-    annotations: []
-    callableId: null
-    contextParameters: []
-    contextReceivers: []
-    hasDeclaredDefaultValue: false
-    hasDefaultValue: false
-    isActual: false
-    isCompanion: false
-    isCrossinline: false
-    isDelegated: false
-    isExpect: false
-    isExtension: false
-    isExternal: false
-    isImplicitLambdaParameter: false
-    isNoinline: false
-    isVal: true
-    isVararg: false
-    location: LOCAL
-    modality: FINAL
-    name: prop
-    origin: SOURCE
-    primaryConstructorProperty: KaKotlinPropertySymbol(/Check.prop)
-    psi: KtParameter
-    realPsi: KtParameter
-    receiverParameter: null
-    returnType: KaUsualClassType:
-      annotations: []
-      typeArguments: []
-      type: kotlin/Int
-    typeParameters: []
-    visibility: PUBLIC
-    getContainingFileSymbol: KaFileSymbol(openConstructorPropertyInAbstractClass.kt)
-    getContainingJvmClassName: Check
-    getContainingModule: KaSourceModule "Sources of main"
-    deprecation: null
-    importableFqName: null
-  psi: KtParameter
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
   setter: KaPropertySetterSymbol:
-    anchorPsi: KtParameter
     annotations: []
     callableId: null
     contextParameters: []
@@ -162,11 +112,11 @@ KaKotlinPropertySymbol:
     modality: OPEN
     origin: SOURCE
     parameter: KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -184,36 +134,29 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(openConstructorPropertyInAbstractClass.kt)
       getContainingJvmClassName: null
       getContainingModule: KaSourceModule "Sources of main"
       deprecation: null
       importableFqName: null
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: KtParameter
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -231,15 +174,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: SOURCE
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/Int
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: KaFileSymbol(openConstructorPropertyInAbstractClass.kt)
         getContainingJvmClassName: null
@@ -256,7 +195,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: Check
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: setProp
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -268,5 +206,7 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: Check
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getProp
+  javaSetterName: setProp
   isInline: false
   importableFqName: null

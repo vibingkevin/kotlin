@@ -12,10 +12,9 @@ import org.jetbrains.kotlin.backend.konan.serialization.CacheDeserializationStra
 import org.jetbrains.kotlin.backend.konan.serialization.CachedEagerInitializedFiles
 import org.jetbrains.kotlin.ir.IrBasedFunctionFactory.Companion.isFunctionInterfaceFile
 import org.jetbrains.kotlin.ir.declarations.*
-import org.jetbrains.kotlin.ir.declarations.path
-import org.jetbrains.kotlin.ir.util.file
 import org.jetbrains.kotlin.ir.util.getPackageFragment
 import org.jetbrains.kotlin.konan.library.isExplicitlySpecifiedByUserInCLIArgument
+import org.jetbrains.kotlin.library.isNativeStdlib
 import org.jetbrains.kotlin.library.KotlinLibrary
 import org.jetbrains.kotlin.library.metadata.CurrentKlibModuleOrigin
 import org.jetbrains.kotlin.library.metadata.DeserializedKlibModuleOrigin
@@ -60,6 +59,8 @@ interface DependenciesTracker {
     val allNativeDependencies: List<KotlinLibrary>
     val bitcodeToLink: List<KotlinLibrary>
 
+    fun saveCacheSymbolDependencies(path: java.nio.file.Path, fileId: String) {}
+
     fun collectResult(): DependenciesTrackingResult
 }
 
@@ -75,15 +76,10 @@ private sealed class FileOrigin {
     class CertainFile(val library: KotlinLibrary, val fqName: String, val filePath: String) : FileOrigin()
 }
 
-// TODO(KT-61096): The "dependencies tracker" is created lately in the 2nd phase pipeline. We have an assumption that it may implicitly
-//  rely on the RTO of klibs stored in `NativeSecondStageCompilationConfig.resolvedLibraries`. In order to make the transition to
-//  KlibLoader safe we need make the dependency on RTO to be explicit, and make it with no additional cost.
-//  This can be achieved if we would keep the list of `IrModuleFragment`s in RTO after the IR linkage stage, and extract the knowledge
-//  about the RTO from `IrModuleFragment` not `KotlinLibrary`s.
 internal class DependenciesTrackerImpl(
         private val llvmModuleSpecification: LlvmModuleSpecification,
         private val config: NativeSecondStageCompilationConfig,
-        private val context: NativeBackendContext,
+        private val context: Context,
 ) : DependenciesTracker {
     private data class LibraryFile(val library: KotlinLibrary, val fqName: String, val filePath: String)
 
@@ -108,6 +104,32 @@ internal class DependenciesTrackerImpl(
     private val stdlibKFunctionImpl by lazy { findStdlibFile(KonanFqNames.internalPackageName, "KFunctionImpl.kt") }
 
     private var sealed = false
+    private val symbolDependencies = mutableMapOf<CacheSymbolDependencies.FileKey, MutableMap<String, String>?>()
+
+    private fun recordSymbols(origin: FileOrigin, weak: Boolean, declaration: IrDeclaration?) {
+        if (!config.recordCacheSymbols || origin !is FileOrigin.CertainFile) return
+        if (origin.library in config.cacheDistributionLibraries) return
+        // External monolithic dependencies use library-level invalidation; do not parse their symbol contracts.
+        if (config.cachedLibraries.getLibraryCache(origin.library, allowIncomplete = true) is CachedLibraries.Cache.Monolithic) return
+        val key = CacheSymbolDependencies.FileKey(origin.library.uniqueName, CacheSupport.cacheFileId(origin.fqName, origin.filePath))
+        // Weak edges, inline functions, members, and any other undescribed use share the null contract path.
+        val signature = if (!weak && !config.inlineForPerformance && declaration is IrSimpleFunction && !declaration.isInline)
+            CacheSymbolDependencies.signatureKey(declaration.symbol.signature) else null
+        val contract = signature?.let { config.cacheSymbolContracts.get(origin.library, key.file, it) }
+        if (contract == null) {
+            symbolDependencies[key] = null
+        } else if (!symbolDependencies.containsKey(key) || symbolDependencies[key] != null) {
+            symbolDependencies.getOrPut(key) { mutableMapOf() }!![signature] = contract
+        }
+    }
+
+    override fun saveCacheSymbolDependencies(path: java.nio.file.Path, fileId: String) {
+        val dependencies = immediateBitcodeDependencies
+        val symbols = CacheSymbolDependencies.reconcile(dependencies, symbolDependencies)
+        CacheSymbolDependencies.write(
+                path, CacheSymbolDependencies.Snapshot(symbols,
+                        config.cacheSymbolContracts.fingerprint(config.libraryToCache!!.klib, fileId)))
+    }
 
     override fun add(library: KotlinLibrary, onlyBitcode: Boolean) {
         add(FileOrigin.EntireModule(library), weak = false, onlyBitcode)
@@ -118,13 +140,19 @@ internal class DependenciesTrackerImpl(
         is FunctionOrigin.OwnedBy -> add(functionOrigin.declaration, functionOrigin.weak, onlyBitcode)
     }
 
-    override fun add(irFile: IrFile, weak: Boolean, onlyBitcode: Boolean): Unit =
-            add(computeFileOrigin(irFile) { irFile.path }, weak, onlyBitcode)
+    override fun add(irFile: IrFile, weak: Boolean, onlyBitcode: Boolean) {
+        val origin = computeFileOrigin(irFile) { irFile.path }
+        recordSymbols(origin, weak, null)
+        add(origin, weak, onlyBitcode)
+    }
 
-    override fun add(declaration: IrDeclaration, weak: Boolean, onlyBitcode: Boolean): Unit =
-            add(computeFileOrigin(declaration.getPackageFragment()) {
-                declaration.file.path
-            }, weak, onlyBitcode)
+    override fun add(declaration: IrDeclaration, weak: Boolean, onlyBitcode: Boolean) {
+        val origin = computeFileOrigin(declaration.getPackageFragment()) {
+            context.externalDeclarationFileNameProvider.getExternalDeclarationFileName(declaration)
+        }
+        recordSymbols(origin, weak, declaration)
+        add(origin, weak, onlyBitcode)
+    }
 
     override fun addNativeRuntime(onlyBitcode: Boolean) =
             add(FileOrigin.StdlibRuntime, weak = false, onlyBitcode)
@@ -178,12 +206,10 @@ internal class DependenciesTrackerImpl(
                     usedWeakBitcodeOfFile.map { UsedLibraryFile(it, weak = true) }
 
     private val topSortedLibraries by lazy {
-        // Note: In general, it's unclear, whether the order of libraries is important or not.
         context.config.resolvedLibraries.getFullList()
     }
 
     private inner class CachedBitcodeDependenciesComputer {
-        // Note: The order of libraries is not important.
         private val allLibraries = topSortedLibraries.associateBy { it.uniqueName }
         private val usedBitcode = usedBitcode().groupBy { it.file.library }
 
@@ -193,9 +219,8 @@ internal class DependenciesTrackerImpl(
         val allDependencies: List<DependenciesTracker.ResolvedDependency>
 
         init {
-            // Note: Unclear, whether the order of libraries is important or not.
             val immediateBitcodeDependencies = topSortedLibraries
-                    .filter { it.isExplicitlySpecifiedByUserInCLIArgument || bitcodeIsUsed(it) }
+                    .filter { (it.isExplicitlySpecifiedByUserInCLIArgument && !context.config.purgeUserLibs) || bitcodeIsUsed(it) }
             for (library in immediateBitcodeDependencies) {
                 if (library == context.config.libraryToCache?.klib) continue
                 val cache = context.config.cachedLibraries.getLibraryCache(library)
@@ -221,7 +246,7 @@ internal class DependenciesTrackerImpl(
                         }
                     }
 
-                    if (filesUsed.isEmpty() || library in config.loadedKlibs.included) {
+                    if (filesUsed.isEmpty() || library in config.includedLibraries) {
                         // This is the case when we depend on the whole module rather than on a number of files.
                         moduleDependencies.add(library)
                         addAllDependencies(cache)
@@ -293,8 +318,6 @@ internal class DependenciesTrackerImpl(
             val bitcodeFileDependencies = mutableListOf<DependenciesTracker.ResolvedDependency>()
             val libraryToCache = config.cacheSupport.libraryToCache
             val strategy = libraryToCache?.strategy as? CacheDeserializationStrategy.SingleFile
-
-            // Note: Unclear, whether the order of libraries is important or not.
             topSortedLibraries.forEach { library ->
                 val filesUsed = usedBitcode[library]
                 if (filesUsed == null && bitcodeIsUsed(library) && library != libraryToCache?.klib /* Skip loops */) {
@@ -326,18 +349,15 @@ internal class DependenciesTrackerImpl(
             // This list is used in particular to build the libraries' initializers chain.
             // The initializers must be called in the topological order, so make sure that the
             // libraries list being returned is also toposorted.
-            // Note: Unclear, whether the order of libraries is important or not.
             topSortedLibraries.mapNotNull { allBitcodeDependencies[it] }
         }
 
-        // Note: Unclear, whether the order of libraries is important or not.
-        val nativeDependenciesToLink = topSortedLibraries.filter { it.isExplicitlySpecifiedByUserInCLIArgument || it in usedNativeDependencies }
+        val nativeDependenciesToLink = topSortedLibraries.filter { (it.isExplicitlySpecifiedByUserInCLIArgument && !context.config.purgeUserLibs) || it in usedNativeDependencies }
 
         val allNativeDependencies = (nativeDependenciesToLink +
                 allCachedBitcodeDependencies.map { it.library } // Native dependencies are per library
                 ).distinct()
 
-        // Note: Unclear, whether the order of libraries is important or not.
         val bitcodeToLink = topSortedLibraries.filter { shouldContainBitcode(it) }
 
         private fun shouldContainBitcode(library: KotlinLibrary): Boolean {
@@ -350,7 +370,7 @@ internal class DependenciesTrackerImpl(
             }
 
             // Apply some DCE:
-            return library.isExplicitlySpecifiedByUserInCLIArgument || bitcodeIsUsed(library)
+            return (library.isExplicitlySpecifiedByUserInCLIArgument && !context.config.purgeUserLibs) || bitcodeIsUsed(library)
         }
     }
 
@@ -461,7 +481,7 @@ data class DependenciesTrackingResult(
             val allNativeLibs = DependenciesSerializer.deserialize(path, dependencies.subList(allNativeDepsIndex + 1, allCachedBitcodeDepsIndex)).map { it.libName }
             val allCachedBitcodeDeps = DependenciesSerializer.deserialize(path, dependencies.subList(allCachedBitcodeDepsIndex + 1, dependencies.size))
 
-            val topSortedLibraries = config.resolvedLibraries.getFullList() // Note: Unclear, whether the order of libraries is important or not.
+            val topSortedLibraries = config.resolvedLibraries.getFullList()
             val nativeDependenciesToLink = topSortedLibraries.mapNotNull { if (it.uniqueName in nativeLibsToLink) it else null }
             val allNativeDependencies = topSortedLibraries.mapNotNull { if (it.uniqueName in allNativeLibs) it else null }
             val allCachedBitcodeDependencies = allCachedBitcodeDeps.map { unresolvedDep ->

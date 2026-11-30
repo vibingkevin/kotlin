@@ -1,6 +1,6 @@
 function topLevel$ref() {
   return constructCallableReference(function () {
     topLevel();
-    return Unit$instance;
+    return Unit_instance;
   }, 0, 0, 0, 'topLevel');
 }

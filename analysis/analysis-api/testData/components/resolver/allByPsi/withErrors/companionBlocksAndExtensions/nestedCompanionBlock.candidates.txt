@@ -1,67 +1,67 @@
 KtFile: 'nestedCompanionBlock.kt'
   NO_CANDIDATES
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   NO_CANDIDATES
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   NO_CANDIDATES
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   NO_CANDIDATES
 
-KtClass(65,179): 'class C {'
+KtClass(57,171): 'class C {'
   NO_CANDIDATES
 
-KtClassBody(73,179): '{'
+KtClassBody(65,171): '{'
   NO_CANDIDATES
 
-KtCompanionBlock(79,177): 'companion {'
+KtCompanionBlock(71,169): 'companion {'
   NO_CANDIDATES
 
-KtDeclarationModifierList(79,88): 'companion'
+KtDeclarationModifierList(71,80): 'companion'
   NO_CANDIDATES
 
-KtClassBody(89,177): '{'
+KtClassBody(81,169): '{'
   NO_CANDIDATES
 
-KtCompanionBlock(99,147): 'companion {'
+KtCompanionBlock(91,139): 'companion {'
   NO_CANDIDATES
 
-KtDeclarationModifierList(99,108): 'companion'
+KtDeclarationModifierList(91,100): 'companion'
   NO_CANDIDATES
 
-KtClassBody(109,147): '{'
+KtClassBody(101,139): '{'
   NO_CANDIDATES
 
-KtNamedFunction(123,137): 'fun inner() {}'
+KtNamedFunction(115,129): 'fun inner() {}'
   NO_CANDIDATES
 
-KtParameterList(132,134): '()'
+KtParameterList(124,126): '()'
   NO_CANDIDATES
 
-KtBlockExpression(135,137): '{}'
+KtBlockExpression(127,129): '{}'
   NO_CANDIDATES
 
-KtNamedFunction(157,171): 'fun outer() {}'
+KtNamedFunction(149,163): 'fun outer() {}'
   NO_CANDIDATES
 
-KtParameterList(166,168): '()'
+KtParameterList(158,160): '()'
   NO_CANDIDATES
 
-KtBlockExpression(169,171): '{}'
+KtBlockExpression(161,163): '{}'
   NO_CANDIDATES
 
-KtNamedFunction(181,210): 'fun usage() {'
+KtNamedFunction(173,202): 'fun usage() {'
   NO_CANDIDATES
 
-KtParameterList(190,192): '()'
+KtParameterList(182,184): '()'
   NO_CANDIDATES
 
-KtBlockExpression(193,210): '{'
+KtBlockExpression(185,202): '{'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(199,208): 'C.outer()'
+KtDotQualifiedExpression(191,200): 'C.outer()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -82,7 +82,7 @@ KtDotQualifiedExpression(199,208): 'C.outer()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(199,200): 'C'
+KtNameReferenceExpression(191,192): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -101,7 +101,7 @@ KtNameReferenceExpression(199,200): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(201,208): 'outer()'
+KtCallExpression(193,200): 'outer()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -122,7 +122,7 @@ KtCallExpression(201,208): 'outer()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(201,206): 'outer'
+KtNameReferenceExpression(193,198): 'outer'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -143,5 +143,5 @@ KtNameReferenceExpression(201,206): 'outer'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(206,208): '()'
+KtValueArgumentList(198,200): '()'
   NO_CANDIDATES

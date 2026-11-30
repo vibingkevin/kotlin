@@ -13,7 +13,7 @@
 
 #include "concurrent/ScopedThread.hpp"
 #include "TestSupport.hpp"
-#include "mm/ThreadState.hpp"
+#include "ThreadState.hpp"
 
 using namespace kotlin;
 

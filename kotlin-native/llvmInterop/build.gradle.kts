@@ -3,17 +3,19 @@ import org.jetbrains.kotlin.tools.lib
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("native-interop-plugin")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
     implementation(kotlinStdlib()) // `kotlinStdlib()` is not available in kotlin-native/build-tools project
     cppImplementation(project(":kotlin-native:llvmDebugInfoC"))
-    cppLink(project(":kotlin-native:llvmDebugInfoC"))
+    cppLink(project(path = ":kotlin-native:llvmDebugInfoC", configuration = "cppLinkElements"))
     cppImplementation(project(":kotlin-native:libllvmext"))
-    cppLink(project(":kotlin-native:libllvmext"))
+    cppLink(project(path = ":kotlin-native:libllvmext", configuration = "cppLinkElements"))
     testRuntimeOnly(libs.junit.jupiter.engine)
     testRuntimeOnly(libs.junit.platform.launcher)
 }
@@ -80,5 +82,5 @@ nativeInteropPlugin {
 }
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 }

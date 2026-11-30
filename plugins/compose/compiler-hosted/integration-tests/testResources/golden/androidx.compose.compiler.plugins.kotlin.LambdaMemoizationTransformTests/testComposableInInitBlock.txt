@@ -33,9 +33,7 @@ class ComposeScreenSaverView {
         value = 11
       )
       get() {
-        return prefsInit%delegate.getValue(null, ::prefsInit {
-          fun prefsInit(): Int }
-        )
+        return prefsInit%delegate.getValue(null, ::prefsInit%delegate)
       }
     }
     setContent(composableLambdaInstance(<>, true) { %composer: Composer?, %changed: Int ->
@@ -60,7 +58,7 @@ class ComposeScreenSaverView {
         %composer.skipToGroupEnd()
       }
     }
-     as Function2<Composer, Int, Unit>)
+    )
   }
   val %stable: Int = 0
     get() {

@@ -60,14 +60,20 @@ Q|J|.asList#(R|<local>/x|.R?C|java/util/ArrayList.toArray|(R|<local>/y|))
     1. `TypeVariable(F) <: kotlin/String!`
 2. Combine `ft<TypeVariable(T) & Any, TypeVariable(T)?> <: TypeVariable(F)` with `TypeVariable(F) <: kotlin/String!`
     1. `TypeVariable(T) <: kotlin/String?`
-3. Combine `kotlin/String? <: TypeVariable(T)` with `TypeVariable(T) <: kotlin/String?`
+3. Combine `TypeVariable(F) <: kotlin/String!` with `TypeVariable(T) <: TypeVariable(F)!`
+    1. `TypeVariable(T) <: kotlin/String!`
+4. Combine `kotlin/String? <: TypeVariable(T)` with `TypeVariable(T) <: kotlin/String?`
     1. `TypeVariable(T) == kotlin/String?`
-4. Combine `TypeVariable(T) == kotlin/String?` with `TypeVariable(T) <: TypeVariable(F)!`
+5. Combine `TypeVariable(T) == kotlin/String?` with `TypeVariable(T) <: TypeVariable(F)!`
     1. `kotlin/String? <: TypeVariable(F)`
+6. Combine `TypeVariable(T) == kotlin/String?` with `ft<TypeVariable(T) & Any, TypeVariable(T)?> <: TypeVariable(F)`
+    1. `kotlin/String! <: TypeVariable(F)`
+7. Combine `TypeVariable(F) <: kotlin/String!` with `kotlin/String! <: TypeVariable(F)`
+    1. `TypeVariable(F) == kotlin/String!`
 
 ##### Call Completion:
 
-1. Choose `TypeVariable(T)` with `Readiness(
+1. Choose `TypeVariable(F)` with `Readiness(
    	 true ALLOWED
    	 true HAS_PROPER_CONSTRAINTS
    	 true HAS_NO_OUTER_TYPE_VARIABLE_DEPENDENCY
@@ -83,7 +89,7 @@ Q|J|.asList#(R|<local>/x|.R?C|java/util/ArrayList.toArray|(R|<local>/y|))
    	 true HAS_PROPER_EQUALITY_CONSTRAINT
    	 true HAS_PROPER_NON_NOTHING_NON_UPPER_CONSTRAINT
    )`
-    1. `TypeVariable(F)` is `Readiness(
+    1. `TypeVariable(T)` is `Readiness(
        	 true ALLOWED
        	 true HAS_PROPER_CONSTRAINTS
        	 true HAS_NO_OUTER_TYPE_VARIABLE_DEPENDENCY
@@ -96,16 +102,15 @@ Q|J|.asList#(R|<local>/x|.R?C|java/util/ArrayList.toArray|(R|<local>/y|))
        	false HAS_PROPER_FLEXIBLE_LOWER_CONSTRAINT
        	 true HAS_PROPER_NON_ILT_CONSTRAINT
        	 true HAS_NO_EXPLICIT_LOWER_NOTHING_CONSTRAINT
-       	false HAS_PROPER_EQUALITY_CONSTRAINT
+       	 true HAS_PROPER_EQUALITY_CONSTRAINT
        	 true HAS_PROPER_NON_NOTHING_NON_UPPER_CONSTRAINT
        )`
-2. `TypeVariable(T) == kotlin/String?` _from Fix variable T_
-3. Combine `TypeVariable(T) == kotlin/String?` with `TypeVariable(T) <: TypeVariable(F)!`
-    1. `kotlin/String? <: TypeVariable(F)`
-4. `kotlin/String! <: TypeVariable(F)` _from Fix variable T_
-5. Combine `TypeVariable(F) <: kotlin/String!` with `kotlin/String! <: TypeVariable(F)`
-    1. `TypeVariable(F) == kotlin/String!`
-6. Choose `TypeVariable(F)` with `Readiness(
+2. `TypeVariable(F) == kotlin/String!` _from Fix variable F_
+3. Combine `ft<TypeVariable(T) & Any, TypeVariable(T)?> <: TypeVariable(F)` with `TypeVariable(F) == kotlin/String!`
+    1. `TypeVariable(T) <: kotlin/String?`
+4. Combine `TypeVariable(F) == kotlin/String!` with `TypeVariable(T) <: TypeVariable(F)!`
+    1. `TypeVariable(T) <: kotlin/String!`
+5. Choose `TypeVariable(T)` with `Readiness(
    	 true ALLOWED
    	 true HAS_PROPER_CONSTRAINTS
    	 true HAS_NO_OUTER_TYPE_VARIABLE_DEPENDENCY
@@ -121,3 +126,4 @@ Q|J|.asList#(R|<local>/x|.R?C|java/util/ArrayList.toArray|(R|<local>/y|))
    	 true HAS_PROPER_EQUALITY_CONSTRAINT
    	 true HAS_PROPER_NON_NOTHING_NON_UPPER_CONSTRAINT
    )`
+6. `TypeVariable(T) == kotlin/String?` _from Fix variable T_

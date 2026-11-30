@@ -1,4 +1,4 @@
-// RUN_PIPELINE_TILL: BACKEND
+// RUN_PIPELINE_TILL: FRONTEND
 // WITH_STDLIB
 // MODULE: lib
 // FILE: Lib.kt
@@ -13,7 +13,7 @@ data class Foo private constructor(val x: Int) {
 // PROGRESSIVE_MODE
 // FILE: main.kt
 fun main() {
-    Foo.new().<!DATA_CLASS_INVISIBLE_COPY_USAGE_WARNING!>copy<!>()
+    Foo.new().<!DATA_CLASS_INVISIBLE_COPY_USAGE_ERROR!>copy<!>()
 }
 
 /* GENERATED_FIR_TAGS: classDeclaration, companionObject, data, functionDeclaration, integerLiteral, objectDeclaration,

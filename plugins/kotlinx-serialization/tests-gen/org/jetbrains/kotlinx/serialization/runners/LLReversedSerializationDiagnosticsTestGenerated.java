@@ -211,12 +211,6 @@ public class LLReversedSerializationDiagnosticsTestGenerated extends AbstractLLR
     }
 
     @Test
-    @TestMetadata("SerialInfoTargets.kt")
-    public void testSerialInfoTargets() {
-      run("SerialInfoTargets.kt");
-    }
-
-    @Test
     @TestMetadata("serializableCompanionOfSerializable.kt")
     public void testSerializableCompanionOfSerializable() {
       run("serializableCompanionOfSerializable.kt");
@@ -342,6 +336,12 @@ public class LLReversedSerializationDiagnosticsTestGenerated extends AbstractLLR
     @TestMetadata("externalSerializers.kt")
     public void testExternalSerializers() {
       run("externalSerializers.kt");
+    }
+
+    @Test
+    @TestMetadata("genericWithClassUpperBound.kt")
+    public void testGenericWithClassUpperBound() {
+      run("genericWithClassUpperBound.kt");
     }
 
     @Test

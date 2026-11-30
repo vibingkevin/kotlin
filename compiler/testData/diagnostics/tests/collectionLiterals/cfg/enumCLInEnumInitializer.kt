@@ -1,4 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
+// LANGUAGE: +CollectionLiterals
 // WITH_STDLIB
 
 inline fun <T> myRun(block: () -> T): T = block()

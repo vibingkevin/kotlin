@@ -7,6 +7,7 @@
 // MODULE: JS_TESTS
 // FILE: annotations.kt
 
+@file:OptIn(ExperimentalVersionOverloading::class)
 package foo
 
 @JsExport
@@ -27,9 +28,6 @@ annotation class WithDefaultValue(val level: Int = 0)
 @Target(AnnotationTarget.CLASS)
 @JsExport
 annotation class WithBooleanParam(val enabled: Boolean)
-
-@JsExport
-fun useAnnotationClass(ac: WithStringParam): WithStringParam = ac
 
 @JsExport
 fun withIntroducedAt(

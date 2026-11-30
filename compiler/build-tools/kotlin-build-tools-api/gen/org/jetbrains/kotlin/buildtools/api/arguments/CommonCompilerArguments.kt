@@ -43,7 +43,7 @@ public interface CommonCompilerArguments : CommonToolArguments {
    */
   @Deprecated(
     message = "This method is no longer useful when compiling with Kotlin compiler 2.3.20 and above, as the arguments instance now contains default values for all arguments.",
-    level = DeprecationLevel.ERROR,
+    level = DeprecationLevel.WARNING,
   )
   public operator fun contains(key: CommonCompilerArgument<*>): Boolean
 
@@ -86,7 +86,7 @@ public interface CommonCompilerArguments : CommonToolArguments {
      */
     @Deprecated(
       message = "This method is no longer useful when compiling with Kotlin compiler 2.3.20 and above, as the arguments instance now contains default values for all arguments.",
-      level = DeprecationLevel.ERROR,
+      level = DeprecationLevel.WARNING,
     )
     public operator fun contains(key: CommonCompilerArgument<*>): Boolean
 
@@ -140,16 +140,6 @@ public interface CommonCompilerArguments : CommonToolArguments {
         CommonCompilerArgument("X_ALLOW_HOLDSIN_CONTRACT", KotlinReleaseVersion(2, 2, 20))
 
     /**
-     * Temporarily allow running Kotlin compiler with JDK older than JDK 17. This option will not work starting Kotlin 2.5.20-Beta1. See https://jb.gg/kotlin-compiler-jdk-17-migration for more details.
-     *
-     * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     */
-    @JvmField
-    @ExperimentalCompilerArgument
-    public val X_ALLOW_PRE_17_RUNTIME_JDK: CommonCompilerArgument<Boolean> =
-        CommonCompilerArgument("X_ALLOW_PRE_17_RUNTIME_JDK", KotlinReleaseVersion(2, 5, 0))
-
-    /**
      * Allow 'catch' parameters to have reified types.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
@@ -194,16 +184,6 @@ public interface CommonCompilerArguments : CommonToolArguments {
         CommonCompilerArgument("X_ANNOTATION_TARGET_ALL", KotlinReleaseVersion(2, 1, 20))
 
     /**
-     * Enable callable references to contextual declarations.
-     *
-     * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     */
-    @JvmField
-    @ExperimentalCompilerArgument
-    public val X_CALLABLE_REFERENCES_TO_CONTEXTUAL: CommonCompilerArgument<Boolean> =
-        CommonCompilerArgument("X_CALLABLE_REFERENCES_TO_CONTEXTUAL", KotlinReleaseVersion(2, 5, 0))
-
-    /**
      * Check pre- and postconditions of IR lowering phases.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
@@ -222,16 +202,6 @@ public interface CommonCompilerArguments : CommonToolArguments {
     @ExperimentalCompilerArgument
     public val X_COLLECTION_LITERALS: CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_COLLECTION_LITERALS", KotlinReleaseVersion(2, 4, 0))
-
-    /**
-     * Enables companion blocks.
-     *
-     * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     */
-    @JvmField
-    @ExperimentalCompilerArgument
-    public val X_COMPANION_BLOCKS: CommonCompilerArgument<Boolean> =
-        CommonCompilerArgument("X_COMPANION_BLOCKS", KotlinReleaseVersion(2, 5, 0))
 
     /**
      * Enables companion blocks and extensions.
@@ -267,12 +237,9 @@ public interface CommonCompilerArguments : CommonToolArguments {
      * Enable experimental context receivers.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_CONTEXT_RECEIVERS: CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_CONTEXT_RECEIVERS", KotlinReleaseVersion(1, 6, 20))
 
@@ -507,12 +474,9 @@ public interface CommonCompilerArguments : CommonToolArguments {
      * Ignore all compilation exceptions while optimizing some constant expressions.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_IGNORE_CONST_OPTIMIZATION_ERRORS: CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_IGNORE_CONST_OPTIMIZATION_ERRORS", KotlinReleaseVersion(1, 9, 0))
 
@@ -520,12 +484,9 @@ public interface CommonCompilerArguments : CommonToolArguments {
      * Enable experimental inline classes.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_INLINE_CLASSES: CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_INLINE_CLASSES", KotlinReleaseVersion(1, 3, 50))
 
@@ -616,12 +577,9 @@ public interface CommonCompilerArguments : CommonToolArguments {
      * Enable the new experimental generic type inference algorithm.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_NEW_INFERENCE: CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_NEW_INFERENCE", KotlinReleaseVersion(1, 2, 20))
 
@@ -797,16 +755,12 @@ public interface CommonCompilerArguments : CommonToolArguments {
 
     /**
      * Suppress error about API version greater than language version.
+     * Warning: This is temporary solution (see KT-63712) intended to be used only for stdlib build.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Deprecated in Kotlin version 2.0.0.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_SUPPRESS_API_VERSION_GREATER_THAN_LANGUAGE_VERSION_ERROR:
         CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_SUPPRESS_API_VERSION_GREATER_THAN_LANGUAGE_VERSION_ERROR", KotlinReleaseVersion(2, 0, 0))
@@ -822,17 +776,12 @@ public interface CommonCompilerArguments : CommonToolArguments {
         CommonCompilerArgument("X_SUPPRESS_VERSION_WARNINGS", KotlinReleaseVersion(1, 5, 0))
 
     /**
-     * Suppress specified warning module-wide.
+     * Suppress specified warning module-wide. This option is deprecated in favor of "-Xwarning-level" flag
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Deprecated in Kotlin version 2.2.0.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_SUPPRESS_WARNING: CommonCompilerArgument<List<String>> =
         CommonCompilerArgument("X_SUPPRESS_WARNING", KotlinReleaseVersion(2, 1, 0))
 
@@ -840,12 +789,9 @@ public interface CommonCompilerArguments : CommonToolArguments {
      * Eliminate builder inference restrictions, for example by allowing type variables to be returned from builder inference calls.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_UNRESTRICTED_BUILDER_INFERENCE: CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_UNRESTRICTED_BUILDER_INFERENCE", KotlinReleaseVersion(1, 5, 30))
 
@@ -855,25 +801,21 @@ public interface CommonCompilerArguments : CommonToolArguments {
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
      *
      * Deprecated in Kotlin version 2.2.20.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
+    @DeprecatedCompilerArgument
     public val X_USE_FIR_EXPERIMENTAL_CHECKERS: CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_USE_FIR_EXPERIMENTAL_CHECKERS", KotlinReleaseVersion(2, 1, 0))
 
     /**
      * Compile using frontend IR internal incremental compilation.
+     * Warning: This feature is not yet production-ready.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Deprecated in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @DeprecatedCompilerArgument
     public val X_USE_FIR_IC: CommonCompilerArgument<Boolean> =
         CommonCompilerArgument("X_USE_FIR_IC", KotlinReleaseVersion(1, 7, 0))
 

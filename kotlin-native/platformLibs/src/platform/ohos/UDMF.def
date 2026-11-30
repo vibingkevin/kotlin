@@ -1,0 +1,8 @@
+package = platform.ArkData.UDMF
+headers = database/udmf/udmf.h database/udmf/udmf_err_code.h database/udmf/udmf_meta.h database/udmf/uds.h database/udmf/utd.h
+headerFilter = database/udmf/**
+depends = Image_NativeModule
+linkerOpts = -ludmf
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

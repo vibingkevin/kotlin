@@ -14,7 +14,6 @@ import org.jetbrains.kotlin.ir.IrBuiltIns
 import org.jetbrains.kotlin.ir.backend.js.JsCommonBackendContext
 import org.jetbrains.kotlin.ir.backend.js.JsICContext
 import org.jetbrains.kotlin.ir.backend.js.loadWebKlibs
-import org.jetbrains.kotlin.ir.backend.js.transformers.irToJs.JsIrProgramFragments
 import org.jetbrains.kotlin.ir.declarations.IrFactory
 import org.jetbrains.kotlin.ir.declarations.IrFile
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
@@ -36,11 +35,10 @@ import java.io.File
 import java.io.OutputStream
 import java.nio.file.Files
 import java.util.*
-import kotlin.streams.toList
 
-abstract class IrICModule<TFragment : IrICProgramFragment> {
+abstract class IrICModule {
     abstract val moduleName: String
-    abstract val fragments: List<TFragment>
+    abstract val fragments: List<IrICProgramFragment>
 }
 
 abstract class IrICProgramFragment
@@ -49,12 +47,12 @@ abstract class IrICProgramFragments {
     abstract fun serialize(stream: OutputStream)
 }
 
-fun interface IrCompilerICInterface<out TFragments : IrICProgramFragments> {
+fun interface IrCompilerICInterface {
     /**
      * It is expected that the method implementation runs a lowering pipeline
      * and produces a list of generators capable of generating JS AST fragments.
      */
-    fun compile(allModules: Collection<IrModuleFragment>, dirtyFiles: Collection<IrFile>): List<() -> TFragments>
+    fun compile(allModules: Collection<IrModuleFragment>, dirtyFiles: Collection<IrFile>): List<() -> IrICProgramFragments>
 }
 
 enum class DirtyFileState(val str: String) {
@@ -68,12 +66,14 @@ enum class DirtyFileState(val str: String) {
     REMOVED_FILE("removed file")
 }
 
-interface PlatformDependentICContext<out TModuleArtifact, TFileArtifact, TFragments, TBackendContext>
-        where TModuleArtifact : ModuleArtifact,
-              TFileArtifact : SrcFileArtifact,
-              TFragments : IrICProgramFragments,
-              TBackendContext : JsCommonBackendContext {
-    fun getICCacheStableKeys(): Set<CompilerConfigurationKey<*>>
+interface ICCacheInvalidatingKeys {
+    val stringKeys: List<CompilerConfigurationKey<String>>
+    val booleanKeys: List<CompilerConfigurationKey<Boolean>>
+    val enumKeys: List<CompilerConfigurationKey<Enum<*>>>
+}
+
+interface PlatformDependentICContext {
+    fun getCacheInvalidatingKeys(): ICCacheInvalidatingKeys
 
     fun createIrFactory(): IrFactory
 
@@ -82,7 +82,7 @@ interface PlatformDependentICContext<out TModuleArtifact, TFileArtifact, TFragme
         irBuiltIns: IrBuiltIns,
         symbolTable: SymbolTable,
         configuration: CompilerConfiguration,
-    ): TBackendContext
+    ): JsCommonBackendContext
 
     /**
      * It is expected that the method implementation creates a backend context and initializes all builtins and intrinsics.
@@ -91,18 +91,18 @@ interface PlatformDependentICContext<out TModuleArtifact, TFileArtifact, TFragme
         mainModule: IrModuleFragment,
         irBuiltIns: IrBuiltIns,
         configuration: CompilerConfiguration,
-        context: TBackendContext,
-    ): IrCompilerICInterface<TFragments>
+        context: JsCommonBackendContext,
+    ): IrCompilerICInterface
 
-    fun createSrcFileArtifact(srcFilePath: String, fragments: TFragments?, astArtifact: File? = null): TFileArtifact
+    fun createSrcFileArtifact(srcFilePath: String, fragments: IrICProgramFragments?, astArtifact: File? = null): SrcFileArtifact
 
     fun createModuleArtifact(
         moduleName: String,
-        fileArtifacts: List<TFileArtifact>,
+        fileArtifacts: List<SrcFileArtifact>,
         artifactsDir: File? = null,
         forceRebuild: Boolean = false,
         externalModuleName: String? = null
-    ): TModuleArtifact
+    ): ModuleArtifact
 }
 
 /**
@@ -119,17 +119,14 @@ interface PlatformDependentICContext<out TModuleArtifact, TFileArtifact, TFragme
  *  For a better understanding of what happens here, pay attention to [stopwatch] usages.
  *  In every place, it has a short description about the code it measures.
  */
-class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
+class CacheUpdater(
     cacheDir: String,
     private val compilerConfiguration: CompilerConfiguration,
     artifactConfiguration: WebArtifactConfiguration,
-    private val icContext: PlatformDependentICContext<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>,
+    private val icContext: PlatformDependentICContext,
     checkForClassStructuralChanges: Boolean = false,
     private val loadBodiesOnlyForMainModule: Boolean = false,
-) where TModuleArtifact : ModuleArtifact,
-        TFileArtifact : SrcFileArtifact,
-        TFragments : IrICProgramFragments,
-        TBackendContext : JsCommonBackendContext {
+) {
     private val stopwatch = StopwatchIC()
 
     private val dirtyFileStats = KotlinSourceFileMutableMap<EnumSet<DirtyFileState>>()
@@ -142,9 +139,9 @@ class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
 
     private val cacheRootDir = run {
         val configHash = icHasher.calculateConfigHash(
+            invalidatingKeys = icContext.getCacheInvalidatingKeys(),
             config = compilerConfiguration,
-            artifactConfiguration = artifactConfiguration,
-            icCacheStableKeys = icContext.getICCacheStableKeys(),
+            artifactConfiguration = artifactConfiguration
         )
         File(cacheDir, "version.${configHash.hash.lowBytes.toString(Character.MAX_RADIX)}")
     }
@@ -197,10 +194,8 @@ class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
         private val removedIncrementalCaches = buildList {
             if (cacheRootDir.isDirectory) {
                 val availableCaches = incrementalCaches.values.mapTo(newHashSetWithExpectedSize(incrementalCaches.size)) { it.cacheDir }
-                val removedCacheDirs = Files.walk(cacheRootDir.toPath(), 1).use { paths ->
-                    paths.map { it.toFile() }.filter { it != cacheRootDir && it !in availableCaches }.toList()
-                }
-                removedCacheDirs.forEach { removedCacheDir ->
+                val allDirs = Files.walk(cacheRootDir.toPath(), 1).map { it.toFile() }
+                allDirs.filter { it != cacheRootDir && it !in availableCaches }.forEach { removedCacheDir ->
                     add(IncrementalCache(KotlinRemovedLibraryHeader(removedCacheDir), removedCacheDir))
                 }
             }
@@ -680,12 +675,13 @@ class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
     private fun commitCacheAndBuildModuleArtifacts(
         incrementalCacheArtifacts: Map<KotlinLibraryFile, IncrementalCacheArtifact>,
         moduleNames: Map<KotlinLibraryFile, String>,
-        rebuiltFileFragments: KotlinSourceFileMap<TFragments>
-    ): List<TModuleArtifact> = stopwatch.measure("Incremental cache - committing artifacts") {
+        rebuiltFileFragments: KotlinSourceFileMap<IrICProgramFragments>
+    ): List<ModuleArtifact> = stopwatch.measure("Incremental cache - committing artifacts") {
         incrementalCacheArtifacts.map { [libFile, incrementalCacheArtifact] ->
             val rebuildFileFragments = rebuiltFileFragments[libFile] ?: emptyMap()
             incrementalCacheArtifact.commitCache(
-                rebuiltFileFragments = rebuildFileFragments
+                rebuiltFileFragments = rebuildFileFragments,
+                icContext = icContext
             )
             incrementalCacheArtifact.buildModuleArtifact(
                 moduleName = moduleNames[libFile] ?: notFoundIcError("module name", libFile),
@@ -696,10 +692,10 @@ class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
     }
 
     private fun compileDirtyFiles(
-        compilerForIC: IrCompilerICInterface<TFragments>,
+        compilerForIC: IrCompilerICInterface,
         loadedIr: LoadedJsIr,
         dirtyFiles: Map<KotlinLibraryFile, Set<KotlinSourceFile>>
-    ): MutableList<Triple<KotlinLibraryFile, KotlinSourceFile, () -> TFragments>> =
+    ): MutableList<Triple<KotlinLibraryFile, KotlinSourceFile, () -> IrICProgramFragments>> =
         stopwatch.measure("Processing IR - lowering") {
             val dirtyFilesForCompiling = mutableListOf<IrFile>()
             val dirtyFilesForRestoring = mutableListOf<Pair<KotlinLibraryFile, KotlinSourceFile>>()
@@ -724,14 +720,14 @@ class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
             }
         }
 
-    private data class IrForDirtyFilesAndCompiler<TFragments : IrICProgramFragments>(
+    private data class IrForDirtyFilesAndCompiler(
         val incrementalCacheArtifacts: Map<KotlinLibraryFile, IncrementalCacheArtifact>,
         val loadedIr: LoadedJsIr,
         val dirtyFiles: Map<KotlinLibraryFile, Set<KotlinSourceFile>>,
-        val irCompiler: IrCompilerICInterface<TFragments>
+        val irCompiler: IrCompilerICInterface
     )
 
-    private fun loadIrForDirtyFilesAndInitCompiler(): IrForDirtyFilesAndCompiler<TFragments> {
+    private fun loadIrForDirtyFilesAndInitCompiler(): IrForDirtyFilesAndCompiler {
         val updater = CacheUpdaterInternal()
 
         stopwatch.startNext("Modified files - checking hashes and collecting")
@@ -811,13 +807,13 @@ class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
         return IrForDirtyFilesAndCompiler(incrementalCachesArtifacts, loadedIr, dirtyFiles, compilerForIC)
     }
 
-    private data class FragmentGenerators<TFragments : IrICProgramFragments>(
+    private data class FragmentGenerators(
         val incrementalCacheArtifacts: Map<KotlinLibraryFile, IncrementalCacheArtifact>,
         val moduleNames: Map<KotlinLibraryFile, String>,
-        val generators: MutableList<Triple<KotlinLibraryFile, KotlinSourceFile, () -> TFragments>>
+        val generators: MutableList<Triple<KotlinLibraryFile, KotlinSourceFile, () -> IrICProgramFragments>>
     )
 
-    private fun loadIrAndMakeIrFragmentGenerators(): FragmentGenerators<TFragments> {
+    private fun loadIrAndMakeIrFragmentGenerators(): FragmentGenerators {
         (val incrementalCachesArtifacts = incrementalCacheArtifacts, val loadedIr, val dirtyFiles, val irCompiler) = loadIrForDirtyFilesAndInitCompiler()
 
         val moduleNames = loadedIr.orderedFragments.entries.associate { it.key to it.value.name.asString() }
@@ -828,9 +824,9 @@ class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
     }
 
     private fun generateIrFragments(
-        generators: MutableList<Triple<KotlinLibraryFile, KotlinSourceFile, () -> TFragments>>
-    ): KotlinSourceFileMap<TFragments> = stopwatch.measure("Processing IR - generating program fragments") {
-        val rebuiltFragments = KotlinSourceFileMutableMap<TFragments>()
+        generators: MutableList<Triple<KotlinLibraryFile, KotlinSourceFile, () -> IrICProgramFragments>>
+    ): KotlinSourceFileMap<IrICProgramFragments> = stopwatch.measure("Processing IR - generating program fragments") {
+        val rebuiltFragments = KotlinSourceFileMutableMap<IrICProgramFragments>()
         while (generators.isNotEmpty()) {
             val [libFile, srcFile, fragmentGenerator] = generators.removeFirst()
             rebuiltFragments[libFile, srcFile] = fragmentGenerator()
@@ -850,7 +846,7 @@ class CacheUpdater<TModuleArtifact, TFileArtifact, TFragments, TBackendContext>(
      *   It contains either paths to files with serialized JS AST or the deserialized [IrICProgramFragments] objects themselves
      *   for every file in the generating JS module. The list should be used for building the final JS module in [JsExecutableProducer]
      */
-    fun actualizeCaches(): List<TModuleArtifact> {
+    fun actualizeCaches(): List<ModuleArtifact> {
         stopwatch.clear()
         dirtyFileStats.clear()
 
@@ -868,7 +864,7 @@ fun rebuildCacheForDirtyFiles(
     configuration: CompilerConfiguration,
     orderedLibraries: List<KotlinLibrary>,
     dirtyFiles: Collection<String>?,
-): Pair<IrModuleFragment, List<Pair<IrFile, JsIrProgramFragments>>> {
+): Pair<IrModuleFragment, List<Pair<IrFile, IrICProgramFragments>>> {
     val irInterner = IrInterningService()
     val emptyMetadata = object : KotlinSourceFileExports() {
         override val inverseDependencies = KotlinSourceFileMap<Set<IdSignature>>(emptyMap())

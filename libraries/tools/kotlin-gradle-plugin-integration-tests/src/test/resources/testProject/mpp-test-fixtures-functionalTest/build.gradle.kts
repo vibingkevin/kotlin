@@ -9,7 +9,7 @@ repositories {
 }
 
 kotlin {
-    jvm { }
+    jvm { withJava() }
     val testCompilation = jvm().compilations.getByName("test")
     testCompilation.associateWith(jvm().compilations.getByName("testFixtures"))
 

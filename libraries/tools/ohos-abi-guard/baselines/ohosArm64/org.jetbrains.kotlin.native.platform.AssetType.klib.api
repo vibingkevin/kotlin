@@ -1,0 +1,240 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.AssetType>
+final class platform.AssetStoreKit.AssetType/Asset_Attr : kotlinx.cinterop/CStructVar { // platform.AssetStoreKit.AssetType/Asset_Attr|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AssetStoreKit.AssetType/Asset_Attr.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val value // platform.AssetStoreKit.AssetType/Asset_Attr.value|{}value[100]
+        final fun <get-value>(): platform.AssetStoreKit.AssetType/Asset_Value // platform.AssetStoreKit.AssetType/Asset_Attr.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var tag // platform.AssetStoreKit.AssetType/Asset_Attr.tag|{}tag[100]
+        final fun <get-tag>(): kotlin/UInt // platform.AssetStoreKit.AssetType/Asset_Attr.tag.<get-tag>|<get-tag>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-tag>(kotlin/UInt) // platform.AssetStoreKit.AssetType/Asset_Attr.tag.<set-tag>|<set-tag>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AssetStoreKit.AssetType/Asset_Attr.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.AssetStoreKit.AssetType/Asset_Blob : kotlinx.cinterop/CStructVar { // platform.AssetStoreKit.AssetType/Asset_Blob|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AssetStoreKit.AssetType/Asset_Blob.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var data // platform.AssetStoreKit.AssetType/Asset_Blob.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.AssetStoreKit.AssetType/Asset_Blob.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.AssetStoreKit.AssetType/Asset_Blob.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var size // platform.AssetStoreKit.AssetType/Asset_Blob.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.AssetStoreKit.AssetType/Asset_Blob.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-size>(kotlin/UInt) // platform.AssetStoreKit.AssetType/Asset_Blob.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AssetStoreKit.AssetType/Asset_Blob.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.AssetStoreKit.AssetType/Asset_Result : kotlinx.cinterop/CStructVar { // platform.AssetStoreKit.AssetType/Asset_Result|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AssetStoreKit.AssetType/Asset_Result.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var attrs // platform.AssetStoreKit.AssetType/Asset_Result.attrs|{}attrs[100]
+        final fun <get-attrs>(): kotlinx.cinterop/CPointer<platform.AssetStoreKit.AssetType/Asset_Attr>? // platform.AssetStoreKit.AssetType/Asset_Result.attrs.<get-attrs>|<get-attrs>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-attrs>(kotlinx.cinterop/CPointer<platform.AssetStoreKit.AssetType/Asset_Attr>?) // platform.AssetStoreKit.AssetType/Asset_Result.attrs.<set-attrs>|<set-attrs>(kotlinx.cinterop.CPointer<platform.AssetStoreKit.AssetType.Asset_Attr>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var count // platform.AssetStoreKit.AssetType/Asset_Result.count|{}count[100]
+        final fun <get-count>(): kotlin/UInt // platform.AssetStoreKit.AssetType/Asset_Result.count.<get-count>|<get-count>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-count>(kotlin/UInt) // platform.AssetStoreKit.AssetType/Asset_Result.count.<set-count>|<set-count>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AssetStoreKit.AssetType/Asset_Result.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.AssetStoreKit.AssetType/Asset_ResultSet : kotlinx.cinterop/CStructVar { // platform.AssetStoreKit.AssetType/Asset_ResultSet|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AssetStoreKit.AssetType/Asset_ResultSet.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var count // platform.AssetStoreKit.AssetType/Asset_ResultSet.count|{}count[100]
+        final fun <get-count>(): kotlin/UInt // platform.AssetStoreKit.AssetType/Asset_ResultSet.count.<get-count>|<get-count>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-count>(kotlin/UInt) // platform.AssetStoreKit.AssetType/Asset_ResultSet.count.<set-count>|<set-count>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var results // platform.AssetStoreKit.AssetType/Asset_ResultSet.results|{}results[100]
+        final fun <get-results>(): kotlinx.cinterop/CPointer<platform.AssetStoreKit.AssetType/Asset_Result>? // platform.AssetStoreKit.AssetType/Asset_ResultSet.results.<get-results>|<get-results>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-results>(kotlinx.cinterop/CPointer<platform.AssetStoreKit.AssetType/Asset_Result>?) // platform.AssetStoreKit.AssetType/Asset_ResultSet.results.<set-results>|<set-results>(kotlinx.cinterop.CPointer<platform.AssetStoreKit.AssetType.Asset_Result>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AssetStoreKit.AssetType/Asset_ResultSet.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.AssetStoreKit.AssetType/Asset_SyncResult : kotlinx.cinterop/CStructVar { // platform.AssetStoreKit.AssetType/Asset_SyncResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AssetStoreKit.AssetType/Asset_SyncResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var failedCount // platform.AssetStoreKit.AssetType/Asset_SyncResult.failedCount|{}failedCount[100]
+        final fun <get-failedCount>(): kotlin/UInt // platform.AssetStoreKit.AssetType/Asset_SyncResult.failedCount.<get-failedCount>|<get-failedCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-failedCount>(kotlin/UInt) // platform.AssetStoreKit.AssetType/Asset_SyncResult.failedCount.<set-failedCount>|<set-failedCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var resultCode // platform.AssetStoreKit.AssetType/Asset_SyncResult.resultCode|{}resultCode[100]
+        final fun <get-resultCode>(): kotlin/Int // platform.AssetStoreKit.AssetType/Asset_SyncResult.resultCode.<get-resultCode>|<get-resultCode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-resultCode>(kotlin/Int) // platform.AssetStoreKit.AssetType/Asset_SyncResult.resultCode.<set-resultCode>|<set-resultCode>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var totalCount // platform.AssetStoreKit.AssetType/Asset_SyncResult.totalCount|{}totalCount[100]
+        final fun <get-totalCount>(): kotlin/UInt // platform.AssetStoreKit.AssetType/Asset_SyncResult.totalCount.<get-totalCount>|<get-totalCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-totalCount>(kotlin/UInt) // platform.AssetStoreKit.AssetType/Asset_SyncResult.totalCount.<set-totalCount>|<set-totalCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AssetStoreKit.AssetType/Asset_SyncResult.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.AssetStoreKit.AssetType/Asset_Value : kotlinx.cinterop/CStructVar { // platform.AssetStoreKit.AssetType/Asset_Value|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AssetStoreKit.AssetType/Asset_Value.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val blob // platform.AssetStoreKit.AssetType/Asset_Value.blob|{}blob[100]
+        final fun <get-blob>(): platform.AssetStoreKit.AssetType/Asset_Blob // platform.AssetStoreKit.AssetType/Asset_Value.blob.<get-blob>|<get-blob>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var boolean // platform.AssetStoreKit.AssetType/Asset_Value.boolean|{}boolean[100]
+        final fun <get-boolean>(): kotlin/Boolean // platform.AssetStoreKit.AssetType/Asset_Value.boolean.<get-boolean>|<get-boolean>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-boolean>(kotlin/Boolean) // platform.AssetStoreKit.AssetType/Asset_Value.boolean.<set-boolean>|<set-boolean>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var u32 // platform.AssetStoreKit.AssetType/Asset_Value.u32|{}u32[100]
+        final fun <get-u32>(): kotlin/UInt // platform.AssetStoreKit.AssetType/Asset_Value.u32.<get-u32>|<get-u32>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-u32>(kotlin/UInt) // platform.AssetStoreKit.AssetType/Asset_Value.u32.<set-u32>|<set-u32>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AssetStoreKit.AssetType/Asset_Value.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final const val platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_FIRST_UNLOCKED // platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_FIRST_UNLOCKED|{}ASSET_ACCESSIBILITY_DEVICE_FIRST_UNLOCKED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_ACCESSIBILITY_DEVICE_FIRST_UNLOCKED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_FIRST_UNLOCKED.<get-ASSET_ACCESSIBILITY_DEVICE_FIRST_UNLOCKED>|<get-ASSET_ACCESSIBILITY_DEVICE_FIRST_UNLOCKED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_POWERED_ON // platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_POWERED_ON|{}ASSET_ACCESSIBILITY_DEVICE_POWERED_ON[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_ACCESSIBILITY_DEVICE_POWERED_ON>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_POWERED_ON.<get-ASSET_ACCESSIBILITY_DEVICE_POWERED_ON>|<get-ASSET_ACCESSIBILITY_DEVICE_POWERED_ON>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_UNLOCKED // platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_UNLOCKED|{}ASSET_ACCESSIBILITY_DEVICE_UNLOCKED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_ACCESSIBILITY_DEVICE_UNLOCKED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_ACCESSIBILITY_DEVICE_UNLOCKED.<get-ASSET_ACCESSIBILITY_DEVICE_UNLOCKED>|<get-ASSET_ACCESSIBILITY_DEVICE_UNLOCKED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_ACCESS_DENIED // platform.AssetStoreKit.AssetType/ASSET_ACCESS_DENIED|{}ASSET_ACCESS_DENIED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_ACCESS_DENIED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_ACCESS_DENIED.<get-ASSET_ACCESS_DENIED>|<get-ASSET_ACCESS_DENIED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_ACCESS_TOKEN_ERROR // platform.AssetStoreKit.AssetType/ASSET_ACCESS_TOKEN_ERROR|{}ASSET_ACCESS_TOKEN_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_ACCESS_TOKEN_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_ACCESS_TOKEN_ERROR.<get-ASSET_ACCESS_TOKEN_ERROR>|<get-ASSET_ACCESS_TOKEN_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_ACCOUNT_ERROR // platform.AssetStoreKit.AssetType/ASSET_ACCOUNT_ERROR|{}ASSET_ACCOUNT_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_ACCOUNT_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_ACCOUNT_ERROR.<get-ASSET_ACCOUNT_ERROR>|<get-ASSET_ACCOUNT_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_AUTH_TYPE_ANY // platform.AssetStoreKit.AssetType/ASSET_AUTH_TYPE_ANY|{}ASSET_AUTH_TYPE_ANY[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_AUTH_TYPE_ANY>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_AUTH_TYPE_ANY.<get-ASSET_AUTH_TYPE_ANY>|<get-ASSET_AUTH_TYPE_ANY>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_AUTH_TYPE_NONE // platform.AssetStoreKit.AssetType/ASSET_AUTH_TYPE_NONE|{}ASSET_AUTH_TYPE_NONE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_AUTH_TYPE_NONE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_AUTH_TYPE_NONE.<get-ASSET_AUTH_TYPE_NONE>|<get-ASSET_AUTH_TYPE_NONE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_BMS_ERROR // platform.AssetStoreKit.AssetType/ASSET_BMS_ERROR|{}ASSET_BMS_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_BMS_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_BMS_ERROR.<get-ASSET_BMS_ERROR>|<get-ASSET_BMS_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_CONFLICT_OVERWRITE // platform.AssetStoreKit.AssetType/ASSET_CONFLICT_OVERWRITE|{}ASSET_CONFLICT_OVERWRITE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_CONFLICT_OVERWRITE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_CONFLICT_OVERWRITE.<get-ASSET_CONFLICT_OVERWRITE>|<get-ASSET_CONFLICT_OVERWRITE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_CONFLICT_THROW_ERROR // platform.AssetStoreKit.AssetType/ASSET_CONFLICT_THROW_ERROR|{}ASSET_CONFLICT_THROW_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_CONFLICT_THROW_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_CONFLICT_THROW_ERROR.<get-ASSET_CONFLICT_THROW_ERROR>|<get-ASSET_CONFLICT_THROW_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_CRYPTO_ERROR // platform.AssetStoreKit.AssetType/ASSET_CRYPTO_ERROR|{}ASSET_CRYPTO_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_CRYPTO_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_CRYPTO_ERROR.<get-ASSET_CRYPTO_ERROR>|<get-ASSET_CRYPTO_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_DATABASE_ERROR // platform.AssetStoreKit.AssetType/ASSET_DATABASE_ERROR|{}ASSET_DATABASE_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_DATABASE_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_DATABASE_ERROR.<get-ASSET_DATABASE_ERROR>|<get-ASSET_DATABASE_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_DATA_CORRUPTED // platform.AssetStoreKit.AssetType/ASSET_DATA_CORRUPTED|{}ASSET_DATA_CORRUPTED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_DATA_CORRUPTED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_DATA_CORRUPTED.<get-ASSET_DATA_CORRUPTED>|<get-ASSET_DATA_CORRUPTED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_DUPLICATED // platform.AssetStoreKit.AssetType/ASSET_DUPLICATED|{}ASSET_DUPLICATED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_DUPLICATED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_DUPLICATED.<get-ASSET_DUPLICATED>|<get-ASSET_DUPLICATED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_FILE_OPERATION_ERROR // platform.AssetStoreKit.AssetType/ASSET_FILE_OPERATION_ERROR|{}ASSET_FILE_OPERATION_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_FILE_OPERATION_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_FILE_OPERATION_ERROR.<get-ASSET_FILE_OPERATION_ERROR>|<get-ASSET_FILE_OPERATION_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_GET_SYSTEM_TIME_ERROR // platform.AssetStoreKit.AssetType/ASSET_GET_SYSTEM_TIME_ERROR|{}ASSET_GET_SYSTEM_TIME_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_GET_SYSTEM_TIME_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_GET_SYSTEM_TIME_ERROR.<get-ASSET_GET_SYSTEM_TIME_ERROR>|<get-ASSET_GET_SYSTEM_TIME_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_INVALID_ARGUMENT // platform.AssetStoreKit.AssetType/ASSET_INVALID_ARGUMENT|{}ASSET_INVALID_ARGUMENT[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_INVALID_ARGUMENT>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_INVALID_ARGUMENT.<get-ASSET_INVALID_ARGUMENT>|<get-ASSET_INVALID_ARGUMENT>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_IPC_ERROR // platform.AssetStoreKit.AssetType/ASSET_IPC_ERROR|{}ASSET_IPC_ERROR[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_IPC_ERROR>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_IPC_ERROR.<get-ASSET_IPC_ERROR>|<get-ASSET_IPC_ERROR>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_LIMIT_EXCEEDED // platform.AssetStoreKit.AssetType/ASSET_LIMIT_EXCEEDED|{}ASSET_LIMIT_EXCEEDED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_LIMIT_EXCEEDED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_LIMIT_EXCEEDED.<get-ASSET_LIMIT_EXCEEDED>|<get-ASSET_LIMIT_EXCEEDED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_NEED_LOGOUT // platform.AssetStoreKit.AssetType/ASSET_NEED_LOGOUT|{}ASSET_NEED_LOGOUT[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_NEED_LOGOUT>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_NEED_LOGOUT.<get-ASSET_NEED_LOGOUT>|<get-ASSET_NEED_LOGOUT>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_NEED_SYNC // platform.AssetStoreKit.AssetType/ASSET_NEED_SYNC|{}ASSET_NEED_SYNC[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_NEED_SYNC>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_NEED_SYNC.<get-ASSET_NEED_SYNC>|<get-ASSET_NEED_SYNC>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_NOT_FOUND // platform.AssetStoreKit.AssetType/ASSET_NOT_FOUND|{}ASSET_NOT_FOUND[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_NOT_FOUND>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_NOT_FOUND.<get-ASSET_NOT_FOUND>|<get-ASSET_NOT_FOUND>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_OUT_OF_MEMORY // platform.AssetStoreKit.AssetType/ASSET_OUT_OF_MEMORY|{}ASSET_OUT_OF_MEMORY[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_OUT_OF_MEMORY>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_OUT_OF_MEMORY.<get-ASSET_OUT_OF_MEMORY>|<get-ASSET_OUT_OF_MEMORY>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_PARAM_VERIFICATION_FAILED // platform.AssetStoreKit.AssetType/ASSET_PARAM_VERIFICATION_FAILED|{}ASSET_PARAM_VERIFICATION_FAILED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_PARAM_VERIFICATION_FAILED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_PARAM_VERIFICATION_FAILED.<get-ASSET_PARAM_VERIFICATION_FAILED>|<get-ASSET_PARAM_VERIFICATION_FAILED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_PERMISSION_DENIED // platform.AssetStoreKit.AssetType/ASSET_PERMISSION_DENIED|{}ASSET_PERMISSION_DENIED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_PERMISSION_DENIED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_PERMISSION_DENIED.<get-ASSET_PERMISSION_DENIED>|<get-ASSET_PERMISSION_DENIED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_RETURN_ALL // platform.AssetStoreKit.AssetType/ASSET_RETURN_ALL|{}ASSET_RETURN_ALL[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_RETURN_ALL>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_RETURN_ALL.<get-ASSET_RETURN_ALL>|<get-ASSET_RETURN_ALL>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_RETURN_ATTRIBUTES // platform.AssetStoreKit.AssetType/ASSET_RETURN_ATTRIBUTES|{}ASSET_RETURN_ATTRIBUTES[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_RETURN_ATTRIBUTES>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_RETURN_ATTRIBUTES.<get-ASSET_RETURN_ATTRIBUTES>|<get-ASSET_RETURN_ATTRIBUTES>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_SERVICE_UNAVAILABLE // platform.AssetStoreKit.AssetType/ASSET_SERVICE_UNAVAILABLE|{}ASSET_SERVICE_UNAVAILABLE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_SERVICE_UNAVAILABLE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_SERVICE_UNAVAILABLE.<get-ASSET_SERVICE_UNAVAILABLE>|<get-ASSET_SERVICE_UNAVAILABLE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_STATUS_MISMATCH // platform.AssetStoreKit.AssetType/ASSET_STATUS_MISMATCH|{}ASSET_STATUS_MISMATCH[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_STATUS_MISMATCH>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_STATUS_MISMATCH.<get-ASSET_STATUS_MISMATCH>|<get-ASSET_STATUS_MISMATCH>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_SUCCESS // platform.AssetStoreKit.AssetType/ASSET_SUCCESS|{}ASSET_SUCCESS[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_SUCCESS>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_SUCCESS.<get-ASSET_SUCCESS>|<get-ASSET_SUCCESS>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_NEVER // platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_NEVER|{}ASSET_SYNC_TYPE_NEVER[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_SYNC_TYPE_NEVER>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_NEVER.<get-ASSET_SYNC_TYPE_NEVER>|<get-ASSET_SYNC_TYPE_NEVER>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_THIS_DEVICE // platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_THIS_DEVICE|{}ASSET_SYNC_TYPE_THIS_DEVICE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_SYNC_TYPE_THIS_DEVICE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_THIS_DEVICE.<get-ASSET_SYNC_TYPE_THIS_DEVICE>|<get-ASSET_SYNC_TYPE_THIS_DEVICE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_TRUSTED_ACCOUNT // platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_TRUSTED_ACCOUNT|{}ASSET_SYNC_TYPE_TRUSTED_ACCOUNT[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_SYNC_TYPE_TRUSTED_ACCOUNT>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_TRUSTED_ACCOUNT.<get-ASSET_SYNC_TYPE_TRUSTED_ACCOUNT>|<get-ASSET_SYNC_TYPE_TRUSTED_ACCOUNT>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_TRUSTED_DEVICE // platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_TRUSTED_DEVICE|{}ASSET_SYNC_TYPE_TRUSTED_DEVICE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_SYNC_TYPE_TRUSTED_DEVICE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_SYNC_TYPE_TRUSTED_DEVICE.<get-ASSET_SYNC_TYPE_TRUSTED_DEVICE>|<get-ASSET_SYNC_TYPE_TRUSTED_DEVICE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_ACCESSIBILITY // platform.AssetStoreKit.AssetType/ASSET_TAG_ACCESSIBILITY|{}ASSET_TAG_ACCESSIBILITY[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_ACCESSIBILITY>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_ACCESSIBILITY.<get-ASSET_TAG_ACCESSIBILITY>|<get-ASSET_TAG_ACCESSIBILITY>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_ALIAS // platform.AssetStoreKit.AssetType/ASSET_TAG_ALIAS|{}ASSET_TAG_ALIAS[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_ALIAS>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_ALIAS.<get-ASSET_TAG_ALIAS>|<get-ASSET_TAG_ALIAS>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_CHALLENGE // platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_CHALLENGE|{}ASSET_TAG_AUTH_CHALLENGE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_AUTH_CHALLENGE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_CHALLENGE.<get-ASSET_TAG_AUTH_CHALLENGE>|<get-ASSET_TAG_AUTH_CHALLENGE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_TOKEN // platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_TOKEN|{}ASSET_TAG_AUTH_TOKEN[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_AUTH_TOKEN>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_TOKEN.<get-ASSET_TAG_AUTH_TOKEN>|<get-ASSET_TAG_AUTH_TOKEN>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_TYPE // platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_TYPE|{}ASSET_TAG_AUTH_TYPE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_AUTH_TYPE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_TYPE.<get-ASSET_TAG_AUTH_TYPE>|<get-ASSET_TAG_AUTH_TYPE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_VALIDITY_PERIOD // platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_VALIDITY_PERIOD|{}ASSET_TAG_AUTH_VALIDITY_PERIOD[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_AUTH_VALIDITY_PERIOD>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_AUTH_VALIDITY_PERIOD.<get-ASSET_TAG_AUTH_VALIDITY_PERIOD>|<get-ASSET_TAG_AUTH_VALIDITY_PERIOD>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_CONFLICT_RESOLUTION // platform.AssetStoreKit.AssetType/ASSET_TAG_CONFLICT_RESOLUTION|{}ASSET_TAG_CONFLICT_RESOLUTION[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_CONFLICT_RESOLUTION>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_CONFLICT_RESOLUTION.<get-ASSET_TAG_CONFLICT_RESOLUTION>|<get-ASSET_TAG_CONFLICT_RESOLUTION>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_1 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_1|{}ASSET_TAG_DATA_LABEL_CRITICAL_1[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_CRITICAL_1>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_1.<get-ASSET_TAG_DATA_LABEL_CRITICAL_1>|<get-ASSET_TAG_DATA_LABEL_CRITICAL_1>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_2 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_2|{}ASSET_TAG_DATA_LABEL_CRITICAL_2[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_CRITICAL_2>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_2.<get-ASSET_TAG_DATA_LABEL_CRITICAL_2>|<get-ASSET_TAG_DATA_LABEL_CRITICAL_2>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_3 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_3|{}ASSET_TAG_DATA_LABEL_CRITICAL_3[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_CRITICAL_3>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_3.<get-ASSET_TAG_DATA_LABEL_CRITICAL_3>|<get-ASSET_TAG_DATA_LABEL_CRITICAL_3>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_4 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_4|{}ASSET_TAG_DATA_LABEL_CRITICAL_4[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_CRITICAL_4>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_CRITICAL_4.<get-ASSET_TAG_DATA_LABEL_CRITICAL_4>|<get-ASSET_TAG_DATA_LABEL_CRITICAL_4>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_1 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_1|{}ASSET_TAG_DATA_LABEL_NORMAL_1[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_NORMAL_1>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_1.<get-ASSET_TAG_DATA_LABEL_NORMAL_1>|<get-ASSET_TAG_DATA_LABEL_NORMAL_1>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_2 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_2|{}ASSET_TAG_DATA_LABEL_NORMAL_2[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_NORMAL_2>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_2.<get-ASSET_TAG_DATA_LABEL_NORMAL_2>|<get-ASSET_TAG_DATA_LABEL_NORMAL_2>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_3 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_3|{}ASSET_TAG_DATA_LABEL_NORMAL_3[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_NORMAL_3>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_3.<get-ASSET_TAG_DATA_LABEL_NORMAL_3>|<get-ASSET_TAG_DATA_LABEL_NORMAL_3>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_4 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_4|{}ASSET_TAG_DATA_LABEL_NORMAL_4[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_NORMAL_4>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_4.<get-ASSET_TAG_DATA_LABEL_NORMAL_4>|<get-ASSET_TAG_DATA_LABEL_NORMAL_4>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1|{}ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1.<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1>|<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_1>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2|{}ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2.<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2>|<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_2>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3|{}ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3.<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3>|<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_3>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4 // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4|{}ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4.<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4>|<get-ASSET_TAG_DATA_LABEL_NORMAL_LOCAL_4>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_GROUP_ID // platform.AssetStoreKit.AssetType/ASSET_TAG_GROUP_ID|{}ASSET_TAG_GROUP_ID[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_GROUP_ID>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_GROUP_ID.<get-ASSET_TAG_GROUP_ID>|<get-ASSET_TAG_GROUP_ID>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_IS_PERSISTENT // platform.AssetStoreKit.AssetType/ASSET_TAG_IS_PERSISTENT|{}ASSET_TAG_IS_PERSISTENT[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_IS_PERSISTENT>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_IS_PERSISTENT.<get-ASSET_TAG_IS_PERSISTENT>|<get-ASSET_TAG_IS_PERSISTENT>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_OPERATION_TYPE // platform.AssetStoreKit.AssetType/ASSET_TAG_OPERATION_TYPE|{}ASSET_TAG_OPERATION_TYPE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_OPERATION_TYPE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_OPERATION_TYPE.<get-ASSET_TAG_OPERATION_TYPE>|<get-ASSET_TAG_OPERATION_TYPE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_REQUIRE_ATTR_ENCRYPTED // platform.AssetStoreKit.AssetType/ASSET_TAG_REQUIRE_ATTR_ENCRYPTED|{}ASSET_TAG_REQUIRE_ATTR_ENCRYPTED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_REQUIRE_ATTR_ENCRYPTED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_REQUIRE_ATTR_ENCRYPTED.<get-ASSET_TAG_REQUIRE_ATTR_ENCRYPTED>|<get-ASSET_TAG_REQUIRE_ATTR_ENCRYPTED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_REQUIRE_PASSWORD_SET // platform.AssetStoreKit.AssetType/ASSET_TAG_REQUIRE_PASSWORD_SET|{}ASSET_TAG_REQUIRE_PASSWORD_SET[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_REQUIRE_PASSWORD_SET>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_REQUIRE_PASSWORD_SET.<get-ASSET_TAG_REQUIRE_PASSWORD_SET>|<get-ASSET_TAG_REQUIRE_PASSWORD_SET>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_LIMIT // platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_LIMIT|{}ASSET_TAG_RETURN_LIMIT[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_RETURN_LIMIT>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_LIMIT.<get-ASSET_TAG_RETURN_LIMIT>|<get-ASSET_TAG_RETURN_LIMIT>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_OFFSET // platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_OFFSET|{}ASSET_TAG_RETURN_OFFSET[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_RETURN_OFFSET>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_OFFSET.<get-ASSET_TAG_RETURN_OFFSET>|<get-ASSET_TAG_RETURN_OFFSET>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_ORDERED_BY // platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_ORDERED_BY|{}ASSET_TAG_RETURN_ORDERED_BY[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_RETURN_ORDERED_BY>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_ORDERED_BY.<get-ASSET_TAG_RETURN_ORDERED_BY>|<get-ASSET_TAG_RETURN_ORDERED_BY>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_TYPE // platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_TYPE|{}ASSET_TAG_RETURN_TYPE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_RETURN_TYPE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_RETURN_TYPE.<get-ASSET_TAG_RETURN_TYPE>|<get-ASSET_TAG_RETURN_TYPE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_SECRET // platform.AssetStoreKit.AssetType/ASSET_TAG_SECRET|{}ASSET_TAG_SECRET[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_SECRET>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_SECRET.<get-ASSET_TAG_SECRET>|<get-ASSET_TAG_SECRET>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_SYNC_TYPE // platform.AssetStoreKit.AssetType/ASSET_TAG_SYNC_TYPE|{}ASSET_TAG_SYNC_TYPE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_SYNC_TYPE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_SYNC_TYPE.<get-ASSET_TAG_SYNC_TYPE>|<get-ASSET_TAG_SYNC_TYPE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_TYPE_MASK // platform.AssetStoreKit.AssetType/ASSET_TAG_TYPE_MASK|{}ASSET_TAG_TYPE_MASK[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_TYPE_MASK>(): kotlin/Int // platform.AssetStoreKit.AssetType/ASSET_TAG_TYPE_MASK.<get-ASSET_TAG_TYPE_MASK>|<get-ASSET_TAG_TYPE_MASK>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_UPDATE_TIME // platform.AssetStoreKit.AssetType/ASSET_TAG_UPDATE_TIME|{}ASSET_TAG_UPDATE_TIME[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_UPDATE_TIME>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_UPDATE_TIME.<get-ASSET_TAG_UPDATE_TIME>|<get-ASSET_TAG_UPDATE_TIME>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TAG_WRAP_TYPE // platform.AssetStoreKit.AssetType/ASSET_TAG_WRAP_TYPE|{}ASSET_TAG_WRAP_TYPE[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TAG_WRAP_TYPE>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TAG_WRAP_TYPE.<get-ASSET_TAG_WRAP_TYPE>|<get-ASSET_TAG_WRAP_TYPE>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TYPE_BOOL // platform.AssetStoreKit.AssetType/ASSET_TYPE_BOOL|{}ASSET_TYPE_BOOL[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TYPE_BOOL>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TYPE_BOOL.<get-ASSET_TYPE_BOOL>|<get-ASSET_TYPE_BOOL>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TYPE_BYTES // platform.AssetStoreKit.AssetType/ASSET_TYPE_BYTES|{}ASSET_TYPE_BYTES[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TYPE_BYTES>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TYPE_BYTES.<get-ASSET_TYPE_BYTES>|<get-ASSET_TYPE_BYTES>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_TYPE_NUMBER // platform.AssetStoreKit.AssetType/ASSET_TYPE_NUMBER|{}ASSET_TYPE_NUMBER[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_TYPE_NUMBER>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_TYPE_NUMBER.<get-ASSET_TYPE_NUMBER>|<get-ASSET_TYPE_NUMBER>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_UNSUPPORTED // platform.AssetStoreKit.AssetType/ASSET_UNSUPPORTED|{}ASSET_UNSUPPORTED[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_UNSUPPORTED>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_UNSUPPORTED.<get-ASSET_UNSUPPORTED>|<get-ASSET_UNSUPPORTED>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_WRAP_TYPE_NEVER // platform.AssetStoreKit.AssetType/ASSET_WRAP_TYPE_NEVER|{}ASSET_WRAP_TYPE_NEVER[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_WRAP_TYPE_NEVER>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_WRAP_TYPE_NEVER.<get-ASSET_WRAP_TYPE_NEVER>|<get-ASSET_WRAP_TYPE_NEVER>(){}[100]
+final const val platform.AssetStoreKit.AssetType/ASSET_WRAP_TYPE_TRUSTED_ACCOUNT // platform.AssetStoreKit.AssetType/ASSET_WRAP_TYPE_TRUSTED_ACCOUNT|{}ASSET_WRAP_TYPE_TRUSTED_ACCOUNT[100]
+    final fun platform.AssetStoreKit.AssetType/<get-ASSET_WRAP_TYPE_TRUSTED_ACCOUNT>(): kotlin/UInt // platform.AssetStoreKit.AssetType/ASSET_WRAP_TYPE_TRUSTED_ACCOUNT.<get-ASSET_WRAP_TYPE_TRUSTED_ACCOUNT>|<get-ASSET_WRAP_TYPE_TRUSTED_ACCOUNT>(){}[100]

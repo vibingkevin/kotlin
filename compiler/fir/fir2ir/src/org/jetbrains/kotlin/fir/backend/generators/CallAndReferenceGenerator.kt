@@ -6,20 +6,27 @@
 package org.jetbrains.kotlin.fir.backend.generators
 
 import org.jetbrains.kotlin.KtFakeSourceElementKind
+import org.jetbrains.kotlin.backend.common.implicitInvoke
 import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.backend.*
+import org.jetbrains.kotlin.fir.backend.toIrType
 import org.jetbrains.kotlin.fir.backend.utils.*
+import org.jetbrains.kotlin.fir.backend.utils.buildSubstitutorByCalledCallable
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.utils.*
 import org.jetbrains.kotlin.fir.diagnostics.ConeSimpleDiagnostic
 import org.jetbrains.kotlin.fir.expressions.*
+import org.jetbrains.kotlin.fir.expressions.FirAnnotationCall
+import org.jetbrains.kotlin.fir.expressions.FirDelegatedConstructorCall
+import org.jetbrains.kotlin.fir.expressions.FirFunctionCall
 import org.jetbrains.kotlin.fir.expressions.builder.buildAnnotationCall
 import org.jetbrains.kotlin.fir.expressions.impl.FirResolvedArgumentList
 import org.jetbrains.kotlin.fir.java.declarations.FirJavaField
 import org.jetbrains.kotlin.fir.references.*
+import org.jetbrains.kotlin.fir.references.FirResolvedNamedReference
 import org.jetbrains.kotlin.fir.references.builder.buildResolvedNamedReference
 import org.jetbrains.kotlin.fir.resolve.*
 import org.jetbrains.kotlin.fir.resolve.calls.FirSimpleSyntheticPropertySymbol
@@ -36,10 +43,10 @@ import org.jetbrains.kotlin.fir.symbols.lazyResolveToPhase
 import org.jetbrains.kotlin.fir.types.*
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
+import org.jetbrains.kotlin.ir.builders.declarations.UNDEFINED_PARAMETER_INDEX
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.expressions.*
 import org.jetbrains.kotlin.ir.expressions.impl.*
-import org.jetbrains.kotlin.ir.implicitInvoke
 import org.jetbrains.kotlin.ir.symbols.*
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.util.*
@@ -81,6 +88,12 @@ class CallAndReferenceGenerator(
             )
         }
 
+        // val x by y ->
+        //   val `x$delegate` = y
+        //   val x get() = `x$delegate`.getValue(this, ::x)
+        // The reference here (like the rest of the accessor) has DefaultAccessor source kind.
+        val isForDelegate = callableReferenceAccess.source?.kind is KtFakeSourceElementKind.DelegatedPropertyAccessor
+        val origin = if (isForDelegate) IrStatementOrigin.PROPERTY_REFERENCE_FOR_DELEGATE else null
         return callableReferenceAccess.convertWithOffsets { startOffset, endOffset ->
 
             fun FirCallableSymbol<*>.toSymbolForCall(): IrSymbol? {
@@ -93,19 +106,39 @@ class CallAndReferenceGenerator(
 
             fun convertReferenceToRegularProperty(propertySymbol: FirPropertySymbol): IrExpression? {
                 val irPropertySymbol = propertySymbol.toSymbolForCall() as? IrPropertySymbol ?: return null
-                val referencedPropertyGetterSymbol = declarationStorage.findGetterOfProperty(irPropertySymbol)!!
+                val referencedPropertyGetterSymbol = declarationStorage.findGetterOfProperty(irPropertySymbol)
                 val referencedPropertySetterSymbol = runIf(callableReferenceAccess.resolvedType.isKMutableProperty(session)) {
                     declarationStorage.findSetterOfProperty(irPropertySymbol)
                 }
 
-                return adapterGenerator.generateRichPropertyReference(
-                    callableReferenceAccess,
-                    type,
-                    explicitReceiverExpression,
-                    irPropertySymbol,
-                    referencedPropertyGetterSymbol,
-                    referencedPropertySetterSymbol,
-                )
+                // TODO(KT-86453) drop else branch and always generate rich reference
+                return if (referencedPropertyGetterSymbol != null && propertySymbol.hasContextParameters) {
+                    adapterGenerator.generateRichPropertyReference(
+                        callableReferenceAccess,
+                        type,
+                        explicitReceiverExpression,
+                        irPropertySymbol,
+                        referencedPropertyGetterSymbol,
+                        referencedPropertySetterSymbol,
+                        callableReferenceAccess.contextArguments.map { visitor.convertToIrExpression(it) },
+                        isForDelegate,
+                    )
+                } else {
+                    val backingFieldSymbol = when {
+                        referencedPropertyGetterSymbol != null -> null
+                        else -> declarationStorage.findBackingFieldOfProperty(irPropertySymbol)
+                    }
+                    IrPropertyReferenceImpl(
+                        startOffset, endOffset, type, irPropertySymbol,
+                        typeArgumentsCount = callableReferenceAccess.toResolvedCallableSymbol()?.fir?.typeParameters?.size ?: 0,
+                        field = backingFieldSymbol,
+                        getter = referencedPropertyGetterSymbol,
+                        setter = referencedPropertySetterSymbol,
+                        origin = origin
+                    )
+                        .applyTypeArguments(callableReferenceAccess)
+                        .applyReceiversAndArguments(callableReferenceAccess, firSymbol, explicitReceiverExpression)
+                }
             }
 
             fun convertReferenceToSyntheticProperty(propertySymbol: FirSimpleSyntheticPropertySymbol): IrExpression? {
@@ -122,52 +155,87 @@ class CallAndReferenceGenerator(
                         declarationStorage.getIrFunctionSymbol(it) as? IrSimpleFunctionSymbol? ?: return null
                     }
                 }
-                return adapterGenerator.generateRichPropertyReference(
-                    callableReferenceAccess,
-                    type,
-                    explicitReceiverExpression,
-                    irPropertySymbol,
-                    referencedPropertyGetterSymbol,
-                    referencedPropertySetterSymbol,
+                return IrPropertyReferenceImpl(
+                    startOffset, endOffset, type, irPropertySymbol,
+                    typeArgumentsCount = callableReferenceAccess.toResolvedCallableSymbol()?.fir?.typeParameters?.size ?: 0,
+                    field = null,
+                    getter = referencedPropertyGetterSymbol,
+                    setter = referencedPropertySetterSymbol,
+                    origin = origin
                 )
+                    .applyTypeArguments(callableReferenceAccess)
+                    .applyReceiversAndArguments(callableReferenceAccess, firSymbol, explicitReceiverExpression)
             }
 
             fun convertReferenceToLocalDelegatedProperty(propertySymbol: FirPropertySymbol): IrExpression? {
                 val irPropertySymbol = propertySymbol.toSymbolForCall() as? IrLocalDelegatedPropertySymbol ?: return null
 
-                return adapterGenerator.generateRichPropertyReference(
-                    callableReferenceAccess,
-                    type,
-                    explicitReceiverExpression,
-                    irPropertySymbol,
-                    declarationStorage.findGetterOfProperty(irPropertySymbol),
-                    declarationStorage.findSetterOfProperty(irPropertySymbol),
+                return IrLocalDelegatedPropertyReferenceImpl(
+                    startOffset, endOffset, type, irPropertySymbol,
+                    delegate = declarationStorage.findDelegateVariableOfProperty(irPropertySymbol),
+                    getter = declarationStorage.findGetterOfProperty(irPropertySymbol),
+                    setter = declarationStorage.findSetterOfProperty(irPropertySymbol),
+                    origin = origin
                 )
             }
 
             fun convertReferenceToField(fieldSymbol: FirFieldSymbol): IrExpression {
+                val field = fieldSymbol.fir
                 val irPropertySymbol = fieldSymbol.toSymbolForCall() as IrPropertySymbol
                 val irFieldSymbol = declarationStorage.findBackingFieldOfProperty(irPropertySymbol)!!
-                return adapterGenerator.generateRichPropertyReferenceForField(
-                    callableReferenceAccess,
-                    type,
-                    explicitReceiverExpression,
+                return IrPropertyReferenceImpl(
+                    startOffset, endOffset, type,
                     irPropertySymbol,
-                    irFieldSymbol,
+                    typeArgumentsCount = 0,
+                    field = irFieldSymbol,
+                    getter = runIf(!field.isStatic) { declarationStorage.findGetterOfProperty(irPropertySymbol) },
+                    setter = runIf(!field.isStatic) { declarationStorage.findSetterOfProperty(irPropertySymbol) },
+                    origin
                 )
+                    .applyReceiversAndArguments(callableReferenceAccess, firSymbol, explicitReceiverExpression)
             }
 
             fun convertReferenceToFunction(functionSymbol: FirFunctionSymbol<*>): IrExpression? {
                 val irFunctionSymbol = functionSymbol.toSymbolForCall() as? IrFunctionSymbol ?: return null
 
                 require(type is IrSimpleType)
+                var function = callableReferenceAccess.calleeReference.toResolvedFunctionSymbol()!!.fir
+                if (function is FirConstructor) {
+                    // The number of type parameters of typealias constructor may mismatch with that number in the original constructor.
+                    // And for IR, we need to use the original constructor as a source of truth
+                    function = function.typeAliasConstructorInfo?.originalConstructor ?: function
+                }
 
-                return adapterGenerator.generateRichFunctionReference(
-                    callableReferenceAccess,
-                    type,
-                    explicitReceiverExpression,
-                    irFunctionSymbol
-                )
+                // TODO(KT-86453) drop else branches and always generate rich reference
+                return if (callableReferenceAccess.contextArguments.isNotEmpty()) {
+                    adapterGenerator.generateRichFunctionReference(
+                        callableReferenceAccess,
+                        type,
+                        explicitReceiverExpression,
+                        irFunctionSymbol,
+                        callableReferenceAccess.contextArguments.map { visitor.convertToIrExpression(it) }
+                    )
+                } else if (adapterGenerator.needToGenerateAdaptedCallableReference(callableReferenceAccess, type, function)) {
+                    // Receivers are being applied inside
+                    adapterGenerator.generateAdaptedCallableReference(
+                        callableReferenceAccess,
+                        explicitReceiverExpression,
+                        irFunctionSymbol,
+                        type
+                    )
+                } else {
+                    IrFunctionReferenceImplWithShape(
+                        startOffset, endOffset, type, irFunctionSymbol,
+                        typeArgumentsCount = function.typeParameters.size,
+                        valueArgumentsCount = function.valueParameters.size + function.contextParameters.size,
+                        contextParameterCount = function.contextParameters.size,
+                        hasDispatchReceiver = function.dispatchReceiverType != null,
+                        hasExtensionReceiver = function.isInstanceExtension,
+                        reflectionTarget = irFunctionSymbol
+                    )
+                        .applyTypeArguments(callableReferenceAccess)
+                        .applyReceiversAndArguments(callableReferenceAccess, firSymbol, explicitReceiverExpression)
+                }
             }
 
             when (firSymbol) {
@@ -727,8 +795,7 @@ class CallAndReferenceGenerator(
         return null
     }
 
-    internal fun findInjectedValue(calleeReference: FirReference): InjectedValue? =
-        extensions.findInjectedValue(calleeReference, conversionScope)
+    internal fun findInjectedValue(calleeReference: FirReference) = extensions.findInjectedValue(calleeReference, conversionScope)
 
     fun convertToIrSetCall(
         variableAssignment: FirVariableAssignment,
@@ -1203,7 +1270,8 @@ class CallAndReferenceGenerator(
     }
 
     private fun FirCallableSymbol<*>.isFunctionFromAny(): Boolean {
-        return this is FirNamedFunctionSymbol && isMethodOfAny
+        if (this !is FirNamedFunctionSymbol) return false
+        return isMethodOfAny
     }
 
     private fun generateErrorCallExpression(
@@ -1314,7 +1382,7 @@ class CallAndReferenceGenerator(
         }
     }
 
-    fun IrExpression.applyTypeArguments(
+    private fun IrExpression.applyTypeArguments(
         typeArguments: List<ConeKotlinType>?,
         typeParameters: List<FirTypeParameter>?,
     ): IrExpression {
@@ -1558,8 +1626,7 @@ class CallAndReferenceGenerator(
     ): IrExpression? {
         val function = (call as? FirResolvable)?.calleeReference?.toResolvedFunctionSymbol()?.fir
         val argumentList = call.argumentList as? FirResolvedArgumentList
-        val annotationMode = visitor.annotationMode
-        if (function == null || argumentList == null || !annotationMode && argumentList.mappingIncludingContextArguments.isEmpty()) {
+        if (function == null || argumentList == null || !visitor.annotationMode && argumentList.mappingIncludingContextArguments.isEmpty()) {
             putContextArguments(call, receiverInfo)
             return null
         }
@@ -1569,131 +1636,114 @@ class CallAndReferenceGenerator(
         val substitutor = (call as? FirFunctionCall)?.buildSubstitutorByCalledCallable() ?: ConeSubstitutor.Empty
         val contextArgumentCount = contextParameters.size
 
-        if (annotationMode) {
+        data class ArgumentInfo(val parameter: FirValueParameter, val expression: IrExpression, val parameterIndex: Int)
+
+        // Convert all context and value arguments.
+        // It's important to preserve the order of the explicit arguments including explicit context arguments
+        // because they can have side effects.
+        // Implicit context arguments are also in the list for convenience but their order doesn't matter because they can't have
+        // side effects.
+        val converted = buildList {
+            (call as? FirContextArgumentListOwner)?.contextArguments?.forEachIndexed { index, contextArgument ->
+                // Only convert implicit context arguments here, explicit ones will be converted below to preserve the order.
+                if (contextArgument in argumentList.mappingIncludingContextArguments) return@forEachIndexed
+                val parameter = contextParameters[index]
+                val parameterIndex = receiverInfo.contextArgumentOffset() + index
+
+                val irExpression = convertArgument(contextArgument, parameter, substitutor)
+                add(ArgumentInfo(parameter, irExpression, parameterIndex))
+            }
+
             argumentList.mappingIncludingContextArguments.entries.forEach { [argument, parameter] ->
-                if (visitor.isGetClassOfUnresolvedTypeInAnnotation(argument)) return@forEach
-
-                val argToConvert = when {
-                    call is FirAnnotation -> call.argumentMapping.mapping[parameter.name]
-                    else -> argument
-                }
-
-                arguments[valueParameters.indexOf(parameter)] =
-                    argToConvert?.let { convertArgument(it, parameter, ConeSubstitutor.Empty) }
-                        ?: IrErrorExpressionImpl(
-                            startOffset, endOffset, type,
-                            "No evaluated argument found for parameter `${parameter.name}` in ${call.render()}"
-                        )
-            }
-            for ([index, parameter] in valueParameters.withIndex()) {
-                if (parameter.isVararg &&
-                    !argumentList.mapping.containsValue(parameter) &&
-                    !function.itOrExpectHasDefaultParameterValue(index)
-                ) {
-                    arguments[index] = run {
-                        val varargType = parameter.returnTypeRef.toIrType()
-                        IrVarargImpl(
-                            UNDEFINED_OFFSET,
-                            UNDEFINED_OFFSET,
-                            varargType,
-                            varargType.getArrayElementType(builtins)
-                        )
-                    }
-                }
-            }
-            return this
-        } else {
-            data class ArgumentInfo(val parameter: FirValueParameter, val expression: IrExpression, val parameterIndex: Int)
-
-            // Convert all context and value arguments.
-            // It's important to preserve the order of the explicit arguments including explicit context arguments
-            // because they can have side effects.
-            // Implicit context arguments are also in the list for convenience but their order doesn't matter because they can't have
-            // side effects.
-            var needArgumentReordering = false
-            val converted = buildList {
-                (call as? FirContextArgumentListOwner)?.contextArguments?.forEachIndexed { index, contextArgument ->
-                    // Only convert implicit context arguments here, explicit ones will be converted below to preserve the order.
-                    if (contextArgument in argumentList.mappingIncludingContextArguments) return@forEachIndexed
-                    val parameter = contextParameters[index]
-                    val parameterIndex = receiverInfo.contextArgumentOffset() + index
-
-                    val irExpression = convertArgument(contextArgument, parameter, substitutor)
-                    add(ArgumentInfo(parameter, irExpression, parameterIndex))
-                }
-
-                var hasOutOfOrderArguments = false
-                var anyArgumentHasSideEffect = false
-                var explicitContextArgumentHasSideEffect = false
-                var lastParameterIndex = -1
-
-                argumentList.mappingIncludingContextArguments.entries.forEach { [argument, parameter] ->
+                if (!visitor.isGetClassOfUnresolvedTypeInAnnotation(argument)) {
                     val parameterIndex = if (parameter.valueParameterKind == FirValueParameterKind.Regular) {
                         receiverInfo.valueArgumentOffset(contextArgumentCount) + valueParameters.indexOf(parameter)
                     } else {
                         receiverInfo.contextArgumentOffset() + contextParameters.indexOf(parameter)
                     }
-                    val irExpression = convertArgument(argument, parameter, substitutor)
+                    val argToConvert = when {
+                        visitor.annotationMode && call is FirAnnotation -> call.argumentMapping.mapping[parameter.name]
+                        else -> argument
+                    }
+                    val irExpression = argToConvert?.let { convertArgument(it, parameter, substitutor) }
+                        ?: IrErrorExpressionImpl(
+                            startOffset, endOffset, type,
+                            "No evaluated argument found for parameter `${parameter.name}` in ${call.render()}"
+                        )
                     add(ArgumentInfo(parameter, irExpression, parameterIndex))
-
-                    // Annotation argument are always constant and have no side effects
-                    if (irExpression.hasSideEffects()) {
-                        anyArgumentHasSideEffect = true
-                        if (parameter.valueParameterKind == FirValueParameterKind.ContextParameter) {
-                            explicitContextArgumentHasSideEffect = true
-                        }
-                    }
-                    if (parameterIndex < lastParameterIndex) {
-                        hasOutOfOrderArguments = true
-                    }
-                    lastParameterIndex = parameterIndex
                 }
-
-                // We need to write the arguments to temporary variables in their lexical order to preserve the order of their side effects
-                // - If any argument has a side effect and arguments are out of order.
-                //   This is slightly too aggressive but probably harmless
-                //   because the subset of out-of-order arguments could be actually free of side effects.
-                // - If an explicit context argument has a side effect and the extension receiver has a side effect
-                //   That's because lexically, the extension receiver appears before any explicit context argument,
-                //   but in IR, context arguments are ordered before the extension receiver.
-                //   We don't care about the dispatch receiver because it always has index 0.
-                needArgumentReordering = anyArgumentHasSideEffect && hasOutOfOrderArguments ||
-                        explicitContextArgumentHasSideEffect && receiverInfo.hasExtensionReceiver &&
-                        arguments[receiverInfo.extensionReceiverOffset(contextArgumentCount)]!!.hasSideEffects()
-            }
-            if (needArgumentReordering) {
-                return IrBlockImpl(startOffset, endOffset, type, IrStatementOrigin.ARGUMENTS_REORDERING_FOR_CALL).apply {
-                    fun IrExpression.freeze(nameHint: String): IrExpression {
-                        if (isUnchanging()) return this
-                        val [variable, symbol] = conversionScope.createTemporaryVariable(this, nameHint)
-                        statements.add(variable)
-                        return IrGetValueImpl(startOffset, endOffset, symbol, null)
-                    }
-
-                    // Freeze receivers first
-                    if (receiverInfo.hasDispatchReceiver) {
-                        arguments[0] = arguments[0]?.freeze($$"$this")
-                    }
-
-                    if (receiverInfo.hasExtensionReceiver) {
-                        val extensionReceiverIndex = receiverInfo.extensionReceiverOffset(contextArgumentCount)
-                        arguments[extensionReceiverIndex] =
-                            arguments[extensionReceiverIndex]?.freeze($$"$receiver")
-                    }
-
-                    // Add and freeze context and value arguments in source order
-                    for ((val parameter, val irArgument = expression, val parameterIndex) in converted) {
-                        arguments[parameterIndex] = irArgument.freeze(parameter.name.asString())
-                    }
-                    statements.add(this@applyArgumentsWithReorderingIfNeeded)
-                }
-            } else {
-                for ((val irArgument = expression, val parameterIndex) in converted) {
-                    arguments[parameterIndex] = irArgument
-                }
-                return this
             }
         }
+
+        // If none of the parameters have side effects, the evaluation order doesn't matter anyway.
+        // For annotations, this is always true, since arguments have to be compile-time constants.
+        if (!visitor.annotationMode && !converted.all { (val _ = parameter, val irArgument = expression) -> irArgument.hasNoSideEffects() } &&
+            needArgumentReordering(argumentList.mappingIncludingContextArguments.values, contextParameters + valueParameters)
+        ) {
+            return IrBlockImpl(startOffset, endOffset, type, IrStatementOrigin.ARGUMENTS_REORDERING_FOR_CALL).apply {
+                fun IrExpression.freeze(nameHint: String): IrExpression {
+                    if (isUnchanging()) return this
+                    val [variable, symbol] = conversionScope.createTemporaryVariable(this, nameHint)
+                    statements.add(variable)
+                    return IrGetValueImpl(startOffset, endOffset, symbol, null)
+                }
+
+                // Freeze receivers first
+                if (receiverInfo.hasDispatchReceiver) {
+                    arguments[0] = arguments[0]?.freeze($$"$this")
+                }
+
+                if (receiverInfo.hasExtensionReceiver) {
+                    val extensionReceiverIndex = receiverInfo.extensionReceiverOffset(contextArgumentCount)
+                    arguments[extensionReceiverIndex] = arguments[extensionReceiverIndex]?.freeze($$"$receiver")
+                }
+
+                // Add and freeze context and value arguments in source order
+                for ((val parameter, val irArgument = expression, val parameterIndex) in converted) {
+                    arguments[parameterIndex] = irArgument.freeze(parameter.name.asString())
+                }
+                statements.add(this@applyArgumentsWithReorderingIfNeeded)
+            }
+        } else {
+            for ((val _ = parameter, val irArgument = expression, val parameterIndex) in converted) {
+                arguments[parameterIndex] = irArgument
+            }
+            if (visitor.annotationMode) {
+                val function = call.toReference(session)?.toResolvedCallableSymbol()?.fir as? FirFunction
+                for ([index, parameter] in valueParameters.withIndex()) {
+                    if (parameter.isVararg && !argumentList.mapping.containsValue(parameter)) {
+                        val value = if (function?.itOrExpectHasDefaultParameterValue(index) == true) {
+                            null
+                        } else {
+                            val varargType = parameter.returnTypeRef.toIrType()
+                            IrVarargImpl(
+                                UNDEFINED_OFFSET,
+                                UNDEFINED_OFFSET,
+                                varargType,
+                                varargType.getArrayElementType(builtins)
+                            )
+                        }
+                        arguments[receiverInfo.valueArgumentOffset(contextArgumentCount) + index] = value
+                    }
+                }
+            }
+            return this
+        }
+    }
+
+    private fun needArgumentReordering(
+        parametersInArgumentOrder: Collection<FirValueParameter>,
+        contextAndValueParameters: List<FirValueParameter>,
+    ): Boolean {
+        var lastValueParameterIndex = UNDEFINED_PARAMETER_INDEX
+        for (parameter in parametersInArgumentOrder) {
+            val index = contextAndValueParameters.indexOf(parameter)
+            if (index < lastValueParameterIndex) {
+                return true
+            }
+            lastValueParameterIndex = index
+        }
+        return false
     }
 
     /**

@@ -10,7 +10,7 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
-#include "mm/AppStateTrackingTestSupport.hpp"
+#include "AppStateTrackingTestSupport.hpp"
 #include "ClockTestSupport.hpp"
 #include "SingleThreadExecutor.hpp"
 #include "TestSupport.hpp"
@@ -246,7 +246,7 @@ TEST_F(AdaptiveSchedulerTest, TuneTargetHeap) {
     schedulerTestApi.OnPerformFullGC();
     schedulerTestApi.onGCFinish(1, 10);
 
-    EXPECT_THAT(config.targetHeapBytes.load(), 20);
+    EXPECT_THAT(config.targetHeapBytes.load(), 15);
 
     EXPECT_CALL(schedulerTestApi.scheduleGC(), Call()).WillOnce(testing::Return(2));
     // For a total heap of 20.
@@ -255,7 +255,7 @@ TEST_F(AdaptiveSchedulerTest, TuneTargetHeap) {
     schedulerTestApi.OnPerformFullGC();
     schedulerTestApi.onGCFinish(2, 20);
 
-    EXPECT_THAT(config.targetHeapBytes.load(), 40);
+    EXPECT_THAT(config.targetHeapBytes.load(), 27);
 
     EXPECT_CALL(schedulerTestApi.scheduleGC(), Call()).WillOnce(testing::Return(3));
     // For a total heap of 60.
@@ -293,8 +293,8 @@ TEST_F(AdaptiveSchedulerTest, TuneTargetHeap) {
     // Dropping to 1
     schedulerTestApi.onGCFinish(6, 1);
 
-    // But the minimum is set to 5.
-    EXPECT_THAT(config.targetHeapBytes.load(), 5);
+    // Averaging with the previous target keeps the new target above the minimum.
+    EXPECT_THAT(config.targetHeapBytes.load(), 26);
 }
 
 TEST_F(AdaptiveSchedulerTest, DoNotCollectOnTimerInBackground) {

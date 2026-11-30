@@ -1,6 +1,5 @@
 CONSTRUCTOR:
   KaSamConstructorSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: /IntPredicate
   contextParameters: []
@@ -15,8 +14,6 @@ CONSTRUCTOR:
   modality: FINAL
   name: IntPredicate
   origin: SAM_CONSTRUCTOR
-  psi: KtClass
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     abbreviation: null
@@ -36,11 +33,11 @@ CONSTRUCTOR:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -58,15 +55,13 @@ CONSTRUCTOR:
       modality: FINAL
       name: function
       origin: SAM_CONSTRUCTOR
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaFunctionType:
         abbreviation: null
         annotations: []
         classId: kotlin/Function1
-        contextParameterTypes: []
+        contextReceivers: []
+        hasContextReceivers: false
         hasReceiver: false
         isReflectType: false
         isSuspend: false
@@ -179,7 +174,6 @@ CONSTRUCTOR:
         isMarkedNullable: false
         isNullable: false
         hasFlexibleNullability: false
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
@@ -192,12 +186,10 @@ CONSTRUCTOR:
   getContainingJvmClassName: null
   getContainingModule: KaDanglingFileModule "Temporary file"
   deprecation: null
-  javaMethodName: null
   importableFqName: IntPredicate
 
 FUNCTIONAL INTERFACE:
   KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: IntPredicate
   classKind: INTERFACE
@@ -214,8 +206,6 @@ FUNCTIONAL INTERFACE:
   modality: ABSTRACT
   name: IntPredicate
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       abbreviation: null

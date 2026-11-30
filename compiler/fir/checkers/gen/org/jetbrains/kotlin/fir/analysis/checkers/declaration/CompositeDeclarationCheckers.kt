@@ -20,53 +20,53 @@ class CompositeDeclarationCheckers(val predicate: (FirCheckerWithMppKind) -> Boo
     constructor(mppKind: MppCheckerKind) : this({ it.mppKind == mppKind })
 
     override val basicDeclarationCheckers: Set<FirBasicDeclarationChecker>
-        field: MutableSet<FirBasicDeclarationChecker> = []
+        field: MutableSet<FirBasicDeclarationChecker> = mutableSetOf()
     override val callableDeclarationCheckers: Set<FirCallableDeclarationChecker>
-        field: MutableSet<FirCallableDeclarationChecker> = []
+        field: MutableSet<FirCallableDeclarationChecker> = mutableSetOf()
     override val functionCheckers: Set<FirFunctionChecker>
-        field: MutableSet<FirFunctionChecker> = []
+        field: MutableSet<FirFunctionChecker> = mutableSetOf()
     override val namedFunctionCheckers: Set<FirNamedFunctionChecker>
-        field: MutableSet<FirNamedFunctionChecker> = []
+        field: MutableSet<FirNamedFunctionChecker> = mutableSetOf()
     override val propertyCheckers: Set<FirPropertyChecker>
-        field: MutableSet<FirPropertyChecker> = []
+        field: MutableSet<FirPropertyChecker> = mutableSetOf()
     override val classLikeCheckers: Set<FirClassLikeChecker>
-        field: MutableSet<FirClassLikeChecker> = []
+        field: MutableSet<FirClassLikeChecker> = mutableSetOf()
     override val classCheckers: Set<FirClassChecker>
-        field: MutableSet<FirClassChecker> = []
+        field: MutableSet<FirClassChecker> = mutableSetOf()
     override val regularClassCheckers: Set<FirRegularClassChecker>
-        field: MutableSet<FirRegularClassChecker> = []
+        field: MutableSet<FirRegularClassChecker> = mutableSetOf()
     override val constructorCheckers: Set<FirConstructorChecker>
-        field: MutableSet<FirConstructorChecker> = []
+        field: MutableSet<FirConstructorChecker> = mutableSetOf()
     override val fileCheckers: Set<FirFileChecker>
-        field: MutableSet<FirFileChecker> = []
+        field: MutableSet<FirFileChecker> = mutableSetOf()
     override val scriptCheckers: Set<FirScriptChecker>
-        field: MutableSet<FirScriptChecker> = []
+        field: MutableSet<FirScriptChecker> = mutableSetOf()
     override val replSnippetCheckers: Set<FirReplSnippetChecker>
-        field: MutableSet<FirReplSnippetChecker> = []
+        field: MutableSet<FirReplSnippetChecker> = mutableSetOf()
     override val typeParameterCheckers: Set<FirTypeParameterChecker>
-        field: MutableSet<FirTypeParameterChecker> = []
+        field: MutableSet<FirTypeParameterChecker> = mutableSetOf()
     override val typeAliasCheckers: Set<FirTypeAliasChecker>
-        field: MutableSet<FirTypeAliasChecker> = []
+        field: MutableSet<FirTypeAliasChecker> = mutableSetOf()
     override val anonymousFunctionCheckers: Set<FirAnonymousFunctionChecker>
-        field: MutableSet<FirAnonymousFunctionChecker> = []
+        field: MutableSet<FirAnonymousFunctionChecker> = mutableSetOf()
     override val propertyAccessorCheckers: Set<FirPropertyAccessorChecker>
-        field: MutableSet<FirPropertyAccessorChecker> = []
+        field: MutableSet<FirPropertyAccessorChecker> = mutableSetOf()
     override val backingFieldCheckers: Set<FirBackingFieldChecker>
-        field: MutableSet<FirBackingFieldChecker> = []
+        field: MutableSet<FirBackingFieldChecker> = mutableSetOf()
     override val valueParameterCheckers: Set<FirValueParameterChecker>
-        field: MutableSet<FirValueParameterChecker> = []
+        field: MutableSet<FirValueParameterChecker> = mutableSetOf()
     override val enumEntryCheckers: Set<FirEnumEntryChecker>
-        field: MutableSet<FirEnumEntryChecker> = []
+        field: MutableSet<FirEnumEntryChecker> = mutableSetOf()
     override val anonymousObjectCheckers: Set<FirAnonymousObjectChecker>
-        field: MutableSet<FirAnonymousObjectChecker> = []
+        field: MutableSet<FirAnonymousObjectChecker> = mutableSetOf()
     override val anonymousInitializerCheckers: Set<FirAnonymousInitializerChecker>
-        field: MutableSet<FirAnonymousInitializerChecker> = []
+        field: MutableSet<FirAnonymousInitializerChecker> = mutableSetOf()
     override val receiverParameterCheckers: Set<FirReceiverParameterChecker>
-        field: MutableSet<FirReceiverParameterChecker> = []
+        field: MutableSet<FirReceiverParameterChecker> = mutableSetOf()
     override val controlFlowAnalyserCheckers: Set<FirControlFlowChecker>
-        field: MutableSet<FirControlFlowChecker> = []
+        field: MutableSet<FirControlFlowChecker> = mutableSetOf()
     override val variableAssignmentCfaBasedCheckers: Set<AbstractFirPropertyInitializationChecker>
-        field: MutableSet<AbstractFirPropertyInitializationChecker> = []
+        field: MutableSet<AbstractFirPropertyInitializationChecker> = mutableSetOf()
 
     @CheckersComponentInternal
     fun register(checkers: DeclarationCheckers) {

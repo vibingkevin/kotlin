@@ -16,13 +16,13 @@ fun getColor() = Color.RED
 fun test() {
     val color = getColor()
 
-    <!WHEN_SUBJECT_CAN_BE_NULL_IN_JAVA!>when<!> (Optional.ofNullable(color).orElse(Color.BLUE)) {
+    when (Optional.ofNullable(color).orElse(Color.BLUE)) {
         Color.RED   -> println("red")
         Color.BLUE  -> println("blue")
         Color.GREEN -> println("green")
     }
 
-    <!WHEN_SUBJECT_CAN_BE_NULL_IN_JAVA!>when<!> (Optional.ofNullable(Color.RED).orElse(Color.BLUE)) {
+    when (Optional.ofNullable(Color.RED).orElse(Color.BLUE)) {
         Color.RED   -> println("red")
         Color.BLUE  -> println("blue")
         Color.GREEN -> println("green")

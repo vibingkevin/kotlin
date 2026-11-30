@@ -13,29 +13,28 @@ import org.jetbrains.kotlin.name.FqName
 
 @Deprecated(
     "Unintentionally exposed implementation detail. Get the 'ClassId' from the Java class symbol instead",
-    level = DeprecationLevel.HIDDEN
+    level = DeprecationLevel.ERROR
 )
 public val PsiClass.classId: ClassId?
-    get() = computeClassId()
+    get() {
+        val packageName = (containingFile as? PsiClassOwner)?.packageName ?: return null
+        if (qualifiedName == null) return null
 
-private fun PsiClass.computeClassId(): ClassId? {
-    val packageName = (containingFile as? PsiClassOwner)?.packageName ?: return null
-    if (qualifiedName == null) return null
+        val classesChain = generateSequence(this) { it.containingClass }
+        if (classesChain.any { it is PsiAnonymousClass }) return null
 
-    val classesChain = generateSequence(this) { it.containingClass }
-    if (classesChain.any { it is PsiAnonymousClass }) return null
+        val classNames = classesChain.mapTo(mutableListOf()) { it.name }.asReversed()
+        if (classNames.any { it == null }) return null
 
-    val classNames = classesChain.mapTo(mutableListOf()) { it.name }.asReversed()
-    if (classNames.any { it == null }) return null
+        return ClassId(FqName(packageName), FqName(classNames.joinToString(separator = ".")), isLocal = false)
+    }
 
-    return ClassId(FqName(packageName), FqName(classNames.joinToString(separator = ".")), isLocal = false)
-}
-
-@Deprecated("Unintentionally exposed implementation detail. Do not use", level = DeprecationLevel.HIDDEN)
+@Deprecated("Unintentionally exposed implementation detail. Do not use", level = DeprecationLevel.ERROR)
 public fun PsiClass.isLocalClass(): Boolean {
     val qualifiedName = this.qualifiedName ?: return true
 
-    val classId = computeClassId() ?: return true
+    @Suppress("DEPRECATION_ERROR")
+    val classId = classId ?: return true
 
     /*
     For a local class:

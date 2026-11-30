@@ -17,6 +17,7 @@ import kotlin.native.internal.ref.*
  * object is created, we try to create one of `WeakReferenceImpl`:
  * `PermanentWeakReferenceImpl` for permanent objects,
  * `ObjCWeakReferenceImpl` for objects coming from ObjC,
+ * `ArkWeakReferenceImpl` for reconstructible wrappers around ArkTS objects,
  * or `RegularWeakReferenceImpl` for all other Kotlin objects.
  * The latter are stored in object's extra data, so only one per object is created.
  * Every other weak reference contains a strong reference to the impl object.
@@ -67,3 +68,15 @@ internal class PermanentWeakReferenceImpl(val referred: Any): kotlin.native.ref.
 // Create a reference to the permanent object.
 @ExportForCppRuntime
 internal fun makePermanentWeakReferenceImpl(referred: Any) = PermanentWeakReferenceImpl(referred)
+
+// CRT implementation
+internal class CRTWeakReferenceImpl: WeakReferenceImpl() {
+    internal var referred: Long = 0 // specially handled in runtime code to account for tagging
+
+    @GCUnsafeCall("Konan_CRTWeakReferenceImpl_get")
+    @Escapes(0b11) // CRTWeakReferenceImpl return value must escape for weak reference machinery
+    external override fun get(): Any?
+}
+
+@ExportForCppRuntime
+internal fun makeCRTWeakReferenceImpl() = CRTWeakReferenceImpl()

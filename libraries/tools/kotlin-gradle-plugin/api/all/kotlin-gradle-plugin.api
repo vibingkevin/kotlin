@@ -148,7 +148,6 @@ public abstract class org/jetbrains/kotlin/gradle/dsl/KotlinAndroidProjectExtens
 	public synthetic fun getTarget ()Lorg/jetbrains/kotlin/gradle/plugin/KotlinTarget;
 	public fun getTarget ()Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinAndroidTarget;
 	public synthetic fun getTargetFuture$kotlin_gradle_plugin_common ()Lorg/jetbrains/kotlin/gradle/utils/Future;
-	public final fun sourceSets (Lkotlin/jvm/functions/Function1;)V
 	public fun target (Lkotlin/jvm/functions/Function1;)V
 }
 
@@ -323,9 +322,6 @@ public final class org/jetbrains/kotlin/gradle/execution/KotlinAggregatingExecut
 	public static fun configureAllExecutions (Lorg/jetbrains/kotlin/gradle/execution/KotlinAggregatingExecution;Lorg/gradle/api/Action;)V
 }
 
-public abstract interface annotation class org/jetbrains/kotlin/gradle/export/ExperimentalExportDsl : java/lang/annotation/Annotation {
-}
-
 public abstract class org/jetbrains/kotlin/gradle/incremental/IncrementalModuleInfoBuildService : org/gradle/api/services/BuildService, org/jetbrains/kotlin/gradle/incremental/IncrementalModuleInfoProvider {
 	public static final field Companion Lorg/jetbrains/kotlin/gradle/incremental/IncrementalModuleInfoBuildService$Companion;
 	public fun <init> ()V
@@ -468,7 +464,7 @@ public final class org/jetbrains/kotlin/gradle/plugin/GradleUtilsKt {
 }
 
 public class org/jetbrains/kotlin/gradle/plugin/KaptExtension : org/jetbrains/kotlin/gradle/dsl/KaptExtensionConfig {
-	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public fun <init> ()V
 	public fun annotationProcessor (Ljava/lang/String;)V
 	public fun annotationProcessors ([Ljava/lang/String;)V
 	public fun arguments (Lkotlin/jvm/functions/Function1;)V
@@ -484,7 +480,6 @@ public class org/jetbrains/kotlin/gradle/plugin/KaptExtension : org/jetbrains/ko
 	public fun getShowProcessorStats ()Z
 	public fun getStrictMode ()Z
 	public fun getStripMetadata ()Z
-	public fun getStubGenerationScheme ()Lorg/gradle/api/provider/Property;
 	public fun getUseBuildCache ()Z
 	public fun getUseLightAnalysis ()Z
 	public fun javacOptions (Lkotlin/jvm/functions/Function1;)V
@@ -624,6 +619,12 @@ public final class org/jetbrains/kotlin/gradle/plugin/KotlinNativeTargetConfigur
 
 public abstract class org/jetbrains/kotlin/gradle/plugin/KotlinOnlyTargetConfigurator : org/jetbrains/kotlin/gradle/plugin/AbstractKotlinTargetConfigurator {
 	public fun <init> (Z)V
+}
+
+public final class org/jetbrains/kotlin/gradle/plugin/KotlinPluginInMultipleProjectsHolderKt {
+	public static final field MULTIPLE_KOTLIN_PLUGINS_LOADED_WARNING Ljava/lang/String;
+	public static final field MULTIPLE_KOTLIN_PLUGINS_SPECIFIC_PROJECTS_INFO Ljava/lang/String;
+	public static final field MULTIPLE_KOTLIN_PLUGINS_SPECIFIC_PROJECTS_WARNING Ljava/lang/String;
 }
 
 public class org/jetbrains/kotlin/gradle/plugin/KotlinPluginWrapper : org/jetbrains/kotlin/gradle/plugin/AbstractKotlinPluginWrapper {
@@ -1192,7 +1193,7 @@ public class org/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeCompilationFacto
 	public final fun getTarget ()Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget;
 }
 
-public abstract class org/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget : org/jetbrains/kotlin/gradle/plugin/mpp/KotlinTargetWithBinaries, org/jetbrains/kotlin/gradle/dsl/HasConfigurableKotlinCompilerOptions, org/jetbrains/kotlin/gradle/plugin/mpp/archive/KotlinTargetWithKotlinArchiveSupport {
+public abstract class org/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget : org/jetbrains/kotlin/gradle/plugin/mpp/KotlinTargetWithBinaries, org/jetbrains/kotlin/gradle/dsl/HasConfigurableKotlinCompilerOptions {
 	public static final field Companion Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinNativeTarget$Companion;
 	public fun <init> (Lorg/gradle/api/Project;Lorg/jetbrains/kotlin/konan/target/KonanTarget;)V
 	public fun compilerOptions (Lkotlin/jvm/functions/Function1;)V
@@ -1411,6 +1412,7 @@ public abstract class org/jetbrains/kotlin/gradle/plugin/mpp/MetadataDependencyT
 	public fun <init> (Lorg/jetbrains/kotlin/gradle/plugin/KotlinSourceSet;Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;)V
 	protected final fun getParentLibrariesIndexFiles ()Lorg/gradle/api/provider/SetProperty;
 	protected final fun getTransformedLibrariesIndexFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public fun reportDiagnostic (Lorg/jetbrains/kotlin/gradle/plugin/diagnostics/ToolingDiagnostic;Z)V
 	public final fun transformMetadata ()V
 }
 
@@ -1418,8 +1420,6 @@ public final class org/jetbrains/kotlin/gradle/plugin/mpp/MetadataDependencyTran
 }
 
 public class org/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier : java/io/Serializable {
-	public static final field Companion Lorg/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier$Companion;
-	public synthetic fun <init> (ILjava/lang/String;Ljava/lang/String;Lkotlinx/serialization/internal/SerializationConstructorMarker;)V
 	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
@@ -1428,22 +1428,6 @@ public class org/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier :
 	public fun getModuleId ()Ljava/lang/String;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
-	public static final synthetic fun write$Self (Lorg/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier;Lkotlinx/serialization/encoding/CompositeEncoder;Lkotlinx/serialization/descriptors/SerialDescriptor;)V
-}
-
-public final class org/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
-	public static final field INSTANCE Lorg/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier$$serializer;
-	public fun childSerializers ()[Lkotlinx/serialization/KSerializer;
-	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
-	public fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lorg/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier;
-	public fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
-	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
-	public fun serialize (Lkotlinx/serialization/encoding/Encoder;Lorg/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier;)V
-	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
-}
-
-public final class org/jetbrains/kotlin/gradle/plugin/mpp/ModuleDependencyIdentifier$Companion {
-	public final fun serializer ()Lkotlinx/serialization/KSerializer;
 }
 
 public abstract class org/jetbrains/kotlin/gradle/plugin/mpp/MppDependencyProjectStructureMetadataExtractor {
@@ -1486,6 +1470,7 @@ public abstract class org/jetbrains/kotlin/gradle/plugin/mpp/apple/XCFrameworkTa
 	protected final fun getFatFrameworksDir ()Ljava/io/File;
 	public final fun getInputFrameworkFiles ()Ljava/util/Collection;
 	public final fun getOutputDir ()Ljava/io/File;
+	public fun reportDiagnostic (Lorg/jetbrains/kotlin/gradle/plugin/diagnostics/ToolingDiagnostic;Z)V
 	public final fun setBaseName (Lorg/gradle/api/provider/Provider;)V
 	public final fun setBuildType (Lorg/jetbrains/kotlin/gradle/plugin/mpp/NativeBuildType;)V
 	public final fun setOutputDir (Ljava/io/File;)V
@@ -1908,43 +1893,6 @@ public abstract interface class org/jetbrains/kotlin/gradle/plugin/mpp/compilati
 	public abstract fun getRuntimeOnlyConfiguration ()Lorg/gradle/api/artifacts/Configuration;
 }
 
-public abstract class org/jetbrains/kotlin/gradle/plugin/mpp/export/ExportExtension {
-	public final fun swift (Lkotlin/jvm/functions/Function1;)V
-	public final fun swift (Lorg/gradle/api/Action;)V
-}
-
-public abstract interface class org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportConfigurationDsl : org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportModuleOptionsDsl {
-	public abstract fun xcodeIntegration ()V
-	public abstract fun xcodeIntegration (Lkotlin/jvm/functions/Function1;)V
-	public abstract fun xcodeIntegration (Lorg/gradle/api/Action;)V
-}
-
-public abstract interface class org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportDependencyOptionsDsl : org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportModuleOptionsDsl {
-	public abstract fun getVisibility ()Lorg/gradle/api/provider/Property;
-}
-
-public abstract interface class org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportIntegration {
-	public abstract fun configure (Ljava/lang/Object;Lkotlin/jvm/functions/Function1;)V
-	public abstract fun configure (Ljava/lang/Object;Lorg/gradle/api/Action;)V
-	public abstract fun configure (Ljava/lang/Object;Lorg/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportVisibility;)V
-	public abstract fun getSettings ()Lorg/gradle/api/provider/MapProperty;
-}
-
-public abstract interface class org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportModuleOptionsDsl {
-	public abstract fun getModuleName ()Lorg/gradle/api/provider/Property;
-	public abstract fun getRootPackage ()Lorg/gradle/api/provider/Property;
-}
-
-public final class org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportVisibility : java/lang/Enum {
-	public static final field EXPOSED Lorg/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportVisibility;
-	public static final field HIDDEN Lorg/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportVisibility;
-	public static fun valueOf (Ljava/lang/String;)Lorg/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportVisibility;
-	public static fun values ()[Lorg/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportVisibility;
-}
-
-public abstract interface class org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportXcodeIntegration : org/jetbrains/kotlin/gradle/plugin/mpp/export/SwiftExportIntegration {
-}
-
 public class org/jetbrains/kotlin/gradle/plugin/mpp/external/DecoratedExternalKotlinCompilation$Delegate {
 }
 
@@ -2010,6 +1958,7 @@ public abstract class org/jetbrains/kotlin/gradle/plugin/sources/DefaultKotlinSo
 	public fun getExtras ()Lorg/jetbrains/kotlin/tooling/core/MutableExtras;
 	public fun getGeneratedKotlin ()Lorg/gradle/api/file/SourceDirectorySet;
 	public fun getImplementationConfigurationName ()Ljava/lang/String;
+	public fun getImplementationMetadataConfigurationName ()Ljava/lang/String;
 	public fun getKotlin ()Lorg/gradle/api/file/SourceDirectorySet;
 	public fun getLanguageSettings ()Lorg/jetbrains/kotlin/gradle/plugin/LanguageSettingsBuilder;
 	public fun getName ()Ljava/lang/String;
@@ -2102,7 +2051,6 @@ public final class org/jetbrains/kotlin/gradle/plugin/statistics/ConfigurationMe
 
 public abstract interface class org/jetbrains/kotlin/gradle/plugin/statistics/ConfigurationMetricsBuildFusParameters : org/jetbrains/kotlin/gradle/plugin/statistics/BuildFusService$Parameters {
 	public abstract fun getConfigurationMetrics ()Lorg/gradle/api/provider/ListProperty;
-	public abstract fun getFailBuildOnFusError ()Lorg/gradle/api/provider/Property;
 	public abstract fun getKotlinVersion ()Lorg/gradle/api/provider/Property;
 }
 
@@ -2129,10 +2077,6 @@ public abstract class org/jetbrains/kotlin/gradle/plugin/statistics/FlowActionBu
 }
 
 public final class org/jetbrains/kotlin/gradle/plugin/statistics/FlowActionBuildFusService$Companion {
-}
-
-public final class org/jetbrains/kotlin/gradle/plugin/statistics/FusException : java/lang/RuntimeException {
-	public fun <init> (Ljava/lang/String;)V
 }
 
 public final class org/jetbrains/kotlin/gradle/plugin/statistics/GradleFileReportService : org/jetbrains/kotlin/build/report/statistics/file/ReadableFileReportService {
@@ -2597,8 +2541,6 @@ public final class org/jetbrains/kotlin/gradle/targets/js/NpmVersions : java/io/
 	public final fun getKotlinWebHelpers ()Lorg/jetbrains/kotlin/gradle/targets/js/NpmPackageVersion;
 	public final fun getMiniCssExtractPlugin ()Lorg/jetbrains/kotlin/gradle/targets/js/NpmPackageVersion;
 	public final fun getMocha ()Lorg/jetbrains/kotlin/gradle/targets/js/NpmPackageVersion;
-	public final fun getPlaywright ()Lorg/jetbrains/kotlin/gradle/targets/js/NpmPackageVersion;
-	public final fun getPlaywrightCore ()Lorg/jetbrains/kotlin/gradle/targets/js/NpmPackageVersion;
 	public final fun getSass ()Lorg/jetbrains/kotlin/gradle/targets/js/NpmPackageVersion;
 	public final fun getSassLoader ()Lorg/jetbrains/kotlin/gradle/targets/js/NpmPackageVersion;
 	public final fun getSourceMapLoader ()Lorg/jetbrains/kotlin/gradle/targets/js/NpmPackageVersion;
@@ -2670,7 +2612,6 @@ public abstract interface annotation class org/jetbrains/kotlin/gradle/targets/j
 }
 
 public abstract interface class org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinBrowserTestRunnerDsl : org/gradle/api/Named, org/jetbrains/kotlin/gradle/targets/js/dsl/BrowserTestRunnerTopLevelConfigDsl {
-	public abstract fun getBrowserDataDir ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getCustomBrowserExecutable ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getLaunchArgs ()Lorg/gradle/api/provider/ListProperty;
 }
@@ -3260,7 +3201,7 @@ public abstract interface class org/jetbrains/kotlin/gradle/targets/js/ir/Kotlin
 	public abstract fun processBinary ()V
 }
 
-public abstract class org/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrTarget : org/jetbrains/kotlin/gradle/plugin/mpp/KotlinTargetWithBinaries, org/jetbrains/kotlin/gradle/plugin/KotlinTargetWithTests, org/jetbrains/kotlin/gradle/plugin/mpp/archive/KotlinTargetWithKotlinArchiveSupport, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinJsSubTargetContainerDsl, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinJsTargetDsl, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinWasmJsTargetDsl, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinWasmSubTargetContainerDsl, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinWasmWasiTargetDsl {
+public abstract class org/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrTarget : org/jetbrains/kotlin/gradle/plugin/mpp/KotlinTargetWithBinaries, org/jetbrains/kotlin/gradle/plugin/KotlinTargetWithTests, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinJsSubTargetContainerDsl, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinJsTargetDsl, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinWasmJsTargetDsl, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinWasmSubTargetContainerDsl, org/jetbrains/kotlin/gradle/targets/js/dsl/KotlinWasmWasiTargetDsl {
 	public fun <init> (Lorg/gradle/api/Project;Lorg/jetbrains/kotlin/gradle/plugin/KotlinPlatformType;Z)V
 	public fun applyBinaryen ()V
 	public fun applyBinaryen (Lkotlin/jvm/functions/Function1;)V
@@ -3432,6 +3373,10 @@ public abstract class org/jetbrains/kotlin/gradle/targets/js/nodejs/NodeJsExec :
 }
 
 public final class org/jetbrains/kotlin/gradle/targets/js/nodejs/NodeJsExec$Companion {
+	public final synthetic fun create (Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinJsCompilation;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lorg/gradle/api/tasks/TaskProvider;
+	public final synthetic fun create (Lorg/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrCompilation;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun create$default (Lorg/jetbrains/kotlin/gradle/targets/js/nodejs/NodeJsExec$Companion;Lorg/jetbrains/kotlin/gradle/plugin/mpp/KotlinJsCompilation;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
+	public static synthetic fun create$default (Lorg/jetbrains/kotlin/gradle/targets/js/nodejs/NodeJsExec$Companion;Lorg/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrCompilation;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
 	public final fun register (Lorg/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrCompilation;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lorg/gradle/api/tasks/TaskProvider;
 	public static synthetic fun register$default (Lorg/jetbrains/kotlin/gradle/targets/js/nodejs/NodeJsExec$Companion;Lorg/jetbrains/kotlin/gradle/targets/js/ir/KotlinJsIrCompilation;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/gradle/api/tasks/TaskProvider;
 }
@@ -4383,7 +4328,7 @@ public final class org/jetbrains/kotlin/gradle/targets/js/subtargets/DefaultDist
 	public fun getOutputDirectory ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
-public abstract class org/jetbrains/kotlin/gradle/targets/js/testing/KotlinJsTest : org/jetbrains/kotlin/gradle/tasks/KotlinTest, org/jetbrains/kotlin/gradle/plugin/diagnostics/UsesKotlinToolingDiagnostics, org/jetbrains/kotlin/gradle/targets/js/npm/RequiresNpmDependenciesTask {
+public abstract class org/jetbrains/kotlin/gradle/targets/js/testing/KotlinJsTest : org/jetbrains/kotlin/gradle/tasks/KotlinTest, org/jetbrains/kotlin/gradle/targets/js/npm/RequiresNpmDependenciesTask {
 	protected fun createTestExecuter ()Lorg/gradle/api/internal/tasks/testing/TestExecuter;
 	protected fun createTestExecutionSpec ()Lorg/gradle/api/internal/tasks/testing/TestExecutionSpec;
 	public final fun environment (Ljava/lang/String;Ljava/lang/String;)V
@@ -5923,6 +5868,7 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/AbstractKotlinCompile : 
 	protected final fun getMultiModuleICSettings ()Lorg/jetbrains/kotlin/daemon/common/MultiModuleICSettings;
 	public fun getNormalizedKotlinDaemonJvmArguments ()Lorg/gradle/api/provider/Provider;
 	protected fun makeIncrementalCompilationFeatures ()Lorg/jetbrains/kotlin/incremental/IncrementalCompilationFeatures;
+	public fun reportDiagnostic (Lorg/jetbrains/kotlin/gradle/plugin/diagnostics/ToolingDiagnostic;Z)V
 	public final fun setIncremental (Z)V
 	protected fun skipCondition ()Z
 }
@@ -5957,6 +5903,7 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/AbstractKotlinCompileToo
 
 public abstract class org/jetbrains/kotlin/gradle/tasks/AbstractKotlinNativeCompile : org/jetbrains/kotlin/gradle/tasks/AbstractKotlinCompileTool, org/jetbrains/kotlin/gradle/internal/tasks/ProducesKlib {
 	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/provider/ProviderFactory;)V
+	public abstract fun getAdditionalCompilerOptions ()Lorg/gradle/api/provider/Provider;
 	public abstract fun getBaseName ()Ljava/lang/String;
 	public fun getCompilerPluginClasspath ()Lorg/gradle/api/file/FileCollection;
 	public final fun getCompilerPluginCommandLine ()Ljava/util/List;
@@ -5967,11 +5914,13 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/AbstractKotlinNativeComp
 	public final fun getKotlinNativeVersion ()Ljava/lang/String;
 	public abstract fun getKotlinOptions ()Lorg/jetbrains/kotlin/gradle/dsl/KotlinCommonToolOptions;
 	public final fun getKotlinPluginData ()Lorg/gradle/api/provider/Provider;
+	public final fun getLanguageSettings ()Lorg/jetbrains/kotlin/project/model/LanguageSettings;
 	public fun getLibraries ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getOptimized ()Z
 	public fun getOutputFile ()Lorg/gradle/api/provider/Provider;
 	public abstract fun getOutputKind ()Lorg/jetbrains/kotlin/konan/target/CompilerOutputKind;
 	public fun getProduceUnpackagedKlib ()Lorg/gradle/api/provider/Property;
+	public final fun getProgressiveMode ()Z
 	public final fun getTarget ()Ljava/lang/String;
 	public fun setCompilerPluginClasspath (Lorg/gradle/api/file/FileCollection;)V
 	public final fun setKotlinPluginData (Lorg/gradle/api/provider/Provider;)V
@@ -5981,6 +5930,7 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/CInteropProcess : org/gr
 	public final fun getAllHeadersDirs ()Ljava/util/Set;
 	public final fun getBaseKlibName ()Ljava/lang/String;
 	public final fun getCompilerOpts ()Ljava/util/List;
+	public final fun getDefFile ()Ljava/io/File;
 	public abstract fun getDefinitionFile ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getDestinationDirectory ()Lorg/gradle/api/file/DirectoryProperty;
 	public final fun getExtraOpts ()Ljava/util/List;
@@ -5990,12 +5940,15 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/CInteropProcess : org/gr
 	public fun getKlibDirectory ()Lorg/gradle/api/provider/Provider;
 	public fun getKlibFile ()Lorg/gradle/api/provider/Provider;
 	public fun getKlibOutput ()Lorg/gradle/api/provider/Provider;
+	public final fun getKonanDataDir ()Lorg/gradle/api/provider/Provider;
+	public final fun getKonanHome ()Lorg/gradle/api/provider/Provider;
 	public final fun getKonanTarget ()Lorg/jetbrains/kotlin/konan/target/KonanTarget;
 	public final fun getLibraries ()Lorg/gradle/api/file/FileCollection;
 	public final fun getLibraryVersion ()Ljava/lang/String;
 	public final fun getLinkerOpts ()Ljava/util/List;
 	public final fun getMetrics ()Lorg/gradle/api/provider/Property;
 	public final fun getModuleName ()Ljava/lang/String;
+	public final fun getOutputFile ()Ljava/io/File;
 	public final fun getOutputFileName ()Ljava/lang/String;
 	public final fun getOutputFileProvider ()Lorg/gradle/api/provider/Provider;
 	public final fun getPackageName ()Ljava/lang/String;
@@ -6003,6 +5956,21 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/CInteropProcess : org/gr
 	public abstract fun getProviderFactory ()Lorg/gradle/api/provider/ProviderFactory;
 	public final fun getSettings ()Lorg/jetbrains/kotlin/gradle/plugin/mpp/DefaultCInteropSettings;
 	public final fun processInterop ()V
+	public fun reportDiagnostic (Lorg/jetbrains/kotlin/gradle/plugin/diagnostics/ToolingDiagnostic;Z)V
+}
+
+public class org/jetbrains/kotlin/gradle/tasks/CleanDataTask : org/gradle/api/DefaultTask {
+	public static final field Companion Lorg/jetbrains/kotlin/gradle/tasks/CleanDataTask$Companion;
+	public static final field NAME_SUFFIX Ljava/lang/String;
+	public fun <init> ()V
+	public final fun exec ()V
+	public final fun getCleanableStoreProvider ()Lorg/gradle/api/provider/Provider;
+	public final fun getTimeToLiveInDays ()J
+	public final fun setCleanableStoreProvider (Lorg/gradle/api/provider/Provider;)V
+	public final fun setTimeToLiveInDays (J)V
+}
+
+public final class org/jetbrains/kotlin/gradle/tasks/CleanDataTask$Companion {
 }
 
 public final class org/jetbrains/kotlin/gradle/tasks/CompilerPluginOptions : org/jetbrains/kotlin/gradle/plugin/CompilerPluginConfig {
@@ -6177,6 +6145,7 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/KotlinCompile : org/jetb
 public abstract class org/jetbrains/kotlin/gradle/tasks/KotlinCompile$ClasspathSnapshotProperties {
 	public fun <init> ()V
 	public abstract fun getClasspathSnapshot ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getClasspathSnapshotDir ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
 public abstract class org/jetbrains/kotlin/gradle/tasks/KotlinCompileCommon : org/jetbrains/kotlin/gradle/tasks/AbstractKotlinCompile, org/jetbrains/kotlin/gradle/dsl/KotlinCommonCompile, org/jetbrains/kotlin/gradle/tasks/KotlinCompilationTask {
@@ -6218,21 +6187,30 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/KotlinNativeCompile : or
 	public fun compilerOptions (Lorg/gradle/api/Action;)V
 	public synthetic fun createCompilerArguments (Lorg/jetbrains/kotlin/gradle/plugin/KotlinCompilerArgumentsProducer$CreateCompilerArgumentsContext;)Lorg/jetbrains/kotlin/cli/common/arguments/CommonToolArguments;
 	public fun createCompilerArguments (Lorg/jetbrains/kotlin/gradle/plugin/KotlinCompilerArgumentsProducer$CreateCompilerArgumentsContext;)Lorg/jetbrains/kotlin/cli/common/arguments/K2NativeCompilerArguments;
+	public fun getAdditionalCompilerOptions ()Lorg/gradle/api/provider/Provider;
+	public final fun getApiVersion ()Ljava/lang/String;
 	public fun getBaseName ()Ljava/lang/String;
 	public final fun getCommonSources ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public synthetic fun getCompilerOptions ()Lorg/jetbrains/kotlin/gradle/dsl/KotlinCommonCompilerOptions;
 	public fun getCompilerOptions ()Lorg/jetbrains/kotlin/gradle/dsl/KotlinNativeCompilerOptions;
 	public fun getDebuggable ()Z
+	public final fun getEnabledLanguageFeatures ()Ljava/util/Set;
 	public final fun getExportKdoc ()Lorg/gradle/api/provider/Property;
 	public fun getKlibOutput ()Lorg/gradle/api/provider/Provider;
+	public final fun getKonanDataDir ()Lorg/gradle/api/provider/Provider;
+	public final fun getKonanHome ()Lorg/gradle/api/provider/Provider;
 	public fun getKotlinOptions ()Lorg/jetbrains/kotlin/gradle/dsl/KotlinCommonOptions;
 	public synthetic fun getKotlinOptions ()Lorg/jetbrains/kotlin/gradle/dsl/KotlinCommonToolOptions;
+	public final fun getLanguageVersion ()Ljava/lang/String;
+	public final fun getModuleName ()Ljava/lang/String;
 	public fun getMultiplatformStructure ()Lorg/jetbrains/kotlin/gradle/tasks/K2MultiplatformStructure;
+	public final fun getOptInAnnotationsInUse ()Ljava/util/Set;
 	public fun getOptimized ()Z
 	public fun getOutputKind ()Lorg/jetbrains/kotlin/konan/target/CompilerOutputKind;
 	public final fun getShortModuleName ()Ljava/lang/String;
 	public fun kotlinOptions (Lkotlin/jvm/functions/Function1;)V
 	public fun kotlinOptions (Lorg/gradle/api/Action;)V
+	public fun reportDiagnostic (Lorg/jetbrains/kotlin/gradle/plugin/diagnostics/ToolingDiagnostic;Z)V
 	public synthetic fun setupCompilerArgs (Lorg/jetbrains/kotlin/cli/common/arguments/CommonToolArguments;ZZ)V
 	public fun setupCompilerArgs (Lorg/jetbrains/kotlin/cli/common/arguments/K2NativeCompilerArguments;ZZ)V
 }
@@ -6242,6 +6220,7 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/KotlinNativeLink : org/j
 	public final fun compile ()V
 	public synthetic fun createCompilerArguments (Lorg/jetbrains/kotlin/gradle/plugin/KotlinCompilerArgumentsProducer$CreateCompilerArgumentsContext;)Lorg/jetbrains/kotlin/cli/common/arguments/CommonToolArguments;
 	public fun createCompilerArguments (Lorg/jetbrains/kotlin/gradle/plugin/KotlinCompilerArgumentsProducer$CreateCompilerArgumentsContext;)Lorg/jetbrains/kotlin/cli/common/arguments/K2NativeCompilerArguments;
+	public final fun getAdditionalCompilerOptions ()Lorg/gradle/api/provider/Provider;
 	public final fun getApiFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public final fun getBaseName ()Ljava/lang/String;
 	public final fun getBinary ()Lorg/jetbrains/kotlin/gradle/plugin/mpp/NativeBinary;
@@ -6255,8 +6234,11 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/KotlinNativeLink : org/j
 	public final fun getExportKdoc ()Lorg/gradle/api/provider/Provider;
 	public final fun getExportLibraries ()Lorg/gradle/api/file/FileCollection;
 	protected final fun getFriendModule ()Lorg/gradle/api/file/FileCollection;
+	public final fun getKonanDataDir ()Lorg/gradle/api/provider/Provider;
+	public final fun getKonanHome ()Lorg/gradle/api/provider/Provider;
 	public final fun getKotlinOptions ()Lorg/jetbrains/kotlin/gradle/dsl/KotlinCommonToolOptions;
 	public final fun getKotlinPluginData ()Lorg/gradle/api/provider/Provider;
+	public final fun getLanguageSettings ()Lorg/jetbrains/kotlin/project/model/LanguageSettings;
 	public fun getLibraries ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public final fun getLinkerOpts ()Ljava/util/List;
 	public final fun getOptimized ()Z
@@ -6268,6 +6250,7 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/KotlinNativeLink : org/j
 	public final fun isStaticFramework ()Z
 	public final fun kotlinOptions (Lkotlin/jvm/functions/Function1;)V
 	public final fun kotlinOptions (Lorg/gradle/api/Action;)V
+	public fun reportDiagnostic (Lorg/jetbrains/kotlin/gradle/plugin/diagnostics/ToolingDiagnostic;Z)V
 	public fun setCompilerPluginClasspath (Lorg/gradle/api/file/FileCollection;)V
 	public final fun setKotlinPluginData (Lorg/gradle/api/provider/Provider;)V
 	public fun toolOptions (Lkotlin/jvm/functions/Function1;)V
@@ -6306,6 +6289,7 @@ public final class org/jetbrains/kotlin/gradle/tasks/TasksUtilsKt {
 public abstract class org/jetbrains/kotlin/gradle/tasks/publishing/CheckPomTask : org/gradle/api/DefaultTask, org/jetbrains/kotlin/gradle/plugin/diagnostics/UsesKotlinToolingDiagnostics {
 	protected final fun execute ()V
 	public abstract fun getPom ()Lorg/gradle/api/provider/Property;
+	public fun reportDiagnostic (Lorg/jetbrains/kotlin/gradle/plugin/diagnostics/ToolingDiagnostic;Z)V
 }
 
 public abstract class org/jetbrains/kotlin/gradle/tasks/publishing/CheckSigningTask : org/gradle/api/DefaultTask, org/jetbrains/kotlin/gradle/plugin/diagnostics/UsesKotlinToolingDiagnostics {
@@ -6320,6 +6304,7 @@ public abstract class org/jetbrains/kotlin/gradle/tasks/publishing/CheckSigningT
 	public abstract fun getPublicationNamesWithSigning ()Lorg/gradle/api/provider/MapProperty;
 	public abstract fun getSignatory ()Lorg/gradle/api/provider/Property;
 	public abstract fun getSignatoryKeyId ()Lorg/gradle/api/provider/Property;
+	public fun reportDiagnostic (Lorg/jetbrains/kotlin/gradle/plugin/diagnostics/ToolingDiagnostic;Z)V
 }
 
 public abstract class org/jetbrains/kotlin/gradle/tasks/publishing/GeneratePgpKeys : org/gradle/api/DefaultTask {
@@ -6494,10 +6479,6 @@ public final class org/jetbrains/kotlin/gradle/utils/PropertyDelegate {
 public final class org/jetbrains/kotlin/gradle/utils/ProviderApiUtilsKt$sam$i$java_util_concurrent_Callable$0 : java/util/concurrent/Callable {
 	public fun <init> (Lkotlin/jvm/functions/Function0;)V
 	public final synthetic fun call ()Ljava/lang/Object;
-}
-
-public final class org/jetbrains/kotlin/gradle/utils/ReflectionUtilsKt {
-	public static final field MULTIPLE_KOTLIN_PLUGINS_LOADED_WARNING Ljava/lang/String;
 }
 
 public final class org/jetbrains/kotlin/gradle/utils/ResourceUtilsKt {

@@ -18,10 +18,10 @@ package samples.collections
 
 import samples.*
 
+@RunWith(Enclosed::class)
 class Iterables {
 
-    @Nested
-    inner class Building {
+    class Building {
 
         @Sample
         fun iterable() {
@@ -43,8 +43,7 @@ class Iterables {
 
     }
 
-    @Nested
-    inner class Operations {
+    class Operations {
 
         @Sample
         fun flattenIterable() {

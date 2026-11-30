@@ -107,7 +107,7 @@ class IrSymbolDeserializer(
     }
 }
 
-fun referenceDeserializedSymbol(
+internal fun referenceDeserializedSymbol(
     symbolTable: ReferenceSymbolTable,
     fileSymbol: IrFileSymbol?,
     symbolKind: BinarySymbolData.SymbolKind,

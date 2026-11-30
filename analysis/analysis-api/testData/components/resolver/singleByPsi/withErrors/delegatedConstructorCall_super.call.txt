@@ -1,5 +1,5 @@
 KtConstructorDelegationCall(118,130): 'super(i + j)'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []

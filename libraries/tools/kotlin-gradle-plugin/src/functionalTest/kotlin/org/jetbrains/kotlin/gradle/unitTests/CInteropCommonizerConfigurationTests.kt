@@ -3,13 +3,14 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
-@file:Suppress("DuplicatedCode")
+@file:Suppress("FunctionName", "DuplicatedCode")
 
 package org.jetbrains.kotlin.gradle.unitTests
 
 import org.gradle.api.Project
 import org.gradle.api.artifacts.Configuration
 import org.gradle.api.artifacts.ProjectDependency
+import org.gradle.kotlin.dsl.dependencies
 import org.jetbrains.kotlin.commonizer.CommonizerTarget
 import org.jetbrains.kotlin.commonizer.identityString
 import org.jetbrains.kotlin.gradle.dsl.multiplatformExtension
@@ -54,7 +55,9 @@ class CInteropCommonizerConfigurationTests {
             )
         }
 
-        project.dependencies.add(resolvable.name, project)
+        project.dependencies {
+            resolvable(project)
+        }
 
         val resolvedDependencies = resolvable.resolvedConfiguration.lenientConfiguration.allModuleDependencies
         if (resolvedDependencies.isEmpty()) fail("Expected at least one dependency")
@@ -104,7 +107,9 @@ class CInteropCommonizerConfigurationTests {
             )
         }
 
-        project.dependencies.add(resolvable.name, project)
+        project.dependencies {
+            resolvable(project)
+        }
 
         val resolvedDependencies = resolvable.resolvedConfiguration.lenientConfiguration.allModuleDependencies
         if (resolvedDependencies.isEmpty()) fail("Expected at least one dependency")

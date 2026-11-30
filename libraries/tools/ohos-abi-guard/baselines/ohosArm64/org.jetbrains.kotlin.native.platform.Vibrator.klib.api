@@ -1,0 +1,69 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Vibrator>
+final class platform.SensorServiceKit.Vibrator/Vibrator_Attribute : kotlinx.cinterop/CStructVar { // platform.SensorServiceKit.Vibrator/Vibrator_Attribute|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.SensorServiceKit.Vibrator/Vibrator_Attribute.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var usage // platform.SensorServiceKit.Vibrator/Vibrator_Attribute.usage|{}usage[100]
+        final fun <get-usage>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/Vibrator_Attribute.usage.<get-usage>|<get-usage>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-usage>(kotlin/UInt) // platform.SensorServiceKit.Vibrator/Vibrator_Attribute.usage.<set-usage>|<set-usage>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var vibratorId // platform.SensorServiceKit.Vibrator/Vibrator_Attribute.vibratorId|{}vibratorId[100]
+        final fun <get-vibratorId>(): kotlin/Int // platform.SensorServiceKit.Vibrator/Vibrator_Attribute.vibratorId.<get-vibratorId>|<get-vibratorId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-vibratorId>(kotlin/Int) // platform.SensorServiceKit.Vibrator/Vibrator_Attribute.vibratorId.<set-vibratorId>|<set-vibratorId>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.SensorServiceKit.Vibrator/Vibrator_Attribute.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.SensorServiceKit.Vibrator/Vibrator_FileDescription : kotlinx.cinterop/CStructVar { // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var fd // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.fd|{}fd[100]
+        final fun <get-fd>(): kotlin/Int // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.fd.<get-fd>|<get-fd>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-fd>(kotlin/Int) // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.fd.<set-fd>|<set-fd>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var length // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.length|{}length[100]
+        final fun <get-length>(): kotlin/Long // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-length>(kotlin/Long) // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.length.<set-length>|<set-length>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var offset // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/Long // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-offset>(kotlin/Long) // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.offset.<set-offset>|<set-offset>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.SensorServiceKit.Vibrator/Vibrator_FileDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final const val platform.SensorServiceKit.Vibrator/DEVICE_OPERATION_FAILED // platform.SensorServiceKit.Vibrator/DEVICE_OPERATION_FAILED|{}DEVICE_OPERATION_FAILED[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-DEVICE_OPERATION_FAILED>(): kotlin/Int // platform.SensorServiceKit.Vibrator/DEVICE_OPERATION_FAILED.<get-DEVICE_OPERATION_FAILED>|<get-DEVICE_OPERATION_FAILED>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/PARAMETER_ERROR // platform.SensorServiceKit.Vibrator/PARAMETER_ERROR|{}PARAMETER_ERROR[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-PARAMETER_ERROR>(): kotlin/Int // platform.SensorServiceKit.Vibrator/PARAMETER_ERROR.<get-PARAMETER_ERROR>|<get-PARAMETER_ERROR>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/PERMISSION_DENIED // platform.SensorServiceKit.Vibrator/PERMISSION_DENIED|{}PERMISSION_DENIED[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-PERMISSION_DENIED>(): kotlin/Int // platform.SensorServiceKit.Vibrator/PERMISSION_DENIED.<get-PERMISSION_DENIED>|<get-PERMISSION_DENIED>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/UNSUPPORTED // platform.SensorServiceKit.Vibrator/UNSUPPORTED|{}UNSUPPORTED[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-UNSUPPORTED>(): kotlin/Int // platform.SensorServiceKit.Vibrator/UNSUPPORTED.<get-UNSUPPORTED>|<get-UNSUPPORTED>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_ALARM // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_ALARM|{}VIBRATOR_USAGE_ALARM[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_ALARM>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_ALARM.<get-VIBRATOR_USAGE_ALARM>|<get-VIBRATOR_USAGE_ALARM>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_COMMUNICATION // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_COMMUNICATION|{}VIBRATOR_USAGE_COMMUNICATION[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_COMMUNICATION>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_COMMUNICATION.<get-VIBRATOR_USAGE_COMMUNICATION>|<get-VIBRATOR_USAGE_COMMUNICATION>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_MAX // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_MAX|{}VIBRATOR_USAGE_MAX[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_MAX>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_MAX.<get-VIBRATOR_USAGE_MAX>|<get-VIBRATOR_USAGE_MAX>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_MEDIA // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_MEDIA|{}VIBRATOR_USAGE_MEDIA[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_MEDIA>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_MEDIA.<get-VIBRATOR_USAGE_MEDIA>|<get-VIBRATOR_USAGE_MEDIA>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_NOTIFICATION // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_NOTIFICATION|{}VIBRATOR_USAGE_NOTIFICATION[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_NOTIFICATION>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_NOTIFICATION.<get-VIBRATOR_USAGE_NOTIFICATION>|<get-VIBRATOR_USAGE_NOTIFICATION>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_PHYSICAL_FEEDBACK // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_PHYSICAL_FEEDBACK|{}VIBRATOR_USAGE_PHYSICAL_FEEDBACK[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_PHYSICAL_FEEDBACK>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_PHYSICAL_FEEDBACK.<get-VIBRATOR_USAGE_PHYSICAL_FEEDBACK>|<get-VIBRATOR_USAGE_PHYSICAL_FEEDBACK>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_RING // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_RING|{}VIBRATOR_USAGE_RING[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_RING>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_RING.<get-VIBRATOR_USAGE_RING>|<get-VIBRATOR_USAGE_RING>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_SIMULATED_REALITY // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_SIMULATED_REALITY|{}VIBRATOR_USAGE_SIMULATED_REALITY[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_SIMULATED_REALITY>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_SIMULATED_REALITY.<get-VIBRATOR_USAGE_SIMULATED_REALITY>|<get-VIBRATOR_USAGE_SIMULATED_REALITY>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_TOUCH // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_TOUCH|{}VIBRATOR_USAGE_TOUCH[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_TOUCH>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_TOUCH.<get-VIBRATOR_USAGE_TOUCH>|<get-VIBRATOR_USAGE_TOUCH>(){}[100]
+final const val platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_UNKNOWN // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_UNKNOWN|{}VIBRATOR_USAGE_UNKNOWN[100]
+    final fun platform.SensorServiceKit.Vibrator/<get-VIBRATOR_USAGE_UNKNOWN>(): kotlin/UInt // platform.SensorServiceKit.Vibrator/VIBRATOR_USAGE_UNKNOWN.<get-VIBRATOR_USAGE_UNKNOWN>|<get-VIBRATOR_USAGE_UNKNOWN>(){}[100]
+
+final fun platform.SensorServiceKit.Vibrator/OH_Vibrator_Cancel(): kotlin/Int // platform.SensorServiceKit.Vibrator/OH_Vibrator_Cancel|OH_Vibrator_Cancel(){}[100]
+final fun platform.SensorServiceKit.Vibrator/OH_Vibrator_PlayVibration(kotlin/Int, kotlinx.cinterop/CValue<platform.SensorServiceKit.Vibrator/Vibrator_Attribute>): kotlin/Int // platform.SensorServiceKit.Vibrator/OH_Vibrator_PlayVibration|OH_Vibrator_PlayVibration(kotlin.Int;kotlinx.cinterop.CValue<platform.SensorServiceKit.Vibrator.Vibrator_Attribute>){}[100]
+final fun platform.SensorServiceKit.Vibrator/OH_Vibrator_PlayVibrationCustom(kotlinx.cinterop/CValue<platform.SensorServiceKit.Vibrator/Vibrator_FileDescription>, kotlinx.cinterop/CValue<platform.SensorServiceKit.Vibrator/Vibrator_Attribute>): kotlin/Int // platform.SensorServiceKit.Vibrator/OH_Vibrator_PlayVibrationCustom|OH_Vibrator_PlayVibrationCustom(kotlinx.cinterop.CValue<platform.SensorServiceKit.Vibrator.Vibrator_FileDescription>;kotlinx.cinterop.CValue<platform.SensorServiceKit.Vibrator.Vibrator_Attribute>){}[100]

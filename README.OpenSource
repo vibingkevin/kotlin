@@ -1,0 +1,56 @@
+[
+    {
+        "Name": "annotations",
+        "License": "Apache License - v 2.0",
+        "License File": "LICENSE",
+        "Version Number": "bundled (third-party/)",
+        "Owner": "kmp-cmp@eazytec.com",
+        "Upstream URL": "https://github.com/JetBrains/java-annotations",
+        "Description": "JetBrains Java annotations"
+    },
+    {
+        "Name": "breakpad",
+        "License": "BSD 3-Clause License",
+        "License File": "LICENSE",
+        "Version Number": "unpinned (default branch)",
+        "Owner": "kmp-cmp@eazytec.com",
+        "Upstream URL": "https://github.com/google/breakpad",
+        "Description": "Crash reporting library"
+    },
+    {
+        "Name": "common-rt",
+        "License": "Apache License - v 2.0",
+        "License File": "LICENSE",
+        "Version Number": "develop",
+        "Owner": "kmp-cmp@eazytec.com",
+        "Upstream URL": "https://gitcode.com/CPF-KMP-CMP/common-rt",
+        "Description": "KMP runtime common library (libcrt)"
+    },
+    {
+        "Name": "java8-annotations",
+        "License": "Apache License - v 2.0",
+        "License File": "LICENSE",
+        "Version Number": "bundled (third-party/)",
+        "Owner": "kmp-cmp@eazytec.com",
+        "Upstream URL": "https://github.com/JetBrains/java-annotations",
+        "Description": "JetBrains Java 8 annotations (bundled in third-party/)"
+    },
+    {
+        "Name": "java9-annotations",
+        "License": "Apache License - v 2.0",
+        "License File": "LICENSE",
+        "Version Number": "bundled (third-party/)",
+        "Owner": "kmp-cmp@eazytec.com",
+        "Upstream URL": "https://github.com/JetBrains/java-annotations",
+        "Description": "JetBrains Java 9 annotations (bundled in third-party/)"
+    },
+    {
+        "Name": "jsr305",
+        "License": "BSD 3-Clause License",
+        "License File": "LICENSE",
+        "Version Number": "bundled (third-party/)",
+        "Owner": "kmp-cmp@eazytec.com",
+        "Upstream URL": "https://github.com/google/findbugs",
+        "Description": "JSR-305 annotations for software defect detection"
+    }
+]

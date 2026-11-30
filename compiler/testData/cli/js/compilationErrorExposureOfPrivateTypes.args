@@ -5,4 +5,5 @@ $TEMP_DIR$
 out
 -libraries
 libraries/stdlib/build/classes/kotlin/js/main
+-Xsuppress-warning=NOTHING_TO_INLINE
 -Xklib-ir-inliner=full

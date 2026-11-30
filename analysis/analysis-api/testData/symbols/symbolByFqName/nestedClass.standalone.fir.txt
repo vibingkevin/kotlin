@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: null
   annotations: []
   classId: kotlin/collections/MutableMap.MutableEntry
   classKind: INTERFACE
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: ABSTRACT
   name: MutableEntry
   origin: LIBRARY
-  psi: null
-  realPsi: null
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -33,7 +30,6 @@ KaNamedClassSymbol:
   ]
   typeParameters: [
     KaTypeParameterSymbol:
-      anchorPsi: null
       annotations: []
       isActual: false
       isExpect: false
@@ -43,8 +39,6 @@ KaNamedClassSymbol:
       modality: FINAL
       name: K
       origin: LIBRARY
-      psi: null
-      realPsi: null
       upperBounds: []
       variance: INVARIANT
       visibility: LOCAL
@@ -53,7 +47,6 @@ KaNamedClassSymbol:
       deprecation: null
       importableFqName: null
     KaTypeParameterSymbol:
-      anchorPsi: null
       annotations: []
       isActual: false
       isExpect: false
@@ -63,8 +56,6 @@ KaNamedClassSymbol:
       modality: FINAL
       name: V
       origin: LIBRARY
-      psi: null
-      realPsi: null
       upperBounds: []
       variance: INVARIANT
       visibility: LOCAL

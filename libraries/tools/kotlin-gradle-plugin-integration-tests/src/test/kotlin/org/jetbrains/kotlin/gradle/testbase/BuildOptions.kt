@@ -7,7 +7,6 @@
 
 package org.jetbrains.kotlin.gradle.testbase
 
-import org.gradle.api.JavaVersion
 import org.gradle.api.logging.LogLevel
 import org.gradle.api.logging.configuration.WarningMode
 import org.gradle.internal.logging.LoggingConfigurationBuildOptions.StacktraceOption
@@ -24,7 +23,6 @@ import java.io.File
 import java.nio.file.Path
 import java.util.*
 import kotlin.io.path.absolute
-import kotlin.io.path.absolutePathString
 import kotlin.io.path.invariantSeparatorsPathString
 
 val DEFAULT_LOG_LEVEL = LogLevel.INFO
@@ -36,7 +34,7 @@ data class BuildOptions(
     val warningMode: WarningMode = WarningMode.Fail,
     val ignoreWarningModeSeverityOverride: Boolean? = null, // Do not change ToolingDiagnostic severity when warningMode is defined as Fail
     val configurationCache: ConfigurationCacheValue = ConfigurationCacheValue.ENABLED,
-    val isolatedProjects: IsolatedProjectsMode = IsolatedProjectsMode.ENABLED,
+    val isolatedProjects: IsolatedProjectsMode = IsolatedProjectsMode.AUTO,
     val configurationCacheProblems: ConfigurationCacheProblems = ConfigurationCacheProblems.FAIL,
     val parallel: Boolean = true,
     val incremental: Boolean? = null,
@@ -61,12 +59,9 @@ data class BuildOptions(
     val useFirJvmRunner: Boolean? = null,
     val languageVersion: String? = null,
     val languageApiVersion: String? = null,
-    val suppressedGradlePluginErrors: Set<String> = setOf("DeprecatedKotlinNativeTargetsDiagnostic"),
     val freeArgs: List<String> = emptyList(),
     val statisticsForceValidation: Boolean = true,
-    val enableJvmIncrementalCompilationOfCommonSources: Boolean? = null,
-    val enableJsUnsafeIncrementalCompilationForMultiplatform: Boolean? = null,
-    val enableWasmUnsafeIncrementalCompilationForMultiplatform: Boolean? = null,
+    val enableUnsafeIncrementalCompilationForMultiplatform: Boolean? = null,
     val enableMonotonousIncrementalCompileSetExpansion: Boolean? = null,
     val useDaemonFallbackStrategy: Boolean = false,
     val useParsableDiagnosticsFormatting: Boolean = true,
@@ -77,10 +72,7 @@ data class BuildOptions(
     val konanDataDir: Path? = konanDir, // null can be used only if you are using custom 'kotlin.native.home' or 'org.jetbrains.kotlin.native.home' property instead of konanDir
     val kotlinUserHome: Path? = testKitDir.resolve(".kotlin"),
     val compilerArgumentsLogLevel: String? = "info",
-    /**
-     * Enable file-leak-detector if not-null. A trace report will be written to the specified file.
-     */
-    val fileLeaksReportFile: Path? = null,
+    val fileLeaksReportFile: File? = null,
     val continueAfterFailure: Boolean = false,
     /**
      * Override the directory to store flag files indicating "daemon process is alive" controlled by Kotlin Daemon.
@@ -102,11 +94,6 @@ data class BuildOptions(
     val continuousBuild: Boolean? = null,
     val generateCompilerRefIndex: Boolean? = null,
     val jvmClasspathMetadata: Boolean? = null,
-    val separateCompilation: Boolean? = null,
-    val expandTypeAliasesInClasspathSnapshots: Boolean? = null,
-    val fusReportDirectory: () -> Path? = { null },
-    val gradleDaemonMemoryLimitInMb: Int? = null,
-    val kotlinDaemonMemoryLimitInMb: Int? = null,
 ) {
     enum class ConfigurationCacheValue {
 
@@ -116,7 +103,7 @@ data class BuildOptions(
         /** Explicitly/forcefully enable Configuration Cache */
         ENABLED,
 
-        /** AUTO means unspecified by default but enabled on macOS */
+        /** AUTO means unspecified by default, but enabled on macOS with Gradle >= 8.0 */
         AUTO,
 
         /** Gradle, depending on its version, will decide whether to enable Configuration Cache */
@@ -125,12 +112,15 @@ data class BuildOptions(
         fun toBooleanFlag(gradleVersion: GradleVersion): Boolean? = when (this) {
             DISABLED -> false
             ENABLED -> true
-            AUTO -> if (HostManager.hostIsMac) true else null
+            AUTO -> if (HostManager.hostIsMac && gradleVersion >= GradleVersion.version(TestVersions.Gradle.G_8_0)) true else null
             UNSPECIFIED -> null
         }
     }
 
     enum class IsolatedProjectsMode {
+
+        /** Enable Gradle Isolated Projects For [TestVersions.Gradle.G_8_5]; Disabled in other cases */
+        AUTO,
 
         /** Always disable Isolated Projects */
         DISABLED,
@@ -139,6 +129,8 @@ data class BuildOptions(
         ENABLED;
 
         fun toBooleanFlag(gradleVersion: GradleVersion) = when (this) {
+            // according to https://docs.gradle.org/current/userguide/isolated_projects.html#how_do_i_use_it
+            AUTO -> gradleVersion >= GradleVersion.version(TestVersions.Gradle.G_8_5)
             DISABLED -> false
             ENABLED -> true
         }
@@ -316,16 +308,8 @@ data class BuildOptions(
             arguments.add("-Pkotlin.test.languageVersion=$languageVersion")
         }
 
-        if (enableJvmIncrementalCompilationOfCommonSources != null) {
-            arguments.add("-Pkotlin.jvm.enableIncrementalCompilationOfCommonSources=$enableJvmIncrementalCompilationOfCommonSources")
-        }
-
-        if (enableJsUnsafeIncrementalCompilationForMultiplatform != null) {
-            arguments.add("-Pkotlin.internal.js.enableUnsafeOptimizationsForMultiplatform=$enableJsUnsafeIncrementalCompilationForMultiplatform")
-        }
-
-        if (enableWasmUnsafeIncrementalCompilationForMultiplatform != null) {
-            arguments.add("-Pkotlin.internal.wasm.enableUnsafeOptimizationsForMultiplatform=$enableWasmUnsafeIncrementalCompilationForMultiplatform")
+        if (enableUnsafeIncrementalCompilationForMultiplatform != null) {
+            arguments.add("-Pkotlin.internal.incremental.enableUnsafeOptimizationsForMultiplatform=$enableUnsafeIncrementalCompilationForMultiplatform")
         }
 
         if (enableMonotonousIncrementalCompileSetExpansion != null) {
@@ -334,16 +318,6 @@ data class BuildOptions(
 
         if (jvmClasspathMetadata != null) {
             arguments.add("-Pkotlin.internal.jvm.enableKmpClasspathMetadataForIncrementalCompilation=$jvmClasspathMetadata")
-        }
-
-        if (separateCompilation != null) {
-            arguments.add("-Pkotlin.kmp.separateCompilation=$separateCompilation")
-        }
-
-        if (expandTypeAliasesInClasspathSnapshots != null) {
-            arguments.add(
-                "-Pkotlin.internal.jvm.expandTypeAliasesInClasspathSnapshots=$expandTypeAliasesInClasspathSnapshots"
-            )
         }
 
         arguments.add("-Pkotlin.daemon.useFallbackStrategy=$useDaemonFallbackStrategy")
@@ -390,14 +364,6 @@ data class BuildOptions(
 
         if (generateCompilerRefIndex != null) {
             arguments.add("-Pkotlin.compiler.generateCompilerRefIndex=$generateCompilerRefIndex")
-        }
-
-        fusReportDirectory()?.let {
-            arguments.add("-Pkotlin.session.logger.root.path=${it.absolutePathString()}")
-        }
-
-        if (suppressedGradlePluginErrors.isNotEmpty()) {
-            arguments.add("-Pkotlin.internal.suppressGradlePluginErrors=${suppressedGradlePluginErrors.joinToString(",")}")
         }
 
         arguments.addAll(freeArgs)
@@ -482,6 +448,14 @@ fun BuildOptions.withBundledKotlinNative() = copy(
     )
 )
 
+fun BuildOptions.disableConfigurationCacheForGradle7(
+    currentGradleVersion: GradleVersion,
+) = if (currentGradleVersion < GradleVersion.version(TestVersions.Gradle.G_8_0)) {
+    copy(configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED)
+} else {
+    this
+}
+
 fun BuildOptions.disableKlibsCrossCompilation() = copy(
     nativeOptions = nativeOptions.copy(enableKlibsCrossCompilation = false)
 )
@@ -490,11 +464,30 @@ fun BuildOptions.disableKlibsCrossCompilation() = copy(
 fun BuildOptions.enableIsolatedProjects() = copy(isolatedProjects = IsolatedProjectsMode.ENABLED)
 fun BuildOptions.disableIsolatedProjects() = copy(isolatedProjects = IsolatedProjectsMode.DISABLED)
 
-fun BuildOptions.suppressingGradlePluginErrors(vararg diagnosticIds: String) =
-    copy(suppressedGradlePluginErrors = suppressedGradlePluginErrors + diagnosticIds)
-
 // KT-75899: Support Gradle Project Isolation in KGP JS & Wasm
 fun BuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899() = disableIsolatedProjects()
+
+/**
+ * Before 8.12 Gradle fails IP CC serialization with "cannot access 'Project.group' functionality on another project"
+ */
+fun BuildOptions.disableIsolatedProjectsBecauseOfSubprojectGroupAccessInPublicationBeforeGradle12(
+    currentGradleVersion: GradleVersion,
+) = copy(
+    isolatedProjects =
+        if (currentGradleVersion > GradleVersion.version(TestVersions.Gradle.G_8_11)) isolatedProjects
+        else IsolatedProjectsMode.DISABLED
+)
+
+// KMP dependencies checker does not work with Gradle isolated projects feature in older Gradle releases
+fun BuildOptions.disableIsolatedProjectsForKmpDependenciesChecker(
+    gradleVersion: GradleVersion,
+) = copy(
+    isolatedProjects = if (gradleVersion < GradleVersion.version(TestVersions.Gradle.G_8_12)) {
+        IsolatedProjectsMode.DISABLED
+    } else {
+        isolatedProjects
+    }
+)
 
 fun BuildOptions.suppressWarningForOldKotlinVersion(
     currentGradleVersion: GradleVersion,
@@ -527,29 +520,5 @@ fun BuildOptions.suppressAgpWarningSinceGradle814(
         else -> this
     }
 }
-
-// https://issuetracker.google.com/issues/399393875, was fixed in AGP 8.11.0
-fun BuildOptions.suppressAgpWarningIsProperty(
-    currentGradleVersion: GradleVersion,
-): BuildOptions {
-    val currentAgpVersion = androidVersion?.let { TestVersions.AgpCompatibilityMatrix.fromVersion(it) }
-    return if (currentAgpVersion != null && currentAgpVersion < TestVersions.AgpCompatibilityMatrix.AGP_811) {
-        suppressDeprecationWarningsSinceGradleVersion(
-            gradleVersion = TestVersions.Gradle.G_8_14,
-            currentGradleVersion = currentGradleVersion,
-            reason = "APG produces deprecation warning for is-property: https://issuetracker.google.com/issues/399393875"
-        )
-    } else this
-}
-
-fun BuildOptions.suppressDeprecatedJdkWarningWithGradle814(
-    currentGradleVersion: GradleVersion,
-    jdk: JdkVersions.ProvidedJdk
-): BuildOptions = if (currentGradleVersion == GradleVersion.version(TestVersions.Gradle.G_8_14) &&
-    jdk.version < JavaVersion.VERSION_17
-) {
-    // Gradle does not produce runtime warning in 'summary' mode, which still fails the build
-    copy(warningMode = WarningMode.None)
-} else this
 
 fun rerunTask(taskName: String) = arrayOf(taskName, "--rerun")

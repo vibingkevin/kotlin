@@ -1,140 +1,135 @@
 KtFile: 'illegalCompanionBlock.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test
     ]
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtObjectDeclaration(65,120): 'object O {'
+KtObjectDeclaration(57,112): 'object O {'
   null
 
-KtClassBody(74,120): '{'
+KtClassBody(66,112): '{'
   null
 
-KtCompanionBlock(80,118): 'companion {'
+KtCompanionBlock(72,110): 'companion {'
   null
 
-KtDeclarationModifierList(80,89): 'companion'
+KtDeclarationModifierList(72,81): 'companion'
   null
 
-KtClassBody(90,118): '{'
+KtClassBody(82,110): '{'
   null
 
-KtNamedFunction(100,112): 'fun foo() {}'
+KtNamedFunction(92,104): 'fun foo() {}'
   null
 
-KtParameterList(107,109): '()'
+KtParameterList(99,101): '()'
   null
 
-KtBlockExpression(110,112): '{}'
+KtBlockExpression(102,104): '{}'
   null
 
-KtClass(122,212): 'enum class E {'
+KtClass(114,204): 'enum class E {'
   null
 
-KtDeclarationModifierList(122,126): 'enum'
+KtDeclarationModifierList(114,118): 'enum'
   null
 
-KtClassBody(135,212): '{'
+KtClassBody(127,204): '{'
   null
 
-KtEnumEntry(141,210): 'Entry {'
+KtEnumEntry(133,202): 'Entry {'
   null
 
-KtClassBody(147,209): '{'
+KtClassBody(139,201): '{'
   null
 
-KtCompanionBlock(157,203): 'companion {'
+KtCompanionBlock(149,195): 'companion {'
   null
 
-KtDeclarationModifierList(157,166): 'companion'
+KtDeclarationModifierList(149,158): 'companion'
   null
 
-KtClassBody(167,203): '{'
+KtClassBody(159,195): '{'
   null
 
-KtNamedFunction(181,193): 'fun bar() {}'
+KtNamedFunction(173,185): 'fun bar() {}'
   null
 
-KtParameterList(188,190): '()'
+KtParameterList(180,182): '()'
   null
 
-KtBlockExpression(191,193): '{}'
+KtBlockExpression(183,185): '{}'
   null
 
-KtNamedFunction(214,253): 'fun usage() {'
+KtNamedFunction(206,245): 'fun usage() {'
   null
 
-KtParameterList(223,225): '()'
+KtParameterList(215,217): '()'
   null
 
-KtBlockExpression(226,253): '{'
+KtBlockExpression(218,245): '{'
   null
 
-KtDotQualifiedExpression(232,239): 'O.foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtDotQualifiedExpression(224,231): 'O.foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/O.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(232,233): 'O'
+KtNameReferenceExpression(224,225): 'O'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/O
     ]
 
-KtCallExpression(234,239): 'foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtCallExpression(226,231): 'foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/O.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(234,237): 'foo'
+KtNameReferenceExpression(226,229): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/O.foo(): kotlin.Unit
     ]
 
-KtValueArgumentList(237,239): '()'
+KtValueArgumentList(229,231): '()'
   null
 
-KtDotQualifiedExpression(244,251): 'E.Entry'
-  KaSimpleSymbolResolutionSuccess:
+KtDotQualifiedExpression(236,243): 'E.Entry'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/E.Entry
     ]
 
-KtNameReferenceExpression(244,245): 'E'
+KtNameReferenceExpression(236,237): 'E'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/E
     ]
 
-KtNameReferenceExpression(246,251): 'Entry'
+KtNameReferenceExpression(238,243): 'Entry'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/E.Entry
     ]

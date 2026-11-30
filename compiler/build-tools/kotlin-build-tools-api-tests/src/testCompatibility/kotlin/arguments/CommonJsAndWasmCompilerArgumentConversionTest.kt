@@ -10,7 +10,6 @@ import org.jetbrains.kotlin.buildtools.api.CompilerArgumentsParseException
 import org.jetbrains.kotlin.buildtools.tests.CompilerExecutionStrategyConfiguration
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonjswasm.*
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonjswasm.CommonJsAndWasmArgumentOperationKind.*
-import org.jetbrains.kotlin.buildtools.tests.arguments.util.assumeArgumentAvailable
 import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest
 import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertLogContainsPatterns
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.*
@@ -78,7 +77,7 @@ internal class CommonJsAndWasmCompilerArgumentConversionTest : BaseCompilationTe
         assumeArgumentSupported()
         for (value in argumentRawValues) {
             val arguments = buildArguments {
-                applyCommandLineArguments(expectedArgumentStringsFor(value))
+                applyArgumentStrings(expectedArgumentStringsFor(value))
             }
 
             assertEquals(value, getValueString(getArgument(arguments)))
@@ -90,7 +89,7 @@ internal class CommonJsAndWasmCompilerArgumentConversionTest : BaseCompilationTe
     fun <T> CommonJsAndWasmArgumentConfiguration<T>.testNoRawArgumentStrings() {
         assumeArgumentSupported()
         val arguments = buildArguments {
-            applyCommandLineArguments(listOf())
+            applyArgumentStrings(listOf())
         }
 
         assertEquals(
@@ -155,7 +154,10 @@ internal class CommonJsAndWasmCompilerArgumentConversionTest : BaseCompilationTe
 
     private fun CommonJsAndWasmArgumentConfiguration<*>.assumeArgumentSupported() {
         assumeTrue(isPlatformSupported(), "Test requires selected platform BTA support")
-        assumeArgumentAvailable()
+        assumeTrue(
+            kotlinToolchain.getCompilerVersion() >= availableSinceVersion.toString(),
+            "Test requires compiler version >= $availableSinceVersion"
+        )
     }
 
     private fun <B : BaseCompilationOperation.Builder> CommonJsAndWasmArgumentConfiguration<*>.testInvalidRawArgumentKlibCompilationFails(
@@ -163,7 +165,7 @@ internal class CommonJsAndWasmCompilerArgumentConversionTest : BaseCompilationTe
     ) {
         for (invalidValue in invalidRawValues) {
             module.compile(compilationConfigAction = {
-                it.compilerArguments.applyCommandLineArguments(expectedArgumentStringsFor(invalidValue))
+                it.compilerArguments.applyArgumentStrings(expectedArgumentStringsFor(invalidValue))
             }) {
                 expectFail()
                 assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
@@ -176,7 +178,7 @@ internal class CommonJsAndWasmCompilerArgumentConversionTest : BaseCompilationTe
     ) {
         for (invalidValue in invalidRawValues) {
             module.link(compilationConfigAction = {
-                it.compilerArguments.applyCommandLineArguments(expectedArgumentStringsFor(invalidValue))
+                it.compilerArguments.applyArgumentStrings(expectedArgumentStringsFor(invalidValue))
             }) {
                 expectFail()
                 assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))

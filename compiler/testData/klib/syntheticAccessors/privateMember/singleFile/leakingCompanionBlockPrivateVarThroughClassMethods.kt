@@ -1,4 +1,4 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 class A {
     companion {
         private var o = ""

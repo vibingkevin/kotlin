@@ -92,8 +92,7 @@ fun File.dumpMetadata(
 
 fun TestCompilationArtifact.KLIB.dumpIr(
     kotlinNativeClassLoader: ClassLoader,
-    absolutePathPrefixes: List<String> = emptyList(),
-): String = klibFile.dumpIr(kotlinNativeClassLoader, absolutePathPrefixes)
+): String = klibFile.dumpIr(kotlinNativeClassLoader)
 
 fun File.dumpIr(
     kotlinNativeClassLoader: ClassLoader,
@@ -105,24 +104,24 @@ fun File.dumpIr(
     absolutePathPrefixes = absolutePathPrefixes,
 )
 
-fun TestCompilationArtifact.KLIB.dumpSignatures(
+fun TestCompilationArtifact.KLIB.dumpMetadataSignatures(
     kotlinNativeClassLoader: ClassLoader,
     signatureVersion: KotlinIrSignatureVersion,
-    onlyTopLevelSignatures: Boolean,
-): String = klibFile.dumpSignatures(
+): String = invokeKlibTool(
     kotlinNativeClassLoader = kotlinNativeClassLoader,
-    signatureVersion = signatureVersion,
-    onlyTopLevelSignatures = onlyTopLevelSignatures,
+    klibFile = klibFile,
+    command = "dump-metadata-signatures",
+    signatureVersion = signatureVersion
 )
 
-fun File.dumpSignatures(
+fun TestCompilationArtifact.KLIB.dumpIrSignatures(
     kotlinNativeClassLoader: ClassLoader,
     signatureVersion: KotlinIrSignatureVersion,
     onlyTopLevelSignatures: Boolean,
 ): String = invokeKlibTool(
     kotlinNativeClassLoader = kotlinNativeClassLoader,
-    klibFile = this,
-    command = "dump-signatures",
+    klibFile = klibFile,
+    command = "dump-ir-signatures",
     signatureVersion = signatureVersion,
     onlyTopLevelSignatures = onlyTopLevelSignatures,
 )

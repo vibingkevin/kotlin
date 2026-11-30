@@ -1,38 +1,37 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: -CompanionBlocks -CompanionExtensions +ExplicitContextArguments
+// LANGUAGE: -CompanionBlocksAndExtensions +ExplicitContextArguments
 // WITH_STDLIB
-// RENDER_DIAGNOSTIC_ARGUMENTS
 class C1 {
-    <!UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>companion<!> {}
+    <!UNSUPPORTED_FEATURE!>companion<!> {}
 }
 
 class C2 {
-    <!UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>companion<!> {
+    <!UNSUPPORTED_FEATURE!>companion<!> {
         fun foo() {}
     }
 }
 
 class C3 {
-    <!UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>companion<!> {}
+    <!UNSUPPORTED_FEATURE!>companion<!> {}
     companion {
         val bar = 1
     }
 }
 
 val x = object {
-    <!ILLEGAL_COMPANION_BLOCK("anonymous object"), UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>companion<!> {
+    <!ILLEGAL_COMPANION_BLOCK, UNSUPPORTED_FEATURE!>companion<!> {
         fun foo() {}
     }
 }
 
 enum class E {
     Entry {
-        <!ILLEGAL_COMPANION_BLOCK("enum entry"), UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>companion<!> {
+        <!ILLEGAL_COMPANION_BLOCK, UNSUPPORTED_FEATURE!>companion<!> {
             fun foo() {}
         }
     };
 
-    <!UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>companion<!> {
+    <!UNSUPPORTED_FEATURE!>companion<!> {
         context(s: String)
         val entries get() = listOf(E.Entry)
 
@@ -45,8 +44,8 @@ enum class E {
 }
 
 fun test() {
-    C2.<!UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>foo<!>()
-    C3.<!UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>bar<!>
+    C2.<!UNSUPPORTED_FEATURE!>foo<!>()
+    C3.<!UNSUPPORTED_FEATURE!>bar<!>
 
     E.Entry
 
@@ -54,8 +53,8 @@ fun test() {
     E.values()
     E.valueOf("Entry")
 
-    E.<!UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>values<!>(s = "")
-    E.<!UNSUPPORTED_FEATURE("The feature \"companion blocks\" is experimental and should be enabled explicitly. This can be done by supplying the compiler argument '-Xcompanion-blocks', but note that no stability guarantees are provided.")!>valueOf<!>("Entry", s = "")
+    E.<!UNSUPPORTED_FEATURE!>values<!>(s = "")
+    E.<!UNSUPPORTED_FEATURE!>valueOf<!>("Entry", s = "")
 }
 
 /* GENERATED_FIR_TAGS: classDeclaration, functionDeclaration, integerLiteral, propertyDeclaration */

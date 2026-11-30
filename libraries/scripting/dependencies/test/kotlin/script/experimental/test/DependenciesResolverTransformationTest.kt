@@ -5,16 +5,19 @@
 
 package kotlin.script.experimental.test
 
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
-import kotlin.script.experimental.api.*
+import junit.framework.TestCase
+import kotlin.script.experimental.api.RefineConfigurationOnAnnotationsData
+import kotlin.script.experimental.api.RefineScriptCompilationConfigurationHandler
+import kotlin.script.experimental.api.ScriptCompilationConfiguration
+import kotlin.script.experimental.api.ScriptConfigurationRefinementContext
+import kotlin.script.experimental.api.asSuccess
+import kotlin.script.experimental.api.refineConfigurationOnAnnotations
 import kotlin.script.experimental.dependencies.ConfiguratorWithDependencyResolver
 import kotlin.script.experimental.dependencies.ExternalDependenciesResolver
 import kotlin.script.experimental.dependencies.FileSystemDependenciesResolver
 import kotlin.script.experimental.dependencies.withTransformedResolvers
 
-class DependenciesResolverTransformationTest {
-    @Test
+class DependenciesResolverTransformationTest : TestCase() {
     fun testWithTransformedResolvers() {
         val resolverA = FileSystemDependenciesResolver()
         val resolverB = FileSystemDependenciesResolver()

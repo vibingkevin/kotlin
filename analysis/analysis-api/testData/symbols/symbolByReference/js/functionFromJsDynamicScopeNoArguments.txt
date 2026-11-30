@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: []
   callableId: null
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: dynamicFunctionCall
   origin: JS_DYNAMIC
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaDynamicType:
     annotations: []
@@ -32,11 +29,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -54,14 +51,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: args
       origin: JS_DYNAMIC
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaDynamicType:
         annotations: []
         type: dynamic
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
@@ -79,5 +72,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: dynamicFunctionCall
   importableFqName: null

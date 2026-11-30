@@ -178,17 +178,7 @@ fun Project.protobufFull(): String = "org.jetbrains.kotlin:protobuf-relocated:$p
 fun Project.kotlinxCollectionsImmutable() =
     "org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm:${kotlinBuildProperties.versionsProperty("kotlinx-collections-immutable").get()}"
 
-val Project.kotlinNativeVersion: String
-    get() = providers.gradleProperty("kotlin.native.version")
-        .orElse(
-            if (kotlinBuildProperties.alignKotlinNativeVersionInTCBuilds) {
-                kotlinBuildProperties.kotlinVersion.get()
-            } else if (kotlinBuildProperties.isKotlinNativeEnabled.get()) {
-                kotlinBuildProperties.defaultSnapshotVersion.get()
-            } else {
-                providers.gradleProperty("kotlin.native.version.default").get()
-            }
-        ).get()
+val Project.kotlinNativeVersion: String get() = property("versions.kotlin-native") as String
 
 val Project.nodejsVersion: String get() = kotlinBuildProperties.versionsProperty("nodejs").get()
 val Project.nodejsLtsVersion: String get() = kotlinBuildProperties.versionsProperty("nodejs.lts").get()
@@ -205,11 +195,8 @@ fun Project.firstFromJavaHomeThatExists(
 
 fun Project.toolsJarApi(): ProjectDependency = dependencies.project(":dependencies:tools-jar-api")
 
-/**
- * `tools.jar` exists only in JDK 8 and earlier.
- */
 fun Project.toolsJar(): FileCollection = files(
-    getToolchainLauncherFor(JdkMajorVersion.JDK_1_8)
+    getToolchainLauncherFor(DEFAULT_JVM_TOOLCHAIN)
         .map {
             Jvm.forHome(it.metadata.installationPath.asFile).toolsJar ?: throw GradleException("tools.jar not found!")
         }

@@ -1,10 +1,9 @@
 KtCallableReferenceExpression(246,251): '::add'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = KaImplicitReceiverValue:
         symbol = KaReceiverParameterSymbol:
-          anchorPsi: KtFunctionLiteral
           annotations: []
           callableId: null
           contextParameters: []
@@ -21,8 +20,6 @@ KtCallableReferenceExpression(246,251): '::add'
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-          psi: KtFunctionLiteral
-          realPsi: KtFunctionLiteral
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
@@ -33,7 +30,6 @@ KtCallableReferenceExpression(246,251): '::add'
                 type: PartData
             ]
             type: kotlin/collections/MutableList<PartData>
-          typeParameters: []
           visibility: PUBLIC
         type = kotlin.collections.MutableList<PartData>
       extensionReceiver = null

@@ -4,10 +4,12 @@ import org.jetbrains.kotlin.gradle.targets.js.KotlinJsCompilerAttribute
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("d8-configuration")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 repositories {
@@ -24,7 +26,7 @@ fun DependencyHandler.testImplementationArtifactOnly(dependency: String) {
 
 description = "Contains the Kotlin compiler plugin for Compose used in Android Studio and IDEA"
 
-val testJsRuntime: Configuration = configurations.create("testJsRuntime") {
+val testJsRuntime: Configuration by configurations.creating {
     attributes {
         attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
         attribute(Usage.USAGE_ATTRIBUTE, objects.named(KotlinUsages.KOTLIN_RUNTIME))
@@ -57,6 +59,8 @@ dependencies {
 
     testCompileOnly(project(":compiler:ir.tree"))
     testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit4)
+    testRuntimeOnly(libs.junit.vintage.engine)
     testImplementation(testFixtures(project(":analysis:analysis-api-fir")))
     testImplementation(testFixtures(project(":analysis:analysis-api-standalone")))
     testImplementation(testFixtures(project(":analysis:analysis-api-impl-base")))
@@ -75,16 +79,12 @@ dependencies {
 
     // compose runtime for tests
     testImplementation(composeRuntime()) { isTransitive = false }
-    testImplementation(composeRuntimeDesktop()) { isTransitive = false }
     testImplementation(composeRuntimeAnnotations()) { isTransitive = false }
-    testImplementation(composeRuntimeAnnotationsJvm()) { isTransitive = false }
     testImplementation(libs.androidx.collections)
 
     // js runtimes for tests
     testJsRuntime(composeRuntime()) { isTransitive = false }
     testJsRuntime(composeRuntimeAnnotations()) { isTransitive = false }
-    testJsRuntime(composeRuntimeAnnotationsJs()) { isTransitive = false }
-    testJsRuntime(composeRuntimeJs()) { isTransitive = false }
     testJsRuntime(libs.androidx.collections) {
         // Avoid kotlin stdlib dependency since we are compiling against the newest one
         exclude(group = "org.jetbrains.kotlin")
@@ -146,11 +146,9 @@ javadocJar()
 
 projectTests {
     testTask(
+        jUnitMode = JUnitMode.JUnit5,
         javaLauncher = JdkMajorVersion.JDK_1_8,
-        defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_11_0),
-        maxHeapSize = testMaxHeapSizeLarge,
-        // Use Parallel GC because this test runs on JDK 8.
-        garbageCollector = GarbageCollector.Parallel,
+        defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_11_0)
     ) {
         addClasspathProperty(runtimeJar.get().outputs.files, "compose.compiler.hosted.jar.path")
         addClasspathProperty(testJsRuntime, "compose.compiler.test.js.classpath")

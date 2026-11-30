@@ -3,10 +3,13 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
+@file:Suppress("FunctionName")
 @file:OptIn(ExperimentalWasmDsl::class)
 
 package org.jetbrains.kotlin.gradle.unitTests.uklibs
 
+import org.gradle.kotlin.dsl.creating
+import org.gradle.kotlin.dsl.getValue
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.multiplatformExtension
@@ -58,7 +61,7 @@ class UklibFromKGPFragmentsTests {
         ) {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
 
@@ -125,7 +128,7 @@ class UklibFromKGPFragmentsTests {
         ) {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
 
@@ -149,7 +152,7 @@ class UklibFromKGPFragmentsTests {
             androidLibrary { compileSdk = 31 }
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -240,7 +243,7 @@ class UklibFromKGPFragmentsTests {
         ) {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 iosSimulatorArm64()
 
@@ -273,7 +276,7 @@ class UklibFromKGPFragmentsTests {
                 linuxArm64()
                 linuxX64()
 
-                val customLinuxMain = sourceSets.create("customLinuxMain")
+                val customLinuxMain by sourceSets.creating
                 sourceSets.linuxArm64Main.get().dependsOn(customLinuxMain)
                 sourceSets.linuxX64Main.get().dependsOn(customLinuxMain)
             }
@@ -304,7 +307,7 @@ class UklibFromKGPFragmentsTests {
                 linuxX64()
                 linuxArm64()
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
             }
         }.evaluate().assertNoDiagnostics(

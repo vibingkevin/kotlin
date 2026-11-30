@@ -26,13 +26,13 @@ KtTypeAlias(102,124): 'typealias Other = Some'
   null
 
 KtTypeReference(120,124): 'Some'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Some
     ]
 
 KtUserType(120,124): 'Some'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Some
     ]
@@ -40,8 +40,7 @@ KtUserType(120,124): 'Some'
 KtNameReferenceExpression(120,124): 'Some'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Some
     ]
@@ -56,13 +55,13 @@ KtParameter(134,142): 'o: Other'
   null
 
 KtTypeReference(137,142): 'Other'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Other
     ]
 
 KtUserType(137,142): 'Other'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Other
     ]
@@ -70,8 +69,7 @@ KtUserType(137,142): 'Other'
 KtNameReferenceExpression(137,142): 'Other'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Other
     ]
@@ -82,8 +80,7 @@ KtWhenExpression(146,189): 'when (o) {'
 KtNameReferenceExpression(152,153): 'o'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       o: {Other=} Some
     ]
@@ -97,8 +94,7 @@ KtWhenConditionWithExpression(161,166): 'FIRST'
 KtNameReferenceExpression(161,166): 'FIRST'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Some.FIRST
     ]
@@ -115,8 +111,7 @@ KtWhenConditionWithExpression(176,182): 'SECOND'
 KtNameReferenceExpression(176,182): 'SECOND'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Some.SECOND
     ]

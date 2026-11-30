@@ -22,7 +22,8 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirClassLikeSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirTypeParameterSymbol
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeTypeParameterTypeImpl
 import org.jetbrains.kotlin.name.ClassId
 
 context(c: SessionAndScopeSessionHolder)
@@ -167,7 +168,7 @@ fun FirClassLikeDeclaration.defaultType(): ConeClassLikeType =
     ConeClassLikeTypeImpl(
         symbol.toLookupTag(),
         typeParameters.map {
-            ConeTypeParameterType(
+            ConeTypeParameterTypeImpl(
                 it.symbol.toLookupTag(),
                 isMarkedNullable = false
             )
@@ -179,7 +180,7 @@ fun ClassId.defaultType(parameters: List<FirTypeParameterSymbol>): ConeClassLike
     ConeClassLikeTypeImpl(
         this.toLookupTag(),
         parameters.map {
-            ConeTypeParameterType(
+            ConeTypeParameterTypeImpl(
                 it.toLookupTag(),
                 isMarkedNullable = false
             )

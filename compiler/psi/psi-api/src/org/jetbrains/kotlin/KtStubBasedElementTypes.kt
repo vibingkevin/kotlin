@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -8,8 +8,9 @@ package org.jetbrains.kotlin
 import com.intellij.psi.impl.source.tree.ICodeFragmentElementType
 import com.intellij.psi.tree.IElementType
 import com.intellij.psi.tree.IFileElementType
-import org.jetbrains.kotlin.psi.KtExperimentalApi
-import org.jetbrains.kotlin.psi.KtImplementationDetail
+import org.jetbrains.kotlin.psi.*
+import org.jetbrains.kotlin.psi.stubs.*
+import org.jetbrains.kotlin.psi.stubs.elements.KtStubElementType
 
 @OptIn(KtImplementationDetail::class)
 internal object KtStubBasedElementTypes {
@@ -23,191 +24,240 @@ internal object KtStubBasedElementTypes {
     // Classifiers
 
     @JvmField
-    val CLASS: KtNodeType = provider.classType
+    val CLASS: KtStubElementType<out KotlinClassStub, KtClass> =
+        provider.classType
 
     @JvmField
-    val OBJECT_DECLARATION: KtNodeType = provider.objectType
+    val OBJECT_DECLARATION: KtStubElementType<out KotlinObjectStub, KtObjectDeclaration> =
+        provider.objectType
 
     @JvmField
-    val TYPEALIAS: KtNodeType = provider.typeAliasType
+    val TYPEALIAS: KtStubElementType<out KotlinTypeAliasStub, KtTypeAlias> =
+        provider.typeAliasType
 
     @JvmField
-    val CLASS_BODY: KtNodeType = provider.classBodyType
+    val CLASS_BODY: KtStubElementType<out KotlinPlaceHolderStub<KtClassBody>, KtClassBody> =
+        provider.classBodyType
 
     @JvmField
     @KtExperimentalApi
-    val COMPANION_BLOCK: KtNodeType = provider.companionBlockType
+    val COMPANION_BLOCK: KtStubElementType<out KotlinPlaceHolderStub<KtCompanionBlock>, KtCompanionBlock> =
+        provider.companionBlockType
 
 
     // Initializers
 
     @JvmField
-    val CLASS_INITIALIZER: KtNodeType = provider.classInitializerType
+    val CLASS_INITIALIZER: KtStubElementType<out KotlinPlaceHolderStub<KtClassInitializer>, KtClassInitializer> =
+        provider.classInitializerType
 
     @JvmField
-    val SCRIPT_INITIALIZER: KtNodeType = provider.scriptInitializerType
+    val SCRIPT_INITIALIZER: KtStubElementType<out KotlinPlaceHolderStub<KtScriptInitializer>, KtScriptInitializer> =
+        provider.scriptInitializerType
 
 
     // Callables
 
     @JvmField
-    val FUNCTION: KtNodeType = provider.functionType
+    val FUNCTION: KtStubElementType<out KotlinFunctionStub, KtNamedFunction> =
+        provider.functionType
 
     @JvmField
-    val PROPERTY: KtNodeType = provider.propertyType
+    val PROPERTY: KtStubElementType<out KotlinPropertyStub, KtProperty> =
+        provider.propertyType
 
     @JvmField
-    val ENUM_ENTRY: KtNodeType = provider.enumEntryType
+    val ENUM_ENTRY: KtStubElementType<out KotlinClassStub, KtEnumEntry> =
+        provider.enumEntryType
 
     @JvmField
-    val PRIMARY_CONSTRUCTOR: KtNodeType = provider.primaryConstructorType
+    val PRIMARY_CONSTRUCTOR: KtStubElementType<out KotlinConstructorStub<KtPrimaryConstructor>, KtPrimaryConstructor> =
+        provider.primaryConstructorType
 
     @JvmField
-    val SECONDARY_CONSTRUCTOR: KtNodeType = provider.secondaryConstructorType
+    val SECONDARY_CONSTRUCTOR: KtStubElementType<out KotlinConstructorStub<KtSecondaryConstructor>, KtSecondaryConstructor> =
+        provider.secondaryConstructorType
 
     @JvmField
-    val CONSTRUCTOR_CALLEE: KtNodeType = provider.constructorCalleeType
+    val CONSTRUCTOR_CALLEE: KtStubElementType<out KotlinPlaceHolderStub<KtConstructorCalleeExpression>, KtConstructorCalleeExpression> =
+        provider.constructorCalleeType
 
     @JvmField
-    val PROPERTY_ACCESSOR: KtNodeType = provider.propertyAccessorType
+    val PROPERTY_ACCESSOR: KtStubElementType<out KotlinPropertyAccessorStub, KtPropertyAccessor> =
+        provider.propertyAccessorType
 
     @JvmField
-    val BACKING_FIELD: KtNodeType = provider.backingFieldType
+    val BACKING_FIELD: KtStubElementType<out KotlinBackingFieldStub, KtBackingField> =
+        provider.backingFieldType
 
     @JvmField
-    val DESTRUCTURING_DECLARATION: KtNodeType = provider.destructuringDeclarationType
+    val DESTRUCTURING_DECLARATION: KtStubElementType<out KotlinDestructuringDeclarationStub, KtDestructuringDeclaration> =
+        provider.destructuringDeclarationType
 
     @JvmField
-    val INITIALIZER_LIST: KtNodeType = provider.initializerListType
+    val INITIALIZER_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtInitializerList>, KtInitializerList> =
+        provider.initializerListType
 
 
     // Value parameters
 
     @JvmField
-    val VALUE_PARAMETER_LIST: KtNodeType = provider.valueParameterListType
+    val VALUE_PARAMETER_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtParameterList>, KtParameterList> =
+        provider.valueParameterListType
 
     @JvmField
-    val VALUE_PARAMETER: KtNodeType = provider.valueParameterType
+    val VALUE_PARAMETER: KtStubElementType<out KotlinParameterStub, KtParameter> =
+        provider.valueParameterType
 
     @JvmField
-    val CONTEXT_PARAMETER_LIST: KtNodeType = provider.contextParameterListType
+    val CONTEXT_PARAMETER_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtContextParameterList>, KtContextParameterList> =
+        provider.contextParameterListType
 
     @JvmField
-    val CONTEXT_RECEIVER: KtNodeType = provider.contextReceiverType
+    val CONTEXT_RECEIVER: KtStubElementType<out KotlinContextReceiverStub, KtContextReceiver> =
+        provider.contextReceiverType
 
 
     // Type parameters
 
     @JvmField
-    val TYPE_PARAMETER_LIST: KtNodeType = provider.typeParameterListType
+    val TYPE_PARAMETER_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtTypeParameterList>, KtTypeParameterList> =
+        provider.typeParameterListType
 
     @JvmField
-    val TYPE_PARAMETER: KtNodeType = provider.typeParameterType
+    val TYPE_PARAMETER: KtStubElementType<out KotlinTypeParameterStub, KtTypeParameter> =
+        provider.typeParameterType
 
     @JvmField
-    val TYPE_CONSTRAINT_LIST: KtNodeType = provider.typeConstraintListType
+    val TYPE_CONSTRAINT_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtTypeConstraintList>, KtTypeConstraintList> =
+        provider.typeConstraintListType
 
     @JvmField
-    val TYPE_CONSTRAINT: KtNodeType = provider.typeConstraintType
+    val TYPE_CONSTRAINT: KtStubElementType<out KotlinPlaceHolderStub<KtTypeConstraint>, KtTypeConstraint> =
+        provider.typeConstraintType
 
 
     // Supertypes
 
     @JvmField
-    val SUPER_TYPE_LIST: KtNodeType = provider.superTypeListType
+    val SUPER_TYPE_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtSuperTypeList>, KtSuperTypeList> =
+        provider.superTypeListType
 
     @JvmField
-    val DELEGATED_SUPER_TYPE_ENTRY: KtNodeType = provider.delegatedSuperTypeEntryType
+    val DELEGATED_SUPER_TYPE_ENTRY: KtStubElementType<out KotlinPlaceHolderStub<KtDelegatedSuperTypeEntry>, KtDelegatedSuperTypeEntry> =
+        provider.delegatedSuperTypeEntryType
 
     @JvmField
-    val SUPER_TYPE_CALL_ENTRY: KtNodeType = provider.superTypeCallEntryType
+    val SUPER_TYPE_CALL_ENTRY: KtStubElementType<out KotlinPlaceHolderStub<KtSuperTypeCallEntry>, KtSuperTypeCallEntry> =
+        provider.superTypeCallEntryType
 
     @JvmField
-    val SUPER_TYPE_ENTRY: KtNodeType = provider.superTypeEntryType
+    val SUPER_TYPE_ENTRY: KtStubElementType<out KotlinPlaceHolderStub<KtSuperTypeEntry>, KtSuperTypeEntry> =
+        provider.superTypeEntryType
 
 
     // Modifiers and annotations
 
     @JvmField
-    val MODIFIER_LIST: KtNodeType = provider.modifierListType
+    val MODIFIER_LIST: KtStubElementType<out KotlinModifierListStub, KtDeclarationModifierList> =
+        provider.modifierListType
 
     @JvmField
-    val ANNOTATION: KtNodeType = provider.annotationType
+    val ANNOTATION: KtStubElementType<out KotlinPlaceHolderStub<KtAnnotation>, KtAnnotation> =
+        provider.annotationType
 
     @JvmField
-    val ANNOTATION_ENTRY: KtNodeType = provider.annotationEntryType
+    val ANNOTATION_ENTRY: KtStubElementType<out KotlinAnnotationEntryStub, KtAnnotationEntry> =
+        provider.annotationEntryType
 
     @JvmField
-    val ANNOTATION_TARGET: KtNodeType = provider.annotationTargetType
+    val ANNOTATION_TARGET: KtStubElementType<out KotlinAnnotationUseSiteTargetStub, KtAnnotationUseSiteTarget> =
+        provider.annotationTargetType
 
 
     // Type references
 
     @JvmField
-    val TYPE_REFERENCE: KtNodeType = provider.typeReferenceType
+    val TYPE_REFERENCE: KtStubElementType<out KotlinPlaceHolderStub<KtTypeReference>, KtTypeReference> =
+        provider.typeReferenceType
 
     @JvmField
-    val USER_TYPE: KtNodeType = provider.userTypeType
+    val USER_TYPE: KtStubElementType<out KotlinUserTypeStub, KtUserType> =
+        provider.userTypeType
 
     @JvmField
-    val DYNAMIC_TYPE: KtNodeType = provider.dynamicTypeType
+    val DYNAMIC_TYPE: KtStubElementType<out KotlinPlaceHolderStub<KtDynamicType>, KtDynamicType> =
+        provider.dynamicTypeType
 
     @JvmField
-    val FUNCTION_TYPE: KtNodeType = provider.functionTypeType
+    val FUNCTION_TYPE: KtStubElementType<out KotlinFunctionTypeStub, KtFunctionType> =
+        provider.functionTypeType
 
     @JvmField
-    val FUNCTION_TYPE_RECEIVER: KtNodeType = provider.functionTypeReceiverType
+    val FUNCTION_TYPE_RECEIVER: KtStubElementType<out KotlinPlaceHolderStub<KtFunctionTypeReceiver>, KtFunctionTypeReceiver> =
+        provider.functionTypeReceiverType
 
     @JvmField
-    val NULLABLE_TYPE: KtNodeType = provider.nullableTypeType
+    val NULLABLE_TYPE: KtStubElementType<out KotlinPlaceHolderStub<KtNullableType>, KtNullableType> =
+        provider.nullableTypeType
 
     @JvmField
-    val INTERSECTION_TYPE: KtNodeType = provider.intersectionTypeType
+    val INTERSECTION_TYPE: KtStubElementType<out KotlinPlaceHolderStub<KtIntersectionType>, KtIntersectionType> =
+        provider.intersectionTypeType
 
     @JvmField
-    val UNION_TYPE: KtNodeType = provider.unionTypeType
-
-    @JvmField
-    val TYPE_PROJECTION: KtNodeType = provider.typeProjectionType
+    val TYPE_PROJECTION: KtStubElementType<out KotlinTypeProjectionStub, KtTypeProjection> =
+        provider.typeProjectionType
 
 
     // Constants
 
     @JvmField
-    val NULL: KtNodeType = provider.nullType
+    val NULL: KtStubElementType<out KotlinConstantExpressionStub, KtConstantExpression> =
+        provider.nullType
 
     @JvmField
-    val BOOLEAN_CONSTANT: KtNodeType = provider.booleanConstantType
+    val BOOLEAN_CONSTANT: KtStubElementType<out KotlinConstantExpressionStub, KtConstantExpression> =
+        provider.booleanConstantType
 
     @JvmField
-    val FLOAT_CONSTANT: KtNodeType = provider.floatConstantType
+    val FLOAT_CONSTANT: KtStubElementType<out KotlinConstantExpressionStub, KtConstantExpression> =
+        provider.floatConstantType
 
     @JvmField
-    val CHARACTER_CONSTANT: KtNodeType = provider.characterConstantType
+    val CHARACTER_CONSTANT: KtStubElementType<out KotlinConstantExpressionStub, KtConstantExpression> =
+        provider.characterConstantType
 
     @JvmField
-    val INTEGER_CONSTANT: KtNodeType = provider.integerConstantType
+    val INTEGER_CONSTANT: KtStubElementType<out KotlinConstantExpressionStub, KtConstantExpression> =
+        provider.integerConstantType
 
 
     // String templates
 
     @JvmField
-    val STRING_TEMPLATE: KtNodeType = provider.stringTemplateType
+    val STRING_TEMPLATE: KtStubElementType<out KotlinPlaceHolderStub<KtStringTemplateExpression>, KtStringTemplateExpression> =
+        provider.stringTemplateType
 
     @JvmField
-    val LONG_STRING_TEMPLATE_ENTRY: KtNodeType = provider.longStringTemplateEntryType
+    val LONG_STRING_TEMPLATE_ENTRY: KtStubElementType<out KotlinBlockStringTemplateEntryStub, KtBlockStringTemplateEntry> =
+        provider.longStringTemplateEntryType
 
     @JvmField
-    val SHORT_STRING_TEMPLATE_ENTRY: KtNodeType = provider.shortStringTemplateEntryType
+    val SHORT_STRING_TEMPLATE_ENTRY: KtStubElementType<out KotlinPlaceHolderWithTextStub<KtSimpleNameStringTemplateEntry>, KtSimpleNameStringTemplateEntry> =
+        provider.shortStringTemplateEntryType
 
     @JvmField
-    val LITERAL_STRING_TEMPLATE_ENTRY: KtNodeType = provider.literalStringTemplateEntryType
+    val LITERAL_STRING_TEMPLATE_ENTRY: KtStubElementType<out KotlinPlaceHolderWithTextStub<KtLiteralStringTemplateEntry>, KtLiteralStringTemplateEntry> =
+        provider.literalStringTemplateEntryType
 
     @JvmField
-    val ESCAPE_STRING_TEMPLATE_ENTRY: KtNodeType = provider.escapeStringTemplateEntryType
+    val ESCAPE_STRING_TEMPLATE_ENTRY: KtStubElementType<out KotlinPlaceHolderWithTextStub<KtEscapeStringTemplateEntry>, KtEscapeStringTemplateEntry> =
+        provider.escapeStringTemplateEntryType
 
     @JvmField
-    val STRING_INTERPOLATION_PREFIX: KtNodeType = provider.stringInterpolationPrefixType
+    val STRING_INTERPOLATION_PREFIX: KtStubElementType<out KotlinStringInterpolationPrefixStub, KtStringInterpolationPrefix> =
+        provider.stringInterpolationPrefixType
 
 
     // Expressions
@@ -221,84 +271,86 @@ internal object KtStubBasedElementTypes {
         provider.lambdaExpressionType
 
     @JvmField
-    val REFERENCE_EXPRESSION: KtNodeType = provider.referenceExpressionType
+    val REFERENCE_EXPRESSION: KtStubElementType<out KotlinNameReferenceExpressionStub, KtNameReferenceExpression> =
+        provider.referenceExpressionType
 
     @JvmField
-    val ENUM_ENTRY_SUPERCLASS_REFERENCE_EXPRESSION: KtNodeType = provider.enumEntrySuperclassReferenceExpressionType
+    val ENUM_ENTRY_SUPERCLASS_REFERENCE_EXPRESSION: KtStubElementType<out KotlinEnumEntrySuperclassReferenceExpressionStub, KtEnumEntrySuperclassReferenceExpression> =
+        provider.enumEntrySuperclassReferenceExpressionType
 
     @JvmField
-    val OPERATION_REFERENCE: KtNodeType = provider.operationReferenceType
+    val DOT_QUALIFIED_EXPRESSION: KtStubElementType<out KotlinPlaceHolderStub<KtDotQualifiedExpression>, KtDotQualifiedExpression> =
+        provider.dotQualifiedExpressionType
 
     @JvmField
-    val DOT_QUALIFIED_EXPRESSION: KtNodeType = provider.dotQualifiedExpressionType
+    val CALL_EXPRESSION: KtStubElementType<out KotlinPlaceHolderStub<KtCallExpression>, KtCallExpression> =
+        provider.callExpressionType
 
     @JvmField
-    val CALL_EXPRESSION: KtNodeType = provider.callExpressionType
+    val CLASS_LITERAL_EXPRESSION: KtStubElementType<out KotlinClassLiteralExpressionStub, KtClassLiteralExpression> =
+        provider.classLiteralExpressionType
 
     @JvmField
-    val PREFIX_EXPRESSION: KtNodeType = provider.prefixExpressionType
+    val COLLECTION_LITERAL_EXPRESSION: KtStubElementType<out KotlinCollectionLiteralExpressionStub, KtCollectionLiteralExpression> =
+        provider.collectionLiteralExpressionType
 
-    @JvmField
-    val POSTFIX_EXPRESSION: KtNodeType = provider.postfixExpressionType
-
-    @JvmField
-    val BINARY_EXPRESSION: KtNodeType = provider.binaryExpressionType
-
-    @JvmField
-    val PARENTHESIZED: KtNodeType = provider.parenthesizedExpressionType
-
-    @JvmField
-    val CLASS_LITERAL_EXPRESSION: KtNodeType = provider.classLiteralExpressionType
-
-    @JvmField
-    val COLLECTION_LITERAL_EXPRESSION: KtNodeType = provider.collectionLiteralExpressionType
-
-    @JvmField
-    val OBJECT_LITERAL: KtNodeType = provider.objectLiteralType
 
     // Arguments
 
     @JvmField
-    val TYPE_ARGUMENT_LIST: KtNodeType = provider.typeArgumentListType
+    val TYPE_ARGUMENT_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtTypeArgumentList>, KtTypeArgumentList> =
+        provider.typeArgumentListType
 
     @JvmField
-    val VALUE_ARGUMENT_LIST: KtNodeType = provider.valueArgumentListType
+    val VALUE_ARGUMENT_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtValueArgumentList>, KtValueArgumentList> =
+        provider.valueArgumentListType
 
     @JvmField
-    val VALUE_ARGUMENT: KtNodeType = provider.valueArgumentType
+    val VALUE_ARGUMENT: KtStubElementType<out KotlinValueArgumentStub<KtValueArgument>, KtValueArgument> =
+        provider.valueArgumentType
 
     @JvmField
-    val CONTRACT_EFFECT_LIST: KtNodeType = provider.contractEffectListType
+    val CONTRACT_EFFECT_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtContractEffectList>, KtContractEffectList> =
+        provider.contractEffectListType
 
     @JvmField
-    val CONTRACT_EFFECT: KtNodeType = provider.contractEffectType
+    val CONTRACT_EFFECT: KtStubElementType<out KotlinContractEffectStub, KtContractEffect> =
+        provider.contractEffectType
 
     @JvmField
-    val LAMBDA_ARGUMENT: KtNodeType = provider.lambdaArgumentType
+    val LAMBDA_ARGUMENT: KtStubElementType<out KotlinValueArgumentStub<KtLambdaArgument>, KtLambdaArgument> =
+        provider.lambdaArgumentType
 
     @JvmField
-    val VALUE_ARGUMENT_NAME: KtNodeType = provider.valueArgumentNameType
+    val VALUE_ARGUMENT_NAME: KtStubElementType<out KotlinPlaceHolderStub<KtValueArgumentName>, KtValueArgumentName> =
+        provider.valueArgumentNameType
 
 
     // Special
 
     @JvmField
-    val PACKAGE_DIRECTIVE: KtNodeType = provider.packageDirectiveType
+    val PACKAGE_DIRECTIVE: KtStubElementType<out KotlinPlaceHolderStub<KtPackageDirective>, KtPackageDirective> =
+        provider.packageDirectiveType
 
     @JvmField
-    val FILE_ANNOTATION_LIST: KtNodeType = provider.fileAnnotationListType
+    val FILE_ANNOTATION_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtFileAnnotationList>, KtFileAnnotationList> =
+        provider.fileAnnotationListType
 
     @JvmField
-    val IMPORT_LIST: KtNodeType = provider.importListType
+    val IMPORT_LIST: KtStubElementType<out KotlinPlaceHolderStub<KtImportList>, KtImportList> =
+        provider.importListType
 
     @JvmField
-    val IMPORT_DIRECTIVE: KtNodeType = provider.importDirectiveType
+    val IMPORT_DIRECTIVE: KtStubElementType<out KotlinImportDirectiveStub, KtImportDirective> =
+        provider.importDirectiveType
 
     @JvmField
-    val IMPORT_ALIAS: KtNodeType = provider.importAliasType
+    val IMPORT_ALIAS: KtStubElementType<out KotlinImportAliasStub, KtImportAlias> =
+        provider.importAliasType
 
     @JvmField
-    val SCRIPT: KtNodeType = provider.scriptType
+    val SCRIPT: KtStubElementType<out KotlinScriptStub, KtScript> =
+        provider.scriptType
 
 
     // Code fragments

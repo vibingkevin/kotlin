@@ -5,7 +5,6 @@
 
 package org.jetbrains.kotlin.gradle.apple
 
-import kotlinx.serialization.encodeToString
 import org.gradle.kotlin.dsl.kotlin
 import org.gradle.kotlin.dsl.register
 import org.gradle.util.GradleVersion
@@ -14,8 +13,6 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SHARED_CHECKOUT_
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SHARED_SYNTHETIC_PACKAGE_DIR
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SHARED_XCODE_DUMP_DIR
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftImportFingerprintedCoordinationService
-import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftImportFingerprint
-import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.fingerprintJson
 import org.jetbrains.kotlin.gradle.testbase.GradleTest
 import org.jetbrains.kotlin.gradle.testbase.GradleTestVersions
 import org.jetbrains.kotlin.gradle.testbase.KGPBaseTest
@@ -42,6 +39,7 @@ import kotlin.io.path.writeText
 @SwiftPMImportGradlePluginTests
 class CleanSwiftImportFingerprintArtifactsTests : KGPBaseTest() {
 
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     @GradleTest
     fun `clean removes artifacts shared by projects with the same fingerprints`(version: GradleVersion) {
         project("empty", version) {
@@ -62,6 +60,7 @@ class CleanSwiftImportFingerprintArtifactsTests : KGPBaseTest() {
         }
     }
 
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     @GradleTest
     fun `subproject clean removes only artifacts matching its fingerprints`(version: GradleVersion) {
         project("empty", version) {
@@ -85,6 +84,7 @@ class CleanSwiftImportFingerprintArtifactsTests : KGPBaseTest() {
         }
     }
 
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     @GradleTest
     fun `root clean removes artifacts matching all subproject fingerprints`(version: GradleVersion) {
         project("empty", version) {
@@ -117,8 +117,8 @@ class CleanSwiftImportFingerprintArtifactsTests : KGPBaseTest() {
         val syntheticPackageFingerprint = projectPath.resolve("build/testFingerprints/syntheticPackage")
         val xcodebuildFingerprint = projectPath.resolve("build/testFingerprints/xcodebuild")
         syntheticPackageFingerprint.parent.createDirectories()
-        syntheticPackageFingerprint.writeFingerprint(fingerprints.packageFingerprint)
-        xcodebuildFingerprint.writeFingerprint(fingerprints.xcodebuildFingerprint)
+        syntheticPackageFingerprint.writeText("versioned\n${fingerprints.packageFingerprint}")
+        xcodebuildFingerprint.writeText("versioned\n${fingerprints.xcodebuildFingerprint}")
 
         buildScriptInjection {
             project.pluginManager.apply("base")
@@ -151,6 +151,4 @@ class CleanSwiftImportFingerprintArtifactsTests : KGPBaseTest() {
         val packageFingerprint: String,
         val xcodebuildFingerprint: String,
     )
-
-
 }

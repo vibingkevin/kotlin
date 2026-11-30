@@ -7,8 +7,7 @@ KtPackageDirective(70,82): 'package test'
 KtNameReferenceExpression(78,82): 'test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test
     ]
@@ -32,25 +31,25 @@ KtSuperTypeList(122,128): 'Base()'
   null
 
 KtSuperTypeCallEntry(122,128): 'Base()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): test.Base
     ]
 
 KtConstructorCalleeExpression(122,126): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): test.Base
     ]
 
 KtTypeReference(122,126): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base
     ]
 
 KtUserType(122,126): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base
     ]
@@ -58,8 +57,7 @@ KtUserType(122,126): 'Base'
 KtNameReferenceExpression(122,126): 'Base'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base
     ]
@@ -77,13 +75,13 @@ KtParameter(142,149): 'b: Base'
   null
 
 KtTypeReference(145,149): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base
     ]
 
 KtUserType(145,149): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base
     ]
@@ -91,8 +89,7 @@ KtUserType(145,149): 'Base'
 KtNameReferenceExpression(145,149): 'Base'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base
     ]
@@ -106,8 +103,7 @@ KtWhenExpression(157,212): 'when (b) {'
 KtNameReferenceExpression(163,164): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: test.Base
     ]
@@ -119,19 +115,19 @@ KtWhenConditionIsPattern(176,189): 'is Base.Child'
   null
 
 KtTypeReference(179,189): 'Base.Child'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base.Child
     ]
 
 KtUserType(179,189): 'Base.Child'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base.Child
     ]
 
 KtUserType(179,183): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base
     ]
@@ -139,8 +135,7 @@ KtUserType(179,183): 'Base'
 KtNameReferenceExpression(179,183): 'Base'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base
     ]
@@ -148,14 +143,13 @@ KtNameReferenceExpression(179,183): 'Base'
 KtNameReferenceExpression(184,189): 'Child'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: QualifierCanBeRemoved
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Base.Child
     ]
 
 KtDotQualifiedExpression(193,206): '"".hashCode()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any.hashCode(<dispatch receiver>: kotlin.Any): kotlin.Int
     ]
@@ -164,7 +158,7 @@ KtStringTemplateExpression(193,195): '""'
   null
 
 KtCallExpression(196,206): 'hashCode()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any.hashCode(<dispatch receiver>: kotlin.Any): kotlin.Int
     ]
@@ -172,8 +166,7 @@ KtCallExpression(196,206): 'hashCode()'
 KtNameReferenceExpression(196,204): 'hashCode'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any.hashCode(<dispatch receiver>: kotlin.Any): kotlin.Int
     ]

@@ -20,16 +20,18 @@ object C {
 fun f() = A.x + B.y
 // CHECK: {{^}}epilogue:
 
-// test that assumption on how EnterFrame looks like is not broken
+// Test that the runtime-entry mechanism for a non-constant object access is present.
 // CHECK-LABEL: define void @"kfun:#g(){}"()
-// CHECK: EnterFrame
+// CHECK-NOSTACKMAP: EnterFrame
+// CHECK-STACKMAP: {{ReadHeapRefStub|load ptr addrspace\(1\), ptr addrspace\(1\)}}
 fun g() {
     val x = C.x
 }
 // CHECK: {{^}}epilogue:
 
 
-// CHECK-LABEL: define ptr @"kfun:#box(){}kotlin.String"
+// CHECK-STACKMAP-LABEL: define ptr addrspace(1) @"kfun:#box(){}kotlin.String"
+// CHECK-NOSTACKMAP-LABEL: define ptr @"kfun:#box(){}kotlin.String"
 fun box(): String {
     val f = f()
     if (f != 12)

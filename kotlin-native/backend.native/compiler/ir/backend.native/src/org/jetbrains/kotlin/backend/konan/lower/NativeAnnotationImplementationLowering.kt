@@ -18,11 +18,11 @@ import org.jetbrains.kotlin.ir.expressions.*
 import org.jetbrains.kotlin.ir.expressions.impl.*
 import org.jetbrains.kotlin.ir.expressions.impl.IrGetValueImpl
 
-internal class NativeAnnotationImplementationLowering(context: NativeLoweringContext) : AnnotationImplementationLowering(
+internal class NativeAnnotationImplementationLowering(context: Context) : AnnotationImplementationLowering(
     { NativeAnnotationImplementationTransformer(context, it) }
 )
 
-private class NativeAnnotationImplementationTransformer(context: NativeLoweringContext, irFile: IrFile) :
+private class NativeAnnotationImplementationTransformer(context: Context, irFile: IrFile) :
         AnnotationImplementationTransformer(context, context.symbolTable, irFile) {
 
     private val arrayContentEqualsMap = context.symbols.arraysContentEquals

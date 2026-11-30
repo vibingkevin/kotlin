@@ -1,0 +1,35 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.DeviceInfo>
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetAbiList(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetAbiList|OH_GetAbiList(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetBootloaderVersion(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetBootloaderVersion|OH_GetBootloaderVersion(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetBrand(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetBrand|OH_GetBrand(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetBuildHost(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetBuildHost|OH_GetBuildHost(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetBuildRootHash(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetBuildRootHash|OH_GetBuildRootHash(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetBuildTime(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetBuildTime|OH_GetBuildTime(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetBuildType(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetBuildType|OH_GetBuildType(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetBuildUser(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetBuildUser|OH_GetBuildUser(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetDeviceType(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetDeviceType|OH_GetDeviceType(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetDisplayVersion(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetDisplayVersion|OH_GetDisplayVersion(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetDistributionOSApiVersion(): kotlin/Int // platform.BasicServicesKit.DeviceInfo/OH_GetDistributionOSApiVersion|OH_GetDistributionOSApiVersion(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetDistributionOSName(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetDistributionOSName|OH_GetDistributionOSName(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetDistributionOSReleaseType(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetDistributionOSReleaseType|OH_GetDistributionOSReleaseType(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetDistributionOSVersion(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetDistributionOSVersion|OH_GetDistributionOSVersion(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetFirstApiVersion(): kotlin/Int // platform.BasicServicesKit.DeviceInfo/OH_GetFirstApiVersion|OH_GetFirstApiVersion(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetHardwareModel(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetHardwareModel|OH_GetHardwareModel(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetIncrementalVersion(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetIncrementalVersion|OH_GetIncrementalVersion(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetManufacture(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetManufacture|OH_GetManufacture(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetMarketName(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetMarketName|OH_GetMarketName(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetOSFullName(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetOSFullName|OH_GetOSFullName(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetOsReleaseType(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetOsReleaseType|OH_GetOsReleaseType(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetProductModel(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetProductModel|OH_GetProductModel(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetProductSeries(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetProductSeries|OH_GetProductSeries(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetSdkApiVersion(): kotlin/Int // platform.BasicServicesKit.DeviceInfo/OH_GetSdkApiVersion|OH_GetSdkApiVersion(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetSecurityPatchTag(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetSecurityPatchTag|OH_GetSecurityPatchTag(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetSoftwareModel(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetSoftwareModel|OH_GetSoftwareModel(){}[100]
+final fun platform.BasicServicesKit.DeviceInfo/OH_GetVersionId(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.DeviceInfo/OH_GetVersionId|OH_GetVersionId(){}[100]

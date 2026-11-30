@@ -1,5 +1,4 @@
 KaConstructorSymbol:
-  anchorPsi: KtEnumEntry
   annotations: []
   callableId: null
   containingClassId: null
@@ -15,8 +14,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: SOURCE_MEMBER_GENERATED
-  psi: KtEnumEntry
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -29,5 +26,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: null
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: null

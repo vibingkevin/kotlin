@@ -62,7 +62,7 @@ FILE[kind=File[packageFqName=test]]
           USER_TYPE
             REFERENCE_EXPRESSION[referencedName=T6]
     CLASS_BODY
-      FUNCTION[fqName=test.TypeParams.useParams, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=useParams]
+      FUN[fqName=test.TypeParams.useParams, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=useParams]
         VALUE_PARAMETER_LIST
           VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=p1]
             TYPE_REFERENCE
@@ -91,7 +91,7 @@ FILE[kind=File[packageFqName=test]]
             TYPE_REFERENCE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=T5]
-      FUNCTION[fqName=test.TypeParams.useParamsInOtherOrder, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=useParamsInOtherOrder]
+      FUN[fqName=test.TypeParams.useParamsInOtherOrder, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=useParamsInOtherOrder]
         VALUE_PARAMETER_LIST
           VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=p1]
             TYPE_REFERENCE
@@ -113,7 +113,7 @@ FILE[kind=File[packageFqName=test]]
             TYPE_REFERENCE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=T1]
-      FUNCTION[fqName=test.TypeParams.useParamsInTypeArg, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=useParamsInTypeArg]
+      FUN[fqName=test.TypeParams.useParamsInTypeArg, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=useParamsInTypeArg]
         VALUE_PARAMETER_LIST
           VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=p1]
             TYPE_REFERENCE
@@ -158,7 +158,7 @@ FILE[kind=File[packageFqName=test]]
                 TYPE_REFERENCE
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=T1]
-      FUNCTION[fqName=test.TypeParams.withOwnParams, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=false, mayHaveContract=false, name=withOwnParams]
+      FUN[fqName=test.TypeParams.withOwnParams, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=false, mayHaveContract=false, name=withOwnParams]
         TYPE_PARAMETER_LIST
           TYPE_PARAMETER[fqName=null, name=G1]
           TYPE_PARAMETER[fqName=null, name=G2]
@@ -191,7 +191,7 @@ FILE[kind=File[packageFqName=test]]
                 TYPE_REFERENCE
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=Unit]
-      FUNCTION[fqName=test.TypeParams.withOwnParamsAndTypeConstraints, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=false, mayHaveContract=false, name=withOwnParamsAndTypeConstraints]
+      FUN[fqName=test.TypeParams.withOwnParamsAndTypeConstraints, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=false, mayHaveContract=false, name=withOwnParamsAndTypeConstraints]
         TYPE_PARAMETER_LIST
           TYPE_PARAMETER[fqName=null, name=G1]
             TYPE_REFERENCE
@@ -249,7 +249,7 @@ FILE[kind=File[packageFqName=test]]
               NULLABLE_TYPE
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=Serializable]
-      FUNCTION[fqName=test.TypeParams.withOwnParamsClashing, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=false, mayHaveContract=false, name=withOwnParamsClashing]
+      FUN[fqName=test.TypeParams.withOwnParamsClashing, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=false, mayHaveContract=false, name=withOwnParamsClashing]
         TYPE_PARAMETER_LIST
           TYPE_PARAMETER[fqName=null, name=T1]
           TYPE_PARAMETER[fqName=null, name=T2]
@@ -275,7 +275,7 @@ FILE[kind=File[packageFqName=test]]
             TYPE_REFERENCE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=T5]
-      FUNCTION[fqName=test.TypeParams.withOwnParamExtension, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=true, isExtension=true, isTopLevel=false, mayHaveContract=false, name=withOwnParamExtension]
+      FUN[fqName=test.TypeParams.withOwnParamExtension, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=true, isExtension=true, isTopLevel=false, mayHaveContract=false, name=withOwnParamExtension]
         TYPE_PARAMETER_LIST
           TYPE_PARAMETER[fqName=null, name=T1]
         TYPE_REFERENCE
@@ -332,7 +332,7 @@ FILE[kind=File[packageFqName=test]]
             REFERENCE_EXPRESSION[referencedName=T2]
         PROPERTY_ACCESSOR[hasBody=true, hasNoExpressionBody=false, isGetter=true, mayHaveContract=false]
           VALUE_PARAMETER_LIST
-      FUNCTION[fqName=test.TypeParams.f, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=false, mayHaveContract=false, name=f]
+      FUN[fqName=test.TypeParams.f, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=false, mayHaveContract=false, name=f]
         MODIFIER_LIST[public inline]
         TYPE_PARAMETER_LIST
           TYPE_PARAMETER[fqName=null, name=G]
@@ -358,8 +358,3 @@ FILE[kind=File[packageFqName=test]]
         TYPE_REFERENCE
           USER_TYPE
             REFERENCE_EXPRESSION[referencedName=T]
-        CALL_EXPRESSION
-          REFERENCE_EXPRESSION[referencedName=body]
-          VALUE_ARGUMENT_LIST
-            VALUE_ARGUMENT[isSpread=false]
-              REFERENCE_EXPRESSION[referencedName=g]

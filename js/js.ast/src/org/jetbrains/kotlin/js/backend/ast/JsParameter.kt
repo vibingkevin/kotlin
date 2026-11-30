@@ -7,11 +7,11 @@ package org.jetbrains.kotlin.js.backend.ast
  * A JavaScript parameter.
  */
 class JsParameter(
-    declarable: JsDeclarable,
+    assignable: JsAssignable,
     defaultValue: JsExpression?,
     isRest: Boolean
 ) : SourceInfoAwareJsNode(), HasName {
-    var declarable: JsDeclarable = declarable
+    var assignable: JsAssignable = assignable
         private set
 
     var defaultValue: JsExpression? = defaultValue
@@ -20,15 +20,15 @@ class JsParameter(
     var isRest: Boolean = isRest
         private set
 
-    constructor(name: JsName) : this(JsDeclarable.Named(name), null, false)
-    constructor(declarable: JsDeclarable.Named, isRest: Boolean) : this(declarable, null, isRest)
-    constructor(declarable: JsDeclarable) : this(declarable, null, false)
-    constructor(declarable: JsDeclarable, defaultValue: JsExpression?) : this(declarable, defaultValue, false)
+    constructor(name: JsName) : this(JsAssignable.Named(name), null, false)
+    constructor(assignable: JsAssignable.Named, isRest: Boolean) : this(assignable, null, isRest)
+    constructor(assignable: JsAssignable) : this(assignable, null, false)
+    constructor(assignable: JsAssignable, defaultValue: JsExpression?) : this(assignable, defaultValue, false)
 
-    override fun getName() = (declarable as? HasName)?.name
+    override fun getName() = (assignable as? HasName)?.name
 
     override fun setName(name: JsName?) {
-        (declarable as? HasName)?.name = name
+        (assignable as? HasName)?.name = name
     }
 
     override fun accept(v: JsVisitor) {
@@ -36,19 +36,19 @@ class JsParameter(
     }
 
     override fun acceptChildren(v: JsVisitor) {
-        v.accept(declarable)
+        v.accept(assignable)
         v.accept(defaultValue)
     }
 
     override fun traverse(v: JsVisitorWithContext, ctx: JsContext<*>) {
         if (v.visit(this, ctx)) {
-            declarable = v.accept(declarable)
+            assignable = v.accept(assignable)
             defaultValue = v.accept(defaultValue)
         }
         v.endVisit(this, ctx)
     }
 
     override fun deepCopy(): JsParameter {
-        return JsParameter(declarable.deepCopy(), defaultValue?.deepCopy(), isRest).withMetadataFrom(this)
+        return JsParameter(assignable.deepCopy(), defaultValue?.deepCopy(), isRest).withMetadataFrom(this)
     }
 }

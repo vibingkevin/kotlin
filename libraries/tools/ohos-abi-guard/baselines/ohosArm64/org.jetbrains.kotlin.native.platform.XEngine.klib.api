@@ -1,0 +1,858 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.XEngine>
+final class platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val inputRegion // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.inputRegion|{}inputRegion[100]
+        final fun <get-inputRegion>(): platform.vulkan/VkRect2D // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.inputRegion.<get-inputRegion>|<get-inputRegion>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final val inputSize // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.inputSize|{}inputSize[100]
+        final fun <get-inputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.inputSize.<get-inputSize>|<get-inputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var adaptiveTileSize // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.adaptiveTileSize|{}adaptiveTileSize[100]
+        final fun <get-adaptiveTileSize>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.adaptiveTileSize.<get-adaptiveTileSize>|<get-adaptiveTileSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-adaptiveTileSize>(kotlin/Int) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.adaptiveTileSize.<set-adaptiveTileSize>|<set-adaptiveTileSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var errorSensitivity // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.errorSensitivity|{}errorSensitivity[100]
+        final fun <get-errorSensitivity>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.errorSensitivity.<get-errorSensitivity>|<get-errorSensitivity>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-errorSensitivity>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.errorSensitivity.<set-errorSensitivity>|<set-errorSensitivity>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final var flip // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.flip|{}flip[100]
+        final fun <get-flip>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.flip.<get-flip>|<get-flip>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-flip>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.flip.<set-flip>|<set-flip>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=36) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var inputColorImage // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.inputColorImage|{}inputColorImage[100]
+        final fun <get-inputColorImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.inputColorImage.<get-inputColorImage>|<get-inputColorImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-inputColorImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.inputColorImage.<set-inputColorImage>|<set-inputColorImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var inputDepthImage // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.inputDepthImage|{}inputDepthImage[100]
+        final fun <get-inputDepthImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.inputDepthImage.<get-inputDepthImage>|<get-inputDepthImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-inputDepthImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.inputDepthImage.<set-inputDepthImage>|<set-inputDepthImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var outputShadingRateImage // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.outputShadingRateImage|{}outputShadingRateImage[100]
+        final fun <get-outputShadingRateImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.outputShadingRateImage.<get-outputShadingRateImage>|<get-outputShadingRateImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-outputShadingRateImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.outputShadingRateImage.<set-outputShadingRateImage>|<set-outputShadingRateImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var reprojectionMatrix // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.reprojectionMatrix|{}reprojectionMatrix[100]
+        final fun <get-reprojectionMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>>? // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.reprojectionMatrix.<get-reprojectionMatrix>|<get-reprojectionMatrix>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-reprojectionMatrix>(kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>>?) // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.reprojectionMatrix.<set-reprojectionMatrix>|<set-reprojectionMatrix>(kotlinx.cinterop.CPointer<kotlinx.cinterop.FloatVarOf<kotlin.Float>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_DDGICreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_DDGICreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val scaledView // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.scaledView|{}scaledView[100]
+        final fun <get-scaledView>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.scaledView.<get-scaledView>|<get-scaledView>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final val viewSize // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.viewSize|{}viewSize[100]
+        final fun <get-viewSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.viewSize.<get-viewSize>|<get-viewSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final var enableCloud // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.enableCloud|{}enableCloud[100]
+        final fun <get-enableCloud>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.enableCloud.<get-enableCloud>|<get-enableCloud>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-enableCloud>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.enableCloud.<set-enableCloud>|<set-enableCloud>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var numberVolume // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.numberVolume|{}numberVolume[100]
+        final fun <get-numberVolume>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.numberVolume.<get-numberVolume>|<get-numberVolume>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-numberVolume>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.numberVolume.<set-numberVolume>|<set-numberVolume>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var qualityMode // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.qualityMode|{}qualityMode[100]
+        final fun <get-qualityMode>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.qualityMode.<get-qualityMode>|<get-qualityMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-qualityMode>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.qualityMode.<set-qualityMode>|<set-qualityMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var sType // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_DDGICreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_DDGIDescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_DDGIDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_DDGIDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val projectionMatrix // platform.XEngineKit.XEngine/XEG_DDGIDescription.projectionMatrix|{}projectionMatrix[100]
+        final fun <get-projectionMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_DDGIDescription.projectionMatrix.<get-projectionMatrix>|<get-projectionMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=80) */
+    final val viewMatrix // platform.XEngineKit.XEngine/XEG_DDGIDescription.viewMatrix|{}viewMatrix[100]
+        final fun <get-viewMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_DDGIDescription.viewMatrix.<get-viewMatrix>|<get-viewMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=16) */
+
+    final var enableVolumeNumber // platform.XEngineKit.XEngine/XEG_DDGIDescription.enableVolumeNumber|{}enableVolumeNumber[100]
+        final fun <get-enableVolumeNumber>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGIDescription.enableVolumeNumber.<get-enableVolumeNumber>|<get-enableVolumeNumber>(){}[100] /* native-layout: CStruct.MemberAt(offset=232) */
+        final fun <set-enableVolumeNumber>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGIDescription.enableVolumeNumber.<set-enableVolumeNumber>|<set-enableVolumeNumber>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=232) */
+    final var inputBasecolorMetallicImage // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputBasecolorMetallicImage|{}inputBasecolorMetallicImage[100]
+        final fun <get-inputBasecolorMetallicImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputBasecolorMetallicImage.<get-inputBasecolorMetallicImage>|<get-inputBasecolorMetallicImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=160) */
+        final fun <set-inputBasecolorMetallicImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputBasecolorMetallicImage.<set-inputBasecolorMetallicImage>|<set-inputBasecolorMetallicImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=160) */
+    final var inputDepthImage // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputDepthImage|{}inputDepthImage[100]
+        final fun <get-inputDepthImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputDepthImage.<get-inputDepthImage>|<get-inputDepthImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=152) */
+        final fun <set-inputDepthImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputDepthImage.<set-inputDepthImage>|<set-inputDepthImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=152) */
+    final var inputDirectionImage // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputDirectionImage|{}inputDirectionImage[100]
+        final fun <get-inputDirectionImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputDirectionImage.<get-inputDirectionImage>|<get-inputDirectionImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=168) */
+        final fun <set-inputDirectionImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputDirectionImage.<set-inputDirectionImage>|<set-inputDirectionImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=168) */
+    final var inputNormalImage // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputNormalImage|{}inputNormalImage[100]
+        final fun <get-inputNormalImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputNormalImage.<get-inputNormalImage>|<get-inputNormalImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=144) */
+        final fun <set-inputNormalImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputNormalImage.<set-inputNormalImage>|<set-inputNormalImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=144) */
+    final var inputProbeCount // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputProbeCount|{}inputProbeCount[100]
+        final fun <get-inputProbeCount>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputProbeCount.<get-inputProbeCount>|<get-inputProbeCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=200) */
+        final fun <set-inputProbeCount>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputProbeCount.<set-inputProbeCount>|<set-inputProbeCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=200) */
+    final var inputRayHitNormalAndMetallicImage // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputRayHitNormalAndMetallicImage|{}inputRayHitNormalAndMetallicImage[100]
+        final fun <get-inputRayHitNormalAndMetallicImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputRayHitNormalAndMetallicImage.<get-inputRayHitNormalAndMetallicImage>|<get-inputRayHitNormalAndMetallicImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=184) */
+        final fun <set-inputRayHitNormalAndMetallicImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputRayHitNormalAndMetallicImage.<set-inputRayHitNormalAndMetallicImage>|<set-inputRayHitNormalAndMetallicImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=184) */
+    final var inputRayRadianceDistanceImage // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputRayRadianceDistanceImage|{}inputRayRadianceDistanceImage[100]
+        final fun <get-inputRayRadianceDistanceImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputRayRadianceDistanceImage.<get-inputRayRadianceDistanceImage>|<get-inputRayRadianceDistanceImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=176) */
+        final fun <set-inputRayRadianceDistanceImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputRayRadianceDistanceImage.<set-inputRayRadianceDistanceImage>|<set-inputRayRadianceDistanceImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=176) */
+    final var inputVolumeIndexAndProbeIndex // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputVolumeIndexAndProbeIndex|{}inputVolumeIndexAndProbeIndex[100]
+        final fun <get-inputVolumeIndexAndProbeIndex>(): kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputVolumeIndexAndProbeIndex.<get-inputVolumeIndexAndProbeIndex>|<get-inputVolumeIndexAndProbeIndex>(){}[100] /* native-layout: CStruct.MemberAt(offset=192) */
+        final fun <set-inputVolumeIndexAndProbeIndex>(kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.inputVolumeIndexAndProbeIndex.<set-inputVolumeIndexAndProbeIndex>|<set-inputVolumeIndexAndProbeIndex>(kotlinx.cinterop.CPointer<cnames.structs.VkBuffer_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=192) */
+    final var outputGIImage // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputGIImage|{}outputGIImage[100]
+        final fun <get-outputGIImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputGIImage.<get-outputGIImage>|<get-outputGIImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=224) */
+        final fun <set-outputGIImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputGIImage.<set-outputGIImage>|<set-outputGIImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=224) */
+    final var outputProbeCount // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputProbeCount|{}outputProbeCount[100]
+        final fun <get-outputProbeCount>(): kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputProbeCount.<get-outputProbeCount>|<get-outputProbeCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=216) */
+        final fun <set-outputProbeCount>(kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputProbeCount.<set-outputProbeCount>|<set-outputProbeCount>(kotlinx.cinterop.CPointer<cnames.structs.VkBuffer_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=216) */
+    final var outputVolumeIndexAndProbeIndex // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputVolumeIndexAndProbeIndex|{}outputVolumeIndexAndProbeIndex[100]
+        final fun <get-outputVolumeIndexAndProbeIndex>(): kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputVolumeIndexAndProbeIndex.<get-outputVolumeIndexAndProbeIndex>|<get-outputVolumeIndexAndProbeIndex>(){}[100] /* native-layout: CStruct.MemberAt(offset=208) */
+        final fun <set-outputVolumeIndexAndProbeIndex>(kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.outputVolumeIndexAndProbeIndex.<set-outputVolumeIndexAndProbeIndex>|<set-outputVolumeIndexAndProbeIndex>(kotlinx.cinterop.CPointer<cnames.structs.VkBuffer_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=208) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_DDGIDescription.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var pVolumeEntryParameters // platform.XEngineKit.XEngine/XEG_DDGIDescription.pVolumeEntryParameters|{}pVolumeEntryParameters[100]
+        final fun <get-pVolumeEntryParameters>(): kotlinx.cinterop/CPointer<platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters>? // platform.XEngineKit.XEngine/XEG_DDGIDescription.pVolumeEntryParameters.<get-pVolumeEntryParameters>|<get-pVolumeEntryParameters>(){}[100] /* native-layout: CStruct.MemberAt(offset=240) */
+        final fun <set-pVolumeEntryParameters>(kotlinx.cinterop/CPointer<platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters>?) // platform.XEngineKit.XEngine/XEG_DDGIDescription.pVolumeEntryParameters.<set-pVolumeEntryParameters>|<set-pVolumeEntryParameters>(kotlinx.cinterop.CPointer<platform.XEngineKit.XEngine.XEG_DDGIVolumeEntryParameters>?){}[100] /* native-layout: CStruct.MemberAt(offset=240) */
+    final var sType // platform.XEngineKit.XEngine/XEG_DDGIDescription.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGIDescription.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGIDescription.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_DDGIDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=248) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val probeSpacing // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeSpacing|{}probeSpacing[100]
+        final fun <get-probeSpacing>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeSpacing.<get-probeSpacing>|<get-probeSpacing>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=24) */
+    final val volumePosition // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumePosition|{}volumePosition[100]
+        final fun <get-volumePosition>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumePosition.<get-volumePosition>|<get-volumePosition>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=12) */
+    final val volumeProbeGridCounts // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeProbeGridCounts|{}volumeProbeGridCounts[100]
+        final fun <get-volumeProbeGridCounts>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeProbeGridCounts.<get-volumeProbeGridCounts>|<get-volumeProbeGridCounts>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=40) */
+
+    final var bForceUpdate // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.bForceUpdate|{}bForceUpdate[100]
+        final fun <get-bForceUpdate>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.bForceUpdate.<get-bForceUpdate>|<get-bForceUpdate>(){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+        final fun <set-bForceUpdate>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.bForceUpdate.<set-bForceUpdate>|<set-bForceUpdate>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+    final var emissiveMultiplier // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.emissiveMultiplier|{}emissiveMultiplier[100]
+        final fun <get-emissiveMultiplier>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.emissiveMultiplier.<get-emissiveMultiplier>|<get-emissiveMultiplier>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+        final fun <set-emissiveMultiplier>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.emissiveMultiplier.<set-emissiveMultiplier>|<set-emissiveMultiplier>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+    final var lightingMultiplier // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.lightingMultiplier|{}lightingMultiplier[100]
+        final fun <get-lightingMultiplier>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.lightingMultiplier.<get-lightingMultiplier>|<get-lightingMultiplier>(){}[100] /* native-layout: CStruct.MemberAt(offset=100) */
+        final fun <set-lightingMultiplier>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.lightingMultiplier.<set-lightingMultiplier>|<set-lightingMultiplier>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=100) */
+    final var probeBackfaceThreshold // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeBackfaceThreshold|{}probeBackfaceThreshold[100]
+        final fun <get-probeBackfaceThreshold>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeBackfaceThreshold.<get-probeBackfaceThreshold>|<get-probeBackfaceThreshold>(){}[100] /* native-layout: CStruct.MemberAt(offset=84) */
+        final fun <set-probeBackfaceThreshold>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeBackfaceThreshold.<set-probeBackfaceThreshold>|<set-probeBackfaceThreshold>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=84) */
+    final var probeBrightnessThreshold // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeBrightnessThreshold|{}probeBrightnessThreshold[100]
+        final fun <get-probeBrightnessThreshold>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeBrightnessThreshold.<get-probeBrightnessThreshold>|<get-probeBrightnessThreshold>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-probeBrightnessThreshold>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeBrightnessThreshold.<set-probeBrightnessThreshold>|<set-probeBrightnessThreshold>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var probeChangeThreshold // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeChangeThreshold|{}probeChangeThreshold[100]
+        final fun <get-probeChangeThreshold>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeChangeThreshold.<get-probeChangeThreshold>|<get-probeChangeThreshold>(){}[100] /* native-layout: CStruct.MemberAt(offset=60) */
+        final fun <set-probeChangeThreshold>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeChangeThreshold.<set-probeChangeThreshold>|<set-probeChangeThreshold>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=60) */
+    final var probeHysteresis // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeHysteresis|{}probeHysteresis[100]
+        final fun <get-probeHysteresis>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeHysteresis.<get-probeHysteresis>|<get-probeHysteresis>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-probeHysteresis>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeHysteresis.<set-probeHysteresis>|<set-probeHysteresis>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var probeIrradianceSH // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeIrradianceSH|{}probeIrradianceSH[100]
+        final fun <get-probeIrradianceSH>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeIrradianceSH.<get-probeIrradianceSH>|<get-probeIrradianceSH>(){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+        final fun <set-probeIrradianceSH>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeIrradianceSH.<set-probeIrradianceSH>|<set-probeIrradianceSH>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+    final var probeMaxRayDistance // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeMaxRayDistance|{}probeMaxRayDistance[100]
+        final fun <get-probeMaxRayDistance>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeMaxRayDistance.<get-probeMaxRayDistance>|<get-probeMaxRayDistance>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-probeMaxRayDistance>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeMaxRayDistance.<set-probeMaxRayDistance>|<set-probeMaxRayDistance>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var probeMinFrontfaceDistance // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeMinFrontfaceDistance|{}probeMinFrontfaceDistance[100]
+        final fun <get-probeMinFrontfaceDistance>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeMinFrontfaceDistance.<get-probeMinFrontfaceDistance>|<get-probeMinFrontfaceDistance>(){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+        final fun <set-probeMinFrontfaceDistance>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.probeMinFrontfaceDistance.<set-probeMinFrontfaceDistance>|<set-probeMinFrontfaceDistance>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+    final var raysPerProbe // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.raysPerProbe|{}raysPerProbe[100]
+        final fun <get-raysPerProbe>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.raysPerProbe.<get-raysPerProbe>|<get-raysPerProbe>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-raysPerProbe>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.raysPerProbe.<set-raysPerProbe>|<set-raysPerProbe>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var volumeBlendDistance // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeBlendDistance|{}volumeBlendDistance[100]
+        final fun <get-volumeBlendDistance>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeBlendDistance.<get-volumeBlendDistance>|<get-volumeBlendDistance>(){}[100] /* native-layout: CStruct.MemberAt(offset=76) */
+        final fun <set-volumeBlendDistance>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeBlendDistance.<set-volumeBlendDistance>|<set-volumeBlendDistance>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=76) */
+    final var volumeBlendDistanceBlack // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeBlendDistanceBlack|{}volumeBlendDistanceBlack[100]
+        final fun <get-volumeBlendDistanceBlack>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeBlendDistanceBlack.<get-volumeBlendDistanceBlack>|<get-volumeBlendDistanceBlack>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-volumeBlendDistanceBlack>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeBlendDistanceBlack.<set-volumeBlendDistanceBlack>|<set-volumeBlendDistanceBlack>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var volumeIndex // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeIndex|{}volumeIndex[100]
+        final fun <get-volumeIndex>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeIndex.<get-volumeIndex>|<get-volumeIndex>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-volumeIndex>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeIndex.<set-volumeIndex>|<set-volumeIndex>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var volumeIrradianceScalar // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeIrradianceScalar|{}volumeIrradianceScalar[100]
+        final fun <get-volumeIrradianceScalar>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeIrradianceScalar.<get-volumeIrradianceScalar>|<get-volumeIrradianceScalar>(){}[100] /* native-layout: CStruct.MemberAt(offset=92) */
+        final fun <set-volumeIrradianceScalar>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeIrradianceScalar.<set-volumeIrradianceScalar>|<set-volumeIrradianceScalar>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=92) */
+    final var volumeLightingChannelMask // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeLightingChannelMask|{}volumeLightingChannelMask[100]
+        final fun <get-volumeLightingChannelMask>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeLightingChannelMask.<get-volumeLightingChannelMask>|<get-volumeLightingChannelMask>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+        final fun <set-volumeLightingChannelMask>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeLightingChannelMask.<set-volumeLightingChannelMask>|<set-volumeLightingChannelMask>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+    final var volumeNormalBias // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeNormalBias|{}volumeNormalBias[100]
+        final fun <get-volumeNormalBias>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeNormalBias.<get-volumeNormalBias>|<get-volumeNormalBias>(){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+        final fun <set-volumeNormalBias>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeNormalBias.<set-volumeNormalBias>|<set-volumeNormalBias>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+    final var volumeProbeIrradianceEncodingGamma // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeProbeIrradianceEncodingGamma|{}volumeProbeIrradianceEncodingGamma[100]
+        final fun <get-volumeProbeIrradianceEncodingGamma>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeProbeIrradianceEncodingGamma.<get-volumeProbeIrradianceEncodingGamma>|<get-volumeProbeIrradianceEncodingGamma>(){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+        final fun <set-volumeProbeIrradianceEncodingGamma>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeProbeIrradianceEncodingGamma.<set-volumeProbeIrradianceEncodingGamma>|<set-volumeProbeIrradianceEncodingGamma>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+    final var volumeViewBias // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeViewBias|{}volumeViewBias[100]
+        final fun <get-volumeViewBias>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeViewBias.<get-volumeViewBias>|<get-volumeViewBias>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-volumeViewBias>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.volumeViewBias.<set-volumeViewBias>|<set-volumeViewBias>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_DDGIVolumeEntryParameters.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=120) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_ExtensionProperties : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_ExtensionProperties|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_ExtensionProperties.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val extensionName // platform.XEngineKit.XEngine/XEG_ExtensionProperties.extensionName|{}extensionName[100]
+        final fun <get-extensionName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.XEngineKit.XEngine/XEG_ExtensionProperties.extensionName.<get-extensionName>|<get-extensionName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var version // platform.XEngineKit.XEngine/XEG_ExtensionProperties.version|{}version[100]
+        final fun <get-version>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_ExtensionProperties.version.<get-version>|<get-version>(){}[100] /* native-layout: CStruct.MemberAt(offset=256) */
+        final fun <set-version>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_ExtensionProperties.version.<set-version>|<set-version>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=256) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_ExtensionProperties.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=260) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_HPSCreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_HPSCreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_HPSCreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var pNext // platform.XEngineKit.XEngine/XEG_HPSCreateInfo.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_HPSCreateInfo.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_HPSCreateInfo.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sType // platform.XEngineKit.XEngine/XEG_HPSCreateInfo.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_HPSCreateInfo.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_HPSCreateInfo.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_HPSCreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_HPSRadixSort : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_HPSRadixSort|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_HPSRadixSort.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var pNext // platform.XEngineKit.XEngine/XEG_HPSRadixSort.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_HPSRadixSort.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_HPSRadixSort.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sType // platform.XEngineKit.XEngine/XEG_HPSRadixSort.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_HPSRadixSort.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_HPSRadixSort.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_HPSRadixSort.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var indexBuffer // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.indexBuffer|{}indexBuffer[100]
+        final fun <get-indexBuffer>(): kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>? // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.indexBuffer.<get-indexBuffer>|<get-indexBuffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-indexBuffer>(kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>?) // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.indexBuffer.<set-indexBuffer>|<set-indexBuffer>(kotlinx.cinterop.CPointer<cnames.structs.VkBuffer_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var keyBuffer // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.keyBuffer|{}keyBuffer[100]
+        final fun <get-keyBuffer>(): kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>? // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.keyBuffer.<get-keyBuffer>|<get-keyBuffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-keyBuffer>(kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>?) // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.keyBuffer.<set-keyBuffer>|<set-keyBuffer>(kotlinx.cinterop.CPointer<cnames.structs.VkBuffer_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sType // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var sortCount // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.sortCount|{}sortCount[100]
+        final fun <get-sortCount>(): kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>? // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.sortCount.<get-sortCount>|<get-sortCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-sortCount>(kotlinx.cinterop/CPointer<cnames.structs/VkBuffer_T>?) // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.sortCount.<set-sortCount>|<set-sortCount>(kotlinx.cinterop.CPointer<cnames.structs.VkBuffer_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_NNGICreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_NNGICreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val inferenceInputSize // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.inferenceInputSize|{}inferenceInputSize[100]
+        final fun <get-inferenceInputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.inferenceInputSize.<get-inferenceInputSize>|<get-inferenceInputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final val inferenceOutputSize // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.inferenceOutputSize|{}inferenceOutputSize[100]
+        final fun <get-inferenceOutputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.inferenceOutputSize.<get-inferenceOutputSize>|<get-inferenceOutputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final val trainingSize // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.trainingSize|{}trainingSize[100]
+        final fun <get-trainingSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.trainingSize.<get-trainingSize>|<get-trainingSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+
+    final var pNext // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var qualityMode // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.qualityMode|{}qualityMode[100]
+        final fun <get-qualityMode>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.qualityMode.<get-qualityMode>|<get-qualityMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-qualityMode>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.qualityMode.<set-qualityMode>|<set-qualityMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var sType // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_NNGICreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_NNGIDescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_NNGIDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_NNGIDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val inferenceCameraProjectionMatrix // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceCameraProjectionMatrix|{}inferenceCameraProjectionMatrix[100]
+        final fun <get-inferenceCameraProjectionMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceCameraProjectionMatrix.<get-inferenceCameraProjectionMatrix>|<get-inferenceCameraProjectionMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=80) */
+    final val inferenceCameraViewMatrix // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceCameraViewMatrix|{}inferenceCameraViewMatrix[100]
+        final fun <get-inferenceCameraViewMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceCameraViewMatrix.<get-inferenceCameraViewMatrix>|<get-inferenceCameraViewMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=16) */
+    final val sceneAabb // platform.XEngineKit.XEngine/XEG_NNGIDescription.sceneAabb|{}sceneAabb[100]
+        final fun <get-sceneAabb>(): platform.vulkan/VkAabbPositionsKHR // platform.XEngineKit.XEngine/XEG_NNGIDescription.sceneAabb.<get-sceneAabb>|<get-sceneAabb>(){}[100] /* native-layout: CStruct.MemberAt(offset=336) */
+    final val trainingCameraProjectionMatrix // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingCameraProjectionMatrix|{}trainingCameraProjectionMatrix[100]
+        final fun <get-trainingCameraProjectionMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingCameraProjectionMatrix.<get-trainingCameraProjectionMatrix>|<get-trainingCameraProjectionMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=240) */
+    final val trainingCameraViewMatrix // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingCameraViewMatrix|{}trainingCameraViewMatrix[100]
+        final fun <get-trainingCameraViewMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingCameraViewMatrix.<get-trainingCameraViewMatrix>|<get-trainingCameraViewMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=176) */
+
+    final var inferenceInputBaseColorMetallicImage // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputBaseColorMetallicImage|{}inferenceInputBaseColorMetallicImage[100]
+        final fun <get-inferenceInputBaseColorMetallicImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputBaseColorMetallicImage.<get-inferenceInputBaseColorMetallicImage>|<get-inferenceInputBaseColorMetallicImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=160) */
+        final fun <set-inferenceInputBaseColorMetallicImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputBaseColorMetallicImage.<set-inferenceInputBaseColorMetallicImage>|<set-inferenceInputBaseColorMetallicImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=160) */
+    final var inferenceInputDepthImage // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputDepthImage|{}inferenceInputDepthImage[100]
+        final fun <get-inferenceInputDepthImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputDepthImage.<get-inferenceInputDepthImage>|<get-inferenceInputDepthImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=144) */
+        final fun <set-inferenceInputDepthImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputDepthImage.<set-inferenceInputDepthImage>|<set-inferenceInputDepthImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=144) */
+    final var inferenceInputNormalImage // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputNormalImage|{}inferenceInputNormalImage[100]
+        final fun <get-inferenceInputNormalImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputNormalImage.<get-inferenceInputNormalImage>|<get-inferenceInputNormalImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=152) */
+        final fun <set-inferenceInputNormalImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceInputNormalImage.<set-inferenceInputNormalImage>|<set-inferenceInputNormalImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=152) */
+    final var inferenceOutputGIImage // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceOutputGIImage|{}inferenceOutputGIImage[100]
+        final fun <get-inferenceOutputGIImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceOutputGIImage.<get-inferenceOutputGIImage>|<get-inferenceOutputGIImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=168) */
+        final fun <set-inferenceOutputGIImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.inferenceOutputGIImage.<set-inferenceOutputGIImage>|<set-inferenceOutputGIImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=168) */
+    final var isSceneUnbounded // platform.XEngineKit.XEngine/XEG_NNGIDescription.isSceneUnbounded|{}isSceneUnbounded[100]
+        final fun <get-isSceneUnbounded>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_NNGIDescription.isSceneUnbounded.<get-isSceneUnbounded>|<get-isSceneUnbounded>(){}[100] /* native-layout: CStruct.MemberAt(offset=360) */
+        final fun <set-isSceneUnbounded>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_NNGIDescription.isSceneUnbounded.<set-isSceneUnbounded>|<set-isSceneUnbounded>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=360) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_NNGIDescription.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sType // platform.XEngineKit.XEngine/XEG_NNGIDescription.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NNGIDescription.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_NNGIDescription.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var spatialScaleFactor // platform.XEngineKit.XEngine/XEG_NNGIDescription.spatialScaleFactor|{}spatialScaleFactor[100]
+        final fun <get-spatialScaleFactor>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_NNGIDescription.spatialScaleFactor.<get-spatialScaleFactor>|<get-spatialScaleFactor>(){}[100] /* native-layout: CStruct.MemberAt(offset=364) */
+        final fun <set-spatialScaleFactor>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_NNGIDescription.spatialScaleFactor.<set-spatialScaleFactor>|<set-spatialScaleFactor>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=364) */
+    final var trainingInputBaseColorMetallicImage // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputBaseColorMetallicImage|{}trainingInputBaseColorMetallicImage[100]
+        final fun <get-trainingInputBaseColorMetallicImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputBaseColorMetallicImage.<get-trainingInputBaseColorMetallicImage>|<get-trainingInputBaseColorMetallicImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=320) */
+        final fun <set-trainingInputBaseColorMetallicImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputBaseColorMetallicImage.<set-trainingInputBaseColorMetallicImage>|<set-trainingInputBaseColorMetallicImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=320) */
+    final var trainingInputGIImage // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputGIImage|{}trainingInputGIImage[100]
+        final fun <get-trainingInputGIImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputGIImage.<get-trainingInputGIImage>|<get-trainingInputGIImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=328) */
+        final fun <set-trainingInputGIImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputGIImage.<set-trainingInputGIImage>|<set-trainingInputGIImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=328) */
+    final var trainingInputNormalImage // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputNormalImage|{}trainingInputNormalImage[100]
+        final fun <get-trainingInputNormalImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputNormalImage.<get-trainingInputNormalImage>|<get-trainingInputNormalImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=312) */
+        final fun <set-trainingInputNormalImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputNormalImage.<set-trainingInputNormalImage>|<set-trainingInputNormalImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=312) */
+    final var trainingInputPositionImage // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputPositionImage|{}trainingInputPositionImage[100]
+        final fun <get-trainingInputPositionImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputPositionImage.<get-trainingInputPositionImage>|<get-trainingInputPositionImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=304) */
+        final fun <set-trainingInputPositionImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NNGIDescription.trainingInputPositionImage.<set-trainingInputPositionImage>|<set-trainingInputPositionImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=304) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_NNGIDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=368) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val inputRegion // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.inputRegion|{}inputRegion[100]
+        final fun <get-inputRegion>(): platform.vulkan/VkRect2D // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.inputRegion.<get-inputRegion>|<get-inputRegion>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final val inputSize // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.inputSize|{}inputSize[100]
+        final fun <get-inputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.inputSize.<get-inputSize>|<get-inputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val outputRegion // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.outputRegion|{}outputRegion[100]
+        final fun <get-outputRegion>(): platform.vulkan/VkRect2D // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.outputRegion.<get-outputRegion>|<get-outputRegion>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final val outputSize // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.outputSize|{}outputSize[100]
+        final fun <get-outputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.outputSize.<get-outputSize>|<get-outputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+
+    final var outputFormat // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.outputFormat|{}outputFormat[100]
+        final fun <get-outputFormat>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.outputFormat.<get-outputFormat>|<get-outputFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-outputFormat>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.outputFormat.<set-outputFormat>|<set-outputFormat>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sType // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=72) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var inputImage // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.inputImage|{}inputImage[100]
+        final fun <get-inputImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.inputImage.<get-inputImage>|<get-inputImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-inputImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.inputImage.<set-inputImage>|<set-inputImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var outputImage // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.outputImage|{}outputImage[100]
+        final fun <get-outputImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.outputImage.<get-outputImage>|<get-outputImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-outputImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.outputImage.<set-outputImage>|<set-outputImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sType // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var sharpness // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.sharpness|{}sharpness[100]
+        final fun <get-sharpness>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.sharpness.<get-sharpness>|<get-sharpness>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-sharpness>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.sharpness.<set-sharpness>|<set-sharpness>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_RTAOParameters : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_RTAOParameters|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_RTAOParameters.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var aoCullDistance // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoCullDistance|{}aoCullDistance[100]
+        final fun <get-aoCullDistance>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoCullDistance.<get-aoCullDistance>|<get-aoCullDistance>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-aoCullDistance>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoCullDistance.<set-aoCullDistance>|<set-aoCullDistance>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var aoCullMask // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoCullMask|{}aoCullMask[100]
+        final fun <get-aoCullMask>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoCullMask.<get-aoCullMask>|<get-aoCullMask>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-aoCullMask>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoCullMask.<set-aoCullMask>|<set-aoCullMask>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var aoIntensity // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoIntensity|{}aoIntensity[100]
+        final fun <get-aoIntensity>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoIntensity.<get-aoIntensity>|<get-aoIntensity>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-aoIntensity>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoIntensity.<set-aoIntensity>|<set-aoIntensity>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var aoNormalBias // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoNormalBias|{}aoNormalBias[100]
+        final fun <get-aoNormalBias>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoNormalBias.<get-aoNormalBias>|<get-aoNormalBias>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-aoNormalBias>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTAOParameters.aoNormalBias.<set-aoNormalBias>|<set-aoNormalBias>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var rayPerPixel // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayPerPixel|{}rayPerPixel[100]
+        final fun <get-rayPerPixel>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayPerPixel.<get-rayPerPixel>|<get-rayPerPixel>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-rayPerPixel>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayPerPixel.<set-rayPerPixel>|<set-rayPerPixel>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var rayTMax // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayTMax|{}rayTMax[100]
+        final fun <get-rayTMax>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayTMax.<get-rayTMax>|<get-rayTMax>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-rayTMax>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayTMax.<set-rayTMax>|<set-rayTMax>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var rayTMin // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayTMin|{}rayTMin[100]
+        final fun <get-rayTMin>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayTMin.<get-rayTMin>|<get-rayTMin>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-rayTMin>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTAOParameters.rayTMin.<set-rayTMin>|<set-rayTMin>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_RTAOParameters.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=28) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val renderSize // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.renderSize|{}renderSize[100]
+        final fun <get-renderSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.renderSize.<get-renderSize>|<get-renderSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final var enableFastTrace // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.enableFastTrace|{}enableFastTrace[100]
+        final fun <get-enableFastTrace>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.enableFastTrace.<get-enableFastTrace>|<get-enableFastTrace>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-enableFastTrace>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.enableFastTrace.<set-enableFastTrace>|<set-enableFastTrace>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sType // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_RTReflectionCreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_RTReflectionDescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_RTReflectionDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var accelerationStructure // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.accelerationStructure|{}accelerationStructure[100]
+        final fun <get-accelerationStructure>(): kotlinx.cinterop/CPointer<cnames.structs/VkAccelerationStructureKHR_T>? // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.accelerationStructure.<get-accelerationStructure>|<get-accelerationStructure>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-accelerationStructure>(kotlinx.cinterop/CPointer<cnames.structs/VkAccelerationStructureKHR_T>?) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.accelerationStructure.<set-accelerationStructure>|<set-accelerationStructure>(kotlinx.cinterop.CPointer<cnames.structs.VkAccelerationStructureKHR_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var inputRayDirectionImage // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.inputRayDirectionImage|{}inputRayDirectionImage[100]
+        final fun <get-inputRayDirectionImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.inputRayDirectionImage.<get-inputRayDirectionImage>|<get-inputRayDirectionImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-inputRayDirectionImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.inputRayDirectionImage.<set-inputRayDirectionImage>|<set-inputRayDirectionImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var inputRayOriginImage // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.inputRayOriginImage|{}inputRayOriginImage[100]
+        final fun <get-inputRayOriginImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.inputRayOriginImage.<get-inputRayOriginImage>|<get-inputRayOriginImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-inputRayOriginImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.inputRayOriginImage.<set-inputRayOriginImage>|<set-inputRayOriginImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var outputReflectionInfoImage // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.outputReflectionInfoImage|{}outputReflectionInfoImage[100]
+        final fun <get-outputReflectionInfoImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.outputReflectionInfoImage.<get-outputReflectionInfoImage>|<get-outputReflectionInfoImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-outputReflectionInfoImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.outputReflectionInfoImage.<set-outputReflectionInfoImage>|<set-outputReflectionInfoImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var rayMax // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.rayMax|{}rayMax[100]
+        final fun <get-rayMax>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.rayMax.<get-rayMax>|<get-rayMax>(){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+        final fun <set-rayMax>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.rayMax.<set-rayMax>|<set-rayMax>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+    final var rayMin // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.rayMin|{}rayMin[100]
+        final fun <get-rayMin>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.rayMin.<get-rayMin>|<get-rayMin>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-rayMin>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.rayMin.<set-rayMin>|<set-rayMin>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var reflectionCullMask // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.reflectionCullMask|{}reflectionCullMask[100]
+        final fun <get-reflectionCullMask>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.reflectionCullMask.<get-reflectionCullMask>|<get-reflectionCullMask>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-reflectionCullMask>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.reflectionCullMask.<set-reflectionCullMask>|<set-reflectionCullMask>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var sType // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_RTReflectionDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=64) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val rtInputGbufferSize // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.rtInputGbufferSize|{}rtInputGbufferSize[100]
+        final fun <get-rtInputGbufferSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.rtInputGbufferSize.<get-rtInputGbufferSize>|<get-rtInputGbufferSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val rtShadowAOSize // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.rtShadowAOSize|{}rtShadowAOSize[100]
+        final fun <get-rtShadowAOSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.rtShadowAOSize.<get-rtShadowAOSize>|<get-rtShadowAOSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final var aoOnlyInShadow // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.aoOnlyInShadow|{}aoOnlyInShadow[100]
+        final fun <get-aoOnlyInShadow>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.aoOnlyInShadow.<get-aoOnlyInShadow>|<get-aoOnlyInShadow>(){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+        final fun <set-aoOnlyInShadow>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.aoOnlyInShadow.<set-aoOnlyInShadow>|<set-aoOnlyInShadow>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+    final var denoiseMode // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.denoiseMode|{}denoiseMode[100]
+        final fun <get-denoiseMode>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.denoiseMode.<get-denoiseMode>|<get-denoiseMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-denoiseMode>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.denoiseMode.<set-denoiseMode>|<set-denoiseMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var enableRTAO // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.enableRTAO|{}enableRTAO[100]
+        final fun <get-enableRTAO>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.enableRTAO.<get-enableRTAO>|<get-enableRTAO>(){}[100] /* native-layout: CStruct.MemberAt(offset=33) */
+        final fun <set-enableRTAO>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.enableRTAO.<set-enableRTAO>|<set-enableRTAO>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=33) */
+    final var enableRTShadow // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.enableRTShadow|{}enableRTShadow[100]
+        final fun <get-enableRTShadow>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.enableRTShadow.<get-enableRTShadow>|<get-enableRTShadow>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-enableRTShadow>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.enableRTShadow.<set-enableRTShadow>|<set-enableRTShadow>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var reverseZ // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.reverseZ|{}reverseZ[100]
+        final fun <get-reverseZ>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.reverseZ.<get-reverseZ>|<get-reverseZ>(){}[100] /* native-layout: CStruct.MemberAt(offset=45) */
+        final fun <set-reverseZ>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.reverseZ.<set-reverseZ>|<set-reverseZ>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=45) */
+    final var sType // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var traversalMode // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.traversalMode|{}traversalMode[100]
+        final fun <get-traversalMode>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.traversalMode.<get-traversalMode>|<get-traversalMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+        final fun <set-traversalMode>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.traversalMode.<set-traversalMode>|<set-traversalMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_RTShadowAOCreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var ghostingAlpha // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.ghostingAlpha|{}ghostingAlpha[100]
+        final fun <get-ghostingAlpha>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.ghostingAlpha.<get-ghostingAlpha>|<get-ghostingAlpha>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-ghostingAlpha>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.ghostingAlpha.<set-ghostingAlpha>|<set-ghostingAlpha>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var positionConstantDistance // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.positionConstantDistance|{}positionConstantDistance[100]
+        final fun <get-positionConstantDistance>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.positionConstantDistance.<get-positionConstantDistance>|<get-positionConstantDistance>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-positionConstantDistance>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.positionConstantDistance.<set-positionConstantDistance>|<set-positionConstantDistance>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var spatialDenoiseTimes // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialDenoiseTimes|{}spatialDenoiseTimes[100]
+        final fun <get-spatialDenoiseTimes>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialDenoiseTimes.<get-spatialDenoiseTimes>|<get-spatialDenoiseTimes>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-spatialDenoiseTimes>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialDenoiseTimes.<set-spatialDenoiseTimes>|<set-spatialDenoiseTimes>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var spatialMaxKernelStep // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialMaxKernelStep|{}spatialMaxKernelStep[100]
+        final fun <get-spatialMaxKernelStep>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialMaxKernelStep.<get-spatialMaxKernelStep>|<get-spatialMaxKernelStep>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-spatialMaxKernelStep>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialMaxKernelStep.<set-spatialMaxKernelStep>|<set-spatialMaxKernelStep>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var spatialNormalWeight // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialNormalWeight|{}spatialNormalWeight[100]
+        final fun <get-spatialNormalWeight>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialNormalWeight.<get-spatialNormalWeight>|<get-spatialNormalWeight>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-spatialNormalWeight>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.spatialNormalWeight.<set-spatialNormalWeight>|<set-spatialNormalWeight>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var temporalBlendFactor // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.temporalBlendFactor|{}temporalBlendFactor[100]
+        final fun <get-temporalBlendFactor>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.temporalBlendFactor.<get-temporalBlendFactor>|<get-temporalBlendFactor>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-temporalBlendFactor>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.temporalBlendFactor.<set-temporalBlendFactor>|<set-temporalBlendFactor>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=24) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_RTShadowAODescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_RTShadowAODescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val projectionMatrix // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.projectionMatrix|{}projectionMatrix[100]
+        final fun <get-projectionMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.projectionMatrix.<get-projectionMatrix>|<get-projectionMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=188) */
+    final val translatedViewMatrix // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.translatedViewMatrix|{}translatedViewMatrix[100]
+        final fun <get-translatedViewMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.translatedViewMatrix.<get-translatedViewMatrix>|<get-translatedViewMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=60) */
+    final val viewMatrix // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.viewMatrix|{}viewMatrix[100]
+        final fun <get-viewMatrix>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.viewMatrix.<get-viewMatrix>|<get-viewMatrix>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=124) */
+    final val worldCameraOrigin // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.worldCameraOrigin|{}worldCameraOrigin[100]
+        final fun <get-worldCameraOrigin>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.worldCameraOrigin.<get-worldCameraOrigin>|<get-worldCameraOrigin>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=252) */
+
+    final var accelerationStructure // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.accelerationStructure|{}accelerationStructure[100]
+        final fun <get-accelerationStructure>(): kotlinx.cinterop/CPointer<cnames.structs/VkAccelerationStructureKHR_T>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.accelerationStructure.<get-accelerationStructure>|<get-accelerationStructure>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-accelerationStructure>(kotlinx.cinterop/CPointer<cnames.structs/VkAccelerationStructureKHR_T>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.accelerationStructure.<set-accelerationStructure>|<set-accelerationStructure>(kotlinx.cinterop.CPointer<cnames.structs.VkAccelerationStructureKHR_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var inputDepthImage // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputDepthImage|{}inputDepthImage[100]
+        final fun <get-inputDepthImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputDepthImage.<get-inputDepthImage>|<get-inputDepthImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-inputDepthImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputDepthImage.<set-inputDepthImage>|<set-inputDepthImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var inputMotionVectorImage // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputMotionVectorImage|{}inputMotionVectorImage[100]
+        final fun <get-inputMotionVectorImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputMotionVectorImage.<get-inputMotionVectorImage>|<get-inputMotionVectorImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-inputMotionVectorImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputMotionVectorImage.<set-inputMotionVectorImage>|<set-inputMotionVectorImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var inputNormalImage // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputNormalImage|{}inputNormalImage[100]
+        final fun <get-inputNormalImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputNormalImage.<get-inputNormalImage>|<get-inputNormalImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-inputNormalImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.inputNormalImage.<set-inputNormalImage>|<set-inputNormalImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var isAsInTranslatedSpace // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.isAsInTranslatedSpace|{}isAsInTranslatedSpace[100]
+        final fun <get-isAsInTranslatedSpace>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.isAsInTranslatedSpace.<get-isAsInTranslatedSpace>|<get-isAsInTranslatedSpace>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-isAsInTranslatedSpace>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.isAsInTranslatedSpace.<set-isAsInTranslatedSpace>|<set-isAsInTranslatedSpace>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var ndcFlipY // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.ndcFlipY|{}ndcFlipY[100]
+        final fun <get-ndcFlipY>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.ndcFlipY.<get-ndcFlipY>|<get-ndcFlipY>(){}[100] /* native-layout: CStruct.MemberAt(offset=264) */
+        final fun <set-ndcFlipY>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.ndcFlipY.<set-ndcFlipY>|<set-ndcFlipY>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=264) */
+    final var outputShadowAOImage // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.outputShadowAOImage|{}outputShadowAOImage[100]
+        final fun <get-outputShadowAOImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.outputShadowAOImage.<get-outputShadowAOImage>|<get-outputShadowAOImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-outputShadowAOImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.outputShadowAOImage.<set-outputShadowAOImage>|<set-outputShadowAOImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var pNext // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pNext|{}pNext[100]
+        final fun <get-pNext>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pNext.<get-pNext>|<get-pNext>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pNext>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pNext.<set-pNext>|<set-pNext>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var pRtAOParameters // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtAOParameters|{}pRtAOParameters[100]
+        final fun <get-pRtAOParameters>(): kotlinx.cinterop/CPointer<platform.XEngineKit.XEngine/XEG_RTAOParameters>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtAOParameters.<get-pRtAOParameters>|<get-pRtAOParameters>(){}[100] /* native-layout: CStruct.MemberAt(offset=280) */
+        final fun <set-pRtAOParameters>(kotlinx.cinterop/CPointer<platform.XEngineKit.XEngine/XEG_RTAOParameters>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtAOParameters.<set-pRtAOParameters>|<set-pRtAOParameters>(kotlinx.cinterop.CPointer<platform.XEngineKit.XEngine.XEG_RTAOParameters>?){}[100] /* native-layout: CStruct.MemberAt(offset=280) */
+    final var pRtShadowAODenoiserParameters // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtShadowAODenoiserParameters|{}pRtShadowAODenoiserParameters[100]
+        final fun <get-pRtShadowAODenoiserParameters>(): kotlinx.cinterop/CPointer<platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtShadowAODenoiserParameters.<get-pRtShadowAODenoiserParameters>|<get-pRtShadowAODenoiserParameters>(){}[100] /* native-layout: CStruct.MemberAt(offset=288) */
+        final fun <set-pRtShadowAODenoiserParameters>(kotlinx.cinterop/CPointer<platform.XEngineKit.XEngine/XEG_RTShadowAODenoiserParameters>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtShadowAODenoiserParameters.<set-pRtShadowAODenoiserParameters>|<set-pRtShadowAODenoiserParameters>(kotlinx.cinterop.CPointer<platform.XEngineKit.XEngine.XEG_RTShadowAODenoiserParameters>?){}[100] /* native-layout: CStruct.MemberAt(offset=288) */
+    final var pRtShadowParameters // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtShadowParameters|{}pRtShadowParameters[100]
+        final fun <get-pRtShadowParameters>(): kotlinx.cinterop/CPointer<platform.XEngineKit.XEngine/XEG_RTShadowParameters>? // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtShadowParameters.<get-pRtShadowParameters>|<get-pRtShadowParameters>(){}[100] /* native-layout: CStruct.MemberAt(offset=272) */
+        final fun <set-pRtShadowParameters>(kotlinx.cinterop/CPointer<platform.XEngineKit.XEngine/XEG_RTShadowParameters>?) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.pRtShadowParameters.<set-pRtShadowParameters>|<set-pRtShadowParameters>(kotlinx.cinterop.CPointer<platform.XEngineKit.XEngine.XEG_RTShadowParameters>?){}[100] /* native-layout: CStruct.MemberAt(offset=272) */
+    final var sType // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.sType|{}sType[100]
+        final fun <get-sType>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.sType.<get-sType>|<get-sType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sType>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.sType.<set-sType>|<set-sType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_RTShadowAODescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=296) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_RTShadowParameters : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_RTShadowParameters|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_RTShadowParameters.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val sunDirection // platform.XEngineKit.XEngine/XEG_RTShadowParameters.sunDirection|{}sunDirection[100]
+        final fun <get-sunDirection>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.XEngineKit.XEngine/XEG_RTShadowParameters.sunDirection.<get-sunDirection>|<get-sunDirection>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var rayPerPixel // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayPerPixel|{}rayPerPixel[100]
+        final fun <get-rayPerPixel>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayPerPixel.<get-rayPerPixel>|<get-rayPerPixel>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-rayPerPixel>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayPerPixel.<set-rayPerPixel>|<set-rayPerPixel>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var raySourceAngleInDegree // platform.XEngineKit.XEngine/XEG_RTShadowParameters.raySourceAngleInDegree|{}raySourceAngleInDegree[100]
+        final fun <get-raySourceAngleInDegree>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTShadowParameters.raySourceAngleInDegree.<get-raySourceAngleInDegree>|<get-raySourceAngleInDegree>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-raySourceAngleInDegree>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTShadowParameters.raySourceAngleInDegree.<set-raySourceAngleInDegree>|<set-raySourceAngleInDegree>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var rayTMax // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayTMax|{}rayTMax[100]
+        final fun <get-rayTMax>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayTMax.<get-rayTMax>|<get-rayTMax>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-rayTMax>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayTMax.<set-rayTMax>|<set-rayTMax>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var rayTMin // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayTMin|{}rayTMin[100]
+        final fun <get-rayTMin>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayTMin.<get-rayTMin>|<get-rayTMin>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-rayTMin>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTShadowParameters.rayTMin.<set-rayTMin>|<set-rayTMin>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var shadowCullDistance // platform.XEngineKit.XEngine/XEG_RTShadowParameters.shadowCullDistance|{}shadowCullDistance[100]
+        final fun <get-shadowCullDistance>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_RTShadowParameters.shadowCullDistance.<get-shadowCullDistance>|<get-shadowCullDistance>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-shadowCullDistance>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_RTShadowParameters.shadowCullDistance.<set-shadowCullDistance>|<set-shadowCullDistance>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final var shadowCullMask // platform.XEngineKit.XEngine/XEG_RTShadowParameters.shadowCullMask|{}shadowCullMask[100]
+        final fun <get-shadowCullMask>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTShadowParameters.shadowCullMask.<get-shadowCullMask>|<get-shadowCullMask>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-shadowCullMask>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_RTShadowParameters.shadowCullMask.<set-shadowCullMask>|<set-shadowCullMask>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_RTShadowParameters.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=36) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val inputRegion // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.inputRegion|{}inputRegion[100]
+        final fun <get-inputRegion>(): platform.vulkan/VkRect2D // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.inputRegion.<get-inputRegion>|<get-inputRegion>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final val inputSize // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.inputSize|{}inputSize[100]
+        final fun <get-inputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.inputSize.<get-inputSize>|<get-inputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val outputRegion // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.outputRegion|{}outputRegion[100]
+        final fun <get-outputRegion>(): platform.vulkan/VkRect2D // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.outputRegion.<get-outputRegion>|<get-outputRegion>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final val outputSize // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.outputSize|{}outputSize[100]
+        final fun <get-outputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.outputSize.<get-outputSize>|<get-outputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final var format // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.format|{}format[100]
+        final fun <get-format>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.format.<get-format>|<get-format>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-format>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.format.<set-format>|<set-format>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var sharpness // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.sharpness|{}sharpness[100]
+        final fun <get-sharpness>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.sharpness.<get-sharpness>|<get-sharpness>(){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+        final fun <set-sharpness>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.sharpness.<set-sharpness>|<set-sharpness>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=56) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var inputImage // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription.inputImage|{}inputImage[100]
+        final fun <get-inputImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription.inputImage.<get-inputImage>|<get-inputImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-inputImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription.inputImage.<set-inputImage>|<set-inputImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var outputImage // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription.outputImage|{}outputImage[100]
+        final fun <get-outputImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription.outputImage.<get-outputImage>|<get-outputImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-outputImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription.outputImage.<set-outputImage>|<set-outputImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val inputSize // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.inputSize|{}inputSize[100]
+        final fun <get-inputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.inputSize.<get-inputSize>|<get-inputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val outputRegion // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.outputRegion|{}outputRegion[100]
+        final fun <get-outputRegion>(): platform.vulkan/VkRect2D // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.outputRegion.<get-outputRegion>|<get-outputRegion>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val outputSize // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.outputSize|{}outputSize[100]
+        final fun <get-outputSize>(): platform.vulkan/VkExtent2D // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.outputSize.<get-outputSize>|<get-outputSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var isDepthReversed // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.isDepthReversed|{}isDepthReversed[100]
+        final fun <get-isDepthReversed>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.isDepthReversed.<get-isDepthReversed>|<get-isDepthReversed>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-isDepthReversed>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.isDepthReversed.<set-isDepthReversed>|<set-isDepthReversed>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var jitterNum // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.jitterNum|{}jitterNum[100]
+        final fun <get-jitterNum>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.jitterNum.<get-jitterNum>|<get-jitterNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+        final fun <set-jitterNum>(kotlin/Int) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.jitterNum.<set-jitterNum>|<set-jitterNum>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+    final var outputFormat // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.outputFormat|{}outputFormat[100]
+        final fun <get-outputFormat>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.outputFormat.<get-outputFormat>|<get-outputFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-outputFormat>(kotlin/UInt) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.outputFormat.<set-outputFormat>|<set-outputFormat>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=44) */
+}
+
+final class platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription : kotlinx.cinterop/CStructVar { // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var depthImage // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.depthImage|{}depthImage[100]
+        final fun <get-depthImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.depthImage.<get-depthImage>|<get-depthImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-depthImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.depthImage.<set-depthImage>|<set-depthImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var dynamicMaskImage // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.dynamicMaskImage|{}dynamicMaskImage[100]
+        final fun <get-dynamicMaskImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.dynamicMaskImage.<get-dynamicMaskImage>|<get-dynamicMaskImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-dynamicMaskImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.dynamicMaskImage.<set-dynamicMaskImage>|<set-dynamicMaskImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var inputImage // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.inputImage|{}inputImage[100]
+        final fun <get-inputImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.inputImage.<get-inputImage>|<get-inputImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-inputImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.inputImage.<set-inputImage>|<set-inputImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var jitterX // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.jitterX|{}jitterX[100]
+        final fun <get-jitterX>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.jitterX.<get-jitterX>|<get-jitterX>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-jitterX>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.jitterX.<set-jitterX>|<set-jitterX>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var jitterY // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.jitterY|{}jitterY[100]
+        final fun <get-jitterY>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.jitterY.<get-jitterY>|<get-jitterY>(){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+        final fun <set-jitterY>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.jitterY.<set-jitterY>|<set-jitterY>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+    final var motionVectorImage // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.motionVectorImage|{}motionVectorImage[100]
+        final fun <get-motionVectorImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.motionVectorImage.<get-motionVectorImage>|<get-motionVectorImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-motionVectorImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.motionVectorImage.<set-motionVectorImage>|<set-motionVectorImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var outputImage // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.outputImage|{}outputImage[100]
+        final fun <get-outputImage>(): kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>? // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.outputImage.<get-outputImage>|<get-outputImage>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-outputImage>(kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.outputImage.<set-outputImage>|<set-outputImage>(kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var resetHistory // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.resetHistory|{}resetHistory[100]
+        final fun <get-resetHistory>(): kotlin/Boolean // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.resetHistory.<get-resetHistory>|<get-resetHistory>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-resetHistory>(kotlin/Boolean) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.resetHistory.<set-resetHistory>|<set-resetHistory>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var steadyLevel // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.steadyLevel|{}steadyLevel[100]
+        final fun <get-steadyLevel>(): kotlin/Float // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.steadyLevel.<get-steadyLevel>|<get-steadyLevel>(){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+        final fun <set-steadyLevel>(kotlin/Float) // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.steadyLevel.<set-steadyLevel>|<set-steadyLevel>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=56) */
+}
+
+final const val platform.XEngineKit.XEngine/AVAILABLE // platform.XEngineKit.XEngine/AVAILABLE|{}AVAILABLE[100]
+    final fun platform.XEngineKit.XEngine/<get-AVAILABLE>(): kotlin/UInt // platform.XEngineKit.XEngine/AVAILABLE.<get-AVAILABLE>|<get-AVAILABLE>(){}[100]
+final const val platform.XEngineKit.XEngine/UNAVAILABLE // platform.XEngineKit.XEngine/UNAVAILABLE|{}UNAVAILABLE[100]
+    final fun platform.XEngineKit.XEngine/<get-UNAVAILABLE>(): kotlin/UInt // platform.XEngineKit.XEngine/UNAVAILABLE.<get-UNAVAILABLE>|<get-UNAVAILABLE>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_ERROR_SENSITIVITY // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_ERROR_SENSITIVITY|{}XEG_ADAPTIVE_VRS_ERROR_SENSITIVITY[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_ADAPTIVE_VRS_ERROR_SENSITIVITY>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_ERROR_SENSITIVITY.<get-XEG_ADAPTIVE_VRS_ERROR_SENSITIVITY>|<get-XEG_ADAPTIVE_VRS_ERROR_SENSITIVITY>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_EXTENSION_NAME|{}XEG_ADAPTIVE_VRS_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_ADAPTIVE_VRS_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_EXTENSION_NAME.<get-XEG_ADAPTIVE_VRS_EXTENSION_NAME>|<get-XEG_ADAPTIVE_VRS_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_FLIP // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_FLIP|{}XEG_ADAPTIVE_VRS_FLIP[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_ADAPTIVE_VRS_FLIP>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_FLIP.<get-XEG_ADAPTIVE_VRS_FLIP>|<get-XEG_ADAPTIVE_VRS_FLIP>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_INPUT_REGION // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_INPUT_REGION|{}XEG_ADAPTIVE_VRS_INPUT_REGION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_ADAPTIVE_VRS_INPUT_REGION>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_INPUT_REGION.<get-XEG_ADAPTIVE_VRS_INPUT_REGION>|<get-XEG_ADAPTIVE_VRS_INPUT_REGION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_INPUT_SIZE // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_INPUT_SIZE|{}XEG_ADAPTIVE_VRS_INPUT_SIZE[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_ADAPTIVE_VRS_INPUT_SIZE>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_INPUT_SIZE.<get-XEG_ADAPTIVE_VRS_INPUT_SIZE>|<get-XEG_ADAPTIVE_VRS_INPUT_SIZE>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_TEXEL_SIZE // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_TEXEL_SIZE|{}XEG_ADAPTIVE_VRS_TEXEL_SIZE[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_ADAPTIVE_VRS_TEXEL_SIZE>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_TEXEL_SIZE.<get-XEG_ADAPTIVE_VRS_TEXEL_SIZE>|<get-XEG_ADAPTIVE_VRS_TEXEL_SIZE>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_VERSION // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_VERSION|{}XEG_ADAPTIVE_VRS_VERSION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_ADAPTIVE_VRS_VERSION>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_ADAPTIVE_VRS_VERSION.<get-XEG_ADAPTIVE_VRS_VERSION>|<get-XEG_ADAPTIVE_VRS_VERSION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_BALANCED // platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_BALANCED|{}XEG_DENOISE_QUALITY_MODE_BALANCED[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_DENOISE_QUALITY_MODE_BALANCED>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_BALANCED.<get-XEG_DENOISE_QUALITY_MODE_BALANCED>|<get-XEG_DENOISE_QUALITY_MODE_BALANCED>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_NONE // platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_NONE|{}XEG_DENOISE_QUALITY_MODE_NONE[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_DENOISE_QUALITY_MODE_NONE>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_NONE.<get-XEG_DENOISE_QUALITY_MODE_NONE>|<get-XEG_DENOISE_QUALITY_MODE_NONE>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_PERFORMANCES // platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_PERFORMANCES|{}XEG_DENOISE_QUALITY_MODE_PERFORMANCES[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_DENOISE_QUALITY_MODE_PERFORMANCES>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_PERFORMANCES.<get-XEG_DENOISE_QUALITY_MODE_PERFORMANCES>|<get-XEG_DENOISE_QUALITY_MODE_PERFORMANCES>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_QUALITY // platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_QUALITY|{}XEG_DENOISE_QUALITY_MODE_QUALITY[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_DENOISE_QUALITY_MODE_QUALITY>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_DENOISE_QUALITY_MODE_QUALITY.<get-XEG_DENOISE_QUALITY_MODE_QUALITY>|<get-XEG_DENOISE_QUALITY_MODE_QUALITY>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_EXTENSIONS // platform.XEngineKit.XEngine/XEG_EXTENSIONS|{}XEG_EXTENSIONS[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_EXTENSIONS>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_EXTENSIONS.<get-XEG_EXTENSIONS>|<get-XEG_EXTENSIONS>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_HPS_RADIX_SORT_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_HPS_RADIX_SORT_EXTENSION_NAME|{}XEG_HPS_RADIX_SORT_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_HPS_RADIX_SORT_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_HPS_RADIX_SORT_EXTENSION_NAME.<get-XEG_HPS_RADIX_SORT_EXTENSION_NAME>|<get-XEG_HPS_RADIX_SORT_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_MAX_EXTENSION_NAME_SIZE // platform.XEngineKit.XEngine/XEG_MAX_EXTENSION_NAME_SIZE|{}XEG_MAX_EXTENSION_NAME_SIZE[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_MAX_EXTENSION_NAME_SIZE>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_MAX_EXTENSION_NAME_SIZE.<get-XEG_MAX_EXTENSION_NAME_SIZE>|<get-XEG_MAX_EXTENSION_NAME_SIZE>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE2_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE2_EXTENSION_NAME|{}XEG_NEURAL_UPSCALE2_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_NEURAL_UPSCALE2_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE2_EXTENSION_NAME.<get-XEG_NEURAL_UPSCALE2_EXTENSION_NAME>|<get-XEG_NEURAL_UPSCALE2_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_EXTENSION_NAME|{}XEG_NEURAL_UPSCALE_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_NEURAL_UPSCALE_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_EXTENSION_NAME.<get-XEG_NEURAL_UPSCALE_EXTENSION_NAME>|<get-XEG_NEURAL_UPSCALE_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_INPUT_HANDLE // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_INPUT_HANDLE|{}XEG_NEURAL_UPSCALE_INPUT_HANDLE[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_NEURAL_UPSCALE_INPUT_HANDLE>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_INPUT_HANDLE.<get-XEG_NEURAL_UPSCALE_INPUT_HANDLE>|<get-XEG_NEURAL_UPSCALE_INPUT_HANDLE>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_SCISSOR // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_SCISSOR|{}XEG_NEURAL_UPSCALE_SCISSOR[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_NEURAL_UPSCALE_SCISSOR>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_SCISSOR.<get-XEG_NEURAL_UPSCALE_SCISSOR>|<get-XEG_NEURAL_UPSCALE_SCISSOR>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_SHARPNESS // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_SHARPNESS|{}XEG_NEURAL_UPSCALE_SHARPNESS[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_NEURAL_UPSCALE_SHARPNESS>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_SHARPNESS.<get-XEG_NEURAL_UPSCALE_SHARPNESS>|<get-XEG_NEURAL_UPSCALE_SHARPNESS>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_VERSION // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_VERSION|{}XEG_NEURAL_UPSCALE_VERSION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_NEURAL_UPSCALE_VERSION>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_NEURAL_UPSCALE_VERSION.<get-XEG_NEURAL_UPSCALE_VERSION>|<get-XEG_NEURAL_UPSCALE_VERSION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_RTGI_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_RTGI_EXTENSION_NAME|{}XEG_RTGI_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_RTGI_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_RTGI_EXTENSION_NAME.<get-XEG_RTGI_EXTENSION_NAME>|<get-XEG_RTGI_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_BALANCED // platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_BALANCED|{}XEG_RTGI_QUALITY_MODE_BALANCED[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_RTGI_QUALITY_MODE_BALANCED>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_BALANCED.<get-XEG_RTGI_QUALITY_MODE_BALANCED>|<get-XEG_RTGI_QUALITY_MODE_BALANCED>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_PERFORMANCE // platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_PERFORMANCE|{}XEG_RTGI_QUALITY_MODE_PERFORMANCE[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_RTGI_QUALITY_MODE_PERFORMANCE>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_PERFORMANCE.<get-XEG_RTGI_QUALITY_MODE_PERFORMANCE>|<get-XEG_RTGI_QUALITY_MODE_PERFORMANCE>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_QUALITY // platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_QUALITY|{}XEG_RTGI_QUALITY_MODE_QUALITY[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_RTGI_QUALITY_MODE_QUALITY>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_RTGI_QUALITY_MODE_QUALITY.<get-XEG_RTGI_QUALITY_MODE_QUALITY>|<get-XEG_RTGI_QUALITY_MODE_QUALITY>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_RT_REFLECTION_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_RT_REFLECTION_EXTENSION_NAME|{}XEG_RT_REFLECTION_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_RT_REFLECTION_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_RT_REFLECTION_EXTENSION_NAME.<get-XEG_RT_REFLECTION_EXTENSION_NAME>|<get-XEG_RT_REFLECTION_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_RT_SHADOW_AO_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_RT_SHADOW_AO_EXTENSION_NAME|{}XEG_RT_SHADOW_AO_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_RT_SHADOW_AO_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_RT_SHADOW_AO_EXTENSION_NAME.<get-XEG_RT_SHADOW_AO_EXTENSION_NAME>|<get-XEG_RT_SHADOW_AO_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_EXTENSION_NAME|{}XEG_SPATIAL_UPSCALE_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_SPATIAL_UPSCALE_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_EXTENSION_NAME.<get-XEG_SPATIAL_UPSCALE_EXTENSION_NAME>|<get-XEG_SPATIAL_UPSCALE_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_SCISSOR // platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_SCISSOR|{}XEG_SPATIAL_UPSCALE_SCISSOR[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_SPATIAL_UPSCALE_SCISSOR>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_SCISSOR.<get-XEG_SPATIAL_UPSCALE_SCISSOR>|<get-XEG_SPATIAL_UPSCALE_SCISSOR>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_SHARPNESS // platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_SHARPNESS|{}XEG_SPATIAL_UPSCALE_SHARPNESS[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_SPATIAL_UPSCALE_SHARPNESS>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_SHARPNESS.<get-XEG_SPATIAL_UPSCALE_SHARPNESS>|<get-XEG_SPATIAL_UPSCALE_SHARPNESS>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_VERSION // platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_VERSION|{}XEG_SPATIAL_UPSCALE_VERSION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_SPATIAL_UPSCALE_VERSION>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_SPATIAL_UPSCALE_VERSION.<get-XEG_SPATIAL_UPSCALE_VERSION>|<get-XEG_SPATIAL_UPSCALE_VERSION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_DDGI_CREATE_INFO // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_DDGI_CREATE_INFO|{}XEG_STRUCTURE_TYPE_DDGI_CREATE_INFO[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_DDGI_CREATE_INFO>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_DDGI_CREATE_INFO.<get-XEG_STRUCTURE_TYPE_DDGI_CREATE_INFO>|<get-XEG_STRUCTURE_TYPE_DDGI_CREATE_INFO>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_DDGI_DESCRIPTION // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_DDGI_DESCRIPTION|{}XEG_STRUCTURE_TYPE_DDGI_DESCRIPTION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_DDGI_DESCRIPTION>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_DDGI_DESCRIPTION.<get-XEG_STRUCTURE_TYPE_DDGI_DESCRIPTION>|<get-XEG_STRUCTURE_TYPE_DDGI_DESCRIPTION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_CREATE_INFO // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_CREATE_INFO|{}XEG_STRUCTURE_TYPE_HPS_CREATE_INFO[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_HPS_CREATE_INFO>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_CREATE_INFO.<get-XEG_STRUCTURE_TYPE_HPS_CREATE_INFO>|<get-XEG_STRUCTURE_TYPE_HPS_CREATE_INFO>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_RADIX_SORT // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_RADIX_SORT|{}XEG_STRUCTURE_TYPE_HPS_RADIX_SORT[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_HPS_RADIX_SORT>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_RADIX_SORT.<get-XEG_STRUCTURE_TYPE_HPS_RADIX_SORT>|<get-XEG_STRUCTURE_TYPE_HPS_RADIX_SORT>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_RADIX_SORT_DESCRIPTION // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_RADIX_SORT_DESCRIPTION|{}XEG_STRUCTURE_TYPE_HPS_RADIX_SORT_DESCRIPTION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_HPS_RADIX_SORT_DESCRIPTION>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_HPS_RADIX_SORT_DESCRIPTION.<get-XEG_STRUCTURE_TYPE_HPS_RADIX_SORT_DESCRIPTION>|<get-XEG_STRUCTURE_TYPE_HPS_RADIX_SORT_DESCRIPTION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_CREATE_INFO // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_CREATE_INFO|{}XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_CREATE_INFO[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_CREATE_INFO>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_CREATE_INFO.<get-XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_CREATE_INFO>|<get-XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_CREATE_INFO>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_DESCRIPTION // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_DESCRIPTION|{}XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_DESCRIPTION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_DESCRIPTION>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_DESCRIPTION.<get-XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_DESCRIPTION>|<get-XEG_STRUCTURE_TYPE_NEURAL_UPSCALE_DESCRIPTION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NNGI_CREATE_INFO // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NNGI_CREATE_INFO|{}XEG_STRUCTURE_TYPE_NNGI_CREATE_INFO[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_NNGI_CREATE_INFO>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NNGI_CREATE_INFO.<get-XEG_STRUCTURE_TYPE_NNGI_CREATE_INFO>|<get-XEG_STRUCTURE_TYPE_NNGI_CREATE_INFO>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NNGI_DESCRIPTION // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NNGI_DESCRIPTION|{}XEG_STRUCTURE_TYPE_NNGI_DESCRIPTION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_NNGI_DESCRIPTION>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_NNGI_DESCRIPTION.<get-XEG_STRUCTURE_TYPE_NNGI_DESCRIPTION>|<get-XEG_STRUCTURE_TYPE_NNGI_DESCRIPTION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_REFLECTION_CREATE_INFO // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_REFLECTION_CREATE_INFO|{}XEG_STRUCTURE_TYPE_RT_REFLECTION_CREATE_INFO[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_RT_REFLECTION_CREATE_INFO>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_REFLECTION_CREATE_INFO.<get-XEG_STRUCTURE_TYPE_RT_REFLECTION_CREATE_INFO>|<get-XEG_STRUCTURE_TYPE_RT_REFLECTION_CREATE_INFO>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_REFLECTION_DESCRIPTION // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_REFLECTION_DESCRIPTION|{}XEG_STRUCTURE_TYPE_RT_REFLECTION_DESCRIPTION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_RT_REFLECTION_DESCRIPTION>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_REFLECTION_DESCRIPTION.<get-XEG_STRUCTURE_TYPE_RT_REFLECTION_DESCRIPTION>|<get-XEG_STRUCTURE_TYPE_RT_REFLECTION_DESCRIPTION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_SHADOWAO_CREATE_INFO // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_SHADOWAO_CREATE_INFO|{}XEG_STRUCTURE_TYPE_RT_SHADOWAO_CREATE_INFO[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_RT_SHADOWAO_CREATE_INFO>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_SHADOWAO_CREATE_INFO.<get-XEG_STRUCTURE_TYPE_RT_SHADOWAO_CREATE_INFO>|<get-XEG_STRUCTURE_TYPE_RT_SHADOWAO_CREATE_INFO>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_SHADOWAO_DESCRIPTION // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_SHADOWAO_DESCRIPTION|{}XEG_STRUCTURE_TYPE_RT_SHADOWAO_DESCRIPTION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_STRUCTURE_TYPE_RT_SHADOWAO_DESCRIPTION>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_STRUCTURE_TYPE_RT_SHADOWAO_DESCRIPTION.<get-XEG_STRUCTURE_TYPE_RT_SHADOWAO_DESCRIPTION>|<get-XEG_STRUCTURE_TYPE_RT_SHADOWAO_DESCRIPTION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_DEPTH_REVERSED // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_DEPTH_REVERSED|{}XEG_TEMPORAL_UPSCALE_DEPTH_REVERSED[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TEMPORAL_UPSCALE_DEPTH_REVERSED>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_DEPTH_REVERSED.<get-XEG_TEMPORAL_UPSCALE_DEPTH_REVERSED>|<get-XEG_TEMPORAL_UPSCALE_DEPTH_REVERSED>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_EXTENSION_NAME // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_EXTENSION_NAME|{}XEG_TEMPORAL_UPSCALE_EXTENSION_NAME[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TEMPORAL_UPSCALE_EXTENSION_NAME>(): kotlin/String // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_EXTENSION_NAME.<get-XEG_TEMPORAL_UPSCALE_EXTENSION_NAME>|<get-XEG_TEMPORAL_UPSCALE_EXTENSION_NAME>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_INPUT_SIZE // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_INPUT_SIZE|{}XEG_TEMPORAL_UPSCALE_INPUT_SIZE[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TEMPORAL_UPSCALE_INPUT_SIZE>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_INPUT_SIZE.<get-XEG_TEMPORAL_UPSCALE_INPUT_SIZE>|<get-XEG_TEMPORAL_UPSCALE_INPUT_SIZE>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_JITTER_NUM // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_JITTER_NUM|{}XEG_TEMPORAL_UPSCALE_JITTER_NUM[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TEMPORAL_UPSCALE_JITTER_NUM>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_JITTER_NUM.<get-XEG_TEMPORAL_UPSCALE_JITTER_NUM>|<get-XEG_TEMPORAL_UPSCALE_JITTER_NUM>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_RESET_HISTORY // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_RESET_HISTORY|{}XEG_TEMPORAL_UPSCALE_RESET_HISTORY[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TEMPORAL_UPSCALE_RESET_HISTORY>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_RESET_HISTORY.<get-XEG_TEMPORAL_UPSCALE_RESET_HISTORY>|<get-XEG_TEMPORAL_UPSCALE_RESET_HISTORY>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_STEADY_LEVEL // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_STEADY_LEVEL|{}XEG_TEMPORAL_UPSCALE_STEADY_LEVEL[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TEMPORAL_UPSCALE_STEADY_LEVEL>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_STEADY_LEVEL.<get-XEG_TEMPORAL_UPSCALE_STEADY_LEVEL>|<get-XEG_TEMPORAL_UPSCALE_STEADY_LEVEL>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_VERSION // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_VERSION|{}XEG_TEMPORAL_UPSCALE_VERSION[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TEMPORAL_UPSCALE_VERSION>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_TEMPORAL_UPSCALE_VERSION.<get-XEG_TEMPORAL_UPSCALE_VERSION>|<get-XEG_TEMPORAL_UPSCALE_VERSION>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TRAVERSAL_MODE_DEFAULT // platform.XEngineKit.XEngine/XEG_TRAVERSAL_MODE_DEFAULT|{}XEG_TRAVERSAL_MODE_DEFAULT[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TRAVERSAL_MODE_DEFAULT>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_TRAVERSAL_MODE_DEFAULT.<get-XEG_TRAVERSAL_MODE_DEFAULT>|<get-XEG_TRAVERSAL_MODE_DEFAULT>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_TRAVERSAL_MODE_PERFORMANCES // platform.XEngineKit.XEngine/XEG_TRAVERSAL_MODE_PERFORMANCES|{}XEG_TRAVERSAL_MODE_PERFORMANCES[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_TRAVERSAL_MODE_PERFORMANCES>(): kotlin/UInt // platform.XEngineKit.XEngine/XEG_TRAVERSAL_MODE_PERFORMANCES.<get-XEG_TRAVERSAL_MODE_PERFORMANCES>|<get-XEG_TRAVERSAL_MODE_PERFORMANCES>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_adaptive_vrs // platform.XEngineKit.XEngine/XEG_adaptive_vrs|{}XEG_adaptive_vrs[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_adaptive_vrs>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_adaptive_vrs.<get-XEG_adaptive_vrs>|<get-XEG_adaptive_vrs>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_neural_upscale // platform.XEngineKit.XEngine/XEG_neural_upscale|{}XEG_neural_upscale[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_neural_upscale>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_neural_upscale.<get-XEG_neural_upscale>|<get-XEG_neural_upscale>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_spatial_upscale // platform.XEngineKit.XEngine/XEG_spatial_upscale|{}XEG_spatial_upscale[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_spatial_upscale>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_spatial_upscale.<get-XEG_spatial_upscale>|<get-XEG_spatial_upscale>(){}[100]
+final const val platform.XEngineKit.XEngine/XEG_temporal_upscale // platform.XEngineKit.XEngine/XEG_temporal_upscale|{}XEG_temporal_upscale[100]
+    final fun platform.XEngineKit.XEngine/<get-XEG_temporal_upscale>(): kotlin/Int // platform.XEngineKit.XEngine/XEG_temporal_upscale.<get-XEG_temporal_upscale>|<get-XEG_temporal_upscale>(){}[100]
+
+final fun platform.XEngineKit.XEngine/HMS_XEG_AdaptiveVRSParameter(kotlin/UInt, kotlinx.cinterop/CValuesRef<*>?) // platform.XEngineKit.XEngine/HMS_XEG_AdaptiveVRSParameter|HMS_XEG_AdaptiveVRSParameter(kotlin.UInt;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_ApplyAdaptiveVRS(kotlin/UInt) // platform.XEngineKit.XEngine/HMS_XEG_ApplyAdaptiveVRS|HMS_XEG_ApplyAdaptiveVRS(kotlin.UInt){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdDispatchAdaptiveVRS(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CPointer<cnames.structs/XEG_AdaptiveVRS_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_AdaptiveVRSDescription>?) // platform.XEngineKit.XEngine/HMS_XEG_CmdDispatchAdaptiveVRS|HMS_XEG_CmdDispatchAdaptiveVRS(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CPointer<cnames.structs.XEG_AdaptiveVRS_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_AdaptiveVRSDescription>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdRadixSortHPS(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CPointer<cnames.structs/XEG_HPS_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_HPSRadixSortDescription>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CmdRadixSortHPS|HMS_XEG_CmdRadixSortHPS(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CPointer<cnames.structs.XEG_HPS_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_HPSRadixSortDescription>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdRenderNeuralUpscale(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CPointer<cnames.structs/XEG_NeuralUpscale_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_NeuralUpscaleDescription>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CmdRenderNeuralUpscale|HMS_XEG_CmdRenderNeuralUpscale(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CPointer<cnames.structs.XEG_NeuralUpscale_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_NeuralUpscaleDescription>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdRenderRTGI(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CPointer<cnames.structs/XEG_RTGI_T>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CmdRenderRTGI|HMS_XEG_CmdRenderRTGI(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CPointer<cnames.structs.XEG_RTGI_T>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdRenderRTReflection(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CPointer<cnames.structs/XEG_RTReflection_T>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CmdRenderRTReflection|HMS_XEG_CmdRenderRTReflection(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CPointer<cnames.structs.XEG_RTReflection_T>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdRenderRTVisibleMask(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CPointer<cnames.structs/XEG_RTVisibleMask_T>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CmdRenderRTVisibleMask|HMS_XEG_CmdRenderRTVisibleMask(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CPointer<cnames.structs.XEG_RTVisibleMask_T>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdRenderSpatialUpscale(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CPointer<cnames.structs/XEG_SpatialUpscale_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_SpatialUpscaleDescription>?) // platform.XEngineKit.XEngine/HMS_XEG_CmdRenderSpatialUpscale|HMS_XEG_CmdRenderSpatialUpscale(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CPointer<cnames.structs.XEG_SpatialUpscale_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_SpatialUpscaleDescription>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdRenderTemporalUpscale(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CPointer<cnames.structs/XEG_TemporalUpscale_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_TemporalUpscaleDescription>?) // platform.XEngineKit.XEngine/HMS_XEG_CmdRenderTemporalUpscale|HMS_XEG_CmdRenderTemporalUpscale(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CPointer<cnames.structs.XEG_TemporalUpscale_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_TemporalUpscaleDescription>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CmdSetSynchronization(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CmdSetSynchronization|HMS_XEG_CmdSetSynchronization(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CreateAdaptiveVRS(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_AdaptiveVRSCreateInfo>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/XEG_AdaptiveVRS_T>>>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CreateAdaptiveVRS|HMS_XEG_CreateAdaptiveVRS(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_AdaptiveVRSCreateInfo>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.XEG_AdaptiveVRS_T>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CreateHPS(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_HPSCreateInfo>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/XEG_HPS_T>>>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CreateHPS|HMS_XEG_CreateHPS(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_HPSCreateInfo>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.XEG_HPS_T>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CreateNeuralUpscale(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_NeuralUpscaleCreateInfo>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/XEG_NeuralUpscale_T>>>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CreateNeuralUpscale|HMS_XEG_CreateNeuralUpscale(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_NeuralUpscaleCreateInfo>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.XEG_NeuralUpscale_T>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CreateRTGI(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/XEG_RTGI_T>>>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CreateRTGI|HMS_XEG_CreateRTGI(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.XEG_RTGI_T>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CreateRTReflection(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/XEG_RTReflection_T>>>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CreateRTReflection|HMS_XEG_CreateRTReflection(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.XEG_RTReflection_T>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CreateRTVisibleMask(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/XEG_RTVisibleMask_T>>>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CreateRTVisibleMask|HMS_XEG_CreateRTVisibleMask(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.XEG_RTVisibleMask_T>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CreateSpatialUpscale(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_SpatialUpscaleCreateInfo>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/XEG_SpatialUpscale_T>>>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CreateSpatialUpscale|HMS_XEG_CreateSpatialUpscale(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_SpatialUpscaleCreateInfo>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.XEG_SpatialUpscale_T>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_CreateTemporalUpscale(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_TemporalUpscaleCreateInfo>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/XEG_TemporalUpscale_T>>>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_CreateTemporalUpscale|HMS_XEG_CreateTemporalUpscale(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_TemporalUpscaleCreateInfo>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.XEG_TemporalUpscale_T>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DestroyAdaptiveVRS(kotlinx.cinterop/CPointer<cnames.structs/XEG_AdaptiveVRS_T>?) // platform.XEngineKit.XEngine/HMS_XEG_DestroyAdaptiveVRS|HMS_XEG_DestroyAdaptiveVRS(kotlinx.cinterop.CPointer<cnames.structs.XEG_AdaptiveVRS_T>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DestroyHPS(kotlinx.cinterop/CPointer<cnames.structs/XEG_HPS_T>?) // platform.XEngineKit.XEngine/HMS_XEG_DestroyHPS|HMS_XEG_DestroyHPS(kotlinx.cinterop.CPointer<cnames.structs.XEG_HPS_T>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DestroyNeuralUpscale(kotlinx.cinterop/CPointer<cnames.structs/XEG_NeuralUpscale_T>?) // platform.XEngineKit.XEngine/HMS_XEG_DestroyNeuralUpscale|HMS_XEG_DestroyNeuralUpscale(kotlinx.cinterop.CPointer<cnames.structs.XEG_NeuralUpscale_T>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DestroyRTGI(kotlinx.cinterop/CPointer<cnames.structs/XEG_RTGI_T>?) // platform.XEngineKit.XEngine/HMS_XEG_DestroyRTGI|HMS_XEG_DestroyRTGI(kotlinx.cinterop.CPointer<cnames.structs.XEG_RTGI_T>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DestroyRTReflection(kotlinx.cinterop/CPointer<cnames.structs/XEG_RTReflection_T>?) // platform.XEngineKit.XEngine/HMS_XEG_DestroyRTReflection|HMS_XEG_DestroyRTReflection(kotlinx.cinterop.CPointer<cnames.structs.XEG_RTReflection_T>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DestroyRTVisibleMask(kotlinx.cinterop/CPointer<cnames.structs/XEG_RTVisibleMask_T>?) // platform.XEngineKit.XEngine/HMS_XEG_DestroyRTVisibleMask|HMS_XEG_DestroyRTVisibleMask(kotlinx.cinterop.CPointer<cnames.structs.XEG_RTVisibleMask_T>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DestroySpatialUpscale(kotlinx.cinterop/CPointer<cnames.structs/XEG_SpatialUpscale_T>?) // platform.XEngineKit.XEngine/HMS_XEG_DestroySpatialUpscale|HMS_XEG_DestroySpatialUpscale(kotlinx.cinterop.CPointer<cnames.structs.XEG_SpatialUpscale_T>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DestroyTemporalUpscale(kotlinx.cinterop/CPointer<cnames.structs/XEG_TemporalUpscale_T>?) // platform.XEngineKit.XEngine/HMS_XEG_DestroyTemporalUpscale|HMS_XEG_DestroyTemporalUpscale(kotlinx.cinterop.CPointer<cnames.structs.XEG_TemporalUpscale_T>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_DispatchAdaptiveVRS(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/FloatVarOf<kotlin/Float>>?, kotlin/UInt, kotlin/UInt, kotlin/UInt) // platform.XEngineKit.XEngine/HMS_XEG_DispatchAdaptiveVRS|HMS_XEG_DispatchAdaptiveVRS(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.FloatVarOf<kotlin.Float>>?;kotlin.UInt;kotlin.UInt;kotlin.UInt){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_EnumerateDeviceExtensionProperties(kotlinx.cinterop/CPointer<cnames.structs/VkPhysicalDevice_T>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?, kotlinx.cinterop/CValuesRef<platform.XEngineKit.XEngine/XEG_ExtensionProperties>?): kotlin/Int // platform.XEngineKit.XEngine/HMS_XEG_EnumerateDeviceExtensionProperties|HMS_XEG_EnumerateDeviceExtensionProperties(kotlinx.cinterop.CPointer<cnames.structs.VkPhysicalDevice_T>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?;kotlinx.cinterop.CValuesRef<platform.XEngineKit.XEngine.XEG_ExtensionProperties>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_GetString(kotlin/UInt): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.XEngineKit.XEngine/HMS_XEG_GetString|HMS_XEG_GetString(kotlin.UInt){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_NeuralUpscaleParameter(kotlin/UInt, kotlinx.cinterop/CValuesRef<*>?) // platform.XEngineKit.XEngine/HMS_XEG_NeuralUpscaleParameter|HMS_XEG_NeuralUpscaleParameter(kotlin.UInt;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_RemoveControlDisplaySeparationStatusListener() // platform.XEngineKit.XEngine/HMS_XEG_RemoveControlDisplaySeparationStatusListener|HMS_XEG_RemoveControlDisplaySeparationStatusListener(){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_RenderNeuralUpscale(kotlin/UInt) // platform.XEngineKit.XEngine/HMS_XEG_RenderNeuralUpscale|HMS_XEG_RenderNeuralUpscale(kotlin.UInt){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_RenderSpatialUpscale(kotlin/UInt) // platform.XEngineKit.XEngine/HMS_XEG_RenderSpatialUpscale|HMS_XEG_RenderSpatialUpscale(kotlin.UInt){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_RenderTemporalUpscale(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlin/Float, kotlin/Float) // platform.XEngineKit.XEngine/HMS_XEG_RenderTemporalUpscale|HMS_XEG_RenderTemporalUpscale(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlin.Float;kotlin.Float){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_SetControlDisplaySeparationActive(kotlin/Boolean): kotlin/Boolean // platform.XEngineKit.XEngine/HMS_XEG_SetControlDisplaySeparationActive|HMS_XEG_SetControlDisplaySeparationActive(kotlin.Boolean){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_SetControlDisplaySeparationStatusListener(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlin/UInt, kotlin/Unit>>>?): kotlin/Boolean // platform.XEngineKit.XEngine/HMS_XEG_SetControlDisplaySeparationStatusListener|HMS_XEG_SetControlDisplaySeparationStatusListener(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlin.UInt,kotlin.Unit>>>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_SpatialUpscaleParameter(kotlin/UInt, kotlinx.cinterop/CValuesRef<*>?) // platform.XEngineKit.XEngine/HMS_XEG_SpatialUpscaleParameter|HMS_XEG_SpatialUpscaleParameter(kotlin.UInt;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.XEngineKit.XEngine/HMS_XEG_TemporalUpscaleParameter(kotlin/UInt, kotlinx.cinterop/CValuesRef<*>?) // platform.XEngineKit.XEngine/HMS_XEG_TemporalUpscaleParameter|HMS_XEG_TemporalUpscaleParameter(kotlin.UInt;kotlinx.cinterop.CValuesRef<*>?){}[100]

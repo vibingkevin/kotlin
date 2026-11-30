@@ -29,6 +29,7 @@ internal class PartialLinkageSupportForLoweringsImpl(
     private val logger: PartialLinkageLogger
 ) : PartialLinkageSupportForLowerings {
     override val isEnabled get() = true
+    override val hasPatchedIr get() = linkageIssuesLogged > 0
 
     /** To track the amount of rendered linkage issues. */
     var linkageIssuesRendered = 0

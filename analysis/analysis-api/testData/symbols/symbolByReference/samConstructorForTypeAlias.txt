@@ -1,5 +1,4 @@
 KaSamConstructorSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: /MyTypeAlias
   contextParameters: []
@@ -14,8 +13,6 @@ KaSamConstructorSymbol:
   modality: FINAL
   name: MyTypeAlias
   origin: SAM_CONSTRUCTOR
-  psi: KtClass
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -24,11 +21,11 @@ KaSamConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtClass
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -46,9 +43,6 @@ KaSamConstructorSymbol:
       modality: FINAL
       name: function
       origin: SAM_CONSTRUCTOR
-      primaryConstructorProperty: null
-      psi: KtClass
-      realPsi: null
       receiverParameter: null
       returnType: KaFunctionType:
         annotations: []
@@ -59,7 +53,6 @@ KaSamConstructorSymbol:
             type: kotlin/Unit
         ]
         type: () -> kotlin/Unit
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(samConstructorForTypeAlias.kt)
       getContainingJvmClassName: SamConstructorForTypeAliasKt
@@ -72,5 +65,4 @@ KaSamConstructorSymbol:
   getContainingJvmClassName: SamConstructorForTypeAliasKt
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: MyTypeAlias

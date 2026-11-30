@@ -1,5 +1,5 @@
 KDocName(22,28): 'b.B.XX'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b/B.XX
     ]

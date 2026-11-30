@@ -5,11 +5,9 @@
 
 package org.jetbrains.kotlin.build
 
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
+import junit.framework.TestCase
 
-class JoinToReadableStringTest {
-    @Test
+class JoinToReadableStringTest : TestCase() {
     fun test0() {
         assertEquals(
             "",
@@ -17,7 +15,6 @@ class JoinToReadableStringTest {
         )
     }
 
-    @Test
     fun test1() {
         assertEquals(
             "a",
@@ -25,7 +22,6 @@ class JoinToReadableStringTest {
         )
     }
 
-    @Test
     fun test2() {
         assertEquals(
             "a and b",
@@ -33,7 +29,6 @@ class JoinToReadableStringTest {
         )
     }
 
-    @Test
     fun test3() {
         assertEquals(
             "a, b and c",
@@ -41,7 +36,6 @@ class JoinToReadableStringTest {
         )
     }
 
-    @Test
     fun test4() {
         assertEquals(
             "a, b, c and d",
@@ -49,7 +43,6 @@ class JoinToReadableStringTest {
         )
     }
 
-    @Test
     fun test5() {
         assertEquals(
             "a, b, c, d and e",
@@ -57,7 +50,6 @@ class JoinToReadableStringTest {
         )
     }
 
-    @Test
     fun test6() {
         assertEquals(
             "a, b, c, d, e and 1 more",

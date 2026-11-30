@@ -5,10 +5,9 @@
 
 package org.jetbrains.kotlin.sir.providers.impl
 
+import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.symbols.KaClassLikeSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.typeParameters
-import org.jetbrains.kotlin.analysis.api.types.KaClassType
-import org.jetbrains.kotlin.analysis.api.types.KaType
 import org.jetbrains.kotlin.analysis.api.types.symbol
 import org.jetbrains.kotlin.sir.SirErrorType
 import org.jetbrains.kotlin.sir.SirExistentialType
@@ -24,10 +23,8 @@ import org.jetbrains.kotlin.sir.providers.source.kaSymbolOrNull
 import org.jetbrains.kotlin.sir.providers.utils.KotlinCoroutineSupportModule
 import org.jetbrains.kotlin.sir.providers.utils.KotlinRuntimeModule
 import org.jetbrains.kotlin.sir.providers.utils.KotlinRuntimeSupportModule
-import org.jetbrains.kotlin.sir.providers.utils.resolveUpperBound
 import org.jetbrains.kotlin.sir.util.SirSwiftModule
 import org.jetbrains.kotlin.sir.util.swiftName
-import org.jetbrains.kotlin.types.Variance
 
 internal object StandaloneSirTypeNamer : SirTypeNamer {
     override fun swiftFqName(type: SirType): String = type.swiftName
@@ -76,16 +73,17 @@ internal object StandaloneSirTypeNamer : SirTypeNamer {
         }
         is SirExistentialType -> kotlinFqName(type)
         is SirFunctionalType -> "${"kotlin.coroutines.Suspend".takeIf { type.isAsync } ?: ""}Function${type.contextTypes.count() + type.parameterTypes.count()}<${(type.contextTypes + type.parameterTypes + type.returnType).joinToString { kotlinFqName(it) }}>"
-        is SirErrorType, is SirUnsupportedType, is SirTupleType, is SirType.Metatype ->
+        is SirErrorType, is SirUnsupportedType, is SirTupleType ->
             error("Type $type can not be named")
     }
 
     private fun kotlinParametrizedName(type: SirType): String = when (type) {
         is SirNominalType -> type.typeDeclaration.kaSymbolOrNull<KaClassLikeSymbol>()?.parametrisedTypeName()
         is SirExistentialType -> type.protocols.singleOrNull()?.first?.kaSymbolOrNull<KaClassLikeSymbol>()?.parametrisedTypeName()
-        is SirErrorType, is SirFunctionalType, is SirUnsupportedType, is SirTupleType, is SirType.Metatype -> null
+        is SirErrorType, is SirFunctionalType, is SirUnsupportedType, is SirTupleType -> null
     } ?: kotlinFqName(type)
 
+    @OptIn(KaExperimentalApi::class)
     private fun kotlinFqName(type: SirExistentialType): String = type.protocols.single().let { [protocol, _] ->
         if (protocol == KotlinRuntimeSupportModule.kotlinBridgeable) return@let "kotlin.Any"
         val symbol = protocol.kaSymbolOrNull<KaClassLikeSymbol>()!!
@@ -95,6 +93,7 @@ internal object StandaloneSirTypeNamer : SirTypeNamer {
         "$fqName$typeArgs"
     }
 
+    @OptIn(KaExperimentalApi::class)
     private fun kotlinFqName(type: SirNominalType): String {
         val declaration = type.typeDeclaration
         declaration.primitiveFqNameIfAny()?.let { return it }
@@ -109,7 +108,7 @@ internal object StandaloneSirTypeNamer : SirTypeNamer {
 
             SirSwiftModule.void -> "Unit"
             SirSwiftModule.never -> "Nothing"
-            SirSwiftModule.error -> "kotlin.Throwable"
+            SirSwiftModule.error -> "platform.Foundation.NSError"
 
             SirSwiftModule.array -> "kotlin.collections.List<${kotlinParametrizedName(type.typeArguments.first())}>"
             SirSwiftModule.set -> "kotlin.collections.Set<${kotlinParametrizedName(type.typeArguments.first())}>"
@@ -136,32 +135,21 @@ internal object StandaloneSirTypeNamer : SirTypeNamer {
         }
     }
 
-    private fun KaClassLikeSymbol.parametrisedTypeName(typeArguments: List<KaType?>? = null): String? {
-        require(typeArguments == null || typeParameters.size == typeArguments.size) {
-            "type argument count must match type parameter count"
-        }
+    @OptIn(KaExperimentalApi::class)
+    private fun KaClassLikeSymbol.parametrisedTypeName(): String? {
         val fqname = classId?.asFqNameString()
             ?: return null
         if (typeParameters.isEmpty())
             return fqname
 
-        val typeArguments = typeArguments ?: typeParameters.map { null }
-        val typesRendered = typeParameters.zip(typeArguments) { param, arg ->
-            var type = arg?.resolveUpperBound()
-            // Two cases when we use the upper bound from the parameter:
-            // 1. we don't have an argument
-            // 2. for in variance parameters that have an (upper bound) argument equal to this type
-            if (arg == null || (param.variance == Variance.IN_VARIANCE && type?.symbol?.classId?.asFqNameString() == fqname)) {
-                type = param.resolveUpperBound()
-            }
-            when {
-                type !is KaClassType -> null
-                type.symbol.classId?.asFqNameString() == fqname -> "*"
-                else -> type.symbol.parametrisedTypeName(type.typeArguments.map { it.type })?.let {
-                    if (it.contains('*')) "*" else it
+        val typesRendered = typeParameters.map { it.upperBounds.firstOrNull() }
+            .map {
+                when (it?.symbol?.classId?.asFqNameString()) {
+                    fqname -> "*"
+                    else -> it?.symbol?.parametrisedTypeName()
                 }
-            } ?: "kotlin.Any?"
-        }
+            }
+            .map { it ?: "kotlin.Any?" }
 
         return "$fqname<${typesRendered.joinToString()}>"
     }

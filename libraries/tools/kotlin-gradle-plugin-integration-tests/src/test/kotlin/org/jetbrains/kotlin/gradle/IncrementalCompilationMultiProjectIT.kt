@@ -866,10 +866,8 @@ abstract class BaseIncrementalCompilationMultiProjectIT : IncrementalCompilation
                     jsOptions = JsOptions(incrementalJs = false, incrementalJsKlib = false),
                 ),
             ) {
-                projectPath.resolve("lib/build/kotlin/$compileKotlinTaskName/cacheable").let {
-                    assert(!it.exists() || it.listDirectoryEntries().isEmpty()) {
-                        "No incremental state should be produced by a non-incremental build, but '$it' is not empty"
-                    }
+                projectPath.resolve("lib/build/kotlin/${compileKotlinTaskName}/classpath-snapshot").let {
+                    assert(!it.exists() || it.listDirectoryEntries().isEmpty())
                 }
             }
 
@@ -899,7 +897,7 @@ abstract class BaseIncrementalCompilationMultiProjectIT : IncrementalCompilation
     @DisplayName("Test handling of failures caused by user errors")
     @GradleTest
     fun testFailureHandling_UserError(gradleVersion: GradleVersion) {
-        defaultProject(gradleVersion) {
+        defaultProject(gradleVersion, buildOptions = defaultBuildOptions.copy(runViaBuildToolsApi = true)) {
             // Perform the first non-incremental build
             build(":lib:$compileKotlinTaskName")
 

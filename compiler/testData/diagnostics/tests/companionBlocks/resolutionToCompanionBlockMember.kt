@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +CompanionBlocks +CompanionExtensions, -ForbidUselessTypeArgumentsIn25
+// LANGUAGE: +CompanionBlocksAndExtensions, -ForbidUselessTypeArgumentsIn25
 // COMPARE_WITH_LIGHT_TREE
 // FILE: C.kt
 class C {

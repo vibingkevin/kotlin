@@ -21,11 +21,11 @@ import org.jetbrains.kotlin.js.backend.ast.JsExpression.JsExpressionHasArguments
 import org.jetbrains.kotlin.js.backend.ast.metadata.isInlineClassBoxing
 import org.jetbrains.kotlin.js.backend.ast.metadata.isInlineClassUnboxing
 
-/**
- * Replaces `box(unbox(value))` and `unbox(box(value))` with value
- */
-internal class BoxingUnboxingElimination(private val root: JsBlock) : FunctionPostProcessorStep() {
-    override fun apply() {
+// Replaces box(unbox(value)) and unbox(box(value)) with value
+class BoxingUnboxingElimination(private val root: JsBlock) {
+    private var changed = false
+
+    fun apply(): Boolean {
         val visitor = object : JsVisitorWithContextImpl() {
             override fun endVisit(x: JsInvocation, ctx: JsContext<JsNode>) {
                 super.endVisit(x, ctx)
@@ -43,6 +43,10 @@ internal class BoxingUnboxingElimination(private val root: JsBlock) : FunctionPo
                 tryEliminate(x, ctx)
             }
 
+            override fun endVisit(x: JsArrayAccess, ctx: JsContext<*>) {
+                super.endVisit(x, ctx)
+            }
+
             override fun visit(x: JsFunction, ctx: JsContext<JsNode>) = false
 
             private fun tryEliminate(expression: JsExpression, ctx: JsContext<JsNode>) {
@@ -54,7 +58,7 @@ internal class BoxingUnboxingElimination(private val root: JsBlock) : FunctionPo
 
                 if (firstArg.isInlineClassBoxing != expression.isInlineClassBoxing) {
                     ctx.replaceMe(firstArg.arguments.first())
-                    hasChanges = true
+                    changed = true
                 }
             }
 
@@ -67,5 +71,7 @@ internal class BoxingUnboxingElimination(private val root: JsBlock) : FunctionPo
         }
 
         visitor.accept(root)
+
+        return changed
     }
 }

@@ -64,7 +64,7 @@ internal class PlainClassListSnapshotter(
                         clazz.classInfo.kotlinClassHeader!!,
                         clazz.contents,
                     )
-                    snapshotKotlinClass(clazz, settings, kotlinClassInfo)
+                    snapshotKotlinClass(clazz, settings.granularity, kotlinClassInfo)
                 }
                 else -> metrics.measure(SNAPSHOT_JAVA_CLASSES) {
                     snapshotJavaClass(clazz, settings.granularity)
@@ -182,7 +182,7 @@ internal class ClassListSnapshotterWithInlinedClassSupport(
                     classFileWithContents.classInfo.kotlinClassHeader!!,
                     extraInfo = extraInfo
                 )
-                snapshotKotlinClass(classFileWithContents, settings, kotlinClassInfo)
+                snapshotKotlinClass(classFileWithContents, settings.granularity, kotlinClassInfo)
             }
         } else {
             metrics.measure(SNAPSHOT_JAVA_CLASSES) {

@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: [
     kotlin/OptIn(markerClass = [kotlin.contracts.ExperimentalContracts::class])
       psi: KtAnnotationEntry
@@ -26,8 +25,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: invalidContract
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -36,11 +33,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -58,15 +55,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: foo
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Any
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(invalidContractParameterPassedToReturns.kt)
       getContainingJvmClassName: InvalidContractParameterPassedToReturnsKt
@@ -74,11 +67,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -96,15 +89,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: bar
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Boolean
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(invalidContractParameterPassedToReturns.kt)
       getContainingJvmClassName: InvalidContractParameterPassedToReturnsKt
@@ -119,5 +108,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: invalidContract
   importableFqName: invalidContract

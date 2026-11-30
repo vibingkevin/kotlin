@@ -2,6 +2,8 @@
  * Copyright 2010-2023 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
+@file:Suppress("FunctionName")
+
 package org.jetbrains.kotlin.gradle.unitTests
 
 import org.gradle.api.InvalidUserDataException
@@ -38,7 +40,7 @@ class LanguageSettingsTests {
                 linuxX64()
                 linuxArm64()
 
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 iosArm64()
 
@@ -87,7 +89,7 @@ class LanguageSettingsTests {
                 linuxX64()
                 linuxArm64()
 
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 iosArm64()
 
@@ -251,6 +253,7 @@ class LanguageSettingsTests {
             "androidRelease" to "compileReleaseKotlinAndroid",
             "androidUnitTest" to "compileDebugUnitTestKotlinAndroid",
             "androidUnitTestDebug" to "compileDebugUnitTestKotlinAndroid",
+            "androidUnitTestRelease" to "compileReleaseUnitTestKotlinAndroid",
             "appleMain" to "compileKotlinMetadata",
             "appleTest" to "compileKotlinMetadata",
             "commonMain" to "compileKotlinMetadata",
@@ -314,7 +317,7 @@ class LanguageSettingsTests {
                     linuxX64()
                     linuxArm64()
                     mingwX64()
-                    @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                    @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                     macosX64()
                     macosArm64()
 

@@ -1,0 +1,18 @@
+{
+  "outputDir": "output",
+  "workDir": "work",
+  "sysroots": [
+    {
+      "name": "ohos",
+      "source": "",
+      "bundleName": "",
+      "archiveFormats": ["tar.gz", "zip"]
+    },
+    {
+      "name": "hms",
+      "source": "",
+      "bundleName": "",
+      "archiveFormats": ["tar.gz", "zip"]
+    }
+  ]
+}

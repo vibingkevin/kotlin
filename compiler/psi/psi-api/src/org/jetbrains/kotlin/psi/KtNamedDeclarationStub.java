@@ -14,10 +14,9 @@ import com.intellij.psi.search.GlobalSearchScope;
 import com.intellij.psi.search.LocalSearchScope;
 import com.intellij.psi.search.PackageScope;
 import com.intellij.psi.search.SearchScope;
-import com.intellij.psi.tree.IElementType;
+import com.intellij.psi.stubs.IStubElementType;
 import com.intellij.psi.util.PsiTreeUtil;
 import com.intellij.util.IncorrectOperationException;
-import kotlin.SubclassOptInRequired;
 import org.jetbrains.annotations.NonNls;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -28,22 +27,11 @@ import org.jetbrains.kotlin.name.Name;
 import org.jetbrains.kotlin.psi.psiUtil.KtPsiUtilKt;
 import org.jetbrains.kotlin.psi.stubs.KotlinStubWithFqName;
 
-/**
- * Base implementation of {@link KtNamedDeclaration} that may be backed either by the AST tree or by a stub.
- *
- * <p>The stub carries the declaration's fully qualified name, so the name can be queried without parsing the source. This is an internal
- * implementation base class of the Kotlin PSI, not intended for direct use or subclassing outside of the PSI implementation.
- *
- * @param <T> the type of stub backing this declaration, carrying its fully qualified name
- */
-@SubclassOptInRequired(markerClass = KtImplementationDetail.class)
 public abstract class KtNamedDeclarationStub<T extends KotlinStubWithFqName<?>> extends KtDeclarationStub<T> implements KtNamedDeclaration {
-    @KtImplementationDetail
-    public KtNamedDeclarationStub(@NotNull T stub, @NotNull IElementType nodeType) {
+    public KtNamedDeclarationStub(@NotNull T stub, @NotNull IStubElementType nodeType) {
         super(stub, nodeType);
     }
 
-    @KtImplementationDetail
     public KtNamedDeclarationStub(@NotNull ASTNode node) {
         super(node);
     }
@@ -168,11 +156,7 @@ public abstract class KtNamedDeclarationStub<T extends KotlinStubWithFqName<?>> 
         SearchScope scope = super.getUseScope();
 
         KtClassOrObject classOrObject = KtPsiUtilKt.getContainingClassOrObject(this);
-        boolean isInterface = classOrObject instanceof KtClass && ((KtClass) classOrObject).isInterface();
-
-        // Interfaces can be extended by non-private classes in the same file, even if the interface is private.
-        // This means declarations within such an interface might be accessible from other files.
-        if (classOrObject != null && !isInterface) {
+        if (classOrObject != null) {
             scope = scope.intersectWith(classOrObject.getUseScope());
         }
 

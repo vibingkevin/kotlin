@@ -20,14 +20,18 @@ where advanced options include:
                              0 means use one thread per processor core.
                              The default value is 1.
   -Xbuild-file=<path>        Path to the .xml build file to compile.
+  -Xcommon-fragments-metadata-destination
+                             Specifies the destination for common fragments metadata.
+                             This metadata is used solely for incremental compilation and should not be used directly.
   -Xdebug                    Enable debug mode for compilation.
                              Currently this includes spilling all variables in a suspending context regardless of whether they are alive.
                              If API Level >= 2.2 -- no-op.
   -Xdefault-script-extension=<script filename extension>
                              Compile expressions and unrecognized scripts passed with the -script argument as scripts with the given filename extension.
-  -Xdirect-java-actualization Enable experimental direct Java actualization support.
   -Xdisable-standard-script  Disable standard Kotlin scripting support.
   -Xemit-jvm-type-annotations Emit JVM type annotations in bytecode.
+  -Xenhance-type-parameter-types-to-def-not-null
+                             Enhance not-null-annotated type parameter types to definitely-non-nullable types ('@NotNull T' => 'T & Any').
   -Xenhanced-coroutines-debugging
                              Generate additional linenumber instruction for compiler-generated code
                              inside suspend functions and lambdas to distinguish them from user code by debugger.
@@ -37,11 +41,12 @@ where advanced options include:
   -Xignored-annotations-for-bridges=<fq.name>|*
                              Do not copy these annotations to the bridge methods from their targets.
   -Xindy-allow-annotated-lambdas Allow using 'invokedynamic' for lambda expressions with annotations
-  -Xjava-direct              Experimental direct java support.
+  -Xir-do-not-clear-binding-context
+                             When using the IR backend, do not clear BindingContext between 'psi2ir' and lowerings.
   -Xjava-package-prefix      Package prefix for Java files.
   -Xjava-source-roots=<path> Paths to directories with Java source files.
   -Xjdk-release=<version>    Compile against the specified JDK API version, similarly to javac's '-release'. This requires JDK 9 or newer.
-                             The supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–27.
+                             The supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–26.
                              This also sets the value of '-jvm-target' to be equal to the selected JDK version.
   -Xjspecify-annotations=ignore|strict|warn
                              Specify the behavior of 'jspecify' annotations.
@@ -64,11 +69,17 @@ where advanced options include:
   -Xjvm-enable-preview       Allow using Java features that are in the preview phase.
                              This works like '--enable-preview' in Java. All class files are marked as compiled with preview features, meaning it won't be possible to use them in release environments.
   -Xjvm-expose-boxed         Expose inline classes and functions, accepting and returning them, to Java.
+  -Xklib=<path>              Paths to cross-platform libraries in the .klib format.
   -Xlambdas={class|indy}     Select the code generation scheme for lambdas.
                              -Xlambdas=indy                  Generate lambdas using 'invokedynamic' with 'LambdaMetafactory.metafactory'.
                                                              A lambda object created using 'LambdaMetafactory.metafactory' will have a different 'toString()'.
                              -Xlambdas=class                 Generate lambdas as explicit classes.
                              The default value is 'indy' if language version is 2.0+, and 'class' otherwise.
+  -Xlink-via-signatures      Link JVM IR symbols via signatures instead of descriptors.
+                             This mode is slower, but it can be useful for troubleshooting problems with the JVM IR backend.
+                             This option is deprecated and will be deleted in future versions.
+                             It has no effect when -language-version is 2.0 or higher.
+                             The option is deprecated since Kotlin 2.0.0. It will be removed in one of the future releases.
   -Xmodule-path=<path>       Paths to Java 9+ modules.
   -Xmultifile-parts-inherit  Compile multifile classes as a hierarchy of parts and a facade.
   -Xno-call-assertions       Don't generate not-null assertions for arguments of platform types.
@@ -112,20 +123,22 @@ where advanced options include:
   -Xsupport-compatqual-checker-framework-annotations=enable|disable
                              Specify the behavior for Checker Framework 'compatqual' annotations ('NullableDecl'/'NonNullDecl').
                              The default value is 'enable'.
+  -Xsuppress-deprecated-jvm-target-warning
+                             Suppress warnings about deprecated JVM target versions.
+                             This option has no effect and will be deleted in a future version.
   -Xsuppress-missing-builtins-error
                              Suppress the "cannot access built-in declaration" error (useful with '-no-stdlib').
+  -Xtype-enhancement-improvements-strict-mode
+                             Enable strict mode for improvements to type enhancement for loaded Java types based on nullability annotations,
+                             including the ability to read type-use annotations from class files.
+                             See KT-45671 for more details.
   -Xuse-14-inline-classes-mangling-scheme
                              Use the scheme for inline class mangling from version 1.4 instead of the one from 1.4.30.
   -Xuse-fast-jar-file-system Use the fast implementation of Jar FS. This may speed up compilation time, but it is experimental.
   -Xuse-inline-scopes-numbers Use inline scopes numbers for inline marker variables.
-  -Xuse-metadata-on-incremental-classpath
-                             Use fragment metadata found on the compilation classpath to perform incremental compilation.
-                             This flag is intended for incremental compilation only and should not be used directly.
   -Xuse-old-class-files-reading Use the old implementation for reading class files. This may slow down the compilation and cause problems with Groovy interop.
                              This can be used in the event of problems with the new implementation.
   -Xuse-type-table           Use a type table in metadata serialization.
-  -Xvalhalla-support={none|primitives|primitivesAndFullValueClasses|allValues}
-                             Select which declarations are compiled to behave as experimental Project Valhalla value classes. Use 'none' for a JDK that is not Valhalla-compatible (the default); any other mode requires a Valhalla-compatible JDK.
   -Xvalidate-bytecode        Validate generated JVM bytecode before and after optimizations.
   -Xwhen-expressions={indy|inline}
                              Select the code generation scheme for type-checking 'when' expressions:
@@ -141,7 +154,6 @@ where advanced options include:
                              Allow contracts on some operators and accessors, and allow checks for erased types.
   -Xallow-holdsin-contract   Allow contracts that specify a condition that holds true inside a lambda argument.
   -Xallow-kotlin-package     Allow compiling code in the 'kotlin' package, and allow not requiring 'kotlin.stdlib' in 'module-info'.
-  -Xallow-pre-17-runtime-jdk Temporarily allow running Kotlin compiler with JDK older than JDK 17. This option will not work starting Kotlin 2.5.20-Beta1. See https://jb.gg/kotlin-compiler-jdk-17-migration for more details.
   -Xallow-reified-type-in-catch Allow 'catch' parameters to have reified types.
   -Xallow-returns-result-of  Allows to use `returnsResultOf()` in `contract {}` block of function body. This contract provides additional information for return value checker. Enabling this feature will force compiler to produce pre-release binaries, because this functions with this contract cannot be read correctly by Kotlin 2.3 and lower.
   -Xannotation-default-target=first-only|first-only-warn|param-property
@@ -151,13 +163,10 @@ where advanced options include:
                              -Xannotation-default-target=param-property:  use '@param:' target if applicable, and also use the first of either '@property:' or '@field:';
                              default: 'param-property' in language version 2.4+, 'first-only-warn' in language versions 2.2 & 2.3, 'first-only' in version 2.1 and before.
   -Xannotation-target-all    Enable experimental language support for @all: annotation use-site target.
-  -Xcallable-references-to-contextual
-                             Enable callable references to contextual declarations.
   -Xcheck-phase-conditions   Check pre- and postconditions of IR lowering phases.
   -Xcollection-literals      Enable experimental language support for collection literals.
   -Xcommon-sources=<path>    Sources of the common module that need to be compiled together with this module in multiplatform mode.
                              They should be a subset of sources passed as free arguments.
-  -Xcompanion-blocks         Enables companion blocks.
   -Xcompanion-blocks-and-extensions
                              Enables companion blocks and extensions.
   -Xcompiler-plugin=<path1>,<path2>[=<optionName>=<value>,<optionName>=<value>]
@@ -170,6 +179,7 @@ where advanced options include:
   -Xconsistent-data-class-copy-visibility
                              The effect of this compiler flag is the same as applying @ConsistentCopyVisibility annotation to all data classes in the module. See https://youtrack.jetbrains.com/issue/KT-11914
   -Xcontext-parameters       Enable experimental context parameters.
+  -Xcontext-receivers        Enable experimental context receivers.
   -Xcontext-sensitive-resolution Enable experimental context-sensitive resolution.
   -Xdata-flow-based-exhaustiveness
                              Enable `when` exhaustiveness improvements that rely on data-flow analysis.
@@ -178,6 +188,7 @@ where advanced options include:
                              For WASM and JS, the performance report includes execution time and lines per second for each lowering of the first stage of compilation.
                              Additionally enables measurements for User and CPU time for all targets. Note that this could cause performance degradation on Linux
                                machines, so use this mode with caution.
+  -Xdirect-java-actualization Enable experimental direct Java actualization support.
   -Xdisable-default-scripting-plugin
                              Don't enable the scripting plugin by default.
   -Xdisable-ir-checkers=<checker1>,<checker2>
@@ -216,6 +227,10 @@ where advanced options include:
                              Declare common klib friend dependencies for the specific fragment.
                              This argument can be specified for any HMPP module except the platform leaf module: it takes dependencies from the platform specific friend module arguments.
                              The argument should be used only if the new compilation scheme is enabled with -Xseparate-kmp-compilation
+  -Xfragment-incremental-classpath=<fragment name>:<path>
+                             Declare common klib incremental dependencies (results from the previous compilation) for the specific fragment.
+                             This argument can be specified for any HMPP module except the platform leaf module: it takes incremental
+                               dependencies from the platform specific incremental service.
   -Xfragment-refines=<fromModuleName>:<onModuleName>
                              Declare that <fromModuleName> refines <onModuleName> with the dependsOn/refines relation.
   -Xfragment-sources=<fragment name>:<path>
@@ -231,6 +246,11 @@ where advanced options include:
                              Generates output based on what it is used for:
                              -Xheader-mode-type=compilation: Skips the IR generation for modules that don't have inline functions.
                              -Xheader-mode-type=any: Can be used for any downstream dependency which doesn't require linking.
+  -Xignore-const-optimization-errors
+                             Ignore all compilation exceptions while optimizing some constant expressions.
+  -Xinline-classes           Enable experimental inline classes.
+  -Xintellij-plugin-root=<path> Path to 'kotlin-compiler.jar' or the directory where the IntelliJ IDEA configuration files can be found.
+                             The option is deprecated since Kotlin 2.4.20. It will be removed in one of the future releases.
   -Xintrinsic-const-evaluation Enables `IntrinsicConstEvaluation` language feature.`
   -Xlist-phases              List backend phases.
   -Xlocal-type-aliases       Enable experimental language support for local type aliases.
@@ -244,6 +264,8 @@ where advanced options include:
                              -Xname-based-destructuring=name-mismatch: Reports warnings when short form positional destructuring of data classes uses names that don't match the property names;
                              -Xname-based-destructuring=complete:      Enables short-form name-based destructuring with parentheses;
   -Xnested-type-aliases      Enable experimental language support for nested type aliases.
+  -Xnew-inference            Enable the new experimental generic type inference algorithm.
+  -Xno-check-actual          Do not check for the presence of the 'actual' modifier in multiplatform projects.
   -Xno-inline                Disable method inlining.
   -Xnon-local-break-continue Enable experimental non-local break and continue.
   -Xphases-to-dump           Dump the backend's state both before and after these phases.
@@ -257,8 +279,7 @@ where advanced options include:
   -Xprofile-phases           Profile backend phases.
   -Xrender-internal-diagnostic-names
                              Render the internal names of warnings and errors.
-  -Xrepl                     Run Kotlin REPL.
-                             The option is deprecated since Kotlin 2.2.0. It will be removed in one of the future releases. REPL is deprecated.
+  -Xrepl                     Run Kotlin REPL (deprecated)
   -Xreport-all-warnings      Report all warnings even if errors are found.
   -Xreport-output-files      Report the source-to-output file mapping.
   -Xreport-perf              Report detailed performance statistics.
@@ -268,9 +289,19 @@ where advanced options include:
   -Xskip-metadata-version-check Allow loading classes with bad metadata versions and pre-release classes.
   -Xskip-prerelease-check    Allow loading pre-release classes.
   -Xstdlib-compilation       Enables special features which are relevant only for stdlib compilation.
+  -Xsuppress-api-version-greater-than-language-version-error
+                             Suppress error about API version greater than language version.
+                             Warning: This is temporary solution (see KT-63712) intended to be used only for stdlib build.
   -Xsuppress-version-warnings Suppress warnings about outdated, inconsistent, or experimental language or API versions.
+  -Xsuppress-warning=<WARNING_NAME>
+                             Suppress specified warning module-wide. This option is deprecated in favor of "-Xwarning-level" flag
+  -Xunrestricted-builder-inference
+                             Eliminate builder inference restrictions, for example by allowing type variables to be returned from builder inference calls.
+  -Xuse-fir-experimental-checkers
+                             Enable experimental frontend IR checkers that are not yet ready for production.
+                             The option is deprecated since Kotlin 2.2.20. It will be removed in one of the future releases.
   -Xuse-fir-ic               Compile using frontend IR internal incremental compilation.
-                             The option is deprecated since Kotlin $ABI_VERSION$. It will be removed in one of the future releases.
+                             Warning: This feature is not yet production-ready.
   -Xuse-fir-lt               Compile using the LightTree parser with the frontend IR.
                              The option is deprecated since Kotlin 2.4.20. It will be removed in one of the future releases. The light tree mode is enabled by default, and it will become the only available mode in one of the future releases.
   -Xverbose-phases           Be verbose while performing the given backend phases.

@@ -43,33 +43,15 @@ fun StrongSkippingIssue(data: ClassWithData, %composer: Composer?, %changed: Int
       traceEventStart(<>, %dirty, -1, <>)
     }
     val action by {
-      val action%delegate = ::action {
-        fun action(receiver: ClassWithData): Int {
-          return receiver.action
-        }
-        fun action(receiver: ClassWithData, value: Int) {
-          return receiver.action = value
-        }
-      }
+      val action%delegate = data::action
       get() {
-        return action%delegate.getValue(null, ::action {
-          fun action(): Int }
-        )
+        return action%delegate.getValue(null, ::action%delegate)
       }
     }
     val action1 by {
-      val action1%delegate = ::action {
-        fun action(receiver: ClassWithData): Int {
-          return receiver.action
-        }
-        fun action(receiver: ClassWithData, value: Int) {
-          return receiver.action = value
-        }
-      }
+      val action1%delegate = getData()::action
       get() {
-        return action1%delegate.getValue(null, ::action1 {
-          fun action1(): Int }
-        )
+        return action1%delegate.getValue(null, ::action1%delegate)
       }
     }
     {

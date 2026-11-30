@@ -8,10 +8,11 @@
 #include <functional>
 #include <ostream>
 
+#include "CRTFastpathUtils.hpp"
 #include "Memory.h"
-#include "mm/MemoryPrivate.hpp"
+#include "MemoryPrivate.hpp"
 #include "ObjectTestSupport.hpp"
-#include "mm/ThreadData.hpp"
+#include "ThreadData.hpp"
 #include "concurrent/ScopedThread.hpp"
 
 namespace kotlin {
@@ -47,6 +48,8 @@ public:
 
     MemoryState* memoryState() { return memoryState_; }
 private:
+    // Test entry points can be called from code that does not reserve x28.
+    [[maybe_unused]] common::CallToFFixedX28 guard_{};
     MemoryState* memoryState_;
 };
 
@@ -64,6 +67,9 @@ inline void RunInNewThread(std::function<void()> f) {
         f();
     });
 }
+
+// For tests that own all heap allocations and run with noop GC.
+void RunInNewThreadAndClearHeapForTests(std::function<void()> f);
 
 inline void RunInNewThread(std::function<void(mm::ThreadData&)> f) {
     kotlin::RunInNewThread([&f](MemoryState* state) {

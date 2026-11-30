@@ -18,7 +18,7 @@ package androidx.compose.compiler.plugins.kotlin
 
 import org.intellij.lang.annotations.Language
 import org.jetbrains.kotlin.config.CompilerConfiguration
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class RememberIntrinsicTransformTests : AbstractIrTransformTest() {
     override fun CompilerConfiguration.updateConfiguration() {

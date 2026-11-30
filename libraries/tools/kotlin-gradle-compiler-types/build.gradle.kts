@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("org.jetbrains.kotlin.jvm")
     id("gradle-plugin-api-reference") apply false
@@ -18,4 +19,4 @@ dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-stdlib:$coreDepsVersion")
 }
 
-exposeSourcesForDocumentationEmbedding(setOf(kotlin.sourceSets.main.get()))
+exposeSourcesForDocumentationEmbedding(setOf(kotlin.sourceSets.getByName("main")))

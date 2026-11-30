@@ -6,10 +6,11 @@
 package org.jetbrains.kotlin.abi.tools.tests
 
 import org.jetbrains.kotlin.abi.tools.AbiFilters
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.TestInfo
+import org.junit.*
+import org.junit.rules.TestName
 import java.io.File
-import kotlin.test.Test
+import kotlin.io.walk
+import kotlin.test.fail
 
 class CasesPublicAPITest {
 
@@ -22,62 +23,59 @@ class CasesPublicAPITest {
         val baseOutputPath = File("src/compiling/kotlin/cases")
     }
 
-    private lateinit var testMethodName: String
-
-    @BeforeEach
-    fun captureTestName(testInfo: TestInfo) {
-        testMethodName = testInfo.testMethod.get().name
-    }
+    @Rule
+    @JvmField
+    val testName = TestName()
 
     @Test
     fun annotations() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun syntheticConstructors() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun companions() {
-        snapshotAPIAndCompare(testMethodName, excludedAnnotatedWith = setOf("cases.companions.PrivateApi"))
+        snapshotAPIAndCompare(testName.methodName, excludedAnnotatedWith = setOf("cases.companions.PrivateApi"))
     }
 
     @Test
     fun default() {
-        snapshotAPIAndCompare(testMethodName, excludedAnnotatedWith = setOf("cases.default.PrivateApi"))
+        snapshotAPIAndCompare(testName.methodName, excludedAnnotatedWith = setOf("cases.default.PrivateApi"))
     }
 
     @Test
     fun inline() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun interfaces() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun internal() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun java() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun localClasses() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun marker() {
         snapshotAPIAndCompare(
-            testMethodName,
+            testName.methodName,
             excludedAnnotatedWith = setOf(
                 "cases.marker.HiddenField",
                 "cases.marker.HiddenProperty",
@@ -88,77 +86,77 @@ class CasesPublicAPITest {
 
     @Test
     fun nestedClasses() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun packageAnnotations() {
-        snapshotAPIAndCompare(testMethodName, excludedAnnotatedWith = setOf("cases.packageAnnotations.PrivateApi"))
+        snapshotAPIAndCompare(testName.methodName, excludedAnnotatedWith = setOf("cases.packageAnnotations.PrivateApi"))
     }
 
     @Test
     fun private() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun protected() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun public() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun special() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun suspend() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun whenMappings() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun enums() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun repeatable() {
-        snapshotAPIAndCompare(testMethodName, excludedClasses = setOf("cases.repeatable.RepeatableAnnotation.Container"))
+        snapshotAPIAndCompare(testName.methodName, excludedClasses = setOf("cases.repeatable.RepeatableAnnotation.Container"))
     }
 
     @Test
     fun included() {
-        snapshotAPIAndCompare(testMethodName, includedClasses = setOf("cases.included.subpackage.*"))
+        snapshotAPIAndCompare(testName.methodName, includedClasses = setOf("cases.included.subpackage.*"))
     }
 
     @Test
     fun root() {
-        snapshotAPIAndCompareRoot(testMethodName, excludedClasses = setOf("RootClass1", "*Tests"), includedClasses = setOf("*"))
+        snapshotAPIAndCompareRoot(testName.methodName, excludedClasses = setOf("RootClass1", "*Tests"), includedClasses = setOf("*"))
     }
 
     @Test
     fun file() {
-        snapshotAPIAndCompare(testMethodName, excludedClasses = setOf("cases.file.FileFacade1Kt"))
+        snapshotAPIAndCompare(testName.methodName, excludedClasses = setOf("cases.file.FileFacade1Kt"))
     }
 
     @Test
     fun jvmOverloads() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     @Test
     fun consts() {
-        snapshotAPIAndCompare(testMethodName)
+        snapshotAPIAndCompare(testName.methodName)
     }
 
     private fun snapshotAPIAndCompareRoot(
@@ -171,7 +169,7 @@ class CasesPublicAPITest {
         val filters = AbiFilters(includedClasses, excludedClasses, includedAnnotatedWith, excludedAnnotatedWith)
 
         val testClassPaths = baseClassPaths.map { it.resolve("..") }
-        val target = baseOutputPath.resolve(testClassRelativePath).resolve(testMethodName + ".txt")
+        val target = baseOutputPath.resolve(testClassRelativePath).resolve(testName.methodName + ".txt")
 
         doCheck(testClassPaths, target, filters)
     }
@@ -186,7 +184,7 @@ class CasesPublicAPITest {
         val filters = AbiFilters(includedClasses, excludedClasses, includedAnnotatedWith, excludedAnnotatedWith)
 
         val testClassPaths = baseClassPaths.map { it.resolve(testClassRelativePath) }
-        val target = baseOutputPath.resolve(testClassRelativePath).resolve(testMethodName + ".txt")
+        val target = baseOutputPath.resolve(testClassRelativePath).resolve(testName.methodName + ".txt")
 
         doCheck(testClassPaths, target, filters)
     }
@@ -200,7 +198,7 @@ internal fun doCheck(testClassPaths: List<File>, target: File, filters: AbiFilte
         target.bufferedWriter().use { writer ->
             AbiToolsImpl.printJvmDump(writer, inputFiles, filters)
         }
-        error("Expected data file did not exist. Generating: $target")
+        fail("Expected data file did not exist. Generating: $target")
     } else {
         val stringBuffer = StringBuffer()
         AbiToolsImpl.printJvmDump(stringBuffer, inputFiles, filters)

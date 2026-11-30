@@ -53,7 +53,8 @@ class LanguageVersionSettingsBuilder {
 
     fun configureUsingDirectives(
         directives: RegisteredDirectives,
-        environmentConfigurators: List<AbstractEnvironmentConfigurator>
+        environmentConfigurators: List<AbstractEnvironmentConfigurator>,
+        useK2: Boolean
     ) {
         val apiVersion = if (ALLOW_MULTIPLE_API_VERSIONS_SETTING in directives) {
             directives[LanguageSettingsDirectives.API_VERSION].lastOrNull()
@@ -96,6 +97,10 @@ class LanguageVersionSettingsBuilder {
                 """.trimIndent()
             }
         }
+        when {
+            useK2 && this.languageVersion < LanguageVersion.KOTLIN_2_0 -> this.languageVersion = LanguageVersion.LATEST_STABLE
+            !useK2 && this.languageVersion > LanguageVersion.KOTLIN_1_9 -> this.languageVersion = LanguageVersion.KOTLIN_1_9
+        }
 
         val analysisFlags = listOfNotNull(
             analysisFlag(AnalysisFlags.optIn, directives[LanguageSettingsDirectives.OPT_IN].takeIf { it.isNotEmpty() }),
@@ -119,7 +124,6 @@ class LanguageVersionSettingsBuilder {
             analysisFlag(AnalysisFlags.ideMode, trueOrNull(LanguageSettingsDirectives.IDE_MODE in directives)),
 
             analysisFlag(JvmAnalysisFlags.jvmDefaultMode, directives.singleOrZeroValue(LanguageSettingsDirectives.JVM_DEFAULT_MODE)),
-            analysisFlag(JvmAnalysisFlags.valhallaSupport, directives.singleOrZeroValue(LanguageSettingsDirectives.VALHALLA_SUPPORT)),
             analysisFlag(JvmAnalysisFlags.inheritMultifileParts, trueOrNull(LanguageSettingsDirectives.INHERIT_MULTIFILE_PARTS in directives)),
             analysisFlag(JvmAnalysisFlags.sanitizeParentheses, trueOrNull(LanguageSettingsDirectives.SANITIZE_PARENTHESES in directives)),
             analysisFlag(JvmAnalysisFlags.enableJvmPreview, trueOrNull(LanguageSettingsDirectives.ENABLE_JVM_PREVIEW in directives)),
@@ -144,10 +148,6 @@ class LanguageVersionSettingsBuilder {
             } else {
                 LanguageFeature.State.ENABLED
             }
-        }
-
-        if (LanguageSettingsDirectives.USE_INLINE_SCOPES_NUMBERS in directives) {
-            specificFeatures[LanguageFeature.JvmInlineScopesNumbers] = LanguageFeature.State.ENABLED
         }
 
         if (LanguageSettingsDirectives.PROGRESSIVE_MODE in directives) {

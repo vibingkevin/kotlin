@@ -1,9 +1,9 @@
 KaValueParameterSymbol:
-  anchorPsi: KtParameter
   annotations: []
   callableId: null
   contextParameters: []
   contextReceivers: []
+  generatedPrimaryConstructorProperty: null
   hasDeclaredDefaultValue: false
   hasDefaultValue: false
   isActual: false
@@ -21,15 +21,11 @@ KaValueParameterSymbol:
   modality: FINAL
   name: <destruct>
   origin: SOURCE
-  primaryConstructorProperty: null
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: X
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(destructuringDeclarationParameterInLambda.kt)
   getContainingJvmClassName: null

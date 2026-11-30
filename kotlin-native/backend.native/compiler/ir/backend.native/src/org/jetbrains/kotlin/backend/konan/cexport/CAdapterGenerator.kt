@@ -9,13 +9,18 @@ import org.jetbrains.kotlin.backend.common.pop
 import org.jetbrains.kotlin.backend.common.push
 import org.jetbrains.kotlin.backend.konan.*
 import org.jetbrains.kotlin.backend.konan.descriptors.getPackageFragments
+import org.jetbrains.kotlin.backend.konan.ir.konanLibrary
+import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.descriptors.*
 import org.jetbrains.kotlin.descriptors.annotations.AnnotationDescriptor
 import org.jetbrains.kotlin.descriptors.konan.allParameters
 import org.jetbrains.kotlin.K1Deprecation
-import org.jetbrains.kotlin.backend.konan.descriptors.isDeserializedAndHasCompanionExtensionReceiver
 import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
+import org.jetbrains.kotlin.ir.declarations.IrDeclaration
+import org.jetbrains.kotlin.ir.declarations.IrExternalPackageFragment
+import org.jetbrains.kotlin.ir.util.getPackageFragment
 import org.jetbrains.kotlin.ir.util.referenceFunction
+import org.jetbrains.kotlin.library.uniqueName
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.isChildOf
@@ -51,19 +56,16 @@ private enum class Direction {
     C_TO_KOTLIN
 }
 
-@OptIn(K1Deprecation::class)
 private fun isExportedFunction(descriptor: FunctionDescriptor): Boolean {
     if (!descriptor.isEffectivelyPublicApi || !descriptor.kind.isReal || descriptor.isExpect)
         return false
     if (descriptor.isSuspend)
         return false
+    if (descriptor.isHiddenFromC())
+        return false
     if (descriptor.contextReceiverParameters.any())
         return false
-    if (descriptor.typeParameters.any())
-        return false
-    if (descriptor.isDeserializedAndHasCompanionExtensionReceiver)
-        return false
-    return true
+    return !descriptor.typeParameters.any()
 }
 
 private fun isExportedClass(descriptor: ClassDescriptor): Boolean {
@@ -77,9 +79,17 @@ private fun isExportedClass(descriptor: ClassDescriptor): Boolean {
     if (!descriptor.declaredTypeParameters.isEmpty()) return false
     // Do not export inline classes for now. TODO: add proper support.
     if (descriptor.isInlined()) return false
+    if (descriptor.isHiddenFromC()) return false
 
     return true
 }
+
+/**
+ * Same notion as [org.jetbrains.kotlin.backend.konan.LlvmModuleSpecificationBase.containsDeclaration]:
+ * declarations in [IrExternalPackageFragment] come from dependency klibs (Fir2Ir external IR).
+ */
+private fun IrDeclaration.isUnderExternalPackageFragment(): Boolean =
+        getPackageFragment() is IrExternalPackageFragment
 
 internal fun AnnotationDescriptor.properValue(key: String) =
         this.argumentValue(key)?.toString()?.removeSurrounding("\"")
@@ -253,10 +263,12 @@ internal class ExportedElement(
         val typeGetter = "extern \"C\" ${owner.prefix}_KType* ${cname}_type(void);"
         val instanceGetter = if (isSingletonObject) {
             val objectClassC = typeTranslator.translateType((declaration as ClassDescriptor).defaultType)
+            val ktstubAttr = if (owner.enableStackmap) " __attribute__((annotate(\"ktstub\")))" else ""
             """
             |
             |extern "C" KObjHeader* ${cname}_instance(KObjHeader**);
-            |static $objectClassC ${cname}_instance_impl(void) {
+            |static $objectClassC ${cname}_instance_impl(void)$ktstubAttr {
+            |  ScopedFastPathGuard fastPathGuard;
             |  Kotlin_initRuntimeIfNeeded();
             |  ScopedRunnableState stateGuard;
             |  KObjHolder result_holder;
@@ -272,10 +284,12 @@ internal class ExportedElement(
         assert(isEnumEntry)
         val enumClass = declaration.containingDeclaration as ClassDescriptor
         val enumClassC = typeTranslator.translateType(enumClass.defaultType)
+        val ktstubAttr = if (owner.enableStackmap) " __attribute__((annotate(\"ktstub\")))" else ""
 
         return """
               |extern "C" KObjHeader* $cname(KObjHeader**);
-              |static $enumClassC ${cname}_impl(void) {
+              |static $enumClassC ${cname}_impl(void)$ktstubAttr {
+              |  ScopedFastPathGuard fastPathGuard;
               |  Kotlin_initRuntimeIfNeeded();
               |  ScopedRunnableState stateGuard;
               |  KObjHolder result_holder;
@@ -320,9 +334,11 @@ internal class ExportedElement(
     private fun translateBody(cfunction: List<SignatureElement>): String {
         val visibility = if (isTopLevelFunction) "RUNTIME_EXPORT extern \"C\"" else "static"
         val builder = StringBuilder()
+        val ktstubAttr = if (owner.enableStackmap) " __attribute__((annotate(\"ktstub\")))" else ""
         builder.append("$visibility ${typeTranslator.translateType(cfunction[0])} ${cnameImpl}(${cfunction.drop(1).
-                mapIndexed { index, it -> "${typeTranslator.translateType(it)} arg${index}" }.joinToString(", ")}) {\n")
+                mapIndexed { index, it -> "${typeTranslator.translateType(it)} arg${index}" }.joinToString(", ")})$ktstubAttr {\n")
         // TODO: do we really need that in every function?
+        builder.append("  ScopedFastPathGuard fastPathGuard;\n")
         builder.append("  Kotlin_initRuntimeIfNeeded();\n")
         builder.append("  ScopedRunnableState stateGuard;\n")
         builder.append("  FrameOverlay* frame = getCurrentFrame();")
@@ -397,11 +413,15 @@ internal class ExportedElement(
  */
 internal class CAdapterGenerator(
         private val context: LinkKlibsContext,
+        private val configuration: CompilerConfiguration,
         private val typeTranslator: CAdapterTypeTranslator,
 ) : DeclarationDescriptorVisitor<Boolean, Void?> {
     private val scopes = mutableListOf<ExportedElementScope>()
     internal val prefix = typeTranslator.prefix
     private val paramNamesRecorded = mutableMapOf<String, Int>()
+    internal val enableStackmap: Boolean = context.config.enableStackmap
+    private val entryPoints = context.config.cEntryPoints
+    private val entryPointsFilteringEnabled = context.config.cEntryPointsFilteringEnabled
 
     internal val symbolTable get() = context.symbolTable!!
 
@@ -429,20 +449,51 @@ internal class CAdapterGenerator(
         descriptor.accept(this, null)
     }
 
+    /**
+     * Skip C export only when IR parent chain reaches [IrExternalPackageFragment].
+     *
+     * `referenceFunction` may fail to produce a bound symbol for declarations of the module
+     * currently being compiled: their IR is not (yet) registered in the symbol table, unlike
+     * declarations deserialized from dependency klibs, which resolve to an external IR.
+     * In that case the declaration belongs to the current module and must be exported.
+     *
+     * Do not fall back to inspecting the extension receiver's type here: its IR is unresolvable
+     * for the very same reason, and the receiver's declaring module has no bearing on whether the
+     * *function* itself comes from a dependency. Doing so wrongly dropped every top-level
+     * extension function of the current module from the exported C API.
+     */
+    @OptIn(ObsoleteDescriptorBasedAPI::class)
+    private fun shouldExportInCAdapter(descriptor: FunctionDescriptor): Boolean {
+        val irFunction = runCatching {
+            symbolTable.referenceFunction(descriptor).owner
+        }.getOrNull()
+        if (irFunction == null) {
+            // Declaration of the current compilation module: its IR symbol is not bound yet.
+            return true
+        }
+        return !irFunction.isUnderExternalPackageFragment()
+    }
+
     override fun visitConstructorDescriptor(descriptor: ConstructorDescriptor, ignored: Void?): Boolean {
         if (!isExportedFunction(descriptor)) return true
+        if (!shouldExportInCAdapter(descriptor)) return true
+        if (entryPointsFilteringEnabled) return true
         ExportedElement(ElementKind.FUNCTION, scopes.last(), descriptor, this, typeTranslator)
         return true
     }
 
     override fun visitFunctionDescriptor(descriptor: FunctionDescriptor, ignored: Void?): Boolean {
         if (!isExportedFunction(descriptor)) return true
+        if (!shouldExportInCAdapter(descriptor)) return true
+        if (!shouldIncludeModule(descriptor.module)) return true
+        if (!entryPoints.shouldBeExposed(descriptor)) return true
         ExportedElement(ElementKind.FUNCTION, scopes.last(), descriptor, this, typeTranslator)
         return true
     }
 
     override fun visitClassDescriptor(descriptor: ClassDescriptor, ignored: Void?): Boolean {
         if (!isExportedClass(descriptor)) return true
+        if (!shouldIncludeModule(descriptor.module)) return true
         // TODO: fix me!
         val shortName = descriptor.fqNameSafe.shortName()
         if (shortName.isSpecial || shortName.asString().contains("<anonymous>"))
@@ -450,13 +501,21 @@ internal class CAdapterGenerator(
         val classScope = ExportedElementScope(ScopeKind.CLASS, shortName.asString())
         scopes.last().scopes += classScope
         scopes.push(classScope)
-        // Add type getter.
-        ExportedElement(ElementKind.TYPE, scopes.last(), descriptor, this, typeTranslator)
+        // A whitelist contains callables only, so don't export a class type getter when filtering.
+        if (!entryPointsFilteringEnabled) {
+            ExportedElement(ElementKind.TYPE, scopes.last(), descriptor, this, typeTranslator)
+        }
         visitChildren(descriptor.getConstructors())
         visitChildren(DescriptorUtils.getAllDescriptors(descriptor.getDefaultType().memberScope))
         scopes.pop()
+        if (entryPointsFilteringEnabled && !classScope.containsExportedCallable()) {
+            scopes.last().scopes.remove(classScope)
+        }
         return true
     }
+
+    private fun ExportedElementScope.containsExportedCallable(): Boolean =
+        elements.any { it.kind == ElementKind.FUNCTION } || scopes.any { it.containsExportedCallable() }
 
     override fun visitPropertyDescriptor(descriptor: PropertyDescriptor, ignored: Void?): Boolean {
         if (descriptor.isExpect) return true
@@ -467,12 +526,16 @@ internal class CAdapterGenerator(
 
     override fun visitPropertyGetterDescriptor(descriptor: PropertyGetterDescriptor, ignored: Void?): Boolean {
         if (!isExportedFunction(descriptor)) return true
+        if (!shouldExportInCAdapter(descriptor)) return true
+        if (!entryPoints.shouldBeExposed(descriptor.correspondingProperty)) return true
         ExportedElement(ElementKind.FUNCTION, scopes.last(), descriptor, this, typeTranslator)
         return true
     }
 
     override fun visitPropertySetterDescriptor(descriptor: PropertySetterDescriptor, ignored: Void?): Boolean {
         if (!isExportedFunction(descriptor)) return true
+        if (!shouldExportInCAdapter(descriptor)) return true
+        if (!entryPoints.shouldBeExposed(descriptor.correspondingProperty)) return true
         ExportedElement(ElementKind.FUNCTION, scopes.last(), descriptor, this, typeTranslator)
         return true
     }
@@ -523,6 +586,11 @@ internal class CAdapterGenerator(
     override fun visitTypeAliasDescriptor(descriptor: TypeAliasDescriptor, ignored: Void?) = true
 
     override fun visitPackageFragmentDescriptor(descriptor: PackageFragmentDescriptor, ignored: Void?): Boolean {
+        // Skip if module is filtered out
+        if (!shouldIncludeModule(descriptor.module)) {
+            return true
+        }
+
         val fqName = descriptor.fqName
         val packageScope = getPackageScope(fqName)
         scopes.push(packageScope)
@@ -531,8 +599,11 @@ internal class CAdapterGenerator(
         for (currentPackageFragment in currentPackageFragments) {
             if (!seenPackageFragments.contains(currentPackageFragment) &&
                     currentPackageFragment.fqName.isChildOf(descriptor.fqName)) {
-                visitChildren(currentPackageFragment)
-                seenPackageFragments += currentPackageFragment
+                // Double check module filtering before visiting
+                if (shouldIncludeModule(currentPackageFragment.module)) {
+                    visitChildren(currentPackageFragment)
+                    seenPackageFragments += currentPackageFragment
+                }
             }
         }
         scopes.pop()
@@ -549,12 +620,55 @@ internal class CAdapterGenerator(
 
     private val moduleDescriptors = mutableSetOf<ModuleDescriptor>()
 
+    /**
+     * Logic is consistent with other filtering implementations in the codebase.
+     */
+    private fun shouldIncludeModule(module: ModuleDescriptor): Boolean {
+        // If no filtering configured, include all modules
+        if (context.config.moduleIncludeOnly.isEmpty()) {
+            println("[CAdapterGenerator] No module filtering configured, including all modules")
+            return true
+        }
+
+        val library = module.konanLibrary
+        val libraryName = library?.uniqueName
+
+        // For modules without a library (e.g., main module)
+        if (libraryName == null) {
+            // Exclude main module if moduleIncludeOnly is set (only include specified libraries)
+            val include = context.config.moduleIncludeOnly.isEmpty()
+            println("[CAdapterGenerator] Module without library (main module): include=$include, moduleIncludeOnly=${context.config.moduleIncludeOnly}")
+            return include
+        }
+
+        // only include modules in that list
+        if (context.config.moduleIncludeOnly.isNotEmpty()) {
+            val include = context.config.isIncludedLibrary(libraryName)
+            println("[CAdapterGenerator] Checking module '$libraryName' against moduleIncludeOnly=${context.config.moduleIncludeOnly}: include=$include")
+            return include
+        }
+
+        return true
+    }
+
     fun buildExports(moduleDescriptor: ModuleDescriptor): CAdapterExportedElements {
         scopes.push(ExportedElementScope(ScopeKind.TOP, "kotlin"))
         moduleDescriptors += moduleDescriptor
         moduleDescriptors += moduleDescriptor.getExportedDependencies(context.config)
 
-        currentPackageFragments = moduleDescriptors.flatMap { it.getPackageFragments() }.toSet().sortedWith(
+        // Filter modules based on moduleIncludeOnly configuration
+        val filteredModules = if (context.config.moduleIncludeOnly.isEmpty()) {
+            println("[CAdapterGenerator] No module filtering, including all ${moduleDescriptors.size} modules")
+            moduleDescriptors
+        } else {
+            moduleDescriptors.filter { module ->
+                val include = shouldIncludeModule(module)
+                println("[CAdapterGenerator] Module '${module.name}': include=$include")
+                include
+            }
+        }
+
+        currentPackageFragments = filteredModules.flatMap { it.getPackageFragments() }.toSet().sortedWith(
                 Comparator { o1, o2 ->
                     o1.fqName.toString().compareTo(o2.fqName.toString())
                 })

@@ -23,7 +23,7 @@ import org.jetbrains.kotlin.fir.expressions.impl.FirElseIfTrueCondition
 @FirBuilderDsl
 class FirElseIfTrueConditionBuilder : FirAnnotationContainerBuilder {
     var source: KtSourceElement? = null
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
 
     @OptIn(FirImplementationDetail::class)
     override fun build(): FirExpression {

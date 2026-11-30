@@ -1,5 +1,4 @@
 KaDestructuringDeclarationSymbol:
-  anchorPsi: KtDestructuringDeclaration
   annotations: [
     AAA(value = "y")
       psi: KtAnnotationEntry
@@ -14,8 +13,6 @@ KaDestructuringDeclarationSymbol:
   location: LOCAL
   modality: FINAL
   origin: SOURCE
-  psi: KtDestructuringDeclaration
-  realPsi: KtDestructuringDeclaration
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(destructuringDeclaration.kt)
   getContainingModule: KaSourceModule "Sources of main"

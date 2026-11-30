@@ -424,7 +424,7 @@ abstract class AbstractFirStatusResolveTransformer(
             namedFunction,
             containingClass,
             isLocal = false,
-            overriddenFunctions,
+            overriddenFunctions.map { it.status as FirResolvedDeclarationStatus },
         )
 
         namedFunction.transformStatus(this, resolvedStatus)

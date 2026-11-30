@@ -1,3 +1,0 @@
-STEP 1:
-    arguments: -Xcompanion-blocks-and-extensions
-    dependencies: stdlib, lib1, lib2

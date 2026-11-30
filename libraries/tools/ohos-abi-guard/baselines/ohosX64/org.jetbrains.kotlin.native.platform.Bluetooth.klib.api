@@ -1,0 +1,28 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Bluetooth>
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_INVALID_PARAM // platform.ConnectivityKit.Bluetooth/BLUETOOTH_INVALID_PARAM|{}BLUETOOTH_INVALID_PARAM[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_INVALID_PARAM>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_INVALID_PARAM.<get-BLUETOOTH_INVALID_PARAM>|<get-BLUETOOTH_INVALID_PARAM>(){}[100]
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_ON // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_ON|{}BLUETOOTH_STATE_BLE_ON[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_STATE_BLE_ON>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_ON.<get-BLUETOOTH_STATE_BLE_ON>|<get-BLUETOOTH_STATE_BLE_ON>(){}[100]
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_TURNING_OFF // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_TURNING_OFF|{}BLUETOOTH_STATE_BLE_TURNING_OFF[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_STATE_BLE_TURNING_OFF>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_TURNING_OFF.<get-BLUETOOTH_STATE_BLE_TURNING_OFF>|<get-BLUETOOTH_STATE_BLE_TURNING_OFF>(){}[100]
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_TURNING_ON // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_TURNING_ON|{}BLUETOOTH_STATE_BLE_TURNING_ON[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_STATE_BLE_TURNING_ON>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_BLE_TURNING_ON.<get-BLUETOOTH_STATE_BLE_TURNING_ON>|<get-BLUETOOTH_STATE_BLE_TURNING_ON>(){}[100]
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_OFF // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_OFF|{}BLUETOOTH_STATE_OFF[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_STATE_OFF>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_OFF.<get-BLUETOOTH_STATE_OFF>|<get-BLUETOOTH_STATE_OFF>(){}[100]
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_ON // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_ON|{}BLUETOOTH_STATE_ON[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_STATE_ON>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_ON.<get-BLUETOOTH_STATE_ON>|<get-BLUETOOTH_STATE_ON>(){}[100]
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_TURNING_OFF // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_TURNING_OFF|{}BLUETOOTH_STATE_TURNING_OFF[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_STATE_TURNING_OFF>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_TURNING_OFF.<get-BLUETOOTH_STATE_TURNING_OFF>|<get-BLUETOOTH_STATE_TURNING_OFF>(){}[100]
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_TURNING_ON // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_TURNING_ON|{}BLUETOOTH_STATE_TURNING_ON[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_STATE_TURNING_ON>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_STATE_TURNING_ON.<get-BLUETOOTH_STATE_TURNING_ON>|<get-BLUETOOTH_STATE_TURNING_ON>(){}[100]
+final const val platform.ConnectivityKit.Bluetooth/BLUETOOTH_SUCCESS // platform.ConnectivityKit.Bluetooth/BLUETOOTH_SUCCESS|{}BLUETOOTH_SUCCESS[100]
+    final fun platform.ConnectivityKit.Bluetooth/<get-BLUETOOTH_SUCCESS>(): kotlin/UInt // platform.ConnectivityKit.Bluetooth/BLUETOOTH_SUCCESS.<get-BLUETOOTH_SUCCESS>|<get-BLUETOOTH_SUCCESS>(){}[100]
+
+final fun platform.ConnectivityKit.Bluetooth/OH_Bluetooth_GetBluetoothSwitchState(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.ConnectivityKit.Bluetooth/OH_Bluetooth_GetBluetoothSwitchState|OH_Bluetooth_GetBluetoothSwitchState(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]

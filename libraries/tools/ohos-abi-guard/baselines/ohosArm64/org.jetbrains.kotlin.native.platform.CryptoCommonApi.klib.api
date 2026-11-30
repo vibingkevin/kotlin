@@ -1,0 +1,41 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.CryptoCommonApi>
+final class platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob : kotlinx.cinterop/CStructVar { // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var data // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var len // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob.len|{}len[100]
+        final fun <get-len>(): kotlin/ULong // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob.len.<get-len>|<get-len>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-len>(kotlin/ULong) // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob.len.<set-len>|<set-len>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_DECRYPT_MODE // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_DECRYPT_MODE|{}CRYPTO_DECRYPT_MODE[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_DECRYPT_MODE>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_DECRYPT_MODE.<get-CRYPTO_DECRYPT_MODE>|<get-CRYPTO_DECRYPT_MODE>(){}[100]
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_ENCRYPT_MODE // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_ENCRYPT_MODE|{}CRYPTO_ENCRYPT_MODE[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_ENCRYPT_MODE>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_ENCRYPT_MODE.<get-CRYPTO_ENCRYPT_MODE>|<get-CRYPTO_ENCRYPT_MODE>(){}[100]
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_INVALID_CALL // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_INVALID_CALL|{}CRYPTO_INVALID_CALL[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_INVALID_CALL>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_INVALID_CALL.<get-CRYPTO_INVALID_CALL>|<get-CRYPTO_INVALID_CALL>(){}[100]
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_INVALID_PARAMS // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_INVALID_PARAMS|{}CRYPTO_INVALID_PARAMS[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_INVALID_PARAMS>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_INVALID_PARAMS.<get-CRYPTO_INVALID_PARAMS>|<get-CRYPTO_INVALID_PARAMS>(){}[100]
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_MEMORY_ERROR // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_MEMORY_ERROR|{}CRYPTO_MEMORY_ERROR[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_MEMORY_ERROR>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_MEMORY_ERROR.<get-CRYPTO_MEMORY_ERROR>|<get-CRYPTO_MEMORY_ERROR>(){}[100]
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_NOT_SUPPORTED // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_NOT_SUPPORTED|{}CRYPTO_NOT_SUPPORTED[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_NOT_SUPPORTED>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_NOT_SUPPORTED.<get-CRYPTO_NOT_SUPPORTED>|<get-CRYPTO_NOT_SUPPORTED>(){}[100]
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_OPERTION_ERROR // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_OPERTION_ERROR|{}CRYPTO_OPERTION_ERROR[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_OPERTION_ERROR>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_OPERTION_ERROR.<get-CRYPTO_OPERTION_ERROR>|<get-CRYPTO_OPERTION_ERROR>(){}[100]
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_PARAMETER_CHECK_FAILED // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_PARAMETER_CHECK_FAILED|{}CRYPTO_PARAMETER_CHECK_FAILED[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_PARAMETER_CHECK_FAILED>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_PARAMETER_CHECK_FAILED.<get-CRYPTO_PARAMETER_CHECK_FAILED>|<get-CRYPTO_PARAMETER_CHECK_FAILED>(){}[100]
+final const val platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_SUCCESS // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_SUCCESS|{}CRYPTO_SUCCESS[100]
+    final fun platform.CryptoArchitectureKit.CryptoCommonApi/<get-CRYPTO_SUCCESS>(): kotlin/UInt // platform.CryptoArchitectureKit.CryptoCommonApi/CRYPTO_SUCCESS.<get-CRYPTO_SUCCESS>|<get-CRYPTO_SUCCESS>(){}[100]
+
+final fun platform.CryptoArchitectureKit.CryptoCommonApi/OH_Crypto_FreeDataBlob(kotlinx.cinterop/CValuesRef<platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob>?) // platform.CryptoArchitectureKit.CryptoCommonApi/OH_Crypto_FreeDataBlob|OH_Crypto_FreeDataBlob(kotlinx.cinterop.CValuesRef<platform.CryptoArchitectureKit.CryptoCommonApi.Crypto_DataBlob>?){}[100]

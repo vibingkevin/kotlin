@@ -36,16 +36,13 @@ internal class KaFirErrorType(
     @Deprecated(
         "Use `isMarkedNullable`, `isNullable` or `hasFlexibleNullability` instead. See KDocs for the migration guide",
         replaceWith = ReplaceWith("this.isMarkedNullable"),
-        level = DeprecationLevel.HIDDEN,
+        level = DeprecationLevel.ERROR
     )
     @Suppress("DEPRECATION_ERROR")
     override val nullability: KaTypeNullability
         get() = withValidityAssertion {
-            when (coneType.nullable) {
-                true -> KaTypeNullability.NULLABLE
-                false -> KaTypeNullability.NON_NULLABLE
-                null -> KaTypeNullability.UNKNOWN
-            }
+            coneType.nullable?.let(KaTypeNullability::create)
+                ?: KaTypeNullability.UNKNOWN
         }
 
     @KaNonPublicApi

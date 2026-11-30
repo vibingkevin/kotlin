@@ -1,5 +1,5 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
-// IGNORE_BACKEND: JVM_IR
+// LANGUAGE: +CompanionBlocksAndExtensions
+// IGNORE_BACKEND: JVM_IR, NATIVE
 
 var initOrder = ""
 

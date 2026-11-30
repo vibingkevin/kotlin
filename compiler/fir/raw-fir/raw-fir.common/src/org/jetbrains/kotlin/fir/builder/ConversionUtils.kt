@@ -34,6 +34,7 @@ import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.types.*
 import org.jetbrains.kotlin.fir.types.builder.buildResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.builder.buildTypeProjectionWithVariance
+import org.jetbrains.kotlin.fir.types.impl.ConeTypeParameterTypeImpl
 import org.jetbrains.kotlin.fir.types.impl.FirImplicitTypeRefImplWithoutSource
 import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.name.Name
@@ -422,7 +423,7 @@ fun <T> FirPropertyBuilder.generateAccessorsByDelegate(
                 source = propertyReferenceSource
                 variance = Variance.INVARIANT
                 typeRef = buildResolvedTypeRef {
-                    coneType = ConeTypeParameterType(it.symbol.toLookupTag(), false)
+                    coneType = ConeTypeParameterTypeImpl(it.symbol.toLookupTag(), false)
                     source = propertyReferenceSource
                 }
             }

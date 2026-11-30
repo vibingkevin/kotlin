@@ -98,11 +98,8 @@ class KlibLayoutReaderTest {
 
         TestMandatoryComponentLayout(klibDir).baseDir.deleteRecursively()
 
-        val mandatoryComponent = klibDir.toTestLib().mandatoryComponent
-        assertThrows<IOException> { mandatoryComponent.intValue }
-
-        val compressedMandatoryComponent = klibDir.compress().toTestLib().mandatoryComponent
-        assertThrows<IOException> { compressedMandatoryComponent.intValue }
+        with(klibDir.toTestLib().mandatoryComponent) { assertThrows<IOException> { intValue } }
+        with(klibDir.compress().toTestLib().mandatoryComponent) { assertThrows<IOException> { intValue } }
     }
 
     @Test

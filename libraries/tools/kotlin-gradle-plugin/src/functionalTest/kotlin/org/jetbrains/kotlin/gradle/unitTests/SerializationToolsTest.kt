@@ -3,6 +3,8 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
+@file:Suppress("FunctionName")
+
 package org.jetbrains.kotlin.gradle.unitTests
 
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.SerializationTools
@@ -28,7 +30,7 @@ class SerializationToolsTest {
 
     @Test
     fun `test hierarchy SwiftModule deserialization`() {
-        val modules = SerializationTools.readFromJson(
+        val modules = SerializationTools.readFromJson<GradleSwiftExportModules>(
             testJson("hierarchyJson").readText()
         )
         val hierarchyModules = GradleSwiftExportModules(hierarchyModules(), 1721919536167)
@@ -54,7 +56,7 @@ class SerializationToolsTest {
 
     @Test
     fun `test nested SwiftModule deserialization`() {
-        val modules = SerializationTools.readFromJson(
+        val modules = SerializationTools.readFromJson<GradleSwiftExportModules>(
             testJson("nestedJson").readText()
         )
         val nestedModules = GradleSwiftExportModules(nestedModules(), 1721919536167)

@@ -6,11 +6,9 @@
 package org.jetbrains.kotlin.codegen.state
 
 import com.intellij.openapi.project.Project
-import org.jetbrains.kotlin.backend.jvm.extensions.ClassGeneratorAdapter
-import org.jetbrains.kotlin.backend.jvm.extensions.ClassGeneratorExtension
-import org.jetbrains.kotlin.backend.jvm.extensions.DelegatingClassBuilderAdapter
 import org.jetbrains.kotlin.codegen.*
 import org.jetbrains.kotlin.codegen.extensions.ClassFileFactoryFinalizerExtension
+import org.jetbrains.kotlin.codegen.extensions.ClassGeneratorExtensionAdapter
 import org.jetbrains.kotlin.codegen.inline.GlobalInlineContext
 import org.jetbrains.kotlin.codegen.inline.InlineCache
 import org.jetbrains.kotlin.codegen.optimization.OptimizationClassBuilderFactory
@@ -18,18 +16,21 @@ import org.jetbrains.kotlin.compiler.plugin.getCompilerExtensions
 import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.config.incrementalCompilationComponents
 import org.jetbrains.kotlin.config.moduleName
+import org.jetbrains.kotlin.descriptors.ClassDescriptor
 import org.jetbrains.kotlin.descriptors.DeclarationDescriptor
 import org.jetbrains.kotlin.descriptors.ModuleDescriptor
+import org.jetbrains.kotlin.descriptors.VariableDescriptorWithAccessors
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.impl.DiagnosticsCollectorImpl
-import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrDeclaration
 import org.jetbrains.kotlin.load.kotlin.incremental.components.IncrementalCache
 import org.jetbrains.kotlin.modules.TargetId
 import org.jetbrains.kotlin.psi.KtClassOrObject
 import org.jetbrains.kotlin.psi.KtFile
+import org.jetbrains.kotlin.resolve.jvm.diagnostics.JvmDeclarationOrigin
 import org.jetbrains.kotlin.types.KotlinType
 import org.jetbrains.org.objectweb.asm.Type
+import java.lang.reflect.InvocationTargetException
 
 class GenerationState(
     val project: Project,
@@ -39,7 +40,8 @@ class GenerationState(
     val generateDeclaredClassFilter: GenerateClassFilter? = null,
     val targetId: TargetId? = null,
     moduleName: String? = configuration.moduleName,
-    val jvmBackendClassResolver: JvmBackendClassResolver,
+    val jvmBackendClassResolver: JvmBackendClassResolver = JvmBackendClassResolverForModuleWithDependencies(module),
+    val ignoreErrors: Boolean = false,
     diagnosticReporter: DiagnosticReporter? = null,
     compiledCodeProvider: CompiledCodeProvider = CompiledCodeProvider.Empty
 ) {
@@ -64,8 +66,10 @@ class GenerationState(
         components.getIncrementalCache(targetId)
     }
 
-    val moduleName: String = moduleName ?: ModuleNameUtil.getModuleName(module)
+    val moduleName: String = moduleName ?: JvmCodegenUtil.getModuleName(module)
     val classBuilderMode: ClassBuilderMode = builderFactory.classBuilderMode
+
+    val localDelegatedProperties: MutableMap<Type, List<VariableDescriptorWithAccessors>> = mutableMapOf()
 
     val globalInlineContext: GlobalInlineContext = GlobalInlineContext()
     val factory: ClassFileFactory = ClassFileFactory(
@@ -74,27 +78,33 @@ class GenerationState(
             if (classBuilderMode.generateBodies) OptimizationClassBuilderFactory(builderFactory, this) else builderFactory,
             this
         ).let {
-            configuration.getCompilerExtensions(ClassGeneratorExtension)
-                .fold(it) { classBuilderFactory: ClassBuilderFactory, extension ->
-                    object : DelegatingClassBuilderFactory(classBuilderFactory) {
-                        override fun newClassBuilder(origin: IrClass?): DelegatingClassBuilder {
-                            val classBuilder = classBuilderFactory.newClassBuilder(origin)
-                            return DelegatingClassBuilderAdapter(
-                                extension.generateClass(ClassGeneratorAdapter(classBuilder), origin),
-                                classBuilder
-                            )
-                        }
-                    }
-                }
+            loadClassBuilderInterceptors().fold(it) { classBuilderFactory: ClassBuilderFactory, extension ->
+                extension.interceptClassBuilderFactory(classBuilderFactory)
+            }
         },
         configuration.getCompilerExtensions(ClassFileFactoryFinalizerExtension),
     )
 
-    lateinit var mapInlineClass: (IrClass) -> Type
+    lateinit var mapInlineClass: (ClassDescriptor) -> Type
 
-    lateinit var reportDuplicateClassNameError: (IrClass, String, IrClass) -> Unit
+    lateinit var reportDuplicateClassNameError: (JvmDeclarationOrigin, String, JvmDeclarationOrigin) -> Unit
 
     lateinit var isDeclarationGeneratedForCompilerPlugin: (IrDeclaration) -> Boolean
 
     val newFragmentCaptureParameters: MutableList<Triple<String, KotlinType, DeclarationDescriptor>> = mutableListOf()
+
+    @Suppress("UNCHECKED_CAST")
+    private fun loadClassBuilderInterceptors(): List<ClassGeneratorExtensionAdapter> {
+        val adapted = try {
+            // Using Class.forName here because we're in the old JVM backend, and we need to load extensions declared in the JVM IR backend.
+            Class.forName("org.jetbrains.kotlin.backend.jvm.extensions.ClassBuilderExtensionAdapter")
+                .getDeclaredMethod("getExtensions", CompilerConfiguration::class.java)
+                .invoke(null, configuration) as List<ClassGeneratorExtensionAdapter>
+        } catch (e: InvocationTargetException) {
+            // Unwrap and rethrow any exception that happens. It's important e.g. in case of ProcessCanceledException.
+            throw e.targetException
+        }
+
+        return adapted
+    }
 }

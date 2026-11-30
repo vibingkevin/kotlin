@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -13,17 +13,11 @@ import com.intellij.psi.util.TypeConversionUtil
 import com.intellij.util.IncorrectOperationException
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.base.KaConstantValue
-import org.jetbrains.kotlin.analysis.api.components.asPsiType
-import org.jetbrains.kotlin.analysis.api.javaInterop.isPrimitiveBacked
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule
-import org.jetbrains.kotlin.analysis.api.scopes.combinedDeclaredMemberScope
-import org.jetbrains.kotlin.analysis.api.scopes.memberScope
-import org.jetbrains.kotlin.analysis.api.scopes.staticDeclaredMemberScope
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
-import org.jetbrains.kotlin.analysis.api.symbols.pointers.restoreSymbol
 import org.jetbrains.kotlin.analysis.api.types.*
-import org.jetbrains.kotlin.asJava.KotlinAsJavaSupport
+import org.jetbrains.kotlin.asJava.KotlinAsJavaSupportBase
 import org.jetbrains.kotlin.asJava.elements.KtLightElement
 import org.jetbrains.kotlin.asJava.elements.KtLightMember
 import org.jetbrains.kotlin.asJava.elements.psiType
@@ -39,12 +33,10 @@ import java.util.*
 internal fun <L : Any> L.invalidAccess(): Nothing =
     error("Cls delegate shouldn't be accessed for symbol light classes! Qualified name: ${javaClass.name}")
 
-context(_: KaSession)
-internal fun getContainingSymbolsWithSelf(symbol: KaDeclarationSymbol): Sequence<KaDeclarationSymbol> =
+internal fun KaSession.getContainingSymbolsWithSelf(symbol: KaDeclarationSymbol): Sequence<KaDeclarationSymbol> =
     generateSequence(symbol) { it.containingDeclaration }
 
-context(session: KaSession)
-internal fun mapType(
+internal fun KaSession.mapType(
     type: KaType,
     psiContext: PsiElement,
     mode: KaTypeMappingMode,
@@ -66,8 +58,7 @@ internal fun KaDeclarationSymbol.computeSimpleModality(): String? = when (modali
     KaSymbolModality.OPEN -> null
 }
 
-context(session: KaSession)
-internal fun enumClassModality(symbol: KaClassSymbol): String? {
+internal fun KaSession.enumClassModality(symbol: KaClassSymbol): String? {
     if (symbol.memberScope.callables.any { it.modality == KaSymbolModality.ABSTRACT }) {
         return PsiModifier.ABSTRACT
     }
@@ -79,8 +70,7 @@ internal fun enumClassModality(symbol: KaClassSymbol): String? {
     return null
 }
 
-context(session: KaSession)
-private fun requiresSubClass(symbol: KaEnumEntrySymbol): Boolean {
+private fun KaSession.requiresSubClass(symbol: KaEnumEntrySymbol): Boolean {
     val initializer = symbol.initializer ?: return false
     return initializer.combinedDeclaredMemberScope.declarations.any { it !is KaConstructorSymbol }
 }
@@ -141,8 +131,7 @@ internal enum class NullabilityAnnotation {
     }
 }
 
-context(session: KaSession)
-internal fun getRequiredNullabilityAnnotation(type: KaType): NullabilityAnnotation {
+internal fun KaSession.getRequiredNullabilityAnnotation(type: KaType): NullabilityAnnotation {
     if (type is KaClassErrorType) return NullabilityAnnotation.NON_NULLABLE
     val ktType = type.fullyExpandedType
 
@@ -150,7 +139,7 @@ internal fun getRequiredNullabilityAnnotation(type: KaType): NullabilityAnnotati
         ktType.isMarkedNullable -> return NullabilityAnnotation.NULLABLE
         ktType.hasFlexibleNullability -> return NullabilityAnnotation.NOT_REQUIRED
         else -> {
-            if (ktType.classId == KaStandardTypeClassIds.UNIT) return NullabilityAnnotation.NON_NULLABLE
+            if (ktType.isUnitType) return NullabilityAnnotation.NON_NULLABLE
 
             if (ktType.isPrimitiveBacked) return NullabilityAnnotation.NOT_REQUIRED
 
@@ -202,7 +191,7 @@ internal fun AnnotationValue.toAnnotationMemberValue(parent: PsiElement): PsiAnn
 
     is AnnotationValue.Annotation -> {
         SymbolLightSimpleAnnotation(
-            fqName = classId.asFqNameString(),
+            fqName = classId?.asFqNameString(),
             parent = parent,
             arguments = normalizedArguments(),
             kotlinOrigin = sourcePsi,
@@ -295,8 +284,7 @@ internal inline fun <T> Project.withElementFactorySafe(crossinline action: PsiEl
 
 internal fun BitSet.copy(): BitSet = clone() as BitSet
 
-context(session: KaSession)
-internal fun <T : KaSymbol> restoreSymbolOrThrowIfDisposed(pointer: KaSymbolPointer<T>): T =
+internal fun <T : KaSymbol> KaSession.restoreSymbolOrThrowIfDisposed(pointer: KaSymbolPointer<T>): T =
     pointer.restoreSymbol()
         ?: errorWithAttachment("${pointer::class} pointer already disposed") {
             withEntry("pointer", pointer) { it.toString() }
@@ -320,8 +308,8 @@ internal inline fun <T : KaSymbol> compareSymbolPointers(
 
 internal inline fun <T : KaSymbol, R> KaSymbolPointer<T>.withSymbol(
     ktModule: KaModule,
-    crossinline action: context(KaSession) (T) -> R,
-): R = analyzeForLightClasses(ktModule) { action(restoreSymbolOrThrowIfDisposed(this@withSymbol)) }
+    crossinline action: KaSession.(T) -> R,
+): R = analyzeForLightClasses(ktModule) { action(this, restoreSymbolOrThrowIfDisposed(this@withSymbol)) }
 
 internal val KaPropertySymbol.isConstOrJvmField: Boolean get() = isConst || isJvmField
 internal val KaPropertySymbol.isJvmField: Boolean get() = backingFieldSymbol?.hasJvmFieldAnnotation() == true
@@ -343,7 +331,7 @@ internal inline fun <R : PsiElement, T> R.cachedValue(
     } else {
         CachedValueProvider.Result.createSingleDependency(
             value,
-            KotlinAsJavaSupport.getInstance(project).sourceModificationTracker(),
+            KotlinAsJavaSupportBase.getInstance(project).outOfBlockModificationTracker(this),
         )
     }
 }

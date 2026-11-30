@@ -20,18 +20,14 @@ interface KlibLibraryProvider {
     fun getLibraryPaths(): List<String>
 
     /**
-     * Called for each library after it has been successfully loaded, including those libraries which have been
-     * suggested by other providers.
-     *
-     * @param wasLoadedByTheCurrentProvider If [klib] was loaded because 1) it was suggested by this provider via [getLibraryPaths]
-     *   and 2) the current library provider is the first provider that caused [klib] to be loaded.
+     * Called for each library after it has been successfully loaded.
      */
-    fun postProcessLoadedLibrary(klib: Klib, wasLoadedByTheCurrentProvider: Boolean)
+    fun postProcessLoadedLibrary(klib: Klib)
 }
 
 class DefaultKlibLibraryProvider(libraryPaths: List<String>) : KlibLibraryProvider {
     private val libraryPaths = libraryPaths.toList()
 
     override fun getLibraryPaths() = libraryPaths
-    override fun postProcessLoadedLibrary(klib: Klib, wasLoadedByTheCurrentProvider: Boolean) {}
+    override fun postProcessLoadedLibrary(klib: Klib) = Unit
 }

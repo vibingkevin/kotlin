@@ -1,0 +1,250 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.AVRecorder>
+final class platform.MediaKit.AVRecorder/OH_AVRecorder_Config : kotlinx.cinterop/CStructVar { // platform.MediaKit.AVRecorder/OH_AVRecorder_Config|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val metadata // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.metadata|{}metadata[100]
+        final fun <get-metadata>(): platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.metadata.<get-metadata>|<get-metadata>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final val profile // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.profile|{}profile[100]
+        final fun <get-profile>(): platform.MediaKit.AVRecorder/OH_AVRecorder_Profile // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.profile.<get-profile>|<get-profile>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var audioSourceType // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.audioSourceType|{}audioSourceType[100]
+        final fun <get-audioSourceType>(): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.audioSourceType.<get-audioSourceType>|<get-audioSourceType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-audioSourceType>(kotlin/UInt) // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.audioSourceType.<set-audioSourceType>|<set-audioSourceType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var fileGenerationMode // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.fileGenerationMode|{}fileGenerationMode[100]
+        final fun <get-fileGenerationMode>(): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.fileGenerationMode.<get-fileGenerationMode>|<get-fileGenerationMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-fileGenerationMode>(kotlin/UInt) // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.fileGenerationMode.<set-fileGenerationMode>|<set-fileGenerationMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var maxDuration // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.maxDuration|{}maxDuration[100]
+        final fun <get-maxDuration>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.maxDuration.<get-maxDuration>|<get-maxDuration>(){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+        final fun <set-maxDuration>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.maxDuration.<set-maxDuration>|<set-maxDuration>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+    final var url // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.url|{}url[100]
+        final fun <get-url>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.url.<get-url>|<get-url>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-url>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.url.<set-url>|<set-url>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var videoSourceType // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.videoSourceType|{}videoSourceType[100]
+        final fun <get-videoSourceType>(): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.videoSourceType.<get-videoSourceType>|<get-videoSourceType>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-videoSourceType>(kotlin/UInt) // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.videoSourceType.<set-videoSourceType>|<set-videoSourceType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.MediaKit.AVRecorder/OH_AVRecorder_Config.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=120) */
+}
+
+final class platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo : kotlinx.cinterop/CStructVar { // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val bitRate // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.bitRate|{}bitRate[100]
+        final fun <get-bitRate>(): platform.MediaKit.AVRecorder/OH_AVRecorder_Range // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.bitRate.<get-bitRate>|<get-bitRate>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val channels // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.channels|{}channels[100]
+        final fun <get-channels>(): platform.MediaKit.AVRecorder/OH_AVRecorder_Range // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.channels.<get-channels>|<get-channels>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final val frameRate // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.frameRate|{}frameRate[100]
+        final fun <get-frameRate>(): platform.MediaKit.AVRecorder/OH_AVRecorder_Range // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.frameRate.<get-frameRate>|<get-frameRate>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final val height // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.height|{}height[100]
+        final fun <get-height>(): platform.MediaKit.AVRecorder/OH_AVRecorder_Range // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final val width // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.width|{}width[100]
+        final fun <get-width>(): platform.MediaKit.AVRecorder/OH_AVRecorder_Range // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final var mimeType // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.mimeType|{}mimeType[100]
+        final fun <get-mimeType>(): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.mimeType.<get-mimeType>|<get-mimeType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-mimeType>(kotlin/UInt) // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.mimeType.<set-mimeType>|<set-mimeType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var sampleRate // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.sampleRate|{}sampleRate[100]
+        final fun <get-sampleRate>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/IntVarOf<kotlin/Int>>? // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.sampleRate.<get-sampleRate>|<get-sampleRate>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-sampleRate>(kotlinx.cinterop/CPointer<kotlinx.cinterop/IntVarOf<kotlin/Int>>?) // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.sampleRate.<set-sampleRate>|<set-sampleRate>(kotlinx.cinterop.CPointer<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var sampleRateLen // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.sampleRateLen|{}sampleRateLen[100]
+        final fun <get-sampleRateLen>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.sampleRateLen.<get-sampleRateLen>|<get-sampleRateLen>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-sampleRateLen>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.sampleRateLen.<set-sampleRateLen>|<set-sampleRateLen>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var type // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.type|{}type[100]
+        final fun <get-type>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-type>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.type.<set-type>|<set-type>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=72) */
+}
+
+final class platform.MediaKit.AVRecorder/OH_AVRecorder_Location : kotlinx.cinterop/CStructVar { // platform.MediaKit.AVRecorder/OH_AVRecorder_Location|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.AVRecorder/OH_AVRecorder_Location.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var latitude // platform.MediaKit.AVRecorder/OH_AVRecorder_Location.latitude|{}latitude[100]
+        final fun <get-latitude>(): kotlin/Float // platform.MediaKit.AVRecorder/OH_AVRecorder_Location.latitude.<get-latitude>|<get-latitude>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-latitude>(kotlin/Float) // platform.MediaKit.AVRecorder/OH_AVRecorder_Location.latitude.<set-latitude>|<set-latitude>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var longitude // platform.MediaKit.AVRecorder/OH_AVRecorder_Location.longitude|{}longitude[100]
+        final fun <get-longitude>(): kotlin/Float // platform.MediaKit.AVRecorder/OH_AVRecorder_Location.longitude.<get-longitude>|<get-longitude>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-longitude>(kotlin/Float) // platform.MediaKit.AVRecorder/OH_AVRecorder_Location.longitude.<set-longitude>|<set-longitude>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.MediaKit.AVRecorder/OH_AVRecorder_Location.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata : kotlinx.cinterop/CStructVar { // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val customInfo // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.customInfo|{}customInfo[100]
+        final fun <get-customInfo>(): platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.customInfo.<get-customInfo>|<get-customInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final val location // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.location|{}location[100]
+        final fun <get-location>(): platform.MediaKit.AVRecorder/OH_AVRecorder_Location // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.location.<get-location>|<get-location>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final var genre // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.genre|{}genre[100]
+        final fun <get-genre>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.genre.<get-genre>|<get-genre>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-genre>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.genre.<set-genre>|<set-genre>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var videoOrientation // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.videoOrientation|{}videoOrientation[100]
+        final fun <get-videoOrientation>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.videoOrientation.<get-videoOrientation>|<get-videoOrientation>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-videoOrientation>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.videoOrientation.<set-videoOrientation>|<set-videoOrientation>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.MediaKit.AVRecorder/OH_AVRecorder_Metadata.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate : kotlinx.cinterop/CStructVar { // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var key // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate.key|{}key[100]
+        final fun <get-key>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate.key.<get-key>|<get-key>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-key>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate.key.<set-key>|<set-key>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var value // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate.value|{}value[100]
+        final fun <get-value>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-value>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate.value.<set-value>|<set-value>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.MediaKit.AVRecorder/OH_AVRecorder_MetadataTemplate.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.MediaKit.AVRecorder/OH_AVRecorder_Profile : kotlinx.cinterop/CStructVar { // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var audioBitrate // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioBitrate|{}audioBitrate[100]
+        final fun <get-audioBitrate>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioBitrate.<get-audioBitrate>|<get-audioBitrate>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-audioBitrate>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioBitrate.<set-audioBitrate>|<set-audioBitrate>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var audioChannels // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioChannels|{}audioChannels[100]
+        final fun <get-audioChannels>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioChannels.<get-audioChannels>|<get-audioChannels>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-audioChannels>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioChannels.<set-audioChannels>|<set-audioChannels>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var audioCodec // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioCodec|{}audioCodec[100]
+        final fun <get-audioCodec>(): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioCodec.<get-audioCodec>|<get-audioCodec>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-audioCodec>(kotlin/UInt) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioCodec.<set-audioCodec>|<set-audioCodec>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var audioSampleRate // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioSampleRate|{}audioSampleRate[100]
+        final fun <get-audioSampleRate>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioSampleRate.<get-audioSampleRate>|<get-audioSampleRate>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-audioSampleRate>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.audioSampleRate.<set-audioSampleRate>|<set-audioSampleRate>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var enableTemporalScale // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.enableTemporalScale|{}enableTemporalScale[100]
+        final fun <get-enableTemporalScale>(): kotlin/Boolean // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.enableTemporalScale.<get-enableTemporalScale>|<get-enableTemporalScale>(){}[100] /* native-layout: CStruct.MemberAt(offset=41) */
+        final fun <set-enableTemporalScale>(kotlin/Boolean) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.enableTemporalScale.<set-enableTemporalScale>|<set-enableTemporalScale>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=41) */
+    final var fileFormat // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.fileFormat|{}fileFormat[100]
+        final fun <get-fileFormat>(): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.fileFormat.<get-fileFormat>|<get-fileFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-fileFormat>(kotlin/UInt) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.fileFormat.<set-fileFormat>|<set-fileFormat>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var isHdr // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.isHdr|{}isHdr[100]
+        final fun <get-isHdr>(): kotlin/Boolean // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.isHdr.<get-isHdr>|<get-isHdr>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-isHdr>(kotlin/Boolean) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.isHdr.<set-isHdr>|<set-isHdr>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var videoBitrate // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoBitrate|{}videoBitrate[100]
+        final fun <get-videoBitrate>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoBitrate.<get-videoBitrate>|<get-videoBitrate>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-videoBitrate>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoBitrate.<set-videoBitrate>|<set-videoBitrate>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var videoCodec // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoCodec|{}videoCodec[100]
+        final fun <get-videoCodec>(): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoCodec.<get-videoCodec>|<get-videoCodec>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-videoCodec>(kotlin/UInt) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoCodec.<set-videoCodec>|<set-videoCodec>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var videoFrameHeight // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameHeight|{}videoFrameHeight[100]
+        final fun <get-videoFrameHeight>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameHeight.<get-videoFrameHeight>|<get-videoFrameHeight>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-videoFrameHeight>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameHeight.<set-videoFrameHeight>|<set-videoFrameHeight>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var videoFrameRate // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameRate|{}videoFrameRate[100]
+        final fun <get-videoFrameRate>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameRate.<get-videoFrameRate>|<get-videoFrameRate>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+        final fun <set-videoFrameRate>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameRate.<set-videoFrameRate>|<set-videoFrameRate>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+    final var videoFrameWidth // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameWidth|{}videoFrameWidth[100]
+        final fun <get-videoFrameWidth>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameWidth.<get-videoFrameWidth>|<get-videoFrameWidth>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-videoFrameWidth>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.videoFrameWidth.<set-videoFrameWidth>|<set-videoFrameWidth>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.MediaKit.AVRecorder/OH_AVRecorder_Profile.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=44) */
+}
+
+final class platform.MediaKit.AVRecorder/OH_AVRecorder_Range : kotlinx.cinterop/CStructVar { // platform.MediaKit.AVRecorder/OH_AVRecorder_Range|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.AVRecorder/OH_AVRecorder_Range.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var max // platform.MediaKit.AVRecorder/OH_AVRecorder_Range.max|{}max[100]
+        final fun <get-max>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Range.max.<get-max>|<get-max>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-max>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Range.max.<set-max>|<set-max>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var min // platform.MediaKit.AVRecorder/OH_AVRecorder_Range.min|{}min[100]
+        final fun <get-min>(): kotlin/Int // platform.MediaKit.AVRecorder/OH_AVRecorder_Range.min.<get-min>|<get-min>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-min>(kotlin/Int) // platform.MediaKit.AVRecorder/OH_AVRecorder_Range.min.<set-min>|<set-min>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.MediaKit.AVRecorder/OH_AVRecorder_Range.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final const val platform.MediaKit.AVRecorder/AVRECORDER_APP_CREATE // platform.MediaKit.AVRecorder/AVRECORDER_APP_CREATE|{}AVRECORDER_APP_CREATE[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_APP_CREATE>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_APP_CREATE.<get-AVRECORDER_APP_CREATE>|<get-AVRECORDER_APP_CREATE>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AAC // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AAC|{}AVRECORDER_AUDIO_AAC[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_AUDIO_AAC>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AAC.<get-AVRECORDER_AUDIO_AAC>|<get-AVRECORDER_AUDIO_AAC>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AMR_NB // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AMR_NB|{}AVRECORDER_AUDIO_AMR_NB[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_AUDIO_AMR_NB>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AMR_NB.<get-AVRECORDER_AUDIO_AMR_NB>|<get-AVRECORDER_AUDIO_AMR_NB>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AMR_WB // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AMR_WB|{}AVRECORDER_AUDIO_AMR_WB[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_AUDIO_AMR_WB>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_AMR_WB.<get-AVRECORDER_AUDIO_AMR_WB>|<get-AVRECORDER_AUDIO_AMR_WB>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_G711MU // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_G711MU|{}AVRECORDER_AUDIO_G711MU[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_AUDIO_G711MU>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_G711MU.<get-AVRECORDER_AUDIO_G711MU>|<get-AVRECORDER_AUDIO_G711MU>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_MP3 // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_MP3|{}AVRECORDER_AUDIO_MP3[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_AUDIO_MP3>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_AUDIO_MP3.<get-AVRECORDER_AUDIO_MP3>|<get-AVRECORDER_AUDIO_MP3>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_AUTO_CREATE_CAMERA_SCENE // platform.MediaKit.AVRecorder/AVRECORDER_AUTO_CREATE_CAMERA_SCENE|{}AVRECORDER_AUTO_CREATE_CAMERA_SCENE[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_AUTO_CREATE_CAMERA_SCENE>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_AUTO_CREATE_CAMERA_SCENE.<get-AVRECORDER_AUTO_CREATE_CAMERA_SCENE>|<get-AVRECORDER_AUTO_CREATE_CAMERA_SCENE>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_BACKGROUND // platform.MediaKit.AVRecorder/AVRECORDER_BACKGROUND|{}AVRECORDER_BACKGROUND[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_BACKGROUND>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_BACKGROUND.<get-AVRECORDER_BACKGROUND>|<get-AVRECORDER_BACKGROUND>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_CAMCORDER // platform.MediaKit.AVRecorder/AVRECORDER_CAMCORDER|{}AVRECORDER_CAMCORDER[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_CAMCORDER>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_CAMCORDER.<get-AVRECORDER_CAMCORDER>|<get-AVRECORDER_CAMCORDER>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_CFT_AAC // platform.MediaKit.AVRecorder/AVRECORDER_CFT_AAC|{}AVRECORDER_CFT_AAC[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_CFT_AAC>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_CFT_AAC.<get-AVRECORDER_CFT_AAC>|<get-AVRECORDER_CFT_AAC>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_CFT_AMR // platform.MediaKit.AVRecorder/AVRECORDER_CFT_AMR|{}AVRECORDER_CFT_AMR[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_CFT_AMR>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_CFT_AMR.<get-AVRECORDER_CFT_AMR>|<get-AVRECORDER_CFT_AMR>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_CFT_MP3 // platform.MediaKit.AVRecorder/AVRECORDER_CFT_MP3|{}AVRECORDER_CFT_MP3[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_CFT_MP3>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_CFT_MP3.<get-AVRECORDER_CFT_MP3>|<get-AVRECORDER_CFT_MP3>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_CFT_MPEG_4 // platform.MediaKit.AVRecorder/AVRECORDER_CFT_MPEG_4|{}AVRECORDER_CFT_MPEG_4[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_CFT_MPEG_4>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_CFT_MPEG_4.<get-AVRECORDER_CFT_MPEG_4>|<get-AVRECORDER_CFT_MPEG_4>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_CFT_MPEG_4A // platform.MediaKit.AVRecorder/AVRECORDER_CFT_MPEG_4A|{}AVRECORDER_CFT_MPEG_4A[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_CFT_MPEG_4A>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_CFT_MPEG_4A.<get-AVRECORDER_CFT_MPEG_4A>|<get-AVRECORDER_CFT_MPEG_4A>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_CFT_WAV // platform.MediaKit.AVRecorder/AVRECORDER_CFT_WAV|{}AVRECORDER_CFT_WAV[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_CFT_WAV>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_CFT_WAV.<get-AVRECORDER_CFT_WAV>|<get-AVRECORDER_CFT_WAV>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_DEFAULT // platform.MediaKit.AVRecorder/AVRECORDER_DEFAULT|{}AVRECORDER_DEFAULT[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_DEFAULT>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_DEFAULT.<get-AVRECORDER_DEFAULT>|<get-AVRECORDER_DEFAULT>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_ERROR // platform.MediaKit.AVRecorder/AVRECORDER_ERROR|{}AVRECORDER_ERROR[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_ERROR>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_ERROR.<get-AVRECORDER_ERROR>|<get-AVRECORDER_ERROR>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_IDLE // platform.MediaKit.AVRecorder/AVRECORDER_IDLE|{}AVRECORDER_IDLE[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_IDLE>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_IDLE.<get-AVRECORDER_IDLE>|<get-AVRECORDER_IDLE>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_MIC // platform.MediaKit.AVRecorder/AVRECORDER_MIC|{}AVRECORDER_MIC[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_MIC>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_MIC.<get-AVRECORDER_MIC>|<get-AVRECORDER_MIC>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_PAUSED // platform.MediaKit.AVRecorder/AVRECORDER_PAUSED|{}AVRECORDER_PAUSED[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_PAUSED>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_PAUSED.<get-AVRECORDER_PAUSED>|<get-AVRECORDER_PAUSED>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_PREPARED // platform.MediaKit.AVRecorder/AVRECORDER_PREPARED|{}AVRECORDER_PREPARED[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_PREPARED>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_PREPARED.<get-AVRECORDER_PREPARED>|<get-AVRECORDER_PREPARED>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_RELEASED // platform.MediaKit.AVRecorder/AVRECORDER_RELEASED|{}AVRECORDER_RELEASED[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_RELEASED>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_RELEASED.<get-AVRECORDER_RELEASED>|<get-AVRECORDER_RELEASED>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_STARTED // platform.MediaKit.AVRecorder/AVRECORDER_STARTED|{}AVRECORDER_STARTED[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_STARTED>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_STARTED.<get-AVRECORDER_STARTED>|<get-AVRECORDER_STARTED>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_STOPPED // platform.MediaKit.AVRecorder/AVRECORDER_STOPPED|{}AVRECORDER_STOPPED[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_STOPPED>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_STOPPED.<get-AVRECORDER_STOPPED>|<get-AVRECORDER_STOPPED>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_SURFACE_ES // platform.MediaKit.AVRecorder/AVRECORDER_SURFACE_ES|{}AVRECORDER_SURFACE_ES[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_SURFACE_ES>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_SURFACE_ES.<get-AVRECORDER_SURFACE_ES>|<get-AVRECORDER_SURFACE_ES>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_SURFACE_YUV // platform.MediaKit.AVRecorder/AVRECORDER_SURFACE_YUV|{}AVRECORDER_SURFACE_YUV[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_SURFACE_YUV>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_SURFACE_YUV.<get-AVRECORDER_SURFACE_YUV>|<get-AVRECORDER_SURFACE_YUV>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_USER // platform.MediaKit.AVRecorder/AVRECORDER_USER|{}AVRECORDER_USER[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_USER>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_USER.<get-AVRECORDER_USER>|<get-AVRECORDER_USER>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_AVC // platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_AVC|{}AVRECORDER_VIDEO_AVC[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_VIDEO_AVC>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_AVC.<get-AVRECORDER_VIDEO_AVC>|<get-AVRECORDER_VIDEO_AVC>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_HEVC // platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_HEVC|{}AVRECORDER_VIDEO_HEVC[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_VIDEO_HEVC>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_HEVC.<get-AVRECORDER_VIDEO_HEVC>|<get-AVRECORDER_VIDEO_HEVC>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_MPEG4 // platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_MPEG4|{}AVRECORDER_VIDEO_MPEG4[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_VIDEO_MPEG4>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_VIDEO_MPEG4.<get-AVRECORDER_VIDEO_MPEG4>|<get-AVRECORDER_VIDEO_MPEG4>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_VOICE_COMMUNICATION // platform.MediaKit.AVRecorder/AVRECORDER_VOICE_COMMUNICATION|{}AVRECORDER_VOICE_COMMUNICATION[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_VOICE_COMMUNICATION>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_VOICE_COMMUNICATION.<get-AVRECORDER_VOICE_COMMUNICATION>|<get-AVRECORDER_VOICE_COMMUNICATION>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_VOICE_MESSAGE // platform.MediaKit.AVRecorder/AVRECORDER_VOICE_MESSAGE|{}AVRECORDER_VOICE_MESSAGE[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_VOICE_MESSAGE>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_VOICE_MESSAGE.<get-AVRECORDER_VOICE_MESSAGE>|<get-AVRECORDER_VOICE_MESSAGE>(){}[100]
+final const val platform.MediaKit.AVRecorder/AVRECORDER_VOICE_RECOGNITION // platform.MediaKit.AVRecorder/AVRECORDER_VOICE_RECOGNITION|{}AVRECORDER_VOICE_RECOGNITION[100]
+    final fun platform.MediaKit.AVRecorder/<get-AVRECORDER_VOICE_RECOGNITION>(): kotlin/UInt // platform.MediaKit.AVRecorder/AVRECORDER_VOICE_RECOGNITION.<get-AVRECORDER_VOICE_RECOGNITION>|<get-AVRECORDER_VOICE_RECOGNITION>(){}[100]
+
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_Create(): kotlinx.cinterop/CPointer<cnames.structs/OH_AVRecorder>? // platform.MediaKit.AVRecorder/OH_AVRecorder_Create|OH_AVRecorder_Create(){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_GetAVRecorderConfig(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.MediaKit.AVRecorder/OH_AVRecorder_Config>>>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_GetAVRecorderConfig|OH_AVRecorder_GetAVRecorderConfig(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.MediaKit.AVRecorder.OH_AVRecorder_Config>>>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_GetAudioCapturerMaxAmplitude(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_GetAudioCapturerMaxAmplitude|OH_AVRecorder_GetAudioCapturerMaxAmplitude(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_GetAvailableEncoder(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.MediaKit.AVRecorder/OH_AVRecorder_EncoderInfo>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_GetAvailableEncoder|OH_AVRecorder_GetAvailableEncoder(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.MediaKit.AVRecorder.OH_AVRecorder_EncoderInfo>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_GetInputSurface(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/NativeWindow>>>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_GetInputSurface|OH_AVRecorder_GetInputSurface(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.NativeWindow>>>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_Pause(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Pause|OH_AVRecorder_Pause(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_Prepare(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CValuesRef<platform.MediaKit.AVRecorder/OH_AVRecorder_Config>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Prepare|OH_AVRecorder_Prepare(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CValuesRef<platform.MediaKit.AVRecorder.OH_AVRecorder_Config>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_Release(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Release|OH_AVRecorder_Release(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_Reset(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Reset|OH_AVRecorder_Reset(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_Resume(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Resume|OH_AVRecorder_Resume(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_SetErrorCallback(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlinx.cinterop/CPointer<cnames.structs/OH_AVRecorder>?, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_SetErrorCallback|OH_AVRecorder_SetErrorCallback(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlinx.cinterop.CPointer<cnames.structs.OH_AVRecorder>?,kotlin.Int,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_SetMetadata(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVFormat>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_SetMetadata|OH_AVRecorder_SetMetadata(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVFormat>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_SetStateCallback(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlinx.cinterop/CPointer<cnames.structs/OH_AVRecorder>?, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_SetStateCallback|OH_AVRecorder_SetStateCallback(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlinx.cinterop.CPointer<cnames.structs.OH_AVRecorder>?,kotlin.UInt,kotlin.UInt,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_SetUriCallback(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<cnames.structs/OH_AVRecorder>?, kotlinx.cinterop/CPointer<cnames.structs/OH_MediaAsset>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_SetUriCallback|OH_AVRecorder_SetUriCallback(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<cnames.structs.OH_AVRecorder>?,kotlinx.cinterop.CPointer<cnames.structs.OH_MediaAsset>?,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_SetWillMuteWhenInterrupted(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlin/Boolean): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_SetWillMuteWhenInterrupted|OH_AVRecorder_SetWillMuteWhenInterrupted(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlin.Boolean){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_Start(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Start|OH_AVRecorder_Start(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_Stop(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_Stop|OH_AVRecorder_Stop(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?){}[100]
+final fun platform.MediaKit.AVRecorder/OH_AVRecorder_UpdateRotation(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVRecorder>?, kotlin/Int): kotlin/UInt // platform.MediaKit.AVRecorder/OH_AVRecorder_UpdateRotation|OH_AVRecorder_UpdateRotation(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVRecorder>?;kotlin.Int){}[100]

@@ -1,5 +1,5 @@
 KtNameReferenceExpression(126,129): 'foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = [
         KaImplicitReceiverValue:

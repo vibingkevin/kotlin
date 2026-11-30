@@ -8,6 +8,7 @@ package org.jetbrains.kotlin.konan.test.blackbox.support.settings
 import org.jetbrains.kotlin.config.nativeBinaryOptions.BinaryOptionWithValue
 import org.jetbrains.kotlin.config.nativeBinaryOptions.GC
 import org.jetbrains.kotlin.config.nativeBinaryOptions.GCSchedulerType
+import org.jetbrains.kotlin.config.nativeBinaryOptions.MemoryManagerMode
 import org.jetbrains.kotlin.config.nativeBinaryOptions.parseBinaryOptions
 import org.jetbrains.kotlin.config.CompilerConfigurationKey
 import org.jetbrains.kotlin.io.resolvablePropertyList
@@ -136,6 +137,35 @@ enum class OptimizationMode(private val description: String, val compilerFlag: S
 }
 
 /**
+ * Number of bitcode partitions for `-Xbinary=splitBCfile=N`.
+ * Effective only for ohos_arm64 (see [org.jetbrains.kotlin.backend.konan.NativeSecondStageCompilationConfig.splitBCfile]).
+ * Framework default is [DEFAULT] (`1`). Omitting the compiler flag when [partitions] is `1`
+ * (compiler's own unset default). Pass `-Pkn.splitBCfile=N` (N>1) to enable split.
+ */
+data class SplitBCfile(val partitions: UInt = DEFAULT) {
+    val compilerFlag: String?
+        get() = if (partitions <= 1u) null else "-Xbinary=splitBCfile=$partitions"
+
+    override fun toString() = if (partitions == 1u) "" else "(splitBCfile=$partitions)"
+
+    companion object {
+        const val DEFAULT: UInt = 1u
+    }
+}
+
+/**
+ * Injects `-Xbinary=enableThinLTO`. `null` means the flag is omitted and the compiler default applies.
+ * Pass `-Pkn.enableThinLTO=true` and `-Pkn.optimizationMode=OPT` with either
+ * `-Pkn.target=ohos_arm64` or `-Pkn.target=ohos_x64` to run the native tests with ThinLTO.
+ */
+data class EnableThinLTO(val enabled: Boolean? = null) {
+    val compilerFlag: String?
+        get() = enabled?.let { "-Xbinary=enableThinLTO=$it" }
+
+    override fun toString() = enabled?.let { "(enableThinLTO=$it)" }.orEmpty()
+}
+
+/**
  * Thread state checked. Can be applied only with [OptimizationMode.DEBUG], [CacheMode.WithoutCache].
  */
 enum class ThreadStateChecker(val compilerFlag: String?) {
@@ -150,7 +180,9 @@ enum class ThreadStateChecker(val compilerFlag: String?) {
  */
 enum class Sanitizer(val compilerFlag: String?) {
     NONE(null),
-    THREAD("-Xbinary=sanitizer=thread");
+    THREAD("-Xbinary=sanitizer=thread"),
+    ADDRESS("-Xbinary=sanitizer=address"),
+    HWADDRESS("-Xbinary=sanitizer=hwaddress");
 
     override fun toString() = compilerFlag?.let { "($it)" }.orEmpty()
 }
@@ -194,6 +226,21 @@ enum class Allocator(val compilerFlag: String?) {
     // TODO remove (KT-75914)
     STD("-Xallocator=std"),
     CUSTOM("-Xallocator=custom");
+
+    override fun toString() = compilerFlag?.let { "($it)" }.orEmpty()
+}
+
+/**
+ * `-Xbinary=pagedAllocator=` for the custom allocator. Default compiler behavior is true
+ * when unset; sanitizer matrices may pin FALSE (SingleObjectPage / unpaged custom).
+ *
+ * Kept separate from [Allocator] so suites can enforce both `alloc=CUSTOM` and
+ * `pagedAllocator=FALSE` at once (upstream merged these into [Allocator.PAGED]/[Allocator.NOT_PAGED]).
+ */
+enum class PagedAllocator(val compilerFlag: String?) {
+    UNSPECIFIED(null),
+    TRUE("-Xbinary=pagedAllocator=true"),
+    FALSE("-Xbinary=pagedAllocator=false");
 
     override fun toString() = compilerFlag?.let { "($it)" }.orEmpty()
 }
@@ -266,6 +313,7 @@ sealed class CacheMode {
             debuggable: Boolean,
             optimized: Boolean,
             checkStateAtExternalCalls: Boolean,
+            gcShortcut: String = GC.CONCURRENT_MARK_AND_SWEEP.shortcut,
         ) = buildString {
             append(testTarget)
             if (debuggable) append("-g")
@@ -273,6 +321,20 @@ sealed class CacheMode {
             append(cacheKind)
             if (checkStateAtExternalCalls) append("-check_state_at_external_calls")
             append("-user")
+            // Keep in sync with NativeSecondStageCompilationConfig.userCacheFlavorString.
+            append("-gc$gcShortcut")
+            val enableStackmap = testTarget == KonanTarget.OHOS_ARM64
+            val enableGcFastpath = testTarget == KonanTarget.OHOS_ARM64
+            append("-stackmap${if (enableStackmap) "ON" else "OFF"}")
+            append("-gc_fastpath${if (enableGcFastpath) "ON" else "OFF"}")
+            val memoryManagerMode = when {
+                gcShortcut == GC.CONCURRENT_MARK_AND_COPY.shortcut && enableGcFastpath ->
+                    MemoryManagerMode.CRT
+                else -> MemoryManagerMode.NATIVE
+            }
+            if (memoryManagerMode != MemoryManagerMode.NATIVE) {
+                append("-memory_manager${memoryManagerMode.name}")
+            }
             append("-pl")
         }
     }
@@ -312,10 +374,7 @@ internal enum class CInterfaceMode(val compilerFlag: String) {
     NONE("-Xbinary=cInterfaceMode=none")
 }
 
-internal class XCTestRunner(
-    val isEnabled: Boolean,
-    private val nativeTargets: KotlinNativeTargets,
-    private val isMacabi: Boolean) {
+internal class XCTestRunner(val isEnabled: Boolean, private val nativeTargets: KotlinNativeTargets) {
     /**
      * Path to the developer frameworks directory.
      */
@@ -338,18 +397,11 @@ internal class XCTestRunner(
     }
 
     private fun targetPlatform(): String {
-        val xcodeTarget = when {
-            isMacabi -> "macosx"
-            else -> when (val target = nativeTargets.testTarget) {
-                KonanTarget.MACOS_X64, KonanTarget.MACOS_ARM64 -> "macosx"
-                KonanTarget.IOS_X64, KonanTarget.IOS_SIMULATOR_ARM64 -> "iphonesimulator"
-                KonanTarget.IOS_ARM64 -> "iphoneos"
-                KonanTarget.WATCHOS_SIMULATOR_ARM64, KonanTarget.WATCHOS_X64 -> "watchsimulator"
-                KonanTarget.WATCHOS_ARM64, KonanTarget.WATCHOS_DEVICE_ARM64 -> "watchos"
-                KonanTarget.TVOS_SIMULATOR_ARM64, KonanTarget.TVOS_X64 -> "appletvsimulator"
-                KonanTarget.TVOS_ARM64 -> "appletvos"
-                else -> error("Target $target is not supported buy the executor")
-            }
+        val xcodeTarget = when (val target = nativeTargets.testTarget) {
+            KonanTarget.MACOS_X64, KonanTarget.MACOS_ARM64 -> "macosx"
+            KonanTarget.IOS_X64, KonanTarget.IOS_SIMULATOR_ARM64 -> "iphonesimulator"
+            KonanTarget.IOS_ARM64 -> "iphoneos"
+            else -> error("Target $target is not supported buy the executor")
         }
 
         val result = try {

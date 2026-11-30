@@ -1,5 +1,5 @@
 KtCallExpression(143,162): 'test { uiMethod() }'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

@@ -1,5 +1,5 @@
 library {
-  // module name: <main>
+  // module name: <data_class.kt>
 
   library fragment {
     // package name: test

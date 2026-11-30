@@ -5,10 +5,12 @@
 
 package org.jetbrains.kotlin.native.compiler.embeddable
 
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertThrows
 import java.io.File
+import java.net.URLClassLoader
 import java.util.jar.JarFile
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 /**
  * Some IntelliJ dependencies should be included (embedded) into our JARs, but some don't.
@@ -17,6 +19,19 @@ import java.util.jar.JarFile
  * This test checks JARs for entries of libraries.
  */
 class EmbeddableContentsTest {
+    @Test
+    fun cinteropTransformerKeepsMetadataParameterType() {
+        URLClassLoader(CompilerSmokeTest.compilerClasspath.map { it.toURI().toURL() }.toTypedArray(), null).use { loader ->
+            val transformer = loader.loadClass("org.jetbrains.kotlin.backend.konan.serialization.CInteropKlibMetadata2IRTransformer")
+            val metadataClass = loader.loadClass("kotlin.metadata.KmClass")
+            val method = transformer.getMethod("transformTopLevelClass", metadataClass)
+            assertEquals("org.jetbrains.kotlin.ir.declarations.IrClass", method.returnType.name)
+            assertFailsWith<ClassNotFoundException> {
+                loader.loadClass("org.jetbrains.kotlin.library.abi.impl.CInteropLibraryAbiReader")
+            }
+        }
+    }
+
     @Test
     fun `test current embeddable jars for trove classes`() {
         CompilerSmokeTest.compilerClasspath.filterNot {
@@ -40,7 +55,7 @@ class EmbeddableContentsTest {
 
     @Test
     fun `self check on trove jar`() {
-        assertThrows<AssertionError> {
+        assertFailsWith<AssertionError> {
             konanHomeJars.single {
                 it.name.startsWith("trove")
             }.let(::checkJarForTrove)

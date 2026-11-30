@@ -1,10 +1,13 @@
 
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.ideaExt.idea
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
+    id("project-tests-convention")
     id("kotlin-build-helpers")
 }
 
@@ -12,13 +15,18 @@ dependencies {
     compileOnly(project(":jps:jps-platform-api-signatures"))
     testImplementation(testFixtures(project(":generators:test-generator")))
 
+    @Suppress("UNCHECKED_CAST")
     CompilerModules.kotlinJpsPluginEmbeddedDependencies
         .forEach { implementation(project(it)) }
 
+    @Suppress("UNCHECKED_CAST")
     CompilerModules.kotlinJpsPluginMavenDependencies
         .forEach { implementation(project(it)) }
 
-    implementation(commonDependency("org.jetbrains.kotlin:kotlin-reflect")) { isTransitive = false }
+    @Suppress("UNCHECKED_CAST")
+    rootProject.extra["kotlinJpsPluginMavenDependenciesNonTransitiveLibs"]
+        .let { it as List<String> }
+        .forEach { implementation(it) { isTransitive = false } }
 
     implementation(project(":jps:jps-common"))
     compileOnly(libs.intellij.fastutil)
@@ -55,7 +63,6 @@ dependencies {
     testRuntimeOnly("com.jetbrains.intellij.platform:lang:$intellijVersion") { isTransitive = false }
     testRuntimeOnly("com.jetbrains.intellij.platform:lang-impl:$intellijVersion") { isTransitive = false }
     testRuntimeOnly("com.jetbrains.intellij.platform:util-ex:$intellijVersion") { isTransitive = false }
-    testRuntimeOnly("com.jetbrains.intellij.platform:locking-impl:$intellijVersion") { isTransitive = false }
     testRuntimeOnly(libs.gson)
     testRuntimeOnly(intellijJDom())
     testRuntimeOnly(libs.kotlinx.coroutines.core.jvm)
@@ -64,12 +71,6 @@ dependencies {
     testImplementation(testFixtures(project(":compiler:incremental-compilation-impl")))
     testImplementation(jpsBuild())
     testImplementation(jpsBuildJavacRt())
-
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter.api)
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
-    testRuntimeOnly(libs.junit4) // needed for `com.intellij.tests.JUnit5TestSessionListener` from intellij test framework
 
     CompilerModules.compilerModules.forEach {
         testRuntimeOnly(project(it))
@@ -88,7 +89,6 @@ sourceSets {
         Ide.IJ {
             java.srcDirs("jps-tests/test")
             java.srcDirs("jps-tests/tests-gen")
-            resources.srcDir("jps-tests/testResources")
         }
     }
 }
@@ -100,17 +100,26 @@ idea {
     this.module.generatedSourceDirs.add(projectDir.resolve("jps-tests").resolve("tests-gen"))
 }
 
-jvmToolchains {
-    jdkVersion = JdkMajorVersion.JDK_21_0
-    targetBytecodeVersion = JdkMajorVersion.JDK_21_0
-    configureForSourceSet("main") {
-        targetBytecodeVersion = JdkMajorVersion.JDK_11_0
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
     }
+}
+
+tasks.compileJava {
+    sourceCompatibility = "1.8"
+    targetCompatibility = "1.8"
+}
+
+tasks.compileKotlin {
+    compilerOptions.jvmTarget = JvmTarget.JVM_1_8
 }
 
 projectTests {
     testTask(
-        javaLauncher = JdkMajorVersion.JDK_21_0,
+        parallel = true,
+        jUnitMode = JUnitMode.JUnit4,
+        javaLauncher = JdkMajorVersion.JDK_17_0,
         defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_11_0)
     ) {
         // do not replace with compile/runtime dependency,
@@ -138,14 +147,11 @@ projectTests {
             "--add-opens=java.base/java.lang=ALL-UNNAMED",
             "--add-opens=java.desktop/javax.swing=ALL-UNNAMED",
             "--add-opens=java.base/java.io=ALL-UNNAMED",
-            // additions for SDK 261
-            "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED",
-            "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED",
         )
     }
 
     testGenerator("org.jetbrains.kotlin.jps.GenerateJpsPluginTestsKt", doNotSetFixturesSourceSetDependency = true) {
-        javaLauncher = project.getToolchainLauncherFor(JdkMajorVersion.JDK_21_0)
+        javaLauncher = project.getToolchainLauncherFor(JdkMajorVersion.JDK_17_0)
     }
 
     withJvmStdlibAndReflect()

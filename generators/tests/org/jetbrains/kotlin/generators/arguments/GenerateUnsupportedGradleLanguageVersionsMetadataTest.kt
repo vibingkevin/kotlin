@@ -5,10 +5,9 @@
 
 package org.jetbrains.kotlin.generators.arguments
 
-import org.junit.jupiter.api.Test
+import junit.framework.TestCase
 
-class GenerateUnsupportedGradleLanguageVersionsMetadataTest {
-    @Test
+class GenerateUnsupportedGradleLanguageVersionsMetadataTest : TestCase() {
     fun testUnsupportedGradleLanguageVersionsMetadataIsUpToDate() {
         generateUnsupportedGradleLanguageVersionsMetadata(::getPrinterForTests)
     }

@@ -20,10 +20,10 @@ import samples.*
 import kotlin.test.*
 
 
+@RunWith(Enclosed::class)
 class Arrays {
 
-    @Nested
-    inner class Usage {
+    class Usage {
 
         @Sample
         fun arrayOrEmpty() {
@@ -92,8 +92,7 @@ class Arrays {
         }
     }
 
-    @Nested
-    inner class Transformations {
+    class Transformations {
 
         @Sample
         fun associateArrayOfPrimitives() {
@@ -187,8 +186,7 @@ class Arrays {
         }
     }
 
-    @Nested
-    inner class ContentOperations {
+    class ContentOperations {
 
         @Sample
         fun contentToString() {
@@ -300,8 +298,7 @@ class Arrays {
         }
     }
 
-    @Nested
-    inner class CopyOfOperations {
+    class CopyOfOperations {
 
         @Sample
         fun copyOf() {
@@ -462,8 +459,7 @@ class Arrays {
         }
     }
 
-    @Nested
-    inner class Sorting {
+    class Sorting {
 
         @Sample
         fun sortArray() {
@@ -538,8 +534,7 @@ class Arrays {
 
     }
 
-    @Nested
-    inner class Constructors {
+    class Constructors {
         @Sample
         fun arrayOfSample() {
             val emptyArray = arrayOf<Any>()

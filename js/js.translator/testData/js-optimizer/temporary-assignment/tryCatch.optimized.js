@@ -26,13 +26,8 @@ function testCatch2() {
 }
 
 function testFinally() {
-    var $tmp;
     var result;
-    try {
-        $tmp = f("testFinally");
-    } finally {
-        result = $tmp;
-    }
+    result = f("testFinally");
     return result;
 }
 

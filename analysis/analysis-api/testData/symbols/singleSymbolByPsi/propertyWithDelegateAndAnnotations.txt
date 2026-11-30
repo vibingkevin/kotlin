@@ -1,5 +1,4 @@
 KaKotlinPropertySymbol:
-  anchorPsi: KtProperty
   annotations: [
     ExplicitPropertyAnnotation()
       psi: KtAnnotationEntry
@@ -7,7 +6,6 @@ KaKotlinPropertySymbol:
       psi: KtAnnotationEntry
   ]
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: KtProperty
     annotations: [
       DelegateAnnotation()
         psi: KtAnnotationEntry
@@ -28,14 +26,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(/lazyProperty)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getContainingFileSymbol: KaFileSymbol(propertyWithDelegateAndAnnotations.kt)
     getContainingJvmClassName: PropertyWithDelegateAndAnnotationsKt
@@ -46,7 +41,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -63,21 +57,17 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: SOURCE
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(propertyWithDelegateAndAnnotations.kt)
     getContainingJvmClassName: PropertyWithDelegateAndAnnotationsKt
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getLazyProperty
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -90,6 +80,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -98,9 +89,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: lazyProperty
   origin: SOURCE
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -113,5 +101,7 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: PropertyWithDelegateAndAnnotationsKt
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getLazyProperty
+  javaSetterName: null
   isInline: false
   importableFqName: lazyProperty

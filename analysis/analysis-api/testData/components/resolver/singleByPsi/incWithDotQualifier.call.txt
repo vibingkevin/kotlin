@@ -1,5 +1,5 @@
 KtCallExpression(78,84): 'peek()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

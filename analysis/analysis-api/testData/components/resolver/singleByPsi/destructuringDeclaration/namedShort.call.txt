@@ -1,5 +1,5 @@
 KtDestructuringDeclarationEntry(179,188): 'val prop2'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaExplicitReceiverValue:

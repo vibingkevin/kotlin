@@ -21,21 +21,19 @@ import org.jetbrains.kotlin.library.KotlinLibrary
 import org.jetbrains.kotlin.library.components.metadata
 import org.jetbrains.kotlin.library.isAnyPlatformStdlib
 import org.jetbrains.kotlin.library.metadata.*
-import org.jetbrains.kotlin.library.uniqueName
-import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
+import org.jetbrains.kotlin.name.NativeForwardDeclarationKind
 import org.jetbrains.kotlin.name.parentOrNull
 import org.jetbrains.kotlin.platform.jvm.isJvm
-import org.jetbrains.kotlin.platform.konan.NativePlatforms
 import org.jetbrains.kotlin.resolve.CommonCompilerDeserializationConfiguration
-import org.jetbrains.kotlin.resolve.ImplicitIntegerCoercion
 import org.jetbrains.kotlin.resolve.sam.SamConversionResolverImpl
 import org.jetbrains.kotlin.serialization.deserialization.*
 import org.jetbrains.kotlin.storage.StorageManager
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 
 class KlibMetadataModuleDescriptorFactoryImpl(
-    override val createBuiltIns: (StorageManager) -> KotlinBuiltIns,
+    override val descriptorFactory: KlibModuleDescriptorFactory,
+    override val packageFragmentsFactory: KlibMetadataDeserializedPackageFragmentsFactory,
     @OptIn(K1Deprecation::class)
     override val flexibleTypeDeserializer: FlexibleTypeDeserializer,
     val additionalClassPartsProvider: AdditionalClassPartsProvider = AdditionalClassPartsProvider.None,
@@ -50,28 +48,19 @@ class KlibMetadataModuleDescriptorFactoryImpl(
         lookupTracker: LookupTracker
     ): ModuleDescriptorImpl {
 
-        val moduleName = Name.special("<${library.uniqueName}>")
+        val libraryProto = parseModuleHeader(library.metadata.moduleHeaderData)
+
+        val moduleName = Name.special(libraryProto.moduleName)
         val moduleOrigin = DeserializedKlibModuleOrigin(library)
-        val builtInsToUse = builtIns ?: createBuiltIns(storageManager)
 
-        val moduleDescriptor = ModuleDescriptorImpl(
-            moduleName,
-            storageManager,
-            builtInsToUse,
-            capabilities = mapOf(
-                KlibModuleOrigin.CAPABILITY to moduleOrigin,
-                @OptIn(K1Deprecation::class)
-                ImplicitIntegerCoercion.MODULE_CAPABILITY to moduleOrigin.isCInteropLibrary()
-            ),
-            platform = NativePlatforms.unspecifiedNativePlatform
-        )
-
-        if (builtIns == null) {
-            builtInsToUse.builtInsModule = moduleDescriptor
-        }
+        val moduleDescriptor = if (builtIns != null)
+            descriptorFactory.createDescriptor(moduleName, storageManager, builtIns, moduleOrigin)
+        else
+            descriptorFactory.createDescriptorAndNewBuiltIns(moduleName, storageManager, moduleOrigin)
 
         val provider = createPackageFragmentProvider(
             library = library,
+            customMetadataProtoLoader = null,
             storageManager = storageManager,
             moduleDescriptor = moduleDescriptor,
             configuration = CommonCompilerDeserializationConfiguration(languageVersionSettings),
@@ -86,8 +75,27 @@ class KlibMetadataModuleDescriptorFactoryImpl(
         return moduleDescriptor
     }
 
-    private fun createPackageFragmentProvider(
+    override fun createCachedPackageFragmentProvider(
+        byteArrays: List<ByteArray>,
+        storageManager: StorageManager,
+        moduleDescriptor: ModuleDescriptor,
+        configuration: DeserializationConfiguration,
+        lookupTracker: LookupTracker
+    ): PackageFragmentProvider {
+        val deserializedPackageFragments = packageFragmentsFactory.createCachedPackageFragments(
+            byteArrays, moduleDescriptor, storageManager
+        )
+
+        val provider = PackageFragmentProviderImpl(deserializedPackageFragments)
+
+        @OptIn(K1Deprecation::class)
+        return initializePackageFragmentProvider(provider, deserializedPackageFragments, storageManager,
+            moduleDescriptor, configuration, null, lookupTracker)
+    }
+
+    override fun createPackageFragmentProvider(
         library: KotlinLibrary,
+        customMetadataProtoLoader: CustomMetadataProtoLoader?,
         storageManager: StorageManager,
         moduleDescriptor: ModuleDescriptor,
         configuration: DeserializationConfiguration,
@@ -95,9 +103,10 @@ class KlibMetadataModuleDescriptorFactoryImpl(
         lookupTracker: LookupTracker
     ): PackageFragmentProvider {
 
-        val deserializedPackageFragments = createDeserializedPackageFragments(
+        val deserializedPackageFragments = packageFragmentsFactory.createDeserializedPackageFragments(
             library = library,
             moduleDescriptor = moduleDescriptor,
+            customMetadataProtoLoader = customMetadataProtoLoader,
             storageManager = storageManager,
             configuration = configuration
         )
@@ -181,49 +190,27 @@ class KlibMetadataModuleDescriptorFactoryImpl(
             )
         } ?: provider
     }
-}
 
+    // Used from IDEA plugin.
+    fun createForwardDeclarationHackPackagePartProvider(
+        storageManager: StorageManager,
+        module: ModuleDescriptorImpl
+    ): PackageFragmentProviderImpl {
+        fun createPackage(kind: NativeForwardDeclarationKind) =
+            @OptIn(K1Deprecation::class)
+            ForwardDeclarationsPackageFragmentDescriptor(
+                storageManager,
+                module,
+                kind.packageFqName,
+                kind.superClassName,
+                kind.classKind,
+                isExpect = true
+            )
 
-private fun createDeserializedPackageFragments(
-    library: KotlinLibrary,
-    moduleDescriptor: ModuleDescriptor,
-    storageManager: StorageManager,
-    configuration: DeserializationConfiguration
-): List<KlibMetadataPackageFragment> {
-    val metadata = library.metadata
-    val header = parseModuleHeader(metadata.moduleHeaderData)
-
-    val nonEmptyPackageFqNames = buildSet {
-        addAll(header.packageFragmentNameList)
-        removeAll(header.emptyPackageList)
-    }
-
-    return nonEmptyPackageFqNames.flatMap {
-        val packageFqName = FqName(it)
-        val containerSource = KlibDeserializedContainerSource(
-            library, header, configuration, packageFqName, incompatibility = library.getIncompatibility(configuration.metadataVersion)
+        val packageFragmentProvider = PackageFragmentProviderImpl(
+            @OptIn(K1Deprecation::class)
+            NativeForwardDeclarationKind.entries.map { createPackage(it) }
         )
-        val parts = metadata.getPackageFragmentNames(packageFqName.asString())
-        val isBuiltInModule = moduleDescriptor.builtIns.builtInsModule === moduleDescriptor
-        parts.map { partName ->
-            if (isBuiltInModule)
-                BuiltInKlibMetadataDeserializedPackageFragment(
-                    fqName = packageFqName,
-                    metadata = metadata,
-                    storageManager = storageManager,
-                    module = moduleDescriptor,
-                    partName = partName,
-                    containerSource = containerSource,
-                )
-            else
-                KlibMetadataDeserializedPackageFragment(
-                    fqName = packageFqName,
-                    metadata = metadata,
-                    storageManager = storageManager,
-                    module = moduleDescriptor,
-                    partName = partName,
-                    containerSource = containerSource,
-                )
-        }
+        return packageFragmentProvider
     }
 }

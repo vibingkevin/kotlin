@@ -1,0 +1,106 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Telephony>
+final class platform.TelephonyKit.Telephony/Telephony_NetworkState : kotlinx.cinterop/CStructVar { // platform.TelephonyKit.Telephony/Telephony_NetworkState|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TelephonyKit.Telephony/Telephony_NetworkState.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val longOperatorName_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.longOperatorName_|{}longOperatorName_[100]
+        final fun <get-longOperatorName_>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.TelephonyKit.Telephony/Telephony_NetworkState.longOperatorName_.<get-longOperatorName_>|<get-longOperatorName_>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+    final val plmnNumeric_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.plmnNumeric_|{}plmnNumeric_[100]
+        final fun <get-plmnNumeric_>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.TelephonyKit.Telephony/Telephony_NetworkState.plmnNumeric_.<get-plmnNumeric_>|<get-plmnNumeric_>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=128) */
+    final val shortOperatorName_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.shortOperatorName_|{}shortOperatorName_[100]
+        final fun <get-shortOperatorName_>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.TelephonyKit.Telephony/Telephony_NetworkState.shortOperatorName_.<get-shortOperatorName_>|<get-shortOperatorName_>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=64) */
+
+    final var cfgTech_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.cfgTech_|{}cfgTech_[100]
+        final fun <get-cfgTech_>(): kotlin/UInt // platform.TelephonyKit.Telephony/Telephony_NetworkState.cfgTech_.<get-cfgTech_>|<get-cfgTech_>(){}[100] /* native-layout: CStruct.MemberAt(offset=140) */
+        final fun <set-cfgTech_>(kotlin/UInt) // platform.TelephonyKit.Telephony/Telephony_NetworkState.cfgTech_.<set-cfgTech_>|<set-cfgTech_>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=140) */
+    final var isCaActive_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.isCaActive_|{}isCaActive_[100]
+        final fun <get-isCaActive_>(): kotlin/Boolean // platform.TelephonyKit.Telephony/Telephony_NetworkState.isCaActive_.<get-isCaActive_>|<get-isCaActive_>(){}[100] /* native-layout: CStruct.MemberAt(offset=148) */
+        final fun <set-isCaActive_>(kotlin/Boolean) // platform.TelephonyKit.Telephony/Telephony_NetworkState.isCaActive_.<set-isCaActive_>|<set-isCaActive_>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=148) */
+    final var isEmergency_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.isEmergency_|{}isEmergency_[100]
+        final fun <get-isEmergency_>(): kotlin/Boolean // platform.TelephonyKit.Telephony/Telephony_NetworkState.isEmergency_.<get-isEmergency_>|<get-isEmergency_>(){}[100] /* native-layout: CStruct.MemberAt(offset=149) */
+        final fun <set-isEmergency_>(kotlin/Boolean) // platform.TelephonyKit.Telephony/Telephony_NetworkState.isEmergency_.<set-isEmergency_>|<set-isEmergency_>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=149) */
+    final var isRoaming_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.isRoaming_|{}isRoaming_[100]
+        final fun <get-isRoaming_>(): kotlin/Boolean // platform.TelephonyKit.Telephony/Telephony_NetworkState.isRoaming_.<get-isRoaming_>|<get-isRoaming_>(){}[100] /* native-layout: CStruct.MemberAt(offset=134) */
+        final fun <set-isRoaming_>(kotlin/Boolean) // platform.TelephonyKit.Telephony/Telephony_NetworkState.isRoaming_.<set-isRoaming_>|<set-isRoaming_>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=134) */
+    final var nsaState_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.nsaState_|{}nsaState_[100]
+        final fun <get-nsaState_>(): kotlin/UInt // platform.TelephonyKit.Telephony/Telephony_NetworkState.nsaState_.<get-nsaState_>|<get-nsaState_>(){}[100] /* native-layout: CStruct.MemberAt(offset=144) */
+        final fun <set-nsaState_>(kotlin/UInt) // platform.TelephonyKit.Telephony/Telephony_NetworkState.nsaState_.<set-nsaState_>|<set-nsaState_>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=144) */
+    final var regState_ // platform.TelephonyKit.Telephony/Telephony_NetworkState.regState_|{}regState_[100]
+        final fun <get-regState_>(): kotlin/UInt // platform.TelephonyKit.Telephony/Telephony_NetworkState.regState_.<get-regState_>|<get-regState_>(){}[100] /* native-layout: CStruct.MemberAt(offset=136) */
+        final fun <set-regState_>(kotlin/UInt) // platform.TelephonyKit.Telephony/Telephony_NetworkState.regState_.<set-regState_>|<set-regState_>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=136) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TelephonyKit.Telephony/Telephony_NetworkState.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=152) */
+}
+
+final const val platform.TelephonyKit.Telephony/TELEPHONY_MAX_OPERATOR_LEN // platform.TelephonyKit.Telephony/TELEPHONY_MAX_OPERATOR_LEN|{}TELEPHONY_MAX_OPERATOR_LEN[100]
+    final fun platform.TelephonyKit.Telephony/<get-TELEPHONY_MAX_OPERATOR_LEN>(): kotlin/Int // platform.TelephonyKit.Telephony/TELEPHONY_MAX_OPERATOR_LEN.<get-TELEPHONY_MAX_OPERATOR_LEN>|<get-TELEPHONY_MAX_OPERATOR_LEN>(){}[100]
+final const val platform.TelephonyKit.Telephony/TELEPHONY_MAX_PLMN_NUMERIC_LEN // platform.TelephonyKit.Telephony/TELEPHONY_MAX_PLMN_NUMERIC_LEN|{}TELEPHONY_MAX_PLMN_NUMERIC_LEN[100]
+    final fun platform.TelephonyKit.Telephony/<get-TELEPHONY_MAX_PLMN_NUMERIC_LEN>(): kotlin/Int // platform.TelephonyKit.Telephony/TELEPHONY_MAX_PLMN_NUMERIC_LEN.<get-TELEPHONY_MAX_PLMN_NUMERIC_LEN>|<get-TELEPHONY_MAX_PLMN_NUMERIC_LEN>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_NSA_STATE_CONNECTED_DETECTED // platform.TelephonyKit.Telephony/TEL_NSA_STATE_CONNECTED_DETECTED|{}TEL_NSA_STATE_CONNECTED_DETECTED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_NSA_STATE_CONNECTED_DETECTED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_NSA_STATE_CONNECTED_DETECTED.<get-TEL_NSA_STATE_CONNECTED_DETECTED>|<get-TEL_NSA_STATE_CONNECTED_DETECTED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_NSA_STATE_DUAL_CONNECTED // platform.TelephonyKit.Telephony/TEL_NSA_STATE_DUAL_CONNECTED|{}TEL_NSA_STATE_DUAL_CONNECTED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_NSA_STATE_DUAL_CONNECTED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_NSA_STATE_DUAL_CONNECTED.<get-TEL_NSA_STATE_DUAL_CONNECTED>|<get-TEL_NSA_STATE_DUAL_CONNECTED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_NSA_STATE_IDLE_DETECTED // platform.TelephonyKit.Telephony/TEL_NSA_STATE_IDLE_DETECTED|{}TEL_NSA_STATE_IDLE_DETECTED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_NSA_STATE_IDLE_DETECTED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_NSA_STATE_IDLE_DETECTED.<get-TEL_NSA_STATE_IDLE_DETECTED>|<get-TEL_NSA_STATE_IDLE_DETECTED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_NSA_STATE_NOT_SUPPORTED // platform.TelephonyKit.Telephony/TEL_NSA_STATE_NOT_SUPPORTED|{}TEL_NSA_STATE_NOT_SUPPORTED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_NSA_STATE_NOT_SUPPORTED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_NSA_STATE_NOT_SUPPORTED.<get-TEL_NSA_STATE_NOT_SUPPORTED>|<get-TEL_NSA_STATE_NOT_SUPPORTED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_NSA_STATE_NO_DETECTED // platform.TelephonyKit.Telephony/TEL_NSA_STATE_NO_DETECTED|{}TEL_NSA_STATE_NO_DETECTED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_NSA_STATE_NO_DETECTED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_NSA_STATE_NO_DETECTED.<get-TEL_NSA_STATE_NO_DETECTED>|<get-TEL_NSA_STATE_NO_DETECTED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_NSA_STATE_SA_ATTACHED // platform.TelephonyKit.Telephony/TEL_NSA_STATE_SA_ATTACHED|{}TEL_NSA_STATE_SA_ATTACHED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_NSA_STATE_SA_ATTACHED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_NSA_STATE_SA_ATTACHED.<get-TEL_NSA_STATE_SA_ATTACHED>|<get-TEL_NSA_STATE_SA_ATTACHED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_ERR_INVALID_PARAM // platform.TelephonyKit.Telephony/TEL_RADIO_ERR_INVALID_PARAM|{}TEL_RADIO_ERR_INVALID_PARAM[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_ERR_INVALID_PARAM>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_ERR_INVALID_PARAM.<get-TEL_RADIO_ERR_INVALID_PARAM>|<get-TEL_RADIO_ERR_INVALID_PARAM>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_ERR_MARSHALLING_FAILED // platform.TelephonyKit.Telephony/TEL_RADIO_ERR_MARSHALLING_FAILED|{}TEL_RADIO_ERR_MARSHALLING_FAILED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_ERR_MARSHALLING_FAILED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_ERR_MARSHALLING_FAILED.<get-TEL_RADIO_ERR_MARSHALLING_FAILED>|<get-TEL_RADIO_ERR_MARSHALLING_FAILED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_ERR_OPERATION_FAILED // platform.TelephonyKit.Telephony/TEL_RADIO_ERR_OPERATION_FAILED|{}TEL_RADIO_ERR_OPERATION_FAILED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_ERR_OPERATION_FAILED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_ERR_OPERATION_FAILED.<get-TEL_RADIO_ERR_OPERATION_FAILED>|<get-TEL_RADIO_ERR_OPERATION_FAILED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED // platform.TelephonyKit.Telephony/TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED|{}TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED.<get-TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED>|<get-TEL_RADIO_ERR_SERVICE_CONNECTION_FAILED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_PERMISSION_DENIED // platform.TelephonyKit.Telephony/TEL_RADIO_PERMISSION_DENIED|{}TEL_RADIO_PERMISSION_DENIED[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_PERMISSION_DENIED>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_PERMISSION_DENIED.<get-TEL_RADIO_PERMISSION_DENIED>|<get-TEL_RADIO_PERMISSION_DENIED>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_SUCCESS // platform.TelephonyKit.Telephony/TEL_RADIO_SUCCESS|{}TEL_RADIO_SUCCESS[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_SUCCESS>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_SUCCESS.<get-TEL_RADIO_SUCCESS>|<get-TEL_RADIO_SUCCESS>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_1XRTT // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_1XRTT|{}TEL_RADIO_TECHNOLOGY_1XRTT[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_1XRTT>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_1XRTT.<get-TEL_RADIO_TECHNOLOGY_1XRTT>|<get-TEL_RADIO_TECHNOLOGY_1XRTT>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_EHRPD // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_EHRPD|{}TEL_RADIO_TECHNOLOGY_EHRPD[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_EHRPD>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_EHRPD.<get-TEL_RADIO_TECHNOLOGY_EHRPD>|<get-TEL_RADIO_TECHNOLOGY_EHRPD>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_EVDO // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_EVDO|{}TEL_RADIO_TECHNOLOGY_EVDO[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_EVDO>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_EVDO.<get-TEL_RADIO_TECHNOLOGY_EVDO>|<get-TEL_RADIO_TECHNOLOGY_EVDO>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_GSM // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_GSM|{}TEL_RADIO_TECHNOLOGY_GSM[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_GSM>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_GSM.<get-TEL_RADIO_TECHNOLOGY_GSM>|<get-TEL_RADIO_TECHNOLOGY_GSM>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_HSPA // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_HSPA|{}TEL_RADIO_TECHNOLOGY_HSPA[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_HSPA>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_HSPA.<get-TEL_RADIO_TECHNOLOGY_HSPA>|<get-TEL_RADIO_TECHNOLOGY_HSPA>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_HSPAP // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_HSPAP|{}TEL_RADIO_TECHNOLOGY_HSPAP[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_HSPAP>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_HSPAP.<get-TEL_RADIO_TECHNOLOGY_HSPAP>|<get-TEL_RADIO_TECHNOLOGY_HSPAP>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_IWLAN // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_IWLAN|{}TEL_RADIO_TECHNOLOGY_IWLAN[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_IWLAN>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_IWLAN.<get-TEL_RADIO_TECHNOLOGY_IWLAN>|<get-TEL_RADIO_TECHNOLOGY_IWLAN>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_LTE // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_LTE|{}TEL_RADIO_TECHNOLOGY_LTE[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_LTE>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_LTE.<get-TEL_RADIO_TECHNOLOGY_LTE>|<get-TEL_RADIO_TECHNOLOGY_LTE>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_LTE_CA // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_LTE_CA|{}TEL_RADIO_TECHNOLOGY_LTE_CA[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_LTE_CA>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_LTE_CA.<get-TEL_RADIO_TECHNOLOGY_LTE_CA>|<get-TEL_RADIO_TECHNOLOGY_LTE_CA>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_NR // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_NR|{}TEL_RADIO_TECHNOLOGY_NR[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_NR>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_NR.<get-TEL_RADIO_TECHNOLOGY_NR>|<get-TEL_RADIO_TECHNOLOGY_NR>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_TD_SCDMA // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_TD_SCDMA|{}TEL_RADIO_TECHNOLOGY_TD_SCDMA[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_TD_SCDMA>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_TD_SCDMA.<get-TEL_RADIO_TECHNOLOGY_TD_SCDMA>|<get-TEL_RADIO_TECHNOLOGY_TD_SCDMA>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_UNKNOWN // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_UNKNOWN|{}TEL_RADIO_TECHNOLOGY_UNKNOWN[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_UNKNOWN>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_UNKNOWN.<get-TEL_RADIO_TECHNOLOGY_UNKNOWN>|<get-TEL_RADIO_TECHNOLOGY_UNKNOWN>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_WCDMA // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_WCDMA|{}TEL_RADIO_TECHNOLOGY_WCDMA[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_RADIO_TECHNOLOGY_WCDMA>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_RADIO_TECHNOLOGY_WCDMA.<get-TEL_RADIO_TECHNOLOGY_WCDMA>|<get-TEL_RADIO_TECHNOLOGY_WCDMA>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_REG_STATE_EMERGENCY_CALL_ONLY // platform.TelephonyKit.Telephony/TEL_REG_STATE_EMERGENCY_CALL_ONLY|{}TEL_REG_STATE_EMERGENCY_CALL_ONLY[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_REG_STATE_EMERGENCY_CALL_ONLY>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_REG_STATE_EMERGENCY_CALL_ONLY.<get-TEL_REG_STATE_EMERGENCY_CALL_ONLY>|<get-TEL_REG_STATE_EMERGENCY_CALL_ONLY>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_REG_STATE_IN_SERVICE // platform.TelephonyKit.Telephony/TEL_REG_STATE_IN_SERVICE|{}TEL_REG_STATE_IN_SERVICE[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_REG_STATE_IN_SERVICE>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_REG_STATE_IN_SERVICE.<get-TEL_REG_STATE_IN_SERVICE>|<get-TEL_REG_STATE_IN_SERVICE>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_REG_STATE_NO_SERVICE // platform.TelephonyKit.Telephony/TEL_REG_STATE_NO_SERVICE|{}TEL_REG_STATE_NO_SERVICE[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_REG_STATE_NO_SERVICE>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_REG_STATE_NO_SERVICE.<get-TEL_REG_STATE_NO_SERVICE>|<get-TEL_REG_STATE_NO_SERVICE>(){}[100]
+final const val platform.TelephonyKit.Telephony/TEL_REG_STATE_POWER_OFF // platform.TelephonyKit.Telephony/TEL_REG_STATE_POWER_OFF|{}TEL_REG_STATE_POWER_OFF[100]
+    final fun platform.TelephonyKit.Telephony/<get-TEL_REG_STATE_POWER_OFF>(): kotlin/UInt // platform.TelephonyKit.Telephony/TEL_REG_STATE_POWER_OFF.<get-TEL_REG_STATE_POWER_OFF>|<get-TEL_REG_STATE_POWER_OFF>(){}[100]
+
+final fun platform.TelephonyKit.Telephony/OH_Telephony_GetDefaultCellularDataSlotId(): kotlin/Int // platform.TelephonyKit.Telephony/OH_Telephony_GetDefaultCellularDataSlotId|OH_Telephony_GetDefaultCellularDataSlotId(){}[100]
+final fun platform.TelephonyKit.Telephony/OH_Telephony_GetNetworkState(kotlinx.cinterop/CValuesRef<platform.TelephonyKit.Telephony/Telephony_NetworkState>?): kotlin/UInt // platform.TelephonyKit.Telephony/OH_Telephony_GetNetworkState|OH_Telephony_GetNetworkState(kotlinx.cinterop.CValuesRef<platform.TelephonyKit.Telephony.Telephony_NetworkState>?){}[100]
+final fun platform.TelephonyKit.Telephony/OH_Telephony_GetNetworkStateForSlot(kotlin/Int, kotlinx.cinterop/CValuesRef<platform.TelephonyKit.Telephony/Telephony_NetworkState>?): kotlin/UInt // platform.TelephonyKit.Telephony/OH_Telephony_GetNetworkStateForSlot|OH_Telephony_GetNetworkStateForSlot(kotlin.Int;kotlinx.cinterop.CValuesRef<platform.TelephonyKit.Telephony.Telephony_NetworkState>?){}[100]

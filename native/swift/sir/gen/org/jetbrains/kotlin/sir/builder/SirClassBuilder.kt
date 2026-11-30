@@ -19,12 +19,12 @@ class SirClassBuilder {
     var origin: SirOrigin = SirOrigin.Unknown
     var visibility: SirVisibility = SirVisibility.PUBLIC
     var documentation: String? = null
-    val attributes: MutableList<SirAttribute> = []
+    val attributes: MutableList<SirAttribute> = mutableListOf()
     lateinit var name: String
-    val declarations: MutableList<SirDeclaration> = []
+    val declarations: MutableList<SirDeclaration> = mutableListOf()
     var superClass: SirNominalType? = null
-    val protocols: MutableList<SirProtocol> = []
-    val bridges: MutableList<SirBridge> = []
+    val protocols: MutableList<SirProtocol> = mutableListOf()
+    val bridges: MutableList<SirBridge> = mutableListOf()
     var modality: SirModality = SirModality.UNSPECIFIED
 
     fun build(): SirClass {

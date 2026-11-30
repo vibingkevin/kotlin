@@ -6,7 +6,7 @@
 package org.jetbrains.kotlin.backend.konan.llvm
 
 import llvm.*
-import org.jetbrains.kotlin.backend.konan.NativeBackendContext
+import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.backend.konan.binaryTypeIsReference
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.declarations.IrValueDeclaration
@@ -15,7 +15,7 @@ import org.jetbrains.kotlin.ir.util.ir2string
 import org.jetbrains.kotlin.ir.util.render
 import org.jetbrains.kotlin.name.Name
 
-internal fun IrElement.needDebugInfo(context: NativeBackendContext) = context.shouldContainDebugInfo() || (this is IrVariable && this.isVar)
+internal fun IrElement.needDebugInfo(context: Context) = context.shouldContainDebugInfo() || (this is IrVariable && this.isVar)
 
 internal class VariableManager(val functionGenerationContext: FunctionGenerationContext) {
     internal interface Record {
@@ -77,7 +77,7 @@ internal class VariableManager(val functionGenerationContext: FunctionGeneration
         }
         val index = variables.size
         val type = valueDeclaration.type.toLLVMType(functionGenerationContext.llvm)
-        val isObjectType = valueDeclaration.type.binaryTypeIsReference()
+        val isObjectType = valueDeclaration.type.binaryTypeIsReference() && !functionGenerationContext.enableStackmap
         val slot = functionGenerationContext.alloca(type, isObjectType, valueDeclaration.name.asString(), variableLocation)
         if (value != null)
             functionGenerationContext.storeAny(value, slot, isObjectType, true)
@@ -91,10 +91,10 @@ internal class VariableManager(val functionGenerationContext: FunctionGeneration
         assert(!contextVariablesToIndex.contains(valueDeclaration))
         val index = variables.size
         val type = valueDeclaration.type.toLLVMType(functionGenerationContext.llvm)
-        val isObjectType = valueDeclaration.type.binaryTypeIsReference()
+        val isObjectType = valueDeclaration.type.binaryTypeIsReference() && !functionGenerationContext.enableStackmap
         val slot = functionGenerationContext.alloca(
                 type, isObjectType, "p-${valueDeclaration.name.asString()}", variableLocation)
-        val isObject = valueDeclaration.type.binaryTypeIsReference()
+        val isObject = valueDeclaration.type.binaryTypeIsReference() && !functionGenerationContext.enableStackmap
         variables.add(ParameterRecord(slot, type, isObjectType))
         contextVariablesToIndex[valueDeclaration] = index
         if (isObject)
@@ -108,7 +108,8 @@ internal class VariableManager(val functionGenerationContext: FunctionGeneration
     // Creates anonymous mutable variable.
     // Think of slot reuse.
     fun createAnonymousSlot(isObjectType: Boolean, value: LLVMValueRef? = null) : LLVMValueRef {
-        val index = createAnonymousMutable(functionGenerationContext.llvm.pointerType, isObjectType, value)
+        val type = if (isObjectType) functionGenerationContext.llvm.objectPointerType else functionGenerationContext.llvm.pointerType
+        val index = createAnonymousMutable(type, isObjectType, value)
         return addressOf(index)
     }
 

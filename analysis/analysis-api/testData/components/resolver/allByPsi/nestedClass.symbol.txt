@@ -7,8 +7,7 @@ KtPackageDirective(0,9): 'package r'
 KtNameReferenceExpression(8,9): 'r'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       r
     ]
@@ -38,13 +37,13 @@ KtParameter(41,51): 'val x: Int'
   null
 
 KtTypeReference(48,51): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(48,51): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -52,8 +51,7 @@ KtUserType(48,51): 'Int'
 KtNameReferenceExpression(48,51): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -71,13 +69,13 @@ KtParameter(65,71): 'x: Int'
   null
 
 KtTypeReference(68,71): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(68,71): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -85,8 +83,7 @@ KtUserType(68,71): 'Int'
 KtNameReferenceExpression(68,71): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -95,25 +92,25 @@ KtSuperTypeList(74,81): 'Base(x)'
   null
 
 KtSuperTypeCallEntry(74,81): 'Base(x)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(x: kotlin.Int): r.A.Base
     ]
 
 KtConstructorCalleeExpression(74,78): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(x: kotlin.Int): r.A.Base
     ]
 
 KtTypeReference(74,78): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       r/A.Base
     ]
 
 KtUserType(74,78): 'Base'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       r/A.Base
     ]
@@ -121,8 +118,7 @@ KtUserType(74,78): 'Base'
 KtNameReferenceExpression(74,78): 'Base'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       r/A.Base
     ]
@@ -136,8 +132,7 @@ KtValueArgument(79,80): 'x'
 KtNameReferenceExpression(79,80): 'x'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       x: kotlin.Int
     ]

@@ -19,12 +19,12 @@
 @file:kotlin.native.internal.objc.BindClassToObjCName(KotlinClassA.KotlinSubClassD::class, "4main11SwiftClassAC14SwiftSubClassDC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(WithCompanion::class, "4main13WithCompanionC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(WithCompanion.Companion::class, "4main13WithCompanionC9CompanionC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(DeprecatedInterface::class, "_main_DeprecatedInterface")
-@file:kotlin.native.internal.objc.BindClassToObjCName(InterfaceWithDeprecatedMembers::class, "_main_InterfaceWithDeprecatedMembers")
-@file:kotlin.native.internal.objc.BindClassToObjCName(NonDeprecatedInterface::class, "_main_NonDeprecatedInterface")
-@file:kotlin.native.internal.objc.BindClassToObjCName(SomeInterface::class, "_main_SomeInterface")
-@file:kotlin.native.internal.objc.BindClassToObjCName(SubDeprecatedInterface::class, "_main_SubDeprecatedInterface")
-@file:kotlin.native.internal.objc.BindClassToObjCName(KotlinInterfaceC::class, "_main_SwiftInterfaceC")
+@file:kotlin.native.internal.objc.BindClassToObjCName(DeprecatedInterface::class, "_DeprecatedInterface")
+@file:kotlin.native.internal.objc.BindClassToObjCName(InterfaceWithDeprecatedMembers::class, "_InterfaceWithDeprecatedMembers")
+@file:kotlin.native.internal.objc.BindClassToObjCName(NonDeprecatedInterface::class, "_NonDeprecatedInterface")
+@file:kotlin.native.internal.objc.BindClassToObjCName(SomeInterface::class, "_SomeInterface")
+@file:kotlin.native.internal.objc.BindClassToObjCName(SubDeprecatedInterface::class, "_SubDeprecatedInterface")
+@file:kotlin.native.internal.objc.BindClassToObjCName(KotlinInterfaceC::class, "_SwiftInterfaceC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(deprecatedChildT::class, "4main16deprecatedChildTC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(deprecatedT::class, "4main11deprecatedTC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(deprecatedT.deprecationInheritedT::class, "4main11deprecatedTC21deprecationInheritedTC")
@@ -46,6 +46,7 @@ import kotlin.native.internal.objc.BindReverseBridgeToMethod
 import kotlin.native.internal.ImportedBridge
 import kotlinx.cinterop.*
 import kotlin.native.internal.ExportedBridge
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ImportedBridge("InterfaceWithDeprecatedMembers_deprecatedWarningFunction__reverse_swift")
 internal external fun InterfaceWithDeprecatedMembers_deprecatedWarningFunction__reverse_swift(self: kotlin.native.internal.NativePtr): Boolean
@@ -1407,21 +1408,6 @@ public fun normalChildT_removedF(self: kotlin.native.internal.NativePtr): Boolea
     val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as normalChildT
     val _result = run { __self.removedF() }
     return run { _result; true }
-}
-
-@ExportedBridge("normalChildT_removedSetterExt_get__TypesOfArgumentsE__Swift_String__")
-public fun normalChildT_removedSetterExt_get__TypesOfArgumentsE__Swift_String__(self: kotlin.native.internal.NativePtr, `receiver`: kotlin.native.internal.NativePtr): Int {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as normalChildT
-    val __receiver = interpretObjCPointer<kotlin.String>(`receiver`)
-    val _result = run { __self.run { __receiver.removedSetterExt } }
-    return _result
-}
-
-@ExportedBridge("normalChildT_removedSetter_get")
-public fun normalChildT_removedSetter_get(self: kotlin.native.internal.NativePtr): Int {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as normalChildT
-    val _result = run { __self.removedSetter }
-    return _result
 }
 
 @ExportedBridge("normalChildT_removedV_get")

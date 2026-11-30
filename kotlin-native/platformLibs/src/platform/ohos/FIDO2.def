@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.OnlineAuthenticationKit.FIDO2
+headers = OnlineAuthenticationKit/fido2_api.h
+headerFilter = OnlineAuthenticationKit/fido2_api.h
+linkerOpts = -lfido2_ndk.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

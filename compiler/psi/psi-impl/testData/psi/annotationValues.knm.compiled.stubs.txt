@@ -10,8 +10,7 @@ FILE[kind=File[packageFqName=test]]
         USER_TYPE
           REFERENCE_EXPRESSION[referencedName=kotlin]
         REFERENCE_EXPRESSION[referencedName=Int]
-          isClassRef: true
-    INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=12]
+    REFERENCE_EXPRESSION[referencedName=COMPILED_CODE]
   CLASS[classId=test/AnnotationValues, fqName=test.AnnotationValues, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=AnnotationValues, superNames=[]]
     MODIFIER_LIST[public final]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=AnnotationValues]
@@ -20,7 +19,7 @@ FILE[kind=File[packageFqName=test]]
     CLASS_BODY
       CLASS[classId=test/AnnotationValues.WithSimple, fqName=test.AnnotationValues.WithSimple, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=WithSimple, superNames=[]]
         MODIFIER_LIST[public final]
-          ANNOTATION_ENTRY[hasValueArguments=true, shortName=Simple]
+          ANNOTATION_ENTRY[hasValueArguments=false, shortName=Simple]
             valueArguments: [
               i -> 12
               l -> 12.toLong()
@@ -38,51 +37,13 @@ FILE[kind=File[packageFqName=test]]
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=test]
                   REFERENCE_EXPRESSION[referencedName=Simple]
-                    isClassRef: true
-            VALUE_ARGUMENT_LIST
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=i]
-                INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=12]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=l]
-                INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=12L]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=b]
-                INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=12]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=b2]
-                INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=12]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=d]
-                FLOAT_CONSTANT[kind=FLOAT_CONSTANT, value=3.3]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=f]
-                FLOAT_CONSTANT[kind=FLOAT_CONSTANT, value=3.3F]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=c]
-                CHARACTER_CONSTANT[kind=CHARACTER_CONSTANT, value='a']
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=bool1]
-                BOOLEAN_CONSTANT[kind=BOOLEAN_CONSTANT, value=true]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=bool2]
-                BOOLEAN_CONSTANT[kind=BOOLEAN_CONSTANT, value=false]
         PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=WithSimple]
           MODIFIER_LIST[public]
           VALUE_PARAMETER_LIST
         CLASS_BODY
       CLASS[classId=test/AnnotationValues.WithStringLiteral, fqName=test.AnnotationValues.WithStringLiteral, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=WithStringLiteral, superNames=[]]
         MODIFIER_LIST[public final]
-          ANNOTATION_ENTRY[hasValueArguments=true, shortName=StringLiteral]
+          ANNOTATION_ENTRY[hasValueArguments=false, shortName=StringLiteral]
             valueArguments: [
               s1 -> "some"
               s2 -> ""
@@ -94,29 +55,13 @@ FILE[kind=File[packageFqName=test]]
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=test]
                   REFERENCE_EXPRESSION[referencedName=StringLiteral]
-                    isClassRef: true
-            VALUE_ARGUMENT_LIST
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=s1]
-                STRING_TEMPLATE
-                  LITERAL_STRING_TEMPLATE_ENTRY[text=some]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=s2]
-                STRING_TEMPLATE
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=s3]
-                STRING_TEMPLATE
-                  LITERAL_STRING_TEMPLATE_ENTRY[text=H12]
         PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=WithStringLiteral]
           MODIFIER_LIST[public]
           VALUE_PARAMETER_LIST
         CLASS_BODY
       CLASS[classId=test/AnnotationValues.WithEnumLiteral, fqName=test.AnnotationValues.WithEnumLiteral, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=WithEnumLiteral, superNames=[]]
         MODIFIER_LIST[public final]
-          ANNOTATION_ENTRY[hasValueArguments=true, shortName=EnumLiteral]
+          ANNOTATION_ENTRY[hasValueArguments=false, shortName=EnumLiteral]
             valueArguments: [
               e1 -> E.E1
               e2 -> E.E2
@@ -128,39 +73,13 @@ FILE[kind=File[packageFqName=test]]
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=test]
                   REFERENCE_EXPRESSION[referencedName=EnumLiteral]
-                    isClassRef: true
-            VALUE_ARGUMENT_LIST
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=e1]
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=test]
-                    REFERENCE_EXPRESSION[referencedName=E]
-                  REFERENCE_EXPRESSION[referencedName=E1]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=e2]
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=test]
-                    REFERENCE_EXPRESSION[referencedName=E]
-                  REFERENCE_EXPRESSION[referencedName=E2]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=e3]
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=test]
-                    REFERENCE_EXPRESSION[referencedName=E]
-                  REFERENCE_EXPRESSION[referencedName=E2]
         PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=WithEnumLiteral]
           MODIFIER_LIST[public]
           VALUE_PARAMETER_LIST
         CLASS_BODY
       CLASS[classId=test/AnnotationValues.WithVarArg, fqName=test.AnnotationValues.WithVarArg, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=WithVarArg, superNames=[]]
         MODIFIER_LIST[public final]
-          ANNOTATION_ENTRY[hasValueArguments=true, shortName=VarArg]
+          ANNOTATION_ENTRY[hasValueArguments=false, shortName=VarArg]
             valueArguments: [ v -> [1, 2, 3] ]
             CONSTRUCTOR_CALLEE
               TYPE_REFERENCE
@@ -168,22 +87,13 @@ FILE[kind=File[packageFqName=test]]
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=test]
                   REFERENCE_EXPRESSION[referencedName=VarArg]
-                    isClassRef: true
-            VALUE_ARGUMENT_LIST
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=v]
-                COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=3]
-                  INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=1]
-                  INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=2]
-                  INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=3]
         PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=WithVarArg]
           MODIFIER_LIST[public]
           VALUE_PARAMETER_LIST
         CLASS_BODY
       CLASS[classId=test/AnnotationValues.WithArrays, fqName=test.AnnotationValues.WithArrays, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=WithArrays, superNames=[]]
         MODIFIER_LIST[public final]
-          ANNOTATION_ENTRY[hasValueArguments=true, shortName=Arrays]
+          ANNOTATION_ENTRY[hasValueArguments=false, shortName=Arrays]
             valueArguments: [
               ia -> [1, 2, 3]
               la -> [1.toLong()]
@@ -198,47 +108,13 @@ FILE[kind=File[packageFqName=test]]
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=test]
                   REFERENCE_EXPRESSION[referencedName=Arrays]
-                    isClassRef: true
-            VALUE_ARGUMENT_LIST
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=ia]
-                COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=3]
-                  INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=1]
-                  INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=2]
-                  INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=3]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=la]
-                COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=1]
-                  INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=1L]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=fa]
-                COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=0]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=da]
-                COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=1]
-                  FLOAT_CONSTANT[kind=FLOAT_CONSTANT, value=2.2]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=ca]
-                COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=1]
-                  CHARACTER_CONSTANT[kind=CHARACTER_CONSTANT, value='a']
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=ba]
-                COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=2]
-                  BOOLEAN_CONSTANT[kind=BOOLEAN_CONSTANT, value=true]
-                  BOOLEAN_CONSTANT[kind=BOOLEAN_CONSTANT, value=false]
         PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=WithArrays]
           MODIFIER_LIST[public]
           VALUE_PARAMETER_LIST
         CLASS_BODY
       CLASS[classId=test/AnnotationValues.WithClassLiteral, fqName=test.AnnotationValues.WithClassLiteral, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=WithClassLiteral, superNames=[]]
         MODIFIER_LIST[public final]
-          ANNOTATION_ENTRY[hasValueArguments=true, shortName=ClassLiteral]
+          ANNOTATION_ENTRY[hasValueArguments=false, shortName=ClassLiteral]
             valueArguments: [
               c1 -> NormalClass(value=test/AnnotationValues.WithClassLiteral)
               c2 -> NormalClass(value=kotlin/String)
@@ -249,24 +125,6 @@ FILE[kind=File[packageFqName=test]]
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=test]
                   REFERENCE_EXPRESSION[referencedName=ClassLiteral]
-                    isClassRef: true
-            VALUE_ARGUMENT_LIST
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=c1]
-                CLASS_LITERAL_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    DOT_QUALIFIED_EXPRESSION
-                      REFERENCE_EXPRESSION[referencedName=test]
-                      REFERENCE_EXPRESSION[referencedName=AnnotationValues]
-                    REFERENCE_EXPRESSION[referencedName=WithClassLiteral]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=c2]
-                CLASS_LITERAL_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=kotlin]
-                    REFERENCE_EXPRESSION[referencedName=String]
         TYPE_PARAMETER_LIST
           TYPE_PARAMETER[fqName=null, name=T]
         PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=WithClassLiteral]
@@ -275,7 +133,7 @@ FILE[kind=File[packageFqName=test]]
         CLASS_BODY
       CLASS[classId=test/AnnotationValues.WithNested, fqName=test.AnnotationValues.WithNested, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=WithNested, superNames=[]]
         MODIFIER_LIST[public final]
-          ANNOTATION_ENTRY[hasValueArguments=true, shortName=Outer]
+          ANNOTATION_ENTRY[hasValueArguments=false, shortName=Outer]
             valueArguments: [
               some -> "value"
               nested -> Value(classId=test/Nested, argumentsMapping={i=12, s="nested value"})
@@ -286,30 +144,6 @@ FILE[kind=File[packageFqName=test]]
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=test]
                   REFERENCE_EXPRESSION[referencedName=Outer]
-                    isClassRef: true
-            VALUE_ARGUMENT_LIST
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=some]
-                STRING_TEMPLATE
-                  LITERAL_STRING_TEMPLATE_ENTRY[text=value]
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=nested]
-                DOT_QUALIFIED_EXPRESSION
-                  REFERENCE_EXPRESSION[referencedName=test]
-                  CALL_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=Nested]
-                    VALUE_ARGUMENT_LIST
-                      VALUE_ARGUMENT[isSpread=false]
-                        VALUE_ARGUMENT_NAME
-                          REFERENCE_EXPRESSION[referencedName=i]
-                        INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=12]
-                      VALUE_ARGUMENT[isSpread=false]
-                        VALUE_ARGUMENT_NAME
-                          REFERENCE_EXPRESSION[referencedName=s]
-                        STRING_TEMPLATE
-                          LITERAL_STRING_TEMPLATE_ENTRY[text=nested value]
         PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=WithNested]
           MODIFIER_LIST[public]
           VALUE_PARAMETER_LIST
@@ -319,78 +153,60 @@ FILE[kind=File[packageFqName=test]]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=Simple]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=test.Simple.i, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=i]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=i]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Int]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Simple.l, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=l]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=l]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Long]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Simple.b, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=b]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=b]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Byte]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Simple.b2, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=b2]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=b2]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Byte]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Simple.d, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=d]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=d]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Double]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Simple.f, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=f]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=f]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Float]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Simple.c, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=c]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=c]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Char]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Simple.bool1, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=bool1]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=bool1]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Boolean]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Simple.bool2, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=bool2]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=bool2]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Boolean]
-                isClassRef: true
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
         TYPE_REFERENCE
@@ -398,37 +214,93 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=test.Simple.i, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=i]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Int]
+      PROPERTY[fqName=test.Simple.l, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=l]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Long]
+      PROPERTY[fqName=test.Simple.b, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=b]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Byte]
+      PROPERTY[fqName=test.Simple.b2, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=b2]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Byte]
+      PROPERTY[fqName=test.Simple.d, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=d]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Double]
+      PROPERTY[fqName=test.Simple.f, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=f]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Float]
+      PROPERTY[fqName=test.Simple.c, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=c]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Char]
+      PROPERTY[fqName=test.Simple.bool1, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=bool1]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Boolean]
+      PROPERTY[fqName=test.Simple.bool2, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=bool2]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Boolean]
   CLASS[classId=test/StringLiteral, fqName=test.StringLiteral, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=StringLiteral, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=StringLiteral]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=test.StringLiteral.s1, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=s1]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=s1]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=String]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.StringLiteral.s2, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=s2]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=s2]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=String]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.StringLiteral.s3, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=s3]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=s3]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=String]
-                isClassRef: true
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
         TYPE_REFERENCE
@@ -436,8 +308,28 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=test.StringLiteral.s1, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=s1]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=String]
+      PROPERTY[fqName=test.StringLiteral.s2, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=s2]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=String]
+      PROPERTY[fqName=test.StringLiteral.s3, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=s3]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=String]
   CLASS[classId=test/E, fqName=test.E, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=E, superNames=[Enum]]
     MODIFIER_LIST[public final enum]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=E]
@@ -450,7 +342,6 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Enum]
-              isClassRef: true
             TYPE_ARGUMENT_LIST
               TYPE_PROJECTION[projectionKind=NONE]
                 TYPE_REFERENCE
@@ -458,7 +349,6 @@ FILE[kind=File[packageFqName=test]]
                     USER_TYPE
                       REFERENCE_EXPRESSION[referencedName=test]
                     REFERENCE_EXPRESSION[referencedName=E]
-                      isClassRef: true
     CLASS_BODY
       ENUM_ENTRY[classId=null, fqName=test.E.E1, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=E1, superNames=[]]
       ENUM_ENTRY[classId=null, fqName=test.E.E2, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=E2, superNames=[]]
@@ -467,30 +357,24 @@ FILE[kind=File[packageFqName=test]]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=EnumLiteral]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=test.EnumLiteral.e1, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=e1]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=e1]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=test]
               REFERENCE_EXPRESSION[referencedName=E]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.EnumLiteral.e2, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=e2]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=e2]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=test]
               REFERENCE_EXPRESSION[referencedName=E]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.EnumLiteral.e3, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=e3]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=e3]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=test]
               REFERENCE_EXPRESSION[referencedName=E]
-                isClassRef: true
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
         TYPE_REFERENCE
@@ -498,21 +382,40 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=test.EnumLiteral.e1, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=e1]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=test]
+            REFERENCE_EXPRESSION[referencedName=E]
+      PROPERTY[fqName=test.EnumLiteral.e2, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=e2]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=test]
+            REFERENCE_EXPRESSION[referencedName=E]
+      PROPERTY[fqName=test.EnumLiteral.e3, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=e3]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=test]
+            REFERENCE_EXPRESSION[referencedName=E]
   CLASS[classId=test/VarArg, fqName=test.VarArg, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=VarArg, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=VarArg]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=test.VarArg.v, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=v]
-          MODIFIER_LIST[public final vararg]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=v]
+          MODIFIER_LIST[vararg]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Int]
-                isClassRef: true
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
         TYPE_REFERENCE
@@ -520,61 +423,55 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=test.VarArg.v, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=v]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=IntArray]
   CLASS[classId=test/Arrays, fqName=test.Arrays, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=Arrays, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=Arrays]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=test.Arrays.ia, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=ia]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=ia]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=IntArray]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Arrays.la, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=la]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=la]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=LongArray]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Arrays.fa, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=fa]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=fa]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=FloatArray]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Arrays.da, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=da]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=da]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=DoubleArray]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Arrays.ca, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=ca]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=ca]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=CharArray]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Arrays.ba, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=ba]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=ba]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=BooleanArray]
-                isClassRef: true
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
         TYPE_REFERENCE
@@ -582,15 +479,55 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=test.Arrays.ia, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=ia]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=IntArray]
+      PROPERTY[fqName=test.Arrays.la, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=la]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=LongArray]
+      PROPERTY[fqName=test.Arrays.fa, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=fa]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=FloatArray]
+      PROPERTY[fqName=test.Arrays.da, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=da]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=DoubleArray]
+      PROPERTY[fqName=test.Arrays.ca, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=ca]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=CharArray]
+      PROPERTY[fqName=test.Arrays.ba, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=ba]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=BooleanArray]
   CLASS[classId=test/ClassLiteral, fqName=test.ClassLiteral, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=ClassLiteral, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=ClassLiteral]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=test.ClassLiteral.c1, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=c1]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=c1]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
@@ -598,11 +535,9 @@ FILE[kind=File[packageFqName=test]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=reflect]
               REFERENCE_EXPRESSION[referencedName=KClass]
-                isClassRef: true
               TYPE_ARGUMENT_LIST
                 TYPE_PROJECTION[projectionKind=STAR]
-        VALUE_PARAMETER[fqName=test.ClassLiteral.c2, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=c2]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=c2]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
@@ -610,7 +545,6 @@ FILE[kind=File[packageFqName=test]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=reflect]
               REFERENCE_EXPRESSION[referencedName=KClass]
-                isClassRef: true
               TYPE_ARGUMENT_LIST
                 TYPE_PROJECTION[projectionKind=STAR]
     SUPER_TYPE_LIST
@@ -620,29 +554,46 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=test.ClassLiteral.c1, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=c1]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              USER_TYPE
+                REFERENCE_EXPRESSION[referencedName=kotlin]
+              REFERENCE_EXPRESSION[referencedName=reflect]
+            REFERENCE_EXPRESSION[referencedName=KClass]
+            TYPE_ARGUMENT_LIST
+              TYPE_PROJECTION[projectionKind=STAR]
+      PROPERTY[fqName=test.ClassLiteral.c2, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=c2]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              USER_TYPE
+                REFERENCE_EXPRESSION[referencedName=kotlin]
+              REFERENCE_EXPRESSION[referencedName=reflect]
+            REFERENCE_EXPRESSION[referencedName=KClass]
+            TYPE_ARGUMENT_LIST
+              TYPE_PROJECTION[projectionKind=STAR]
   CLASS[classId=test/Nested, fqName=test.Nested, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=Nested, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=Nested]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=test.Nested.i, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=i]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=i]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=Int]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Nested.s, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=s]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=s]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=String]
-                isClassRef: true
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
         TYPE_REFERENCE
@@ -650,29 +601,38 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=test.Nested.i, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=i]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Int]
+      PROPERTY[fqName=test.Nested.s, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=s]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=String]
   CLASS[classId=test/Outer, fqName=test.Outer, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=Outer, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=Outer]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=test.Outer.some, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=some]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=some]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=kotlin]
               REFERENCE_EXPRESSION[referencedName=String]
-                isClassRef: true
-        VALUE_PARAMETER[fqName=test.Outer.nested, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=nested]
-          MODIFIER_LIST[public final]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=nested]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=test]
               REFERENCE_EXPRESSION[referencedName=Nested]
-                isClassRef: true
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
         TYPE_REFERENCE
@@ -680,5 +640,18 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=test.Outer.some, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=some]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=String]
+      PROPERTY[fqName=test.Outer.nested, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=nested]
+        MODIFIER_LIST[public final]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=test]
+            REFERENCE_EXPRESSION[referencedName=Nested]

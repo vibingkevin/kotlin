@@ -1,5 +1,4 @@
 KaLocalVariableSymbol:
-  anchorPsi: KtDestructuringDeclarationEntry
   annotations: []
   callableId: null
   contextParameters: []
@@ -16,14 +15,11 @@ KaLocalVariableSymbol:
   modality: FINAL
   name: a
   origin: SOURCE
-  psi: KtDestructuringDeclarationEntry
-  realPsi: KtDestructuringDeclarationEntry
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(entryInDestructuringDeclaration.kt)
   getContainingJvmClassName: null

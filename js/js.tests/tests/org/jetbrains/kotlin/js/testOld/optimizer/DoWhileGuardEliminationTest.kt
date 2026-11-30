@@ -16,7 +16,7 @@
 
 package org.jetbrains.kotlin.js.testOld.optimizer
 
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class DoWhileGuardEliminationTest : BasicOptimizerTest("do-while-guard-elimination") {
     @Test fun simple() = box()

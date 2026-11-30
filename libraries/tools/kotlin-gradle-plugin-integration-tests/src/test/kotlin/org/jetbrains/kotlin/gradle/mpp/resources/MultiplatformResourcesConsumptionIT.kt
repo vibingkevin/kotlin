@@ -7,7 +7,6 @@
 
 package org.jetbrains.kotlin.gradle.mpp.resources
 
-import org.gradle.api.logging.configuration.WarningMode
 import org.gradle.api.tasks.Copy
 import org.gradle.util.GradleVersion
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
@@ -35,9 +34,7 @@ class MultiplatformResourcesConsumptionIT : KGPBaseTest() {
             "multiplatformResources/consumption",
             gradleVersion,
             buildJdk = providedJdk.location,
-            buildOptions = defaultBuildOptions
-                .copy(androidVersion = androidVersion)
-                .disableIsolatedProjectsBecauseOfJsAndWasmKT75899(),
+            buildOptions = defaultBuildOptions.copy(androidVersion = androidVersion),
         ) {
             addKgpToBuildScriptCompilationClasspath()
             addAgpToBuildScriptCompilationClasspath(androidVersion)
@@ -177,10 +174,7 @@ class MultiplatformResourcesConsumptionIT : KGPBaseTest() {
             }.publish(
                 publisherConfiguration = PublisherConfiguration(group = "test"),
                 deriveBuildOptions = {
-                    buildOptions
-                        .copy(androidVersion = androidVersion)
-                        .suppressAgpWarningIsProperty(gradleVersion)
-                        .copy(warningMode = WarningMode.None)
+                    buildOptions.copy(androidVersion = androidVersion)
                 }
             )
             publishedProjects[dependencyProject.name] = published
@@ -199,9 +193,7 @@ class MultiplatformResourcesConsumptionIT : KGPBaseTest() {
             "multiplatformResources/consumption/dependency",
             gradleVersion,
             buildJdk = providedJdk.location,
-            buildOptions = defaultBuildOptions
-                .copy(androidVersion = androidVersion)
-                .disableIsolatedProjectsBecauseOfJsAndWasmKT75899(),
+            buildOptions = defaultBuildOptions.copy(androidVersion = androidVersion),
         ) {
             addKgpToBuildScriptCompilationClasspath()
             addAgpToBuildScriptCompilationClasspath(androidVersion)

@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +UnnamedLocalVariables
+// LANGUAGE: +CollectionLiterals, +UnnamedLocalVariables
 
 // FILE: Utils.java
 

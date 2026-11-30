@@ -18,26 +18,21 @@ import org.jetbrains.kotlin.resolution.*
  *
  * ### Usage Example:
  * ```kotlin
- * context(session: KaSession)
- * fun findResolutionDiagnostic(expression: KtCallExpression): KaDiagnostic? {
+ * fun KaSession.findResolutionDiagnostic(expression: KtCallExpression): KaDiagnostic? {
  *   val attempt = expression.tryResolveCall() ?: return null
- *   return attempt.errors.firstOrNull()?.diagnostic
+ *   val error = attempt as? KaCallResolutionError ?: return null
+ *   return error.diagnostic
  * }
  * ```
  *
- * Returns a [KaCallResolutionAttempt], or `null` when there is no call to resolve: the element is not call-shaped, or
- * its reference resolves to something non-callable, such as a qualifier, an import, or a type. Broken code can end up
- * here as well.
- *
- * A non-null result describes the outcome of an actual resolution. Check it with [errors] or [isSuccessful] rather than
- * with a type check, which only covers simple attempts. A reported error may carry an empty
- * [candidateCalls][KaSimpleCallResolutionError.candidateCalls] list.
+ * Returns a [KaCallResolutionAttempt], or `null` if no result is available.
  *
  * See [References and Calls](https://kotlin.github.io/analysis-api/references-and-calls.html) for a top-level overview.
  *
- * @see resolveSuccessfulCall
+ * @see resolveCall
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 context(session: KaSession)
 public fun KtResolvableCall.tryResolveCall(): KaCallResolutionAttempt? {
     @OptIn(KaImplementationDetail::class)
@@ -50,7 +45,7 @@ public fun KtResolvableCall.tryResolveCall(): KaCallResolutionAttempt? {
  *
  * This is a specialized counterpart of [KtResolvableCall.tryResolveCall] focused specifically on `for` loops.
  *
- * @see KtForExpression.resolveSuccessfulCall
+ * @see KtForExpression.resolveCall
  * @see KtResolvableCall.tryResolveCall
  */
 @KaExperimentalApi
@@ -66,7 +61,7 @@ public fun KtForExpression.tryResolveCall(): KaForLoopCallResolutionAttempt? {
  *
  * This is a specialized counterpart of [KtResolvableCall.tryResolveCall] focused specifically on delegated properties.
  *
- * @see KtPropertyDelegate.resolveSuccessfulCall
+ * @see KtPropertyDelegate.resolveCall
  * @see KtResolvableCall.tryResolveCall
  */
 @KaExperimentalApi
@@ -81,39 +76,25 @@ public fun KtPropertyDelegate.tryResolveCall(): KaDelegatedPropertyCallResolutio
  *
  * ### Usage Example:
  * ```kotlin
- * context(session: KaSession)
- * fun resolveSymbol(expression: KtCallExpression): KaSymbol? {
- *   return expression.resolveSuccessfulCall()?.simple?.symbol
+ * fun KaSession.resolveSymbol(expression: KtCallExpression): KaSymbol? {
+ *   val call = expression.resolveCall() ?: return null
+ *   val callableCall = call as? KaSingleCall<*, *> ?: return null
+ *   return callableCall.symbol
  * }
  * ```
  *
- * Returns the resolved [KaSimpleOrMultiCall] on success; otherwise, `null`
+ * Returns the resolved [KaSingleOrMultiCall] on success; otherwise, `null`
  *
  * @see tryResolveCall
  * @see collectCallCandidates
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 context(session: KaSession)
-public fun KtResolvableCall.resolveSuccessfulCall(): KaSimpleOrMultiCall? {
+public fun KtResolvableCall.resolveCall(): KaSingleOrMultiCall? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtResolvableCall.resolveSuccessfulCall].
- *
- * @see KtResolvableCall.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtResolvableCall.resolveCall(): KaSimpleOrMultiCall? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtAnnotationEntry] to an annotation constructor call.
@@ -129,34 +110,18 @@ public fun KtResolvableCall.resolveCall(): KaSimpleOrMultiCall? = resolveSuccess
  *
  * Returns the corresponding [KaAnnotationCall] if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on annotation entries.
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on annotation entries.
  * Use [collectCallCandidates] to inspect all candidates considered during overload resolution
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtAnnotationEntry.resolveSuccessfulCall(): KaAnnotationCall? {
+public fun KtAnnotationEntry.resolveCall(): KaAnnotationCall? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtAnnotationEntry.resolveSuccessfulCall].
- *
- * @see KtAnnotationEntry.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtAnnotationEntry.resolveCall(): KaAnnotationCall? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtSuperTypeCallEntry] to a constructor call of the referenced supertype.
@@ -173,33 +138,17 @@ public fun KtAnnotationEntry.resolveCall(): KaAnnotationCall? = resolveSuccessfu
  * Returns the corresponding [KaFunctionCall] if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on supertype constructor calls
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on supertype constructor calls
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtSuperTypeCallEntry.resolveSuccessfulCall(): KaFunctionCall<KaConstructorSymbol>? {
+public fun KtSuperTypeCallEntry.resolveCall(): KaFunctionCall<KaConstructorSymbol>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtSuperTypeCallEntry.resolveSuccessfulCall].
- *
- * @see KtSuperTypeCallEntry.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtSuperTypeCallEntry.resolveCall(): KaFunctionCall<KaConstructorSymbol>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtConstructorDelegationCall] to a delegated constructor call.
@@ -221,33 +170,17 @@ public fun KtSuperTypeCallEntry.resolveCall(): KaFunctionCall<KaConstructorSymbo
  * Returns the corresponding [KaDelegatedConstructorCall] if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on constructor delegation calls
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on constructor delegation calls
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtConstructorDelegationCall.resolveSuccessfulCall(): KaDelegatedConstructorCall? {
+public fun KtConstructorDelegationCall.resolveCall(): KaDelegatedConstructorCall? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtConstructorDelegationCall.resolveSuccessfulCall].
- *
- * @see KtConstructorDelegationCall.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtConstructorDelegationCall.resolveCall(): KaDelegatedConstructorCall? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtConstructorDelegationReferenceExpression] to a delegated constructor call.
@@ -269,33 +202,17 @@ public fun KtConstructorDelegationCall.resolveCall(): KaDelegatedConstructorCall
  * Returns the corresponding [KaDelegatedConstructorCall] if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on constructor delegation calls
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on constructor delegation calls
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtConstructorDelegationReferenceExpression.resolveSuccessfulCall(): KaDelegatedConstructorCall? {
+public fun KtConstructorDelegationReferenceExpression.resolveCall(): KaDelegatedConstructorCall? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtConstructorDelegationReferenceExpression.resolveSuccessfulCall].
- *
- * @see KtConstructorDelegationReferenceExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtConstructorDelegationReferenceExpression.resolveCall(): KaDelegatedConstructorCall? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtCallElement] to a function call.
@@ -311,36 +228,20 @@ public fun KtConstructorDelegationReferenceExpression.resolveCall(): KaDelegated
  * }
  * ```
  *
- * Returns the corresponding [KaSimpleCall] if resolution succeeds;
+ * Returns the corresponding [KaSingleCall] if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on call elements
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on call elements
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtCallElement.resolveSuccessfulCall(): KaFunctionCall<*>? {
+public fun KtCallElement.resolveCall(): KaFunctionCall<*>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtCallElement.resolveSuccessfulCall].
- *
- * @see KtCallElement.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtCallElement.resolveCall(): KaFunctionCall<*>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtCallableReferenceExpression] to a callable member call.
@@ -357,33 +258,17 @@ public fun KtCallElement.resolveCall(): KaFunctionCall<*>? = resolveSuccessfulCa
  * Returns the corresponding [KaCallableReferenceCall] if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on callable reference expressions
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on callable reference expressions
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtCallableReferenceExpression.resolveSuccessfulCall(): KaCallableReferenceCall<*, *>? {
+public fun KtCallableReferenceExpression.resolveCall(): KaCallableReferenceCall<*, *>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtCallableReferenceExpression.resolveSuccessfulCall].
- *
- * @see KtCallableReferenceExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtCallableReferenceExpression.resolveCall(): KaCallableReferenceCall<*, *>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtArrayAccessExpression] to a simple function call representing `get`/`set` operator invocation.
@@ -407,7 +292,7 @@ public fun KtCallableReferenceExpression.resolveCall(): KaCallableReferenceCall<
  * Returns the corresponding [KaSimpleFunctionCall] if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on array access operations.
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on array access operations.
  *
  * **Note**: the `get` call is prefered in the case of a compound assignent
  *
@@ -419,30 +304,14 @@ public fun KtCallableReferenceExpression.resolveCall(): KaCallableReferenceCall<
  * ```
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtArrayAccessExpression.resolveSuccessfulCall(): KaFunctionCall<KaNamedFunctionSymbol>? {
+public fun KtArrayAccessExpression.resolveCall(): KaFunctionCall<KaNamedFunctionSymbol>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtArrayAccessExpression.resolveSuccessfulCall].
- *
- * @see KtArrayAccessExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtArrayAccessExpression.resolveCall(): KaFunctionCall<KaNamedFunctionSymbol>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtCollectionLiteralExpression] to a simple function call representing the corresponding
@@ -461,33 +330,17 @@ public fun KtArrayAccessExpression.resolveCall(): KaFunctionCall<KaNamedFunction
  * Returns the corresponding [KaSimpleFunctionCall] if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on collection literal expressions
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on collection literal expressions
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtCollectionLiteralExpression.resolveSuccessfulCall(): KaFunctionCall<KaNamedFunctionSymbol>? {
+public fun KtCollectionLiteralExpression.resolveCall(): KaFunctionCall<KaNamedFunctionSymbol>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtCollectionLiteralExpression.resolveSuccessfulCall].
- *
- * @see KtCollectionLiteralExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtCollectionLiteralExpression.resolveCall(): KaFunctionCall<KaNamedFunctionSymbol>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtEnumEntrySuperclassReferenceExpression] to a delegated constructor call.
@@ -504,33 +357,17 @@ public fun KtCollectionLiteralExpression.resolveCall(): KaFunctionCall<KaNamedFu
  * Returns the corresponding [KaDelegatedConstructorCall] if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on enum entry superclass constructor calls
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on enum entry superclass constructor calls
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtEnumEntrySuperclassReferenceExpression.resolveSuccessfulCall(): KaDelegatedConstructorCall? {
+public fun KtEnumEntrySuperclassReferenceExpression.resolveCall(): KaDelegatedConstructorCall? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtEnumEntrySuperclassReferenceExpression.resolveSuccessfulCall].
- *
- * @see KtEnumEntrySuperclassReferenceExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtEnumEntrySuperclassReferenceExpression.resolveCall(): KaDelegatedConstructorCall? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtWhenConditionInRange] to a simple function call representing the corresponding
@@ -553,34 +390,18 @@ public fun KtEnumEntrySuperclassReferenceExpression.resolveCall(): KaDelegatedCo
  * Returns the corresponding [KaSimpleFunctionCall] if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on `in`/`!in`
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on `in`/`!in`
  * range conditions inside `when` entries
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtWhenConditionInRange.resolveSuccessfulCall(): KaFunctionCall<KaNamedFunctionSymbol>? {
+public fun KtWhenConditionInRange.resolveCall(): KaFunctionCall<KaNamedFunctionSymbol>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtWhenConditionInRange.resolveSuccessfulCall].
- *
- * @see KtWhenConditionInRange.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtWhenConditionInRange.resolveCall(): KaFunctionCall<KaNamedFunctionSymbol>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtDestructuringDeclarationEntry] to a call representing the `componentN` invocation
@@ -598,36 +419,20 @@ public fun KtWhenConditionInRange.resolveCall(): KaFunctionCall<KaNamedFunctionS
  * }
  * ```
  *
- * Returns the corresponding [KaSimpleCall] if resolution succeeds; otherwise, it returns `null`
+ * Returns the corresponding [KaSingleCall] if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on destructuring declaration entries
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on destructuring declaration entries
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtDestructuringDeclarationEntry.resolveSuccessfulCall(): KaSimpleCall<*, *>? {
+public fun KtDestructuringDeclarationEntry.resolveCall(): KaSingleCall<*, *>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtDestructuringDeclarationEntry.resolveSuccessfulCall].
- *
- * @see KtDestructuringDeclarationEntry.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtDestructuringDeclarationEntry.resolveCall(): KaSimpleCall<*, *>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtQualifiedExpression] to a call representing the member or extension access.
@@ -639,36 +444,20 @@ public fun KtDestructuringDeclarationEntry.resolveCall(): KaSimpleCall<*, *>? = 
  * //        ^________^
  * ```
  *
- * Calling `resolveSuccessfulCall()` on the [KtQualifiedExpression] (`str.length`) returns the corresponding [KaSimpleCall]
+ * Calling `resolveCall()` on the [KtQualifiedExpression] (`str.length`) returns the corresponding [KaSingleCall]
  * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on qualified expressions
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on qualified expressions
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtQualifiedExpression.resolveSuccessfulCall(): KaSimpleCall<*, *>? {
+public fun KtQualifiedExpression.resolveCall(): KaSingleCall<*, *>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtQualifiedExpression.resolveSuccessfulCall].
- *
- * @see KtQualifiedExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtQualifiedExpression.resolveCall(): KaSimpleCall<*, *>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtForExpression] to a [KaForLoopCall] representing the desugared `for` loop.
@@ -686,37 +475,21 @@ public fun KtQualifiedExpression.resolveCall(): KaSimpleCall<*, *>? = resolveSuc
  * }
  * ```
  *
- * Calling `resolveSuccessfulCall()` on the [KtForExpression] returns a [KaForLoopCall] containing the three
+ * Calling `resolveCall()` on the [KtForExpression] returns a [KaForLoopCall] containing the three
  * desugared operator calls if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on `for` loops
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on `for` loops
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtForExpression.resolveSuccessfulCall(): KaForLoopCall? {
+public fun KtForExpression.resolveCall(): KaForLoopCall? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtForExpression.resolveSuccessfulCall].
- *
- * @see KtForExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtForExpression.resolveCall(): KaForLoopCall? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtPropertyDelegate] to a [KaDelegatedPropertyCall] representing the desugared delegated property.
@@ -733,37 +506,21 @@ public fun KtForExpression.resolveCall(): KaForLoopCall? = resolveSuccessfulCall
  * //               ^________________^
  * ```
  *
- * Calling `resolveSuccessfulCall()` on the [KtPropertyDelegate] returns a [KaDelegatedPropertyCall] containing the
+ * Calling `resolveCall()` on the [KtPropertyDelegate] returns a [KaDelegatedPropertyCall] containing the
  * desugared operator calls if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on delegated properties
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on delegated properties
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtPropertyDelegate.resolveSuccessfulCall(): KaDelegatedPropertyCall? {
+public fun KtPropertyDelegate.resolveCall(): KaDelegatedPropertyCall? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtPropertyDelegate.resolveSuccessfulCall].
- *
- * @see KtPropertyDelegate.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtPropertyDelegate.resolveCall(): KaDelegatedPropertyCall? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtConstructorCalleeExpression] to a constructor call.
@@ -780,33 +537,17 @@ public fun KtPropertyDelegate.resolveCall(): KaDelegatedPropertyCall? = resolveS
  * Returns the corresponding [KaFunctionCall] if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on constructor callee expressions
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on constructor callee expressions
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtConstructorCalleeExpression.resolveSuccessfulCall(): KaFunctionCall<KaConstructorSymbol>? {
+public fun KtConstructorCalleeExpression.resolveCall(): KaFunctionCall<KaConstructorSymbol>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtConstructorCalleeExpression.resolveSuccessfulCall].
- *
- * @see KtConstructorCalleeExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtConstructorCalleeExpression.resolveCall(): KaFunctionCall<KaConstructorSymbol>? = resolveSuccessfulCall()
 
 /**
  * Resolves the given [KtNameReferenceExpression] to a call representing the referenced declaration.
@@ -820,47 +561,32 @@ public fun KtConstructorCalleeExpression.resolveCall(): KaFunctionCall<KaConstru
  * //      ^^^
  * ```
  *
- * Calling `resolveSuccessfulCall()` on the [KtNameReferenceExpression] (`foo`) returns the corresponding [KaSimpleCall]
+ * Calling `resolveCall()` on the [KtNameReferenceExpression] (`foo`) returns the corresponding [KaSingleCall]
  * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvableCall.resolveSuccessfulCall] focused specifically on name reference expressions
+ * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on name reference expressions
  *
  * @see tryResolveCall
- * @see KtResolvableCall.resolveSuccessfulCall
+ * @see KtResolvableCall.resolveCall
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtNameReferenceExpression.resolveSuccessfulCall(): KaSimpleCall<*, *>? {
+public fun KtNameReferenceExpression.resolveCall(): KaSingleCall<*, *>? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulCall(this)
+    return internals.resolver.resolveCall(this)
 }
-
-/**
- * The former name of [KtNameReferenceExpression.resolveSuccessfulCall].
- *
- * @see KtNameReferenceExpression.resolveSuccessfulCall
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulCall()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulCall()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtNameReferenceExpression.resolveCall(): KaSimpleCall<*, *>? = resolveSuccessfulCall()
 
 /**
  * Returns all candidates considered during [overload resolution](https://kotlinlang.org/spec/overload-resolution.html)
  * for the call corresponding to the given [KtResolvableCall].
  *
- * In contrast, [resolveSuccessfulCall] returns only the final result, i.e., the most specific callable that passes all
+ * In contrast, [resolveCall] returns only the final result, i.e., the most specific callable that passes all
  * compatibility checks.
  *
- * @see resolveSuccessfulCall
+ * @see resolveCall
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 context(session: KaSession)
 public fun KtResolvableCall.collectCallCandidates(): List<KaCallCandidate> {
     @OptIn(KaImplementationDetail::class)

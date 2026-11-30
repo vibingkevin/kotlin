@@ -1,5 +1,5 @@
 KtSuperTypeCallEntry(107,110): '(1)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(i: kotlin.Int): EnumWithConstructor
     ]

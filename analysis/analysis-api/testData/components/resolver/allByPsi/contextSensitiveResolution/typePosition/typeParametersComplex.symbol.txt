@@ -41,13 +41,13 @@ KtParameter(133,147): 'val prop1: Int'
   null
 
 KtTypeReference(144,147): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(144,147): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -55,8 +55,7 @@ KtUserType(144,147): 'Int'
 KtNameReferenceExpression(144,147): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -65,25 +64,25 @@ KtSuperTypeList(150,168): 'SealedGeneric<T>()'
   null
 
 KtSuperTypeCallEntry(150,168): 'SealedGeneric<T>()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): SealedGeneric<T>
     ]
 
 KtConstructorCalleeExpression(150,166): 'SealedGeneric<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): SealedGeneric<T>
     ]
 
 KtTypeReference(150,166): 'SealedGeneric<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(150,166): 'SealedGeneric<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -91,8 +90,7 @@ KtUserType(150,166): 'SealedGeneric<T>'
 KtNameReferenceExpression(150,163): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -104,13 +102,13 @@ KtTypeProjection(164,165): 'T'
   null
 
 KtTypeReference(164,165): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(164,165): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -118,8 +116,7 @@ KtUserType(164,165): 'T'
 KtNameReferenceExpression(164,165): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -146,13 +143,13 @@ KtParameter(192,206): 'val prop2: Int'
   null
 
 KtTypeReference(203,206): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(203,206): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -160,8 +157,7 @@ KtUserType(203,206): 'Int'
 KtNameReferenceExpression(203,206): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -170,25 +166,25 @@ KtSuperTypeList(209,227): 'SealedGeneric<T>()'
   null
 
 KtSuperTypeCallEntry(209,227): 'SealedGeneric<T>()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): SealedGeneric<T>
     ]
 
 KtConstructorCalleeExpression(209,225): 'SealedGeneric<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): SealedGeneric<T>
     ]
 
 KtTypeReference(209,225): 'SealedGeneric<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(209,225): 'SealedGeneric<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -196,8 +192,7 @@ KtUserType(209,225): 'SealedGeneric<T>'
 KtNameReferenceExpression(209,222): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -209,13 +204,13 @@ KtTypeProjection(223,224): 'T'
   null
 
 KtTypeReference(223,224): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(223,224): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -223,8 +218,7 @@ KtUserType(223,224): 'T'
 KtNameReferenceExpression(223,224): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -242,13 +236,13 @@ KtParameter(249,276): 'instance1: SealedGeneric<*>'
   null
 
 KtTypeReference(260,276): 'SealedGeneric<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(260,276): 'SealedGeneric<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -256,8 +250,7 @@ KtUserType(260,276): 'SealedGeneric<*>'
 KtNameReferenceExpression(260,273): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -272,13 +265,13 @@ KtParameter(278,320): 'instance2: SealedGeneric<out CharSequence>'
   null
 
 KtTypeReference(289,320): 'SealedGeneric<out CharSequence>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(289,320): 'SealedGeneric<out CharSequence>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -286,8 +279,7 @@ KtUserType(289,320): 'SealedGeneric<out CharSequence>'
 KtNameReferenceExpression(289,302): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -302,13 +294,13 @@ KtDeclarationModifierList(303,306): 'out'
   null
 
 KtTypeReference(307,319): 'CharSequence'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
 
 KtUserType(307,319): 'CharSequence'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
@@ -316,20 +308,19 @@ KtUserType(307,319): 'CharSequence'
 KtNameReferenceExpression(307,319): 'CharSequence'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
 
 KtTypeReference(323,326): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(323,326): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -337,8 +328,7 @@ KtUserType(323,326): 'Int'
 KtNameReferenceExpression(323,326): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -358,8 +348,7 @@ KtIsExpression(337,367): 'instance1 is SGOption1<String>'
 KtNameReferenceExpression(337,346): 'instance1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance1: SealedGeneric<*>
     ]
@@ -367,17 +356,16 @@ KtNameReferenceExpression(337,346): 'instance1'
 KtOperationReferenceExpression(347,349): 'is'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(350,367): 'SGOption1<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
 
 KtUserType(350,367): 'SGOption1<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -385,8 +373,7 @@ KtUserType(350,367): 'SGOption1<String>'
 KtNameReferenceExpression(350,359): 'SGOption1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -398,13 +385,13 @@ KtTypeProjection(360,366): 'String'
   null
 
 KtTypeReference(360,366): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(360,366): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -412,8 +399,7 @@ KtUserType(360,366): 'String'
 KtNameReferenceExpression(360,366): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -425,13 +411,13 @@ KtBlockExpression(369,407): '{'
   null
 
 KtReturnExpression(379,401): 'return instance1.prop1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /testTypeParams(instance1: SealedGeneric<*>, instance2: SealedGeneric<out kotlin.CharSequence>): kotlin.Int
     ]
 
 KtDotQualifiedExpression(386,401): 'instance1.prop1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop1: kotlin.Int
     ]
@@ -439,8 +425,7 @@ KtDotQualifiedExpression(386,401): 'instance1.prop1'
 KtNameReferenceExpression(386,395): 'instance1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance1: SealedGeneric<*>
     ]
@@ -448,8 +433,7 @@ KtNameReferenceExpression(386,395): 'instance1'
 KtNameReferenceExpression(396,401): 'prop1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop1: kotlin.Int
     ]
@@ -466,8 +450,7 @@ KtIsExpression(416,441): 'instance1 is SGOption1<*>'
 KtNameReferenceExpression(416,425): 'instance1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance1: SealedGeneric<*>
     ]
@@ -475,17 +458,16 @@ KtNameReferenceExpression(416,425): 'instance1'
 KtOperationReferenceExpression(426,428): 'is'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(429,441): 'SGOption1<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
 
 KtUserType(429,441): 'SGOption1<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -493,8 +475,7 @@ KtUserType(429,441): 'SGOption1<*>'
 KtNameReferenceExpression(429,438): 'SGOption1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -512,13 +493,13 @@ KtBlockExpression(443,481): '{'
   null
 
 KtReturnExpression(453,475): 'return instance1.prop1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /testTypeParams(instance1: SealedGeneric<*>, instance2: SealedGeneric<out kotlin.CharSequence>): kotlin.Int
     ]
 
 KtDotQualifiedExpression(460,475): 'instance1.prop1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop1: kotlin.Int
     ]
@@ -526,8 +507,7 @@ KtDotQualifiedExpression(460,475): 'instance1.prop1'
 KtNameReferenceExpression(460,469): 'instance1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance1: SealedGeneric<*>
     ]
@@ -535,8 +515,7 @@ KtNameReferenceExpression(460,469): 'instance1'
 KtNameReferenceExpression(470,475): 'prop1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop1: kotlin.Int
     ]
@@ -553,8 +532,7 @@ KtIsExpression(490,526): 'instance2 is SGOption2<CharSequence>'
 KtNameReferenceExpression(490,499): 'instance2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance2: SealedGeneric<out kotlin.CharSequence>
     ]
@@ -562,17 +540,16 @@ KtNameReferenceExpression(490,499): 'instance2'
 KtOperationReferenceExpression(500,502): 'is'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(503,526): 'SGOption2<CharSequence>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
 
 KtUserType(503,526): 'SGOption2<CharSequence>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -580,8 +557,7 @@ KtUserType(503,526): 'SGOption2<CharSequence>'
 KtNameReferenceExpression(503,512): 'SGOption2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -593,13 +569,13 @@ KtTypeProjection(513,525): 'CharSequence'
   null
 
 KtTypeReference(513,525): 'CharSequence'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
 
 KtUserType(513,525): 'CharSequence'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
@@ -607,8 +583,7 @@ KtUserType(513,525): 'CharSequence'
 KtNameReferenceExpression(513,525): 'CharSequence'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
@@ -620,13 +595,13 @@ KtBlockExpression(528,566): '{'
   null
 
 KtReturnExpression(538,560): 'return instance2.prop2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /testTypeParams(instance1: SealedGeneric<*>, instance2: SealedGeneric<out kotlin.CharSequence>): kotlin.Int
     ]
 
 KtDotQualifiedExpression(545,560): 'instance2.prop2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop2: kotlin.Int
     ]
@@ -634,8 +609,7 @@ KtDotQualifiedExpression(545,560): 'instance2.prop2'
 KtNameReferenceExpression(545,554): 'instance2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance2: SealedGeneric<out kotlin.CharSequence>
     ]
@@ -643,8 +617,7 @@ KtNameReferenceExpression(545,554): 'instance2'
 KtNameReferenceExpression(555,560): 'prop2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop2: kotlin.Int
     ]
@@ -661,8 +634,7 @@ KtIsExpression(575,614): 'instance2 is SGOption2<in CharSequence>'
 KtNameReferenceExpression(575,584): 'instance2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance2: SealedGeneric<out kotlin.CharSequence>
     ]
@@ -670,17 +642,16 @@ KtNameReferenceExpression(575,584): 'instance2'
 KtOperationReferenceExpression(585,587): 'is'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(588,614): 'SGOption2<in CharSequence>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
 
 KtUserType(588,614): 'SGOption2<in CharSequence>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -688,8 +659,7 @@ KtUserType(588,614): 'SGOption2<in CharSequence>'
 KtNameReferenceExpression(588,597): 'SGOption2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -704,13 +674,13 @@ KtDeclarationModifierList(598,600): 'in'
   null
 
 KtTypeReference(601,613): 'CharSequence'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
 
 KtUserType(601,613): 'CharSequence'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
@@ -718,8 +688,7 @@ KtUserType(601,613): 'CharSequence'
 KtNameReferenceExpression(601,613): 'CharSequence'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
@@ -731,13 +700,13 @@ KtBlockExpression(616,654): '{'
   null
 
 KtReturnExpression(626,648): 'return instance2.prop2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /testTypeParams(instance1: SealedGeneric<*>, instance2: SealedGeneric<out kotlin.CharSequence>): kotlin.Int
     ]
 
 KtDotQualifiedExpression(633,648): 'instance2.prop2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop2: kotlin.Int
     ]
@@ -745,8 +714,7 @@ KtDotQualifiedExpression(633,648): 'instance2.prop2'
 KtNameReferenceExpression(633,642): 'instance2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance2: SealedGeneric<out kotlin.CharSequence>
     ]
@@ -754,8 +722,7 @@ KtNameReferenceExpression(633,642): 'instance2'
 KtNameReferenceExpression(643,648): 'prop2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop2: kotlin.Int
     ]
@@ -772,8 +739,7 @@ KtIsExpression(663,703): 'instance2 is SGOption2<out CharSequence>'
 KtNameReferenceExpression(663,672): 'instance2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance2: SealedGeneric<out kotlin.CharSequence>
     ]
@@ -781,17 +747,16 @@ KtNameReferenceExpression(663,672): 'instance2'
 KtOperationReferenceExpression(673,675): 'is'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(676,703): 'SGOption2<out CharSequence>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
 
 KtUserType(676,703): 'SGOption2<out CharSequence>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -799,8 +764,7 @@ KtUserType(676,703): 'SGOption2<out CharSequence>'
 KtNameReferenceExpression(676,685): 'SGOption2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -815,13 +779,13 @@ KtDeclarationModifierList(686,689): 'out'
   null
 
 KtTypeReference(690,702): 'CharSequence'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
 
 KtUserType(690,702): 'CharSequence'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
@@ -829,8 +793,7 @@ KtUserType(690,702): 'CharSequence'
 KtNameReferenceExpression(690,702): 'CharSequence'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/CharSequence
     ]
@@ -842,13 +805,13 @@ KtBlockExpression(705,743): '{'
   null
 
 KtReturnExpression(715,737): 'return instance2.prop2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /testTypeParams(instance1: SealedGeneric<*>, instance2: SealedGeneric<out kotlin.CharSequence>): kotlin.Int
     ]
 
 KtDotQualifiedExpression(722,737): 'instance2.prop2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop2: kotlin.Int
     ]
@@ -856,8 +819,7 @@ KtDotQualifiedExpression(722,737): 'instance2.prop2'
 KtNameReferenceExpression(722,731): 'instance2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance2: SealedGeneric<out kotlin.CharSequence>
     ]
@@ -865,14 +827,13 @@ KtNameReferenceExpression(722,731): 'instance2'
 KtNameReferenceExpression(732,737): 'prop2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop2: kotlin.Int
     ]
 
 KtReturnExpression(748,756): 'return 0'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /testTypeParams(instance1: SealedGeneric<*>, instance2: SealedGeneric<out kotlin.CharSequence>): kotlin.Int
     ]
@@ -896,13 +857,13 @@ KtParameter(783,802): 'a: SealedGeneric<T>'
   null
 
 KtTypeReference(786,802): 'SealedGeneric<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(786,802): 'SealedGeneric<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -910,8 +871,7 @@ KtUserType(786,802): 'SealedGeneric<T>'
 KtNameReferenceExpression(786,799): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -923,13 +883,13 @@ KtTypeProjection(800,801): 'T'
   null
 
 KtTypeReference(800,801): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(800,801): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -937,8 +897,7 @@ KtUserType(800,801): 'T'
 KtNameReferenceExpression(800,801): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -952,8 +911,7 @@ KtWhenExpression(810,885): 'when(a) {'
 KtNameReferenceExpression(815,816): 'a'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       a: SealedGeneric<T>
     ]
@@ -965,13 +923,13 @@ KtWhenConditionIsPattern(828,843): 'is SGOption1<*>'
   null
 
 KtTypeReference(831,843): 'SGOption1<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
 
 KtUserType(831,843): 'SGOption1<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -979,8 +937,7 @@ KtUserType(831,843): 'SGOption1<*>'
 KtNameReferenceExpression(831,840): 'SGOption1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1001,13 +958,13 @@ KtWhenConditionIsPattern(858,873): 'is SGOption2<*>'
   null
 
 KtTypeReference(861,873): 'SGOption2<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
 
 KtUserType(861,873): 'SGOption2<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -1015,8 +972,7 @@ KtUserType(861,873): 'SGOption2<*>'
 KtNameReferenceExpression(861,870): 'SGOption2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -1036,8 +992,7 @@ KtWhenExpression(891,966): 'when(a) {'
 KtNameReferenceExpression(896,897): 'a'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       a: SealedGeneric<T>
     ]
@@ -1049,13 +1004,13 @@ KtWhenConditionIsPattern(909,924): 'is SGOption1<T>'
   null
 
 KtTypeReference(912,924): 'SGOption1<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
 
 KtUserType(912,924): 'SGOption1<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1063,8 +1018,7 @@ KtUserType(912,924): 'SGOption1<T>'
 KtNameReferenceExpression(912,921): 'SGOption1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1076,13 +1030,13 @@ KtTypeProjection(922,923): 'T'
   null
 
 KtTypeReference(922,923): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(922,923): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -1090,8 +1044,7 @@ KtUserType(922,923): 'T'
 KtNameReferenceExpression(922,923): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -1106,13 +1059,13 @@ KtWhenConditionIsPattern(939,954): 'is SGOption2<T>'
   null
 
 KtTypeReference(942,954): 'SGOption2<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
 
 KtUserType(942,954): 'SGOption2<T>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -1120,8 +1073,7 @@ KtUserType(942,954): 'SGOption2<T>'
 KtNameReferenceExpression(942,951): 'SGOption2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -1133,13 +1085,13 @@ KtTypeProjection(952,953): 'T'
   null
 
 KtTypeReference(952,953): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(952,953): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -1147,8 +1099,7 @@ KtUserType(952,953): 'T'
 KtNameReferenceExpression(952,953): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -1166,13 +1117,13 @@ KtParameter(990,1014): 'a: SealedGeneric<String>'
   null
 
 KtTypeReference(993,1014): 'SealedGeneric<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(993,1014): 'SealedGeneric<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -1180,8 +1131,7 @@ KtUserType(993,1014): 'SealedGeneric<String>'
 KtNameReferenceExpression(993,1006): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -1193,13 +1143,13 @@ KtTypeProjection(1007,1013): 'String'
   null
 
 KtTypeReference(1007,1013): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(1007,1013): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1207,8 +1157,7 @@ KtUserType(1007,1013): 'String'
 KtNameReferenceExpression(1007,1013): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1217,13 +1166,13 @@ KtParameter(1016,1040): 'b: SealedGeneric<String>'
   null
 
 KtTypeReference(1019,1040): 'SealedGeneric<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(1019,1040): 'SealedGeneric<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -1231,8 +1180,7 @@ KtUserType(1019,1040): 'SealedGeneric<String>'
 KtNameReferenceExpression(1019,1032): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -1244,13 +1192,13 @@ KtTypeProjection(1033,1039): 'String'
   null
 
 KtTypeReference(1033,1039): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(1033,1039): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1258,8 +1206,7 @@ KtUserType(1033,1039): 'String'
 KtNameReferenceExpression(1033,1039): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1273,8 +1220,7 @@ KtWhenExpression(1049,1118): 'when(a) {'
 KtNameReferenceExpression(1054,1055): 'a'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       a: SealedGeneric<kotlin.String>
     ]
@@ -1286,13 +1232,13 @@ KtWhenConditionIsPattern(1067,1079): 'is SGOption1'
   null
 
 KtTypeReference(1070,1079): 'SGOption1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
 
 KtUserType(1070,1079): 'SGOption1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1300,8 +1246,7 @@ KtUserType(1070,1079): 'SGOption1'
 KtNameReferenceExpression(1070,1079): 'SGOption1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1316,13 +1261,13 @@ KtWhenConditionIsPattern(1094,1106): 'is SGOption2'
   null
 
 KtTypeReference(1097,1106): 'SGOption2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
 
 KtUserType(1097,1106): 'SGOption2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -1330,8 +1275,7 @@ KtUserType(1097,1106): 'SGOption2'
 KtNameReferenceExpression(1097,1106): 'SGOption2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption2
     ]
@@ -1345,8 +1289,7 @@ KtBinaryExpressionWithTypeRHS(1124,1138): 'b as SGOption1'
 KtNameReferenceExpression(1124,1125): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: SealedGeneric<kotlin.String>
     ]
@@ -1354,17 +1297,16 @@ KtNameReferenceExpression(1124,1125): 'b'
 KtOperationReferenceExpression(1126,1128): 'as'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(1129,1138): 'SGOption1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
 
 KtUserType(1129,1138): 'SGOption1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1372,8 +1314,7 @@ KtUserType(1129,1138): 'SGOption1'
 KtNameReferenceExpression(1129,1138): 'SGOption1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1388,13 +1329,13 @@ KtParameter(1162,1181): 'a: SealedGeneric<*>'
   null
 
 KtTypeReference(1165,1181): 'SealedGeneric<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(1165,1181): 'SealedGeneric<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -1402,8 +1343,7 @@ KtUserType(1165,1181): 'SealedGeneric<*>'
 KtNameReferenceExpression(1165,1178): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -1418,13 +1358,13 @@ KtParameter(1183,1202): 'b: SealedGeneric<*>'
   null
 
 KtTypeReference(1186,1202): 'SealedGeneric<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
 
 KtUserType(1186,1202): 'SealedGeneric<*>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -1432,8 +1372,7 @@ KtUserType(1186,1202): 'SealedGeneric<*>'
 KtNameReferenceExpression(1186,1199): 'SealedGeneric'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric
     ]
@@ -1453,8 +1392,7 @@ KtBinaryExpressionWithTypeRHS(1210,1232): 'a as SGOption1<String>'
 KtNameReferenceExpression(1210,1211): 'a'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       a: SealedGeneric<*>
     ]
@@ -1462,17 +1400,16 @@ KtNameReferenceExpression(1210,1211): 'a'
 KtOperationReferenceExpression(1212,1214): 'as'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(1215,1232): 'SGOption1<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
 
 KtUserType(1215,1232): 'SGOption1<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1480,8 +1417,7 @@ KtUserType(1215,1232): 'SGOption1<String>'
 KtNameReferenceExpression(1215,1224): 'SGOption1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1493,13 +1429,13 @@ KtTypeProjection(1225,1231): 'String'
   null
 
 KtTypeReference(1225,1231): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(1225,1231): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1507,8 +1443,7 @@ KtUserType(1225,1231): 'String'
 KtNameReferenceExpression(1225,1231): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1525,8 +1460,7 @@ KtIsExpression(1241,1263): 'b is SGOption1<String>'
 KtNameReferenceExpression(1241,1242): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: SealedGeneric<*>
     ]
@@ -1534,17 +1468,16 @@ KtNameReferenceExpression(1241,1242): 'b'
 KtOperationReferenceExpression(1243,1245): 'is'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(1246,1263): 'SGOption1<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
 
 KtUserType(1246,1263): 'SGOption1<String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1552,8 +1485,7 @@ KtUserType(1246,1263): 'SGOption1<String>'
 KtNameReferenceExpression(1246,1255): 'SGOption1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedGeneric.SGOption1
     ]
@@ -1565,13 +1497,13 @@ KtTypeProjection(1256,1262): 'String'
   null
 
 KtTypeReference(1256,1262): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(1256,1262): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1579,8 +1511,7 @@ KtUserType(1256,1262): 'String'
 KtNameReferenceExpression(1256,1262): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]

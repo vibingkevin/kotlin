@@ -1,0 +1,610 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.mtd>
+final class platform.mtd/INFTLMediaHeader : kotlinx.cinterop/CStructVar { // platform.mtd/INFTLMediaHeader|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/INFTLMediaHeader.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val Partitions // platform.mtd/INFTLMediaHeader.Partitions|{}Partitions[100]
+        final fun <get-Partitions>(): kotlinx.cinterop/CPointer<platform.mtd/INFTLPartition> // platform.mtd/INFTLMediaHeader.Partitions.<get-Partitions>|<get-Partitions>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=36) */
+    final val bootRecordID // platform.mtd/INFTLMediaHeader.bootRecordID|{}bootRecordID[100]
+        final fun <get-bootRecordID>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.mtd/INFTLMediaHeader.bootRecordID.<get-bootRecordID>|<get-bootRecordID>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var BlockMultiplierBits // platform.mtd/INFTLMediaHeader.BlockMultiplierBits|{}BlockMultiplierBits[100]
+        final fun <get-BlockMultiplierBits>(): kotlin/UInt // platform.mtd/INFTLMediaHeader.BlockMultiplierBits.<get-BlockMultiplierBits>|<get-BlockMultiplierBits>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-BlockMultiplierBits>(kotlin/UInt) // platform.mtd/INFTLMediaHeader.BlockMultiplierBits.<set-BlockMultiplierBits>|<set-BlockMultiplierBits>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var FormatFlags // platform.mtd/INFTLMediaHeader.FormatFlags|{}FormatFlags[100]
+        final fun <get-FormatFlags>(): kotlin/UInt // platform.mtd/INFTLMediaHeader.FormatFlags.<get-FormatFlags>|<get-FormatFlags>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-FormatFlags>(kotlin/UInt) // platform.mtd/INFTLMediaHeader.FormatFlags.<set-FormatFlags>|<set-FormatFlags>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var NoOfBDTLPartitions // platform.mtd/INFTLMediaHeader.NoOfBDTLPartitions|{}NoOfBDTLPartitions[100]
+        final fun <get-NoOfBDTLPartitions>(): kotlin/UInt // platform.mtd/INFTLMediaHeader.NoOfBDTLPartitions.<get-NoOfBDTLPartitions>|<get-NoOfBDTLPartitions>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-NoOfBDTLPartitions>(kotlin/UInt) // platform.mtd/INFTLMediaHeader.NoOfBDTLPartitions.<set-NoOfBDTLPartitions>|<set-NoOfBDTLPartitions>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var NoOfBinaryPartitions // platform.mtd/INFTLMediaHeader.NoOfBinaryPartitions|{}NoOfBinaryPartitions[100]
+        final fun <get-NoOfBinaryPartitions>(): kotlin/UInt // platform.mtd/INFTLMediaHeader.NoOfBinaryPartitions.<get-NoOfBinaryPartitions>|<get-NoOfBinaryPartitions>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-NoOfBinaryPartitions>(kotlin/UInt) // platform.mtd/INFTLMediaHeader.NoOfBinaryPartitions.<set-NoOfBinaryPartitions>|<set-NoOfBinaryPartitions>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var NoOfBootImageBlocks // platform.mtd/INFTLMediaHeader.NoOfBootImageBlocks|{}NoOfBootImageBlocks[100]
+        final fun <get-NoOfBootImageBlocks>(): kotlin/UInt // platform.mtd/INFTLMediaHeader.NoOfBootImageBlocks.<get-NoOfBootImageBlocks>|<get-NoOfBootImageBlocks>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-NoOfBootImageBlocks>(kotlin/UInt) // platform.mtd/INFTLMediaHeader.NoOfBootImageBlocks.<set-NoOfBootImageBlocks>|<set-NoOfBootImageBlocks>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var OsakVersion // platform.mtd/INFTLMediaHeader.OsakVersion|{}OsakVersion[100]
+        final fun <get-OsakVersion>(): kotlin/UInt // platform.mtd/INFTLMediaHeader.OsakVersion.<get-OsakVersion>|<get-OsakVersion>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-OsakVersion>(kotlin/UInt) // platform.mtd/INFTLMediaHeader.OsakVersion.<set-OsakVersion>|<set-OsakVersion>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final var PercentUsed // platform.mtd/INFTLMediaHeader.PercentUsed|{}PercentUsed[100]
+        final fun <get-PercentUsed>(): kotlin/UInt // platform.mtd/INFTLMediaHeader.PercentUsed.<get-PercentUsed>|<get-PercentUsed>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-PercentUsed>(kotlin/UInt) // platform.mtd/INFTLMediaHeader.PercentUsed.<set-PercentUsed>|<set-PercentUsed>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/INFTLMediaHeader.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=148) */
+}
+
+final class platform.mtd/INFTLPartition : kotlinx.cinterop/CStructVar { // platform.mtd/INFTLPartition|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/INFTLPartition.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var Reserved0 // platform.mtd/INFTLPartition.Reserved0|{}Reserved0[100]
+        final fun <get-Reserved0>(): kotlin/UInt // platform.mtd/INFTLPartition.Reserved0.<get-Reserved0>|<get-Reserved0>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-Reserved0>(kotlin/UInt) // platform.mtd/INFTLPartition.Reserved0.<set-Reserved0>|<set-Reserved0>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var Reserved1 // platform.mtd/INFTLPartition.Reserved1|{}Reserved1[100]
+        final fun <get-Reserved1>(): kotlin/UInt // platform.mtd/INFTLPartition.Reserved1.<get-Reserved1>|<get-Reserved1>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-Reserved1>(kotlin/UInt) // platform.mtd/INFTLPartition.Reserved1.<set-Reserved1>|<set-Reserved1>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var firstUnit // platform.mtd/INFTLPartition.firstUnit|{}firstUnit[100]
+        final fun <get-firstUnit>(): kotlin/UInt // platform.mtd/INFTLPartition.firstUnit.<get-firstUnit>|<get-firstUnit>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-firstUnit>(kotlin/UInt) // platform.mtd/INFTLPartition.firstUnit.<set-firstUnit>|<set-firstUnit>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var flags // platform.mtd/INFTLPartition.flags|{}flags[100]
+        final fun <get-flags>(): kotlin/UInt // platform.mtd/INFTLPartition.flags.<get-flags>|<get-flags>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-flags>(kotlin/UInt) // platform.mtd/INFTLPartition.flags.<set-flags>|<set-flags>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var lastUnit // platform.mtd/INFTLPartition.lastUnit|{}lastUnit[100]
+        final fun <get-lastUnit>(): kotlin/UInt // platform.mtd/INFTLPartition.lastUnit.<get-lastUnit>|<get-lastUnit>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-lastUnit>(kotlin/UInt) // platform.mtd/INFTLPartition.lastUnit.<set-lastUnit>|<set-lastUnit>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var spareUnits // platform.mtd/INFTLPartition.spareUnits|{}spareUnits[100]
+        final fun <get-spareUnits>(): kotlin/UInt // platform.mtd/INFTLPartition.spareUnits.<get-spareUnits>|<get-spareUnits>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-spareUnits>(kotlin/UInt) // platform.mtd/INFTLPartition.spareUnits.<set-spareUnits>|<set-spareUnits>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var virtualUnits // platform.mtd/INFTLPartition.virtualUnits|{}virtualUnits[100]
+        final fun <get-virtualUnits>(): kotlin/UInt // platform.mtd/INFTLPartition.virtualUnits.<get-virtualUnits>|<get-virtualUnits>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-virtualUnits>(kotlin/UInt) // platform.mtd/INFTLPartition.virtualUnits.<set-virtualUnits>|<set-virtualUnits>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/INFTLPartition.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=28) */
+}
+
+final class platform.mtd/NFTLMediaHeader : kotlinx.cinterop/CStructVar { // platform.mtd/NFTLMediaHeader|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/NFTLMediaHeader.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val DataOrgID // platform.mtd/NFTLMediaHeader.DataOrgID|{}DataOrgID[100]
+        final fun <get-DataOrgID>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.mtd/NFTLMediaHeader.DataOrgID.<get-DataOrgID>|<get-DataOrgID>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var FirstPhysicalEUN // platform.mtd/NFTLMediaHeader.FirstPhysicalEUN|{}FirstPhysicalEUN[100]
+        final fun <get-FirstPhysicalEUN>(): kotlin/UShort // platform.mtd/NFTLMediaHeader.FirstPhysicalEUN.<get-FirstPhysicalEUN>|<get-FirstPhysicalEUN>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-FirstPhysicalEUN>(kotlin/UShort) // platform.mtd/NFTLMediaHeader.FirstPhysicalEUN.<set-FirstPhysicalEUN>|<set-FirstPhysicalEUN>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var FormattedSize // platform.mtd/NFTLMediaHeader.FormattedSize|{}FormattedSize[100]
+        final fun <get-FormattedSize>(): kotlin/UInt // platform.mtd/NFTLMediaHeader.FormattedSize.<get-FormattedSize>|<get-FormattedSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=10) */
+        final fun <set-FormattedSize>(kotlin/UInt) // platform.mtd/NFTLMediaHeader.FormattedSize.<set-FormattedSize>|<set-FormattedSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=10) */
+    final var NumEraseUnits // platform.mtd/NFTLMediaHeader.NumEraseUnits|{}NumEraseUnits[100]
+        final fun <get-NumEraseUnits>(): kotlin/UShort // platform.mtd/NFTLMediaHeader.NumEraseUnits.<get-NumEraseUnits>|<get-NumEraseUnits>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-NumEraseUnits>(kotlin/UShort) // platform.mtd/NFTLMediaHeader.NumEraseUnits.<set-NumEraseUnits>|<set-NumEraseUnits>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var UnitSizeFactor // platform.mtd/NFTLMediaHeader.UnitSizeFactor|{}UnitSizeFactor[100]
+        final fun <get-UnitSizeFactor>(): kotlin/UByte // platform.mtd/NFTLMediaHeader.UnitSizeFactor.<get-UnitSizeFactor>|<get-UnitSizeFactor>(){}[100] /* native-layout: CStruct.MemberAt(offset=14) */
+        final fun <set-UnitSizeFactor>(kotlin/UByte) // platform.mtd/NFTLMediaHeader.UnitSizeFactor.<set-UnitSizeFactor>|<set-UnitSizeFactor>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=14) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/NFTLMediaHeader.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=15) */
+}
+
+final class platform.mtd/erase_info_user : kotlinx.cinterop/CStructVar { // platform.mtd/erase_info_user|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/erase_info_user.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.mtd/erase_info_user.length|{}length[100]
+        final fun <get-length>(): kotlin/UInt // platform.mtd/erase_info_user.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-length>(kotlin/UInt) // platform.mtd/erase_info_user.length.<set-length>|<set-length>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var start // platform.mtd/erase_info_user.start|{}start[100]
+        final fun <get-start>(): kotlin/UInt // platform.mtd/erase_info_user.start.<get-start>|<get-start>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-start>(kotlin/UInt) // platform.mtd/erase_info_user.start.<set-start>|<set-start>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/erase_info_user.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.mtd/erase_info_user64 : kotlinx.cinterop/CStructVar { // platform.mtd/erase_info_user64|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/erase_info_user64.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.mtd/erase_info_user64.length|{}length[100]
+        final fun <get-length>(): kotlin/ULong // platform.mtd/erase_info_user64.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-length>(kotlin/ULong) // platform.mtd/erase_info_user64.length.<set-length>|<set-length>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var start // platform.mtd/erase_info_user64.start|{}start[100]
+        final fun <get-start>(): kotlin/ULong // platform.mtd/erase_info_user64.start.<get-start>|<get-start>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-start>(kotlin/ULong) // platform.mtd/erase_info_user64.start.<set-start>|<set-start>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/erase_info_user64.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.mtd/inftl_bci : kotlinx.cinterop/CStructVar { // platform.mtd/inftl_bci|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/inftl_bci.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ECCsig // platform.mtd/inftl_bci.ECCsig|{}ECCsig[100]
+        final fun <get-ECCsig>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.mtd/inftl_bci.ECCsig.<get-ECCsig>|<get-ECCsig>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var Status // platform.mtd/inftl_bci.Status|{}Status[100]
+        final fun <get-Status>(): kotlin/UByte // platform.mtd/inftl_bci.Status.<get-Status>|<get-Status>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-Status>(kotlin/UByte) // platform.mtd/inftl_bci.Status.<set-Status>|<set-Status>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var Status1 // platform.mtd/inftl_bci.Status1|{}Status1[100]
+        final fun <get-Status1>(): kotlin/UByte // platform.mtd/inftl_bci.Status1.<get-Status1>|<get-Status1>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-Status1>(kotlin/UByte) // platform.mtd/inftl_bci.Status1.<set-Status1>|<set-Status1>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/inftl_bci.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/inftl_oob : kotlinx.cinterop/CStructVar { // platform.mtd/inftl_oob|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/inftl_oob.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val b // platform.mtd/inftl_oob.b|{}b[100]
+        final fun <get-b>(): platform.mtd/inftl_bci // platform.mtd/inftl_oob.b.<get-b>|<get-b>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val u // platform.mtd/inftl_oob.u|{}u[100]
+        final fun <get-u>(): platform.mtd/inftl_uci // platform.mtd/inftl_oob.u.<get-u>|<get-u>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/inftl_oob.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=16) */
+}
+
+final class platform.mtd/inftl_uci : kotlinx.cinterop/CStructVar { // platform.mtd/inftl_uci|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/inftl_uci.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val a // platform.mtd/inftl_uci.a|{}a[100]
+        final fun <get-a>(): platform.mtd/inftl_unithead1 // platform.mtd/inftl_uci.a.<get-a>|<get-a>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val b // platform.mtd/inftl_uci.b|{}b[100]
+        final fun <get-b>(): platform.mtd/inftl_unithead2 // platform.mtd/inftl_uci.b.<get-b>|<get-b>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val c // platform.mtd/inftl_uci.c|{}c[100]
+        final fun <get-c>(): platform.mtd/inftl_unittail // platform.mtd/inftl_uci.c.<get-c>|<get-c>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/inftl_uci.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/inftl_unithead1 : kotlinx.cinterop/CStructVar { // platform.mtd/inftl_unithead1|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/inftl_unithead1.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var ANAC // platform.mtd/inftl_unithead1.ANAC|{}ANAC[100]
+        final fun <get-ANAC>(): kotlin/UByte // platform.mtd/inftl_unithead1.ANAC.<get-ANAC>|<get-ANAC>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-ANAC>(kotlin/UByte) // platform.mtd/inftl_unithead1.ANAC.<set-ANAC>|<set-ANAC>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var NACs // platform.mtd/inftl_unithead1.NACs|{}NACs[100]
+        final fun <get-NACs>(): kotlin/UByte // platform.mtd/inftl_unithead1.NACs.<get-NACs>|<get-NACs>(){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+        final fun <set-NACs>(kotlin/UByte) // platform.mtd/inftl_unithead1.NACs.<set-NACs>|<set-NACs>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+    final var discarded // platform.mtd/inftl_unithead1.discarded|{}discarded[100]
+        final fun <get-discarded>(): kotlin/UByte // platform.mtd/inftl_unithead1.discarded.<get-discarded>|<get-discarded>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-discarded>(kotlin/UByte) // platform.mtd/inftl_unithead1.discarded.<set-discarded>|<set-discarded>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+    final var parityPerField // platform.mtd/inftl_unithead1.parityPerField|{}parityPerField[100]
+        final fun <get-parityPerField>(): kotlin/UByte // platform.mtd/inftl_unithead1.parityPerField.<get-parityPerField>|<get-parityPerField>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-parityPerField>(kotlin/UByte) // platform.mtd/inftl_unithead1.parityPerField.<set-parityPerField>|<set-parityPerField>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var prevUnitNo // platform.mtd/inftl_unithead1.prevUnitNo|{}prevUnitNo[100]
+        final fun <get-prevUnitNo>(): kotlin/UShort // platform.mtd/inftl_unithead1.prevUnitNo.<get-prevUnitNo>|<get-prevUnitNo>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-prevUnitNo>(kotlin/UShort) // platform.mtd/inftl_unithead1.prevUnitNo.<set-prevUnitNo>|<set-prevUnitNo>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var virtualUnitNo // platform.mtd/inftl_unithead1.virtualUnitNo|{}virtualUnitNo[100]
+        final fun <get-virtualUnitNo>(): kotlin/UShort // platform.mtd/inftl_unithead1.virtualUnitNo.<get-virtualUnitNo>|<get-virtualUnitNo>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-virtualUnitNo>(kotlin/UShort) // platform.mtd/inftl_unithead1.virtualUnitNo.<set-virtualUnitNo>|<set-virtualUnitNo>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/inftl_unithead1.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/inftl_unithead2 : kotlinx.cinterop/CStructVar { // platform.mtd/inftl_unithead2|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/inftl_unithead2.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var ANAC // platform.mtd/inftl_unithead2.ANAC|{}ANAC[100]
+        final fun <get-ANAC>(): kotlin/UByte // platform.mtd/inftl_unithead2.ANAC.<get-ANAC>|<get-ANAC>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-ANAC>(kotlin/UByte) // platform.mtd/inftl_unithead2.ANAC.<set-ANAC>|<set-ANAC>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+    final var NACs // platform.mtd/inftl_unithead2.NACs|{}NACs[100]
+        final fun <get-NACs>(): kotlin/UByte // platform.mtd/inftl_unithead2.NACs.<get-NACs>|<get-NACs>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-NACs>(kotlin/UByte) // platform.mtd/inftl_unithead2.NACs.<set-NACs>|<set-NACs>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var discarded // platform.mtd/inftl_unithead2.discarded|{}discarded[100]
+        final fun <get-discarded>(): kotlin/UByte // platform.mtd/inftl_unithead2.discarded.<get-discarded>|<get-discarded>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-discarded>(kotlin/UByte) // platform.mtd/inftl_unithead2.discarded.<set-discarded>|<set-discarded>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+    final var parityPerField // platform.mtd/inftl_unithead2.parityPerField|{}parityPerField[100]
+        final fun <get-parityPerField>(): kotlin/UByte // platform.mtd/inftl_unithead2.parityPerField.<get-parityPerField>|<get-parityPerField>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-parityPerField>(kotlin/UByte) // platform.mtd/inftl_unithead2.parityPerField.<set-parityPerField>|<set-parityPerField>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var prevUnitNo // platform.mtd/inftl_unithead2.prevUnitNo|{}prevUnitNo[100]
+        final fun <get-prevUnitNo>(): kotlin/UShort // platform.mtd/inftl_unithead2.prevUnitNo.<get-prevUnitNo>|<get-prevUnitNo>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-prevUnitNo>(kotlin/UShort) // platform.mtd/inftl_unithead2.prevUnitNo.<set-prevUnitNo>|<set-prevUnitNo>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var virtualUnitNo // platform.mtd/inftl_unithead2.virtualUnitNo|{}virtualUnitNo[100]
+        final fun <get-virtualUnitNo>(): kotlin/UShort // platform.mtd/inftl_unithead2.virtualUnitNo.<get-virtualUnitNo>|<get-virtualUnitNo>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-virtualUnitNo>(kotlin/UShort) // platform.mtd/inftl_unithead2.virtualUnitNo.<set-virtualUnitNo>|<set-virtualUnitNo>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/inftl_unithead2.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/inftl_unittail : kotlinx.cinterop/CStructVar { // platform.mtd/inftl_unittail|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/inftl_unittail.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val Reserved // platform.mtd/inftl_unittail.Reserved|{}Reserved[100]
+        final fun <get-Reserved>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.mtd/inftl_unittail.Reserved.<get-Reserved>|<get-Reserved>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var EraseMark // platform.mtd/inftl_unittail.EraseMark|{}EraseMark[100]
+        final fun <get-EraseMark>(): kotlin/UShort // platform.mtd/inftl_unittail.EraseMark.<get-EraseMark>|<get-EraseMark>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-EraseMark>(kotlin/UShort) // platform.mtd/inftl_unittail.EraseMark.<set-EraseMark>|<set-EraseMark>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var EraseMark1 // platform.mtd/inftl_unittail.EraseMark1|{}EraseMark1[100]
+        final fun <get-EraseMark1>(): kotlin/UShort // platform.mtd/inftl_unittail.EraseMark1.<get-EraseMark1>|<get-EraseMark1>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-EraseMark1>(kotlin/UShort) // platform.mtd/inftl_unittail.EraseMark1.<set-EraseMark1>|<set-EraseMark1>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/inftl_unittail.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/mtd_ecc_stats : kotlinx.cinterop/CStructVar { // platform.mtd/mtd_ecc_stats|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/mtd_ecc_stats.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var badblocks // platform.mtd/mtd_ecc_stats.badblocks|{}badblocks[100]
+        final fun <get-badblocks>(): kotlin/UInt // platform.mtd/mtd_ecc_stats.badblocks.<get-badblocks>|<get-badblocks>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-badblocks>(kotlin/UInt) // platform.mtd/mtd_ecc_stats.badblocks.<set-badblocks>|<set-badblocks>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var bbtblocks // platform.mtd/mtd_ecc_stats.bbtblocks|{}bbtblocks[100]
+        final fun <get-bbtblocks>(): kotlin/UInt // platform.mtd/mtd_ecc_stats.bbtblocks.<get-bbtblocks>|<get-bbtblocks>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-bbtblocks>(kotlin/UInt) // platform.mtd/mtd_ecc_stats.bbtblocks.<set-bbtblocks>|<set-bbtblocks>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var corrected // platform.mtd/mtd_ecc_stats.corrected|{}corrected[100]
+        final fun <get-corrected>(): kotlin/UInt // platform.mtd/mtd_ecc_stats.corrected.<get-corrected>|<get-corrected>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-corrected>(kotlin/UInt) // platform.mtd/mtd_ecc_stats.corrected.<set-corrected>|<set-corrected>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var failed // platform.mtd/mtd_ecc_stats.failed|{}failed[100]
+        final fun <get-failed>(): kotlin/UInt // platform.mtd/mtd_ecc_stats.failed.<get-failed>|<get-failed>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-failed>(kotlin/UInt) // platform.mtd/mtd_ecc_stats.failed.<set-failed>|<set-failed>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/mtd_ecc_stats.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.mtd/mtd_info_user : kotlinx.cinterop/CStructVar { // platform.mtd/mtd_info_user|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/mtd_info_user.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var erasesize // platform.mtd/mtd_info_user.erasesize|{}erasesize[100]
+        final fun <get-erasesize>(): kotlin/UInt // platform.mtd/mtd_info_user.erasesize.<get-erasesize>|<get-erasesize>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-erasesize>(kotlin/UInt) // platform.mtd/mtd_info_user.erasesize.<set-erasesize>|<set-erasesize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var flags // platform.mtd/mtd_info_user.flags|{}flags[100]
+        final fun <get-flags>(): kotlin/UInt // platform.mtd/mtd_info_user.flags.<get-flags>|<get-flags>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-flags>(kotlin/UInt) // platform.mtd/mtd_info_user.flags.<set-flags>|<set-flags>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var oobsize // platform.mtd/mtd_info_user.oobsize|{}oobsize[100]
+        final fun <get-oobsize>(): kotlin/UInt // platform.mtd/mtd_info_user.oobsize.<get-oobsize>|<get-oobsize>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-oobsize>(kotlin/UInt) // platform.mtd/mtd_info_user.oobsize.<set-oobsize>|<set-oobsize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var padding // platform.mtd/mtd_info_user.padding|{}padding[100]
+        final fun <get-padding>(): kotlin/ULong // platform.mtd/mtd_info_user.padding.<get-padding>|<get-padding>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-padding>(kotlin/ULong) // platform.mtd/mtd_info_user.padding.<set-padding>|<set-padding>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var size // platform.mtd/mtd_info_user.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.mtd/mtd_info_user.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/UInt) // platform.mtd/mtd_info_user.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var type // platform.mtd/mtd_info_user.type|{}type[100]
+        final fun <get-type>(): kotlin/UByte // platform.mtd/mtd_info_user.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UByte) // platform.mtd/mtd_info_user.type.<set-type>|<set-type>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var writesize // platform.mtd/mtd_info_user.writesize|{}writesize[100]
+        final fun <get-writesize>(): kotlin/UInt // platform.mtd/mtd_info_user.writesize.<get-writesize>|<get-writesize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-writesize>(kotlin/UInt) // platform.mtd/mtd_info_user.writesize.<set-writesize>|<set-writesize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/mtd_info_user.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.mtd/mtd_oob_buf : kotlinx.cinterop/CStructVar { // platform.mtd/mtd_oob_buf|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/mtd_oob_buf.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.mtd/mtd_oob_buf.length|{}length[100]
+        final fun <get-length>(): kotlin/UInt // platform.mtd/mtd_oob_buf.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-length>(kotlin/UInt) // platform.mtd/mtd_oob_buf.length.<set-length>|<set-length>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var ptr // platform.mtd/mtd_oob_buf.ptr|{}ptr[100]
+        final fun <get-ptr>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.mtd/mtd_oob_buf.ptr.<get-ptr>|<get-ptr>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-ptr>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.mtd/mtd_oob_buf.ptr.<set-ptr>|<set-ptr>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var start // platform.mtd/mtd_oob_buf.start|{}start[100]
+        final fun <get-start>(): kotlin/UInt // platform.mtd/mtd_oob_buf.start.<get-start>|<get-start>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-start>(kotlin/UInt) // platform.mtd/mtd_oob_buf.start.<set-start>|<set-start>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/mtd_oob_buf.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.mtd/mtd_oob_buf64 : kotlinx.cinterop/CStructVar { // platform.mtd/mtd_oob_buf64|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/mtd_oob_buf64.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.mtd/mtd_oob_buf64.length|{}length[100]
+        final fun <get-length>(): kotlin/UInt // platform.mtd/mtd_oob_buf64.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-length>(kotlin/UInt) // platform.mtd/mtd_oob_buf64.length.<set-length>|<set-length>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var pad // platform.mtd/mtd_oob_buf64.pad|{}pad[100]
+        final fun <get-pad>(): kotlin/UInt // platform.mtd/mtd_oob_buf64.pad.<get-pad>|<get-pad>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pad>(kotlin/UInt) // platform.mtd/mtd_oob_buf64.pad.<set-pad>|<set-pad>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var start // platform.mtd/mtd_oob_buf64.start|{}start[100]
+        final fun <get-start>(): kotlin/ULong // platform.mtd/mtd_oob_buf64.start.<get-start>|<get-start>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-start>(kotlin/ULong) // platform.mtd/mtd_oob_buf64.start.<set-start>|<set-start>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var usr_ptr // platform.mtd/mtd_oob_buf64.usr_ptr|{}usr_ptr[100]
+        final fun <get-usr_ptr>(): kotlin/ULong // platform.mtd/mtd_oob_buf64.usr_ptr.<get-usr_ptr>|<get-usr_ptr>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-usr_ptr>(kotlin/ULong) // platform.mtd/mtd_oob_buf64.usr_ptr.<set-usr_ptr>|<set-usr_ptr>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/mtd_oob_buf64.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.mtd/mtd_write_req : kotlinx.cinterop/CStructVar { // platform.mtd/mtd_write_req|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/mtd_write_req.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val padding // platform.mtd/mtd_write_req.padding|{}padding[100]
+        final fun <get-padding>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.mtd/mtd_write_req.padding.<get-padding>|<get-padding>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=41) */
+
+    final var len // platform.mtd/mtd_write_req.len|{}len[100]
+        final fun <get-len>(): kotlin/ULong // platform.mtd/mtd_write_req.len.<get-len>|<get-len>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-len>(kotlin/ULong) // platform.mtd/mtd_write_req.len.<set-len>|<set-len>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var mode // platform.mtd/mtd_write_req.mode|{}mode[100]
+        final fun <get-mode>(): kotlin/UByte // platform.mtd/mtd_write_req.mode.<get-mode>|<get-mode>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-mode>(kotlin/UByte) // platform.mtd/mtd_write_req.mode.<set-mode>|<set-mode>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var ooblen // platform.mtd/mtd_write_req.ooblen|{}ooblen[100]
+        final fun <get-ooblen>(): kotlin/ULong // platform.mtd/mtd_write_req.ooblen.<get-ooblen>|<get-ooblen>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-ooblen>(kotlin/ULong) // platform.mtd/mtd_write_req.ooblen.<set-ooblen>|<set-ooblen>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var start // platform.mtd/mtd_write_req.start|{}start[100]
+        final fun <get-start>(): kotlin/ULong // platform.mtd/mtd_write_req.start.<get-start>|<get-start>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-start>(kotlin/ULong) // platform.mtd/mtd_write_req.start.<set-start>|<set-start>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var usr_data // platform.mtd/mtd_write_req.usr_data|{}usr_data[100]
+        final fun <get-usr_data>(): kotlin/ULong // platform.mtd/mtd_write_req.usr_data.<get-usr_data>|<get-usr_data>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-usr_data>(kotlin/ULong) // platform.mtd/mtd_write_req.usr_data.<set-usr_data>|<set-usr_data>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var usr_oob // platform.mtd/mtd_write_req.usr_oob|{}usr_oob[100]
+        final fun <get-usr_oob>(): kotlin/ULong // platform.mtd/mtd_write_req.usr_oob.<get-usr_oob>|<get-usr_oob>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-usr_oob>(kotlin/ULong) // platform.mtd/mtd_write_req.usr_oob.<set-usr_oob>|<set-usr_oob>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/mtd_write_req.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.mtd/nand_ecclayout_user : kotlinx.cinterop/CStructVar { // platform.mtd/nand_ecclayout_user|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nand_ecclayout_user.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val eccpos // platform.mtd/nand_ecclayout_user.eccpos|{}eccpos[100]
+        final fun <get-eccpos>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.mtd/nand_ecclayout_user.eccpos.<get-eccpos>|<get-eccpos>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+    final val oobfree // platform.mtd/nand_ecclayout_user.oobfree|{}oobfree[100]
+        final fun <get-oobfree>(): kotlinx.cinterop/CPointer<platform.mtd/nand_oobfree> // platform.mtd/nand_ecclayout_user.oobfree.<get-oobfree>|<get-oobfree>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=264) */
+
+    final var eccbytes // platform.mtd/nand_ecclayout_user.eccbytes|{}eccbytes[100]
+        final fun <get-eccbytes>(): kotlin/UInt // platform.mtd/nand_ecclayout_user.eccbytes.<get-eccbytes>|<get-eccbytes>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-eccbytes>(kotlin/UInt) // platform.mtd/nand_ecclayout_user.eccbytes.<set-eccbytes>|<set-eccbytes>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var oobavail // platform.mtd/nand_ecclayout_user.oobavail|{}oobavail[100]
+        final fun <get-oobavail>(): kotlin/UInt // platform.mtd/nand_ecclayout_user.oobavail.<get-oobavail>|<get-oobavail>(){}[100] /* native-layout: CStruct.MemberAt(offset=260) */
+        final fun <set-oobavail>(kotlin/UInt) // platform.mtd/nand_ecclayout_user.oobavail.<set-oobavail>|<set-oobavail>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=260) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nand_ecclayout_user.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=328) */
+}
+
+final class platform.mtd/nand_oobfree : kotlinx.cinterop/CStructVar { // platform.mtd/nand_oobfree|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nand_oobfree.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.mtd/nand_oobfree.length|{}length[100]
+        final fun <get-length>(): kotlin/UInt // platform.mtd/nand_oobfree.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-length>(kotlin/UInt) // platform.mtd/nand_oobfree.length.<set-length>|<set-length>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var offset // platform.mtd/nand_oobfree.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.mtd/nand_oobfree.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-offset>(kotlin/UInt) // platform.mtd/nand_oobfree.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nand_oobfree.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.mtd/nand_oobinfo : kotlinx.cinterop/CStructVar { // platform.mtd/nand_oobinfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nand_oobinfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val eccpos // platform.mtd/nand_oobinfo.eccpos|{}eccpos[100]
+        final fun <get-eccpos>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.mtd/nand_oobinfo.eccpos.<get-eccpos>|<get-eccpos>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=72) */
+    final val oobfree // platform.mtd/nand_oobinfo.oobfree|{}oobfree[100]
+        final fun <get-oobfree>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.mtd/nand_oobinfo.oobfree.<get-oobfree>|<get-oobfree>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var eccbytes // platform.mtd/nand_oobinfo.eccbytes|{}eccbytes[100]
+        final fun <get-eccbytes>(): kotlin/UInt // platform.mtd/nand_oobinfo.eccbytes.<get-eccbytes>|<get-eccbytes>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-eccbytes>(kotlin/UInt) // platform.mtd/nand_oobinfo.eccbytes.<set-eccbytes>|<set-eccbytes>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var useecc // platform.mtd/nand_oobinfo.useecc|{}useecc[100]
+        final fun <get-useecc>(): kotlin/UInt // platform.mtd/nand_oobinfo.useecc.<get-useecc>|<get-useecc>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-useecc>(kotlin/UInt) // platform.mtd/nand_oobinfo.useecc.<set-useecc>|<set-useecc>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nand_oobinfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=200) */
+}
+
+final class platform.mtd/nftl_bci : kotlinx.cinterop/CStructVar { // platform.mtd/nftl_bci|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nftl_bci.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ECCSig // platform.mtd/nftl_bci.ECCSig|{}ECCSig[100]
+        final fun <get-ECCSig>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.mtd/nftl_bci.ECCSig.<get-ECCSig>|<get-ECCSig>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var Status // platform.mtd/nftl_bci.Status|{}Status[100]
+        final fun <get-Status>(): kotlin/UByte // platform.mtd/nftl_bci.Status.<get-Status>|<get-Status>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-Status>(kotlin/UByte) // platform.mtd/nftl_bci.Status.<set-Status>|<set-Status>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var Status1 // platform.mtd/nftl_bci.Status1|{}Status1[100]
+        final fun <get-Status1>(): kotlin/UByte // platform.mtd/nftl_bci.Status1.<get-Status1>|<get-Status1>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-Status1>(kotlin/UByte) // platform.mtd/nftl_bci.Status1.<set-Status1>|<set-Status1>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nftl_bci.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/nftl_oob : kotlinx.cinterop/CStructVar { // platform.mtd/nftl_oob|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nftl_oob.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val b // platform.mtd/nftl_oob.b|{}b[100]
+        final fun <get-b>(): platform.mtd/nftl_bci // platform.mtd/nftl_oob.b.<get-b>|<get-b>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val u // platform.mtd/nftl_oob.u|{}u[100]
+        final fun <get-u>(): platform.mtd/nftl_uci // platform.mtd/nftl_oob.u.<get-u>|<get-u>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nftl_oob.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=16) */
+}
+
+final class platform.mtd/nftl_uci : kotlinx.cinterop/CStructVar { // platform.mtd/nftl_uci|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nftl_uci.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val a // platform.mtd/nftl_uci.a|{}a[100]
+        final fun <get-a>(): platform.mtd/nftl_uci0 // platform.mtd/nftl_uci.a.<get-a>|<get-a>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val b // platform.mtd/nftl_uci.b|{}b[100]
+        final fun <get-b>(): platform.mtd/nftl_uci1 // platform.mtd/nftl_uci.b.<get-b>|<get-b>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val c // platform.mtd/nftl_uci.c|{}c[100]
+        final fun <get-c>(): platform.mtd/nftl_uci2 // platform.mtd/nftl_uci.c.<get-c>|<get-c>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nftl_uci.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/nftl_uci0 : kotlinx.cinterop/CStructVar { // platform.mtd/nftl_uci0|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nftl_uci0.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var ReplUnitNum // platform.mtd/nftl_uci0.ReplUnitNum|{}ReplUnitNum[100]
+        final fun <get-ReplUnitNum>(): kotlin/UShort // platform.mtd/nftl_uci0.ReplUnitNum.<get-ReplUnitNum>|<get-ReplUnitNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-ReplUnitNum>(kotlin/UShort) // platform.mtd/nftl_uci0.ReplUnitNum.<set-ReplUnitNum>|<set-ReplUnitNum>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var SpareReplUnitNum // platform.mtd/nftl_uci0.SpareReplUnitNum|{}SpareReplUnitNum[100]
+        final fun <get-SpareReplUnitNum>(): kotlin/UShort // platform.mtd/nftl_uci0.SpareReplUnitNum.<get-SpareReplUnitNum>|<get-SpareReplUnitNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-SpareReplUnitNum>(kotlin/UShort) // platform.mtd/nftl_uci0.SpareReplUnitNum.<set-SpareReplUnitNum>|<set-SpareReplUnitNum>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var SpareVirtUnitNum // platform.mtd/nftl_uci0.SpareVirtUnitNum|{}SpareVirtUnitNum[100]
+        final fun <get-SpareVirtUnitNum>(): kotlin/UShort // platform.mtd/nftl_uci0.SpareVirtUnitNum.<get-SpareVirtUnitNum>|<get-SpareVirtUnitNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-SpareVirtUnitNum>(kotlin/UShort) // platform.mtd/nftl_uci0.SpareVirtUnitNum.<set-SpareVirtUnitNum>|<set-SpareVirtUnitNum>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var VirtUnitNum // platform.mtd/nftl_uci0.VirtUnitNum|{}VirtUnitNum[100]
+        final fun <get-VirtUnitNum>(): kotlin/UShort // platform.mtd/nftl_uci0.VirtUnitNum.<get-VirtUnitNum>|<get-VirtUnitNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-VirtUnitNum>(kotlin/UShort) // platform.mtd/nftl_uci0.VirtUnitNum.<set-VirtUnitNum>|<set-VirtUnitNum>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nftl_uci0.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/nftl_uci1 : kotlinx.cinterop/CStructVar { // platform.mtd/nftl_uci1|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nftl_uci1.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var EraseMark // platform.mtd/nftl_uci1.EraseMark|{}EraseMark[100]
+        final fun <get-EraseMark>(): kotlin/UShort // platform.mtd/nftl_uci1.EraseMark.<get-EraseMark>|<get-EraseMark>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-EraseMark>(kotlin/UShort) // platform.mtd/nftl_uci1.EraseMark.<set-EraseMark>|<set-EraseMark>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var EraseMark1 // platform.mtd/nftl_uci1.EraseMark1|{}EraseMark1[100]
+        final fun <get-EraseMark1>(): kotlin/UShort // platform.mtd/nftl_uci1.EraseMark1.<get-EraseMark1>|<get-EraseMark1>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-EraseMark1>(kotlin/UShort) // platform.mtd/nftl_uci1.EraseMark1.<set-EraseMark1>|<set-EraseMark1>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var WearInfo // platform.mtd/nftl_uci1.WearInfo|{}WearInfo[100]
+        final fun <get-WearInfo>(): kotlin/UInt // platform.mtd/nftl_uci1.WearInfo.<get-WearInfo>|<get-WearInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-WearInfo>(kotlin/UInt) // platform.mtd/nftl_uci1.WearInfo.<set-WearInfo>|<set-WearInfo>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nftl_uci1.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/nftl_uci2 : kotlinx.cinterop/CStructVar { // platform.mtd/nftl_uci2|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/nftl_uci2.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var FoldMark // platform.mtd/nftl_uci2.FoldMark|{}FoldMark[100]
+        final fun <get-FoldMark>(): kotlin/UShort // platform.mtd/nftl_uci2.FoldMark.<get-FoldMark>|<get-FoldMark>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-FoldMark>(kotlin/UShort) // platform.mtd/nftl_uci2.FoldMark.<set-FoldMark>|<set-FoldMark>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var FoldMark1 // platform.mtd/nftl_uci2.FoldMark1|{}FoldMark1[100]
+        final fun <get-FoldMark1>(): kotlin/UShort // platform.mtd/nftl_uci2.FoldMark1.<get-FoldMark1>|<get-FoldMark1>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-FoldMark1>(kotlin/UShort) // platform.mtd/nftl_uci2.FoldMark1.<set-FoldMark1>|<set-FoldMark1>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var unused // platform.mtd/nftl_uci2.unused|{}unused[100]
+        final fun <get-unused>(): kotlin/UInt // platform.mtd/nftl_uci2.unused.<get-unused>|<get-unused>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-unused>(kotlin/UInt) // platform.mtd/nftl_uci2.unused.<set-unused>|<set-unused>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/nftl_uci2.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=8) */
+}
+
+final class platform.mtd/otp_info : kotlinx.cinterop/CStructVar { // platform.mtd/otp_info|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/otp_info.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.mtd/otp_info.length|{}length[100]
+        final fun <get-length>(): kotlin/UInt // platform.mtd/otp_info.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-length>(kotlin/UInt) // platform.mtd/otp_info.length.<set-length>|<set-length>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var locked // platform.mtd/otp_info.locked|{}locked[100]
+        final fun <get-locked>(): kotlin/UInt // platform.mtd/otp_info.locked.<get-locked>|<get-locked>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-locked>(kotlin/UInt) // platform.mtd/otp_info.locked.<set-locked>|<set-locked>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var start // platform.mtd/otp_info.start|{}start[100]
+        final fun <get-start>(): kotlin/UInt // platform.mtd/otp_info.start.<get-start>|<get-start>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-start>(kotlin/UInt) // platform.mtd/otp_info.start.<set-start>|<set-start>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/otp_info.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.mtd/region_info_user : kotlinx.cinterop/CStructVar { // platform.mtd/region_info_user|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.mtd/region_info_user.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var erasesize // platform.mtd/region_info_user.erasesize|{}erasesize[100]
+        final fun <get-erasesize>(): kotlin/UInt // platform.mtd/region_info_user.erasesize.<get-erasesize>|<get-erasesize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-erasesize>(kotlin/UInt) // platform.mtd/region_info_user.erasesize.<set-erasesize>|<set-erasesize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var numblocks // platform.mtd/region_info_user.numblocks|{}numblocks[100]
+        final fun <get-numblocks>(): kotlin/UInt // platform.mtd/region_info_user.numblocks.<get-numblocks>|<get-numblocks>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-numblocks>(kotlin/UInt) // platform.mtd/region_info_user.numblocks.<set-numblocks>|<set-numblocks>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var offset // platform.mtd/region_info_user.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.mtd/region_info_user.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-offset>(kotlin/UInt) // platform.mtd/region_info_user.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var regionindex // platform.mtd/region_info_user.regionindex|{}regionindex[100]
+        final fun <get-regionindex>(): kotlin/UInt // platform.mtd/region_info_user.regionindex.<get-regionindex>|<get-regionindex>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-regionindex>(kotlin/UInt) // platform.mtd/region_info_user.regionindex.<set-regionindex>|<set-regionindex>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.mtd/region_info_user.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final const val platform.mtd/ERASE_MARK // platform.mtd/ERASE_MARK|{}ERASE_MARK[100]
+    final fun platform.mtd/<get-ERASE_MARK>(): kotlin/Int // platform.mtd/ERASE_MARK.<get-ERASE_MARK>|<get-ERASE_MARK>(){}[100]
+final const val platform.mtd/FOLD_MARK_IN_PROGRESS // platform.mtd/FOLD_MARK_IN_PROGRESS|{}FOLD_MARK_IN_PROGRESS[100]
+    final fun platform.mtd/<get-FOLD_MARK_IN_PROGRESS>(): kotlin/Int // platform.mtd/FOLD_MARK_IN_PROGRESS.<get-FOLD_MARK_IN_PROGRESS>|<get-FOLD_MARK_IN_PROGRESS>(){}[100]
+final const val platform.mtd/INFTL_BDTL // platform.mtd/INFTL_BDTL|{}INFTL_BDTL[100]
+    final fun platform.mtd/<get-INFTL_BDTL>(): kotlin/Int // platform.mtd/INFTL_BDTL.<get-INFTL_BDTL>|<get-INFTL_BDTL>(){}[100]
+final const val platform.mtd/INFTL_BINARY // platform.mtd/INFTL_BINARY|{}INFTL_BINARY[100]
+    final fun platform.mtd/<get-INFTL_BINARY>(): kotlin/Int // platform.mtd/INFTL_BINARY.<get-INFTL_BINARY>|<get-INFTL_BINARY>(){}[100]
+final const val platform.mtd/INFTL_LAST // platform.mtd/INFTL_LAST|{}INFTL_LAST[100]
+    final fun platform.mtd/<get-INFTL_LAST>(): kotlin/UInt // platform.mtd/INFTL_LAST.<get-INFTL_LAST>|<get-INFTL_LAST>(){}[100]
+final const val platform.mtd/MAX_ERASE_ZONES // platform.mtd/MAX_ERASE_ZONES|{}MAX_ERASE_ZONES[100]
+    final fun platform.mtd/<get-MAX_ERASE_ZONES>(): kotlin/Int // platform.mtd/MAX_ERASE_ZONES.<get-MAX_ERASE_ZONES>|<get-MAX_ERASE_ZONES>(){}[100]
+final const val platform.mtd/MTD_ABSENT // platform.mtd/MTD_ABSENT|{}MTD_ABSENT[100]
+    final fun platform.mtd/<get-MTD_ABSENT>(): kotlin/Int // platform.mtd/MTD_ABSENT.<get-MTD_ABSENT>|<get-MTD_ABSENT>(){}[100]
+final const val platform.mtd/MTD_BIT_WRITEABLE // platform.mtd/MTD_BIT_WRITEABLE|{}MTD_BIT_WRITEABLE[100]
+    final fun platform.mtd/<get-MTD_BIT_WRITEABLE>(): kotlin/Int // platform.mtd/MTD_BIT_WRITEABLE.<get-MTD_BIT_WRITEABLE>|<get-MTD_BIT_WRITEABLE>(){}[100]
+final const val platform.mtd/MTD_CAP_NANDFLASH // platform.mtd/MTD_CAP_NANDFLASH|{}MTD_CAP_NANDFLASH[100]
+    final fun platform.mtd/<get-MTD_CAP_NANDFLASH>(): kotlin/Int // platform.mtd/MTD_CAP_NANDFLASH.<get-MTD_CAP_NANDFLASH>|<get-MTD_CAP_NANDFLASH>(){}[100]
+final const val platform.mtd/MTD_CAP_NORFLASH // platform.mtd/MTD_CAP_NORFLASH|{}MTD_CAP_NORFLASH[100]
+    final fun platform.mtd/<get-MTD_CAP_NORFLASH>(): kotlin/Int // platform.mtd/MTD_CAP_NORFLASH.<get-MTD_CAP_NORFLASH>|<get-MTD_CAP_NORFLASH>(){}[100]
+final const val platform.mtd/MTD_CAP_NVRAM // platform.mtd/MTD_CAP_NVRAM|{}MTD_CAP_NVRAM[100]
+    final fun platform.mtd/<get-MTD_CAP_NVRAM>(): kotlin/Int // platform.mtd/MTD_CAP_NVRAM.<get-MTD_CAP_NVRAM>|<get-MTD_CAP_NVRAM>(){}[100]
+final const val platform.mtd/MTD_CAP_RAM // platform.mtd/MTD_CAP_RAM|{}MTD_CAP_RAM[100]
+    final fun platform.mtd/<get-MTD_CAP_RAM>(): kotlin/Int // platform.mtd/MTD_CAP_RAM.<get-MTD_CAP_RAM>|<get-MTD_CAP_RAM>(){}[100]
+final const val platform.mtd/MTD_CAP_ROM // platform.mtd/MTD_CAP_ROM|{}MTD_CAP_ROM[100]
+    final fun platform.mtd/<get-MTD_CAP_ROM>(): kotlin/Int // platform.mtd/MTD_CAP_ROM.<get-MTD_CAP_ROM>|<get-MTD_CAP_ROM>(){}[100]
+final const val platform.mtd/MTD_DATAFLASH // platform.mtd/MTD_DATAFLASH|{}MTD_DATAFLASH[100]
+    final fun platform.mtd/<get-MTD_DATAFLASH>(): kotlin/Int // platform.mtd/MTD_DATAFLASH.<get-MTD_DATAFLASH>|<get-MTD_DATAFLASH>(){}[100]
+final const val platform.mtd/MTD_FILE_MODE_NORMAL // platform.mtd/MTD_FILE_MODE_NORMAL|{}MTD_FILE_MODE_NORMAL[100]
+    final fun platform.mtd/<get-MTD_FILE_MODE_NORMAL>(): kotlin/UInt // platform.mtd/MTD_FILE_MODE_NORMAL.<get-MTD_FILE_MODE_NORMAL>|<get-MTD_FILE_MODE_NORMAL>(){}[100]
+final const val platform.mtd/MTD_FILE_MODE_OTP_FACTORY // platform.mtd/MTD_FILE_MODE_OTP_FACTORY|{}MTD_FILE_MODE_OTP_FACTORY[100]
+    final fun platform.mtd/<get-MTD_FILE_MODE_OTP_FACTORY>(): kotlin/UInt // platform.mtd/MTD_FILE_MODE_OTP_FACTORY.<get-MTD_FILE_MODE_OTP_FACTORY>|<get-MTD_FILE_MODE_OTP_FACTORY>(){}[100]
+final const val platform.mtd/MTD_FILE_MODE_OTP_USER // platform.mtd/MTD_FILE_MODE_OTP_USER|{}MTD_FILE_MODE_OTP_USER[100]
+    final fun platform.mtd/<get-MTD_FILE_MODE_OTP_USER>(): kotlin/UInt // platform.mtd/MTD_FILE_MODE_OTP_USER.<get-MTD_FILE_MODE_OTP_USER>|<get-MTD_FILE_MODE_OTP_USER>(){}[100]
+final const val platform.mtd/MTD_FILE_MODE_RAW // platform.mtd/MTD_FILE_MODE_RAW|{}MTD_FILE_MODE_RAW[100]
+    final fun platform.mtd/<get-MTD_FILE_MODE_RAW>(): kotlin/UInt // platform.mtd/MTD_FILE_MODE_RAW.<get-MTD_FILE_MODE_RAW>|<get-MTD_FILE_MODE_RAW>(){}[100]
+final const val platform.mtd/MTD_MAX_ECCPOS_ENTRIES // platform.mtd/MTD_MAX_ECCPOS_ENTRIES|{}MTD_MAX_ECCPOS_ENTRIES[100]
+    final fun platform.mtd/<get-MTD_MAX_ECCPOS_ENTRIES>(): kotlin/Int // platform.mtd/MTD_MAX_ECCPOS_ENTRIES.<get-MTD_MAX_ECCPOS_ENTRIES>|<get-MTD_MAX_ECCPOS_ENTRIES>(){}[100]
+final const val platform.mtd/MTD_MAX_OOBFREE_ENTRIES // platform.mtd/MTD_MAX_OOBFREE_ENTRIES|{}MTD_MAX_OOBFREE_ENTRIES[100]
+    final fun platform.mtd/<get-MTD_MAX_OOBFREE_ENTRIES>(): kotlin/Int // platform.mtd/MTD_MAX_OOBFREE_ENTRIES.<get-MTD_MAX_OOBFREE_ENTRIES>|<get-MTD_MAX_OOBFREE_ENTRIES>(){}[100]
+final const val platform.mtd/MTD_MLCNANDFLASH // platform.mtd/MTD_MLCNANDFLASH|{}MTD_MLCNANDFLASH[100]
+    final fun platform.mtd/<get-MTD_MLCNANDFLASH>(): kotlin/Int // platform.mtd/MTD_MLCNANDFLASH.<get-MTD_MLCNANDFLASH>|<get-MTD_MLCNANDFLASH>(){}[100]
+final const val platform.mtd/MTD_NANDECC_AUTOPLACE // platform.mtd/MTD_NANDECC_AUTOPLACE|{}MTD_NANDECC_AUTOPLACE[100]
+    final fun platform.mtd/<get-MTD_NANDECC_AUTOPLACE>(): kotlin/Int // platform.mtd/MTD_NANDECC_AUTOPLACE.<get-MTD_NANDECC_AUTOPLACE>|<get-MTD_NANDECC_AUTOPLACE>(){}[100]
+final const val platform.mtd/MTD_NANDECC_AUTOPL_USR // platform.mtd/MTD_NANDECC_AUTOPL_USR|{}MTD_NANDECC_AUTOPL_USR[100]
+    final fun platform.mtd/<get-MTD_NANDECC_AUTOPL_USR>(): kotlin/Int // platform.mtd/MTD_NANDECC_AUTOPL_USR.<get-MTD_NANDECC_AUTOPL_USR>|<get-MTD_NANDECC_AUTOPL_USR>(){}[100]
+final const val platform.mtd/MTD_NANDECC_OFF // platform.mtd/MTD_NANDECC_OFF|{}MTD_NANDECC_OFF[100]
+    final fun platform.mtd/<get-MTD_NANDECC_OFF>(): kotlin/Int // platform.mtd/MTD_NANDECC_OFF.<get-MTD_NANDECC_OFF>|<get-MTD_NANDECC_OFF>(){}[100]
+final const val platform.mtd/MTD_NANDECC_PLACE // platform.mtd/MTD_NANDECC_PLACE|{}MTD_NANDECC_PLACE[100]
+    final fun platform.mtd/<get-MTD_NANDECC_PLACE>(): kotlin/Int // platform.mtd/MTD_NANDECC_PLACE.<get-MTD_NANDECC_PLACE>|<get-MTD_NANDECC_PLACE>(){}[100]
+final const val platform.mtd/MTD_NANDECC_PLACEONLY // platform.mtd/MTD_NANDECC_PLACEONLY|{}MTD_NANDECC_PLACEONLY[100]
+    final fun platform.mtd/<get-MTD_NANDECC_PLACEONLY>(): kotlin/Int // platform.mtd/MTD_NANDECC_PLACEONLY.<get-MTD_NANDECC_PLACEONLY>|<get-MTD_NANDECC_PLACEONLY>(){}[100]
+final const val platform.mtd/MTD_NANDFLASH // platform.mtd/MTD_NANDFLASH|{}MTD_NANDFLASH[100]
+    final fun platform.mtd/<get-MTD_NANDFLASH>(): kotlin/Int // platform.mtd/MTD_NANDFLASH.<get-MTD_NANDFLASH>|<get-MTD_NANDFLASH>(){}[100]
+final const val platform.mtd/MTD_NORFLASH // platform.mtd/MTD_NORFLASH|{}MTD_NORFLASH[100]
+    final fun platform.mtd/<get-MTD_NORFLASH>(): kotlin/Int // platform.mtd/MTD_NORFLASH.<get-MTD_NORFLASH>|<get-MTD_NORFLASH>(){}[100]
+final const val platform.mtd/MTD_NO_ERASE // platform.mtd/MTD_NO_ERASE|{}MTD_NO_ERASE[100]
+    final fun platform.mtd/<get-MTD_NO_ERASE>(): kotlin/Int // platform.mtd/MTD_NO_ERASE.<get-MTD_NO_ERASE>|<get-MTD_NO_ERASE>(){}[100]
+final const val platform.mtd/MTD_OPS_AUTO_OOB // platform.mtd/MTD_OPS_AUTO_OOB|{}MTD_OPS_AUTO_OOB[100]
+    final fun platform.mtd/<get-MTD_OPS_AUTO_OOB>(): kotlin/UInt // platform.mtd/MTD_OPS_AUTO_OOB.<get-MTD_OPS_AUTO_OOB>|<get-MTD_OPS_AUTO_OOB>(){}[100]
+final const val platform.mtd/MTD_OPS_PLACE_OOB // platform.mtd/MTD_OPS_PLACE_OOB|{}MTD_OPS_PLACE_OOB[100]
+    final fun platform.mtd/<get-MTD_OPS_PLACE_OOB>(): kotlin/UInt // platform.mtd/MTD_OPS_PLACE_OOB.<get-MTD_OPS_PLACE_OOB>|<get-MTD_OPS_PLACE_OOB>(){}[100]
+final const val platform.mtd/MTD_OPS_RAW // platform.mtd/MTD_OPS_RAW|{}MTD_OPS_RAW[100]
+    final fun platform.mtd/<get-MTD_OPS_RAW>(): kotlin/UInt // platform.mtd/MTD_OPS_RAW.<get-MTD_OPS_RAW>|<get-MTD_OPS_RAW>(){}[100]
+final const val platform.mtd/MTD_OTP_FACTORY // platform.mtd/MTD_OTP_FACTORY|{}MTD_OTP_FACTORY[100]
+    final fun platform.mtd/<get-MTD_OTP_FACTORY>(): kotlin/Int // platform.mtd/MTD_OTP_FACTORY.<get-MTD_OTP_FACTORY>|<get-MTD_OTP_FACTORY>(){}[100]
+final const val platform.mtd/MTD_OTP_OFF // platform.mtd/MTD_OTP_OFF|{}MTD_OTP_OFF[100]
+    final fun platform.mtd/<get-MTD_OTP_OFF>(): kotlin/Int // platform.mtd/MTD_OTP_OFF.<get-MTD_OTP_OFF>|<get-MTD_OTP_OFF>(){}[100]
+final const val platform.mtd/MTD_OTP_USER // platform.mtd/MTD_OTP_USER|{}MTD_OTP_USER[100]
+    final fun platform.mtd/<get-MTD_OTP_USER>(): kotlin/Int // platform.mtd/MTD_OTP_USER.<get-MTD_OTP_USER>|<get-MTD_OTP_USER>(){}[100]
+final const val platform.mtd/MTD_POWERUP_LOCK // platform.mtd/MTD_POWERUP_LOCK|{}MTD_POWERUP_LOCK[100]
+    final fun platform.mtd/<get-MTD_POWERUP_LOCK>(): kotlin/Int // platform.mtd/MTD_POWERUP_LOCK.<get-MTD_POWERUP_LOCK>|<get-MTD_POWERUP_LOCK>(){}[100]
+final const val platform.mtd/MTD_RAM // platform.mtd/MTD_RAM|{}MTD_RAM[100]
+    final fun platform.mtd/<get-MTD_RAM>(): kotlin/Int // platform.mtd/MTD_RAM.<get-MTD_RAM>|<get-MTD_RAM>(){}[100]
+final const val platform.mtd/MTD_ROM // platform.mtd/MTD_ROM|{}MTD_ROM[100]
+    final fun platform.mtd/<get-MTD_ROM>(): kotlin/Int // platform.mtd/MTD_ROM.<get-MTD_ROM>|<get-MTD_ROM>(){}[100]
+final const val platform.mtd/MTD_SLC_ON_MLC_EMULATION // platform.mtd/MTD_SLC_ON_MLC_EMULATION|{}MTD_SLC_ON_MLC_EMULATION[100]
+    final fun platform.mtd/<get-MTD_SLC_ON_MLC_EMULATION>(): kotlin/Int // platform.mtd/MTD_SLC_ON_MLC_EMULATION.<get-MTD_SLC_ON_MLC_EMULATION>|<get-MTD_SLC_ON_MLC_EMULATION>(){}[100]
+final const val platform.mtd/MTD_UBIVOLUME // platform.mtd/MTD_UBIVOLUME|{}MTD_UBIVOLUME[100]
+    final fun platform.mtd/<get-MTD_UBIVOLUME>(): kotlin/Int // platform.mtd/MTD_UBIVOLUME.<get-MTD_UBIVOLUME>|<get-MTD_UBIVOLUME>(){}[100]
+final const val platform.mtd/MTD_WRITEABLE // platform.mtd/MTD_WRITEABLE|{}MTD_WRITEABLE[100]
+    final fun platform.mtd/<get-MTD_WRITEABLE>(): kotlin/Int // platform.mtd/MTD_WRITEABLE.<get-MTD_WRITEABLE>|<get-MTD_WRITEABLE>(){}[100]
+final const val platform.mtd/OSAK_VERSION // platform.mtd/OSAK_VERSION|{}OSAK_VERSION[100]
+    final fun platform.mtd/<get-OSAK_VERSION>(): kotlin/Int // platform.mtd/OSAK_VERSION.<get-OSAK_VERSION>|<get-OSAK_VERSION>(){}[100]
+final const val platform.mtd/PERCENTUSED // platform.mtd/PERCENTUSED|{}PERCENTUSED[100]
+    final fun platform.mtd/<get-PERCENTUSED>(): kotlin/Int // platform.mtd/PERCENTUSED.<get-PERCENTUSED>|<get-PERCENTUSED>(){}[100]
+final const val platform.mtd/SECTORSIZE // platform.mtd/SECTORSIZE|{}SECTORSIZE[100]
+    final fun platform.mtd/<get-SECTORSIZE>(): kotlin/Int // platform.mtd/SECTORSIZE.<get-SECTORSIZE>|<get-SECTORSIZE>(){}[100]
+final const val platform.mtd/SECTOR_DELETED // platform.mtd/SECTOR_DELETED|{}SECTOR_DELETED[100]
+    final fun platform.mtd/<get-SECTOR_DELETED>(): kotlin/Int // platform.mtd/SECTOR_DELETED.<get-SECTOR_DELETED>|<get-SECTOR_DELETED>(){}[100]
+final const val platform.mtd/SECTOR_FREE // platform.mtd/SECTOR_FREE|{}SECTOR_FREE[100]
+    final fun platform.mtd/<get-SECTOR_FREE>(): kotlin/Int // platform.mtd/SECTOR_FREE.<get-SECTOR_FREE>|<get-SECTOR_FREE>(){}[100]
+final const val platform.mtd/SECTOR_IGNORE // platform.mtd/SECTOR_IGNORE|{}SECTOR_IGNORE[100]
+    final fun platform.mtd/<get-SECTOR_IGNORE>(): kotlin/Int // platform.mtd/SECTOR_IGNORE.<get-SECTOR_IGNORE>|<get-SECTOR_IGNORE>(){}[100]
+final const val platform.mtd/SECTOR_USED // platform.mtd/SECTOR_USED|{}SECTOR_USED[100]
+    final fun platform.mtd/<get-SECTOR_USED>(): kotlin/Int // platform.mtd/SECTOR_USED.<get-SECTOR_USED>|<get-SECTOR_USED>(){}[100]
+final const val platform.mtd/ZONE_BAD_MARKED // platform.mtd/ZONE_BAD_MARKED|{}ZONE_BAD_MARKED[100]
+    final fun platform.mtd/<get-ZONE_BAD_MARKED>(): kotlin/Int // platform.mtd/ZONE_BAD_MARKED.<get-ZONE_BAD_MARKED>|<get-ZONE_BAD_MARKED>(){}[100]
+final const val platform.mtd/ZONE_BAD_ORIGINAL // platform.mtd/ZONE_BAD_ORIGINAL|{}ZONE_BAD_ORIGINAL[100]
+    final fun platform.mtd/<get-ZONE_BAD_ORIGINAL>(): kotlin/Int // platform.mtd/ZONE_BAD_ORIGINAL.<get-ZONE_BAD_ORIGINAL>|<get-ZONE_BAD_ORIGINAL>(){}[100]
+final const val platform.mtd/ZONE_GOOD // platform.mtd/ZONE_GOOD|{}ZONE_GOOD[100]
+    final fun platform.mtd/<get-ZONE_GOOD>(): kotlin/Int // platform.mtd/ZONE_GOOD.<get-ZONE_GOOD>|<get-ZONE_GOOD>(){}[100]

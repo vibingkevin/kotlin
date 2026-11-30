@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRunCheck
 import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRunChecks
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.BinaryLibraryKind
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.KotlinNativeTargets
+import org.jetbrains.kotlin.konan.test.blackbox.support.settings.KotlinNativeHome
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.Timeouts
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.configurables
 import org.jetbrains.kotlin.konan.test.blackbox.support.util.*
@@ -97,11 +98,29 @@ abstract class AbstractNativeCExportTest() : AbstractNativeSimpleTest() {
             ?.let { testPathFull.resolve(it).readText() }
 
         val testCase = generateCExportTestCase(testPathFull, ktSources, goldenData = goldenData, regexes = regexes, exitCode = exitCode)
-        val binaryLibrary = testCompilationFactory.testCaseToBinaryLibrary(
+        val binaryCompilation = testCompilationFactory.testCaseToBinaryLibrary(
             testCase,
             testRunSettings,
             kind = testRunSettings.get<BinaryLibraryKind>(),
-        ).result.assertSuccess().resultingArtifact
+        )
+        val binaryLibrary = binaryCompilation.result.assertSuccess().resultingArtifact
+
+        // Static archives leave CRT references for the consumer's final link, unlike dynamic libraries.
+        // Read the final arguments so explicit binary/free options override the default test settings.
+        val compilerArgs = binaryCompilation.getCompilerArgs()
+        fun lastOption(prefix: String) = compilerArgs.lastOrNull { it.startsWith(prefix) }?.removePrefix(prefix)
+        val crtLinkInputs = if (
+            testRunSettings.get<BinaryLibraryKind>() == BinaryLibraryKind.STATIC &&
+            testRunSettings.get<KotlinNativeTargets>().testTarget.family == Family.OHOS &&
+            (lastOption("-Xbinary=gc=")?.lowercase() in listOf("cmc", "concurrent_mark_and_copy") ||
+                    lastOption("-Xallocator=") == "crt" ||
+                    lastOption("-Xbinary=runtimeSwitchMemoryManager=") == "true")
+        ) {
+            val target = testRunSettings.get<KotlinNativeTargets>().testTarget
+            val libcrt = testRunSettings.get<KotlinNativeHome>().dir.resolve("konan/targets/${target.name}/native/libcrt.so")
+            check(libcrt.isFile) { "CExport static CRT link requires same-distribution library: $libcrt" }
+            listOf(libcrt.absolutePath)
+        } else emptyList()
 
         val clangExecutableName = "clangMain"
         // We create executable in the same directory as dynamic library because there is no rpath on Windows.
@@ -117,7 +136,7 @@ abstract class AbstractNativeCExportTest() : AbstractNativeSimpleTest() {
             outputFile = executableFile,
             libraryDirectories = listOf(binaryLibrary.libraryFile.parentFile),
             libraries = listOf(libraryName),
-            additionalClangFlags = testRunSettings.getKindSpecificClangFlags(binaryLibrary) + listOf("-Wall", "-Werror"),
+            additionalClangFlags = testRunSettings.getKindSpecificClangFlags(binaryLibrary) + crtLinkInputs + listOf("-Wall", "-Werror"),
         ).assertSuccess()
 
         val testExecutable = TestExecutable(

@@ -11,6 +11,7 @@
 #include <string>
 
 #include "Common.h"
+#include "CompilerConstants.hpp"
 
 #if KONAN_TYPE_INFO_HAS_WRITABLE_PART
 struct WritableTypeInfo;
@@ -82,6 +83,31 @@ struct InterfaceTableRecord {
     uint32_t vtableSize;
     VTableElement const* vtable;
 };
+
+#ifdef ENABLE_STACKMAP
+// Under HWASan bit 59 overlaps the pointer tag, so keep the valid bit in the
+// low alignment gap instead. Keep this in sync with objectTagMask() in Memory.h.
+constexpr unsigned kValidBitNoHwasan = 59;
+constexpr unsigned kValidBitHwasan = 2;
+
+class KNStateWord {
+public:
+    ALWAYS_INLINE static uint64_t ValidBit() noexcept {
+        return uint64_t{1} << (kotlin::compiler::isHwasanEnabled() ? kValidBitHwasan : kValidBitNoHwasan);
+    }
+
+    void SetValid() noexcept {
+        state_ |= ValidBit();
+    }
+
+    bool IsValid() const noexcept {
+        return (state_ & ValidBit()) != 0;
+    }
+
+private:
+    uint64_t state_;
+};
+#endif // ENABLE_STACKMAP
 
 // This struct represents runtime type information and by itself is the compile time
 // constant.

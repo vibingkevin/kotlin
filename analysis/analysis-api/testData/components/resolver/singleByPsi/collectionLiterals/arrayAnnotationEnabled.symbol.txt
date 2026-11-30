@@ -1,5 +1,5 @@
 KtCollectionLiteralExpression(54,59): '["!"]'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/arrayOf(vararg elements: T): kotlin.Array<T>
     ]

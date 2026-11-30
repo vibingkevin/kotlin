@@ -213,14 +213,25 @@ fun GradleProject.addPropertyToGradleProperties(
 internal fun TestProject.addArchivesBaseNameCompat(
     archivesBaseName: String,
 ) {
-    buildGradle.appendText(
-        """
-        |
-        |base {
-        |    archivesName = '$archivesBaseName'
-        |}
-        """.trimMargin()
-    )
+    if (gradleVersion >= GradleVersion.version(TestVersions.Gradle.G_8_5)) {
+        buildGradle.appendText(
+            """
+            |
+            |base {
+            |    archivesName = '$archivesBaseName'
+            |}
+            """.trimMargin()
+        )
+    } else {
+        buildGradle.appendText(
+            """
+            |
+            |base {
+            |    archivesBaseName = '$archivesBaseName'
+            |}
+            """.trimMargin()
+        )
+    }
 }
 
 /**
@@ -260,6 +271,12 @@ val Throwable.fullMessage
         }
         it
     }.toString()
+
+/**
+ * @return `true` if 'withJava()' method should not produce a configuration error.
+ */
+internal val TestProject.isWithJavaSupported: Boolean
+    get() = gradleVersion < GradleVersion.version(TestVersions.Gradle.G_8_7)
 
 /**
  * Returns a list of subprojects for the [TestProject], explicitly specified by their names.

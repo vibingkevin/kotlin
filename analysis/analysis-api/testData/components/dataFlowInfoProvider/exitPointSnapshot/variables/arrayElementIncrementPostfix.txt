@@ -1,7 +1,7 @@
 KaDataFlowExitPointSnapshot:
   defaultExpressionInfo = DefaultExpressionInfo:
     expression = x[0]++
-    type = kotlin.Int
+    type = kotlin.Unit
   hasEscapingJumps = false
   hasJumps = false
   hasMultipleJumpKinds = false

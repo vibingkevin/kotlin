@@ -53,9 +53,6 @@ class MethodInliner(
     private val defaultMaskStart: Int = -1,
     private val defaultMaskEnd: Int = -1,
     private val skipLineNumbers: Boolean = false,
-    // Whether this is the call to the underlying function in a `$default` stub, which
-    // could not be handled because the two disagree on the JVM parameter layout. See KT-89206.
-    private val skipParameterLocalVariables: Boolean = false,
 ) {
     private val languageVersionSettings = inliningContext.state.config.languageVersionSettings
     private val invokeCalls = ArrayList<InvokeCall>()
@@ -68,16 +65,6 @@ class MethodInliner(
     private val currentTypeMapping = HashMap<String, String?>()
     private val result = InlineResult.create()
     private var lambdasFinallyBlocks: Int = 0
-
-    // TODO: This data class can be extended to include more info,
-    // TODO: which is currently being stored in the inlining context or
-    // TODO: in the bytecode.
-    private data class PreparedInlineNode(
-        val node: MethodNode,
-        // The renamed marker variable of the node being inlined or null otherwise.
-        // Used by the shared InlineScopesGenerator and will be reused by nested lambda inlining.
-        val inlinedFunctionMarkerVariableName: String?,
-    )
 
     fun doInline(
         adapter: MethodVisitor,
@@ -106,12 +93,12 @@ class MethodInliner(
         finallyDeepShift: Int
     ): InlineResult {
         //analyze body
-        val preparedNode = markPlacesForInlineAndRemoveInlinable(node, returnLabels, finallyDeepShift)
+        var transformedNode = markPlacesForInlineAndRemoveInlinable(node, returnLabels, finallyDeepShift)
 
         //substitute returns with "goto end" instruction to keep non local returns in lambdas
         val end = linkedLabel()
         val isTransformingAnonymousObject = nodeRemapper is RegeneratedLambdaFieldRemapper
-        val transformedNode = doInline(preparedNode.node, preparedNode.inlinedFunctionMarkerVariableName)
+        transformedNode = doInline(transformedNode)
         if (!isTransformingAnonymousObject) {
             //don't remove assertion in transformed anonymous object
             removeClosureAssertions(transformedNode)
@@ -154,7 +141,7 @@ class MethodInliner(
         return result
     }
 
-    private fun doInline(node: MethodNode, inlinedFunctionMarkerVariableName: String?): MethodNode {
+    private fun doInline(node: MethodNode): MethodNode {
         val currentInvokes = LinkedList(invokeCalls)
 
         val resultNode = MethodNode(node.access, node.name, node.desc, node.signature, null)
@@ -454,17 +441,13 @@ class MethodInliner(
         surroundInvokesWithSuspendMarkersIfNeeded(resultNode)
 
         if (inliningContext.inlineScopesGenerator != null && GENERATE_SMAP) {
-            updateCallSiteLineNumbers(resultNode, node, inlinedFunctionMarkerVariableName)
+            updateCallSiteLineNumbers(resultNode, node)
         }
 
         return resultNode
     }
 
-    private fun updateCallSiteLineNumbers(
-        resultNode: MethodNode,
-        inlinedNode: MethodNode,
-        inlinedFunctionMarkerVariableName: String?,
-    ) {
+    private fun updateCallSiteLineNumbers(resultNode: MethodNode, inlinedNode: MethodNode) {
         val inlinedNodeLocalVariables = inlinedNode.localVariables ?: return
         val resultNodeLocalVariables = resultNode.localVariables ?: return
         if (inlinedNodeLocalVariables.isEmpty() || resultNodeLocalVariables.isEmpty()) {
@@ -483,15 +466,9 @@ class MethodInliner(
         // the inliner copies the bodies of the regenerated methods and no marker variables are introduced during this process.
         // So in case with anonymous object regeneration we don't have to skip anything.
         if (!isRegeneratingAnonymousObject()) {
-            if (inlinedFunctionMarkerVariableName != null) {
-                markerVariableNamesFromInlinedNode.remove(inlinedFunctionMarkerVariableName)
-            } else {
-                // Inlining code produced by old compiler versions, where the marker variable of an
-                // inlined method was always the bytecode-first one.
-                val labelToIndex = inlinedNode.getLabelToIndexMap()
-                val markerVariableOfInlinedNode = markerVariablesFromInlinedNode.sortedBy { labelToIndex[it.start.label] }.first()
-                markerVariableNamesFromInlinedNode.remove(markerVariableOfInlinedNode.name)
-            }
+            val labelToIndex = inlinedNode.getLabelToIndexMap()
+            val markerVariableOfInlinedNode = markerVariablesFromInlinedNode.sortedBy { labelToIndex[it.start.label] }.first()
+            markerVariableNamesFromInlinedNode.remove(markerVariableOfInlinedNode.name)
         }
 
         for (variable in resultNodeLocalVariables) {
@@ -502,7 +479,7 @@ class MethodInliner(
         }
     }
 
-    private fun prepareNode(node: MethodNode, finallyDeepShift: Int): PreparedInlineNode {
+    private fun prepareNode(node: MethodNode, finallyDeepShift: Int): MethodNode {
         node.instructions.resetLabels()
 
         val capturedParamsSize = parameters.capturedParametersSizeOnStack
@@ -527,11 +504,7 @@ class MethodInliner(
             node.signature, node.exceptions?.toTypedArray()
         )
 
-        val inlinedFunctionMarkerVariableName =
-            inliningContext.inlineScopesGenerator?.addInlineScopesInfo(node, isRegeneratingAnonymousObject())
-
-        val skippedParameterLocalVariablesEnd =
-            if (skipParameterLocalVariables) argumentsSize(node.desc, node.access and Opcodes.ACC_STATIC != 0) else 0
+        inliningContext.inlineScopesGenerator?.addInlineScopesInfo(node, isRegeneratingAnonymousObject())
 
         val transformationVisitor = object : InlineMethodInstructionAdapter(transformedNode) {
             private val GENERATE_DEBUG_INFO = GENERATE_SMAP && !isInlineOnlyMethod
@@ -600,7 +573,6 @@ class MethodInliner(
 
             override fun visitLocalVariable(name: String, desc: String, signature: String?, start: Label, end: Label, index: Int) {
                 if (!isInliningLambda && !GENERATE_DEBUG_INFO) return
-                if (index < skippedParameterLocalVariablesEnd) return
 
                 val isInlineFunctionMarker = name.startsWith(JvmAbi.LOCAL_VARIABLE_NAME_PREFIX_INLINE_FUNCTION)
                 val newName = when {
@@ -634,14 +606,13 @@ class MethodInliner(
 
         transformFinallyDeepIndex(transformedNode, finallyDeepShift)
 
-        return PreparedInlineNode(transformedNode, inlinedFunctionMarkerVariableName)
+        return transformedNode
     }
 
     private fun markPlacesForInlineAndRemoveInlinable(
         node: MethodNode, returnLabels: Map<String, Label?>, finallyDeepShift: Int
-    ): PreparedInlineNode {
-        val preparedNode = prepareNode(node, finallyDeepShift)
-        val processingNode = preparedNode.node
+    ): MethodNode {
+        val processingNode = prepareNode(node, finallyDeepShift)
 
         preprocessNodeBeforeInline(processingNode, returnLabels)
 
@@ -801,7 +772,7 @@ class MethodInliner(
         //clean dead try/catch blocks
         processingNode.tryCatchBlocks.removeIf { it.isMeaningless() }
 
-        return preparedNode
+        return processingNode
     }
 
     private fun markObsoleteInstruction(instructions: InsnList, sources: Array<out Frame<BasicValue>?>): Pair<SmartSet<AbstractInsnNode>, SmartSet<AbstractInsnNode>> {

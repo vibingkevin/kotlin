@@ -146,19 +146,15 @@ class AbiSnapshotImpl(override val protos: MutableMap<FqName, ProtoData>) : AbiS
 
         fun write(icContext: IncrementalCompilationContext, buildInfo: AbiSnapshot, file: File) {
             icContext.transaction.write(file.toPath()) {
-                FileOutputStream(file).use { fileStream ->
-                    ObjectOutputStream(fileStream).use {
-                        it.writeAbiSnapshot(buildInfo)
-                    }
+                ObjectOutputStream(FileOutputStream(file)).use {
+                    it.writeAbiSnapshot(buildInfo)
                 }
             }
         }
 
         fun read(file: File): AbiSnapshot {
-            return FileInputStream(file).use { fileStream ->
-                ObjectInputStream(fileStream).use {
-                    it.readAbiSnapshot()
-                }
+            return ObjectInputStream(FileInputStream(file)).use {
+                it.readAbiSnapshot()
             }
         }
     }

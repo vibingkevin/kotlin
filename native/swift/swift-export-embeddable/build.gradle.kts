@@ -3,18 +3,20 @@ import java.util.zip.ZipFile
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     java
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 description = "Runner for Swift Export (for embedding purpose)"
 
 publish()
 
-val validateSwiftExportEmbeddable = tasks.register("validateSwiftExportEmbeddable")
+val validateSwiftExportEmbeddable by tasks.registering
 
 dependencies {
     embedded(project(":native:swift:sir")) { isTransitive = false }
@@ -33,13 +35,16 @@ dependencies {
     embedded(project(":analysis:analysis-api-impl-base")) { isTransitive = false }
     embedded(project(":analysis:analysis-api-platform-interface")) { isTransitive = false }
     embedded(project(":analysis:analysis-api-standalone")) { isTransitive = false }
-    embedded(project(":analysis:analysis-api-standalone:analysis-api-standalone-fir")) { isTransitive = false }
+    embedded(project(":analysis:analysis-api-standalone:analysis-api-fir-standalone-base")) { isTransitive = false }
+    embedded(project(":analysis:analysis-api-standalone:analysis-api-standalone-base")) { isTransitive = false }
     embedded(project(lowLevelApiFir)) { isTransitive = false }
-    embedded(project(":analysis:light-classes-base")) { isTransitive = false }
     embedded(project(":analysis:symbol-light-classes")) { isTransitive = false }
     embedded(project(":analysis:analysis-internal-utils")) { isTransitive = false }
-    embedded(project(":analysis:decompiled:decompiler")) { isTransitive = false }
+    embedded(project(":analysis:decompiled:decompiler-native")) { isTransitive = false }
+    embedded(project(":analysis:decompiled:decompiler-to-psi")) { isTransitive = false }
     embedded(project(":analysis:decompiled:light-classes-for-decompiled")) { isTransitive = false }
+    embedded(project(":analysis:decompiled:decompiler-to-stubs")) { isTransitive = false }
+    embedded(project(":analysis:decompiled:decompiler-to-file-stubs")) { isTransitive = false }
 
     val projectsToInheritDependenciesFrom = configurations.runtimeClasspath.get().copy()
     projectsToInheritDependenciesFrom.dependencies.clear()
@@ -61,7 +66,7 @@ dependencies {
     )
     val validateAllDependenciesWereInheritedCorrectly = inheritAndValidateExternalDependencies(
         sourceConfiguration = projectsToInheritDependenciesFrom,
-        targetConfiguration = configurations.runtimeOnly.get(),
+        targetConfiguration = configurations.getByName("runtimeOnly"),
         dependenciesToInherit = dependenciesToInherit,
     )
     validateSwiftExportEmbeddable.configure { dependsOn(validateAllDependenciesWereInheritedCorrectly) }
@@ -226,6 +231,5 @@ projectTests {
             transitiveTestRuntimeClasspath,
         )
         testClassesDirs = testSourceSet.output.classesDirs
-        systemProperty("ide.can.use.coroutines.fork", "false")
     }
 }

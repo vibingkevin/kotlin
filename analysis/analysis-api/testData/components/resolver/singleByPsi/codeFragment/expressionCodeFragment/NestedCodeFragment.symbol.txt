@@ -1,8 +1,7 @@
 KtNameReferenceExpression(154,157): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /bar(): kotlin.Unit
     ]

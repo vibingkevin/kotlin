@@ -5,11 +5,11 @@
 
 #pragma once
 
-#include "mm/ExtraObjectData.hpp"
+#include "ExtraObjectData.hpp"
 #include "Memory.h"
 #include "MultiSourceQueue.hpp"
 #include "ObjectAlloc.hpp"
-#include "mm/ThreadRegistry.hpp"
+#include "ThreadRegistry.hpp"
 
 namespace kotlin::alloc {
 

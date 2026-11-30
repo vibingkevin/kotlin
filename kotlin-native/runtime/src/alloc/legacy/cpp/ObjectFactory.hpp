@@ -14,7 +14,7 @@
 
 #include "Alignment.hpp"
 #include "FinalizerHooks.hpp"
-#include "alloc/HeapObject.hpp"
+#include "HeapObject.hpp"
 #include "Memory.h"
 #include "concurrent/Mutex.hpp"
 #include "Porting.h"
@@ -541,6 +541,9 @@ public:
             auto& heapObject = *descriptor.construct(producer_.Insert(descriptor.size()).Data());
             ObjHeader* object = heapObject.object();
             object->typeInfoOrMeta_ = const_cast<TypeInfo*>(typeInfo);
+#ifdef ENABLE_STACKMAP
+            reinterpret_cast<KNStateWord*>(object)->SetValid();
+#endif
             // TODO: Consider supporting TF_IMMUTABLE: mark instance as frozen upon creation.
             return object;
         }
@@ -552,6 +555,9 @@ public:
             ArrayHeader* array = heapArray.array();
             array->typeInfoOrMeta_ = const_cast<TypeInfo*>(typeInfo);
             array->count_ = count;
+#ifdef ENABLE_STACKMAP
+            reinterpret_cast<KNStateWord*>(array)->SetValid();
+#endif
             // TODO: Consider supporting TF_IMMUTABLE: mark instance as frozen upon creation.
             return array;
         }

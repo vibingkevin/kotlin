@@ -31,6 +31,6 @@ public final class JsStringLiteral extends JsLiteral.JsValueLiteral {
     @NotNull
     @Override
     public JsStringLiteral deepCopy() {
-        return AbstractNodeKt.withMetadataFrom(new JsStringLiteral(value), this);
+        return new JsStringLiteral(value).withMetadataFrom(this);
     }
 }

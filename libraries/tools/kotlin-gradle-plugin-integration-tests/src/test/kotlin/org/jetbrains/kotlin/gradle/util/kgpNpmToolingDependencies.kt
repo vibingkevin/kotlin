@@ -182,6 +182,14 @@ private fun TestProject.registerCustomNpmToolingInstallTask(
 
             val exec = project.serviceOf<ExecOperations>()
 
+            val toolExecutable = if (useYarn) {
+                nodejsExecutable
+            } else {
+                project.provider {
+                    project.rootProject.extensions.getByType(WasmNpmExtension::class.java).requireConfigured().executable
+                }
+            }
+
             val installArgs = if (useYarn) {
                 project.rootProject.extensions.getByType(WasmYarnRootEnvSpec::class.java).executable.map { yarnExecutable ->
                     listOf(
@@ -192,16 +200,15 @@ private fun TestProject.registerCustomNpmToolingInstallTask(
                     )
                 }
             } else {
-                val npmCli = project.rootProject.extensions.getByType(WasmNpmExtension::class.java).requireConfigured().executable
                 project.provider {
-                    listOf(npmCli, "install", "--ignore-scripts")
+                    listOf("install", "--ignore-scripts")
                 }
             }
 
             task.doLast { _ ->
                 val execOutput = ByteArrayOutputStream()
                 val result = exec.exec { exec ->
-                    exec.executable(nodejsExecutable.get())
+                    exec.executable(toolExecutable.get())
                     exec.args(installArgs.get())
                     exec.workingDir(toolingCustomDir)
                     exec.standardOutput = execOutput

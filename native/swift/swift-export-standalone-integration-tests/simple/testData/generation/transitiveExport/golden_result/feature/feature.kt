@@ -4,6 +4,7 @@
 
 import kotlin.native.internal.ExportedBridge
 import kotlinx.cinterop.*
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ExportedBridge("oh_my_kotlin_FeatureA_init_allocate")
 public fun oh_my_kotlin_FeatureA_init_allocate(): kotlin.native.internal.NativePtr {

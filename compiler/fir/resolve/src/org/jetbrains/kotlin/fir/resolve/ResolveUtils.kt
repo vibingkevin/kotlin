@@ -12,11 +12,11 @@ import org.jetbrains.kotlin.builtins.functions.FunctionTypeKind
 import org.jetbrains.kotlin.config.AnalysisFlags
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.descriptors.ClassKind
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.utils.hasExplicitBackingField
 import org.jetbrains.kotlin.fir.declarations.utils.hasStableParameterNames
-import org.jetbrains.kotlin.fir.declarations.utils.isData
 import org.jetbrains.kotlin.fir.declarations.utils.isStatic
 import org.jetbrains.kotlin.fir.diagnostics.*
 import org.jetbrains.kotlin.fir.expressions.*
@@ -27,7 +27,6 @@ import org.jetbrains.kotlin.fir.references.builder.FirPropertyWithExplicitBackin
 import org.jetbrains.kotlin.fir.references.builder.buildErrorNamedReference
 import org.jetbrains.kotlin.fir.references.builder.buildResolvedErrorReference
 import org.jetbrains.kotlin.fir.resolve.calls.TypeParameterAsExpression
-import org.jetbrains.kotlin.fir.resolve.calls.candidate.CallInfo
 import org.jetbrains.kotlin.fir.resolve.calls.candidate.CallKind
 import org.jetbrains.kotlin.fir.resolve.calls.candidate.Candidate
 import org.jetbrains.kotlin.fir.resolve.calls.candidate.FirNamedReferenceWithCandidate
@@ -46,7 +45,8 @@ import org.jetbrains.kotlin.fir.types.*
 import org.jetbrains.kotlin.fir.types.builder.buildErrorTypeRef
 import org.jetbrains.kotlin.fir.types.builder.buildResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.builder.buildTypeProjectionWithVariance
-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeTypeParameterTypeImpl
 import org.jetbrains.kotlin.fir.utils.exceptions.withFirEntry
 import org.jetbrains.kotlin.fir.visitors.FirTransformer
 import org.jetbrains.kotlin.name.ClassId
@@ -59,11 +59,8 @@ import org.jetbrains.kotlin.resolve.calls.tower.CandidateApplicability
 import org.jetbrains.kotlin.types.ConstantValueKind
 import org.jetbrains.kotlin.types.SmartcastStability
 import org.jetbrains.kotlin.types.Variance
-import org.jetbrains.kotlin.types.model.anySuperTypeConstructor
 import org.jetbrains.kotlin.types.model.safeSubstitute
-import org.jetbrains.kotlin.util.OperatorNameConventions
 import org.jetbrains.kotlin.utils.addIfNotNull
-import org.jetbrains.kotlin.utils.addToStdlib.runIf
 import org.jetbrains.kotlin.utils.exceptions.errorWithAttachment
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
@@ -793,7 +790,7 @@ fun createConeDiagnosticForCandidateWithError(
 
             ConeVisibilityError(symbol)
         }
-        CandidateApplicability.INAPPLICABLE_WRONG_RECEIVER -> ConeInapplicableWrongReceiver(candidate, candidate.callInfo.operatorToken())
+        CandidateApplicability.INAPPLICABLE_WRONG_RECEIVER -> ConeInapplicableWrongReceiver(candidate)
         CandidateApplicability.K2_NO_COMPANION_OBJECT -> ConeNoCompanionObject(candidate)
         else -> {
             if (TypeParameterAsExpression in candidate.diagnostics) {
@@ -802,42 +799,6 @@ fun createConeDiagnosticForCandidateWithError(
                 ConeInapplicableCandidateError(applicability, candidate)
             }
         }
-    }
-}
-
-internal fun CallInfo.operatorToken(): String? {
-    return runIf(origin == FirFunctionCallOrigin.Operator) {
-        OperatorNameConventions.TOKENS_BY_OPERATOR_NAME[name]
-    }
-}
-
-context(holder: SessionHolder)
-internal fun FirExpression.toReceiverInfo(): ConeReceiverInfo {
-    val simplifiedType = resolvedType.simplifyForReceiverInfo()
-    val couldBePositionalDestructuring = source?.kind == KtFakeSourceElementKind.DesugaredNameBasedDestructuring &&
-            // Best effort check: we simply check if the receiver is a data class.
-            // Custom component members and extensions are missed.
-            context(holder.session.typeContext) {
-                resolvedType.anySuperTypeConstructor { it.asCone().toRegularClassSymbol()?.isData == true }
-            }
-    return ConeReceiverInfo(simplifiedType, couldBePositionalDestructuring)
-}
-
-context(holder: SessionHolder)
-private fun ConeKotlinType.simplifyForReceiverInfo(): ConeKotlinType {
-    return when (this) {
-        is ConeFlexibleType -> lowerBound.simplifyForReceiverInfo()
-        is ConeDefinitelyNotNullType -> original.simplifyForReceiverInfo()
-        is ConeCapturedType -> constructor.supertypes?.map { it.simplifyForReceiverInfo() }
-            ?.let { ConeTypeIntersector.intersectTypes(holder.session.typeContext, it) }
-            ?: this
-        is ConeIntegerLiteralType -> getApproximatedType()
-        is ConeIntersectionType -> this
-        is ConeClassLikeTypeImpl -> this
-        is ConeTypeParameterType -> ConeTypeIntersector.intersectTypes(holder.session.typeContext, this.lookupTag.symbol.resolvedBounds.map { it.coneType })
-        is ConeErrorType -> this
-        is ConeStubTypeForTypeVariableInSubtyping -> this
-        is ConeTypeVariableType -> this
     }
 }
 
@@ -876,7 +837,7 @@ fun buildExplicitBackingFieldReference(
     }.build()
 
 val FirTypeParameterSymbol.defaultType: ConeTypeParameterType
-    get() = ConeTypeParameterType(toLookupTag(), isMarkedNullable = false)
+    get() = ConeTypeParameterTypeImpl(toLookupTag(), isMarkedNullable = false)
 
 val FirUserTypeRef.shortName: Name get() = qualifier.last().name
 
@@ -923,4 +884,19 @@ fun FirScope.toResolvedSymbolOrigin(): FirResolvedSymbolOrigin? = when (this) {
     is FirPackageMemberScope -> FirResolvedSymbolOrigin.Package
     is FirAbstractSimpleImportingScope -> FirResolvedSymbolOrigin.ExplicitImport
     else -> null
+}
+
+fun FirFunctionCall.isArrayOfCall(session: FirSession): Boolean {
+    val function = getOriginalFunction() ?: return false
+    return function.isArrayOfFunction(session, this.argumentList)
+}
+
+private fun FirFunctionCall.getOriginalFunction(): FirNamedFunctionSymbol? {
+    val symbol: FirBasedSymbol<*>? = when (val reference = calleeReference) {
+        is FirResolvedErrorReference -> reference.resolvedSymbol
+        is FirResolvedNamedReference -> reference.resolvedSymbol
+        is FirNamedReferenceWithCandidate -> reference.candidateSymbol
+        else -> null
+    }
+    return symbol as? FirNamedFunctionSymbol
 }

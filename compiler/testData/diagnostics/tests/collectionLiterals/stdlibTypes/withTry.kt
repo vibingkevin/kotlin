@@ -1,4 +1,4 @@
-// LANGUAGE: +UnnamedLocalVariables
+// LANGUAGE: +CollectionLiterals, +UnnamedLocalVariables
 // RUN_PIPELINE_TILL: FRONTEND
 
 fun <X> id(x: X): X = x

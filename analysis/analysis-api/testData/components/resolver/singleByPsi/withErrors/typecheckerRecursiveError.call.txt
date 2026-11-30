@@ -1,4 +1,4 @@
 KtCallExpression(15,25): 'function()'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'function'.>

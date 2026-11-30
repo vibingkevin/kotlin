@@ -11,6 +11,7 @@
 #include "Runtime.h"
 #include "Exceptions.h"
 #include "Natives.h"
+#include "EnterKotlinFromCpp.h"
 #include "KString.h"
 
 #define touchType(type) RUNTIME_EXPORT type touch##type;
@@ -35,13 +36,24 @@ touchType(FrameOverlay)
 
 touchFunction(AllocInstance)
 touchFunction(AllocArrayInstance)
+touchFunction(AllocInstanceForCI)
+touchFunction(AllocArrayInstanceForCI)
 touchFunction(RegisterGlobal)
+touchFunction(ReadHeapRef)
+touchFunction(ReadStaticRef)
+touchFunction(ReadVolatileHeapRef)
+touchFunction(ReadVolatileStaticRef)
 touchFunction(UpdateHeapRef)
 touchFunction(UpdateStackRef)
 touchFunction(UpdateVolatileHeapRef)
 touchFunction(CompareAndSwapVolatileHeapRef)
 touchFunction(CompareAndSetVolatileHeapRef)
 touchFunction(GetAndSetVolatileHeapRef)
+touchFunction(UpdateStaticRef)
+touchFunction(UpdateVolatileStaticRef)
+touchFunction(CompareAndSwapVolatileStaticRef)
+touchFunction(CompareAndSetVolatileStaticRef)
+touchFunction(GetAndSetVolatileStaticRef)
 touchFunction(UpdateReturnRef)
 touchFunction(ZeroHeapRef)
 touchFunction(ZeroArrayRefs)
@@ -67,14 +79,20 @@ touchFunction(AddTLSRecord)
 touchFunction(LookupTLS)
 
 touchFunction(Kotlin_initRuntimeIfNeeded)
+touchFunction(SetLastFrameReliable)
+touchFunction(EnterKotlinFromCppStub)
 
 touchFunction(Kotlin_mm_switchThreadStateNative)
 touchFunction(Kotlin_mm_switchThreadStateNative_debug)
+#if KONAN_OHOS && defined(__x86_64__)
+touchFunction(Kotlin_mm_switchThreadStateNativeWithStackAnchor)
+#endif
 touchFunction(Kotlin_mm_switchThreadStateRunnable)
 touchFunction(Kotlin_mm_switchThreadStateRunnable_debug)
 touchFunction(Kotlin_mm_safePointFunctionPrologue)
 touchFunction(Kotlin_mm_safePointWhileLoopBody)
-
+touchFunction(SaveX28)
+touchFunction(RestoreX28)
 touchFunction(Kotlin_processObjectInMark)
 touchFunction(Kotlin_processArrayInMark)
 touchFunction(Kotlin_processEmptyObjectInMark)

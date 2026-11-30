@@ -66,6 +66,7 @@ fun Reader.readThreadRootSource(): ThreadRoot.Source =
             when (int) {
                 ThreadRootSourceTag.STACK -> ThreadRoot.Source.STACK
                 ThreadRootSourceTag.THREAD_LOCAL -> ThreadRoot.Source.THREAD_LOCAL
+                ThreadRootSourceTag.HANDLE -> ThreadRoot.Source.HANDLE
                 else -> throw IOException("Unknown thread root source: $int")
             }
         }
@@ -155,6 +156,12 @@ fun Reader.readItem(): Item =
                 val source = readThreadRootSource()
                 val objectId = readId()
                 ThreadRoot(threadId, source, objectId)
+            }
+
+            RecordTag.STABLE_REF -> {
+                val id = readId()
+                val objectId = readId()
+                StableRef(id, objectId)
             }
 
             else -> throw IOException("Unknown tag: $tag")

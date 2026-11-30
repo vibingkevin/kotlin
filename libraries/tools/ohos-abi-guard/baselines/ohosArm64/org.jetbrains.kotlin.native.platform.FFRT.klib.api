@@ -1,0 +1,373 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.FFRT>
+final enum class platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t : kotlin/Enum<platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t>, kotlinx.cinterop/CEnum { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t|null[100]
+    enum entry ffrt_dependence_data // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.ffrt_dependence_data|null[100]
+    enum entry ffrt_dependence_task // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.ffrt_dependence_task|null[100]
+
+    final val entries // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.Var.value|{}value[100]
+            final fun <get-value>(): platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.Var.value.<set-value>|<set-value>(platform.FunctionFlowRuntimeKit.FFRT.ffrt_dependence_type_t){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t : kotlin/Enum<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t>, kotlinx.cinterop/CEnum { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t|null[100]
+    enum entry ffrt_function_kind_general // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.ffrt_function_kind_general|null[100]
+    enum entry ffrt_function_kind_queue // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.ffrt_function_kind_queue|null[100]
+
+    final val entries // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.Var.value|{}value[100]
+            final fun <get-value>(): platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.Var.value.<set-value>|<set-value>(platform.FunctionFlowRuntimeKit.FFRT.ffrt_function_kind_t){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t : kotlin/Enum<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t>, kotlinx.cinterop/CEnum { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t|null[100]
+    enum entry ffrt_queue_concurrent // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.ffrt_queue_concurrent|null[100]
+    enum entry ffrt_queue_max // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.ffrt_queue_max|null[100]
+    enum entry ffrt_queue_serial // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.ffrt_queue_serial|null[100]
+
+    final val entries // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.Var.value|{}value[100]
+            final fun <get-value>(): platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.Var.value.<set-value>|<set-value>(platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_type_t){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=64) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_condattr_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_condattr_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_condattr_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_condattr_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlin/Long // platform.FunctionFlowRuntimeKit.FFRT/ffrt_condattr_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-storage>(kotlin/Long) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_condattr_t.storage.<set-storage>|<set-storage>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_condattr_t.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var ptr // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t.ptr|{}ptr[100]
+        final fun <get-ptr>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t.ptr.<get-ptr>|<get-ptr>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-ptr>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t.ptr.<set-ptr>|<set-ptr>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t.type|{}type[100]
+        final fun <get-type>(): platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_type_t) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t.type.<set-type>|<set-type>(platform.FunctionFlowRuntimeKit.FFRT.ffrt_dependence_type_t){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var items // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t.items|{}items[100]
+        final fun <get-items>(): kotlinx.cinterop/CPointer<platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t.items.<get-items>|<get-items>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-items>(kotlinx.cinterop/CPointer<platform.FunctionFlowRuntimeKit.FFRT/ffrt_dependence_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t.items.<set-items>|<set-items>(kotlinx.cinterop.CPointer<platform.FunctionFlowRuntimeKit.FFRT.ffrt_dependence_t>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var len // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t.len|{}len[100]
+        final fun <get-len>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t.len.<get-len>|<get-len>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-len>(kotlin/UInt) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t.len.<set-len>|<set-len>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ULongVarOf<kotlin/ULong>> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=176) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val reserve // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.reserve|{}reserve[100]
+        final fun <get-reserve>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ULongVarOf<kotlin/ULong>> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.reserve.<get-reserve>|<get-reserve>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=16) */
+
+    final var destroy // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.destroy|{}destroy[100]
+        final fun <get-destroy>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.destroy.<get-destroy>|<get-destroy>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-destroy>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.destroy.<set-destroy>|<set-destroy>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var exec // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.exec|{}exec[100]
+        final fun <get-exec>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.exec.<get-exec>|<get-exec>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-exec>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.exec.<set-exec>|<set-exec>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=64) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlin/Long // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-storage>(kotlin/Long) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t.storage.<set-storage>|<set-storage>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=128) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=64) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlockattr_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlockattr_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlockattr_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlockattr_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlin/Long // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlockattr_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-storage>(kotlin/Long) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlockattr_t.storage.<set-storage>|<set-storage>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlockattr_t.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final class platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t : kotlinx.cinterop/CStructVar { // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val storage // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t.storage|{}storage[100]
+        final fun <get-storage>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t.storage.<get-storage>|<get-storage>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=128) */
+}
+
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_auto_managed_function_storage_size // platform.FunctionFlowRuntimeKit.FFRT/ffrt_auto_managed_function_storage_size|{}ffrt_auto_managed_function_storage_size[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_auto_managed_function_storage_size>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_auto_managed_function_storage_size.<get-ffrt_auto_managed_function_storage_size>|<get-ffrt_auto_managed_function_storage_size>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_storage_size // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_storage_size|{}ffrt_cond_storage_size[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_cond_storage_size>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_storage_size.<get-ffrt_cond_storage_size>|<get-ffrt_cond_storage_size>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_error // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error|{}ffrt_error[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_error>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error.<get-ffrt_error>|<get-ffrt_error>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_busy // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_busy|{}ffrt_error_busy[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_error_busy>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_busy.<get-ffrt_error_busy>|<get-ffrt_error_busy>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_inval // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_inval|{}ffrt_error_inval[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_error_inval>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_inval.<get-ffrt_error_inval>|<get-ffrt_error_inval>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_nomem // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_nomem|{}ffrt_error_nomem[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_error_nomem>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_nomem.<get-ffrt_error_nomem>|<get-ffrt_error_nomem>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_timedout // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_timedout|{}ffrt_error_timedout[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_error_timedout>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_error_timedout.<get-ffrt_error_timedout>|<get-ffrt_error_timedout>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_storage_size // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_storage_size|{}ffrt_fiber_storage_size[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_fiber_storage_size>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_storage_size.<get-ffrt_fiber_storage_size>|<get-ffrt_fiber_storage_size>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_default // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_default|{}ffrt_mutex_default[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_mutex_default>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_default.<get-ffrt_mutex_default>|<get-ffrt_mutex_default>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_normal // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_normal|{}ffrt_mutex_normal[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_mutex_normal>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_normal.<get-ffrt_mutex_normal>|<get-ffrt_mutex_normal>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_recursive // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_recursive|{}ffrt_mutex_recursive[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_mutex_recursive>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_recursive.<get-ffrt_mutex_recursive>|<get-ffrt_mutex_recursive>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_storage_size // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_storage_size|{}ffrt_mutex_storage_size[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_mutex_storage_size>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_storage_size.<get-ffrt_mutex_storage_size>|<get-ffrt_mutex_storage_size>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_background // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_background|{}ffrt_qos_background[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_qos_background>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_background.<get-ffrt_qos_background>|<get-ffrt_qos_background>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_deadline_request // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_deadline_request|{}ffrt_qos_deadline_request[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_qos_deadline_request>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_deadline_request.<get-ffrt_qos_deadline_request>|<get-ffrt_qos_deadline_request>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_default // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_default|{}ffrt_qos_default[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_qos_default>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_default.<get-ffrt_qos_default>|<get-ffrt_qos_default>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_inherit // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_inherit|{}ffrt_qos_inherit[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_qos_inherit>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_inherit.<get-ffrt_qos_inherit>|<get-ffrt_qos_inherit>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_max // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_max|{}ffrt_qos_max[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_qos_max>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_max.<get-ffrt_qos_max>|<get-ffrt_qos_max>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_user_initiated // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_user_initiated|{}ffrt_qos_user_initiated[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_qos_user_initiated>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_user_initiated.<get-ffrt_qos_user_initiated>|<get-ffrt_qos_user_initiated>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_user_interactive // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_user_interactive|{}ffrt_qos_user_interactive[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_qos_user_interactive>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_user_interactive.<get-ffrt_qos_user_interactive>|<get-ffrt_qos_user_interactive>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_utility // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_utility|{}ffrt_qos_utility[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_qos_utility>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_qos_utility.<get-ffrt_qos_utility>|<get-ffrt_qos_utility>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_storage_size // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_storage_size|{}ffrt_queue_attr_storage_size[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_queue_attr_storage_size>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_storage_size.<get-ffrt_queue_attr_storage_size>|<get-ffrt_queue_attr_storage_size>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_high // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_high|{}ffrt_queue_priority_high[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_queue_priority_high>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_high.<get-ffrt_queue_priority_high>|<get-ffrt_queue_priority_high>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_idle // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_idle|{}ffrt_queue_priority_idle[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_queue_priority_idle>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_idle.<get-ffrt_queue_priority_idle>|<get-ffrt_queue_priority_idle>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_immediate // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_immediate|{}ffrt_queue_priority_immediate[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_queue_priority_immediate>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_immediate.<get-ffrt_queue_priority_immediate>|<get-ffrt_queue_priority_immediate>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_low // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_low|{}ffrt_queue_priority_low[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_queue_priority_low>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_priority_low.<get-ffrt_queue_priority_low>|<get-ffrt_queue_priority_low>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_storage_size // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_storage_size|{}ffrt_rwlock_storage_size[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_rwlock_storage_size>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_storage_size.<get-ffrt_rwlock_storage_size>|<get-ffrt_rwlock_storage_size>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_success // platform.FunctionFlowRuntimeKit.FFRT/ffrt_success|{}ffrt_success[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_success>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_success.<get-ffrt_success>|<get-ffrt_success>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_storage_size // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_storage_size|{}ffrt_task_attr_storage_size[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-ffrt_task_attr_storage_size>(): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_storage_size.<get-ffrt_task_attr_storage_size>|<get-ffrt_task_attr_storage_size>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/qos_background // platform.FunctionFlowRuntimeKit.FFRT/qos_background|{}qos_background[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-qos_background>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/qos_background.<get-qos_background>|<get-qos_background>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/qos_deadline_request // platform.FunctionFlowRuntimeKit.FFRT/qos_deadline_request|{}qos_deadline_request[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-qos_deadline_request>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/qos_deadline_request.<get-qos_deadline_request>|<get-qos_deadline_request>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/qos_default // platform.FunctionFlowRuntimeKit.FFRT/qos_default|{}qos_default[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-qos_default>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/qos_default.<get-qos_default>|<get-qos_default>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/qos_inherit // platform.FunctionFlowRuntimeKit.FFRT/qos_inherit|{}qos_inherit[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-qos_inherit>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/qos_inherit.<get-qos_inherit>|<get-qos_inherit>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/qos_max // platform.FunctionFlowRuntimeKit.FFRT/qos_max|{}qos_max[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-qos_max>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/qos_max.<get-qos_max>|<get-qos_max>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/qos_user_initiated // platform.FunctionFlowRuntimeKit.FFRT/qos_user_initiated|{}qos_user_initiated[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-qos_user_initiated>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/qos_user_initiated.<get-qos_user_initiated>|<get-qos_user_initiated>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/qos_user_interactive // platform.FunctionFlowRuntimeKit.FFRT/qos_user_interactive|{}qos_user_interactive[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-qos_user_interactive>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/qos_user_interactive.<get-qos_user_interactive>|<get-qos_user_interactive>(){}[100]
+final const val platform.FunctionFlowRuntimeKit.FFRT/qos_utility // platform.FunctionFlowRuntimeKit.FFRT/qos_utility|{}qos_utility[100]
+    final fun platform.FunctionFlowRuntimeKit.FFRT/<get-qos_utility>(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/qos_utility.<get-qos_utility>|<get-qos_utility>(){}[100]
+
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_alloc_auto_managed_function_storage_base(platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_kind_t): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_alloc_auto_managed_function_storage_base|ffrt_alloc_auto_managed_function_storage_base(platform.FunctionFlowRuntimeKit.FFRT.ffrt_function_kind_t){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_broadcast(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_broadcast|ffrt_cond_broadcast(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_cond_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_destroy(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_destroy|ffrt_cond_destroy(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_cond_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_init(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_condattr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_init|ffrt_cond_init(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_cond_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_condattr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_signal(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_signal|ffrt_cond_signal(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_cond_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_timedwait(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t>?, kotlinx.cinterop/CValuesRef<platform.posix/timespec>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_timedwait|ffrt_cond_timedwait(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_cond_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutex_t>?;kotlinx.cinterop.CValuesRef<platform.posix.timespec>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_wait(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_cond_wait|ffrt_cond_wait(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_cond_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutex_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_init(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<*>?, kotlin/ULong): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_init|ffrt_fiber_init(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_fiber_t>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<*>?;kotlin.ULong){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_switch(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_fiber_switch|ffrt_fiber_switch(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_fiber_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_fiber_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_get_current_queue(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_get_current_queue|ffrt_get_current_queue(){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_get_main_queue(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_get_main_queue|ffrt_get_main_queue(){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_create(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_create|ffrt_loop_create(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_destroy(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_destroy|ffrt_loop_destroy(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_epoll_ctl(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Int, kotlin/Int, kotlin/UInt, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt, kotlin/Unit>>>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_epoll_ctl|ffrt_loop_epoll_ctl(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlin.Int;kotlin.Int;kotlin.UInt;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.UInt,kotlin.Unit>>>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_run(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_run|ffrt_loop_run(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_stop(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_stop|ffrt_loop_stop(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_timer_start(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlin/Boolean): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_timer_start|ffrt_loop_timer_start(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlin.Boolean){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_timer_stop(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Int): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_loop_timer_stop|ffrt_loop_timer_stop(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlin.Int){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_destroy(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_destroy|ffrt_mutex_destroy(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutex_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_init(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_init|ffrt_mutex_init(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutex_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutexattr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_lock(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_lock|ffrt_mutex_lock(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutex_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_trylock(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_trylock|ffrt_mutex_trylock(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutex_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_unlock(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutex_unlock|ffrt_mutex_unlock(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutex_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_destroy(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_destroy|ffrt_mutexattr_destroy(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutexattr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_gettype(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_gettype|ffrt_mutexattr_gettype(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutexattr_t>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_init(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_init|ffrt_mutexattr_init(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutexattr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_settype(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_t>?, kotlin/Int): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_mutexattr_settype|ffrt_mutexattr_settype(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_mutexattr_t>?;kotlin.Int){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_destroy(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_destroy|ffrt_queue_attr_destroy(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_callback(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?): kotlinx.cinterop/CPointer<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_callback|ffrt_queue_attr_get_callback(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_max_concurrency(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_max_concurrency|ffrt_queue_attr_get_max_concurrency(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_qos(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_qos|ffrt_queue_attr_get_qos(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_thread_mode(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?): kotlin/Boolean // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_thread_mode|ffrt_queue_attr_get_thread_mode(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_timeout(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?): kotlin/ULong // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_get_timeout|ffrt_queue_attr_get_timeout(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_init(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_init|ffrt_queue_attr_init(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_callback(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_callback|ffrt_queue_attr_set_callback(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_function_header_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_max_concurrency(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?, kotlin/Int) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_max_concurrency|ffrt_queue_attr_set_max_concurrency(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?;kotlin.Int){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_qos(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?, kotlin/Int) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_qos|ffrt_queue_attr_set_qos(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?;kotlin.Int){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_thread_mode(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?, kotlin/Boolean) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_thread_mode|ffrt_queue_attr_set_thread_mode(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?;kotlin.Boolean){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_timeout(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?, kotlin/ULong) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_set_timeout|ffrt_queue_attr_set_timeout(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?;kotlin.ULong){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_cancel(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_cancel|ffrt_queue_cancel(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_create(platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t, kotlin/String?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_create|ffrt_queue_create(platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_type_t;kotlin.String?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_create(platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_type_t, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_attr_t>?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_create|ffrt_queue_create(platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_type_t;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_queue_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_destroy(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_destroy|ffrt_queue_destroy(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_submit(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_submit|ffrt_queue_submit(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_function_header_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_submit_f(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_submit_f|ffrt_queue_submit_f(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_submit_h(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_submit_h|ffrt_queue_submit_h(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_function_header_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_submit_h_f(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_submit_h_f|ffrt_queue_submit_h_f(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_wait(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_queue_wait|ffrt_queue_wait(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_destroy(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_destroy|ffrt_rwlock_destroy(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_rwlock_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_init(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlockattr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_init|ffrt_rwlock_init(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_rwlock_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_rwlockattr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_rdlock(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_rdlock|ffrt_rwlock_rdlock(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_rwlock_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_tryrdlock(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_tryrdlock|ffrt_rwlock_tryrdlock(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_rwlock_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_trywrlock(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_trywrlock|ffrt_rwlock_trywrlock(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_rwlock_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_unlock(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_unlock|ffrt_rwlock_unlock(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_rwlock_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_wrlock(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_rwlock_wrlock|ffrt_rwlock_wrlock(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_rwlock_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_submit_base(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_submit_base|ffrt_submit_base(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_function_header_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_submit_f(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_submit_f|ffrt_submit_f(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_submit_h_base(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_function_header_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_submit_h_base|ffrt_submit_h_base(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_function_header_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_submit_h_f(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?, kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_submit_h_f|ffrt_submit_h_f(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?;kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_destroy(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_destroy|ffrt_task_attr_destroy(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_delay(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlin/ULong // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_delay|ffrt_task_attr_get_delay(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_name(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_name|ffrt_task_attr_get_name(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_qos(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_qos|ffrt_task_attr_get_qos(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_queue_priority(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_queue_priority|ffrt_task_attr_get_queue_priority(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_stack_size(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlin/ULong // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_get_stack_size|ffrt_task_attr_get_stack_size(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_init(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_init|ffrt_task_attr_init(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_delay(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?, kotlin/ULong) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_delay|ffrt_task_attr_set_delay(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?;kotlin.ULong){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_name(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?, kotlin/String?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_name|ffrt_task_attr_set_name(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?;kotlin.String?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_name(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_name|ffrt_task_attr_set_name(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_qos(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?, kotlin/Int) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_qos|ffrt_task_attr_set_qos(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?;kotlin.Int){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_queue_priority(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?, kotlin/UInt) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_queue_priority|ffrt_task_attr_set_queue_priority(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?;kotlin.UInt){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_stack_size(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_t>?, kotlin/ULong) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_attr_set_stack_size|ffrt_task_attr_set_stack_size(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_task_attr_t>?;kotlin.ULong){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_handle_dec_ref(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_handle_dec_ref|ffrt_task_handle_dec_ref(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_handle_destroy(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_handle_destroy|ffrt_task_handle_destroy(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_handle_inc_ref(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?): kotlin/UInt // platform.FunctionFlowRuntimeKit.FFRT/ffrt_task_handle_inc_ref|ffrt_task_handle_inc_ref(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_this_task_get_id(): kotlin/ULong // platform.FunctionFlowRuntimeKit.FFRT/ffrt_this_task_get_id|ffrt_this_task_get_id(){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_this_task_get_qos(): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_this_task_get_qos|ffrt_this_task_get_qos(){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_this_task_update_qos(kotlin/Int): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_this_task_update_qos|ffrt_this_task_update_qos(kotlin.Int){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_timer_start(kotlin/Int, kotlin/ULong, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlin/Boolean): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_timer_start|ffrt_timer_start(kotlin.Int;kotlin.ULong;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlin.Boolean){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_timer_stop(kotlin/Int, kotlin/Int): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_timer_stop|ffrt_timer_stop(kotlin.Int;kotlin.Int){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_usleep(kotlin/ULong): kotlin/Int // platform.FunctionFlowRuntimeKit.FFRT/ffrt_usleep|ffrt_usleep(kotlin.ULong){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_wait() // platform.FunctionFlowRuntimeKit.FFRT/ffrt_wait|ffrt_wait(){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_wait_deps(kotlinx.cinterop/CValuesRef<platform.FunctionFlowRuntimeKit.FFRT/ffrt_deps_t>?) // platform.FunctionFlowRuntimeKit.FFRT/ffrt_wait_deps|ffrt_wait_deps(kotlinx.cinterop.CValuesRef<platform.FunctionFlowRuntimeKit.FFRT.ffrt_deps_t>?){}[100]
+final fun platform.FunctionFlowRuntimeKit.FFRT/ffrt_yield() // platform.FunctionFlowRuntimeKit.FFRT/ffrt_yield|ffrt_yield(){}[100]

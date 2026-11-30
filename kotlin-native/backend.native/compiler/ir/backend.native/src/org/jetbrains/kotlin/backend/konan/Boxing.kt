@@ -21,14 +21,16 @@ import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.makeNullable
 import org.jetbrains.kotlin.ir.util.defaultType
 import org.jetbrains.kotlin.ir.util.fqNameForIrSerialization
+import org.jetbrains.kotlin.ir.util.properties
+import org.jetbrains.kotlin.ir.util.render
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.utils.addToStdlib.getOrSetIfNull
 
 // TODO: Find a better home for this function than Context.
-internal fun NativeLoweringContext.getTypeConversion(actualType: IrType, expectedType: IrType): IrSimpleFunctionSymbol? =
+internal fun Context.getTypeConversion(actualType: IrType, expectedType: IrType): IrSimpleFunctionSymbol? =
         getTypeConversionImpl(actualType.getInlinedClassNative(), expectedType.getInlinedClassNative())
 
-private fun NativeLoweringContext.getTypeConversionImpl(
+private fun Context.getTypeConversionImpl(
         actualInlinedClass: IrClass?,
         expectedInlinedClass: IrClass?
 ): IrSimpleFunctionSymbol? {
@@ -63,7 +65,7 @@ private fun IrClass.getParentAndFullName(): Pair<IrDeclarationParent, String> {
     return Pair(parent, classes.reversed().joinToString(".") { it.name.asString() })
 }
 
-internal fun NativeLoweringContext.getBoxFunction(inlinedClass: IrClass): IrSimpleFunction = inlinedClass::boxFunction.getOrSetIfNull {
+internal fun Context.getBoxFunction(inlinedClass: IrClass): IrSimpleFunction = inlinedClass::boxFunction.getOrSetIfNull {
     val [parent, fullName] = inlinedClass.getParentAndFullName()
     val isNullable = inlinedClass.inlinedClassIsNullable()
     val unboxedType = inlinedClass.defaultOrNullableType(isNullable)
@@ -87,7 +89,7 @@ internal fun NativeLoweringContext.getBoxFunction(inlinedClass: IrClass): IrSimp
     }
 }
 
-internal fun NativeLoweringContext.getUnboxFunction(inlinedClass: IrClass): IrSimpleFunction = inlinedClass::unboxFunction.getOrSetIfNull {
+internal fun Context.getUnboxFunction(inlinedClass: IrClass): IrSimpleFunction = inlinedClass::unboxFunction.getOrSetIfNull {
     val [parent, fullName] = inlinedClass.getParentAndFullName()
     val isNullable = inlinedClass.inlinedClassIsNullable()
     val unboxedType = inlinedClass.defaultOrNullableType(isNullable)
@@ -111,7 +113,7 @@ internal fun NativeLoweringContext.getUnboxFunction(inlinedClass: IrClass): IrSi
     }
 }
 
-internal fun NativeLoweringContext.getInlineClassFieldSetter(inlinedClass: IrClass): IrSimpleFunction = inlinedClass::inlineClassFieldSetter.getOrSetIfNull {
+internal fun Context.getInlineClassFieldSetter(inlinedClass: IrClass): IrSimpleFunction = inlinedClass::inlineClassFieldSetter.getOrSetIfNull {
     val [parent, fullName] = inlinedClass.getParentAndFullName()
     val isNullable = inlinedClass.inlinedClassIsNullable()
     val unboxedType = inlinedClass.defaultOrNullableType(isNullable)
@@ -176,12 +178,15 @@ private fun initCache(cache: BoxCache, generationState: NativeGenerationState, c
         // Constancy of these globals allows LLVM's constant propagation and DCE
         // to remove fast path of boxing function in case of empty range.
         staticData.placeGlobal(rangeStartName, createConstant(llvmType, start), true)
+                .also { llvm.usedGlobals += it.llvmGlobal }
                 .setConstant(true)
         staticData.placeGlobal(rangeEndName, createConstant(llvmType, end), true)
+                .also { llvm.usedGlobals += it.llvmGlobal }
                 .setConstant(true)
         val values = (start..end).map { staticData.createConstKotlinObjectBody(kotlinType, createConstant(llvmType, it)) }
         staticData.placeGlobalArray(cacheName, llvmBoxType, values, true).also {
             it.setConstant(true)
+            llvm.usedGlobals += it.llvmGlobal
         }
     }
 }

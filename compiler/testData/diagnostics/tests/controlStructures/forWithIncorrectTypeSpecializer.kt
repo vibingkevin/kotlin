@@ -5,7 +5,7 @@ class Derived : Base()
 fun main() {
     val derivedList: List<Base> = <!UNRESOLVED_REFERENCE!>listOf<!>(Derived(), Derived(), Derived())
 
-    for (<!TYPE_MISMATCH!>derived: Derived<!> in derivedList) {
+    for (derived: <!INITIALIZER_TYPE_MISMATCH!>Derived<!> in derivedList) {
     }
 }
 

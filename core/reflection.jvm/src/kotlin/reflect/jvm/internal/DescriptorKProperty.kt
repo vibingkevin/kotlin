@@ -22,10 +22,10 @@ import java.lang.reflect.Member
 import java.lang.reflect.Modifier
 import java.lang.reflect.Type
 import kotlin.LazyThreadSafetyMode.PUBLICATION
+import kotlin.jvm.internal.CallableReference
 import kotlin.reflect.KFunction
 import kotlin.reflect.KMutableProperty
 import kotlin.reflect.KProperty
-import kotlin.reflect.KType
 import kotlin.reflect.jvm.internal.JvmPropertySignature.*
 import kotlin.reflect.jvm.internal.calls.*
 import kotlin.reflect.jvm.internal.types.DescriptorKType
@@ -45,14 +45,13 @@ internal abstract class DescriptorKProperty<out V> private constructor(
     constructor(
         container: KDeclarationContainerImpl,
         descriptor: PropertyDescriptor,
-        boundReceiver: Any?,
         overriddenStorage: KCallableOverriddenStorage,
     ) : this(
         container,
         descriptor.name.asString(),
         RuntimeTypeMapper.mapPropertySignature(descriptor).asString(),
         descriptor,
-        boundReceiver,
+        CallableReference.NO_RECEIVER,
         overriddenStorage,
     )
 
@@ -106,7 +105,7 @@ internal abstract class DescriptorKProperty<out V> private constructor(
 
     override val callerWithDefaults: Caller<*>? get() = getter.callerWithDefaults
 
-    override fun computeReturnType(): KType =
+    override fun computeReturnType(): DescriptorKType =
         DescriptorKType(descriptor.returnType!!, if (isLocalDelegated) null else fun(): Type {
             return caller.returnType
         })
@@ -147,19 +146,16 @@ internal abstract class DescriptorKProperty<out V> private constructor(
         override val isOperator: Boolean get() = descriptor.isOperator
         override val isInfix: Boolean get() = descriptor.isInfix
         override val isSuspend: Boolean get() = descriptor.isSuspend
-
-        final override fun shallowCopy(
-            container: KDeclarationContainerImpl,
-            overriddenStorage: KCallableOverriddenStorage,
-        ): DescriptorKCallable<ReturnType> =
-            error("Property accessors can only be copied by copying the corresponding property")
-
-        override fun rebind(boundReceiver: Any?): DescriptorKCallable<ReturnType> =
-            error("Property accessors can only be bound by copying the corresponding property")
     }
 
     abstract class Getter<out V> : Accessor<V, V>(), KProperty.Getter<V> {
         override val name: String get() = "<get-${property.name}>"
+
+        final override fun shallowCopy(
+            container: KDeclarationContainerImpl,
+            overriddenStorage: KCallableOverriddenStorage,
+        ): DescriptorKCallable<V> =
+            error("Property accessors can only be copied by copying the corresponding property")
 
         override val descriptor: PropertyGetterDescriptor by ReflectProperties.lazySoft {
             property.descriptor.getter ?: DescriptorFactory.createDefaultGetter(property.descriptor, Annotations.EMPTY).apply {
@@ -171,13 +167,13 @@ internal abstract class DescriptorKProperty<out V> private constructor(
             computeCallerForAccessor(isGetter = true)
         }
 
-        override fun computeReturnType(): KType =
-            property.returnType
+        override fun computeReturnType(): DescriptorKType =
+            property.returnType as DescriptorKType
 
         override fun toString(): String = "getter of $property"
 
         override fun equals(other: Any?): Boolean =
-            other is KProperty.Getter<*> && property == other.property
+            other is Getter<*> && property == other.property
 
         override fun hashCode(): Int =
             property.hashCode()
@@ -185,6 +181,12 @@ internal abstract class DescriptorKProperty<out V> private constructor(
 
     abstract class Setter<V> : Accessor<V, Unit>(), KMutableProperty.Setter<V> {
         override val name: String get() = "<set-${property.name}>"
+
+        final override fun shallowCopy(
+            container: KDeclarationContainerImpl,
+            overriddenStorage: KCallableOverriddenStorage,
+        ): DescriptorKCallable<Unit> =
+            error("Property accessors can only be copied by copying the corresponding property")
 
         override val descriptor: PropertySetterDescriptor by ReflectProperties.lazySoft {
             property.descriptor.setter ?: DescriptorFactory.createDefaultSetter(property.descriptor, Annotations.EMPTY, Annotations.EMPTY)
@@ -194,13 +196,13 @@ internal abstract class DescriptorKProperty<out V> private constructor(
             computeCallerForAccessor(isGetter = false)
         }
 
-        override fun computeReturnType(): KType =
+        override fun computeReturnType(): DescriptorKType =
             DescriptorKType(descriptor.builtIns.unitType) { Void.TYPE }
 
         override fun toString(): String = "setter of $property"
 
         override fun equals(other: Any?): Boolean =
-            other is KMutableProperty.Setter<*> && property == other.property
+            other is Setter<*> && property == other.property
 
         override fun hashCode(): Int =
             property.hashCode()
@@ -290,7 +292,7 @@ private fun DescriptorKProperty.Accessor<*, *>.computeCallerForAccessor(isGetter
             }
         }
         is JavaField -> {
-            computeFieldCaller(property.javaField ?: jvmSignature.field)
+            computeFieldCaller(jvmSignature.field)
         }
         is JavaMethodProperty -> {
             val method =

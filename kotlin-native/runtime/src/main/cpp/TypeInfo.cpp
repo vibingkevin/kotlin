@@ -18,6 +18,7 @@
 
 #include <string>
 
+#include "DisallowSafepointScope.h"
 #include "Memory.h"
 #include "KString.h"
 #include "WritableTypeInfo.hpp"
@@ -27,6 +28,7 @@ extern "C" {
 // Seeks for the specified id. In case of failure returns a valid pointer to some record, never returns nullptr.
 // It is the caller's responsibility to check if the search has succeeded or not.
 // This is a *slow* path, so asking llvm not to inline it.
+NO_SAFEPOINT
 NO_INLINE InterfaceTableRecord const* LookupInterfaceTableRecord(
         InterfaceTableRecord const* interfaceTable, int interfaceTableSize, ClassId interfaceId) {
     if (interfaceTableSize <= 8) {
@@ -46,12 +48,14 @@ NO_INLINE InterfaceTableRecord const* LookupInterfaceTableRecord(
     return interfaceTable + l;
 }
 
+NO_SAFEPOINT
 RUNTIME_NOTHROW int Kotlin_internal_reflect_getObjectReferenceFieldsCount(ObjHeader* object) {
     auto* info = object->type_info();
     if (info->IsArray()) return 0;
     return info->objOffsetsCount_;
 }
 
+NO_SAFEPOINT
 RUNTIME_NOTHROW OBJ_GETTER(Kotlin_internal_reflect_getObjectReferenceFieldByIndex, ObjHeader* object, int index) {
     RETURN_OBJ(*reinterpret_cast<ObjHeader**>(reinterpret_cast<uintptr_t>(object) + object->type_info()->objOffsets_[index]));
 }

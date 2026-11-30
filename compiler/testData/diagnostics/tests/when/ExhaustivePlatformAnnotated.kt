@@ -24,7 +24,7 @@ public enum J {
 // FILE: K.kt
 
 fun test_1(): Int {
-    return <!WHEN_SUBJECT_CAN_BE_NULL_IN_JAVA!>when<!> (J.getPlatform()) {
+    return when (J.getPlatform()) {
         J.A -> 1
         J.B -> 2
     }

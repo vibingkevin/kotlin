@@ -6,11 +6,11 @@
 package org.jetbrains.kotlin.abi.tools.tests
 
 import org.jetbrains.kotlin.abi.tools.AbiFilters
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.TestInfo
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TestName
 import java.io.File
 import kotlin.io.path.ExperimentalPathApi
-import kotlin.test.Test
 
 class PrecompiledCasesTest {
 
@@ -18,23 +18,17 @@ class PrecompiledCasesTest {
         val baseOutputPath = File("src/sharedTests/resources/precompiled")
     }
 
-    private lateinit var testMethodName: String
-
-    @BeforeEach
-    fun captureTestName(testInfo: TestInfo) {
-        testMethodName = testInfo.testMethod.get().name
-    }
+    @Rule
+    @JvmField
+    val testName = TestName()
 
     @Test
     fun parcelable() = snapshotAPIAndCompare()
 
     @Test
-    fun composableSingletons() = snapshotAPIAndCompare()
-
-    @Test
     fun jar() {
-        val testDir = baseOutputPath.resolve(testMethodName)
-        val target = testDir.resolve(testMethodName + ".txt")
+        val testDir = baseOutputPath.resolve(testName.methodName)
+        val target = testDir.resolve(testName.methodName + ".txt")
 
         doCheck(listOf(testDir), target, AbiFilters.EMPTY)
     }
@@ -46,9 +40,9 @@ class PrecompiledCasesTest {
         includedAnnotatedWith: Set<String> = emptySet(),
         excludedAnnotatedWith: Set<String> = emptySet(),
     ) {
-        val testDir = baseOutputPath.resolve(testMethodName)
+        val testDir = baseOutputPath.resolve(testName.methodName)
         val filters = AbiFilters(includedClasses, excludedClasses, includedAnnotatedWith, excludedAnnotatedWith)
-        val target = testDir.resolve(testMethodName + ".txt")
+        val target = testDir.resolve(testName.methodName + ".txt")
 
         doCheck(listOf(testDir), target, filters)
     }

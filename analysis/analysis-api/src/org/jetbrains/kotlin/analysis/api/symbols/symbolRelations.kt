@@ -34,7 +34,6 @@ public val KaSymbol.containingSymbol: KaSymbol?
  *
  *  - For top-level declarations, a containing [KaScriptSymbol], or `null` for non-script declarations.
  *  - For class members, the containing class symbol.
- *  - For property members, the corresponding property.
  *  - For local declarations, the symbol of the containing declaration.
  */
 context(session: KaSession)
@@ -53,17 +52,6 @@ public val KaSymbol.containingFile: KaFileSymbol?
     get() {
         @OptIn(KaImplementationDetail::class)
         return internals.symbolRelationProvider.containingFile(this)
-    }
-
-
-/**
- * The [KaModule] which contains this symbol.
- */
-context(session: KaSession)
-public val KaSymbol.containingModule: KaModule
-    get() {
-        @OptIn(KaImplementationDetail::class)
-        return internals.symbolRelationProvider.containingModule(this)
     }
 
 /**
@@ -196,7 +184,7 @@ public val KaConstructorSymbol.originalConstructorIfTypeAliased: KaConstructorSy
  * - [KaPropertySymbol], including [KaSyntheticJavaPropertySymbol]: overridden property symbols.
  * - [KaPropertyGetterSymbol]: overridden properties of the containing property, not getter symbols.
  * - [KaPropertySetterSymbol]: overridden mutable properties whose setters are overridden by this setter.
- * - [KaValueParameterSymbol] with [KaValueParameterSymbol.primaryConstructorProperty]: overridden symbols of that generated
+ * - [KaValueParameterSymbol] with [KaValueParameterSymbol.generatedPrimaryConstructorProperty]: overridden symbols of that generated
  *   property.
  * - Other callable kinds: an empty sequence.
  *
@@ -438,15 +426,3 @@ public fun KaFunctionSymbol.hasConflictingSignatureWith(other: KaFunctionSymbol,
     @OptIn(KaImplementationDetail::class)
     return internals.symbolRelationProvider.hasConflictingSignatureWith(this, other, targetPlatform)
 }
-
-/**
- * The declaration's type parameters provided it can have them. Otherwise, an empty list.
- *
- * See [Generics](https://kotlinlang.org/docs/generics.html)
- */
-public val KaDeclarationSymbol.typeParameters: List<KaTypeParameterSymbol>
-    get() = when (this) {
-        is KaClassLikeSymbol -> typeParameters
-        is KaCallableSymbol -> typeParameters
-        else -> emptyList()
-    }

@@ -12,10 +12,7 @@ import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibilities
-import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
-import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactory1
-import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactory3
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
@@ -31,17 +28,83 @@ import org.jetbrains.kotlin.fir.analysis.overridesBackwardCompatibilityHelper
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.CallToPotentiallyHiddenSymbolResult.VisibleWithDeprecation
 import org.jetbrains.kotlin.fir.declarations.utils.*
+import org.jetbrains.kotlin.fir.resolve.substitution.substitutorByMap
 import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
 import org.jetbrains.kotlin.fir.scopes.*
+import org.jetbrains.kotlin.fir.scopes.impl.toConeType
+import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.symbols.lazyResolveToPhase
+import org.jetbrains.kotlin.fir.types.ConeErrorType
+import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.FirErrorTypeRef
 import org.jetbrains.kotlin.fir.types.typeContext
-import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.resolve.deprecation.DeprecationLevelValue
+import org.jetbrains.kotlin.types.AbstractTypeChecker
 import org.jetbrains.kotlin.types.TypeCheckerState
 
-sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKind) {
+abstract class FirAbstractOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKind) {
+    context(context: CheckerContext)
+    private fun ConeKotlinType.substituteAllTypeParameters(
+        overrideDeclaration: FirCallableSymbol<*>,
+        baseDeclaration: FirCallableSymbol<*>
+    ): ConeKotlinType {
+        val overrideTypeParameters = overrideDeclaration.typeParameterSymbols
+        if (overrideTypeParameters.isEmpty()) {
+            return this
+        }
+
+        val baseTypeParameters = baseDeclaration.typeParameterSymbols
+
+        val map = mutableMapOf<FirTypeParameterSymbol, ConeKotlinType>()
+        val size = minOf(overrideTypeParameters.size, baseTypeParameters.size)
+
+        for (it in 0 until size) {
+            val to = overrideTypeParameters[it]
+            val from = baseTypeParameters[it]
+
+            map[from] = to.toConeType()
+        }
+
+        return substitutorByMap(map, context.session).substituteOrSelf(this)
+    }
+
+    // See [OverrideResolver#isReturnTypeOkForOverride]
+    context(context: CheckerContext)
+    protected fun FirCallableSymbol<*>.checkReturnType(
+        overriddenSymbols: List<FirCallableSymbol<*>>,
+        typeCheckerState: TypeCheckerState,
+    ): FirCallableSymbol<*>? {
+        val overridingReturnType = resolvedReturnTypeRef.coneType
+
+        // Don't report *_ON_OVERRIDE diagnostics according to an error return type. That should be reported separately.
+        if (overridingReturnType is ConeErrorType) {
+            return null
+        }
+
+        val bounds = overriddenSymbols.map { context.returnTypeCalculator.tryCalculateReturnType(it).coneType }
+
+        for (it in bounds.indices) {
+            val overriddenDeclaration = overriddenSymbols[it]
+
+            val overriddenReturnType = bounds[it].substituteAllTypeParameters(this, overriddenDeclaration)
+
+            val isReturnTypeOkForOverride =
+                if (overriddenDeclaration is FirPropertySymbol && overriddenDeclaration.isVar)
+                    AbstractTypeChecker.equalTypes(typeCheckerState, overridingReturnType, overriddenReturnType)
+                else
+                    AbstractTypeChecker.isSubtypeOf(typeCheckerState, overridingReturnType, overriddenReturnType)
+
+            if (!isReturnTypeOkForOverride) {
+                return overriddenDeclaration
+            }
+        }
+
+        return null
+    }
+}
+
+sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirAbstractOverrideChecker(mppKind) {
     object Regular : FirOverrideChecker(MppCheckerKind.Platform) {
         context(context: CheckerContext, reporter: DiagnosticReporter)
         override fun check(declaration: FirClass) {
@@ -58,6 +121,13 @@ sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKi
         }
     }
 
+    private val consideredOrigins: Set<FirDeclarationOrigin> = setOf(
+        FirDeclarationOrigin.Source,
+        FirDeclarationOrigin.Synthetic.DataClassMember,
+        FirDeclarationOrigin.Delegated,
+        FirDeclarationOrigin.IntersectionOverride,
+    )
+
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirClass) {
         // Don't report override-related problems if we have bad supertypes
@@ -71,14 +141,23 @@ sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKi
 
         val firTypeScope = declaration.unsubstitutedScope()
 
-        fun checkMember(it: FirCallableSymbol<*>) {
-            val isFromThis =
-                it.origin in OverrideCheckerUtils.checkedOrigins && it.containingClassLookupTag() == declaration.symbol.toLookupTag()
+        // Types from substitution overrides may not be compatible with the types before substitution due to variance.
+        // For example, there is `Enum<E>::getDeclaringClass()` that returns `Class<E>`, and we may create a SO
+        // `MyEnum::getDeclaringClass()` returning `Class<MyEnum>`, but `Class<T>` is invariant w.r.t. `T`.
+        // Or we can also create a substitution override for a final function.
+        // Since substitution overrides are allowed to be incorrect overrides, they are skipped below.
 
-            if (isFromThis) {
+        // Other kinds of fake overrides may also be incorrect, but not to that extent, so we can
+        // check them more granularly. See the relevant comments.
+
+        fun checkMember(it: FirCallableSymbol<*>) {
+            val isFromThis = it.origin in consideredOrigins && it.containingClassLookupTag() == declaration.symbol.toLookupTag()
+
+            if (isFromThis && !it.isSubstitutionOverride) {
                 checkMember(it, declaration, typeCheckerState, firTypeScope)
             } else {
-                it.ensureKnownVisibility(declaration.source)
+                val source = it.source?.takeIf { isFromThis } ?: declaration.source
+                it.ensureKnownVisibility(source)
             }
         }
 
@@ -92,27 +171,25 @@ sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKi
      */
     private fun FirCallableSymbol<*>.ensureKnownVisibility(
         source: KtSourceElement? = this.source,
-    ): Boolean = when {
+    ) = when {
         visibility != Visibilities.Unknown -> true
         else -> false.also { reporter.reportOn(source, chooseCannotInferVisibilityFor(this), this) }
     }
 
-    private fun chooseCannotInferVisibilityFor(symbol: FirCallableSymbol<*>): KtDiagnosticFactory1<FirCallableSymbol<*>> = when {
+    private fun chooseCannotInferVisibilityFor(symbol: FirCallableSymbol<*>) = when {
         !symbol.wouldMissDiagnosticInK1 -> FirErrors.CANNOT_INFER_VISIBILITY
         else -> FirErrors.CANNOT_INFER_VISIBILITY_WARNING
     }
 
-    private fun chooseCannotChangeAccessPrivilegeFor(symbol: FirCallableSymbol<*>): KtDiagnosticFactory3<Visibility, FirCallableSymbol<*>, Name> =
-        when {
-            !symbol.wouldMissDiagnosticInK1 -> FirErrors.CANNOT_CHANGE_ACCESS_PRIVILEGE
-            else -> FirErrors.CANNOT_CHANGE_ACCESS_PRIVILEGE_WARNING
-        }
+    private fun chooseCannotChangeAccessPrivilegeFor(symbol: FirCallableSymbol<*>) = when {
+        !symbol.wouldMissDiagnosticInK1 -> FirErrors.CANNOT_CHANGE_ACCESS_PRIVILEGE
+        else -> FirErrors.CANNOT_CHANGE_ACCESS_PRIVILEGE_WARNING
+    }
 
-    private fun chooseCannotWeakenAccessPrivilegeFor(symbol: FirCallableSymbol<*>): KtDiagnosticFactory3<Visibility, FirCallableSymbol<*>, Name> =
-        when {
-            !symbol.wouldMissDiagnosticInK1 -> FirErrors.CANNOT_WEAKEN_ACCESS_PRIVILEGE
-            else -> FirErrors.CANNOT_WEAKEN_ACCESS_PRIVILEGE_WARNING
-        }
+    private fun chooseCannotWeakenAccessPrivilegeFor(symbol: FirCallableSymbol<*>) = when {
+        !symbol.wouldMissDiagnosticInK1 -> FirErrors.CANNOT_WEAKEN_ACCESS_PRIVILEGE
+        else -> FirErrors.CANNOT_WEAKEN_ACCESS_PRIVILEGE_WARNING
+    }
 
     private val FirCallableSymbol<*>.wouldMissDiagnosticInK1: Boolean
         get() = this is FirPropertyAccessorSymbol && propertySymbol.isIntersectionOverride && visibility != propertySymbol.visibility
@@ -257,7 +334,7 @@ sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKi
     ) {
         for (valueParameterSymbol in valueParameterSymbols) {
             if (valueParameterSymbol.hasDefaultValue) {
-                reporter.reportOn(valueParameterSymbol.resolvedDefaultValueSource, FirErrors.DEFAULT_VALUE_NOT_ALLOWED_IN_OVERRIDE)
+                reporter.reportOn(valueParameterSymbol.defaultValueSource, FirErrors.DEFAULT_VALUE_NOT_ALLOWED_IN_OVERRIDE)
             }
         }
     }
@@ -373,8 +450,7 @@ sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKi
             return
         }
 
-        val restriction = OverrideCheckerUtils.checkReturnType(
-            member,
+        val restriction = member.checkReturnType(
             overriddenSymbols = overriddenMemberSymbols,
             typeCheckerState = typeCheckerState,
         ) ?: return
@@ -397,8 +473,7 @@ sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKi
         typeCheckerState: TypeCheckerState,
     ): Boolean {
         if (source?.kind is KtFakeSourceElementKind.DataClassGeneratedMembers) {
-            val conflictingSymbol = overriddenMemberSymbols.find { it.isFinal } ?: OverrideCheckerUtils.checkReturnType(
-                this,
+            val conflictingSymbol = overriddenMemberSymbols.find { it.isFinal } ?: checkReturnType(
                 overriddenSymbols = overriddenMemberSymbols,
                 typeCheckerState = typeCheckerState,
             )
@@ -419,6 +494,7 @@ sealed class FirOverrideChecker(mppKind: MppCheckerKind) : FirClassChecker(mppKi
     }
 
     context(context: CheckerContext, reporter: DiagnosticReporter)
+    @OptIn(SymbolInternals::class)
     private fun checkOverriddenExperimentalities(
         memberSymbol: FirCallableSymbol<*>,
         overriddenMemberSymbols: List<FirCallableSymbol<*>>,

@@ -7,12 +7,14 @@ package org.jetbrains.kotlin.analysis.api.impl.base.test.cases.components.kdocPr
 
 import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.KaSession
+import org.jetbrains.kotlin.analysis.api.analyze
 import org.jetbrains.kotlin.analysis.api.impl.base.test.cases.components.stringRepresentation
 import org.jetbrains.kotlin.analysis.api.kdoc.findKDoc
 import org.jetbrains.kotlin.analysis.api.resolution.symbols
-import org.jetbrains.kotlin.analysis.api.resolution.tryResolveSymbols
-import org.jetbrains.kotlin.analysis.api.session.analyze
-import org.jetbrains.kotlin.analysis.api.symbols.*
+import org.jetbrains.kotlin.analysis.api.symbols.KaDeclarationSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaFunctionSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaPropertySymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaValueParameterSymbol
 import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
 import org.jetbrains.kotlin.analysis.test.framework.services.configuration.AnalysisApiBinaryLibraryIndexingMode
@@ -34,7 +36,7 @@ abstract class AbstractKDocProviderTest : AbstractAnalysisApiBasedTest() {
         }
     }
 
-    @OptIn(KaExperimentalApi::class)
+    @OptIn(KaExperimentalApi::class, KtExperimentalApi::class)
     override fun doTestByMainFile(mainFile: KtFile, mainModule: KtTestModule, testServices: TestServices) {
         val actual = analyze(mainModule.ktModule) {
             copyAwareAnalyzeForTest(mainFile) { contextFile ->
@@ -59,7 +61,7 @@ abstract class AbstractKDocProviderTest : AbstractAnalysisApiBasedTest() {
                             val symbol = declaration.symbol
                             appendLine(symbol.renderKDoc())
                             if (symbol is KaValueParameterSymbol) {
-                                symbol.primaryConstructorProperty?.let { property ->
+                                symbol.generatedPrimaryConstructorProperty?.let { property ->
                                     property.getter?.let { appendLine(it.renderKDoc()) }
                                     property.setter?.let { appendLine(it.renderKDoc()) }
                                 }

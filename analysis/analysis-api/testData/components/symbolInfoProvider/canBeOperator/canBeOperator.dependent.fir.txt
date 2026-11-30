@@ -1,6 +1,5 @@
 FUNCTION:
   KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /A.plus
   contextParameters: []
@@ -24,8 +23,6 @@ FUNCTION:
   modality: FINAL
   name: plus
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     abbreviation: null
@@ -45,11 +42,11 @@ FUNCTION:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -67,9 +64,6 @@ FUNCTION:
       modality: FINAL
       name: a
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         abbreviation: null
@@ -86,7 +80,6 @@ FUNCTION:
         isMarkedNullable: false
         isNullable: false
         hasFlexibleNullability: false
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(canBeOperator.kt)
       getContainingJvmClassName: A
@@ -116,7 +109,6 @@ FUNCTION:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: plus
   importableFqName: null
 CAN_BE_OPERATOR:
   true

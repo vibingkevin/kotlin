@@ -5,9 +5,9 @@
 
 package org.jetbrains.kotlin.fir.builder
 
+import com.intellij.extapi.psi.StubBasedPsiElementBase
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiErrorElement
-import com.intellij.psi.StubBasedPsiElement
 import com.intellij.psi.tree.IElementType
 import com.intellij.psi.util.childrenOfType
 import com.intellij.util.AstLoadingFilter
@@ -45,6 +45,7 @@ import org.jetbrains.kotlin.lexer.KtTokens.*
 import org.jetbrains.kotlin.name.*
 import org.jetbrains.kotlin.psi.*
 import org.jetbrains.kotlin.psi.psiUtil.*
+import org.jetbrains.kotlin.psi.stubs.elements.KtStubElementTypes
 import org.jetbrains.kotlin.types.Variance
 import org.jetbrains.kotlin.types.expressions.OperatorConventions
 import org.jetbrains.kotlin.util.OperatorNameConventions
@@ -100,10 +101,11 @@ open class PsiRawFirBuilder(
         return this.toKtPsiSourceElement(actualKind)
     }
 
+    @Suppress("DEPRECATION") // KT-78356
     override val PsiElement.elementType: IElementType
         get() {
-            val stubBasedElement = this as? StubBasedPsiElement<*>
-            return stubBasedElement?.iElementType ?: node.elementType
+            val stubBasedElement = this as? StubBasedPsiElementBase<*>
+            return stubBasedElement?.elementType ?: node.elementType
         }
 
     override val PsiElement.asText: String
@@ -868,9 +870,7 @@ open class PsiRawFirBuilder(
                         isVar = isVar,
                         propertySymbol = symbol,
                         status = status.copy(isLateInit = false),
-                    ).also {
-                        it.initContainingClassAttr()
-                    }
+                    )
 
                     this.status = status
                     isLocal = this@PsiRawFirBuilder.context.inLocalContext
@@ -2698,9 +2698,7 @@ open class PsiRawFirBuilder(
                                 propertyType,
                                 propertyAnnotations.filter { it.useSiteTarget == FIELD || it.useSiteTarget == PROPERTY_DELEGATE_FIELD },
                                 isStatic,
-                            ).also {
-                                it.initContainingClassAttr()
-                            }
+                            )
 
                             getter = this@toFirProperty.getter.toFirPropertyAccessor(
                                 this@toFirProperty,
@@ -2839,7 +2837,6 @@ open class PsiRawFirBuilder(
             return typeReference.toFirType()
         }
 
-        @OptIn(KtExperimentalApi::class)
         private fun KtTypeReference.toFirType(): FirTypeRef {
             val typeElement = typeElement
             val source = toFirSourceElement()
@@ -2859,12 +2856,16 @@ open class PsiRawFirBuilder(
             // 2. `(suspend @A () -> Int)?` is a nullable suspend function type, but the modifier list is on the child KtNullableType
             //
             // `getModifierList()` only returns the first one, so we have to get all modifier list children.
-            val allModifierLists = allModifierLists.toMutableList()
+            @Suppress("DEPRECATION") // KT-78356
+            fun KtElementImplStub<*>.getAllModifierLists(): Array<out KtDeclarationModifierList> =
+                getStubOrPsiChildren(KtStubElementTypes.MODIFIER_LIST, KtStubElementTypes.MODIFIER_LIST.arrayFactory)
+
+            val allModifierLists = mutableListOf<KtModifierList>(*getAllModifierLists())
 
             fun KtTypeElement?.unwrapNullable(): KtTypeElement? =
                 when (this) {
                     is KtNullableType -> {
-                        allModifierLists += this.allModifierLists
+                        allModifierLists += getAllModifierLists()
                         this.innerType.unwrapNullable()
                     }
                     else -> this
@@ -2931,10 +2932,6 @@ open class PsiRawFirBuilder(
                     isMarkedNullable = isNullable
                     leftType = unwrappedElement.getLeftTypeRef().toFirOrErrorType()
                     rightType = unwrappedElement.getRightTypeRef().toFirOrErrorType()
-                }
-                is KtUnionType -> FirErrorTypeRefBuilder().apply {
-                    this.source = source
-                    diagnostic = ConeSyntaxDiagnostic("Union types are not supported")
                 }
                 null -> FirErrorTypeRefBuilder().apply {
                     this.source = source
@@ -3062,9 +3059,7 @@ open class PsiRawFirBuilder(
                     val firStatement = statement.toFirStatement { "Statement expected: ${statement.text}" }
                     val isForLoopBlock =
                         firStatement is FirBlock && firStatement.source?.kind == KtFakeSourceElementKind.DesugaredForLoop
-                    val isIncrementOrDecrement = firStatement is FirBlock
-                            && firStatement.source?.kind is KtFakeSourceElementKind.DesugaredIncrementOrDecrement
-                    if (firStatement !is FirBlock || isForLoopBlock || firStatement.annotations.isNotEmpty() || isIncrementOrDecrement) {
+                    if (firStatement !is FirBlock || isForLoopBlock || firStatement.annotations.isNotEmpty()) {
                         statements += firStatement
                     } else {
                         statements += firStatement.statements
@@ -3955,23 +3950,22 @@ open class PsiRawFirBuilder(
             }
         }
 
-        private fun buildErrorNonLocalDeclarationForDanglingModifierList(modifierList: KtModifierList): FirDanglingModifierList =
-            buildDanglingModifierList {
-                this.source = modifierList.toFirSourceElement(KtFakeSourceElementKind.DanglingModifierList)
-                moduleData = baseModuleData
-                origin = FirDeclarationOrigin.Source
-                diagnostic = ConeDanglingModifierOnTopLevel
-                symbol = FirDanglingModifierSymbol()
-                withContainerSymbol(symbol) {
-                    for (annotationEntry in modifierList.annotationEntries) {
-                        annotations += annotationEntry.convert<FirAnnotation>()
-                    }
-
-                    contextParameters.addContextParameters(modifierList.contextParameterLists, symbol)
+        private fun buildErrorNonLocalDeclarationForDanglingModifierList(modifierList: KtModifierList) = buildDanglingModifierList {
+            this.source = modifierList.toFirSourceElement(KtFakeSourceElementKind.DanglingModifierList)
+            moduleData = baseModuleData
+            origin = FirDeclarationOrigin.Source
+            diagnostic = ConeDanglingModifierOnTopLevel
+            symbol = FirDanglingModifierSymbol()
+            withContainerSymbol(symbol) {
+                for (annotationEntry in modifierList.annotationEntries) {
+                    annotations += annotationEntry.convert<FirAnnotation>()
                 }
-            }.apply {
-                containingClassAttr = currentDispatchReceiverType()?.lookupTag
+
+                contextParameters.addContextParameters(modifierList.contextParameterLists, symbol)
             }
+        }.apply {
+            containingClassAttr = currentDispatchReceiverType()?.lookupTag
+        }
     }
 }
 

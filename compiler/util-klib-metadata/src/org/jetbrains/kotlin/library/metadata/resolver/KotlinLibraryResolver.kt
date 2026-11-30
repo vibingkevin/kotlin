@@ -45,10 +45,7 @@ interface KotlinLibraryResolver<L : KotlinLibrary> {
             duplicatedUniqueNameStrategy,
         ).resolveDependencies()
 
-    @Deprecated(
-        "Preserved for binary compatibility with existing versions of the kotlinx-benchmarks Gradle plugin. See KT-82882.",
-        level = DeprecationLevel.HIDDEN
-    )
+    @Deprecated("Restored to keep ABI compatibility with kotlinx-benchmark Gradle plugin (KT-71414)", level = DeprecationLevel.HIDDEN)
     fun resolveWithDependencies(
         unresolvedLibraries: List<UnresolvedLibrary>,
         noStdLib: Boolean = false,
@@ -93,4 +90,6 @@ interface KotlinLibraryResolveResult {
      * Returns the list of libraries in reverse topological order.
      */
     fun getFullList(): List<KotlinLibrary>
+
+    fun forEach(action: (KotlinLibrary) -> Unit)
 }

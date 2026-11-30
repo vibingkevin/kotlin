@@ -2,12 +2,9 @@
 @file:kotlin.native.internal.objc.BindClassToObjCName(Accessor::class, "4main8AccessorC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(Accessor.Inner::class, "4main8AccessorC5InnerC")
 
-import kotlin.native.internal.ImportedBridge
-import kotlinx.cinterop.*
 import kotlin.native.internal.ExportedBridge
-
-@ImportedBridge("main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__")
-internal external fun main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__(pointerToClosure: kotlin.native.internal.NativePtr): Boolean
+import kotlinx.cinterop.*
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ExportedBridge("Accessor_Inner_init_allocate")
 public fun Accessor_Inner_init_allocate(): kotlin.native.internal.NativePtr {
@@ -118,13 +115,6 @@ public fun __root___simple__TypesOfArguments__Swift_Array_Swift_String__Vararg__
     val __s = interpretObjCPointer<kotlin.collections.List<kotlin.String>>(s).toTypedArray()
     val _result = run { simple(*__s) }
     return _result.objcPtr()
-}
-
-@ExportedBridge("__root___varargsWithClosure__TypesOfArguments__Swift_Array_U2829202D_U20Swift_Void__Vararg___")
-public fun __root___varargsWithClosure__TypesOfArguments__Swift_Array_U2829202D_U20Swift_Void__Vararg___(inp: kotlin.native.internal.NativePtr): Boolean {
-    val __inp = interpretObjCPointer<kotlin.collections.List<Function0<Unit>>>(inp).toTypedArray()
-    val _result = run { varargsWithClosure(*__inp) }
-    return run { _result; true }
 }
 
 @ExportedBridge("__root___withDefault__TypesOfArguments__Swift_Array_Swift_String__Vararg__Swift_Int32__")

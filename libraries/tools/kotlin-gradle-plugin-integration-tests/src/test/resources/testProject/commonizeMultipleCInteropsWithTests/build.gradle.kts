@@ -27,7 +27,7 @@ kotlin {
     linuxX64()
     linuxArm64()
 
-    macosArm64("macos")
+    macosX64("macos")
     iosX64()
     iosArm64()
     iosSimulatorArm64()

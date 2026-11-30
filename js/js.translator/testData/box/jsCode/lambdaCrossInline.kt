@@ -1,7 +1,5 @@
 // ISSUE: KT-68975
-// LANGUAGE: -IrIntraModuleInlinerBeforeKlibSerialization
-// LANGUAGE: -IrCrossModuleInlinerBeforeKlibSerialization
-// See counterpart test with IR inliner in compiler/testData/diagnostics/testsWithJsStdLibAndBackendCompilation/jsCode/lambdaCrossInline.kt
+// Test must become non-compilable after KT-66181
 // KJS_WITH_FULL_RUNTIME
 external fun p(s: String, n: () -> String): String
 

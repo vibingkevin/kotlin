@@ -1,3 +1,0 @@
-expression: foo.property
-expression PSI: KtDotQualifiedExpression
-type: kotlin.String

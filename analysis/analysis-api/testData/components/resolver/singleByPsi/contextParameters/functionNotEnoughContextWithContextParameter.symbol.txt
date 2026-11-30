@@ -1,5 +1,5 @@
 KtCallExpression(84,89): 'foo()'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /foo(): kotlin.Unit
     ]

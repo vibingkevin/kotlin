@@ -22,7 +22,6 @@ import org.jetbrains.kotlin.sir.providers.toSir
 import org.jetbrains.kotlin.sir.providers.utils.KotlinRuntimeSupportModule
 import org.jetbrains.kotlin.sir.util.isUnavailable
 import org.jetbrains.kotlin.sir.util.swiftIdentifier
-import org.jetbrains.kotlin.sir.util.swiftName
 import org.jetbrains.kotlin.utils.addIfNotNull
 import org.jetbrains.sir.lightclasses.SirFromKtSymbol
 import org.jetbrains.sir.lightclasses.extensions.lazyWithSessions
@@ -78,7 +77,7 @@ internal fun createSirSealedTypeFunctions(
     }
 }
 
-internal class SirSealedTypeEnum(
+private class SirSealedTypeEnum(
     override val ktSymbol: KaNamedClassSymbol,
     override val sirSession: SirSession,
 ) : SirEnum(), SirFromKtSymbol<KaNamedClassSymbol> {
@@ -97,13 +96,12 @@ internal class SirSealedTypeEnum(
     }
 
     private val sealedInheritors: List<KaNamedClassSymbol> by lazyWithSessions {
-        // Don't include enums, they don't conform to protocols (KT-88682 / KT-88716)
-        ktSymbol.sealedClassInheritors.filter { it.classKind != KaClassKind.ENUM_CLASS }
+        ktSymbol.sealedClassInheritors
     }
 
     val isEmpty: Boolean get() = sealedInheritors.isEmpty()
 
-    val cases: List<Pair<ClassId, SirSealedTypeEnumCase?>> by lazyWithSessions {
+    val cases: List<Pair<ClassId, SirEnumCase?>> by lazyWithSessions {
         val names = createUniqueCaseNames(sealedInheritors)
         sealedInheritors.map { ktSymbol ->
             val classId = ktSymbol.classId ?: error("Sealed type ($ktSymbol) must have a classId")
@@ -115,9 +113,12 @@ internal class SirSealedTypeEnum(
                 ?: error("Failed to get declaration for sealed type ($ktSymbol)")
             if (declaration.isUnavailable) return@map classId to null
 
-            val name = names.getValue(ktSymbol).enumCaseName
             val sealedType = declaration.sealedType ?: error("Leaf declaration ($declaration) must have a SealedType")
-            val case = SirSealedTypeEnumCase(ktSymbol, sirSession, declaration, sealedType, name).apply { parent = this@SirSealedTypeEnum }
+            val case = buildEnumCase {
+                name = names.getValue(ktSymbol).enumCaseName
+                associatedValueTypes.add(SirNominalType(sealedType))
+                attributes.addAll(declaration.propagatedAttributes)
+            }.apply { parent = this@SirSealedTypeEnum }
             classId to case
         }
     }
@@ -164,23 +165,7 @@ internal class SirSealedTypeEnum(
     }
 }
 
-internal class SirSealedTypeEnumCase(
-    override val ktSymbol: KaNamedClassSymbol,
-    override val sirSession: SirSession,
-    internal val declaration: SirScopeDefiningDeclaration,
-    private val sealedType: SirScopeDefiningDeclaration,
-    override val name: String,
-) : SirEnumCase(), SirFromKtSymbol<KaNamedClassSymbol> {
-    override val origin: SirOrigin get() = SirOrigin.SealedType(KotlinSource(ktSymbol))
-    override val visibility: SirVisibility = SirVisibility.PUBLIC
-    override val documentation: String? = null
-    override lateinit var parent: SirDeclarationParent
-    override val attributes: List<SirAttribute> get() = declaration.propagatedAttributes
-    override val bridges: List<SirBridge> get() = emptyList()
-    override val associatedValueTypes: List<SirType> get() = listOf(SirNominalType(sealedType))
-}
-
-internal class SirSealedTypeStruct(
+private class SirSealedTypeStruct(
     override val ktSymbol: KaNamedClassSymbol,
     override val sirSession: SirSession,
     private val declaration: SirScopeDefiningDeclaration,
@@ -219,7 +204,7 @@ internal class SirSealedTypeStruct(
     }
 }
 
-internal sealed class SirSealedTypeFunction : SirFunction(), SirFromKtSymbol<KaNamedClassSymbol> {
+private sealed class SirSealedTypeFunction : SirFunction(), SirFromKtSymbol<KaNamedClassSymbol> {
 
     protected abstract val sealedType: SirSealedTypeEnum
     override val returnType: SirType get() = SirNominalType(sealedType)
@@ -249,17 +234,9 @@ internal sealed class SirSealedTypeFunction : SirFunction(), SirFromKtSymbol<KaN
         override var body: SirFunctionBody?
             set(_) = Unit
             get() {
-                val defaultCase = "default: " + when (val unknownCase = sealedType.unknownCase) {
-                    null -> """fatalError("missing sealedType for \(self)")"""
+                val statement = when (val unknownCase = sealedType.unknownCase) {
+                    null -> """fatalError("must implement sealedType in subclass")"""
                     else -> ".${unknownCase.name.swiftIdentifier}(.init(self))"
-                }
-                val statement = sealedType.cases.mapNotNull {
-                    it.second
-                }.joinToString(prefix = "switch self {\n", separator = "", postfix = "$defaultCase\n}") { case ->
-                    val valueType = SirNominalType(case.declaration).swiftName
-                    val isSealedType = case.declaration.sealedType is SirSealedTypeEnum
-                    val type = if (isSealedType) "value.${name.swiftIdentifier}()" else ".init(value)"
-                    "case let value as $valueType: .${case.name.swiftIdentifier}($type)\n"
                 }
                 return SirFunctionBody(listOf(statement))
             }
@@ -296,12 +273,10 @@ internal sealed class SirSealedTypeFunction : SirFunction(), SirFromKtSymbol<KaN
 }
 
 private val KaClassSymbol?.isSealed: Boolean
-    get() = this?.modality == KaSymbolModality.SEALED &&
-            // Exclude generic interfaces as in SirAbstractClassFromKtSymbol::protocols
-            (this.classKind != KaClassKind.INTERFACE || this.typeParameters.isEmpty())
+    get() = this?.modality == KaSymbolModality.SEALED
 
 private val SirDeclaration.propagatedAttributes: List<SirAttribute>
-    get() = attributes.filter { it is SirAttribute.Available || it is SirAttribute.SPI || it is SirAttribute.Documentation }
+    get() = attributes.filter { it is SirAttribute.Available || it is SirAttribute.SPI }
 
 context(_: SirSession, _: KaSession)
 private fun createUniqueCaseNames(

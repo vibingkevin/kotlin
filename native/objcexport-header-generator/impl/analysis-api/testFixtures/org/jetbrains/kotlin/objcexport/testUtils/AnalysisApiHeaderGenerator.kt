@@ -1,16 +1,14 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2023 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.objcexport.testUtils
 
+import org.jetbrains.kotlin.analysis.api.analyze
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaLibraryModule
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule
 import org.jetbrains.kotlin.analysis.api.projectStructure.allDirectDependencies
-import org.jetbrains.kotlin.analysis.api.session.analyze
-import org.jetbrains.kotlin.analysis.api.session.useSiteModule
-import org.jetbrains.kotlin.analysis.api.session.useSiteSession
 import org.jetbrains.kotlin.backend.konan.objcexport.ObjCHeader
 import org.jetbrains.kotlin.backend.konan.testUtils.HeaderGenerator
 import org.jetbrains.kotlin.export.test.LibraryModuleInfo
@@ -45,6 +43,7 @@ object AnalysisApiHeaderGenerator : HeaderGenerator {
 
         val [module, files] = session.modulesWithFiles.entries.single()
         return analyze(module) {
+            val kaSession = this
             val exportedLibraryNames = configuration.exportedDependencies
                 .map { it.toLibraryModuleInfo().libraryName }.toSet()
 
@@ -60,13 +59,12 @@ object AnalysisApiHeaderGenerator : HeaderGenerator {
                 KtObjCExportConfiguration(
                     frameworkName = configuration.frameworkName,
                     objcExportBlockExplicitParameterNames = configuration.objcExportBlockExplicitParameterNames,
-                    explicitMethodFamilyName = configuration.explicitMethodFamily
                 ),
                 moduleClassifier = { module ->
                     module == useSiteModule || module is KaLibraryModule && module in exportedLibraries
                 }
             ) {
-                with(ObjCExportContext(analysisSession = useSiteSession, exportSession = this)) {
+                with(ObjCExportContext(analysisSession = kaSession, exportSession = this)) {
                     translateToObjCHeader(
                         files.map { it as KtFile }.map(::KtObjCExportFile) + exportedLibraryFiles,
                         withObjCBaseDeclarations = configuration.withObjCBaseDeclarationStubs

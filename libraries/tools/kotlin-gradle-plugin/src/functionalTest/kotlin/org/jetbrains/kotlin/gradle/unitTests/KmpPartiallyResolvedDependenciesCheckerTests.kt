@@ -96,8 +96,8 @@ class KmpPartiallyResolvedDependenciesCheckerTests {
         assertEquals<PrettyPrint<List<TestUnresolvedKmpDependency>>>(
             mutableListOf(
                 TestUnresolvedKmpDependency(
-                    displayName = "project ':directProducer'",
-                    resolvedMetadataComponentIdentifier = "project ':directProducer'",
+                    displayName = "project :directProducer",
+                    resolvedMetadataComponentIdentifier = "project :directProducer",
                     resolvedVariants = mutableListOf(
                         TestUnresolvedKmpDependency.ResolvedVariant(
                             compilationName = "iosArm64Main",
@@ -161,7 +161,7 @@ class KmpPartiallyResolvedDependenciesCheckerTests {
         ) {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
 
                 sourceSets.commonMain.dependencies {
@@ -181,8 +181,8 @@ class KmpPartiallyResolvedDependenciesCheckerTests {
         assertEquals<PrettyPrint<List<TestUnresolvedKmpDependency>>>(
             mutableListOf(
                 TestUnresolvedKmpDependency(
-                    displayName = "project ':directProducer'",
-                    resolvedMetadataComponentIdentifier = "project ':directProducer'",
+                    displayName = "project :directProducer",
+                    resolvedMetadataComponentIdentifier = "project :directProducer",
                     resolvedVariants = mutableListOf(
                     ),
                     unresolvedComponents = mutableListOf(
@@ -226,7 +226,7 @@ class KmpPartiallyResolvedDependenciesCheckerTests {
         ) {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
 
                 sourceSets.commonMain.dependencies {
@@ -272,7 +272,7 @@ class KmpPartiallyResolvedDependenciesCheckerTests {
         ) {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
 
                 sourceSets.commonMain.dependencies {

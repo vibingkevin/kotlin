@@ -1,5 +1,5 @@
 KtCallExpression(51,56): 'foo()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -7,7 +7,6 @@ KtCallExpression(51,56): 'foo()'
       extensionReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -24,14 +23,11 @@ KtCallExpression(51,56): 'foo()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = kotlin.String

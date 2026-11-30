@@ -2,9 +2,8 @@ package test.wasm.unsafe
 
 import kotlin.wasm.unsafe.*
 import kotlin.test.*
-import kotlin.wasm.ExperimentalWasmInterop
 
-@OptIn(UnsafeWasmMemoryApi::class, ExperimentalWasmInterop::class)
+@OptIn(UnsafeWasmMemoryApi::class)
 class MemoryAccessTestTest {
     @Test
     fun testPointer() {

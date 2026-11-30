@@ -7,7 +7,6 @@ package org.jetbrains.kotlin.analysis.api.components
 
 import org.jetbrains.kotlin.analysis.api.KaContextParameterApi
 import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
-import org.jetbrains.kotlin.analysis.api.KaObsoleteComponentApi
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.resolution.*
 import org.jetbrains.kotlin.analysis.api.symbols.*
@@ -22,29 +21,8 @@ public interface KaResolver : KaSessionComponent {
     /**
      * Attempts to resolve a symbol for the given [KtResolvable].
      *
-     * ### Usage Example:
-     * ```kotlin
-     * fun KaSession.findSymbol(reference: KtNameReferenceExpression): KaSymbol? {
-     *   val attempt = reference.tryResolveSymbols() ?: return null
-     *   return attempt.fold(
-     *     onSuccess = { symbols -> symbols.singleOrNull() },
-     *     onFailure = { errors ->
-     *       val name = reference.getReferencedName()
-     *       errors.forEach { println("Cannot resolve '$name': ${it.diagnostic.defaultMessage}") }
-     *       null
-     *     },
-     *   )
-     * }
-     * ```
-     *
-     * Returns a [KaSymbolResolutionAttempt] that describes either success ([KaSimpleSymbolResolutionSuccess]) or
-     * failure ([KaSimpleSymbolResolutionError], or [KaCompoundSymbolResolutionError] for a compound call), or `null`
-     * when there is nothing to resolve: the element carries no resolvable reference, such as a type reference to a
-     * dynamic or intersection type, or the engine has no result for it, which broken code can cause.
-     *
-     * A non-null result describes the outcome of an actual resolution. Check it with [errors] or [isSuccessful] rather
-     * than with a type check, which only covers simple attempts. A reported error may carry an empty
-     * [candidateSymbols][KaSimpleSymbolResolutionError.candidateSymbols] list.
+     * Returns a [KaSymbolResolutionAttempt] that describes either success ([KaSymbolResolutionSuccess])
+     * or failure ([KaSymbolResolutionError]), or `null` if no result is available.
      *
      * In contract to [tryResolveCall], it could represent any [KaSymbol], not only [KaCallableSymbol].
      *
@@ -60,10 +38,11 @@ public interface KaResolver : KaSessionComponent {
      *
      * See [References and Calls](https://kotlin.github.io/analysis-api/references-and-calls.html) for a top-level overview.
      *
-     * @see KaSimpleSymbolResolutionSuccess
-     * @see KaSimpleSymbolResolutionError
+     * @see KaSymbolResolutionSuccess
+     * @see KaSymbolResolutionError
      */
     @KaExperimentalApi
+    @OptIn(KtExperimentalApi::class)
     public fun KtResolvable.tryResolveSymbols(): KaSymbolResolutionAttempt?
 
     /**
@@ -86,9 +65,10 @@ public interface KaResolver : KaSessionComponent {
      *
      * @see tryResolveSymbols
      * @see resolveSymbol
-     * @see KaSimpleSymbolResolutionSuccess
+     * @see KaSymbolResolutionSuccess
      */
     @KaExperimentalApi
+    @OptIn(KtExperimentalApi::class)
     public fun KtResolvable.resolveSymbols(): Collection<KaSymbol>
 
     /**
@@ -110,9 +90,10 @@ public interface KaResolver : KaSessionComponent {
      *
      * @see tryResolveSymbols
      * @see resolveSymbols
-     * @see KaSimpleSymbolResolutionSuccess
+     * @see KaSymbolResolutionSuccess
      */
     @KaExperimentalApi
+    @OptIn(KtExperimentalApi::class)
     public fun KtResolvable.resolveSymbol(): KaSymbol?
 
     /**
@@ -714,23 +695,19 @@ public interface KaResolver : KaSessionComponent {
      * ```kotlin
      * fun KaSession.findResolutionDiagnostic(expression: KtCallExpression): KaDiagnostic? {
      *   val attempt = expression.tryResolveCall() ?: return null
-     *   return attempt.errors.firstOrNull()?.diagnostic
+     *   val error = attempt as? KaCallResolutionError ?: return null
+     *   return error.diagnostic
      * }
      * ```
      *
-     * Returns a [KaCallResolutionAttempt], or `null` when there is no call to resolve: the element is not call-shaped,
-     * or its reference resolves to something non-callable, such as a qualifier, an import, or a type. Broken code can
-     * end up here as well.
-     *
-     * A non-null result describes the outcome of an actual resolution. Check it with [errors] or [isSuccessful] rather
-     * than with a type check, which only covers simple attempts. A reported error may carry an empty
-     * [candidateCalls][KaSimpleCallResolutionError.candidateCalls] list.
+     * Returns a [KaCallResolutionAttempt], or `null` if no result is available.
      *
      * See [References and Calls](https://kotlin.github.io/analysis-api/references-and-calls.html) for a top-level overview.
      *
      * @see resolveCall
      */
     @KaExperimentalApi
+    @OptIn(KtExperimentalApi::class)
     public fun KtResolvableCall.tryResolveCall(): KaCallResolutionAttempt?
 
     /**
@@ -763,17 +740,20 @@ public interface KaResolver : KaSessionComponent {
      * ### Usage Example:
      * ```kotlin
      * fun KaSession.resolveSymbol(expression: KtCallExpression): KaSymbol? {
-     *   return expression.resolveCall()?.simple?.symbol
+     *   val call = expression.resolveCall() ?: return null
+     *   val callableCall = call as? KaSingleCall<*, *> ?: return null
+     *   return callableCall.symbol
      * }
      * ```
      *
-     * Returns the resolved [KaSimpleOrMultiCall] on success; otherwise, `null`
+     * Returns the resolved [KaSingleOrMultiCall] on success; otherwise, `null`
      *
      * @see tryResolveCall
      * @see collectCallCandidates
      */
     @KaExperimentalApi
-    public fun KtResolvableCall.resolveCall(): KaSimpleOrMultiCall?
+    @OptIn(KtExperimentalApi::class)
+    public fun KtResolvableCall.resolveCall(): KaSingleOrMultiCall?
 
     /**
      * Resolves the given [KtAnnotationEntry] to an annotation constructor call.
@@ -891,7 +871,7 @@ public interface KaResolver : KaSessionComponent {
      * }
      * ```
      *
-     * Returns the corresponding [KaSimpleCall] if resolution succeeds;
+     * Returns the corresponding [KaSingleCall] if resolution succeeds;
      * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
      *
      * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on call elements
@@ -1058,7 +1038,7 @@ public interface KaResolver : KaSessionComponent {
      * }
      * ```
      *
-     * Returns the corresponding [KaSimpleCall] if resolution succeeds; otherwise, it returns `null`
+     * Returns the corresponding [KaSingleCall] if resolution succeeds; otherwise, it returns `null`
      * (e.g., when unresolved or ambiguous).
      *
      * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on destructuring declaration entries
@@ -1067,7 +1047,7 @@ public interface KaResolver : KaSessionComponent {
      * @see KtResolvableCall.resolveCall
      */
     @KaExperimentalApi
-    public fun KtDestructuringDeclarationEntry.resolveCall(): KaSimpleCall<*, *>?
+    public fun KtDestructuringDeclarationEntry.resolveCall(): KaSingleCall<*, *>?
 
     /**
      * Resolves the given [KtQualifiedExpression] to a call representing the member or extension access.
@@ -1079,7 +1059,7 @@ public interface KaResolver : KaSessionComponent {
      * //        ^________^
      * ```
      *
-     * Calling `resolveCall()` on the [KtQualifiedExpression] (`str.length`) returns the corresponding [KaSimpleCall]
+     * Calling `resolveCall()` on the [KtQualifiedExpression] (`str.length`) returns the corresponding [KaSingleCall]
      * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
      *
      * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on qualified expressions
@@ -1088,7 +1068,7 @@ public interface KaResolver : KaSessionComponent {
      * @see KtResolvableCall.resolveCall
      */
     @KaExperimentalApi
-    public fun KtQualifiedExpression.resolveCall(): KaSimpleCall<*, *>?
+    public fun KtQualifiedExpression.resolveCall(): KaSingleCall<*, *>?
 
     /**
      * Resolves the given [KtForExpression] to a [KaForLoopCall] representing the desugared `for` loop.
@@ -1180,7 +1160,7 @@ public interface KaResolver : KaSessionComponent {
      * //      ^^^
      * ```
      *
-     * Calling `resolveCall()` on the [KtNameReferenceExpression] (`foo`) returns the corresponding [KaSimpleCall]
+     * Calling `resolveCall()` on the [KtNameReferenceExpression] (`foo`) returns the corresponding [KaSingleCall]
      * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
      *
      * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on name reference expressions
@@ -1189,7 +1169,7 @@ public interface KaResolver : KaSessionComponent {
      * @see KtResolvableCall.resolveCall
      */
     @KaExperimentalApi
-    public fun KtNameReferenceExpression.resolveCall(): KaSimpleCall<*, *>?
+    public fun KtNameReferenceExpression.resolveCall(): KaSingleCall<*, *>?
 
     /**
      * Returns all candidates considered during [overload resolution](https://kotlinlang.org/spec/overload-resolution.html)
@@ -1201,6 +1181,7 @@ public interface KaResolver : KaSessionComponent {
      * @see resolveCall
      */
     @KaExperimentalApi
+    @OptIn(KtExperimentalApi::class)
     public fun KtResolvableCall.collectCallCandidates(): List<KaCallCandidate>
 
     /**
@@ -1375,29 +1356,8 @@ public interface KaResolver : KaSessionComponent {
 /**
  * Attempts to resolve a symbol for the given [KtResolvable].
  *
- * ### Usage Example:
- * ```kotlin
- * fun KaSession.findSymbol(reference: KtNameReferenceExpression): KaSymbol? {
- *   val attempt = reference.tryResolveSymbols() ?: return null
- *   return attempt.fold(
- *     onSuccess = { symbols -> symbols.singleOrNull() },
- *     onFailure = { errors ->
- *       val name = reference.getReferencedName()
- *       errors.forEach { println("Cannot resolve '$name': ${it.diagnostic.defaultMessage}") }
- *       null
- *     },
- *   )
- * }
- * ```
- *
- * Returns a [KaSymbolResolutionAttempt] that describes either success ([KaSimpleSymbolResolutionSuccess]) or failure
- * ([KaSimpleSymbolResolutionError], or [KaCompoundSymbolResolutionError] for a compound call), or `null` when there is
- * nothing to resolve: the element carries no resolvable reference, such as a type reference to a dynamic or
- * intersection type, or the engine has no result for it, which broken code can cause.
- *
- * A non-null result describes the outcome of an actual resolution. Check it with [errors] or [isSuccessful] rather than
- * with a type check, which only covers simple attempts. A reported error may carry an empty
- * [candidateSymbols][KaSimpleSymbolResolutionError.candidateSymbols] list.
+ * Returns a [KaSymbolResolutionAttempt] that describes either success ([KaSymbolResolutionSuccess])
+ * or failure ([KaSymbolResolutionError]), or `null` if no result is available.
  *
  * In contract to [tryResolveCall], it could represent any [KaSymbol], not only [KaCallableSymbol].
  *
@@ -1413,14 +1373,14 @@ public interface KaResolver : KaSessionComponent {
  *
  * See [References and Calls](https://kotlin.github.io/analysis-api/references-and-calls.html) for a top-level overview.
  *
- * @see KaSimpleSymbolResolutionSuccess
- * @see KaSimpleSymbolResolutionError
+ * @see KaSymbolResolutionSuccess
+ * @see KaSymbolResolutionError
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 @Deprecated(
     message = "Use the 'tryResolveSymbols' resolution endpoint instead",
     replaceWith = ReplaceWith("this.tryResolveSymbols()", "org.jetbrains.kotlin.analysis.api.resolution.tryResolveSymbols"),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1450,16 +1410,13 @@ public fun KtResolvable.tryResolveSymbols(): KaSymbolResolutionAttempt? {
  *
  * @see tryResolveSymbols
  * @see resolveSymbol
- * @see KaSimpleSymbolResolutionSuccess
+ * @see KaSymbolResolutionSuccess
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbols' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbols()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbols",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbols' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbols()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbols"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1488,16 +1445,13 @@ public fun KtResolvable.resolveSymbols(): Collection<KaSymbol> {
  *
  * @see tryResolveSymbols
  * @see resolveSymbols
- * @see KaSimpleSymbolResolutionSuccess
+ * @see KaSymbolResolutionSuccess
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1529,12 +1483,8 @@ public fun KtResolvable.resolveSymbol(): KaSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1566,12 +1516,8 @@ public fun KtAnnotationEntry.resolveSymbol(): KaConstructorSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1609,12 +1555,8 @@ public fun KtSuperTypeCallEntry.resolveSymbol(): KaConstructorSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1652,12 +1594,8 @@ public fun KtConstructorDelegationCall.resolveSymbol(): KaConstructorSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1691,12 +1629,8 @@ public fun KtConstructorDelegationReferenceExpression.resolveSymbol(): KaConstru
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1728,12 +1662,8 @@ public fun KtCallElement.resolveSymbol(): KaFunctionSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1781,12 +1711,8 @@ public fun KtCallableReferenceExpression.resolveSymbol(): KaCallableSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1820,12 +1746,8 @@ public fun KtArrayAccessExpression.resolveSymbol(): KaNamedFunctionSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1860,12 +1782,8 @@ public fun KtCollectionLiteralExpression.resolveSymbol(): KaNamedFunctionSymbol?
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1903,12 +1821,8 @@ public fun KtEnumEntrySuperclassReferenceExpression.resolveSymbol(): KaNamedClas
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1948,12 +1862,8 @@ public fun KtLabelReferenceExpression.resolveSymbol(): KaDeclarationSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -1991,12 +1901,8 @@ public fun KtReturnExpression.resolveSymbol(): KaFunctionSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2032,12 +1938,8 @@ public fun KtWhenConditionInRange.resolveSymbol(): KaNamedFunctionSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2067,12 +1969,8 @@ public fun KtDestructuringDeclarationEntry.resolveSymbol(): KaCallableSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2104,12 +2002,8 @@ public fun KtQualifiedExpression.resolveSymbol(): KaCallableSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2156,12 +2050,8 @@ public fun KtConstructorCalleeExpression.resolveSymbol(): KaConstructorSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2195,12 +2085,8 @@ public fun KtInstanceExpressionWithLabel.resolveSymbol(): KaDeclarationSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2233,12 +2119,8 @@ public fun KtNullableType.resolveSymbol(): KaClassifierSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2279,12 +2161,8 @@ public fun KtFunctionType.resolveSymbol(): KaClassSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2318,12 +2196,8 @@ public fun KtTypeReference.resolveSymbol(): KaClassifierSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2356,12 +2230,8 @@ public fun KtClassLiteralExpression.resolveSymbol(): KaClassifierSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2392,12 +2262,8 @@ public fun KtSuperTypeEntry.resolveSymbol(): KaClassifierSymbol? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulSymbol' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulSymbol()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveSymbol' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSymbol"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2414,27 +2280,22 @@ public fun KtDelegatedSuperTypeEntry.resolveSymbol(): KaClassifierSymbol? {
  * ```kotlin
  * fun KaSession.findResolutionDiagnostic(expression: KtCallExpression): KaDiagnostic? {
  *   val attempt = expression.tryResolveCall() ?: return null
- *   return attempt.errors.firstOrNull()?.diagnostic
+ *   val error = attempt as? KaCallResolutionError ?: return null
+ *   return error.diagnostic
  * }
  * ```
  *
- * Returns a [KaCallResolutionAttempt], or `null` when there is no call to resolve: the element is not call-shaped, or
- * its reference resolves to something non-callable, such as a qualifier, an import, or a type. Broken code can end up
- * here as well.
- *
- * A non-null result describes the outcome of an actual resolution. Check it with [errors] or [isSuccessful] rather than
- * with a type check, which only covers simple attempts. A reported error may carry an empty
- * [candidateCalls][KaSimpleCallResolutionError.candidateCalls] list.
+ * Returns a [KaCallResolutionAttempt], or `null` if no result is available.
  *
  * See [References and Calls](https://kotlin.github.io/analysis-api/references-and-calls.html) for a top-level overview.
  *
  * @see resolveCall
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 @Deprecated(
     message = "Use the 'tryResolveCall' resolution endpoint instead",
     replaceWith = ReplaceWith("this.tryResolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.tryResolveCall"),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2457,7 +2318,6 @@ public fun KtResolvableCall.tryResolveCall(): KaCallResolutionAttempt? {
 @Deprecated(
     message = "Use the 'tryResolveCall' resolution endpoint instead",
     replaceWith = ReplaceWith("this.tryResolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.tryResolveCall"),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2480,7 +2340,6 @@ public fun KtForExpression.tryResolveCall(): KaForLoopCallResolutionAttempt? {
 @Deprecated(
     message = "Use the 'tryResolveCall' resolution endpoint instead",
     replaceWith = ReplaceWith("this.tryResolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.tryResolveCall"),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2496,27 +2355,26 @@ public fun KtPropertyDelegate.tryResolveCall(): KaDelegatedPropertyCallResolutio
  * ### Usage Example:
  * ```kotlin
  * fun KaSession.resolveSymbol(expression: KtCallExpression): KaSymbol? {
- *   return expression.resolveCall()?.simple?.symbol
+ *   val call = expression.resolveCall() ?: return null
+ *   val callableCall = call as? KaSingleCall<*, *> ?: return null
+ *   return callableCall.symbol
  * }
  * ```
  *
- * Returns the resolved [KaSimpleOrMultiCall] on success; otherwise, `null`
+ * Returns the resolved [KaSingleOrMultiCall] on success; otherwise, `null`
  *
  * @see tryResolveCall
  * @see collectCallCandidates
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
-public fun KtResolvableCall.resolveCall(): KaSimpleOrMultiCall? {
+public fun KtResolvableCall.resolveCall(): KaSingleOrMultiCall? {
     return with(session) {
         resolveCall()
     }
@@ -2544,12 +2402,8 @@ public fun KtResolvableCall.resolveCall(): KaSimpleOrMultiCall? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2581,12 +2435,8 @@ public fun KtAnnotationEntry.resolveCall(): KaAnnotationCall? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2623,12 +2473,8 @@ public fun KtSuperTypeCallEntry.resolveCall(): KaFunctionCall<KaConstructorSymbo
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2665,12 +2511,8 @@ public fun KtConstructorDelegationCall.resolveCall(): KaDelegatedConstructorCall
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2694,7 +2536,7 @@ public fun KtConstructorDelegationReferenceExpression.resolveCall(): KaDelegated
  * }
  * ```
  *
- * Returns the corresponding [KaSimpleCall] if resolution succeeds;
+ * Returns the corresponding [KaSingleCall] if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
  * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on call elements
@@ -2704,12 +2546,8 @@ public fun KtConstructorDelegationReferenceExpression.resolveCall(): KaDelegated
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2741,12 +2579,8 @@ public fun KtCallElement.resolveCall(): KaFunctionCall<*>? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2794,12 +2628,8 @@ public fun KtCallableReferenceExpression.resolveCall(): KaCallableReferenceCall<
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2833,12 +2663,8 @@ public fun KtArrayAccessExpression.resolveCall(): KaFunctionCall<KaNamedFunction
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2870,12 +2696,8 @@ public fun KtCollectionLiteralExpression.resolveCall(): KaFunctionCall<KaNamedFu
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2914,12 +2736,8 @@ public fun KtEnumEntrySuperclassReferenceExpression.resolveCall(): KaDelegatedCo
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -2945,7 +2763,7 @@ public fun KtWhenConditionInRange.resolveCall(): KaFunctionCall<KaNamedFunctionS
  * }
  * ```
  *
- * Returns the corresponding [KaSimpleCall] if resolution succeeds; otherwise, it returns `null`
+ * Returns the corresponding [KaSingleCall] if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
  * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on destructuring declaration entries
@@ -2955,16 +2773,12 @@ public fun KtWhenConditionInRange.resolveCall(): KaFunctionCall<KaNamedFunctionS
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
-public fun KtDestructuringDeclarationEntry.resolveCall(): KaSimpleCall<*, *>? {
+public fun KtDestructuringDeclarationEntry.resolveCall(): KaSingleCall<*, *>? {
     return with(session) {
         resolveCall()
     }
@@ -2980,7 +2794,7 @@ public fun KtDestructuringDeclarationEntry.resolveCall(): KaSimpleCall<*, *>? {
  * //        ^________^
  * ```
  *
- * Calling `resolveCall()` on the [KtQualifiedExpression] (`str.length`) returns the corresponding [KaSimpleCall]
+ * Calling `resolveCall()` on the [KtQualifiedExpression] (`str.length`) returns the corresponding [KaSingleCall]
  * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
  * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on qualified expressions
@@ -2990,16 +2804,12 @@ public fun KtDestructuringDeclarationEntry.resolveCall(): KaSimpleCall<*, *>? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
-public fun KtQualifiedExpression.resolveCall(): KaSimpleCall<*, *>? {
+public fun KtQualifiedExpression.resolveCall(): KaSingleCall<*, *>? {
     return with(session) {
         resolveCall()
     }
@@ -3032,12 +2842,8 @@ public fun KtQualifiedExpression.resolveCall(): KaSimpleCall<*, *>? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -3073,12 +2879,8 @@ public fun KtForExpression.resolveCall(): KaForLoopCall? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -3110,12 +2912,8 @@ public fun KtPropertyDelegate.resolveCall(): KaDelegatedPropertyCall? {
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -3137,7 +2935,7 @@ public fun KtConstructorCalleeExpression.resolveCall(): KaFunctionCall<KaConstru
  * //      ^^^
  * ```
  *
- * Calling `resolveCall()` on the [KtNameReferenceExpression] (`foo`) returns the corresponding [KaSimpleCall]
+ * Calling `resolveCall()` on the [KtNameReferenceExpression] (`foo`) returns the corresponding [KaSingleCall]
  * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
  * This is a specialized counterpart of [KtResolvableCall.resolveCall] focused specifically on name reference expressions
@@ -3147,16 +2945,12 @@ public fun KtConstructorCalleeExpression.resolveCall(): KaFunctionCall<KaConstru
  */
 @KaExperimentalApi
 @Deprecated(
-    message = "Use the 'resolveSuccessfulCall' resolution endpoint instead",
-    replaceWith = ReplaceWith(
-        "this.resolveSuccessfulCall()",
-        "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulCall",
-    ),
-    level = DeprecationLevel.ERROR,
+    message = "Use the 'resolveCall' resolution endpoint instead",
+    replaceWith = ReplaceWith("this.resolveCall()", "org.jetbrains.kotlin.analysis.api.resolution.resolveCall"),
 )
 @KaContextParameterApi
 context(session: KaSession)
-public fun KtNameReferenceExpression.resolveCall(): KaSimpleCall<*, *>? {
+public fun KtNameReferenceExpression.resolveCall(): KaSingleCall<*, *>? {
     return with(session) {
         resolveCall()
     }
@@ -3172,10 +2966,10 @@ public fun KtNameReferenceExpression.resolveCall(): KaSimpleCall<*, *>? {
  * @see resolveCall
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 @Deprecated(
     message = "Use the 'collectCallCandidates' resolution endpoint instead",
     replaceWith = ReplaceWith("this.collectCallCandidates()", "org.jetbrains.kotlin.analysis.api.resolution.collectCallCandidates"),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -3195,7 +2989,6 @@ public fun KtResolvableCall.collectCallCandidates(): List<KaCallCandidate> {
  * @see KtResolvable.tryResolveSymbols
  * @see KtResolvableCall.tryResolveCall
  */
-@KaObsoleteComponentApi
 context(session: KaSession)
 public fun KtReference.resolveToSymbols(): Collection<KaSymbol> {
     return with(session) {
@@ -3213,7 +3006,6 @@ public fun KtReference.resolveToSymbols(): Collection<KaSymbol> {
  * @see KtResolvable.tryResolveSymbols
  * @see KtResolvableCall.tryResolveCall
  */
-@KaObsoleteComponentApi
 context(session: KaSession)
 public fun KtReference.resolveToSymbol(): KaSymbol? {
     return with(session) {
@@ -3273,7 +3065,6 @@ public fun KtReference.isImplicitReferenceToCompanion(): Boolean {
         "this.isImplicitReferenceToCompanion",
         "org.jetbrains.kotlin.analysis.api.expressions.isImplicitReferenceToCompanion",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -3367,7 +3158,6 @@ public val KtSimpleNameExpression.usesContextSensitiveResolution: Boolean
         "this.contextSensitiveResolutionStatus",
         "org.jetbrains.kotlin.analysis.api.expressions.contextSensitiveResolutionStatus",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -3384,7 +3174,6 @@ public val KtSimpleNameExpression.contextSensitiveResolutionStatus: KaContextSen
  *
  * @see KtResolvableCall.tryResolveCall
  */
-@KaObsoleteComponentApi
 context(session: KaSession)
 public fun KtElement.resolveToCall(): KaCallInfo? {
     return with(session) {
@@ -3403,7 +3192,6 @@ public fun KtElement.resolveToCall(): KaCallInfo? {
  *
  * @see KtResolvableCall.collectCallCandidates
  */
-@KaObsoleteComponentApi
 context(session: KaSession)
 public fun KtElement.resolveToCallCandidates(): List<KaCallCandidateInfo> {
     return with(session) {

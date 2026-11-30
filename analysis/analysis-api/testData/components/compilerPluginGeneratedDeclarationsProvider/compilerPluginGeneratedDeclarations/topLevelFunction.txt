@@ -2,7 +2,6 @@ packages: 0
 classifiers: 0
 callables: 1
   KaNamedFunctionSymbol:
-    anchorPsi: null
     annotations: []
     callableId: test/dummyTest
     contextParameters: []
@@ -26,8 +25,6 @@ callables: 1
     modality: FINAL
     name: dummyTest
     origin: PLUGIN
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -36,11 +33,11 @@ callables: 1
     typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: null
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -58,15 +55,11 @@ callables: 1
         modality: FINAL
         name: value
         origin: PLUGIN
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: test/Test
-        typeParameters: []
         visibility: PUBLIC
     ]
     visibility: PUBLIC

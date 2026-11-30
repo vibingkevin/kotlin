@@ -1,0 +1,151 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.ServiceCollaboration>
+final class platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback : kotlinx.cinterop/CStructVar { // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var OnDataCallback // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback.OnDataCallback|{}OnDataCallback[100]
+        final fun <get-OnDataCallback>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int>>>? // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback.OnDataCallback.<get-OnDataCallback>|<get-OnDataCallback>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-OnDataCallback>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int>>>?) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback.OnDataCallback.<set-OnDataCallback>|<set-OnDataCallback>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlin.UInt,kotlin.UInt,kotlin.UInt,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.Int>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var OnEvent // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback.OnEvent|{}OnEvent[100]
+        final fun <get-OnEvent>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/UInt, kotlin/UInt, kotlin/Int>>>? // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback.OnEvent.<get-OnEvent>|<get-OnEvent>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-OnEvent>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/UInt, kotlin/UInt, kotlin/Int>>>?) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback.OnEvent.<set-OnEvent>|<set-OnEvent>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.UInt,kotlin.UInt,kotlin.Int>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo : kotlinx.cinterop/CStructVar { // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val deviceName // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.deviceName|{}deviceName[100]
+        final fun <get-deviceName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.deviceName.<get-deviceName>|<get-deviceName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=69) */
+    final val deviceNetworkId // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.deviceNetworkId|{}deviceNetworkId[100]
+        final fun <get-deviceNetworkId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.deviceNetworkId.<get-deviceNetworkId>|<get-deviceNetworkId>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var deviceType // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.deviceType|{}deviceType[100]
+        final fun <get-deviceType>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.deviceType.<get-deviceType>|<get-deviceType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-deviceType>(kotlin/UInt) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.deviceType.<set-deviceType>|<set-deviceType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var filterNum // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.filterNum|{}filterNum[100]
+        final fun <get-filterNum>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.filterNum.<get-filterNum>|<get-filterNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=200) */
+        final fun <set-filterNum>(kotlin/UInt) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.filterNum.<set-filterNum>|<set-filterNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=200) */
+    final var serviceFilterTypes // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.serviceFilterTypes|{}serviceFilterTypes[100]
+        final fun <get-serviceFilterTypes>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.serviceFilterTypes.<get-serviceFilterTypes>|<get-serviceFilterTypes>(){}[100] /* native-layout: CStruct.MemberAt(offset=208) */
+        final fun <set-serviceFilterTypes>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.serviceFilterTypes.<set-serviceFilterTypes>|<set-serviceFilterTypes>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=208) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=216) */
+}
+
+final class platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets : kotlinx.cinterop/CStructVar { // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var deviceInfoSets // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets.deviceInfoSets|{}deviceInfoSets[100]
+        final fun <get-deviceInfoSets>(): kotlinx.cinterop/CPointer<platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo>? // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets.deviceInfoSets.<get-deviceInfoSets>|<get-deviceInfoSets>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-deviceInfoSets>(kotlinx.cinterop/CPointer<platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfo>?) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets.deviceInfoSets.<set-deviceInfoSets>|<set-deviceInfoSets>(kotlinx.cinterop.CPointer<platform.ServiceCollaborationKit.ServiceCollaboration.ServiceCollaboration_CollaborationDeviceInfo>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var size // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-size>(kotlin/UInt) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo : kotlinx.cinterop/CStructVar { // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val deviceNetworkId // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.deviceNetworkId|{}deviceNetworkId[100]
+        final fun <get-deviceNetworkId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.deviceNetworkId.<get-deviceNetworkId>|<get-deviceNetworkId>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var maxSize // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.maxSize|{}maxSize[100]
+        final fun <get-maxSize>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.maxSize.<get-maxSize>|<get-maxSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-maxSize>(kotlin/UInt) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.maxSize.<set-maxSize>|<set-maxSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var serviceFilterType // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.serviceFilterType|{}serviceFilterType[100]
+        final fun <get-serviceFilterType>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.serviceFilterType.<get-serviceFilterType>|<get-serviceFilterType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-serviceFilterType>(kotlin/UInt) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.serviceFilterType.<set-serviceFilterType>|<set-serviceFilterType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=76) */
+}
+
+final class platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2 : kotlinx.cinterop/CStructVar { // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val deviceNetworkId // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.deviceNetworkId|{}deviceNetworkId[100]
+        final fun <get-deviceNetworkId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.deviceNetworkId.<get-deviceNetworkId>|<get-deviceNetworkId>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+    final val uri // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.uri|{}uri[100]
+        final fun <get-uri>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.uri.<get-uri>|<get-uri>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=76) */
+
+    final var maxSize // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.maxSize|{}maxSize[100]
+        final fun <get-maxSize>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.maxSize.<get-maxSize>|<get-maxSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-maxSize>(kotlin/UInt) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.maxSize.<set-maxSize>|<set-maxSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var serviceFilterType // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.serviceFilterType|{}serviceFilterType[100]
+        final fun <get-serviceFilterType>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.serviceFilterType.<get-serviceFilterType>|<get-serviceFilterType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-serviceFilterType>(kotlin/UInt) // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.serviceFilterType.<set-serviceFilterType>|<set-serviceFilterType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=4172) */
+}
+
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/COLLABORATIONDEVICEINFO_DEVICENAME_MAXLENGTH // platform.ServiceCollaborationKit.ServiceCollaboration/COLLABORATIONDEVICEINFO_DEVICENAME_MAXLENGTH|{}COLLABORATIONDEVICEINFO_DEVICENAME_MAXLENGTH[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-COLLABORATIONDEVICEINFO_DEVICENAME_MAXLENGTH>(): kotlin/Int // platform.ServiceCollaborationKit.ServiceCollaboration/COLLABORATIONDEVICEINFO_DEVICENAME_MAXLENGTH.<get-COLLABORATIONDEVICEINFO_DEVICENAME_MAXLENGTH>|<get-COLLABORATIONDEVICEINFO_DEVICENAME_MAXLENGTH>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/COLLABORATIONDEVICEINFO_DEVICENETWORKID_MAXLENGTH // platform.ServiceCollaborationKit.ServiceCollaboration/COLLABORATIONDEVICEINFO_DEVICENETWORKID_MAXLENGTH|{}COLLABORATIONDEVICEINFO_DEVICENETWORKID_MAXLENGTH[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-COLLABORATIONDEVICEINFO_DEVICENETWORKID_MAXLENGTH>(): kotlin/Int // platform.ServiceCollaborationKit.ServiceCollaboration/COLLABORATIONDEVICEINFO_DEVICENETWORKID_MAXLENGTH.<get-COLLABORATIONDEVICEINFO_DEVICENETWORKID_MAXLENGTH>|<get-COLLABORATIONDEVICEINFO_DEVICENETWORKID_MAXLENGTH>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/DATA_BACK_START // platform.ServiceCollaborationKit.ServiceCollaboration/DATA_BACK_START|{}DATA_BACK_START[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-DATA_BACK_START>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/DATA_BACK_START.<get-DATA_BACK_START>|<get-DATA_BACK_START>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/DATA_READ_FAILED // platform.ServiceCollaborationKit.ServiceCollaboration/DATA_READ_FAILED|{}DATA_READ_FAILED[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-DATA_READ_FAILED>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/DATA_READ_FAILED.<get-DATA_READ_FAILED>|<get-DATA_READ_FAILED>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE // platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE|{}IMAGE[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-IMAGE>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE.<get-IMAGE>|<get-IMAGE>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE_PICKER // platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE_PICKER|{}IMAGE_PICKER[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-IMAGE_PICKER>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE_PICKER.<get-IMAGE_PICKER>|<get-IMAGE_PICKER>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE_VIDEO_PICKER // platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE_VIDEO_PICKER|{}IMAGE_VIDEO_PICKER[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-IMAGE_VIDEO_PICKER>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/IMAGE_VIDEO_PICKER.<get-IMAGE_VIDEO_PICKER>|<get-IMAGE_VIDEO_PICKER>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/LAST_DATA_BACK // platform.ServiceCollaborationKit.ServiceCollaboration/LAST_DATA_BACK|{}LAST_DATA_BACK[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-LAST_DATA_BACK>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/LAST_DATA_BACK.<get-LAST_DATA_BACK>|<get-LAST_DATA_BACK>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/LINK_SHUTDOWN // platform.ServiceCollaborationKit.ServiceCollaboration/LINK_SHUTDOWN|{}LINK_SHUTDOWN[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-LINK_SHUTDOWN>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/LINK_SHUTDOWN.<get-LINK_SHUTDOWN>|<get-LINK_SHUTDOWN>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/LOCAL_WIFI_NOT_OPEN // platform.ServiceCollaborationKit.ServiceCollaboration/LOCAL_WIFI_NOT_OPEN|{}LOCAL_WIFI_NOT_OPEN[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-LOCAL_WIFI_NOT_OPEN>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/LOCAL_WIFI_NOT_OPEN.<get-LOCAL_WIFI_NOT_OPEN>|<get-LOCAL_WIFI_NOT_OPEN>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/MIDDLE_DATA_BACK // platform.ServiceCollaborationKit.ServiceCollaboration/MIDDLE_DATA_BACK|{}MIDDLE_DATA_BACK[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-MIDDLE_DATA_BACK>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/MIDDLE_DATA_BACK.<get-MIDDLE_DATA_BACK>|<get-MIDDLE_DATA_BACK>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/MULTI_VIDEO_SENDING_BACK // platform.ServiceCollaborationKit.ServiceCollaboration/MULTI_VIDEO_SENDING_BACK|{}MULTI_VIDEO_SENDING_BACK[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-MULTI_VIDEO_SENDING_BACK>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/MULTI_VIDEO_SENDING_BACK.<get-MULTI_VIDEO_SENDING_BACK>|<get-MULTI_VIDEO_SENDING_BACK>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/NETWORK_ERROR // platform.ServiceCollaborationKit.ServiceCollaboration/NETWORK_ERROR|{}NETWORK_ERROR[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-NETWORK_ERROR>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/NETWORK_ERROR.<get-NETWORK_ERROR>|<get-NETWORK_ERROR>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/PC_2IN1 // platform.ServiceCollaborationKit.ServiceCollaboration/PC_2IN1|{}PC_2IN1[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-PC_2IN1>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/PC_2IN1.<get-PC_2IN1>|<get-PC_2IN1>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/PEER_CANCEL // platform.ServiceCollaborationKit.ServiceCollaboration/PEER_CANCEL|{}PEER_CANCEL[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-PEER_CANCEL>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/PEER_CANCEL.<get-PEER_CANCEL>|<get-PEER_CANCEL>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/PEER_WIFI_NOT_OPEN // platform.ServiceCollaborationKit.ServiceCollaboration/PEER_WIFI_NOT_OPEN|{}PEER_WIFI_NOT_OPEN[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-PEER_WIFI_NOT_OPEN>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/PEER_WIFI_NOT_OPEN.<get-PEER_WIFI_NOT_OPEN>|<get-PEER_WIFI_NOT_OPEN>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/PHONE // platform.ServiceCollaborationKit.ServiceCollaboration/PHONE|{}PHONE[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-PHONE>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/PHONE.<get-PHONE>|<get-PHONE>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/REMOTE_DISTRIBUTED_SERVICES_CONFLICT // platform.ServiceCollaborationKit.ServiceCollaboration/REMOTE_DISTRIBUTED_SERVICES_CONFLICT|{}REMOTE_DISTRIBUTED_SERVICES_CONFLICT[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-REMOTE_DISTRIBUTED_SERVICES_CONFLICT>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/REMOTE_DISTRIBUTED_SERVICES_CONFLICT.<get-REMOTE_DISTRIBUTED_SERVICES_CONFLICT>|<get-REMOTE_DISTRIBUTED_SERVICES_CONFLICT>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/REMOTE_HOTSPOT_CONFLICT // platform.ServiceCollaborationKit.ServiceCollaboration/REMOTE_HOTSPOT_CONFLICT|{}REMOTE_HOTSPOT_CONFLICT[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-REMOTE_HOTSPOT_CONFLICT>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/REMOTE_HOTSPOT_CONFLICT.<get-REMOTE_HOTSPOT_CONFLICT>|<get-REMOTE_HOTSPOT_CONFLICT>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/SCAN_DOCUMENT // platform.ServiceCollaborationKit.ServiceCollaboration/SCAN_DOCUMENT|{}SCAN_DOCUMENT[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-SCAN_DOCUMENT>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/SCAN_DOCUMENT.<get-SCAN_DOCUMENT>|<get-SCAN_DOCUMENT>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/SEND_VIDEO_SUCCESS // platform.ServiceCollaborationKit.ServiceCollaboration/SEND_VIDEO_SUCCESS|{}SEND_VIDEO_SUCCESS[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-SEND_VIDEO_SUCCESS>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/SEND_VIDEO_SUCCESS.<get-SEND_VIDEO_SUCCESS>|<get-SEND_VIDEO_SUCCESS>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/SERVICE_COLLABORATION_URI_MAXLENGTH // platform.ServiceCollaborationKit.ServiceCollaboration/SERVICE_COLLABORATION_URI_MAXLENGTH|{}SERVICE_COLLABORATION_URI_MAXLENGTH[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-SERVICE_COLLABORATION_URI_MAXLENGTH>(): kotlin/Int // platform.ServiceCollaborationKit.ServiceCollaboration/SERVICE_COLLABORATION_URI_MAXLENGTH.<get-SERVICE_COLLABORATION_URI_MAXLENGTH>|<get-SERVICE_COLLABORATION_URI_MAXLENGTH>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/STORE_VIDEO_FAIL // platform.ServiceCollaborationKit.ServiceCollaboration/STORE_VIDEO_FAIL|{}STORE_VIDEO_FAIL[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-STORE_VIDEO_FAIL>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/STORE_VIDEO_FAIL.<get-STORE_VIDEO_FAIL>|<get-STORE_VIDEO_FAIL>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/TABLET // platform.ServiceCollaborationKit.ServiceCollaboration/TABLET|{}TABLET[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-TABLET>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/TABLET.<get-TABLET>|<get-TABLET>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/TAKE_PHOTO // platform.ServiceCollaborationKit.ServiceCollaboration/TAKE_PHOTO|{}TAKE_PHOTO[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-TAKE_PHOTO>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/TAKE_PHOTO.<get-TAKE_PHOTO>|<get-TAKE_PHOTO>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/TIMEOUT_AUTO_CANCEL // platform.ServiceCollaborationKit.ServiceCollaboration/TIMEOUT_AUTO_CANCEL|{}TIMEOUT_AUTO_CANCEL[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-TIMEOUT_AUTO_CANCEL>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/TIMEOUT_AUTO_CANCEL.<get-TIMEOUT_AUTO_CANCEL>|<get-TIMEOUT_AUTO_CANCEL>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/VIDEO // platform.ServiceCollaborationKit.ServiceCollaboration/VIDEO|{}VIDEO[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-VIDEO>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/VIDEO.<get-VIDEO>|<get-VIDEO>(){}[100]
+final const val platform.ServiceCollaborationKit.ServiceCollaboration/VIDEO_PICKER // platform.ServiceCollaborationKit.ServiceCollaboration/VIDEO_PICKER|{}VIDEO_PICKER[100]
+    final fun platform.ServiceCollaborationKit.ServiceCollaboration/<get-VIDEO_PICKER>(): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/VIDEO_PICKER.<get-VIDEO_PICKER>|<get-VIDEO_PICKER>(){}[100]
+
+final fun platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_GetCollaborationDeviceInfos(kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlinx.cinterop/CPointer<platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets>? // platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_GetCollaborationDeviceInfos|HMS_ServiceCollaboration_GetCollaborationDeviceInfos(kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_GetCollaborationDeviceInfosV2(kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlinx.cinterop/CPointer<platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_CollaborationDeviceInfoSets>? // platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_GetCollaborationDeviceInfosV2|HMS_ServiceCollaboration_GetCollaborationDeviceInfosV2(kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_StartCollaboration(kotlinx.cinterop/CValuesRef<platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfo>?, kotlinx.cinterop/CValuesRef<platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback>?): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_StartCollaboration|HMS_ServiceCollaboration_StartCollaboration(kotlinx.cinterop.CValuesRef<platform.ServiceCollaborationKit.ServiceCollaboration.ServiceCollaboration_SelectInfo>?;kotlinx.cinterop.CValuesRef<platform.ServiceCollaborationKit.ServiceCollaboration.ServiceCollaborationCallback>?){}[100]
+final fun platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_StartCollaborationV2(kotlinx.cinterop/CValuesRef<platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaboration_SelectInfoV2>?, kotlinx.cinterop/CValuesRef<platform.ServiceCollaborationKit.ServiceCollaboration/ServiceCollaborationCallback>?): kotlin/UInt // platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_StartCollaborationV2|HMS_ServiceCollaboration_StartCollaborationV2(kotlinx.cinterop.CValuesRef<platform.ServiceCollaborationKit.ServiceCollaboration.ServiceCollaboration_SelectInfoV2>?;kotlinx.cinterop.CValuesRef<platform.ServiceCollaborationKit.ServiceCollaboration.ServiceCollaborationCallback>?){}[100]
+final fun platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_StopCollaboration(kotlin/UInt): kotlin/Int // platform.ServiceCollaborationKit.ServiceCollaboration/HMS_ServiceCollaboration_StopCollaboration|HMS_ServiceCollaboration_StopCollaboration(kotlin.UInt){}[100]

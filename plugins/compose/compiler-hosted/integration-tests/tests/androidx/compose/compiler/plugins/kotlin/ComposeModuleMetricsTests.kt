@@ -17,7 +17,7 @@
 package androidx.compose.compiler.plugins.kotlin
 
 import org.jetbrains.kotlin.config.CompilerConfiguration
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class ComposeModuleMetricsTests : AbstractMetricsTransformTest() {
     override fun CompilerConfiguration.updateConfiguration() {

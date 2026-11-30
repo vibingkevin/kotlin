@@ -1,11 +1,10 @@
 KtNameReferenceExpression(248,251): 'add'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
       dispatchReceiver = KaImplicitReceiverValue:
         symbol = KaReceiverParameterSymbol:
-          anchorPsi: KtFunctionLiteral
           annotations: []
           callableId: null
           contextParameters: []
@@ -22,8 +21,6 @@ KtNameReferenceExpression(248,251): 'add'
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-          psi: KtFunctionLiteral
-          realPsi: KtFunctionLiteral
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
@@ -34,7 +31,6 @@ KtNameReferenceExpression(248,251): 'add'
                 type: kotlin/String
             ]
             type: test/Target<kotlin/String>
-          typeParameters: []
           visibility: PUBLIC
         type = test.Target<kotlin.String>
       extensionReceiver = null

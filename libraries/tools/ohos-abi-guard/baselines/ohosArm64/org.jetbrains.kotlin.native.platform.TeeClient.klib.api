@@ -1,0 +1,358 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.TeeClient>
+final class platform.TEEKit.TeeClient/ListNode : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/ListNode|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/ListNode.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var next // platform.TEEKit.TeeClient/ListNode.next|{}next[100]
+        final fun <get-next>(): kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/ListNode>? // platform.TEEKit.TeeClient/ListNode.next.<get-next>|<get-next>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-next>(kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/ListNode>?) // platform.TEEKit.TeeClient/ListNode.next.<set-next>|<set-next>(kotlinx.cinterop.CPointer<platform.TEEKit.TeeClient.ListNode>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var prev // platform.TEEKit.TeeClient/ListNode.prev|{}prev[100]
+        final fun <get-prev>(): kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/ListNode>? // platform.TEEKit.TeeClient/ListNode.prev.<get-prev>|<get-prev>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-prev>(kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/ListNode>?) // platform.TEEKit.TeeClient/ListNode.prev.<set-prev>|<set-prev>(kotlinx.cinterop.CPointer<platform.TEEKit.TeeClient.ListNode>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/ListNode.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_Context : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_Context|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_Context.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val session_list // platform.TEEKit.TeeClient/TEEC_Context.session_list|{}session_list[100]
+        final fun <get-session_list>(): platform.TEEKit.TeeClient/ListNode // platform.TEEKit.TeeClient/TEEC_Context.session_list.<get-session_list>|<get-session_list>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val share_buffer // platform.TEEKit.TeeClient/TEEC_Context.share_buffer|{}share_buffer[100]
+        final fun <get-share_buffer>(): platform.TEEKit.TeeClient/anonymousStruct1 // platform.TEEKit.TeeClient/TEEC_Context.share_buffer.<get-share_buffer>|<get-share_buffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final val shrd_mem_list // platform.TEEKit.TeeClient/TEEC_Context.shrd_mem_list|{}shrd_mem_list[100]
+        final fun <get-shrd_mem_list>(): platform.TEEKit.TeeClient/ListNode // platform.TEEKit.TeeClient/TEEC_Context.shrd_mem_list.<get-shrd_mem_list>|<get-shrd_mem_list>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final var fd // platform.TEEKit.TeeClient/TEEC_Context.fd|{}fd[100]
+        final fun <get-fd>(): kotlin/Int // platform.TEEKit.TeeClient/TEEC_Context.fd.<get-fd>|<get-fd>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-fd>(kotlin/Int) // platform.TEEKit.TeeClient/TEEC_Context.fd.<set-fd>|<set-fd>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var imp // platform.TEEKit.TeeClient/TEEC_Context.imp|{}imp[100]
+        final fun <get-imp>(): kotlin/ULong // platform.TEEKit.TeeClient/TEEC_Context.imp.<get-imp>|<get-imp>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-imp>(kotlin/ULong) // platform.TEEKit.TeeClient/TEEC_Context.imp.<set-imp>|<set-imp>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var ta_path // platform.TEEKit.TeeClient/TEEC_Context.ta_path|{}ta_path[100]
+        final fun <get-ta_path>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.TEEKit.TeeClient/TEEC_Context.ta_path.<get-ta_path>|<get-ta_path>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-ta_path>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.TEEKit.TeeClient/TEEC_Context.ta_path.<set-ta_path>|<set-ta_path>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_Context.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=88) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_IonReference : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_IonReference|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_IonReference.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var ion_share_fd // platform.TEEKit.TeeClient/TEEC_IonReference.ion_share_fd|{}ion_share_fd[100]
+        final fun <get-ion_share_fd>(): kotlin/Int // platform.TEEKit.TeeClient/TEEC_IonReference.ion_share_fd.<get-ion_share_fd>|<get-ion_share_fd>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-ion_share_fd>(kotlin/Int) // platform.TEEKit.TeeClient/TEEC_IonReference.ion_share_fd.<set-ion_share_fd>|<set-ion_share_fd>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var ion_size // platform.TEEKit.TeeClient/TEEC_IonReference.ion_size|{}ion_size[100]
+        final fun <get-ion_size>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_IonReference.ion_size.<get-ion_size>|<get-ion_size>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-ion_size>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_IonReference.ion_size.<set-ion_size>|<set-ion_size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_IonReference.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_Operation : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_Operation|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_Operation.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val params // platform.TEEKit.TeeClient/TEEC_Operation.params|{}params[100]
+        final fun <get-params>(): kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_Parameter> // platform.TEEKit.TeeClient/TEEC_Operation.params.<get-params>|<get-params>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var cancel_flag // platform.TEEKit.TeeClient/TEEC_Operation.cancel_flag|{}cancel_flag[100]
+        final fun <get-cancel_flag>(): kotlin/Boolean // platform.TEEKit.TeeClient/TEEC_Operation.cancel_flag.<get-cancel_flag>|<get-cancel_flag>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-cancel_flag>(kotlin/Boolean) // platform.TEEKit.TeeClient/TEEC_Operation.cancel_flag.<set-cancel_flag>|<set-cancel_flag>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var paramTypes // platform.TEEKit.TeeClient/TEEC_Operation.paramTypes|{}paramTypes[100]
+        final fun <get-paramTypes>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_Operation.paramTypes.<get-paramTypes>|<get-paramTypes>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-paramTypes>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_Operation.paramTypes.<set-paramTypes>|<set-paramTypes>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var session // platform.TEEKit.TeeClient/TEEC_Operation.session|{}session[100]
+        final fun <get-session>(): kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_Session>? // platform.TEEKit.TeeClient/TEEC_Operation.session.<get-session>|<get-session>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-session>(kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_Session>?) // platform.TEEKit.TeeClient/TEEC_Operation.session.<set-session>|<set-session>(kotlinx.cinterop.CPointer<platform.TEEKit.TeeClient.TEEC_Session>?){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var started // platform.TEEKit.TeeClient/TEEC_Operation.started|{}started[100]
+        final fun <get-started>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_Operation.started.<get-started>|<get-started>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-started>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_Operation.started.<set-started>|<set-started>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_Operation.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=88) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_Parameter : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_Parameter|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_Parameter.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ionref // platform.TEEKit.TeeClient/TEEC_Parameter.ionref|{}ionref[100]
+        final fun <get-ionref>(): platform.TEEKit.TeeClient/TEEC_IonReference // platform.TEEKit.TeeClient/TEEC_Parameter.ionref.<get-ionref>|<get-ionref>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val memref // platform.TEEKit.TeeClient/TEEC_Parameter.memref|{}memref[100]
+        final fun <get-memref>(): platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference // platform.TEEKit.TeeClient/TEEC_Parameter.memref.<get-memref>|<get-memref>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val tmpref // platform.TEEKit.TeeClient/TEEC_Parameter.tmpref|{}tmpref[100]
+        final fun <get-tmpref>(): platform.TEEKit.TeeClient/TEEC_TempMemoryReference // platform.TEEKit.TeeClient/TEEC_Parameter.tmpref.<get-tmpref>|<get-tmpref>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val value // platform.TEEKit.TeeClient/TEEC_Parameter.value|{}value[100]
+        final fun <get-value>(): platform.TEEKit.TeeClient/TEEC_Value // platform.TEEKit.TeeClient/TEEC_Parameter.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_Parameter.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var offset // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-offset>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var parent // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.parent|{}parent[100]
+        final fun <get-parent>(): kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_SharedMemory>? // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.parent.<get-parent>|<get-parent>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-parent>(kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_SharedMemory>?) // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.parent.<set-parent>|<set-parent>(kotlinx.cinterop.CPointer<platform.TEEKit.TeeClient.TEEC_SharedMemory>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var size // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_RegisteredMemoryReference.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_Session : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_Session|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_Session.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val head // platform.TEEKit.TeeClient/TEEC_Session.head|{}head[100]
+        final fun <get-head>(): platform.TEEKit.TeeClient/ListNode // platform.TEEKit.TeeClient/TEEC_Session.head.<get-head>|<get-head>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final val service_id // platform.TEEKit.TeeClient/TEEC_Session.service_id|{}service_id[100]
+        final fun <get-service_id>(): platform.TEEKit.TeeClient/TEEC_UUID // platform.TEEKit.TeeClient/TEEC_Session.service_id.<get-service_id>|<get-service_id>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final var context // platform.TEEKit.TeeClient/TEEC_Session.context|{}context[100]
+        final fun <get-context>(): kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_Context>? // platform.TEEKit.TeeClient/TEEC_Session.context.<get-context>|<get-context>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-context>(kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_Context>?) // platform.TEEKit.TeeClient/TEEC_Session.context.<set-context>|<set-context>(kotlinx.cinterop.CPointer<platform.TEEKit.TeeClient.TEEC_Context>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var imp // platform.TEEKit.TeeClient/TEEC_Session.imp|{}imp[100]
+        final fun <get-imp>(): kotlin/ULong // platform.TEEKit.TeeClient/TEEC_Session.imp.<get-imp>|<get-imp>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-imp>(kotlin/ULong) // platform.TEEKit.TeeClient/TEEC_Session.imp.<set-imp>|<set-imp>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var ops_cnt // platform.TEEKit.TeeClient/TEEC_Session.ops_cnt|{}ops_cnt[100]
+        final fun <get-ops_cnt>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_Session.ops_cnt.<get-ops_cnt>|<get-ops_cnt>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-ops_cnt>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_Session.ops_cnt.<set-ops_cnt>|<set-ops_cnt>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var session_id // platform.TEEKit.TeeClient/TEEC_Session.session_id|{}session_id[100]
+        final fun <get-session_id>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_Session.session_id.<get-session_id>|<get-session_id>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-session_id>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_Session.session_id.<set-session_id>|<set-session_id>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_Session.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_SharedMemory : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_SharedMemory|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_SharedMemory.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val head // platform.TEEKit.TeeClient/TEEC_SharedMemory.head|{}head[100]
+        final fun <get-head>(): platform.TEEKit.TeeClient/ListNode // platform.TEEKit.TeeClient/TEEC_SharedMemory.head.<get-head>|<get-head>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final var buffer // platform.TEEKit.TeeClient/TEEC_SharedMemory.buffer|{}buffer[100]
+        final fun <get-buffer>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.TEEKit.TeeClient/TEEC_SharedMemory.buffer.<get-buffer>|<get-buffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-buffer>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.TEEKit.TeeClient/TEEC_SharedMemory.buffer.<set-buffer>|<set-buffer>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var context // platform.TEEKit.TeeClient/TEEC_SharedMemory.context|{}context[100]
+        final fun <get-context>(): kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_Context>? // platform.TEEKit.TeeClient/TEEC_SharedMemory.context.<get-context>|<get-context>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-context>(kotlinx.cinterop/CPointer<platform.TEEKit.TeeClient/TEEC_Context>?) // platform.TEEKit.TeeClient/TEEC_SharedMemory.context.<set-context>|<set-context>(kotlinx.cinterop.CPointer<platform.TEEKit.TeeClient.TEEC_Context>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var flags // platform.TEEKit.TeeClient/TEEC_SharedMemory.flags|{}flags[100]
+        final fun <get-flags>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_SharedMemory.flags.<get-flags>|<get-flags>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-flags>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_SharedMemory.flags.<set-flags>|<set-flags>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var imp // platform.TEEKit.TeeClient/TEEC_SharedMemory.imp|{}imp[100]
+        final fun <get-imp>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.TEEKit.TeeClient/TEEC_SharedMemory.imp.<get-imp>|<get-imp>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-imp>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.TEEKit.TeeClient/TEEC_SharedMemory.imp.<set-imp>|<set-imp>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var is_allocated // platform.TEEKit.TeeClient/TEEC_SharedMemory.is_allocated|{}is_allocated[100]
+        final fun <get-is_allocated>(): kotlin/Boolean // platform.TEEKit.TeeClient/TEEC_SharedMemory.is_allocated.<get-is_allocated>|<get-is_allocated>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-is_allocated>(kotlin/Boolean) // platform.TEEKit.TeeClient/TEEC_SharedMemory.is_allocated.<set-is_allocated>|<set-is_allocated>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var ops_cnt // platform.TEEKit.TeeClient/TEEC_SharedMemory.ops_cnt|{}ops_cnt[100]
+        final fun <get-ops_cnt>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_SharedMemory.ops_cnt.<get-ops_cnt>|<get-ops_cnt>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-ops_cnt>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_SharedMemory.ops_cnt.<set-ops_cnt>|<set-ops_cnt>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var size // platform.TEEKit.TeeClient/TEEC_SharedMemory.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_SharedMemory.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_SharedMemory.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_SharedMemory.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_TempMemoryReference : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_TempMemoryReference|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_TempMemoryReference.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var buffer // platform.TEEKit.TeeClient/TEEC_TempMemoryReference.buffer|{}buffer[100]
+        final fun <get-buffer>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.TEEKit.TeeClient/TEEC_TempMemoryReference.buffer.<get-buffer>|<get-buffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-buffer>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.TEEKit.TeeClient/TEEC_TempMemoryReference.buffer.<set-buffer>|<set-buffer>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var size // platform.TEEKit.TeeClient/TEEC_TempMemoryReference.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_TempMemoryReference.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_TempMemoryReference.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_TempMemoryReference.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_UUID : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_UUID|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_UUID.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val clockSeqAndNode // platform.TEEKit.TeeClient/TEEC_UUID.clockSeqAndNode|{}clockSeqAndNode[100]
+        final fun <get-clockSeqAndNode>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.TEEKit.TeeClient/TEEC_UUID.clockSeqAndNode.<get-clockSeqAndNode>|<get-clockSeqAndNode>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var timeHiAndVersion // platform.TEEKit.TeeClient/TEEC_UUID.timeHiAndVersion|{}timeHiAndVersion[100]
+        final fun <get-timeHiAndVersion>(): kotlin/UShort // platform.TEEKit.TeeClient/TEEC_UUID.timeHiAndVersion.<get-timeHiAndVersion>|<get-timeHiAndVersion>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-timeHiAndVersion>(kotlin/UShort) // platform.TEEKit.TeeClient/TEEC_UUID.timeHiAndVersion.<set-timeHiAndVersion>|<set-timeHiAndVersion>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var timeLow // platform.TEEKit.TeeClient/TEEC_UUID.timeLow|{}timeLow[100]
+        final fun <get-timeLow>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_UUID.timeLow.<get-timeLow>|<get-timeLow>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-timeLow>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_UUID.timeLow.<set-timeLow>|<set-timeLow>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var timeMid // platform.TEEKit.TeeClient/TEEC_UUID.timeMid|{}timeMid[100]
+        final fun <get-timeMid>(): kotlin/UShort // platform.TEEKit.TeeClient/TEEC_UUID.timeMid.<get-timeMid>|<get-timeMid>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-timeMid>(kotlin/UShort) // platform.TEEKit.TeeClient/TEEC_UUID.timeMid.<set-timeMid>|<set-timeMid>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_UUID.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.TEEKit.TeeClient/TEEC_Value : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/TEEC_Value|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/TEEC_Value.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var a // platform.TEEKit.TeeClient/TEEC_Value.a|{}a[100]
+        final fun <get-a>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_Value.a.<get-a>|<get-a>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-a>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_Value.a.<set-a>|<set-a>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var b // platform.TEEKit.TeeClient/TEEC_Value.b|{}b[100]
+        final fun <get-b>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_Value.b.<get-b>|<get-b>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-b>(kotlin/UInt) // platform.TEEKit.TeeClient/TEEC_Value.b.<set-b>|<set-b>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/TEEC_Value.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.TEEKit.TeeClient/anonymousStruct1 : kotlinx.cinterop/CStructVar { // platform.TEEKit.TeeClient/anonymousStruct1|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.TEEKit.TeeClient/anonymousStruct1.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val buffer_barrier // platform.TEEKit.TeeClient/anonymousStruct1.buffer_barrier|{}buffer_barrier[100]
+        final fun <get-buffer_barrier>(): platform.posix/sem_t // platform.TEEKit.TeeClient/anonymousStruct1.buffer_barrier.<get-buffer_barrier>|<get-buffer_barrier>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var buffer // platform.TEEKit.TeeClient/anonymousStruct1.buffer|{}buffer[100]
+        final fun <get-buffer>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.TEEKit.TeeClient/anonymousStruct1.buffer.<get-buffer>|<get-buffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-buffer>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.TEEKit.TeeClient/anonymousStruct1.buffer.<set-buffer>|<set-buffer>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.TEEKit.TeeClient/anonymousStruct1.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_ACCESS_CONFLICT // platform.TEEKit.TeeClient/TEEC_ERROR_ACCESS_CONFLICT|{}TEEC_ERROR_ACCESS_CONFLICT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_ACCESS_CONFLICT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_ACCESS_CONFLICT.<get-TEEC_ERROR_ACCESS_CONFLICT>|<get-TEEC_ERROR_ACCESS_CONFLICT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_ACCESS_DENIED // platform.TEEKit.TeeClient/TEEC_ERROR_ACCESS_DENIED|{}TEEC_ERROR_ACCESS_DENIED[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_ACCESS_DENIED>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_ACCESS_DENIED.<get-TEEC_ERROR_ACCESS_DENIED>|<get-TEEC_ERROR_ACCESS_DENIED>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_BAD_FORMAT // platform.TEEKit.TeeClient/TEEC_ERROR_BAD_FORMAT|{}TEEC_ERROR_BAD_FORMAT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_BAD_FORMAT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_BAD_FORMAT.<get-TEEC_ERROR_BAD_FORMAT>|<get-TEEC_ERROR_BAD_FORMAT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_BAD_PARAMETERS // platform.TEEKit.TeeClient/TEEC_ERROR_BAD_PARAMETERS|{}TEEC_ERROR_BAD_PARAMETERS[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_BAD_PARAMETERS>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_BAD_PARAMETERS.<get-TEEC_ERROR_BAD_PARAMETERS>|<get-TEEC_ERROR_BAD_PARAMETERS>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_BAD_STATE // platform.TEEKit.TeeClient/TEEC_ERROR_BAD_STATE|{}TEEC_ERROR_BAD_STATE[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_BAD_STATE>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_BAD_STATE.<get-TEEC_ERROR_BAD_STATE>|<get-TEEC_ERROR_BAD_STATE>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_BUSY // platform.TEEKit.TeeClient/TEEC_ERROR_BUSY|{}TEEC_ERROR_BUSY[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_BUSY>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_BUSY.<get-TEEC_ERROR_BUSY>|<get-TEEC_ERROR_BUSY>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_CANCEL // platform.TEEKit.TeeClient/TEEC_ERROR_CANCEL|{}TEEC_ERROR_CANCEL[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_CANCEL>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_CANCEL.<get-TEEC_ERROR_CANCEL>|<get-TEEC_ERROR_CANCEL>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_COMMUNICATION // platform.TEEKit.TeeClient/TEEC_ERROR_COMMUNICATION|{}TEEC_ERROR_COMMUNICATION[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_COMMUNICATION>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_COMMUNICATION.<get-TEEC_ERROR_COMMUNICATION>|<get-TEEC_ERROR_COMMUNICATION>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_EXCESS_DATA // platform.TEEKit.TeeClient/TEEC_ERROR_EXCESS_DATA|{}TEEC_ERROR_EXCESS_DATA[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_EXCESS_DATA>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_EXCESS_DATA.<get-TEEC_ERROR_EXCESS_DATA>|<get-TEEC_ERROR_EXCESS_DATA>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_FSYNC_DATA // platform.TEEKit.TeeClient/TEEC_ERROR_FSYNC_DATA|{}TEEC_ERROR_FSYNC_DATA[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_FSYNC_DATA>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_FSYNC_DATA.<get-TEEC_ERROR_FSYNC_DATA>|<get-TEEC_ERROR_FSYNC_DATA>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_GENERIC // platform.TEEKit.TeeClient/TEEC_ERROR_GENERIC|{}TEEC_ERROR_GENERIC[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_GENERIC>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_GENERIC.<get-TEEC_ERROR_GENERIC>|<get-TEEC_ERROR_GENERIC>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_INVALID_CMD // platform.TEEKit.TeeClient/TEEC_ERROR_INVALID_CMD|{}TEEC_ERROR_INVALID_CMD[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_INVALID_CMD>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_INVALID_CMD.<get-TEEC_ERROR_INVALID_CMD>|<get-TEEC_ERROR_INVALID_CMD>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_ITEM_NOT_FOUND // platform.TEEKit.TeeClient/TEEC_ERROR_ITEM_NOT_FOUND|{}TEEC_ERROR_ITEM_NOT_FOUND[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_ITEM_NOT_FOUND>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_ITEM_NOT_FOUND.<get-TEEC_ERROR_ITEM_NOT_FOUND>|<get-TEEC_ERROR_ITEM_NOT_FOUND>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_MAC_INVALID // platform.TEEKit.TeeClient/TEEC_ERROR_MAC_INVALID|{}TEEC_ERROR_MAC_INVALID[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_MAC_INVALID>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_MAC_INVALID.<get-TEEC_ERROR_MAC_INVALID>|<get-TEEC_ERROR_MAC_INVALID>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_NOT_IMPLEMENTED // platform.TEEKit.TeeClient/TEEC_ERROR_NOT_IMPLEMENTED|{}TEEC_ERROR_NOT_IMPLEMENTED[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_NOT_IMPLEMENTED>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_NOT_IMPLEMENTED.<get-TEEC_ERROR_NOT_IMPLEMENTED>|<get-TEEC_ERROR_NOT_IMPLEMENTED>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_NOT_SUPPORTED // platform.TEEKit.TeeClient/TEEC_ERROR_NOT_SUPPORTED|{}TEEC_ERROR_NOT_SUPPORTED[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_NOT_SUPPORTED>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_NOT_SUPPORTED.<get-TEEC_ERROR_NOT_SUPPORTED>|<get-TEEC_ERROR_NOT_SUPPORTED>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_NO_DATA // platform.TEEKit.TeeClient/TEEC_ERROR_NO_DATA|{}TEEC_ERROR_NO_DATA[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_NO_DATA>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_NO_DATA.<get-TEEC_ERROR_NO_DATA>|<get-TEEC_ERROR_NO_DATA>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_OUT_OF_MEMORY // platform.TEEKit.TeeClient/TEEC_ERROR_OUT_OF_MEMORY|{}TEEC_ERROR_OUT_OF_MEMORY[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_OUT_OF_MEMORY>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_OUT_OF_MEMORY.<get-TEEC_ERROR_OUT_OF_MEMORY>|<get-TEEC_ERROR_OUT_OF_MEMORY>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_READ_DATA // platform.TEEKit.TeeClient/TEEC_ERROR_READ_DATA|{}TEEC_ERROR_READ_DATA[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_READ_DATA>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_READ_DATA.<get-TEEC_ERROR_READ_DATA>|<get-TEEC_ERROR_READ_DATA>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_REGISTER_EXIST_SERVICE // platform.TEEKit.TeeClient/TEEC_ERROR_REGISTER_EXIST_SERVICE|{}TEEC_ERROR_REGISTER_EXIST_SERVICE[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_REGISTER_EXIST_SERVICE>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_REGISTER_EXIST_SERVICE.<get-TEEC_ERROR_REGISTER_EXIST_SERVICE>|<get-TEEC_ERROR_REGISTER_EXIST_SERVICE>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_RENAME_OBJECT // platform.TEEKit.TeeClient/TEEC_ERROR_RENAME_OBJECT|{}TEEC_ERROR_RENAME_OBJECT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_RENAME_OBJECT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_RENAME_OBJECT.<get-TEEC_ERROR_RENAME_OBJECT>|<get-TEEC_ERROR_RENAME_OBJECT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_SECURITY // platform.TEEKit.TeeClient/TEEC_ERROR_SECURITY|{}TEEC_ERROR_SECURITY[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_SECURITY>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_SECURITY.<get-TEEC_ERROR_SECURITY>|<get-TEEC_ERROR_SECURITY>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_SEEK_DATA // platform.TEEKit.TeeClient/TEEC_ERROR_SEEK_DATA|{}TEEC_ERROR_SEEK_DATA[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_SEEK_DATA>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_SEEK_DATA.<get-TEEC_ERROR_SEEK_DATA>|<get-TEEC_ERROR_SEEK_DATA>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_SERVICE_NOT_EXIST // platform.TEEKit.TeeClient/TEEC_ERROR_SERVICE_NOT_EXIST|{}TEEC_ERROR_SERVICE_NOT_EXIST[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_SERVICE_NOT_EXIST>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_SERVICE_NOT_EXIST.<get-TEEC_ERROR_SERVICE_NOT_EXIST>|<get-TEEC_ERROR_SERVICE_NOT_EXIST>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_SESSION_MAXIMUM // platform.TEEKit.TeeClient/TEEC_ERROR_SESSION_MAXIMUM|{}TEEC_ERROR_SESSION_MAXIMUM[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_SESSION_MAXIMUM>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_SESSION_MAXIMUM.<get-TEEC_ERROR_SESSION_MAXIMUM>|<get-TEEC_ERROR_SESSION_MAXIMUM>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_SESSION_NOT_EXIST // platform.TEEKit.TeeClient/TEEC_ERROR_SESSION_NOT_EXIST|{}TEEC_ERROR_SESSION_NOT_EXIST[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_SESSION_NOT_EXIST>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_SESSION_NOT_EXIST.<get-TEEC_ERROR_SESSION_NOT_EXIST>|<get-TEEC_ERROR_SESSION_NOT_EXIST>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_SHORT_BUFFER // platform.TEEKit.TeeClient/TEEC_ERROR_SHORT_BUFFER|{}TEEC_ERROR_SHORT_BUFFER[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_SHORT_BUFFER>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_SHORT_BUFFER.<get-TEEC_ERROR_SHORT_BUFFER>|<get-TEEC_ERROR_SHORT_BUFFER>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_TAGET_DEAD_FATAL // platform.TEEKit.TeeClient/TEEC_ERROR_TAGET_DEAD_FATAL|{}TEEC_ERROR_TAGET_DEAD_FATAL[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_TAGET_DEAD_FATAL>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_TAGET_DEAD_FATAL.<get-TEEC_ERROR_TAGET_DEAD_FATAL>|<get-TEEC_ERROR_TAGET_DEAD_FATAL>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_TARGET_DEAD // platform.TEEKit.TeeClient/TEEC_ERROR_TARGET_DEAD|{}TEEC_ERROR_TARGET_DEAD[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_TARGET_DEAD>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_TARGET_DEAD.<get-TEEC_ERROR_TARGET_DEAD>|<get-TEEC_ERROR_TARGET_DEAD>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_TRUNCATE_OBJECT // platform.TEEKit.TeeClient/TEEC_ERROR_TRUNCATE_OBJECT|{}TEEC_ERROR_TRUNCATE_OBJECT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_TRUNCATE_OBJECT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_TRUNCATE_OBJECT.<get-TEEC_ERROR_TRUNCATE_OBJECT>|<get-TEEC_ERROR_TRUNCATE_OBJECT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_TRUSTED_APP_LOAD_ERROR // platform.TEEKit.TeeClient/TEEC_ERROR_TRUSTED_APP_LOAD_ERROR|{}TEEC_ERROR_TRUSTED_APP_LOAD_ERROR[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_TRUSTED_APP_LOAD_ERROR>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_TRUSTED_APP_LOAD_ERROR.<get-TEEC_ERROR_TRUSTED_APP_LOAD_ERROR>|<get-TEEC_ERROR_TRUSTED_APP_LOAD_ERROR>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ERROR_WRITE_DATA // platform.TEEKit.TeeClient/TEEC_ERROR_WRITE_DATA|{}TEEC_ERROR_WRITE_DATA[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ERROR_WRITE_DATA>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ERROR_WRITE_DATA.<get-TEEC_ERROR_WRITE_DATA>|<get-TEEC_ERROR_WRITE_DATA>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_FAIL // platform.TEEKit.TeeClient/TEEC_FAIL|{}TEEC_FAIL[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_FAIL>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_FAIL.<get-TEEC_FAIL>|<get-TEEC_FAIL>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ION_INPUT // platform.TEEKit.TeeClient/TEEC_ION_INPUT|{}TEEC_ION_INPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ION_INPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ION_INPUT.<get-TEEC_ION_INPUT>|<get-TEEC_ION_INPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ION_SGLIST_INPUT // platform.TEEKit.TeeClient/TEEC_ION_SGLIST_INPUT|{}TEEC_ION_SGLIST_INPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ION_SGLIST_INPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ION_SGLIST_INPUT.<get-TEEC_ION_SGLIST_INPUT>|<get-TEEC_ION_SGLIST_INPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_LOGIN_APPLICATION // platform.TEEKit.TeeClient/TEEC_LOGIN_APPLICATION|{}TEEC_LOGIN_APPLICATION[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_LOGIN_APPLICATION>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_LOGIN_APPLICATION.<get-TEEC_LOGIN_APPLICATION>|<get-TEEC_LOGIN_APPLICATION>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_LOGIN_GROUP // platform.TEEKit.TeeClient/TEEC_LOGIN_GROUP|{}TEEC_LOGIN_GROUP[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_LOGIN_GROUP>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_LOGIN_GROUP.<get-TEEC_LOGIN_GROUP>|<get-TEEC_LOGIN_GROUP>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_LOGIN_GROUP_APPLICATION // platform.TEEKit.TeeClient/TEEC_LOGIN_GROUP_APPLICATION|{}TEEC_LOGIN_GROUP_APPLICATION[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_LOGIN_GROUP_APPLICATION>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_LOGIN_GROUP_APPLICATION.<get-TEEC_LOGIN_GROUP_APPLICATION>|<get-TEEC_LOGIN_GROUP_APPLICATION>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_LOGIN_IDENTIFY // platform.TEEKit.TeeClient/TEEC_LOGIN_IDENTIFY|{}TEEC_LOGIN_IDENTIFY[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_LOGIN_IDENTIFY>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_LOGIN_IDENTIFY.<get-TEEC_LOGIN_IDENTIFY>|<get-TEEC_LOGIN_IDENTIFY>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_LOGIN_PUBLIC // platform.TEEKit.TeeClient/TEEC_LOGIN_PUBLIC|{}TEEC_LOGIN_PUBLIC[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_LOGIN_PUBLIC>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_LOGIN_PUBLIC.<get-TEEC_LOGIN_PUBLIC>|<get-TEEC_LOGIN_PUBLIC>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_LOGIN_USER // platform.TEEKit.TeeClient/TEEC_LOGIN_USER|{}TEEC_LOGIN_USER[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_LOGIN_USER>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_LOGIN_USER.<get-TEEC_LOGIN_USER>|<get-TEEC_LOGIN_USER>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_LOGIN_USER_APPLICATION // platform.TEEKit.TeeClient/TEEC_LOGIN_USER_APPLICATION|{}TEEC_LOGIN_USER_APPLICATION[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_LOGIN_USER_APPLICATION>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_LOGIN_USER_APPLICATION.<get-TEEC_LOGIN_USER_APPLICATION>|<get-TEEC_LOGIN_USER_APPLICATION>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_INOUT // platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_INOUT|{}TEEC_MEMREF_PARTIAL_INOUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEMREF_PARTIAL_INOUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_INOUT.<get-TEEC_MEMREF_PARTIAL_INOUT>|<get-TEEC_MEMREF_PARTIAL_INOUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_INPUT // platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_INPUT|{}TEEC_MEMREF_PARTIAL_INPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEMREF_PARTIAL_INPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_INPUT.<get-TEEC_MEMREF_PARTIAL_INPUT>|<get-TEEC_MEMREF_PARTIAL_INPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_OUTPUT // platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_OUTPUT|{}TEEC_MEMREF_PARTIAL_OUTPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEMREF_PARTIAL_OUTPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEMREF_PARTIAL_OUTPUT.<get-TEEC_MEMREF_PARTIAL_OUTPUT>|<get-TEEC_MEMREF_PARTIAL_OUTPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_INOUT // platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_INOUT|{}TEEC_MEMREF_TEMP_INOUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEMREF_TEMP_INOUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_INOUT.<get-TEEC_MEMREF_TEMP_INOUT>|<get-TEEC_MEMREF_TEMP_INOUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_INPUT // platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_INPUT|{}TEEC_MEMREF_TEMP_INPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEMREF_TEMP_INPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_INPUT.<get-TEEC_MEMREF_TEMP_INPUT>|<get-TEEC_MEMREF_TEMP_INPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_OUTPUT // platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_OUTPUT|{}TEEC_MEMREF_TEMP_OUTPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEMREF_TEMP_OUTPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEMREF_TEMP_OUTPUT.<get-TEEC_MEMREF_TEMP_OUTPUT>|<get-TEEC_MEMREF_TEMP_OUTPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEMREF_WHOLE // platform.TEEKit.TeeClient/TEEC_MEMREF_WHOLE|{}TEEC_MEMREF_WHOLE[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEMREF_WHOLE>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEMREF_WHOLE.<get-TEEC_MEMREF_WHOLE>|<get-TEEC_MEMREF_WHOLE>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEM_INOUT // platform.TEEKit.TeeClient/TEEC_MEM_INOUT|{}TEEC_MEM_INOUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEM_INOUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEM_INOUT.<get-TEEC_MEM_INOUT>|<get-TEEC_MEM_INOUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEM_INPUT // platform.TEEKit.TeeClient/TEEC_MEM_INPUT|{}TEEC_MEM_INPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEM_INPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEM_INPUT.<get-TEEC_MEM_INPUT>|<get-TEEC_MEM_INPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_MEM_OUTPUT // platform.TEEKit.TeeClient/TEEC_MEM_OUTPUT|{}TEEC_MEM_OUTPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_MEM_OUTPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_MEM_OUTPUT.<get-TEEC_MEM_OUTPUT>|<get-TEEC_MEM_OUTPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_NONE // platform.TEEKit.TeeClient/TEEC_NONE|{}TEEC_NONE[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_NONE>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_NONE.<get-TEEC_NONE>|<get-TEEC_NONE>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ORIGIN_API // platform.TEEKit.TeeClient/TEEC_ORIGIN_API|{}TEEC_ORIGIN_API[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ORIGIN_API>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ORIGIN_API.<get-TEEC_ORIGIN_API>|<get-TEEC_ORIGIN_API>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ORIGIN_COMMS // platform.TEEKit.TeeClient/TEEC_ORIGIN_COMMS|{}TEEC_ORIGIN_COMMS[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ORIGIN_COMMS>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ORIGIN_COMMS.<get-TEEC_ORIGIN_COMMS>|<get-TEEC_ORIGIN_COMMS>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ORIGIN_TEE // platform.TEEKit.TeeClient/TEEC_ORIGIN_TEE|{}TEEC_ORIGIN_TEE[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ORIGIN_TEE>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ORIGIN_TEE.<get-TEEC_ORIGIN_TEE>|<get-TEEC_ORIGIN_TEE>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_ORIGIN_TRUSTED_APP // platform.TEEKit.TeeClient/TEEC_ORIGIN_TRUSTED_APP|{}TEEC_ORIGIN_TRUSTED_APP[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_ORIGIN_TRUSTED_APP>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_ORIGIN_TRUSTED_APP.<get-TEEC_ORIGIN_TRUSTED_APP>|<get-TEEC_ORIGIN_TRUSTED_APP>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_PARAM_NUM // platform.TEEKit.TeeClient/TEEC_PARAM_NUM|{}TEEC_PARAM_NUM[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_PARAM_NUM>(): kotlin/Int // platform.TEEKit.TeeClient/TEEC_PARAM_NUM.<get-TEEC_PARAM_NUM>|<get-TEEC_PARAM_NUM>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_SUCCESS // platform.TEEKit.TeeClient/TEEC_SUCCESS|{}TEEC_SUCCESS[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_SUCCESS>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_SUCCESS.<get-TEEC_SUCCESS>|<get-TEEC_SUCCESS>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_VALUE_INOUT // platform.TEEKit.TeeClient/TEEC_VALUE_INOUT|{}TEEC_VALUE_INOUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_VALUE_INOUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_VALUE_INOUT.<get-TEEC_VALUE_INOUT>|<get-TEEC_VALUE_INOUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_VALUE_INPUT // platform.TEEKit.TeeClient/TEEC_VALUE_INPUT|{}TEEC_VALUE_INPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_VALUE_INPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_VALUE_INPUT.<get-TEEC_VALUE_INPUT>|<get-TEEC_VALUE_INPUT>(){}[100]
+final const val platform.TEEKit.TeeClient/TEEC_VALUE_OUTPUT // platform.TEEKit.TeeClient/TEEC_VALUE_OUTPUT|{}TEEC_VALUE_OUTPUT[100]
+    final fun platform.TEEKit.TeeClient/<get-TEEC_VALUE_OUTPUT>(): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_VALUE_OUTPUT.<get-TEEC_VALUE_OUTPUT>|<get-TEEC_VALUE_OUTPUT>(){}[100]
+
+final fun platform.TEEKit.TeeClient/TEEC_AllocateSharedMemory(kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Context>?, kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_SharedMemory>?): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_AllocateSharedMemory|TEEC_AllocateSharedMemory(kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Context>?;kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_SharedMemory>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_CloseSession(kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Session>?) // platform.TEEKit.TeeClient/TEEC_CloseSession|TEEC_CloseSession(kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Session>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_FinalizeContext(kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Context>?) // platform.TEEKit.TeeClient/TEEC_FinalizeContext|TEEC_FinalizeContext(kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Context>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_InitializeContext(kotlin/String?, kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Context>?): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_InitializeContext|TEEC_InitializeContext(kotlin.String?;kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Context>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_InitializeContext(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Context>?): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_InitializeContext|TEEC_InitializeContext(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Context>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_InvokeCommand(kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Session>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Operation>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_InvokeCommand|TEEC_InvokeCommand(kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Session>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Operation>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_OpenSession(kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Context>?, kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Session>?, kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_UUID>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Operation>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_OpenSession|TEEC_OpenSession(kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Context>?;kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Session>?;kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_UUID>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Operation>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_RegisterSharedMemory(kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Context>?, kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_SharedMemory>?): kotlin/UInt // platform.TEEKit.TeeClient/TEEC_RegisterSharedMemory|TEEC_RegisterSharedMemory(kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Context>?;kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_SharedMemory>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_ReleaseSharedMemory(kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_SharedMemory>?) // platform.TEEKit.TeeClient/TEEC_ReleaseSharedMemory|TEEC_ReleaseSharedMemory(kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_SharedMemory>?){}[100]
+final fun platform.TEEKit.TeeClient/TEEC_RequestCancellation(kotlinx.cinterop/CValuesRef<platform.TEEKit.TeeClient/TEEC_Operation>?) // platform.TEEKit.TeeClient/TEEC_RequestCancellation|TEEC_RequestCancellation(kotlinx.cinterop.CValuesRef<platform.TEEKit.TeeClient.TEEC_Operation>?){}[100]

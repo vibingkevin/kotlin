@@ -22,12 +22,7 @@ internal fun Project.limitLanguageAndApiVersions(version: KotlinVersion) {
                 apiVersion.set(version)
             }
             languageVersion.set(version)
-            freeCompilerArgs.addAll(
-                "-Xsuppress-version-warnings",
-                "-Xallow-contracts-on-more-functions",
-                "-Xallow-condition-implies-returns-contracts",
-                "-Xallow-holdsin-contract",
-            )
+            freeCompilerArgs.add("-Xsuppress-version-warnings")
         }
     }
 }

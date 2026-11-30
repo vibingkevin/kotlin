@@ -1,5 +1,5 @@
 KtBinaryExpression(31,37): 'i += 1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var i: kotlin.Int,
       kotlin/Int.plus(<dispatch receiver>: kotlin.Int, other: kotlin.Int): kotlin.Int

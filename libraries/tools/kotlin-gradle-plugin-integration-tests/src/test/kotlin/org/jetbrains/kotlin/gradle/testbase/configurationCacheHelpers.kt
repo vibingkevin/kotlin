@@ -22,11 +22,17 @@ fun TestProject.assertSimpleConfigurationCacheScenarioWorks(
 
     val executedTask: List<String> = executedTaskNames ?: buildArguments.toList()
 
-    build(*buildArguments, buildOptions = buildOptions.suppressAgpWarningIsProperty(gradleVersion)) {
+    build(*buildArguments, buildOptions = buildOptions) {
         assertTasksExecuted(*executedTask.toTypedArray())
-        assertOutputContains(
-            "Calculating task graph as no cached configuration is available for tasks: ${buildArguments.joinToString(separator = " ")}"
-        )
+        if (gradleVersion < GradleVersion.version(TestVersions.Gradle.G_8_5)) {
+            assertOutputContains(
+                "Calculating task graph as no configuration cache is available for tasks: ${buildArguments.joinToString(separator = " ")}"
+            )
+        } else {
+            assertOutputContains(
+                "Calculating task graph as no cached configuration is available for tasks: ${buildArguments.joinToString(separator = " ")}"
+            )
+        }
 
         assertConfigurationCacheStored()
     }

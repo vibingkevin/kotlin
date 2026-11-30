@@ -16,6 +16,5 @@ internal class SymbolLightValueParameterWithCustomType(
     containingMethod: SymbolLightMethodBase,
     private val customType: PsiType,
 ) : SymbolLightValueParameter(parameterSymbol, containingMethod) {
-    context(session: KaSession)
-    override fun computeType(parameterSymbol: KaParameterSymbol): PsiType = customType
+    override fun KaSession.computeType(parameterSymbol: KaParameterSymbol): PsiType = customType
 }

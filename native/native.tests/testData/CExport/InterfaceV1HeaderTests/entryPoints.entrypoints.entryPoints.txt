@@ -1,0 +1,6 @@
+function entry.points.commonFunction
+property entry.points.targetProperty
+function entry.points.Foo.selectedFunction
+property entry.points.Foo.selectedProperty
+function entry.points.Wildcard.*
+property entry.points.Wildcard.*

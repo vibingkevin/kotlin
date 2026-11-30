@@ -85,11 +85,6 @@ internal fun ObjCExportContext.buildObjCMethod(
         } else {
             attributes.addIfNotNull(analysisSession.getObjCDeprecationStatus(symbol))
         }
-
-        if (this.exportSession.configuration.explicitMethodFamilyName && !symbol.isConstructor && selector.isASpecialName()) {
-            attributes += "objc_method_family(none)"
-        }
-
         return attributes
     }
 
@@ -231,12 +226,8 @@ fun ObjCExportContext.getSelector(symbol: KaFunctionSymbol, methodBridge: Method
     val parameters = valueParametersAssociated(methodBridge, symbol)
     val method = symbol
     val sb = StringBuilder()
-
-    // ObjCExportNamerImpl.getSelector() queries Predefined.anyMethodSelector through the `.name` property
-    // but queries reserved methodSelectors based on getMangledName()'s value. We do the same here.
     val anyMethodSelector = anyMethodSelectors[symbol.name]
-    val methodName = getMangledName(symbol, forSwift = false)
-    val reservedNameSelector = objCReservedNameMethodSelectors[Name.identifier(methodName)]
+    val reservedNameSelector = objCReservedNameMethodSelectors[symbol.name]
 
     if (reservedNameSelector != null && parameters.isEmpty()) {
         /**
@@ -253,6 +244,8 @@ fun ObjCExportContext.getSelector(symbol: KaFunctionSymbol, methodBridge: Method
     if (anyMethodSelector != null && analysisSession.overridesAnyMethod(symbol)) {
         return anyMethodSelector
     }
+
+    val methodName = getMangledName(symbol, forSwift = false)
 
     parameters.forEachIndexed { index, [bridge, parameter] ->
         val name = when (bridge) {
@@ -306,17 +299,10 @@ fun ObjCExportContext.getSelector(symbol: KaFunctionSymbol, methodBridge: Method
  * [org.jetbrains.kotlin.backend.konan.objcexport.ObjCExportNamerImpl.getMangledName]
  */
 fun ObjCExportContext.getMangledName(symbol: KaFunctionSymbol, forSwift: Boolean): String {
-    val explicitMethodFamilyName = this.exportSession.configuration.explicitMethodFamilyName
-
     return if (symbol.isConstructor) {
         if (analysisSession.isArrayConstructor(symbol) && !forSwift) "array" else "init"
     } else {
-        val name = getObjCFunctionName(symbol).name(forSwift)
-        if (!explicitMethodFamilyName || name == "init" || name.startsWith("initWith")) {
-            name.handleSpecialNames(prefix = "do")
-        } else {
-            name
-        }
+        getObjCFunctionName(symbol).name(forSwift).handleSpecialNames("do")
     }
 }
 

@@ -1,0 +1,112 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.CertManagerType>
+final class platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob : kotlinx.cinterop/CStructVar { // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var data // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var size // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-size>(kotlin/UInt) // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential : kotlinx.cinterop/CStructVar { // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val alias // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.alias|{}alias[100]
+        final fun <get-alias>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.alias.<get-alias>|<get-alias>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=1029) */
+    final val credData // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.credData|{}credData[100]
+        final fun <get-credData>(): platform.DeviceCertificateKit.CertManagerType/OH_CM_Blob // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.credData.<get-credData>|<get-credData>(){}[100] /* native-layout: CStruct.MemberAt(offset=1424) */
+    final val keyUri // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.keyUri|{}keyUri[100]
+        final fun <get-keyUri>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.keyUri.<get-keyUri>|<get-keyUri>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=1158) */
+    final val type // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.type|{}type[100]
+        final fun <get-type>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var certNum // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.certNum|{}certNum[100]
+        final fun <get-certNum>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.certNum.<get-certNum>|<get-certNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=1416) */
+        final fun <set-certNum>(kotlin/UInt) // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.certNum.<set-certNum>|<set-certNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=1416) */
+    final var certPurpose // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.certPurpose|{}certPurpose[100]
+        final fun <get-certPurpose>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.certPurpose.<get-certPurpose>|<get-certPurpose>(){}[100] /* native-layout: CStruct.MemberAt(offset=1440) */
+        final fun <set-certPurpose>(kotlin/UInt) // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.certPurpose.<set-certPurpose>|<set-certPurpose>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=1440) */
+    final var isExist // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.isExist|{}isExist[100]
+        final fun <get-isExist>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.isExist.<get-isExist>|<get-isExist>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-isExist>(kotlin/UInt) // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.isExist.<set-isExist>|<set-isExist>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keyNum // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.keyNum|{}keyNum[100]
+        final fun <get-keyNum>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.keyNum.<get-keyNum>|<get-keyNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=1420) */
+        final fun <set-keyNum>(kotlin/UInt) // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.keyNum.<set-keyNum>|<set-keyNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=1420) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=1448) */
+}
+
+final class platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList : kotlinx.cinterop/CStructVar { // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var credential // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList.credential|{}credential[100]
+        final fun <get-credential>(): kotlinx.cinterop/CPointer<platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential>? // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList.credential.<get-credential>|<get-credential>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-credential>(kotlinx.cinterop/CPointer<platform.DeviceCertificateKit.CertManagerType/OH_CM_Credential>?) // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList.credential.<set-credential>|<set-credential>(kotlinx.cinterop.CPointer<platform.DeviceCertificateKit.CertManagerType.OH_CM_Credential>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var credentialCount // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList.credentialCount|{}credentialCount[100]
+        final fun <get-credentialCount>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList.credentialCount.<get-credentialCount>|<get-credentialCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-credentialCount>(kotlin/UInt) // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList.credentialCount.<set-credentialCount>|<set-credentialCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DeviceCertificateKit.CertManagerType/OH_CM_CredentialDetailList.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.DeviceCertificateKit.CertManagerType/OH_CM_UkeyInfo : kotlinx.cinterop/CStructVar { // platform.DeviceCertificateKit.CertManagerType/OH_CM_UkeyInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DeviceCertificateKit.CertManagerType/OH_CM_UkeyInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var certPurpose // platform.DeviceCertificateKit.CertManagerType/OH_CM_UkeyInfo.certPurpose|{}certPurpose[100]
+        final fun <get-certPurpose>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_UkeyInfo.certPurpose.<get-certPurpose>|<get-certPurpose>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-certPurpose>(kotlin/UInt) // platform.DeviceCertificateKit.CertManagerType/OH_CM_UkeyInfo.certPurpose.<set-certPurpose>|<set-certPurpose>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DeviceCertificateKit.CertManagerType/OH_CM_UkeyInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=4) */
+}
+
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_ACCESS_UKEY_SERVICE_FAILED // platform.DeviceCertificateKit.CertManagerType/OH_CM_ACCESS_UKEY_SERVICE_FAILED|{}OH_CM_ACCESS_UKEY_SERVICE_FAILED[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_ACCESS_UKEY_SERVICE_FAILED>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_ACCESS_UKEY_SERVICE_FAILED.<get-OH_CM_ACCESS_UKEY_SERVICE_FAILED>|<get-OH_CM_ACCESS_UKEY_SERVICE_FAILED>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_CAPABILITY_NOT_SUPPORTED // platform.DeviceCertificateKit.CertManagerType/OH_CM_CAPABILITY_NOT_SUPPORTED|{}OH_CM_CAPABILITY_NOT_SUPPORTED[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_CAPABILITY_NOT_SUPPORTED>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_CAPABILITY_NOT_SUPPORTED.<get-OH_CM_CAPABILITY_NOT_SUPPORTED>|<get-OH_CM_CAPABILITY_NOT_SUPPORTED>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_ALL // platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_ALL|{}OH_CM_CERT_PURPOSE_ALL[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_CERT_PURPOSE_ALL>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_ALL.<get-OH_CM_CERT_PURPOSE_ALL>|<get-OH_CM_CERT_PURPOSE_ALL>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_DEFAULT // platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_DEFAULT|{}OH_CM_CERT_PURPOSE_DEFAULT[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_CERT_PURPOSE_DEFAULT>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_DEFAULT.<get-OH_CM_CERT_PURPOSE_DEFAULT>|<get-OH_CM_CERT_PURPOSE_DEFAULT>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_ENCRYPT // platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_ENCRYPT|{}OH_CM_CERT_PURPOSE_ENCRYPT[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_CERT_PURPOSE_ENCRYPT>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_ENCRYPT.<get-OH_CM_CERT_PURPOSE_ENCRYPT>|<get-OH_CM_CERT_PURPOSE_ENCRYPT>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_SIGN // platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_SIGN|{}OH_CM_CERT_PURPOSE_SIGN[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_CERT_PURPOSE_SIGN>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_CERT_PURPOSE_SIGN.<get-OH_CM_CERT_PURPOSE_SIGN>|<get-OH_CM_CERT_PURPOSE_SIGN>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_DEVICE_ENTER_ADVSECMODE // platform.DeviceCertificateKit.CertManagerType/OH_CM_DEVICE_ENTER_ADVSECMODE|{}OH_CM_DEVICE_ENTER_ADVSECMODE[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_DEVICE_ENTER_ADVSECMODE>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_DEVICE_ENTER_ADVSECMODE.<get-OH_CM_DEVICE_ENTER_ADVSECMODE>|<get-OH_CM_DEVICE_ENTER_ADVSECMODE>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_HAS_NO_PERMISSION // platform.DeviceCertificateKit.CertManagerType/OH_CM_HAS_NO_PERMISSION|{}OH_CM_HAS_NO_PERMISSION[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_HAS_NO_PERMISSION>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_HAS_NO_PERMISSION.<get-OH_CM_HAS_NO_PERMISSION>|<get-OH_CM_HAS_NO_PERMISSION>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_INNER_FAILURE // platform.DeviceCertificateKit.CertManagerType/OH_CM_INNER_FAILURE|{}OH_CM_INNER_FAILURE[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_INNER_FAILURE>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_INNER_FAILURE.<get-OH_CM_INNER_FAILURE>|<get-OH_CM_INNER_FAILURE>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_INVALID_CERT_FORMAT // platform.DeviceCertificateKit.CertManagerType/OH_CM_INVALID_CERT_FORMAT|{}OH_CM_INVALID_CERT_FORMAT[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_INVALID_CERT_FORMAT>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_INVALID_CERT_FORMAT.<get-OH_CM_INVALID_CERT_FORMAT>|<get-OH_CM_INVALID_CERT_FORMAT>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_CERT_COUNT_REACHED // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_CERT_COUNT_REACHED|{}OH_CM_MAX_CERT_COUNT_REACHED[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_MAX_CERT_COUNT_REACHED>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_CERT_COUNT_REACHED.<get-OH_CM_MAX_CERT_COUNT_REACHED>|<get-OH_CM_MAX_CERT_COUNT_REACHED>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_CERTIFICATE_CHAIN // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_CERTIFICATE_CHAIN|{}OH_CM_MAX_LEN_CERTIFICATE_CHAIN[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_MAX_LEN_CERTIFICATE_CHAIN>(): kotlin/Int // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_CERTIFICATE_CHAIN.<get-OH_CM_MAX_LEN_CERTIFICATE_CHAIN>|<get-OH_CM_MAX_LEN_CERTIFICATE_CHAIN>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_CERT_ALIAS // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_CERT_ALIAS|{}OH_CM_MAX_LEN_CERT_ALIAS[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_MAX_LEN_CERT_ALIAS>(): kotlin/Int // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_CERT_ALIAS.<get-OH_CM_MAX_LEN_CERT_ALIAS>|<get-OH_CM_MAX_LEN_CERT_ALIAS>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_TYPE_NAME // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_TYPE_NAME|{}OH_CM_MAX_LEN_TYPE_NAME[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_MAX_LEN_TYPE_NAME>(): kotlin/Int // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_TYPE_NAME.<get-OH_CM_MAX_LEN_TYPE_NAME>|<get-OH_CM_MAX_LEN_TYPE_NAME>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_URI // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_URI|{}OH_CM_MAX_LEN_URI[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_MAX_LEN_URI>(): kotlin/Int // platform.DeviceCertificateKit.CertManagerType/OH_CM_MAX_LEN_URI.<get-OH_CM_MAX_LEN_URI>|<get-OH_CM_MAX_LEN_URI>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_NOT_FOUND // platform.DeviceCertificateKit.CertManagerType/OH_CM_NOT_FOUND|{}OH_CM_NOT_FOUND[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_NOT_FOUND>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_NOT_FOUND.<get-OH_CM_NOT_FOUND>|<get-OH_CM_NOT_FOUND>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_NO_AUTHORIZATION // platform.DeviceCertificateKit.CertManagerType/OH_CM_NO_AUTHORIZATION|{}OH_CM_NO_AUTHORIZATION[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_NO_AUTHORIZATION>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_NO_AUTHORIZATION.<get-OH_CM_NO_AUTHORIZATION>|<get-OH_CM_NO_AUTHORIZATION>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_PARAMETER_VALIDATION_FAILED // platform.DeviceCertificateKit.CertManagerType/OH_CM_PARAMETER_VALIDATION_FAILED|{}OH_CM_PARAMETER_VALIDATION_FAILED[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_PARAMETER_VALIDATION_FAILED>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_PARAMETER_VALIDATION_FAILED.<get-OH_CM_PARAMETER_VALIDATION_FAILED>|<get-OH_CM_PARAMETER_VALIDATION_FAILED>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_STORE_PATH_NOT_SUPPORTED // platform.DeviceCertificateKit.CertManagerType/OH_CM_STORE_PATH_NOT_SUPPORTED|{}OH_CM_STORE_PATH_NOT_SUPPORTED[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_STORE_PATH_NOT_SUPPORTED>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_STORE_PATH_NOT_SUPPORTED.<get-OH_CM_STORE_PATH_NOT_SUPPORTED>|<get-OH_CM_STORE_PATH_NOT_SUPPORTED>(){}[100]
+final const val platform.DeviceCertificateKit.CertManagerType/OH_CM_SUCCESS // platform.DeviceCertificateKit.CertManagerType/OH_CM_SUCCESS|{}OH_CM_SUCCESS[100]
+    final fun platform.DeviceCertificateKit.CertManagerType/<get-OH_CM_SUCCESS>(): kotlin/UInt // platform.DeviceCertificateKit.CertManagerType/OH_CM_SUCCESS.<get-OH_CM_SUCCESS>|<get-OH_CM_SUCCESS>(){}[100]

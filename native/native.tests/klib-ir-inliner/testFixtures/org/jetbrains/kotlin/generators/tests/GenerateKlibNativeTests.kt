@@ -11,22 +11,25 @@ import org.jetbrains.kotlin.konan.test.abi.AbstractNativeLibraryAbiReaderTest
 import org.jetbrains.kotlin.konan.test.blackbox.AbstractNativeCodegenBoxTest
 import org.jetbrains.kotlin.konan.test.blackbox.support.ClassLevelProperty
 import org.jetbrains.kotlin.konan.test.blackbox.support.EnforcedProperty
+import org.jetbrains.kotlin.konan.test.blackbox.support.KLIB_IR_INLINER
 import org.jetbrains.kotlin.konan.test.blackbox.support.TestKind
 import org.jetbrains.kotlin.konan.test.blackbox.support.group.UseExtTestCaseGroupProvider
 import org.jetbrains.kotlin.konan.test.blackbox.support.group.UseDummyTestCaseGroupProvider
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.CacheMode
 import org.jetbrains.kotlin.konan.test.blackbox.AbstractNativeCodegenBoxCoreTest
 import org.jetbrains.kotlin.konan.test.diagnostics.*
-import org.jetbrains.kotlin.konan.test.dump.AbstractNativeKlibDumpSignaturesTest
+import org.jetbrains.kotlin.konan.test.dump.AbstractNativeKlibDumpIrSignaturesTest
 import org.jetbrains.kotlin.konan.test.dump.AbstractNativeKlibDumpIrTest
-import org.jetbrains.kotlin.konan.test.dump.AbstractNativeKlibDumpMetadataSerializationTest
+import org.jetbrains.kotlin.konan.test.dump.AbstractNativeKlibDumpMetadataSignaturesTest
 import org.jetbrains.kotlin.konan.test.dump.AbstractNativeKlibDumpMetadataTest
 import org.jetbrains.kotlin.konan.test.headerklib.AbstractNativeHeaderKlibComparisonTest
 import org.jetbrains.kotlin.konan.test.headerklib.AbstractNativeHeaderKlibCompilationTest
 import org.jetbrains.kotlin.konan.test.irText.AbstractLightTreeNativeIrTextTest
 import org.jetbrains.kotlin.konan.test.irText.AbstractPsiNativeIrTextTest
 import org.jetbrains.kotlin.konan.test.klib.AbstractKlibCrossCompilationIdentityTest
+import org.jetbrains.kotlin.konan.test.klib.AbstractKlibCrossCompilationIdentityWithPreSerializationLoweringTest
 import org.jetbrains.kotlin.konan.test.serialization.AbstractNativeIrDeserializationTest
+import org.jetbrains.kotlin.konan.test.serialization.AbstractNativeIrDeserializationWithInlinedFunInKlibTest
 import org.jetbrains.kotlin.konan.test.syntheticAccessors.AbstractNativeKlibSyntheticAccessorTest
 import org.jetbrains.kotlin.konan.test.dump.AbstractNativeLoadCompiledKotlinTest
 import org.jetbrains.kotlin.konan.test.headerMode.AbstractNativeCodegenBoxCoreHeaderModeTest
@@ -70,32 +73,35 @@ fun main(args: Array<String>) {
                 model("nativeTests", excludedPattern = excludedCustomTestdataPattern)
                 model("testsWithAnyBackend", excludedPattern = excludedCustomTestdataPattern)
             }
+
+            testClass<AbstractNativeDiagnosticsWithBackendWithInlinedFunInKlibTestBase>(
+                suiteTestClassName = "NativeKlibDiagnosticsWithInlinedFunInKlibTestGenerated",
+                annotations = listOf(klib())
+            ) {
+                model("klibSerializationTests", excludedPattern = excludedCustomTestdataPattern)
+                // KT-67300: TODO: extract specialBackendChecks into own test runner, invoking Native backend facade at the end
+                model("nativeTests", excludedPattern = excludedCustomTestdataPattern)
+                model("testsWithAnyBackend", excludedPattern = excludedCustomTestdataPattern)
+            }
         }
 
         // Dump KLIB metadata tests
         testGroup(testsRoot, "native/native.tests/testData/klib/dump-metadata") {
-            testClass<AbstractNativeKlibDumpMetadataTest>(
-                annotations = listOf(
-                    provider<UseDummyTestCaseGroupProvider>(),
-                )
-            ) {
-                model(pattern = "^([^_](.+)).kt$", recursive = true)
-            }
-        }
-
-        testGroup(testsRoot, "compiler/testData/serialization") {
-            testClass<AbstractNativeKlibDumpMetadataSerializationTest>(
-                annotations = listOf(
-                    provider<UseDummyTestCaseGroupProvider>(),
-                )
-            ) {
+            testClass<AbstractNativeKlibDumpMetadataTest> {
                 model(pattern = "^([^_](.+)).kt$", recursive = true)
             }
         }
 
         // Dump KLIB IR tests
         testGroup(testsRoot, "native/native.tests/testData/klib/dump-ir") {
-            testClass<AbstractNativeKlibDumpIrTest>(
+            testClass<AbstractNativeKlibDumpIrTest> {
+                model(pattern = "^([^_](.+)).kt$", recursive = true)
+            }
+        }
+
+        // Dump KLIB IR signatures tests
+        testGroup(testsRoot, "native/native.tests/testData/klib/dump-signatures") {
+            testClass<AbstractNativeKlibDumpIrSignaturesTest>(
                 annotations = listOf(
                     provider<UseDummyTestCaseGroupProvider>(),
                 )
@@ -104,9 +110,9 @@ fun main(args: Array<String>) {
             }
         }
 
-        // Dump KLIB signatures tests
+        // Dump KLIB metadata signatures tests
         testGroup(testsRoot, "native/native.tests/testData/klib/dump-signatures") {
-            testClass<AbstractNativeKlibDumpSignaturesTest>(
+            testClass<AbstractNativeKlibDumpMetadataSignaturesTest>(
                 annotations = listOf(
                     provider<UseDummyTestCaseGroupProvider>(),
                 )
@@ -130,7 +136,21 @@ fun main(args: Array<String>) {
         }
 
         testGroup(testsRoot, "compiler/testData/codegen") {
+            testClass<AbstractNativeCodegenBoxTest>(
+                suiteTestClassName = "NativeCodegenBoxWithInlinedFunInKlibTestGenerated",
+                annotations = listOf(
+                    klibIrInliner(),
+                    provider<UseExtTestCaseGroupProvider>()
+                )
+            ) {
+                model("box", excludeDirs = k1BoxTestDir)
+                model("boxInline")
+            }
             testClass<AbstractNativeIrDeserializationTest> {
+                model("box", excludeDirs = k1BoxTestDir)
+                model("boxInline")
+            }
+            testClass<AbstractNativeIrDeserializationWithInlinedFunInKlibTest> {
                 model("box", excludeDirs = k1BoxTestDir)
                 model("boxInline")
             }
@@ -172,6 +192,7 @@ fun main(args: Array<String>) {
             testClass<AbstractNativeCodegenBoxTest>(
                 suiteTestClassName = "NativeKlibSyntheticAccessorsBoxTestGenerated",
                 annotations = listOf(
+                    klibIrInliner(),
                     provider<UseExtTestCaseGroupProvider>(),
                 )
             ) {
@@ -184,6 +205,7 @@ fun main(args: Array<String>) {
             testClass<AbstractNativeKlibSyntheticAccessorTest>(
                 annotations = listOf(
                     *klibSyntheticAccessors(),
+                    klibIrInliner(),
                 )
             ) {
                 model()
@@ -193,6 +215,9 @@ fun main(args: Array<String>) {
         // KLIB cross-compilation tests.
         testGroup(testsRoot, "native/native.tests/testData/klib/cross-compilation/identity") {
             testClass<AbstractKlibCrossCompilationIdentityTest> {
+                model()
+            }
+            testClass<AbstractKlibCrossCompilationIdentityWithPreSerializationLoweringTest> {
                 model()
             }
         }
@@ -213,6 +238,7 @@ fun main(args: Array<String>) {
 }
 
 private fun klib() = annotation(Tag::class.java, "klib")
+fun klibIrInliner() = annotation(Tag::class.java, KLIB_IR_INLINER)
 
 fun klibSyntheticAccessors() = arrayOf(
     annotation(

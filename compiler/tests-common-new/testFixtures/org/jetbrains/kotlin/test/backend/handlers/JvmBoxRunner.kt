@@ -5,29 +5,26 @@
 
 package org.jetbrains.kotlin.test.backend.handlers
 
+import junit.framework.TestCase
 import org.jetbrains.kotlin.cli.jvm.config.jvmClasspathRoots
 import org.jetbrains.kotlin.codegen.ClassFileFactory
 import org.jetbrains.kotlin.codegen.CodegenTestUtil
 import org.jetbrains.kotlin.codegen.GeneratedClassLoader
 import org.jetbrains.kotlin.codegen.extractUrls
 import org.jetbrains.kotlin.fileClasses.JvmFileClassInfo
+import org.jetbrains.kotlin.test.TestInfrastructureException
 import org.jetbrains.kotlin.test.TestJdkKind
 import org.jetbrains.kotlin.test.backend.codegenSuppressionChecker
 import org.jetbrains.kotlin.test.checkTestInfrastructure
 import org.jetbrains.kotlin.test.clientserver.TestProxy
-import org.jetbrains.kotlin.test.directives.CodegenTestDirectives
 import org.jetbrains.kotlin.test.directives.CodegenTestDirectives.ATTACH_DEBUGGER
-import org.jetbrains.kotlin.test.directives.CodegenTestDirectives.RESULT_OUTPUT_EXTENSION
 import org.jetbrains.kotlin.test.directives.CodegenTestDirectives.REQUIRES_SEPARATE_PROCESS
 import org.jetbrains.kotlin.test.directives.JvmEnvironmentConfigurationDirectives.JDK_KIND
 import org.jetbrains.kotlin.test.directives.JvmEnvironmentConfigurationDirectives.LOAD_METADATA_DIRECTLY_IN_REFLECTION
-import org.jetbrains.kotlin.test.directives.JvmEnvironmentConfigurationDirectives.USE_K1_REFLECTION_IMPLEMENTATION_FOR_MEMBERS
 import org.jetbrains.kotlin.test.directives.JvmEnvironmentConfigurationDirectives.USE_LEGACY_REFLECTION_IMPLEMENTATION
+import org.jetbrains.kotlin.test.directives.JvmEnvironmentConfigurationDirectives.USE_NEW_REFLECTION_FAKE_OVERRIDE_IMPLEMENTATION
 import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives.ENABLE_JVM_PREVIEW
 import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives.PREFER_IN_TEST_OVER_STDLIB
-import org.jetbrains.kotlin.test.directives.TestDumpDirectives
-import org.jetbrains.kotlin.test.directives.getClassifiedDumpFile
-import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
 import org.jetbrains.kotlin.test.directives.model.singleOrZeroValue
 import org.jetbrains.kotlin.test.model.BinaryArtifacts
 import org.jetbrains.kotlin.test.model.DependencyKind
@@ -41,9 +38,9 @@ import org.jetbrains.kotlin.test.services.sourceProviders.MainFunctionForBlackBo
 import org.jetbrains.kotlin.test.services.sourceProviders.MainFunctionForBlackBoxTestsSourceProvider.Companion.fileContainsBoxMethod
 import org.jetbrains.kotlin.test.testInfraError
 import org.jetbrains.kotlin.test.util.KtTestUtil
+import org.jetbrains.kotlin.test.utils.withExtension
 import org.jetbrains.kotlin.utils.addIfNotNull
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
-import org.junit.jupiter.api.Assertions.assertNotSame
 import java.io.File
 import java.lang.reflect.Method
 import java.net.URL
@@ -54,10 +51,8 @@ open class JvmBoxRunner(testServices: TestServices) : JvmBinaryArtifactHandler(t
     companion object {
         private val BOX_IN_SEPARATE_PROCESS_PORT = System.getProperty("kotlin.test.box.in.separate.process.port")
         private const val DEFAULT_EXPECTED_RESULT = "OK"
+        private const val OUTPUT_EXTENSION = "box.txt"
     }
-
-    override val directiveContainers: List<DirectivesContainer>
-        get() = listOf(TestDumpDirectives, CodegenTestDirectives)
 
     private var boxMethodFound = false
 
@@ -159,11 +154,11 @@ open class JvmBoxRunner(testServices: TestServices) : JvmBinaryArtifactHandler(t
             }
         }
         if (unexpectedBehaviour) {
-            assertNotSame(DEFAULT_EXPECTED_RESULT, result)
+            TestCase.assertNotSame(DEFAULT_EXPECTED_RESULT, result)
         } else {
-            if (RESULT_OUTPUT_EXTENSION in module.directives) {
-                val extension = module.directives[RESULT_OUTPUT_EXTENSION].first()
-                val outputFile = testServices.moduleStructure.getClassifiedDumpFile(extension)
+            val originalFile = testServices.moduleStructure.originalTestDataFiles.first()
+            val outputFile = originalFile.withExtension(OUTPUT_EXTENSION)
+            if (outputFile.exists()) {
                 assertions.assertEqualsToFile(outputFile, result)
             } else {
                 assertions.assertEquals(DEFAULT_EXPECTED_RESULT, result)
@@ -206,8 +201,6 @@ open class JvmBoxRunner(testServices: TestServices) : JvmBinaryArtifactHandler(t
             TestJdkKind.FULL_JDK_11 -> KtTestUtil.getJdk11Home()
             TestJdkKind.FULL_JDK_17 -> KtTestUtil.getJdk17Home()
             TestJdkKind.FULL_JDK_21 -> KtTestUtil.getJdk21Home()
-            TestJdkKind.FULL_JDK_25 -> KtTestUtil.getJdk25Home()
-            TestJdkKind.FULL_JDK_VALHALLA -> KtTestUtil.getJdkValhallaHome()
             // Test-infrastructure invariant violation (not a failure of the code under test): throw a
             // TestInfrastructureException so it is never masked by failure suppressors (e.g. an IGNORE_BACKEND directive).
             else -> testInfraError("Unsupported JDK kind: $jdkKind")
@@ -271,9 +264,6 @@ open class JvmBoxRunner(testServices: TestServices) : JvmBinaryArtifactHandler(t
         checkTestInfrastructure(USE_LEGACY_REFLECTION_IMPLEMENTATION !in module.directives) {
             "$USE_LEGACY_REFLECTION_IMPLEMENTATION is not supported when running the box test in a separate JVM process"
         }
-        checkTestInfrastructure(USE_K1_REFLECTION_IMPLEMENTATION_FOR_MEMBERS !in module.directives) {
-            "$USE_K1_REFLECTION_IMPLEMENTATION_FOR_MEMBERS is not supported when running the box test in a separate JVM process"
-        }
         val command = listOfNotNull(
             javaExe.absolutePath,
             runIf(ATTACH_DEBUGGER in module.directives) { "-agentlib:jdwp=transport=dt_socket,server=y,suspend=y,address=5005" },
@@ -331,7 +321,7 @@ open class JvmBoxRunner(testServices: TestServices) : JvmBinaryArtifactHandler(t
     private fun ClassLoader.getGeneratedClass(className: String): Class<*> {
         try {
             return loadClass(className)
-        } catch (_: ClassNotFoundException) {
+        } catch (e: ClassNotFoundException) {
             assertions.fail { "No class file was generated for: $className" }
         }
     }
@@ -339,7 +329,7 @@ open class JvmBoxRunner(testServices: TestServices) : JvmBinaryArtifactHandler(t
     private fun Class<*>.getBoxMethodOrNull(): Method? {
         return try {
             getMethod("box")
-        } catch (_: NoSuchMethodException) {
+        } catch (e: NoSuchMethodException) {
             return null
         }
     }
@@ -360,11 +350,11 @@ fun generatedTestClassLoader(
     if (PREFER_IN_TEST_OVER_STDLIB in module.directives) {
         // Test-infrastructure invariant violations (not failures of the code under test): throw
         // TestInfrastructureException so they are never masked by failure suppressors (e.g. an IGNORE_BACKEND directive).
+        checkTestInfrastructure(USE_NEW_REFLECTION_FAKE_OVERRIDE_IMPLEMENTATION !in module.directives) {
+            "$USE_NEW_REFLECTION_FAKE_OVERRIDE_IMPLEMENTATION is incompatible with $PREFER_IN_TEST_OVER_STDLIB"
+        }
         checkTestInfrastructure(USE_LEGACY_REFLECTION_IMPLEMENTATION !in module.directives) {
             "$USE_LEGACY_REFLECTION_IMPLEMENTATION is incompatible with $PREFER_IN_TEST_OVER_STDLIB"
-        }
-        checkTestInfrastructure(USE_K1_REFLECTION_IMPLEMENTATION_FOR_MEMBERS !in module.directives) {
-            "$USE_K1_REFLECTION_IMPLEMENTATION_FOR_MEMBERS is incompatible with $PREFER_IN_TEST_OVER_STDLIB"
         }
         val libPathProvider = testServices.standardLibrariesPathProvider
         classpath += libPathProvider.runtimeJarForTests()
@@ -379,10 +369,10 @@ fun generatedTestClassLoader(
             !withReflection -> testServices.standardLibrariesPathProvider.getRuntimeJarClassLoader()
             LOAD_METADATA_DIRECTLY_IN_REFLECTION in module.directives ->
                 testServices.standardLibrariesPathProvider.getRuntimeAndReflectWithLoadMetadataDirectlyClassLoader()
+            USE_NEW_REFLECTION_FAKE_OVERRIDE_IMPLEMENTATION in module.directives ->
+                testServices.standardLibrariesPathProvider.getRuntimeAndReflectWithNewFakeOverrridesJarClassLoader()
             USE_LEGACY_REFLECTION_IMPLEMENTATION in module.directives ->
                 testServices.standardLibrariesPathProvider.getRuntimeAndK1ReflectJarClassLoader()
-            USE_K1_REFLECTION_IMPLEMENTATION_FOR_MEMBERS in module.directives ->
-                testServices.standardLibrariesPathProvider.getRuntimeAndK1MembersReflectJarClassLoader()
             else -> testServices.standardLibrariesPathProvider.getRuntimeAndReflectJarClassLoader()
         }
         return GeneratedClassLoader(classFileFactory, parentClassLoader, *classpath.map { it.toURI().toURL() }.toTypedArray())

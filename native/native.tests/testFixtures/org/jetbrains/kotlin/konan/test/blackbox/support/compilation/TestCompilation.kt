@@ -51,6 +51,9 @@ abstract class BasicCompilation<A : TestCompilationArtifact>(
     private val gcType: GCType,
     private val gcScheduler: GCScheduler,
     private val allocator: Allocator,
+    private val pagedAllocator: PagedAllocator,
+    private val splitBCfile: SplitBCfile,
+    private val enableThinLTO: EnableThinLTO,
     private val platformLibs: PlatformLibs,
     private val binaryOptions: ExplicitBinaryOptions,
     protected val freeCompilerArgs: TestCompilerArgs,
@@ -77,7 +80,7 @@ abstract class BasicCompilation<A : TestCompilationArtifact>(
      */
     protected open val irValidationCompilerOptions = listOf(
         // Enable basic IR validation before all lowerings (IrValidationBeforeLoweringPhase)
-        // and after all lowerings (IrValidationAfterLoweringsSecondStagePhase).
+        // and after all lowerings (IrValidationAfterLoweringPhase).
         "-Xverify-ir=error",
         // Additionally, validate IR after each compilation phase
         "-Xphases-to-validate-after=all"
@@ -90,6 +93,27 @@ abstract class BasicCompilation<A : TestCompilationArtifact>(
         if (freeCompilerArgs.assertionsMode.assertionsEnabledWith(optimizationMode))
             add("-enable-assertions")
 
+        // Mirror kotlin-native/platformLibs/build.gradle.kts so blackbox tests can find
+        // HarmonyOS-only libs under the additional OHOS sysroot.
+        if (targets.testTarget.family == Family.OHOS) {
+            val konanDataDir = File(
+                System.getenv("KONAN_DATA_DIR")?.replace("~", System.getProperty("user.home"))
+                    ?: "${System.getProperty("user.home")}/.konan"
+            )
+            val sysrootName = home.properties.getProperty("additionalTargetSysRoot.ohos")
+            if (sysrootName != null) {
+                val sysrootBase = File(File(konanDataDir, "dependencies"), sysrootName)
+                val libPath = when (targets.testTarget) {
+                    KonanTarget.OHOS_ARM64 -> File(sysrootBase, "usr/lib/aarch64-linux-ohos").absolutePath
+                    KonanTarget.OHOS_X64 -> File(sysrootBase, "usr/lib/x86_64-linux-ohos").absolutePath
+                    else -> null
+                }
+                if (libPath != null) {
+                    add("-linker-option", "-L", "-linker-option", libPath)
+                }
+            }
+        }
+
         add(irValidationCompilerOptions)
         add("-Xallow-kotlin-package")
 
@@ -98,6 +122,9 @@ abstract class BasicCompilation<A : TestCompilationArtifact>(
         gcType.compilerFlag?.let { compilerFlag -> add(compilerFlag) }
         gcScheduler.compilerFlag?.let { compilerFlag -> add(compilerFlag) }
         allocator.compilerFlag?.let { compilerFlag -> add(compilerFlag) }
+        pagedAllocator.compilerFlag?.let { compilerFlag -> add(compilerFlag) }
+        splitBCfile.compilerFlag?.let { compilerFlag -> add(compilerFlag) }
+        enableThinLTO.compilerFlag?.let { compilerFlag -> add(compilerFlag) }
         platformLibs.compilerFlag?.let { compilerFlag -> add(compilerFlag) }
 
         // We use dev distribution for tests as it provides a full set of testing utilities,
@@ -132,6 +159,11 @@ abstract class BasicCompilation<A : TestCompilationArtifact>(
         }
     }
 
+    /** Applied last so test output stays visible despite FREE_COMPILER_ARGS or library defaults. */
+    private fun ArgsBuilder.applyPrintToOhosHiLogDisabledForAllNativeTests() {
+        add("-Xbinary=printToOhosHiLog=false")
+    }
+
     protected abstract fun applySpecificArgs(argsBuilder: ArgsBuilder)
     protected open fun applyDependencies(argsBuilder: ArgsBuilder) = with(argsBuilder) {
         if (this@BasicCompilation !is LibraryCompilation) {
@@ -152,7 +184,6 @@ abstract class BasicCompilation<A : TestCompilationArtifact>(
                     else -> add("-Xauto-cache-from=${this@BasicCompilation.home.librariesDir}")
                 }
                 add("-Xbackend-threads=1") // The tests are run in parallel already, don't add more here.
-                add("-Xbinary=enableReleaseBinaryCache=true")
             }
             add(dependencies.uniqueCacheDirs) { libraryCacheDir -> "-Xcache-directory=${libraryCacheDir.path}" }
         }
@@ -276,6 +307,7 @@ abstract class BasicCompilation<A : TestCompilationArtifact>(
         applyCompilerPlugins()
         applyModuleName()
         applySources()
+        applyPrintToOhosHiLogDisabledForAllNativeTests()
     }
 }
 
@@ -290,6 +322,9 @@ abstract class SourceBasedCompilation<A : TestCompilationArtifact>(
     gcType: GCType,
     gcScheduler: GCScheduler,
     allocator: Allocator,
+    pagedAllocator: PagedAllocator,
+    splitBCfile: SplitBCfile,
+    enableThinLTO: EnableThinLTO,
     cacheMode: CacheMode,
     platformLibs: PlatformLibs,
     binaryOptions: ExplicitBinaryOptions,
@@ -316,6 +351,9 @@ abstract class SourceBasedCompilation<A : TestCompilationArtifact>(
     gcType = gcType,
     gcScheduler = gcScheduler,
     allocator = allocator,
+    pagedAllocator = pagedAllocator,
+    splitBCfile = splitBCfile,
+    enableThinLTO = enableThinLTO,
 ) {
     override fun applySpecificArgs(argsBuilder: ArgsBuilder): Unit = with(argsBuilder) {
         applyK2MPPArgs(this)
@@ -359,6 +397,9 @@ class LibraryCompilation(
     gcType = settings.get(),
     gcScheduler = settings.get(),
     allocator = settings.get(),
+    pagedAllocator = settings.get(),
+    splitBCfile = settings.get(),
+    enableThinLTO = settings.get(),
     cacheMode = settings.get(),
     platformLibs = settings.get(),
     binaryOptions = settings.get(),
@@ -410,6 +451,9 @@ class ObjCFrameworkCompilation(
     gcType = settings.get(),
     gcScheduler = settings.get(),
     allocator = settings.get(),
+    pagedAllocator = settings.get(),
+    splitBCfile = settings.get(),
+    enableThinLTO = settings.get(),
     cacheMode = settings.get(),
     platformLibs = settings.get(),
     binaryOptions = settings.get(),
@@ -456,6 +500,9 @@ class BinaryLibraryCompilation(
     gcType = settings.get(),
     gcScheduler = settings.get(),
     allocator = settings.get(),
+    pagedAllocator = settings.get(),
+    splitBCfile = settings.get(),
+    enableThinLTO = settings.get(),
     cacheMode = settings.get(),
     platformLibs = settings.get(),
     binaryOptions = settings.get(),
@@ -568,7 +615,7 @@ class CInteropCompilation(
             ) =
                 invokeCInterop(
                     classLoader.classLoader,
-                    expectedArtifact.klibFile.toPath(),
+                    expectedArtifact.klibFile,
                     args.toTypedArray()
                 )
 
@@ -708,6 +755,9 @@ abstract class FinalBinaryCompilation<A : TestCompilationArtifact>(
     gcType = settings.get(),
     gcScheduler = settings.get(),
     allocator = settings.get(),
+    pagedAllocator = settings.get(),
+    splitBCfile = settings.get(),
+    enableThinLTO = settings.get(),
     cacheMode = cacheMode,
     platformLibs = settings.get(),
     binaryOptions = settings.get(),
@@ -786,6 +836,7 @@ class ExecutableCompilation(
         internal fun ArgsBuilder.applyTestRunnerSpecificArgs(extras: WithTestRunnerExtras, testDumpFile: File?) {
             val testRunnerArg = when (extras.runnerType) {
                 TestRunnerType.DEFAULT -> "-generate-test-runner"
+                TestRunnerType.WORKER -> "-generate-worker-test-runner"
                 TestRunnerType.NO_EXIT -> "-generate-no-exit-test-runner"
             }
             add(testRunnerArg)
@@ -838,6 +889,9 @@ class StaticCacheCompilation(
     gcType = settings.get(),
     gcScheduler = settings.get(),
     allocator = settings.get(),
+    pagedAllocator = settings.get(),
+    splitBCfile = settings.get(),
+    enableThinLTO = settings.get(),
 ) {
     sealed interface Options {
         object Regular : Options
@@ -956,7 +1010,7 @@ internal class TestBundleCompilation(
         internal fun ArgsBuilder.applyTestRunnerSpecificArgs(extras: WithTestRunnerExtras, testDumpFile: File?) {
             val testRunnerArg = when (extras.runnerType) {
                 TestRunnerType.DEFAULT -> "-generate-test-runner"
-                TestRunnerType.NO_EXIT -> error("${extras.runnerType} runner is not supported in XCTest execution")
+                TestRunnerType.WORKER, TestRunnerType.NO_EXIT -> error("${extras.runnerType} runner is not supported in XCTest execution")
             }
             add(testRunnerArg)
             testDumpFile?.let { add("-Xdump-tests-to=$it") }

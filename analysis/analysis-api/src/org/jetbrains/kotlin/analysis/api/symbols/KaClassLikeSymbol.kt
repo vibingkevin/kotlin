@@ -11,8 +11,11 @@ import org.jetbrains.kotlin.analysis.api.base.KaContextReceiversOwner
 import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion
 import org.jetbrains.kotlin.analysis.api.symbols.markers.KaDeclarationContainerSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.markers.KaNamedSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.markers.KaTypeParameterOwnerSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
 import org.jetbrains.kotlin.analysis.api.types.KaType
+import org.jetbrains.kotlin.descriptors.Visibilities
+import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
@@ -70,16 +73,17 @@ public abstract class KaTypeParameterSymbol : KaClassifierSymbol(), KaNamedSymbo
      */
     public abstract val isReified: Boolean
 
-    abstract override fun createPointer(): KaSymbolPointer<KaTypeParameterSymbol>
-
-    //region Implementation details
     final override val modality: KaSymbolModality get() = withValidityAssertion { KaSymbolModality.FINAL }
     final override val visibility: KaSymbolVisibility get() = withValidityAssertion { KaSymbolVisibility.LOCAL }
     final override val isActual: Boolean get() = withValidityAssertion { false }
     final override val isExpect: Boolean get() = withValidityAssertion { false }
     final override val isExternal: Boolean get() = withValidityAssertion { false }
 
-    //endregion
+    @KaExperimentalApi
+    @Deprecated("Use 'visibility' instead", level = DeprecationLevel.HIDDEN)
+    final override val compilerVisibility: Visibility get() = withValidityAssertion { Visibilities.Local }
+
+    abstract override fun createPointer(): KaSymbolPointer<KaTypeParameterSymbol>
 }
 
 /**
@@ -94,13 +98,6 @@ public sealed class KaClassLikeSymbol : KaClassifierSymbol() {
      */
     public abstract val classId: ClassId?
 
-    /**
-     * The declaration's type parameters.
-     *
-     * See [Generics](https://kotlinlang.org/docs/generics.html)
-     */
-    public abstract val typeParameters: List<KaTypeParameterSymbol>
-
     abstract override fun createPointer(): KaSymbolPointer<KaClassLikeSymbol>
 }
 
@@ -109,7 +106,12 @@ public sealed class KaClassLikeSymbol : KaClassifierSymbol() {
  */
 @OptIn(KaImplementationDetail::class)
 @SubclassOptInRequired(KaImplementationDetail::class)
-public abstract class KaTypeAliasSymbol : KaClassLikeSymbol(), KaNamedSymbol {
+public abstract class KaTypeAliasSymbol : KaClassLikeSymbol(), KaNamedSymbol, KaTypeParameterOwnerSymbol {
+    final override val modality: KaSymbolModality
+        get() = withValidityAssertion { KaSymbolModality.FINAL }
+
+    final override val isExternal: Boolean get() = withValidityAssertion { false }
+
     /**
      * The type this type alias expands to, which is the right-hand side of the `typealias` declaration. The type alias's [typeParameters]
      * will be contained in the resulting [KaType] unless they're unused.
@@ -117,13 +119,6 @@ public abstract class KaTypeAliasSymbol : KaClassLikeSymbol(), KaNamedSymbol {
     public abstract val expandedType: KaType
 
     abstract override fun createPointer(): KaSymbolPointer<KaTypeAliasSymbol>
-
-    //region Implementation details
-    final override val modality: KaSymbolModality
-        get() = withValidityAssertion { KaSymbolModality.FINAL }
-
-    final override val isExternal: Boolean get() = withValidityAssertion { false }
-    //endregion
 }
 
 /**
@@ -180,22 +175,23 @@ public sealed class KaClassSymbol : KaClassLikeSymbol(), KaDeclarationContainerS
  */
 @SubclassOptInRequired(KaImplementationDetail::class)
 public abstract class KaAnonymousObjectSymbol : KaClassSymbol() {
-    abstract override fun createPointer(): KaSymbolPointer<KaAnonymousObjectSymbol>
-
-    //region Implementation details
     final override val classKind: KaClassKind get() = withValidityAssertion { KaClassKind.ANONYMOUS_OBJECT }
     final override val classId: ClassId? get() = withValidityAssertion { null }
-    final override val typeParameters: List<KaTypeParameterSymbol> get() = withValidityAssertion { emptyList() }
     final override val location: KaSymbolLocation get() = withValidityAssertion { KaSymbolLocation.LOCAL }
     final override val modality: KaSymbolModality get() = withValidityAssertion { KaSymbolModality.FINAL }
     final override val visibility: KaSymbolVisibility get() = withValidityAssertion { KaSymbolVisibility.LOCAL }
+
+    @KaExperimentalApi
+    @Deprecated("Use 'visibility' instead", level = DeprecationLevel.HIDDEN)
+    final override val compilerVisibility: Visibility get() = withValidityAssertion { Visibilities.Local }
 
     final override val isExpect: Boolean get() = withValidityAssertion { false }
     final override val isActual: Boolean get() = withValidityAssertion { false }
     final override val isExternal: Boolean get() = withValidityAssertion { false }
 
     final override val name: Name? get() = withValidityAssertion { null }
-    //endregion
+
+    abstract override fun createPointer(): KaSymbolPointer<KaAnonymousObjectSymbol>
 }
 
 /**
@@ -205,6 +201,7 @@ public abstract class KaAnonymousObjectSymbol : KaClassSymbol() {
 @OptIn(KaImplementationDetail::class, KaExperimentalApi::class)
 @SubclassOptInRequired(KaImplementationDetail::class)
 public abstract class KaNamedClassSymbol : KaClassSymbol(),
+    KaTypeParameterOwnerSymbol,
     KaNamedSymbol,
     KaContextReceiversOwner {
 

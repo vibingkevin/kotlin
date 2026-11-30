@@ -1,11 +1,9 @@
 KaKotlinPropertySymbol:
-  anchorPsi: KtProperty
   annotations: [
     one/Anno()
       psi: null
   ]
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -23,14 +21,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/SimpleClass.constructorPropertyWithAnnotations)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Short
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -45,7 +40,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtPropertyAccessor
     annotations: [
       one/Anno()
         psi: null
@@ -65,14 +59,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: KtPropertyAccessor
-    realPsi: KtPropertyAccessor
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Short
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -83,7 +74,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.SimpleClass
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getConstructorPropertyWithAnnotations
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -96,6 +86,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -104,9 +95,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: constructorPropertyWithAnnotations
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -123,5 +111,7 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.SimpleClass
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getConstructorPropertyWithAnnotations
+  javaSetterName: null
   isInline: false
   importableFqName: null

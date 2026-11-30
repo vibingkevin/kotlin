@@ -1,0 +1,9 @@
+#from harmonysdk
+package = platform.CANNKit.CANN
+headers = CANNKit/hiai_aipp_param.h CANNKit/hiai_helper.h CANNKit/hiai_options.h CANNKit/hiai_single_op.h CANNKit/hiai_tensor.h CANNKit/llm_engine.h
+headerFilter = CANNKit/**
+depends = NeuralNetworkRuntime
+linkerOpts = -lcann_llm_engine -lhiai_foundation
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

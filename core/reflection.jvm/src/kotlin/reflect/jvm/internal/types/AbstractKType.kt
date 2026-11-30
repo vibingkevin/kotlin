@@ -14,14 +14,18 @@ import java.lang.reflect.Type
 import kotlin.jvm.internal.KTypeBase
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
+import kotlin.reflect.jvm.internal.ReflectProperties
 import kotlin.reflect.jvm.internal.ReflectionObjectRenderer
 
 internal abstract class AbstractKType(
-    protected val computeJavaType: Lazy<Type>?,
+    computeJavaType: (() -> Type)?,
 ) : KTypeBase, FlexibleTypeMarker, SimpleTypeMarker, TypeArgumentListMarker,
     DefinitelyNotNullTypeMarker {
+    protected val computeJavaType =
+        computeJavaType as? ReflectProperties.LazySoftVal<Type> ?: computeJavaType?.let(ReflectProperties::lazySoft)
+
     override val javaType: Type?
-        get() = computeJavaType?.value
+        get() = computeJavaType?.invoke()
 
     abstract fun makeNullableAsSpecified(nullable: Boolean): AbstractKType
 

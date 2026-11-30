@@ -56,17 +56,12 @@ object JsConfigurationUpdater : ConfigurationUpdater<K2JSCompilerArguments>() {
 
     private fun fillConfiguration(configuration: CompilerConfiguration, arguments: K2JSCompilerArguments) {
         val targetVersion = initializeAndCheckTargetVersion(arguments, configuration)
-
-        val isES2020 = targetVersion == EcmaVersion.es2020
-        val isES2015PlusTarget = targetVersion != null && targetVersion >= EcmaVersion.es2015
-
         configuration.optimizeGeneratedJs = arguments.optimizeGeneratedJs
+        val isES2015 = targetVersion == EcmaVersion.es2015
         configuration.moduleKind = configuration.moduleKind
             ?: moduleKindMap[arguments.moduleKind]
-                    ?: ModuleKind.ES.takeIf { isES2015PlusTarget }
+                    ?: ModuleKind.ES.takeIf { isES2015 }
                     ?: ModuleKind.UMD
-
-        initializeFinalArtifactConfiguration(configuration, arguments)
 
         configuration.keep = arguments.irKeep?.split(",")?.filterNot { it.isEmpty() }.orEmpty()
         configuration.safeExternalBoolean = arguments.irSafeExternalBoolean
@@ -74,11 +69,10 @@ object JsConfigurationUpdater : ConfigurationUpdater<K2JSCompilerArguments>() {
         configuration.propertyLazyInitialization = arguments.irPropertyLazyInitialization
         configuration.generatePolyfills = arguments.generatePolyfills
         configuration.generateInlineAnonymousFunctions = arguments.irGenerateInlineAnonymousFunctions
-        configuration.useEs6Classes = arguments.useEsClasses ?: isES2015PlusTarget
-        configuration.compileSuspendAsJsGenerator = arguments.useEsGenerators ?: isES2015PlusTarget
-        configuration.compileLambdasAsEs6ArrowFunctions = arguments.useEsArrowFunctions ?: isES2015PlusTarget
-        configuration.compileLongAsBigint = arguments.compileLongAsBigInt ?: isES2020
-        configuration.exportUntypedAsUnknown = arguments.useUnknownInsteadAny
+        configuration.useEs6Classes = arguments.useEsClasses ?: isES2015
+        configuration.compileSuspendAsJsGenerator = arguments.useEsGenerators ?: isES2015
+        configuration.compileLambdasAsEs6ArrowFunctions = arguments.useEsArrowFunctions ?: isES2015
+        configuration.compileLongAsBigint = arguments.compileLongAsBigInt ?: false
 
         configuration.targetPlatform = JsPlatforms.defaultJsPlatform
 
@@ -89,6 +83,8 @@ object JsConfigurationUpdater : ConfigurationUpdater<K2JSCompilerArguments>() {
         arguments.platformArgumentsProviderJsExpression?.let {
             configuration.definePlatformMainFunctionArguments = it
         }
+
+        initializeFinalArtifactConfiguration(configuration, arguments)
 
         if (arguments.script) {
             configuration.report(WEB_ARGUMENT_ERROR, "K/JS does not support Kotlin script (*.kts) files")

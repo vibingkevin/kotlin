@@ -33,7 +33,7 @@ class FirReplDeclarationReferenceBuilder : FirAnnotationContainerBuilder {
 
 
     @Deprecated("Modification of 'annotations' has no impact for FirReplDeclarationReferenceBuilder", level = DeprecationLevel.HIDDEN)
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
 }
 
 @OptIn(ExperimentalContracts::class)

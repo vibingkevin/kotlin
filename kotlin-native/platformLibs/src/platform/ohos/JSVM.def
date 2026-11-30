@@ -1,0 +1,8 @@
+package = platform.ArkRuntime.JSVM
+headers = ark_runtime/jsvm.h ark_runtime/jsvm_types.h
+headerFilter = ark_runtime/**
+depends = posix
+linkerOpts = -ljsvm
+language = C++
+compilerOpts = -std=c++17 -DJSVM_EXPERIMENTAL
+enableUndefinedApiProtection = true

@@ -88,6 +88,11 @@ data class ExtraObject(
         val associatedObjectId: Id,
 ) : Item()
 
+data class StableRef(
+        val id: Id,
+        val objectId: Id,
+) : Item()
+
 data class Field(
         val offset: Int,
         val type: RuntimeType,
@@ -110,5 +115,5 @@ data class ThreadRoot(
         val source: Source,
         val objectId: Id,
 ) : Item() {
-    enum class Source { STACK, THREAD_LOCAL }
+    enum class Source { STACK, THREAD_LOCAL, HANDLE }
 }

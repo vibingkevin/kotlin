@@ -28,7 +28,11 @@ import org.jetbrains.kotlin.descriptors.impl.ClassDescriptorImpl
 import org.jetbrains.kotlin.descriptors.impl.EmptyPackageFragmentDescriptor
 import org.jetbrains.kotlin.descriptors.runtime.components.ReflectKotlinClass
 import org.jetbrains.kotlin.descriptors.runtime.components.RuntimeModuleData
-import org.jetbrains.kotlin.descriptors.runtime.structure.*
+import org.jetbrains.kotlin.descriptors.runtime.structure.Java16SealedRecordLoader
+import org.jetbrains.kotlin.descriptors.runtime.structure.functionClassArity
+import org.jetbrains.kotlin.descriptors.runtime.structure.primitiveByWrapper
+import org.jetbrains.kotlin.descriptors.runtime.structure.safeClassLoader
+import org.jetbrains.kotlin.descriptors.runtime.structure.wrapperByPrimitive
 import org.jetbrains.kotlin.incremental.components.NoLookupLocation
 import org.jetbrains.kotlin.load.java.JvmAbi
 import org.jetbrains.kotlin.load.kotlin.header.KotlinClassHeader
@@ -37,6 +41,7 @@ import org.jetbrains.kotlin.metadata.jvm.JvmProtoBuf
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.ClassIdBasedLocality
 import org.jetbrains.kotlin.name.Name
+import org.jetbrains.kotlin.name.StandardClassIds
 import org.jetbrains.kotlin.resolve.scopes.GivenFunctionsMemberScope
 import org.jetbrains.kotlin.resolve.scopes.MemberScope
 import org.jetbrains.kotlin.serialization.deserialization.descriptors.DeserializedClassDescriptor
@@ -44,11 +49,10 @@ import org.jetbrains.kotlin.types.model.TypeConstructorMarker
 import org.jetbrains.kotlin.utils.addIfNotNull
 import org.jetbrains.kotlin.utils.compact
 import java.io.Serializable
+import java.lang.Deprecated as JavaLangDeprecated
 import java.lang.reflect.Constructor
 import java.lang.reflect.GenericDeclaration
 import java.lang.reflect.Modifier
-import java.lang.reflect.ParameterizedType
-import java.util.concurrent.ConcurrentHashMap
 import kotlin.LazyThreadSafetyMode.PUBLICATION
 import kotlin.jvm.internal.CallableReference.NO_RECEIVER
 import kotlin.jvm.internal.KotlinGenericDeclaration
@@ -65,7 +69,6 @@ import kotlin.reflect.*
 import kotlin.reflect.jvm.internal.types.DescriptorKType
 import org.jetbrains.kotlin.descriptors.ClassKind as DescriptorClassKind
 import org.jetbrains.kotlin.descriptors.Modality as DescriptorModality
-import java.lang.Deprecated as JavaLangDeprecated
 
 internal class KClassImpl<T : Any>(
     override val jClass: Class<T>,
@@ -74,14 +77,10 @@ internal class KClassImpl<T : Any>(
         val kmClass: KmClass? by lazy(PUBLICATION) {
             if (loadMetadataDirectly) {
                 val metadata = jClass.getAnnotation(Metadata::class.java)
-                if (metadata != null && classId.outerClassId !in CompanionObjectMapping.classIds) {
-                    val metadata = KotlinClassMetadata.readLenient(metadata)
-                    (metadata as? KotlinClassMetadata.Class)?.kmClass ?: createEmptyKmClass()
-                } else if (jClass.isSynthetic) {
-                    createEmptyKmClass()
-                } else {
+                if (metadata != null && classId.outerClassId !in CompanionObjectMapping.classIds)
+                    (KotlinClassMetadata.readLenient(metadata) as? KotlinClassMetadata.Class)?.kmClass
+                else
                     readBuiltinClassMetadata(classId)
-                }
             } else {
                 val descriptor = descriptor
                 if (descriptor is FunctionClassDescriptor) {
@@ -93,9 +92,6 @@ internal class KClassImpl<T : Any>(
                 }
                 if (jClass == Cloneable::class.java) {
                     return@lazy createCloneableKmClass()
-                }
-                if (descriptor is ClassDescriptorImpl) {
-                    return@lazy createEmptyKmClass()
                 }
                 (descriptor as? DeserializedClassDescriptor)?.let { descriptor ->
                     descriptor.classProto.toKmClass(descriptor.c.nameResolver)
@@ -121,7 +117,7 @@ internal class KClassImpl<T : Any>(
             descriptor ?: createSyntheticClassOrFail(classId, moduleData)
         }
 
-        val annotations: List<Annotation> by lazy(PUBLICATION) {
+        val annotations: List<Annotation> by ReflectProperties.lazySoft {
             val allAnnotations = jClass.annotations
             val declaredAnnotations = jClass.declaredAnnotations
             val hasInheritedAnnotations = allAnnotations.size != declaredAnnotations.size
@@ -172,8 +168,8 @@ internal class KClassImpl<T : Any>(
             filteredAnnotations.unwrapKotlinRepeatableAnnotations()
         }
 
-        val simpleName: String? by lazy(PUBLICATION) {
-            if (jClass.isAnonymousClass) return@lazy null
+        val simpleName: String? by ReflectProperties.lazySoft {
+            if (jClass.isAnonymousClass) return@lazySoft null
 
             val classId = classId
             @OptIn(ClassIdBasedLocality::class)
@@ -183,8 +179,8 @@ internal class KClassImpl<T : Any>(
             }
         }
 
-        val qualifiedName: String? by lazy(PUBLICATION) {
-            if (jClass.isAnonymousClass) return@lazy null
+        val qualifiedName: String? by ReflectProperties.lazySoft {
+            if (jClass.isAnonymousClass) return@lazySoft null
 
             val classId = classId
             @OptIn(ClassIdBasedLocality::class)
@@ -209,11 +205,11 @@ internal class KClassImpl<T : Any>(
         }
 
         @Suppress("UNCHECKED_CAST")
-        val constructors: Collection<KFunction<T>> by lazy(PUBLICATION) {
+        val constructors: Collection<KFunction<T>> by ReflectProperties.lazySoft {
             if (classKind == ClassKind.INTERFACE || classKind == ClassKind.OBJECT || classKind == ClassKind.COMPANION_OBJECT ||
                 classKind == ClassKind.ENUM_ENTRY || jClass.isSynthetic
             ) {
-                return@lazy emptyList()
+                return@lazySoft emptyList()
             }
 
             if (useK1Implementation) {
@@ -264,7 +260,7 @@ internal class KClassImpl<T : Any>(
         }
 
 
-        val nestedClasses: Collection<KClass<*>> by lazy(PUBLICATION) {
+        val nestedClasses: Collection<KClass<*>> by ReflectProperties.lazySoft {
             val kmClass = kmClass
             when {
                 kmClass != null -> {
@@ -296,7 +292,7 @@ internal class KClassImpl<T : Any>(
             field.get(null) as T
         }
 
-        val typeParameters: List<KTypeParameter> by lazy(PUBLICATION) {
+        val typeParameters: List<KTypeParameter> by ReflectProperties.lazySoft {
             if (useK1Implementation) {
                 descriptor.declaredTypeParameters.map { descriptor -> KTypeParameterImpl(this@KClassImpl, descriptor) }
             } else if (kmClass == null) {
@@ -306,7 +302,7 @@ internal class KClassImpl<T : Any>(
             }
         }
 
-        internal val typeParameterTable: TypeParameterTable by lazy(PUBLICATION) {
+        internal val typeParameterTable: TypeParameterTable by ReflectProperties.lazySoft {
             if (kmClass == null)
                 TypeParameterTable.EMPTY
             else
@@ -318,11 +314,11 @@ internal class KClassImpl<T : Any>(
                 )
         }
 
-        val supertypes: List<KType> by lazy(PUBLICATION) {
-            if (jClass == Any::class.java) return@lazy emptyList()
+        val supertypes: List<KType> by ReflectProperties.lazySoft {
+            if (jClass == Any::class.java) return@lazySoft emptyList()
 
             if (useK1Implementation) {
-                return@lazy computeLegacySupertypes()
+                return@lazySoft computeLegacySupertypes()
             }
 
             val result = ArrayList<KType>()
@@ -360,11 +356,9 @@ internal class KClassImpl<T : Any>(
                 }
             } else {
                 val purelyImplementedSupertype = getPurelyImplementedSupertype(this@KClassImpl)
-                val purelyImplementedSuperclass = (purelyImplementedSupertype?.classifier as? KClass<*>)?.java
                 for (superClass in listOf(jClass.genericSuperclass, *jClass.genericInterfaces)) {
-                    if (superClass == null || superClass == Any::class.java ||
-                        ((superClass as? ParameterizedType)?.rawType ?: superClass) == purelyImplementedSuperclass
-                    ) continue
+                    if (superClass == null || superClass == Any::class.java || superClass == purelyImplementedSupertype?.classifier)
+                        continue
                     result += superClass.toKType(
                         knownTypeParameters = emptyMap(), nullability = TypeNullability.NOT_NULL, howThisTypeIsUsed = TypeUsage.SUPERTYPE,
                     )
@@ -412,7 +406,7 @@ internal class KClassImpl<T : Any>(
             return result.compact()
         }
 
-        val sealedSubclasses: List<KClass<out T>> by lazy(PUBLICATION) {
+        val sealedSubclasses: List<KClass<out T>> by ReflectProperties.lazySoft {
             val classLoader = jClass.safeClassLoader
             val kmClass = kmClass
             val result = when {
@@ -426,7 +420,6 @@ internal class KClassImpl<T : Any>(
             result as List<KClass<out T>>
         }
 
-        @OptIn(ExperimentalCompanionBlocksAndExtensions::class)
         internal val inlineClassUnderlyingType: KType? by lazy(PUBLICATION) {
             val kmClass = kmClass
             when {
@@ -437,8 +430,7 @@ internal class KClassImpl<T : Any>(
                 else -> {
                     val underlyingProperty = kmClass.properties.single {
                         it.name == kmClass.inlineClassUnderlyingPropertyName &&
-                                it.contextParameters.isEmpty() && it.receiverParameterType == null &&
-                                !it.isStatic
+                                it.contextParameters.isEmpty() && it.receiverParameterType == null
                     }
                     underlyingProperty.returnType.toKType(jClass.safeClassLoader, typeParameterTable)
                 }
@@ -448,37 +440,18 @@ internal class KClassImpl<T : Any>(
         // TODO: KT-85727 Reflection: support collections and their subclasses in the new implementation
         val isComplicatedBuiltinSubclass: Boolean by lazy(PUBLICATION) {
             Iterable::class.java.isAssignableFrom(jClass) ||
-                    Iterator::class.java.isAssignableFrom(jClass) ||
                     Map::class.java.isAssignableFrom(jClass) ||
                     CharSequence::class.java.isAssignableFrom(jClass) ||
                     Number::class.java.isAssignableFrom(jClass)
         }
 
-        val declaredMemberNames: Set<String> by lazy(PUBLICATION, ::computeDeclaredMemberNames)
+        val declaredMembers: Collection<ReflectKCallable<*>> by ReflectProperties.lazySoft(::computeDeclaredMembers)
 
-        private val declaredMembersByName: ConcurrentHashMap<String, Collection<ReflectKCallable<*>>>
-                by lazy(PUBLICATION) { ConcurrentHashMap() }
+        val allMembers: Collection<ReflectKCallable<*>> by ReflectProperties.lazySoft(::computeAllMembers)
 
-        private val allMembersByName: ConcurrentHashMap<String, Collection<ReflectKCallable<*>>>
-                by lazy(PUBLICATION) { ConcurrentHashMap() }
-
-        private val fakeOverrideMembersByName: ConcurrentHashMap<String, MembersJavaSignatureMap>
-                by lazy(PUBLICATION) { ConcurrentHashMap() }
-
-        val additionalFunctions: Collection<ReflectKCallable<*>> by ReflectProperties.lazySoft(::getAdditionalFunctions)
-
-        fun getDeclaredMembersByName(name: String): Collection<ReflectKCallable<*>> =
-            declaredMembersByName.getOrPut(name) { computeDeclaredMembersByName(name) }
-
-        fun getMembersByName(name: String): Collection<ReflectKCallable<*>> =
-            allMembersByName.getOrPut(name) { computeMembersByName(name) }
-
-        fun getFakeOverrideMembersByName(name: String): MembersJavaSignatureMap =
-            fakeOverrideMembersByName.getOrPut(name) { computeFakeOverrideMembersForName(this@KClassImpl, name) }
-
-        val declaredMembers: Collection<ReflectKCallable<*>> by lazy(PUBLICATION, ::computeDeclaredMembers)
-
-        val allMembers: Collection<ReflectKCallable<*>> by lazy(PUBLICATION, ::computeAllMembers)
+        val fakeOverrideMembers: MembersJavaSignatureMap by ReflectProperties.lazySoft {
+            computeFakeOverrideMembers(this@KClassImpl, declaredMembers)
+        }
     }
 
     val data = lazy(PUBLICATION) { Data() }
@@ -505,8 +478,6 @@ internal class KClassImpl<T : Any>(
     internal val staticScope: MemberScope get() = descriptor.staticScope
 
     override val members: Collection<KCallable<*>> get() = data.value.allMembers
-
-    internal fun getFakeOverrideMembersByName(name: String): MembersJavaSignatureMap = data.value.getFakeOverrideMembersByName(name)
 
     val isComplicatedBuiltinSubclass: Boolean get() = data.value.isComplicatedBuiltinSubclass
 
@@ -613,8 +584,7 @@ internal class KClassImpl<T : Any>(
         get() = kmClass?.isFunInterface == true
 
     override val isValue: Boolean
-        get() = kmClass?.isValue
-            ?: (!jClass.isInterface && !jClass.isAnnotation && !jClass.isEnum && ValhallaValueClassLoader.loadIsValue(jClass))
+        get() = kmClass?.isValue == true
 
     internal val isJvmInlineValue: Boolean
         get() = isValue && inlineClassUnderlyingPropertyName != null
@@ -688,11 +658,6 @@ internal class KClassImpl<T : Any>(
                 // Don't declare any functions in this class descriptor, only inherit equals/hashCode/toString from Any.
                 override fun computeDeclaredFunctions(): List<FunctionDescriptor> = emptyList()
             }, emptySet(), null)
-        }
-
-    private fun createEmptyKmClass(): KmClass =
-        KmClass().apply {
-            name = classId.asString()
         }
 
     companion object {

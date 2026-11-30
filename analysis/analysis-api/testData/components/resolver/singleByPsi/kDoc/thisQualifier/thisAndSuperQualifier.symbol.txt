@@ -1,37 +1,36 @@
 <caret_1>:
   KDocName(121,126): 'super'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val super: kotlin.Int
       ]
 
 <caret_2>:
   KDocName(136,143): '`super`'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val super: kotlin.Int
       ]
 
 <caret_3>:
   KDocName(153,157): 'this'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val this: kotlin.String
       ]
 
 <caret_4>:
   KDocName(167,173): '`this`'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val this: kotlin.String
       ]
 
 <caret_5>:
   KDocName(230,234): 'this'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         KaReceiverParameterSymbol:
-          anchorPsi: KtTypeReference
           annotations: []
           callableId: null
           contextParameters: []
@@ -48,23 +47,19 @@
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaNamedFunctionSymbol(/Impl.withReceiver)
-          psi: KtTypeReference
-          realPsi: KtTypeReference
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
             typeArguments: []
             type: kotlin/Long
-          typeParameters: []
           visibility: PUBLIC
       ]
 
 <caret_6>:
   KDocName(244,250): '`this`'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         KaReceiverParameterSymbol:
-          anchorPsi: KtTypeReference
           annotations: []
           callableId: null
           contextParameters: []
@@ -81,13 +76,10 @@
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaNamedFunctionSymbol(/Impl.withReceiver)
-          psi: KtTypeReference
-          realPsi: KtTypeReference
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
             typeArguments: []
             type: kotlin/Long
-          typeParameters: []
           visibility: PUBLIC
       ]

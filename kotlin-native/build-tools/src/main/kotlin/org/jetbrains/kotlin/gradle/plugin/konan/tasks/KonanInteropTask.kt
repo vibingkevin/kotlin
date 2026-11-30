@@ -22,8 +22,6 @@ import org.gradle.workers.WorkParameters
 import org.gradle.workers.WorkerExecutor
 import org.jetbrains.kotlin.PlatformInfo
 import org.jetbrains.kotlin.gradle.plugin.konan.*
-import org.jetbrains.kotlin.isAppleTargetName
-import org.jetbrains.kotlin.isWholeXcodeProvisioningEnabled
 import org.jetbrains.kotlin.konan.target.AbstractToolConfig
 import org.jetbrains.kotlin.nativeDistribution.asNativeDistribution
 import javax.inject.Inject
@@ -37,17 +35,12 @@ private abstract class KonanInteropInProcessAction @Inject constructor() : WorkA
         val isolatedClassLoadersService: Property<KonanCliRunnerIsolatedClassLoadersService>
         val compilerDistributionRoot: DirectoryProperty
         val target: Property<String>
-        val useProvisionedXcode: Property<Boolean>
         val args: ListProperty<String>
     }
 
     override fun execute() {
         val dist = parameters.compilerDistributionRoot.asNativeDistribution().get()
-        object : AbstractToolConfig(
-                dist.root.asFile.absolutePath,
-                parameters.target.get(),
-                if (parameters.useProvisionedXcode.get()) mapOf("useProvisionedXcode" to "true") else emptyMap()
-        ) {
+        object : AbstractToolConfig(dist.root.asFile.absolutePath, parameters.target.get(), emptyMap()) {
             override fun loadLibclang() {
                 // Load libclang into the system class loader. This is needed to allow developers to make changes
                 // in the tooling infrastructure without having to stop the daemon (otherwise libclang might end up
@@ -118,12 +111,6 @@ open class KonanInteropTask @Inject constructor(
     @get:Input
     val extraOpts: ListProperty<String> = objectFactory.listProperty(String::class.java)
 
-    @get:Input
-    val useProvisionedXcode: Property<Boolean> = objectFactory.property(Boolean::class.java)
-            .convention(project.isWholeXcodeProvisioningEnabled()
-                    .let { wholeXcodeProvisioningEnabled -> target.map { wholeXcodeProvisioningEnabled && isAppleTargetName(it) } }
-            )
-
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
     val defFile: RegularFileProperty = objectFactory.fileProperty()
@@ -178,14 +165,6 @@ open class KonanInteropTask @Inject constructor(
 
             addAll(extraOpts.get())
 
-            if (useProvisionedXcode.get()) {
-                add("-Xoverride-konan-properties")
-                add("useProvisionedXcode=true")
-
-                add("-Xkotlinc-option")
-                add("-Xoverride-konan-properties=useProvisionedXcode=true")
-            }
-
             add("-Xproject-dir")
             add(layout.projectDirectory.asFile.absolutePath)
         }
@@ -196,7 +175,6 @@ open class KonanInteropTask @Inject constructor(
                 this.isolatedClassLoadersService.set(this@KonanInteropTask.isolatedClassLoadersService)
                 this.compilerDistributionRoot.set(this@KonanInteropTask.compilerDistributionRoot)
                 this.target.set(this@KonanInteropTask.target)
-                this.useProvisionedXcode.set(this@KonanInteropTask.useProvisionedXcode)
                 this.args.addAll(args)
             }
         } else {

@@ -6,6 +6,7 @@
 package org.jetbrains.kotlin.fir.resolve.transformers.contracts
 
 import org.jetbrains.kotlin.KtFakeSourceElementKind
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.contracts.FirLegacyRawContractDescription
 import org.jetbrains.kotlin.fir.contracts.FirRawContractDescription
@@ -86,7 +87,7 @@ abstract class FirAbstractContractResolveTransformerDispatcher(
             if (!namedFunction.hasContractToResolve) return namedFunction
 
             return context.withNamedFunction(namedFunction, session) {
-                context.forFunctionBody(namedFunction) {
+                context.forFunctionBody(namedFunction, components) {
                     transformContractDescriptionOwner(namedFunction)
                 }
             }
@@ -95,7 +96,7 @@ abstract class FirAbstractContractResolveTransformerDispatcher(
         override fun transformAnonymousFunction(anonymousFunction: FirAnonymousFunction, data: ResolutionMode): FirAnonymousFunction {
             if (!anonymousFunction.hasContractToResolve) return anonymousFunction
 
-            return context.forFunctionBody(anonymousFunction) {
+            return context.forFunctionBody(anonymousFunction, components) {
                 transformContractDescriptionOwner(anonymousFunction)
             }
         }
@@ -134,7 +135,7 @@ abstract class FirAbstractContractResolveTransformerDispatcher(
             if (!propertyAccessor.hasContractToResolve) {
                 return propertyAccessor
             }
-            return context.withPropertyAccessor(owner, propertyAccessor, forContracts = true) {
+            return context.withPropertyAccessor(owner, propertyAccessor, components, forContracts = true) {
                 transformContractDescriptionOwner(propertyAccessor)
             }
         }
@@ -292,7 +293,7 @@ abstract class FirAbstractContractResolveTransformerDispatcher(
         }
 
         override fun withFile(file: FirFile, action: () -> FirFile): FirFile {
-            return context.withFile(file) {
+            return context.withFile(file, components) {
                 action()
             }
         }
@@ -305,13 +306,13 @@ abstract class FirAbstractContractResolveTransformerDispatcher(
         }
 
         override fun forRegularClassBody(regularClass: FirRegularClass, action: () -> FirRegularClass): FirRegularClass {
-            return context.forRegularClassBody(regularClass) {
+            return context.forRegularClassBody(regularClass, components) {
                 action()
             }
         }
 
         override fun withScript(script: FirScript, action: () -> FirScript): FirScript {
-            return context.withScript(script) {
+            return context.withScript(script, components) {
                 action()
             }
         }
@@ -330,7 +331,7 @@ abstract class FirAbstractContractResolveTransformerDispatcher(
             anonymousObject: FirAnonymousObject,
             data: ResolutionMode
         ): FirAnonymousObject {
-            context.withAnonymousObject(anonymousObject) {
+            context.withAnonymousObject(anonymousObject, components) {
                 transformDeclarationContent(anonymousObject, data)
             }
             return anonymousObject

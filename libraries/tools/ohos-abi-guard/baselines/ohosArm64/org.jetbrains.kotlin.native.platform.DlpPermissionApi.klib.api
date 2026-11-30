@@ -1,0 +1,39 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.DlpPermissionApi>
+final const val platform.DataProtectionKit.DlpPermissionApi/CONTENT_EDIT // platform.DataProtectionKit.DlpPermissionApi/CONTENT_EDIT|{}CONTENT_EDIT[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-CONTENT_EDIT>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/CONTENT_EDIT.<get-CONTENT_EDIT>|<get-CONTENT_EDIT>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/ERR_OH_API_NOT_FOR_SANDBOX // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_API_NOT_FOR_SANDBOX|{}ERR_OH_API_NOT_FOR_SANDBOX[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-ERR_OH_API_NOT_FOR_SANDBOX>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_API_NOT_FOR_SANDBOX.<get-ERR_OH_API_NOT_FOR_SANDBOX>|<get-ERR_OH_API_NOT_FOR_SANDBOX>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/ERR_OH_API_ONLY_FOR_SANDBOX // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_API_ONLY_FOR_SANDBOX|{}ERR_OH_API_ONLY_FOR_SANDBOX[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-ERR_OH_API_ONLY_FOR_SANDBOX>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_API_ONLY_FOR_SANDBOX.<get-ERR_OH_API_ONLY_FOR_SANDBOX>|<get-ERR_OH_API_ONLY_FOR_SANDBOX>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/ERR_OH_APPLICATION_NOT_AUTHORIZED // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_APPLICATION_NOT_AUTHORIZED|{}ERR_OH_APPLICATION_NOT_AUTHORIZED[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-ERR_OH_APPLICATION_NOT_AUTHORIZED>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_APPLICATION_NOT_AUTHORIZED.<get-ERR_OH_APPLICATION_NOT_AUTHORIZED>|<get-ERR_OH_APPLICATION_NOT_AUTHORIZED>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/ERR_OH_INVALID_PARAMETER // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_INVALID_PARAMETER|{}ERR_OH_INVALID_PARAMETER[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-ERR_OH_INVALID_PARAMETER>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_INVALID_PARAMETER.<get-ERR_OH_INVALID_PARAMETER>|<get-ERR_OH_INVALID_PARAMETER>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/ERR_OH_OUT_OF_MEMORY // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_OUT_OF_MEMORY|{}ERR_OH_OUT_OF_MEMORY[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-ERR_OH_OUT_OF_MEMORY>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_OUT_OF_MEMORY.<get-ERR_OH_OUT_OF_MEMORY>|<get-ERR_OH_OUT_OF_MEMORY>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/ERR_OH_SUCCESS // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_SUCCESS|{}ERR_OH_SUCCESS[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-ERR_OH_SUCCESS>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_SUCCESS.<get-ERR_OH_SUCCESS>|<get-ERR_OH_SUCCESS>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/ERR_OH_SYSTEM_SERVICE_EXCEPTION // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_SYSTEM_SERVICE_EXCEPTION|{}ERR_OH_SYSTEM_SERVICE_EXCEPTION[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-ERR_OH_SYSTEM_SERVICE_EXCEPTION>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/ERR_OH_SYSTEM_SERVICE_EXCEPTION.<get-ERR_OH_SYSTEM_SERVICE_EXCEPTION>|<get-ERR_OH_SYSTEM_SERVICE_EXCEPTION>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/FULL_CONTROL // platform.DataProtectionKit.DlpPermissionApi/FULL_CONTROL|{}FULL_CONTROL[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-FULL_CONTROL>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/FULL_CONTROL.<get-FULL_CONTROL>|<get-FULL_CONTROL>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/NO_PERMISSION // platform.DataProtectionKit.DlpPermissionApi/NO_PERMISSION|{}NO_PERMISSION[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-NO_PERMISSION>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/NO_PERMISSION.<get-NO_PERMISSION>|<get-NO_PERMISSION>(){}[100]
+final const val platform.DataProtectionKit.DlpPermissionApi/READ_ONLY // platform.DataProtectionKit.DlpPermissionApi/READ_ONLY|{}READ_ONLY[100]
+    final fun platform.DataProtectionKit.DlpPermissionApi/<get-READ_ONLY>(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/READ_ONLY.<get-READ_ONLY>|<get-READ_ONLY>(){}[100]
+
+final fun platform.DataProtectionKit.DlpPermissionApi/OH_DLP_CleanSandboxAppConfig(): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/OH_DLP_CleanSandboxAppConfig|OH_DLP_CleanSandboxAppConfig(){}[100]
+final fun platform.DataProtectionKit.DlpPermissionApi/OH_DLP_GetDlpPermissionInfo(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/OH_DLP_GetDlpPermissionInfo|OH_DLP_GetDlpPermissionInfo(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.DataProtectionKit.DlpPermissionApi/OH_DLP_GetOriginalFileName(kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/OH_DLP_GetOriginalFileName|OH_DLP_GetOriginalFileName(kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100]
+final fun platform.DataProtectionKit.DlpPermissionApi/OH_DLP_GetOriginalFileName(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/OH_DLP_GetOriginalFileName|OH_DLP_GetOriginalFileName(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100]
+final fun platform.DataProtectionKit.DlpPermissionApi/OH_DLP_GetSandboxAppConfig(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/OH_DLP_GetSandboxAppConfig|OH_DLP_GetSandboxAppConfig(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100]
+final fun platform.DataProtectionKit.DlpPermissionApi/OH_DLP_IsInSandbox(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/OH_DLP_IsInSandbox|OH_DLP_IsInSandbox(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.DataProtectionKit.DlpPermissionApi/OH_DLP_SetSandboxAppConfig(kotlin/String?): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/OH_DLP_SetSandboxAppConfig|OH_DLP_SetSandboxAppConfig(kotlin.String?){}[100]
+final fun platform.DataProtectionKit.DlpPermissionApi/OH_DLP_SetSandboxAppConfig(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/UInt // platform.DataProtectionKit.DlpPermissionApi/OH_DLP_SetSandboxAppConfig|OH_DLP_SetSandboxAppConfig(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]

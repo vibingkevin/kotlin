@@ -2,6 +2,7 @@ description = "Kotlin Library (KLIB) metadata manipulation library"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
@@ -18,10 +19,10 @@ sourceSets {
 
 optInToK1Deprecation()
 
-val embedded = configurations.embedded.get()
+val embedded by configurations
 embedded.isTransitive = false
-configurations.compileOnly.get().extendsFrom(embedded)
-configurations.testApi.get().extendsFrom(embedded)
+configurations.getByName("compileOnly").extendsFrom(embedded)
+configurations.getByName("testApi").extendsFrom(embedded)
 
 dependencies {
     api(kotlinStdlib())
@@ -36,16 +37,21 @@ dependencies {
     embedded(project(":kotlin-util-klib"))
     embedded(project(":kotlin-util-io"))
     embedded(protobufLite())
-    testImplementation(kotlinTest("junit5"))
+    testImplementation(kotlinTest("junit"))
+    testImplementation(libs.junit4)
 }
 
 if (deployVersion != null) {
     publish()
 }
 
-tasks.test {
-    useJUnitPlatform()
+// Compiler distribution consumers already supply the original compiler classes.
+// Keep a thin variant so they do not embed a second, partially relocated compiler.
+val unshaded by task<Jar> {
+    archiveClassifier.set("unshaded")
+    from(mainSourceSet.output)
 }
+project.addArtifact("unshaded", unshaded, unshaded)
 
 runtimeJarWithRelocation {
     from(mainSourceSet.output)

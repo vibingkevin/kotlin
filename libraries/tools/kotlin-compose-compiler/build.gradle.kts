@@ -1,9 +1,8 @@
 import gradle.GradlePluginVariant
-import gradle.addKgpGradleApiDependency
-import gradle.removeGradleApiDependencyFromTestConfiguration
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("gradle-plugin-common-configuration")
     `jvm-test-suite`
@@ -49,31 +48,26 @@ pluginApiReference {
 
 testing {
     suites {
-        val test = getByName<JvmTestSuite>("test") {
+        val coreDepsVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation.get()
+        val test by getting(JvmTestSuite::class) {
             useJUnitJupiter(libs.versions.junit5)
             dependencies {
-                implementation("org.jetbrains.kotlin:kotlin-stdlib")
-                implementation("org.jetbrains.kotlin:kotlin-test")
-
-                compileOnly.addKgpGradleApiDependency()
-
-                runtimeOnly(gradleApi())
+                implementation("org.jetbrains.kotlin:kotlin-stdlib:${coreDepsVersion}")
+                implementation("org.jetbrains.kotlin:kotlin-test:${coreDepsVersion}")
             }
         }
 
         register<JvmTestSuite>("functionalTest") {
             dependencies {
                 implementation(project())
+                implementation(gradleKotlinDsl())
                 implementation(project(":compiler:cli-base")) { isTransitive = false }
                 implementation(platform(libs.junit.bom))
                 implementation(libs.junit.jupiter.api)
-                implementation("org.jetbrains.kotlin:kotlin-stdlib")
-                implementation("org.jetbrains.kotlin:kotlin-test")
-
-                compileOnly.addKgpGradleApiDependency()
+                implementation("org.jetbrains.kotlin:kotlin-stdlib:$coreDepsVersion")
+                implementation("org.jetbrains.kotlin:kotlin-test:$coreDepsVersion")
 
                 runtimeOnly(libs.junit.jupiter.engine)
-                runtimeOnly(gradleApi())
             }
 
             targets {
@@ -114,5 +108,3 @@ configurations.all {
         }
     }
 }
-
-removeGradleApiDependencyFromTestConfiguration()

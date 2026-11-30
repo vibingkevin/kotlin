@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: test/WithGeneratedCompanion.Companion.foo
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: foo
   origin: PLUGIN
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -43,11 +40,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: test.WithGeneratedCompanion.Companion.foo
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: kotlin/Any.equals
   contextParameters: []
@@ -71,8 +66,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: equals
   origin: LIBRARY
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -81,11 +74,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -103,15 +96,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Any?
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Any
@@ -130,11 +119,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "Library kotlin-stdlib"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: equals
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: kotlin/Any.hashCode
   contextParameters: []
@@ -158,8 +145,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: hashCode
   origin: LIBRARY
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -178,11 +163,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "Library kotlin-stdlib"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: hashCode
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: kotlin/Any.toString
   contextParameters: []
@@ -206,8 +189,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toString
   origin: LIBRARY
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -226,11 +207,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "Library kotlin-stdlib"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toString
   importableFqName: null
 
 KaConstructorSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: null
   containingClassId: test/WithGeneratedCompanion.Companion
@@ -246,8 +225,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: PLUGIN
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -260,5 +237,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: test.WithGeneratedCompanion.Companion
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: test.WithGeneratedCompanion.Companion

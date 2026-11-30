@@ -1,5 +1,5 @@
 KtCallExpression(95,100): 'foo()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Dependency.Nested.foo(): kotlin.Unit
     ]

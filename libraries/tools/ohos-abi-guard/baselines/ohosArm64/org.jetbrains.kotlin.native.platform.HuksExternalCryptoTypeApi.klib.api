@@ -1,0 +1,71 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.HuksExternalCryptoTypeApi>
+final class platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val blob // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.blob|{}blob[100]
+        final fun <get-blob>(): platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.blob.<get-blob>|<get-blob>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var boolParam // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.boolParam|{}boolParam[100]
+        final fun <get-boolParam>(): kotlin/Boolean // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.boolParam.<get-boolParam>|<get-boolParam>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-boolParam>(kotlin/Boolean) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.boolParam.<set-boolParam>|<set-boolParam>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var int32Param // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.int32Param|{}int32Param[100]
+        final fun <get-int32Param>(): kotlin/Int // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.int32Param.<get-int32Param>|<get-int32Param>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-int32Param>(kotlin/Int) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.int32Param.<set-int32Param>|<set-int32Param>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var tag // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.tag|{}tag[100]
+        final fun <get-tag>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.tag.<get-tag>|<get-tag>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-tag>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.tag.<set-tag>|<set-tag>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var uint32Param // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.uint32Param|{}uint32Param[100]
+        final fun <get-uint32Param>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.uint32Param.<get-uint32Param>|<get-uint32Param>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-uint32Param>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.uint32Param.<set-uint32Param>|<set-uint32Param>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var uint64Param // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.uint64Param|{}uint64Param[100]
+        final fun <get-uint64Param>(): kotlin/ULong // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.uint64Param.<get-uint64Param>|<get-uint64Param>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-uint64Param>(kotlin/ULong) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.uint64Param.<set-uint64Param>|<set-uint64Param>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val params // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.params|{}params[100]
+        final fun <get-params>(): kotlinx.cinterop/CPointer<platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParam> // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.params.<get-params>|<get-params>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var paramSetSize // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.paramSetSize|{}paramSetSize[100]
+        final fun <get-paramSetSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.paramSetSize.<get-paramSetSize>|<get-paramSetSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-paramSetSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.paramSetSize.<set-paramSetSize>|<set-paramSetSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var paramsCnt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.paramsCnt|{}paramsCnt[100]
+        final fun <get-paramsCnt>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.paramsCnt.<get-paramsCnt>|<get-paramsCnt>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-paramsCnt>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.paramsCnt.<set-paramsCnt>|<set-paramsCnt>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_Huks_ExternalCryptoParamSet.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXTERNAL_CRYPTO_MAX_PROVIDER_NAME_LEN // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXTERNAL_CRYPTO_MAX_PROVIDER_NAME_LEN|{}OH_HUKS_EXTERNAL_CRYPTO_MAX_PROVIDER_NAME_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXTERNAL_CRYPTO_MAX_PROVIDER_NAME_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXTERNAL_CRYPTO_MAX_PROVIDER_NAME_LEN.<get-OH_HUKS_EXTERNAL_CRYPTO_MAX_PROVIDER_NAME_LEN>|<get-OH_HUKS_EXTERNAL_CRYPTO_MAX_PROVIDER_NAME_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXTERNAL_CRYPTO_MAX_RESOURCE_ID_LEN // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXTERNAL_CRYPTO_MAX_RESOURCE_ID_LEN|{}OH_HUKS_EXTERNAL_CRYPTO_MAX_RESOURCE_ID_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXTERNAL_CRYPTO_MAX_RESOURCE_ID_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXTERNAL_CRYPTO_MAX_RESOURCE_ID_LEN.<get-OH_HUKS_EXTERNAL_CRYPTO_MAX_RESOURCE_ID_LEN>|<get-OH_HUKS_EXTERNAL_CRYPTO_MAX_RESOURCE_ID_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED|{}OH_HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED.<get-OH_HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED>|<get-OH_HUKS_EXT_CRYPTO_PIN_AUTH_SUCCEEDED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_LOCKED // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_LOCKED|{}OH_HUKS_EXT_CRYPTO_PIN_LOCKED[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_PIN_LOCKED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_LOCKED.<get-OH_HUKS_EXT_CRYPTO_PIN_LOCKED>|<get-OH_HUKS_EXT_CRYPTO_PIN_LOCKED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_NO_AUTH // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_NO_AUTH|{}OH_HUKS_EXT_CRYPTO_PIN_NO_AUTH[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_PIN_NO_AUTH>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_PIN_NO_AUTH.<get-OH_HUKS_EXT_CRYPTO_PIN_NO_AUTH>|<get-OH_HUKS_EXT_CRYPTO_PIN_NO_AUTH>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_ABILITY_NAME // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_ABILITY_NAME|{}OH_HUKS_EXT_CRYPTO_TAG_ABILITY_NAME[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_TAG_ABILITY_NAME>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_ABILITY_NAME.<get-OH_HUKS_EXT_CRYPTO_TAG_ABILITY_NAME>|<get-OH_HUKS_EXT_CRYPTO_TAG_ABILITY_NAME>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA|{}OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA.<get-OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA>|<get-OH_HUKS_EXT_CRYPTO_TAG_EXTRA_DATA>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_PURPOSE // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_PURPOSE|{}OH_HUKS_EXT_CRYPTO_TAG_PURPOSE[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_TAG_PURPOSE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_PURPOSE.<get-OH_HUKS_EXT_CRYPTO_TAG_PURPOSE>|<get-OH_HUKS_EXT_CRYPTO_TAG_PURPOSE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_TIMEOUT // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_TIMEOUT|{}OH_HUKS_EXT_CRYPTO_TAG_TIMEOUT[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_TAG_TIMEOUT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_TIMEOUT.<get-OH_HUKS_EXT_CRYPTO_TAG_TIMEOUT>|<get-OH_HUKS_EXT_CRYPTO_TAG_TIMEOUT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_UID // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_UID|{}OH_HUKS_EXT_CRYPTO_TAG_UID[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_TAG_UID>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_UID.<get-OH_HUKS_EXT_CRYPTO_TAG_UID>|<get-OH_HUKS_EXT_CRYPTO_TAG_UID>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_UKEY_PIN // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_UKEY_PIN|{}OH_HUKS_EXT_CRYPTO_TAG_UKEY_PIN[100]
+    final fun platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/<get-OH_HUKS_EXT_CRYPTO_TAG_UKEY_PIN>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksExternalCryptoTypeApi/OH_HUKS_EXT_CRYPTO_TAG_UKEY_PIN.<get-OH_HUKS_EXT_CRYPTO_TAG_UKEY_PIN>|<get-OH_HUKS_EXT_CRYPTO_TAG_UKEY_PIN>(){}[100]

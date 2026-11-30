@@ -10,11 +10,8 @@ description = "Binary Compatibility Validator compat - track ABI changes"
 
 kotlin {
     @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
-    compilerVersion = embeddedKotlinVersion
-    coreLibrariesVersion = embeddedKotlinVersion
+    compilerVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation
     jvmToolchain(17)
-
-    compilerOptions.allWarningsAsErrors = true
 }
 
 dependencies {
@@ -23,7 +20,7 @@ dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:${project.bootstrapKotlinVersion}")
 }
 
-val generateBcvProperties = tasks.register("generateBcvProperties") {
+val generateBcvProperties by tasks.registering {
     val generatedSrcDir = layout.buildDirectory.dir("src/generated/kotlin")
     outputs.dir(generatedSrcDir).withPropertyName("generatedSrcDir")
     outputs.cacheIf { true }
@@ -66,15 +63,12 @@ tasks.withType<AbstractArchiveTask>().configureEach {
     isReproducibleFileOrder = true
 }
 
-listOf(
-    org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main",
-    "compilePluginsBlocksPluginClasspathElements",
-).forEach { confName ->
-    project.configurations.named(confName) {
-        resolutionStrategy {
-            eachDependency {
-                if (this.requested.group == "org.jetbrains.kotlin") useVersion(embeddedKotlinVersion)
-            }
+project.configurations.named(org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main") {
+    resolutionStrategy {
+        eachDependency {
+            if (this.requested.group == "org.jetbrains.kotlin") useVersion(libs.versions.kotlin.`for`.gradle.plugins.compilation.get())
         }
     }
 }
+
+kotlin.compilerOptions.moduleName.value(project.name)

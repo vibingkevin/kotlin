@@ -110,22 +110,12 @@ class SwiftPMImportIdeModelTests : KGPBaseTest() {
                 "prepareKotlinIdeaImport",
                 executingProject = this,
                 // CC is also disabled during import
-                deriveBuildOptions = {
-                    buildOptions.copy(
-                        configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED,
-                        isolatedProjects = BuildOptions.IsolatedProjectsMode.DISABLED,
-                    )
-                },
+                configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED
             )
             val consumerWithoutDependencyHasSwiftPMDependencies = consumerWithoutDependencyHasSwiftPMDependenciesProvider.buildAndReturn(
                 "prepareKotlinIdeaImport",
                 executingProject = this,
-                deriveBuildOptions = {
-                    buildOptions.copy(
-                        configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED,
-                        isolatedProjects = BuildOptions.IsolatedProjectsMode.DISABLED,
-                    )
-                },
+                configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED
             )
 
             assertEquals(true, consumerWithDependencyHasSwiftPMDependencies)

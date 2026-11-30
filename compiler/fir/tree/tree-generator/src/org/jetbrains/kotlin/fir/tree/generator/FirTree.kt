@@ -267,7 +267,7 @@ object FirTree : AbstractFirTreeBuilder() {
 
         parent(jump.withArgs("E" to function))
 
-        +field("result", expression, withReplace = true, withTransform = true)
+        +field("result", expression, withTransform = true)
     }
 
     val label: Element by element(Other) {
@@ -368,17 +368,6 @@ object FirTree : AbstractFirTreeBuilder() {
         """.trimIndent()
     }
 
-    val numericClassConversion: Element by element(Expression) {
-        parent(expression)
-
-        +field("originalExpression", expression)
-
-        kDoc = """
-            Represents a point of implicit conversion between an object of a builtin numeric type and an expect numeric class annotated with
-            `@NumericClass` annotation.
-        """.trimIndent()
-    }
-
     val functionCall: Element by element(Expression) {
         parent(qualifiedAccessExpression)
         parent(call)
@@ -404,12 +393,9 @@ object FirTree : AbstractFirTreeBuilder() {
                 |  
                 |### After body resolution phase / deserialized
                 |
-                |Represents array literals in _evaluated_ annotation argument mappings or _evaluated_ default initializers of annotation
-                |parameters. Both original collection literals and explicit `arrayOf` (`intArrayOf`, `doubleArrayOf`, etc.) calls are
-                |represented as [${collectionLiteral.render()}] nodes in these cases.
-                |
-                |When [org.jetbrains.kotlin.util.ArrayLiteralResolution] is used, also represents array literals in
-                |annotation arguments and default initializers of annotation parameters.
+                |Represents array literals in annotation arguments or default parameter values.
+                |Both original collection literals and explicit `arrayOf` (`intArrayOf`, `doubleArrayOf`, etc.) calls in annotations are
+                |represented as [${collectionLiteral.render()}] nodes.
                 |
                 |The structure of its [argumentList] is the same as for [${varargArgumentsExpression.render()}] - both regular expressions
                 |and [${spreadArgumentExpression.render()}]s are possible (consider `intArrayOf(0, *[1, 2, 3], 4)`).
@@ -536,7 +522,6 @@ object FirTree : AbstractFirTreeBuilder() {
             withReplace = true
         }
         +annotations
-        +field("staticControlFlowGraphReference", controlFlowGraphReference, withReplace = true, nullable = true)
     }
 
     val regularClass: Element by element(Declaration) {
@@ -947,9 +932,6 @@ object FirTree : AbstractFirTreeBuilder() {
 
     val enumEntry: Element by element(Declaration) {
         parent(variable)
-        parent(controlFlowGraphOwner)
-
-        customParentInVisitor = variable
 
         +declaredSymbol(enumEntrySymbolType)
     }
@@ -1118,7 +1100,6 @@ object FirTree : AbstractFirTreeBuilder() {
         """.trimIndent()
         parent(expression)
 
-        +field("source", sourceElementType, nullable = true, withReplace = true)
         +field("useSiteTarget", annotationUseSiteTargetType, nullable = true, withReplace = true)
         +field("annotationTypeRef", typeRef, withReplace = true, withTransform = true)
         +field("argumentMapping", annotationArgumentMapping, withReplace = true)
@@ -1471,7 +1452,7 @@ object FirTree : AbstractFirTreeBuilder() {
         parent(statement)
 
         +field("lValue", expression, withReplace = true, withTransform = true)
-        +field("rValue", expression, withReplace = true, withTransform = true)
+        +field("rValue", expression, withTransform = true)
     }
 
     val whenSubjectExpression: Element by element(Expression) {

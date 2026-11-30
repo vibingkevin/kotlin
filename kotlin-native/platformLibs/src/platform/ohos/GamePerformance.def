@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.GameServiceKit.GamePerformance
+headers = GameServiceKit/game_performance.h
+headerFilter = GameServiceKit/game_performance.h
+linkerOpts = -lgame_performance.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

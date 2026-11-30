@@ -1,5 +1,5 @@
 KDocName(44,76): 'LazyThreadSafetyMode.PUBLICATION'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/LazyThreadSafetyMode.PUBLICATION
     ]

@@ -7,6 +7,7 @@
 #include <cstring>
 
 #include "Utils.hpp"
+#include "DisallowSafepointScope.h"
 #include "Memory.h"
 #include "Types.h"
 #include "ExternalRCRef.hpp"
@@ -16,7 +17,8 @@ using namespace kotlin;
 
 extern "C" {
 
-void Kotlin_internal_executeAndRelease(mm::RawExternalRCRef* action);
+HAS_SAFEPOINT
+EXPORT_FOR_CPP_RUNTIME_DECL void Kotlin_internal_executeAndRelease(mm::RawExternalRCRef* action);
 
 void Kotlin_native_concurrent_startThreadImpl(mm::RawExternalRCRef* routine) {
     kotlin::ThreadStateGuard guard(ThreadState::kNative);

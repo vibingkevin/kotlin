@@ -8,27 +8,27 @@ plugins {
 
 kotlin {
     @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
-    compilerVersion = embeddedKotlinVersion
-    coreLibrariesVersion = embeddedKotlinVersion
+    compilerVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation
     jvmToolchain(17)
-    compilerOptions.allWarningsAsErrors = true
+
+    compilerOptions {
+        allWarningsAsErrors.set(true)
+    }
 }
 
 dependencies {
     implementation(project(":buildsrc-compat"))
     implementation(kotlinBuildHelpers())
+    compileOnly(kotlin("stdlib", embeddedKotlinVersion))
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:${project.bootstrapKotlinVersion}")
 }
 
-listOf(
-    org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main",
-    "compilePluginsBlocksPluginClasspathElements",
-).forEach { confName ->
-    project.configurations.named(confName) {
-        resolutionStrategy {
-            eachDependency {
-                if (this.requested.group == "org.jetbrains.kotlin") useVersion(embeddedKotlinVersion)
-            }
+project.configurations.named(org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main") {
+    resolutionStrategy {
+        eachDependency {
+            if (this.requested.group == "org.jetbrains.kotlin") useVersion(libs.versions.kotlin.`for`.gradle.plugins.compilation.get())
         }
     }
 }
+
+kotlin.compilerOptions.moduleName.value(project.name)

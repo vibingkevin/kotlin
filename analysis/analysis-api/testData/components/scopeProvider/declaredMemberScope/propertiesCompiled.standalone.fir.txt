@@ -1,8 +1,6 @@
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -20,14 +18,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.fromConstructor)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -42,7 +37,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -59,14 +53,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -77,7 +68,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getFromConstructor
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -90,6 +80,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -98,16 +89,12 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: fromConstructor
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/String
   setter: KaPropertySetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -125,11 +112,11 @@ KaKotlinPropertySymbol:
     modality: FINAL
     origin: LIBRARY
     parameter: KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -147,36 +134,29 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
       getContainingModule: KaLibraryModule "Library lib"
       deprecation: null
       importableFqName: null
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: null
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -194,15 +174,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: LIBRARY
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/String
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: null
         getContainingJvmClassName: null
@@ -219,7 +195,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: setFromConstructor
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -231,14 +206,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getFromConstructor
+  javaSetterName: setFromConstructor
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -256,14 +231,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.defaultProperty)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -278,7 +250,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -295,14 +266,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -313,7 +281,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getDefaultProperty
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -326,6 +293,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -334,9 +302,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: defaultProperty
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -353,14 +318,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getDefaultProperty
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -378,14 +343,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.defaultVariable)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -400,7 +362,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -417,14 +378,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -435,7 +393,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getDefaultVariable
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -448,6 +405,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -456,16 +414,12 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: defaultVariable
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/String
   setter: KaPropertySetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -483,11 +437,11 @@ KaKotlinPropertySymbol:
     modality: FINAL
     origin: LIBRARY
     parameter: KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -505,36 +459,29 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
       getContainingModule: KaLibraryModule "Library lib"
       deprecation: null
       importableFqName: null
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: null
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -552,15 +499,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: LIBRARY
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/String
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: null
         getContainingJvmClassName: null
@@ -577,7 +520,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: setDefaultVariable
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -589,14 +531,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getDefaultVariable
+  javaSetterName: setDefaultVariable
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -614,14 +556,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.customAccessorAndBackingField)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -636,7 +575,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -653,14 +591,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -671,7 +606,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getCustomAccessorAndBackingField
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -684,6 +618,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -692,16 +627,12 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: customAccessorAndBackingField
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/String
   setter: KaPropertySetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -719,11 +650,11 @@ KaKotlinPropertySymbol:
     modality: FINAL
     origin: LIBRARY
     parameter: KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -741,36 +672,29 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
       getContainingModule: KaLibraryModule "Library lib"
       deprecation: null
       importableFqName: null
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: null
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -788,15 +712,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: LIBRARY
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/String
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: null
         getContainingJvmClassName: null
@@ -813,7 +733,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: setCustomAccessorAndBackingField
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -825,14 +744,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getCustomAccessorAndBackingField
+  javaSetterName: setCustomAccessorAndBackingField
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -850,14 +769,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.customGetter)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -872,7 +788,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -889,14 +804,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -907,7 +819,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getCustomGetter
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -920,6 +831,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -928,9 +840,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: customGetter
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -947,14 +856,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getCustomGetter
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -972,14 +881,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.customSetter)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -994,7 +900,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1011,14 +916,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -1029,7 +931,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getCustomSetter
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -1042,6 +943,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -1050,16 +952,12 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: customSetter
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
   setter: KaPropertySetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1077,11 +975,11 @@ KaKotlinPropertySymbol:
     modality: FINAL
     origin: LIBRARY
     parameter: KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1099,36 +997,29 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
       getContainingModule: KaLibraryModule "Library lib"
       deprecation: null
       importableFqName: null
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: null
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -1146,15 +1037,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: LIBRARY
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/Int
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: null
         getContainingJvmClassName: null
@@ -1171,7 +1058,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: setCustomSetter
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -1183,14 +1069,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getCustomSetter
+  javaSetterName: setCustomSetter
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1208,14 +1094,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.customGetterDelegation)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -1230,7 +1113,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1247,14 +1129,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -1265,7 +1144,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getCustomGetterDelegation
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -1278,6 +1156,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -1286,9 +1165,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: customGetterDelegation
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1305,14 +1181,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getCustomGetterDelegation
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1330,14 +1206,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.customGetterDelegationWithBackingField)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -1352,7 +1225,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1369,14 +1241,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -1387,7 +1256,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getCustomGetterDelegationWithBackingField
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -1400,6 +1268,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -1408,9 +1277,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: customGetterDelegationWithBackingField
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1427,14 +1293,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getCustomGetterDelegationWithBackingField
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1452,14 +1318,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.defaultGetterWithAnnotation)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -1474,7 +1337,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: [
       one/Anno()
         psi: null
@@ -1494,14 +1356,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -1512,7 +1371,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getDefaultGetterWithAnnotation
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -1525,6 +1383,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -1533,9 +1392,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: defaultGetterWithAnnotation
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1552,14 +1408,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getDefaultGetterWithAnnotation
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1577,14 +1433,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.defaultSetterWithAnotherVisibility)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -1599,7 +1452,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1616,14 +1468,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -1634,7 +1483,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getDefaultSetterWithAnotherVisibility
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -1647,6 +1495,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -1655,16 +1504,12 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: defaultSetterWithAnotherVisibility
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/String
   setter: KaPropertySetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1682,11 +1527,11 @@ KaKotlinPropertySymbol:
     modality: FINAL
     origin: LIBRARY
     parameter: KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1704,36 +1549,29 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
       getContainingModule: KaLibraryModule "Library lib"
       deprecation: null
       importableFqName: null
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: null
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -1751,15 +1589,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: LIBRARY
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/String
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: null
         getContainingJvmClassName: null
@@ -1776,7 +1610,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: setDefaultSetterWithAnotherVisibility
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -1788,14 +1621,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getDefaultSetterWithAnotherVisibility
+  javaSetterName: setDefaultSetterWithAnotherVisibility
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1813,14 +1646,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.extensionProperty)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -1835,7 +1665,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1852,10 +1681,7 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: KaReceiverParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
@@ -1872,14 +1698,11 @@ KaKotlinPropertySymbol:
       name: <receiver>
       origin: LIBRARY
       owningCallableSymbol: KaKotlinPropertySymbol(one/Foo.extensionProperty)
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: one.Foo
@@ -1890,7 +1713,6 @@ KaKotlinPropertySymbol:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -1901,7 +1723,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getExtensionProperty
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -1914,6 +1735,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: true
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -1922,11 +1744,7 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: extensionProperty
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: KaReceiverParameterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1943,14 +1761,11 @@ KaKotlinPropertySymbol:
     name: <receiver>
     origin: LIBRARY
     owningCallableSymbol: KaKotlinPropertySymbol(one/Foo.extensionProperty)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: null
     getContainingJvmClassName: one.Foo
@@ -1972,14 +1787,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getExtensionProperty
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -1997,14 +1812,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.postponed)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -2019,7 +1831,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -2036,14 +1847,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -2054,7 +1862,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getPostponed
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -2067,6 +1874,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -2075,9 +1883,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: postponed
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2094,14 +1899,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getPostponed
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -2119,14 +1924,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.lateinitVariable)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -2141,7 +1943,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -2158,14 +1959,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -2176,7 +1974,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getLateinitVariable
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -2189,6 +1986,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: true
   isOverride: false
   isStatic: false
@@ -2197,16 +1995,12 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: lateinitVariable
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/String
   setter: KaPropertySetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -2224,11 +2018,11 @@ KaKotlinPropertySymbol:
     modality: FINAL
     origin: LIBRARY
     parameter: KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2246,36 +2040,29 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
       getContainingModule: KaLibraryModule "Library lib"
       deprecation: null
       importableFqName: null
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: null
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -2293,15 +2080,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: LIBRARY
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/String
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: null
         getContainingJvmClassName: null
@@ -2318,7 +2101,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: setLateinitVariable
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -2330,14 +2112,14 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getLateinitVariable
+  javaSetterName: setLateinitVariable
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -2355,14 +2137,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(one/Foo.abstractProperty)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -2377,7 +2156,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -2394,14 +2172,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: ABSTRACT
     origin: LIBRARY
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -2412,7 +2187,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: one.Foo
     getContainingModule: KaLibraryModule "Library lib"
     deprecation: null
-    javaMethodName: getAbstractProperty
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -2425,6 +2199,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -2433,9 +2208,6 @@ KaKotlinPropertySymbol:
   modality: ABSTRACT
   name: abstractProperty
   origin: LIBRARY
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2452,11 +2224,12 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
+  javaGetterName: getAbstractProperty
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaConstructorSymbol:
-  anchorPsi: null
   annotations: []
   callableId: null
   containingClassId: one/Foo
@@ -2472,8 +2245,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2482,11 +2253,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2504,15 +2275,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: fromConstructor
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: one.Foo
@@ -2525,5 +2292,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: one.Foo
   getContainingModule: KaLibraryModule "Library lib"
   deprecation: null
-  javaMethodName: null
   importableFqName: one.Foo

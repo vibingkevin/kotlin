@@ -81,7 +81,7 @@ object FirFiniteBoundRestrictionChecker : FirRegularClassChecker(MppCheckerKind.
                     if (type.typeArguments[i].kind != ProjectionKind.INVARIANT) {
                         val parameter = parameters[i].toConeType()
                         edges.getOrPut(coneType) { mutableSetOf() }.add(parameter)
-                        val _ = edges.getOrPut(parameter) { mutableSetOf() }
+                        edges.getOrPut(parameter) { mutableSetOf() }
                     }
                 }
             }

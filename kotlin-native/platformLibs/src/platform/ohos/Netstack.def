@@ -1,0 +1,7 @@
+package = platform.NetworkKit.Netstack
+headers = network/netstack/http_interceptor.h network/netstack/http_interceptor_type.h network/netstack/net_http.h network/netstack/net_http_type.h network/netstack/net_ssl/net_ssl_c.h network/netstack/net_ssl/net_ssl_c_type.h network/netstack/net_websocket.h network/netstack/net_websocket_type.h
+headerFilter = network/netstack/** network/netstack/net_ssl/**
+linkerOpts = -lhttp_interceptor -lnet_http -lnet_ssl -lnet_websocket
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

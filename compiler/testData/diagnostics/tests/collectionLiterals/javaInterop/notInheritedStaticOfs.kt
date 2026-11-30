@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CollectionLiterals +CompanionBlocksAndExtensions
 
 // FILE: SuperA.java
 

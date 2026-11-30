@@ -11,6 +11,8 @@ import org.jetbrains.kotlin.backend.common.lower.createIrBuilder
 import org.jetbrains.kotlin.backend.common.lower.irBlock
 import org.jetbrains.kotlin.backend.konan.*
 import org.jetbrains.kotlin.backend.konan.ir.isBoxOrUnboxCall
+import org.jetbrains.kotlin.backend.konan.ir.konanLibrary
+import org.jetbrains.kotlin.backend.konan.llvm.isExported
 import org.jetbrains.kotlin.backend.konan.lower.loweredConstructorFunction
 import org.jetbrains.kotlin.backend.konan.util.IntArrayList
 import org.jetbrains.kotlin.backend.konan.lower.getObjectClassInstanceFunction
@@ -34,6 +36,7 @@ import org.jetbrains.kotlin.ir.visitors.IrTransformer
 import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
 import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
 import org.jetbrains.kotlin.name.Name
+import org.jetbrains.kotlin.library.uniqueName
 import java.util.*
 
 internal var IrCall.devirtualizedCallSite: DevirtualizationAnalysis.DevirtualizedCallSite? by irAttribute(copyByDefault = true)
@@ -67,7 +70,7 @@ internal object DevirtualizationAnalysis {
 
     private inline fun takeName(block: () -> String) = if (TAKE_NAMES) block() else null
 
-    fun computeRootSet(context: NativeBackendContext, irModule: IrModuleFragment, moduleDFG: ModuleDFG): List<DataFlowIR.FunctionSymbol> {
+    fun computeRootSet(context: Context, irModule: IrModuleFragment, moduleDFG: ModuleDFG): List<DataFlowIR.FunctionSymbol> {
         val entryPoint = context.symbols.entryPoint?.owner
         val exported = if (entryPoint != null)
             listOf(moduleDFG.symbolTable.mapFunction(entryPoint))
@@ -127,7 +130,7 @@ internal object DevirtualizationAnalysis {
 
     private val VIRTUAL_TYPE_ID = 0 // Id of [DataFlowIR.Type.Virtual].
 
-    internal class DevirtualizationAnalysisImpl(val context: NativeBackendContext,
+    internal class DevirtualizationAnalysisImpl(val context: Context,
                                                 val irModule: IrModuleFragment,
                                                 val moduleDFG: ModuleDFG) {
 
@@ -846,11 +849,8 @@ internal object DevirtualizationAnalysis {
             val badEdges = mutableListOf<Pair<Node, Node.CastEdge>>()
             for (node in topologicalOrder) {
                 node.directCastEdges
-                        ?.forEach {
-                            if (it.node.priority < node.priority){ // Contradicts topological order.
-                                badEdges += node to it
-                            }
-                        }
+                        ?.filter { it.node.priority < node.priority } // Contradicts topological order.
+                        ?.forEach { badEdges += node to it }
             }
             badEdges.sortBy { it.second.node.priority } // Heuristic.
 
@@ -871,10 +871,9 @@ internal object DevirtualizationAnalysis {
                         node.types.or(constraintGraph.nodes[it].types)
                     }
                     node.reversedCastEdges
+                            ?.filter { it.node.priority < node.priority } // Doesn't contradict topological order.
                             ?.forEach {
-                                if (it.node.priority < node.priority) { // Doesn't contradict topological order.
-                                    node.types.orWithFilterHasChanged(it.node.types, it.suitableTypes)
-                                }
+                                node.types.orWithFilterHasChanged(it.node.types, it.suitableTypes)
                             }
                 }
                 if (iterations >= maxNumberOfIterations) break
@@ -1083,6 +1082,11 @@ internal object DevirtualizationAnalysis {
             // numberOfNodes + 1 for convenience.
             directEdgesCount.reserve(numberOfNodes + 1)
             reversedEdgesCount.reserve(numberOfNodes + 1)
+            for (index in 0 ..< bagOfEdges.size) {
+                val edge = bagOfEdges.get(index)
+                directEdgesCount[edge.toInt()]++
+                reversedEdgesCount[(edge ushr 32).toInt()]++
+            }
             var edgesArraySize = numberOfNodes + 1
             for (v in 0 until numberOfNodes)
                 edgesArraySize += directEdgesCount[v]
@@ -1133,11 +1137,6 @@ internal object DevirtualizationAnalysis {
                 if (!localBagOfEdges.add(value)) return
 
                 bagOfEdges.add(value)
-
-                directEdgesCount.reserve(fromId + 1)
-                directEdgesCount[fromId]++
-                reversedEdgesCount.reserve(toId + 1)
-                reversedEdgesCount[toId]++
             }
 
             private fun concreteType(type: DataFlowIR.Type): Int {
@@ -1591,7 +1590,7 @@ internal object DevirtualizationAnalysis {
 
     class DevirtualizedCallSite(val callee: DataFlowIR.FunctionSymbol, val possibleCallees: List<DevirtualizedCallee>)
 
-    fun run(context: NativeBackendContext, irModule: IrModuleFragment, moduleDFG: ModuleDFG) =
+    fun run(context: Context, irModule: IrModuleFragment, moduleDFG: ModuleDFG) =
             DevirtualizationAnalysisImpl(context, irModule, moduleDFG).analyze()
 
     fun devirtualize(irModule: IrModuleFragment, moduleDFG: ModuleDFG, generationState: NativeGenerationState,
@@ -1724,6 +1723,13 @@ internal object DevirtualizationAnalysis {
                 val possibleCallees = devirtualizedCallSite.possibleCallees
                         .groupBy { it.callee }
                         .entries.map { entry -> entry.key to entry.value.map { it.receiverType }.distinct() }
+
+                // Private implementation names are not stable across independently linked shared libraries.
+                if (generationState.config.moduleIncludeOnly.isNotEmpty() && possibleCallees.any { candidate ->
+                            val function = candidate.first.irFunction
+                            function != null && !function.isExported() &&
+                                    !generationState.config.isIncludedLibrary(function.konanLibrary?.uniqueName)
+                        }) return expression
 
                 val caller = data ?: error("At this point code is expected to have been moved to a declaration: ${expression.render()}")
                 val callee = expression.symbol.owner

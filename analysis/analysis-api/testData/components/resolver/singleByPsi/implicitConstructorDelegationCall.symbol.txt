@@ -1,5 +1,5 @@
 KtCallExpression(62,67): 'A(42)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(i: kotlin.Int): A
     ]

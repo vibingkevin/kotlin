@@ -3,19 +3,17 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 plugins {
     `java-gradle-plugin`
-    id("org.jetbrains.kotlin.jvm")
-    kotlin("plugin.serialization")
+    `embedded-kotlin`
+    kotlin("plugin.serialization") version embeddedKotlinVersion
 }
 
 description = "Generates KGP npm tooling dependency versions."
 
 kotlin {
     @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
-    compilerVersion = embeddedKotlinVersion
-    coreLibrariesVersion = embeddedKotlinVersion
+    compilerVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation
     jvmToolchain(17)
     compilerOptions {
-        allWarningsAsErrors = true
         optIn.add("kotlinx.serialization.ExperimentalSerializationApi")
     }
 }
@@ -38,14 +36,12 @@ gradlePlugin {
     }
 }
 
-listOf(
-    org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main",
-).forEach { confName ->
-    project.configurations.named(confName) {
-        resolutionStrategy {
-            eachDependency {
-                if (this.requested.group == "org.jetbrains.kotlin") useVersion(embeddedKotlinVersion)
-            }
+project.configurations.named(org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main") {
+    resolutionStrategy {
+        eachDependency {
+            if (this.requested.group == "org.jetbrains.kotlin") useVersion(libs.versions.kotlin.`for`.gradle.plugins.compilation.get())
         }
     }
 }
+
+kotlin.compilerOptions.moduleName.value(project.name)

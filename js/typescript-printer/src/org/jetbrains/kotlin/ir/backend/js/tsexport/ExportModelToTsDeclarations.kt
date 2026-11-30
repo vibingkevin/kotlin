@@ -96,7 +96,6 @@ public class ExportModelToTsDeclarations(private val moduleKind: ModuleKind) {
     private fun ExportedDeclaration.toTypeScript(indent: String, prefix: String = ""): String =
         attributes.toTypeScript(indent) + indent + when (this) {
             is ErrorDeclaration -> generateTypeScriptString()
-            is ExportedTypeAlias -> generateTypeScriptString(indent, prefix)
             is ExportedConstructor -> generateTypeScriptString(indent)
             is ExportedConstructSignature -> generateTypeScriptString(indent)
             is ExportedNamespace -> generateTypeScriptString(indent, prefix)
@@ -159,7 +158,7 @@ public class ExportModelToTsDeclarations(private val moduleKind: ModuleKind) {
     }
 
     private fun String.asEscapedIdentifier(): String {
-        return JsToStringGenerationVisitor.javaScriptString(this, true)
+        return JsToStringGenerationVisitor.javaScriptString(this, true).toString()
     }
 
     private val ExportedMember.propertyMemberName: String
@@ -372,11 +371,6 @@ public class ExportModelToTsDeclarations(private val moduleKind: ModuleKind) {
         val objectMetadata = ExportedNamespace(name, listOf(generateMetadataNamespace(metadataMembers))).toTypeScript(indent, prefix)
 
         return "$objectClass\n$objectMetadata${generateDefaultExportIfNeed(name, indent)}"
-    }
-
-    private fun ExportedTypeAlias.generateTypeScriptString(indent: String, prefix: String): String {
-        val renderedTypeParameters = renderTypeParameters(typeParameters, includeVariance = true)
-        return "${prefix}type $name$renderedTypeParameters = ${aliasedType.toTypeScript(indent)};"
     }
 
     private fun ExportedRegularClass.generateTypeScriptString(indent: String, prefix: String): String {

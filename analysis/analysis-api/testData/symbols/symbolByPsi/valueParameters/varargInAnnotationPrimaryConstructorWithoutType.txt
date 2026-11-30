@@ -1,5 +1,4 @@
 KaConstructorSymbol:
-  anchorPsi: KtPrimaryConstructor
   annotations: []
   callableId: null
   containingClassId: Foo
@@ -15,8 +14,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: SOURCE
-  psi: KtPrimaryConstructor
-  realPsi: KtPrimaryConstructor
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -25,11 +22,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -47,14 +44,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: ints
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaErrorType:
         annotations: []
         type: ERROR_TYPE
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(varargInAnnotationPrimaryConstructorWithoutType.kt)
       getContainingJvmClassName: Foo
@@ -67,11 +60,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: Foo
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: Foo
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: Foo
   classKind: ANNOTATION_CLASS
@@ -88,8 +79,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Foo
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []

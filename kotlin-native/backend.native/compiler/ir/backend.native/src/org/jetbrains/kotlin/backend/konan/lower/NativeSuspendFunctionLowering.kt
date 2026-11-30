@@ -3,18 +3,19 @@ package org.jetbrains.kotlin.backend.konan.lower
 import org.jetbrains.kotlin.backend.common.FileLoweringPass
 import org.jetbrains.kotlin.backend.common.collectTailSuspendCalls
 import org.jetbrains.kotlin.backend.common.descriptors.synthesizedName
-import org.jetbrains.kotlin.backend.common.isRestrictedSuspensionFunction
 import org.jetbrains.kotlin.backend.common.lower.*
+import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.backend.konan.NativeGenerationState
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.IrStatement
-import org.jetbrains.kotlin.backend.common.phaser.PhasePrerequisites
-import org.jetbrains.kotlin.backend.konan.NativeLoweringContext
+import org.jetbrains.kotlin.K1Deprecation
+import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
 import org.jetbrains.kotlin.ir.builders.*
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.declarations.impl.IrVariableImpl
 import org.jetbrains.kotlin.ir.expressions.*
+import org.jetbrains.kotlin.ir.expressions.impl.IrConstImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrSuspendableExpressionImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrSuspensionPointImpl
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
@@ -25,11 +26,46 @@ import org.jetbrains.kotlin.ir.types.makeNotNull
 import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.ir.visitors.*
 import org.jetbrains.kotlin.name.Name
+import org.jetbrains.kotlin.resolve.calls.checkers.isRestrictedSuspendFunction
 
-@PhasePrerequisites(LocalDeclarationPopupLowering::class, FinallyBlocksLowering::class, KotlinNothingValueExceptionLowering::class)
+/** One suspend point resolved at compile time: file, line, and whether it lives inside the coroutine library. */
+internal class SuspendSite(val file: String, val line: Int, val fromLibrary: Boolean)
+
+/** Resolves offsets against the innermost inlined source file for both suspension probe paths. */
+internal class SuspendSiteResolver {
+    private val inlineBlocks = ArrayList<IrInlinedFunctionBlock>()
+
+    fun enter(inlinedBlock: IrInlinedFunctionBlock) {
+        inlineBlocks.add(inlinedBlock)
+    }
+
+    fun leave() {
+        inlineBlocks.removeAt(inlineBlocks.lastIndex)
+    }
+
+    fun resolve(function: IrFunction, offset: Int): SuspendSite {
+        // Inlined offsets belong to their original source file, not the generated state machine's file.
+        val inlinedBlock = inlineBlocks.lastOrNull { block ->
+            offset >= block.inlinedFunctionStartOffset && offset <= block.inlinedFunctionEndOffset
+        }
+        val irFile = inlinedBlock?.inlinedFunctionSymbol?.owner?.fileOrNull ?: function.fileOrNull
+        val fileEntry = inlinedBlock?.inlinedFunctionFileEntry ?: function.getSourceFile() ?: irFile?.fileEntry
+        val line = fileEntry?.getLineNumber(offset) ?: -1
+        val packageName = irFile?.packageFqName?.asString().orEmpty()
+        return SuspendSite(
+                file = fileEntry?.name ?: "",
+                line = line + 1,
+                // Mark suspend points that live inside the coroutine library; the
+                // registry then prefers the most recent user-code position over a library one.
+                fromLibrary = packageName.startsWith("kotlinx.coroutines") ||
+                        packageName.startsWith("kotlin.coroutines"),
+        )
+    }
+}
+
 internal class NativeSuspendFunctionsLowering(
         generationState: NativeGenerationState
-) : AbstractSuspendFunctionsLowering<NativeLoweringContext>(generationState), FileLoweringPass {
+) : AbstractSuspendFunctionsLowering<Context>(generationState.context), FileLoweringPass {
     private val irBuiltIns = context.irBuiltIns
     private val symbols = context.symbols
     private val fileLowerState = generationState.fileLowerState
@@ -85,13 +121,16 @@ internal class NativeSuspendFunctionsLowering(
 
                 return if (!expression.isSuspend || expression !in tailSuspendCalls)
                     shortCut
-                else irBuilder.at(expression).irReturn(shortCut)
+                else irBuilder.at(expression).irReturn(
+                        irBuilder.generateDelegatedCall(irFunction.returnType, shortCut)
+                )
             }
         })
     }
 
+    @OptIn(ObsoleteDescriptorBasedAPI::class, K1Deprecation::class)
     override fun getCoroutineBaseClass(function: IrFunction): IrClassSymbol =
-            if (function.isRestrictedSuspensionFunction() || function.isRestrictedSuspensionInvokeMethod) {
+            if (function.descriptor.isRestrictedSuspendFunction() || function.isRestrictedSuspensionInvokeMethod) {
                 symbols.restrictedContinuationImpl
             } else {
                 symbols.continuationImpl
@@ -189,6 +228,17 @@ internal class NativeSuspendFunctionsLowering(
             val labelField: IrField,
     ) : IrElementTransformerVoid() {
         // TODO: optimize - it has square complexity.
+
+        private val sites = SuspendSiteResolver()
+
+        override fun visitInlinedFunctionBlock(inlinedBlock: IrInlinedFunctionBlock): IrExpression {
+            sites.enter(inlinedBlock)
+            return try {
+                super.visitInlinedFunctionBlock(inlinedBlock)
+            } finally {
+                sites.leave()
+            }
+        }
 
         override fun visitSetField(expression: IrSetField): IrExpression {
             expression.transformChildrenVoid(this)
@@ -313,6 +363,7 @@ internal class NativeSuspendFunctionsLowering(
                 if (suspendCall == null)
                     return irWrap(expression, tempStatements)
 
+                val site = sites.resolve(irFunction, startOffset)
                 val suspensionPoint = IrSuspensionPointImpl(
                         startOffset                = startOffset,
                         endOffset                  = endOffset,
@@ -322,7 +373,13 @@ internal class NativeSuspendFunctionsLowering(
                             if (!calledSaveState)
                                 +saveState()
                             +irSet(suspendResult.symbol, suspendCall)
-                            +irReturnIfSuspended(suspendResult)
+                            +irReturnIfSuspended(
+                                    suspendResult,
+                                    irGet(thisReceiver),
+                                    suspendFileName = site.file,
+                                    suspendLine = site.line,
+                                    suspendFromLibrary = site.fromLibrary,
+                            )
                             +irGet(suspendResult)
                         },
                         resumeResult               = irBlock(startOffset, endOffset) {
@@ -393,9 +450,32 @@ internal class NativeSuspendFunctionsLowering(
             irVar("tmp${tempIndex++}".synthesizedName, initializer.type, false, initializer)
 
 
-    private fun IrBuilderWithScope.irReturnIfSuspended(value: IrValueDeclaration) =
-            irIfThen(irEqeqeq(irGet(value), irCall(symbols.coroutineSuspendedGetter)),
-                    irReturn(irGet(value)))
+    private fun IrBuilderWithScope.irReturnIfSuspended(
+            value: IrValueDeclaration,
+            frame: IrExpression,
+            suspendFileName: String,
+            suspendLine: Int,
+            suspendFromLibrary: Boolean,
+    ) = irIfThen(
+            irEqeqeq(irGet(value), irCall(symbols.coroutineSuspendedGetter)),
+            irBlock {
+                // Record the suspend site (compile-time file:line) before the probe fires,
+                // so the registry can report where the coroutine actually suspended. The third
+                // argument marks a suspension raised inside the coroutine library itself, which
+                // lets the registry prefer the nearest user-code site.
+                +irCall(symbols.recordCoroutineSuspendSite).apply {
+                    arguments[0] = irString(suspendFileName)
+                    arguments[1] = IrConstImpl.int(startOffset, endOffset, context.irBuiltIns.intType, suspendLine)
+                    arguments[2] = IrConstImpl.int(
+                            startOffset, endOffset, context.irBuiltIns.intType,
+                            if (suspendFromLibrary) 1 else 0)
+                }
+                +irCall(symbols.probeCoroutineSuspended).apply {
+                    arguments[0] = frame
+                }
+                +irReturn(irGet(value))
+            },
+    )
 
     private fun IrExpression.isPure(): Boolean {
         return when (this) {

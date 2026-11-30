@@ -1,11 +1,5 @@
 val equals: KFunction2<Z, @ParameterName(name = "other") Any?, Boolean>
-  field = KFunction2<Z, @ParameterName(name = "other") Any?, Boolean>(
-    /* bound = */ [],
-    /* invoke = */    local operator fun(p0: Z, p1: @ParameterName(name = "other") Any?): Boolean {
-      return p0.equals(other = p1)
-    }
-  )
-
+  field = Z::equals
   get
 
 @JvmInline
@@ -40,4 +34,3 @@ value class Z {
   }
 
 }
-

@@ -27,11 +27,11 @@ import org.jetbrains.kotlin.fir.types.FirTypeProjection
 @FirBuilderDsl
 class FirSuperReceiverExpressionBuilder : FirQualifiedAccessExpressionBuilder, FirAnnotationContainerBuilder, FirExpressionBuilder {
     override var coneTypeOrNull: ConeKotlinType? = null
-    override val annotations: MutableList<FirAnnotation> = []
-    override val typeArguments: MutableList<FirTypeProjection> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
+    override val typeArguments: MutableList<FirTypeProjection> = mutableListOf()
     override var dispatchReceiver: FirExpression? = null
     override var source: KtSourceElement? = null
-    override val nonFatalDiagnostics: MutableList<ConeDiagnostic> = []
+    override val nonFatalDiagnostics: MutableList<ConeDiagnostic> = mutableListOf()
     lateinit var calleeReference: FirSuperReference
 
     override fun build(): FirSuperReceiverExpression {
@@ -48,7 +48,7 @@ class FirSuperReceiverExpressionBuilder : FirQualifiedAccessExpressionBuilder, F
 
 
     @Deprecated("Modification of 'contextArguments' has no impact for FirSuperReceiverExpressionBuilder", level = DeprecationLevel.HIDDEN)
-    override val contextArguments: MutableList<FirExpression> = []
+    override val contextArguments: MutableList<FirExpression> = mutableListOf()
 
     @Deprecated("Modification of 'explicitReceiver' has no impact for FirSuperReceiverExpressionBuilder", level = DeprecationLevel.HIDDEN)
     override var explicitReceiver: FirExpression?

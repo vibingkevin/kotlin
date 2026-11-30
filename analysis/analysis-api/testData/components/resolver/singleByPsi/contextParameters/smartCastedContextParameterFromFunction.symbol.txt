@@ -1,5 +1,5 @@
 KtCallExpression(96,101): 'foo()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /A.foo(<dispatch receiver>: A): kotlin.Unit
     ]

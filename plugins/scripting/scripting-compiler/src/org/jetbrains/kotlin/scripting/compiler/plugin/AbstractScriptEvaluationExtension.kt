@@ -224,7 +224,7 @@ abstract class AbstractScriptEvaluationExtension : ScriptEvaluationExtension {
     }
 }
 
-fun CompilerConfiguration.report(
+internal fun CompilerConfiguration.report(
     severity: ScriptDiagnostic.Severity,
     message: String,
     compilerMessageLocation: CompilerMessageLocation?,

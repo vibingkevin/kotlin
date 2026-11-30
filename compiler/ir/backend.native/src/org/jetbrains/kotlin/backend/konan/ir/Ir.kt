@@ -139,12 +139,23 @@ private object CallableIds {
     val resumeContinuation = "resumeContinuation".internalCallableId
     val resumeContinuationWithException = "resumeContinuationWithException".internalCallableId
     val getCoroutineSuspended = "getCoroutineSuspended".internalCallableId
+    // DebugProbes hooks living in `kotlin.coroutines.native.internal` (K/N runtime).
+    private val coroutineNativeInternalPackage =
+        FqName.fromSegments(listOf("kotlin", "coroutines", "native", "internal"))
+    val probeCoroutineSuspended = CallableId(coroutineNativeInternalPackage, Name.identifier("probeCoroutineSuspended"))
+    val recordCoroutineSuspendSite =
+        CallableId(coroutineNativeInternalPackage, Name.identifier("recordCoroutineSuspendSite"))
+    // Tail-delegated suspend calls (`return foo(...)` in an all-tail function) never reach
+    // recordCoroutineSuspendSite/probeCoroutineSuspended, so the delegated site is reported separately.
+    val recordCoroutineTailDelegation =
+        CallableId(coroutineNativeInternalPackage, Name.identifier("recordCoroutineTailDelegation"))
     val interceptedContinuation = "interceptedContinuation".internalCallableId
     val getNativeNullPtr = "getNativeNullPtr".internalCallableId
     val reinterpret = "reinterpret".internalCallableId
     val theUnitInstance = "theUnitInstance".internalCallableId
     val throwArithmeticException = "ThrowArithmeticException".internalCallableId
     val throwIndexOutOfBoundsException = "ThrowIndexOutOfBoundsException".internalCallableId
+    val throwArrayIndexOutOfBoundsException = "ThrowArrayIndexOutOfBoundsExceptionForKt".internalCallableId
     val throwNullPointerException = "ThrowNullPointerException".internalCallableId
     val throwNoWhenBranchMatchedException = "ThrowNoWhenBranchMatchedException".internalCallableId
     val throwIrLinkageError = CallableId(StandardClassIds.BASE_INTERNAL_PACKAGE, Name.identifier("throwIrLinkageError"))
@@ -487,6 +498,7 @@ class BackendNativeSymbols(
     val throwArithmeticException by CallableIds.throwArithmeticException.functionSymbol()
 
     val throwIndexOutOfBoundsException by CallableIds.throwIndexOutOfBoundsException.functionSymbol()
+    val throwArrayIndexOutOfBoundsException by CallableIds.throwArrayIndexOutOfBoundsException.functionSymbol()
 
     override val throwNullPointerException by CallableIds.throwNullPointerException.functionSymbol()
 
@@ -585,6 +597,10 @@ class BackendNativeSymbols(
 
     val saveCoroutineState by CallableIds.saveCoroutineState.functionSymbol()
     val restoreCoroutineState by CallableIds.restoreCoroutineState.functionSymbol()
+
+    val probeCoroutineSuspended by CallableIds.probeCoroutineSuspended.functionSymbol()
+    val recordCoroutineSuspendSite by CallableIds.recordCoroutineSuspendSite.functionSymbol()
+    val recordCoroutineTailDelegation by CallableIds.recordCoroutineTailDelegation.functionSymbol()
 
     val cancellationException = ClassIds.cancellationException.classSymbol()
 

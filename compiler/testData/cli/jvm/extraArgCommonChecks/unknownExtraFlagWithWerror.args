@@ -1,5 +1,0 @@
--Xnot-a-real-flag
--Werror
-$TESTDATA_DIR$/simple.kt
--d
-$TEMP_DIR$

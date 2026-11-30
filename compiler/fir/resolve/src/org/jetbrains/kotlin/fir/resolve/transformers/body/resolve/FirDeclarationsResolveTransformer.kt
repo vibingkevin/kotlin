@@ -14,6 +14,7 @@ import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.descriptors.Visibility
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.builder.buildValueParameter
@@ -60,8 +61,6 @@ import org.jetbrains.kotlin.resolve.calls.inference.buildCurrentSubstitutor
 import org.jetbrains.kotlin.resolve.calls.inference.components.TypeVariableDirectionCalculator
 import org.jetbrains.kotlin.resolve.calls.inference.model.ProvideDelegateFixationPosition
 import org.jetbrains.kotlin.types.model.TypeConstructorMarker
-import org.jetbrains.kotlin.util.ArrayLiteralResolution
-import org.jetbrains.kotlin.util.OnlyForDefaultLanguageFeatureDisabled
 import org.jetbrains.kotlin.util.OperatorNameConventions
 import org.jetbrains.kotlin.util.PrivateForInline
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
@@ -117,15 +116,8 @@ open class FirDeclarationsResolveTransformer(
 
     override fun transformEnumEntry(enumEntry: FirEnumEntry, data: ResolutionMode): FirEnumEntry {
         if (implicitTypeOnly) return enumEntry
-
-        dataFlowAnalyzer.enterEnumEntry(enumEntry)
         return context.withEnumEntry(enumEntry) {
-            val result = (enumEntry.transformChildren(this, data) as FirEnumEntry)
-
-            val controlFlowGraph = dataFlowAnalyzer.exitEnumEntry()
-            result.replaceControlFlowGraphReference(FirControlFlowGraphReferenceImpl(controlFlowGraph))
-
-            result
+            (enumEntry.transformChildren(this, data) as FirEnumEntry)
         }
     }
 
@@ -210,11 +202,6 @@ open class FirDeclarationsResolveTransformer(
                     if (!initializerIsAlreadyResolved) {
                         val resolutionMode = withExpectedType(property.returnTypeRef)
                         property.transformInitializer(transformer, resolutionMode)
-                        val initializer = property.initializer
-                        val expectedType = property.returnTypeRef.coneTypeOrNull
-                        if (initializer != null && expectedType != null) {
-                            property.replaceInitializer(initializer.wrapIntoNumericClassConversionIfNeeded(expectedType, session))
-                        }
                         property.replaceBodyResolveState(FirPropertyBodyResolveState.INITIALIZER_RESOLVED)
                     }
 
@@ -304,7 +291,7 @@ open class FirDeclarationsResolveTransformer(
             if (session.languageVersionSettings.getFlag(AnalysisFlags.headerMode) &&
                 !property.isConst &&
                 property.returnTypeRef !is FirImplicitTypeRef &&
-                !property.hasAnonymousReturnType(session)
+                property.initializer !is FirAnonymousObjectExpression
             ) {
                 property.replaceInitializer(null)
             }
@@ -631,17 +618,10 @@ open class FirDeclarationsResolveTransformer(
 
         var resultType: ConeKotlinType? = null
 
-        // Temporary declare all variables as proper (i.e., all inner variables as improper)
+        // Temporary declare all the "outer" variables as proper (i.e., all inner variables as improper)
         // Without that, all variables (both inner and outer ones) would be considered as improper,
         // while we want to fix to assume `Delegate<Tv>` as proper because `Tv` belongs to the outer system
-        // testData/diagnostics/tests/delegatedProperty/inference/provideDelegateFixationResultContainsOtherInnerVariable.kt
-        val typeVariablesCountedAsProperTypes =
-            if (session.languageVersionSettings.supportsFeature(LanguageFeature.EliminateSecondKindIncorporation)) {
-                candidateSystem.notFixedTypeVariables.keys
-            } else {
-                candidateSystem.outerTypeVariables.orEmpty()
-            }
-        candidateSystem.withTypeVariablesThatAreCountedAsProperTypes(typeVariablesCountedAsProperTypes) {
+        candidateSystem.withTypeVariablesThatAreCountedAsProperTypes(candidateSystem.outerTypeVariables.orEmpty()) {
             // TODO: reconsider the approach here (KT-61781 for tracking)
             // Actually, this code might fail with an exception in some rare cases (see KT-61781)
             // The problem is that in the issue example, when fixing T type variable, it has two upper bounds: X and Delegate<Y>
@@ -701,11 +681,6 @@ open class FirDeclarationsResolveTransformer(
                 val resolutionMode = withExpectedType(variable.returnTypeRef)
                 if (variable.initializer != null && variable.bodyResolveState < FirPropertyBodyResolveState.INITIALIZER_RESOLVED) {
                     variable.transformInitializer(transformer, resolutionMode)
-                    val initializer = variable.initializer
-                    val expectedType = variable.returnTypeRef.coneTypeOrNull
-                    if (initializer != null && expectedType != null) {
-                        variable.replaceInitializer(initializer.wrapIntoNumericClassConversionIfNeeded(expectedType, session))
-                    }
                     storeVariableReturnType(variable)
                 }
                 variable.transformBackingField(transformer, withExpectedType(variable.returnTypeRef))
@@ -819,17 +794,13 @@ open class FirDeclarationsResolveTransformer(
         owner: FirProperty,
         shouldResolveEverything: Boolean,
     ): Unit = whileAnalysing(session, accessor) {
-        context.withPropertyAccessor(owner, accessor) {
+        context.withPropertyAccessor(owner, accessor, components) {
             val propertyTypeRef = owner.returnTypeRef
 
             // Currently, this condition might only be true for delegates, because if type is set explicitly for the property,
             // it's been propagated to receivers in the RawFirBuilder
             if (accessor.returnTypeRef is FirImplicitTypeRef && propertyTypeRef !is FirImplicitTypeRef) {
                 accessor.replaceReturnTypeRef(propertyTypeRef)
-            }
-
-            if (shouldResolveEverything) {
-                accessor.resolveLocalFunctionAnnotations()
             }
 
             if (accessor is FirDefaultPropertyAccessor || accessor.body == null) {
@@ -886,7 +857,7 @@ open class FirDeclarationsResolveTransformer(
     }
 
     open fun withScript(script: FirScript, action: () -> FirScript): FirScript {
-        val result = context.withScript(script) {
+        val result = context.withScript(script, components) {
             // see todo in withFile
             dataFlowAnalyzer.enterScript(script, buildGraph = transformer.buildCfgForScripts)
             action()
@@ -907,7 +878,7 @@ open class FirDeclarationsResolveTransformer(
     open fun withReplSnippet(
         snippet: FirReplSnippet,
         action: () -> FirReplSnippet,
-    ): FirReplSnippet = context.withReplSnippet(snippet) {
+    ): FirReplSnippet = context.withReplSnippet(snippet, components) {
         action()
     }
 
@@ -927,7 +898,7 @@ open class FirDeclarationsResolveTransformer(
 
     override fun transformCodeFragment(codeFragment: FirCodeFragment, data: ResolutionMode): FirCodeFragment {
         dataFlowAnalyzer.enterCodeFragment(codeFragment)
-        context.withCodeFragment(codeFragment) {
+        context.withCodeFragment(codeFragment, components) {
             transformBlock(codeFragment.block, data)
         }
         dataFlowAnalyzer.exitCodeFragment(codeFragment)
@@ -961,7 +932,7 @@ open class FirDeclarationsResolveTransformer(
         file: FirFile,
         action: () -> FirFile,
     ): FirFile {
-        val result = context.withFile(file) {
+        val result = context.withFile(file, components) {
             // TODO Must be done within 'withFile' as the context - any the analyzer - is cleared as the first step.
             //  yuk. maybe the clear shouldn't happen for `enterFile`? or at maybe separately?
             // also check whether it is applicable in withScript`
@@ -990,15 +961,13 @@ open class FirDeclarationsResolveTransformer(
         action: () -> FirRegularClass
     ): FirRegularClass {
         dataFlowAnalyzer.enterClass(regularClass, buildGraph = transformer.preserveCFGForClasses)
-        val result = context.forRegularClassBody(regularClass) {
+        val result = context.forRegularClassBody(regularClass, components) {
             action()
         }
 
-        dataFlowAnalyzer.exitClass()?.let { (memberGraph, staticGraph) ->
-            result.replaceControlFlowGraphReference(FirControlFlowGraphReferenceImpl(memberGraph))
-            if (staticGraph != null) {
-                result.replaceStaticControlFlowGraphReference(FirControlFlowGraphReferenceImpl(staticGraph))
-            }
+        val controlFlowGraph = dataFlowAnalyzer.exitClass()
+        if (controlFlowGraph != null) {
+            result.replaceControlFlowGraphReference(FirControlFlowGraphReferenceImpl(controlFlowGraph))
         }
 
         return result
@@ -1016,11 +985,12 @@ open class FirDeclarationsResolveTransformer(
             require(anonymousObject.controlFlowGraphReference == null)
             val buildGraph = !implicitTypeOnly
             dataFlowAnalyzer.enterClass(anonymousObject, buildGraph)
-            val result = context.withAnonymousObject(anonymousObject) {
+            val result = context.withAnonymousObject(anonymousObject, components) {
                 transformDeclarationContent(anonymousObject, data) as FirAnonymousObject
             }
-            dataFlowAnalyzer.exitClass()?.let { (memberGraph) ->
-                result.replaceControlFlowGraphReference(FirControlFlowGraphReferenceImpl(memberGraph))
+            val graph = dataFlowAnalyzer.exitClass()
+            if (graph != null) {
+                result.replaceControlFlowGraphReference(FirControlFlowGraphReferenceImpl(graph))
             }
             result
         }
@@ -1038,8 +1008,10 @@ open class FirDeclarationsResolveTransformer(
 
         val containingDeclaration = context.containerIfAny
         return context.withNamedFunction(namedFunction, session) {
+            // this is required to resolve annotations on functions of local classes
             if (shouldResolveEverything) {
-                namedFunction.resolveLocalFunctionAnnotations()
+                namedFunction.transformReceiverParameter(this, data)
+                doTransformTypeParameters(namedFunction)
             }
 
             if (containingDeclaration != null && containingDeclaration !is FirClass && containingDeclaration !is FirFile && (containingDeclaration !is FirScript || namedFunction.status.visibility == Visibilities.Local)) {
@@ -1052,47 +1024,12 @@ open class FirDeclarationsResolveTransformer(
                 }
             }
 
-            context.forFunctionBody(namedFunction) {
+            context.forFunctionBody(namedFunction, components) {
                 withFullBodyResolve {
                     transformFunctionWithGivenSignature(namedFunction, shouldResolveEverything = shouldResolveEverything)
                 }
             }
         }
-    }
-
-    /**
-     * If [FirFunction.isLocal] is `true`, resolves all annotations in the function signature.
-     *
-     * It's necessary to call this before the function parameters are added to the scope so that annotation arguments are not resolved
-     * to them.
-     *
-     * Resolves own annotations and annotations in receiver, type parameters, return type, and context and value parameters.
-     * Annotations inside parameter default values are not resolved here because they do in fact observe the function parameters.
-     *
-     * Non-local functions don't have this problem because their annotations are resolved in a different phase.
-     */
-    private fun FirFunction.resolveLocalFunctionAnnotations() {
-        if (!isLocal) return
-
-        transformReceiverParameter(transformer, ResolutionMode.ContextIndependent)
-        transformAnnotations(transformer, ResolutionMode.ContextIndependent)
-        transformReturnTypeRef(transformer, ResolutionMode.ContextIndependent)
-
-        @OptIn(PrivateForInline::class)
-        fun transformValueParameterAnnotations(parameters: List<FirValueParameter>) {
-            for (parameter in parameters) {
-                context.withContainer(parameter) {
-                    parameter
-                        .transformAnnotations(transformer, ResolutionMode.ContextIndependent)
-                        .transformReturnTypeRef(transformer, ResolutionMode.ContextIndependent)
-                }
-            }
-        }
-
-        transformValueParameterAnnotations(contextParameters)
-        transformValueParameterAnnotations(valueParameters)
-
-        doTransformTypeParameters(this)
     }
 
     private fun <F : FirFunction> transformFunctionWithGivenSignature(function: F, shouldResolveEverything: Boolean): F {
@@ -1167,6 +1104,8 @@ open class FirDeclarationsResolveTransformer(
         dataFlowAnalyzer.enterFunction(function)
 
         if (shouldResolveEverything) {
+            // Annotations here are required only in the case of a local class member function.
+            // Separate annotation transformers are responsible in the case of non-local functions.
             function
                 .transformReturnTypeRef(this, ResolutionMode.ContextIndependent)
                 .transformContextParameters(this, ResolutionMode.ContextIndependent)
@@ -1210,8 +1149,6 @@ open class FirDeclarationsResolveTransformer(
                 }
             }
 
-            constructor.resolveLocalFunctionAnnotations()
-
             return transformConstructorContent(constructor, data)
         }
 
@@ -1231,7 +1168,7 @@ open class FirDeclarationsResolveTransformer(
                 .transformReceiverParameter(transformer, data)
                 .transformReturnTypeRef(transformer, data)
 
-            context.forConstructorParameters(constructor, owningClass) {
+            context.forConstructorParameters(constructor, owningClass, components) {
                 constructor.transformValueParameters(transformer, data)
             }
             constructor.transformDelegatedConstructor(transformer, data)
@@ -1285,15 +1222,10 @@ open class FirDeclarationsResolveTransformer(
         val result = context.withValueParameter(valueParameter, session) {
             transformDeclarationContent(
                 valueParameter,
-                if (useArrayLiteralResolution()) {
-                    @OptIn(ArrayLiteralResolution::class)
-                    withExpectedType(
-                        valueParameter.returnTypeRef,
-                        arrayLiteralPosition = runIf(insideAnnotationConstructorDeclaration) { ArrayLiteralPosition.AnnotationParameter },
-                    )
-                } else {
-                    withExpectedType(valueParameter.returnTypeRef)
-                }
+                withExpectedType(
+                    valueParameter.returnTypeRef,
+                    arrayLiteralPosition = if (insideAnnotationConstructorDeclaration) ArrayLiteralPosition.AnnotationParameter else null
+                )
             ) as FirValueParameter
         }
 
@@ -1612,7 +1544,7 @@ open class FirDeclarationsResolveTransformer(
     ): FirAnonymousFunction {
         // `transformFunction` will replace both `typeRef` and `returnTypeRef`, so make sure to keep the former.
         val lambdaType = anonymousFunction.typeRef
-        return context.withAnonymousFunction(anonymousFunction) {
+        return context.withAnonymousFunction(anonymousFunction, components) {
             doTransformTypeParameters(anonymousFunction)
             withFullBodyResolve {
                 if (anonymousFunction.bodyResolved) return@withFullBodyResolve anonymousFunction
@@ -1757,10 +1689,4 @@ open class FirDeclarationsResolveTransformer(
 
     private val FirFunction.bodyResolved: Boolean
         get() = body?.hasResolvedType == true
-
-    private fun FirProperty.hasAnonymousReturnType(session: FirSession): Boolean {
-        return returnTypeRef.coneTypeOrNull?.contains { coneType ->
-            coneType.toSymbol(session)?.fir is FirAnonymousObject
-        } == true
-    }
 }

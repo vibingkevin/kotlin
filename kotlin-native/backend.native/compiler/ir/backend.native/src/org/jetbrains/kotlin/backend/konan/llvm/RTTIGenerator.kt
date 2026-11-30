@@ -19,6 +19,7 @@ import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.objcinterop.*
 import org.jetbrains.kotlin.ir.util.*
+import org.jetbrains.kotlin.name.NativeRuntimeNames
 
 internal class RTTIGenerator(
         override val generationState: NativeGenerationState,
@@ -141,6 +142,8 @@ internal class RTTIGenerator(
     private fun kotlinStringLiteral(string: String?): ConstPointer = if (string == null) {
         llvm.nullPointer
     } else {
+        // Preserve the reference returned by staticData, as in CPF 2.2.
+        // Struct construction handles any conversion to the TypeInfo field's address space.
         staticData.kotlinStringLiteral(string)
     }
 
@@ -151,11 +154,16 @@ internal class RTTIGenerator(
             // TODO: use LLVMAddAlias.
             val global = addGlobal(name, llvm.pointerType, isExported = true)
             LLVMSetInitializer(global, typeInfoGlobal)
+            // In split-SO mode, protect the exported typeinfo pointer from internalization
+            // during optimization (consistent with how typeinfo globals are handled in LlvmDeclarations).
+            if (context.config.moduleIncludeOnly.isNotEmpty()) {
+                llvm.splitSoTypeInfoUsedGlobals += global
+            }
         }
     }
 
     private val arrayClasses = mapOf(
-            IdSignatureValues.array to llvm.pointerType,
+            IdSignatureValues.array to llvm.objectPointerType,
             primitiveArrayTypesSignatures[PrimitiveType.BYTE] to llvm.int8Type,
             primitiveArrayTypesSignatures[PrimitiveType.CHAR] to llvm.int16Type,
             primitiveArrayTypesSignatures[PrimitiveType.SHORT] to llvm.int16Type,
@@ -380,11 +388,19 @@ internal class RTTIGenerator(
 
     private fun mapRuntimeType(type: LLVMTypeRef, isObjectType: Boolean): Int {
         if (isObjectType) {
-            require(type == llvm.pointerType) { "Expected object type, got ${type.toTypeString()}" }
+            // Accept both objectPointerType (AS1 with StackMap enabled) and ordinary
+            // pointerType (AS0) object representations, as in CPF 2.2; both use RT_OBJECT.
+            require(type == llvm.objectPointerType || type == llvm.pointerType) {
+                "Expected object type (objectPointerType or pointerType), got ${llvmtype2string(type)}"
+            }
             return RT_OBJECT
         }
 
-        return primitiveRuntimeTypeMap[type] ?: throw Error("Unmapped type: ${type.toTypeString()}")
+        // Preserve CPF 2.2's precise-stackmap fallback for types absent from the primitive map.
+        // With StackMap disabled, retain the unmapped-type error instead of using RT_OBJECT.
+        return primitiveRuntimeTypeMap[type]
+                ?: if (generationState.context.config.enableStackmap) RT_OBJECT
+                else throw Error("Unmapped type: ${llvmtype2string(type)}")
     }
 
     private val debugRuntimeOrNull: LLVMModuleRef? by lazy {
@@ -581,8 +597,13 @@ internal class RTTIGenerator(
 
     private fun getReflectionInfo(irClass: IrClass): ReflectionInfo {
         val packageFragment = irClass.getPackageFragment()
-        // `@kotlin.internal.ReflectionPackageName` is used by test infrastructure.
-        val reflectionPackageName = (packageFragment as? IrFile)?.reflectionPackageName
+        val reflectionPackageName = if (packageFragment is IrFile) {
+            // This annotation is used by test infrastructure.
+            packageFragment.annotations.findAnnotation(KonanFqNames.reflectionPackageName)?.getConstArgument<String>("name")
+        } else {
+            null
+        }
+
         val packageName: String = reflectionPackageName ?: packageFragment.packageFqName.asString() // Compute and store package name in TypeInfo anyways.
         val relativeName: String?
         val flags: Int

@@ -26,6 +26,7 @@ import org.jetbrains.kotlin.gradle.internal.properties.nativeProperties
 import org.jetbrains.kotlin.gradle.plugin.mpp.enabledOnCurrentHostForBinariesCompilation
 import org.jetbrains.kotlin.gradle.report.GradleBuildMetricsReporter
 import org.jetbrains.kotlin.gradle.targets.native.KonanPropertiesBuildService
+import org.jetbrains.kotlin.gradle.targets.native.konanDependenciesUrlOverrides
 import org.jetbrains.kotlin.gradle.targets.native.internal.NativeDistributionTypeProvider
 import org.jetbrains.kotlin.gradle.targets.native.internal.PlatformLibrariesGenerator
 import org.jetbrains.kotlin.gradle.targets.native.internal.getNativeDistributionDependenciesWithNativeDistributionProvider
@@ -112,9 +113,14 @@ internal abstract class KotlinNativeBundleBuildService : BuildService<KotlinNati
         bundleDir: File,
         konanDataDir: String?,
         konanTargets: Set<KonanTarget>,
+        dependenciesUrl: String? = null,
     ): Set<String> {
         val requiredDependencies = mutableSetOf<String>()
-        val distribution = Distribution(bundleDir.absolutePath, konanDataDir = konanDataDir)
+        val distribution = Distribution(
+            bundleDir.absolutePath,
+            konanDataDir = konanDataDir,
+            propertyOverrides = konanDependenciesUrlOverrides(dependenciesUrl),
+        )
         konanTargets.forEach { konanTarget ->
             if (konanTarget.enabledOnCurrentHostForBinariesCompilation) {
                 val konanPropertiesLoader = loadConfigurables(
@@ -143,6 +149,7 @@ internal abstract class KotlinNativeBundleBuildService : BuildService<KotlinNati
         jvmArgs: ListProperty<String>,
         actualNativeHomeDirectory: Provider<File>,
         konanDataDir: Provider<String?>,
+        dependenciesUrl: String?,
     ) {
         val distributionType = NativeDistributionTypeProvider(nativeDistributionType).getDistributionType()
         if (distributionType.mustGeneratePlatformLibs) {
@@ -161,6 +168,7 @@ internal abstract class KotlinNativeBundleBuildService : BuildService<KotlinNati
                     actualNativeHomeDirectory,
                     konanDataDir,
                     nativeCacheKind,
+                    dependenciesUrl,
                 ).generatePlatformLibsIfNeeded()
             }
         }
@@ -175,9 +183,6 @@ internal abstract class KotlinNativeBundleBuildService : BuildService<KotlinNati
             when (archiveType) {
                 ArchiveType.ZIP -> archive.toPath().unzipTo(targetDirectory.toPath())
                 ArchiveType.TAR_GZ -> archive.toPath().unzipTarGz(targetDirectory.toPath())
-                // The Kotlin Gradle plugin only downloads the Kotlin/Native bundle (`.tar.gz`/`.zip`); the `.xip`
-                // whole-Xcode archive is expanded compiler-side by `native/utils` DependencyExtractor, never here.
-                ArchiveType.XIP -> error("Extracting .xip archives is not supported by the Kotlin Gradle plugin.")
             }
         }
     }

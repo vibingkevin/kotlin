@@ -30,7 +30,7 @@ public class SequenceTest {
         TriggerSequence(source).let { s ->
             val result = operation(s)
             assertFalse(s.iterated, "Source should not be iterated before the result is")
-            val _ = result.iterator().hasNext()
+            result.iterator().hasNext()
             assertTrue(s.iterated, "Source should be iterated after the result is iterated")
         }
     }
@@ -532,7 +532,6 @@ public class SequenceTest {
         }
     }
 
-    @Suppress("RETURN_VALUE_NOT_USED")
     @Test fun makeSequenceOneTimeConstrained() {
         val sequence = sequenceOf(1, 2, 3, 4)
         sequence.toList()
@@ -548,8 +547,9 @@ public class SequenceTest {
 
     }
 
-    private fun <T, C : MutableCollection<in T>> Sequence<T>.takeWhileTo(result: C, predicate: (T) -> Boolean) {
+    private fun <T, C : MutableCollection<in T>> Sequence<T>.takeWhileTo(result: C, predicate: (T) -> Boolean): C {
         for (element in this) if (predicate(element)) result.add(element) else break
+        return result
     }
 
     @Test fun sequenceExtensions() {

@@ -42,9 +42,9 @@ public interface JsNode {
      */
     void traverse(JsVisitorWithContext visitor, JsContext ctx);
 
-    @Nullable List<JsComment> getCommentsBeforeNode();
+    List<JsComment> getCommentsBeforeNode();
 
-    @Nullable List<JsComment> getCommentsAfterNode();
+    List<JsComment> getCommentsAfterNode();
 
     void setCommentsBeforeNode(List<JsComment> comment);
 

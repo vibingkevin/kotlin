@@ -19,14 +19,14 @@ private val jvmModulePhases1 = createModulePhases(
     ::ExternalPackageParentPatcherLowering,
     ::FragmentSharedVariablesLowering,
     ::ProcessOptionalAnnotations,
-    ::ExpectDeclarationsRemoveLowering,
+    ::JvmExpectDeclarationRemover,
+    ::ConstEvaluationLowering,
     ::FileClassLowering,
     ::JvmStaticInObjectLowering,
     ::RepeatedAnnotationLowering,
 )
 
 private val jvmFilePhases = createFilePhases(
-    ::ConstEvaluationLowering,
     ::TypeAliasAnnotationMethodsLowering,
 
     ::PatchLambdaOffsetsLowering,

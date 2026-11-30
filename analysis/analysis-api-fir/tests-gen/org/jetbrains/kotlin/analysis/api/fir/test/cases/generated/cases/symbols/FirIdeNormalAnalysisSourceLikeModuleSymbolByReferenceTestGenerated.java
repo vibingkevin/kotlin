@@ -75,30 +75,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
   }
 
   @Test
-  @TestMetadata("companionBlockFunctionLibrary.kt")
-  public void testCompanionBlockFunctionLibrary() {
-    run("companionBlockFunctionLibrary.kt");
-  }
-
-  @Test
-  @TestMetadata("companionBlockPropertyLibrary.kt")
-  public void testCompanionBlockPropertyLibrary() {
-    run("companionBlockPropertyLibrary.kt");
-  }
-
-  @Test
-  @TestMetadata("companionExtensionFunctionLibrary.kt")
-  public void testCompanionExtensionFunctionLibrary() {
-    run("companionExtensionFunctionLibrary.kt");
-  }
-
-  @Test
-  @TestMetadata("companionExtensionPropertyLibrary.kt")
-  public void testCompanionExtensionPropertyLibrary() {
-    run("companionExtensionPropertyLibrary.kt");
-  }
-
-  @Test
   @TestMetadata("constructorParameterViaTypeAlias.kt")
   public void testConstructorParameterViaTypeAlias() {
     run("constructorParameterViaTypeAlias.kt");
@@ -195,21 +171,9 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
   }
 
   @Test
-  @TestMetadata("enumEntriesLibrary.kt")
-  public void testEnumEntriesLibrary() {
-    run("enumEntriesLibrary.kt");
-  }
-
-  @Test
   @TestMetadata("enumValueOf.kt")
   public void testEnumValueOf() {
     run("enumValueOf.kt");
-  }
-
-  @Test
-  @TestMetadata("enumValueOfLibrary.kt")
-  public void testEnumValueOfLibrary() {
-    run("enumValueOfLibrary.kt");
   }
 
   @Test
@@ -798,12 +762,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
     }
 
     @Test
-    @TestMetadata("generatedMemberFunction.kt")
-    public void testGeneratedMemberFunction() {
-      run("generatedMemberFunction.kt");
-    }
-
-    @Test
     @TestMetadata("generatedNestedClassInLocalClass.kt")
     public void testGeneratedNestedClassInLocalClass() {
       run("generatedNestedClassInLocalClass.kt");
@@ -819,12 +777,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleSymbolByReferenceTestGenerated 
     @TestMetadata("generatedScriptLocalClass.kts")
     public void testGeneratedScriptLocalClass() {
       run("generatedScriptLocalClass.kts");
-    }
-
-    @Test
-    @TestMetadata("generatedTopLevelFunction.kt")
-    public void testGeneratedTopLevelFunction() {
-      run("generatedTopLevelFunction.kt");
     }
   }
 }

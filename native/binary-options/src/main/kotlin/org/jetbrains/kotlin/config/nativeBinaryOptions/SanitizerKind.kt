@@ -8,4 +8,5 @@ package org.jetbrains.kotlin.config.nativeBinaryOptions
 enum class SanitizerKind {
     ADDRESS,
     THREAD,
+    HWADDRESS,
 }

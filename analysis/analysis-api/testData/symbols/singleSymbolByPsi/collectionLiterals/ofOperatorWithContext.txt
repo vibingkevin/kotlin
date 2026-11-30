@@ -1,10 +1,8 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /MyList.Companion.of
   contextParameters: [
     KaContextParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
@@ -20,14 +18,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: <unused var>
       origin: SOURCE
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(ofOperatorWithContext.kt)
       getContainingJvmClassName: MyList.Companion
@@ -62,8 +57,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: of
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -75,7 +68,6 @@ KaNamedFunctionSymbol:
     type: MyList<T1>
   typeParameters: [
     KaTypeParameterSymbol:
-      anchorPsi: KtTypeParameter
       annotations: []
       isActual: false
       isExpect: false
@@ -85,8 +77,6 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: T1
       origin: SOURCE
-      psi: KtTypeParameter
-      realPsi: KtTypeParameter
       upperBounds: []
       variance: INVARIANT
       visibility: LOCAL
@@ -97,11 +87,11 @@ KaNamedFunctionSymbol:
   ]
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -119,14 +109,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: vals
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaTypeParameterType:
         annotations: []
         type: T1
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(ofOperatorWithContext.kt)
       getContainingJvmClassName: MyList.Companion
@@ -145,5 +131,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: of
   importableFqName: MyList.Companion.of

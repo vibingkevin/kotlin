@@ -1,4 +1,4 @@
-// WASM_IGNORE_FOR: vm=WasmEdge
+// IGNORE_BACKEND: WASM_WASI
 
 fun box(): String {
     var result = "fail"

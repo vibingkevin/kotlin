@@ -80,7 +80,7 @@ inline fun <T> withMessageCollector(
     }
 }
 
-fun getScriptKtFile(
+internal fun getScriptKtFile(
     script: SourceCode,
     scriptCompilationConfiguration: ScriptCompilationConfiguration,
     project: Project,

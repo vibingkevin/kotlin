@@ -18,13 +18,13 @@ class CompositeTypeCheckers(val predicate: (FirCheckerWithMppKind) -> Boolean) :
     constructor(mppKind: MppCheckerKind) : this({ it.mppKind == mppKind })
 
     override val typeRefCheckers: Set<FirTypeRefChecker>
-        field: MutableSet<FirTypeRefChecker> = []
+        field: MutableSet<FirTypeRefChecker> = mutableSetOf()
     override val resolvedTypeRefCheckers: Set<FirResolvedTypeRefChecker>
-        field: MutableSet<FirResolvedTypeRefChecker> = []
+        field: MutableSet<FirResolvedTypeRefChecker> = mutableSetOf()
     override val functionTypeRefCheckers: Set<FirFunctionTypeRefChecker>
-        field: MutableSet<FirFunctionTypeRefChecker> = []
+        field: MutableSet<FirFunctionTypeRefChecker> = mutableSetOf()
     override val intersectionTypeRefCheckers: Set<FirIntersectionTypeRefChecker>
-        field: MutableSet<FirIntersectionTypeRefChecker> = []
+        field: MutableSet<FirIntersectionTypeRefChecker> = mutableSetOf()
 
     @CheckersComponentInternal
     fun register(checkers: TypeCheckers) {

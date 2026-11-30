@@ -19,10 +19,10 @@ class SirEnumCaseBuilder {
     var origin: SirOrigin = SirOrigin.Unknown
     var visibility: SirVisibility = SirVisibility.PUBLIC
     var documentation: String? = null
-    val attributes: MutableList<SirAttribute> = []
-    val bridges: MutableList<SirBridge> = []
+    val attributes: MutableList<SirAttribute> = mutableListOf()
+    val bridges: MutableList<SirBridge> = mutableListOf()
     lateinit var name: String
-    val associatedValueTypes: MutableList<SirType> = []
+    val associatedValueTypes: MutableList<SirType> = mutableListOf()
 
     fun build(): SirEnumCase {
         return SirEnumCaseImpl(

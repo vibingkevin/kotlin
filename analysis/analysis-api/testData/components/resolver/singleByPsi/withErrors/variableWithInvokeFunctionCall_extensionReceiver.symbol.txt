@@ -1,5 +1,5 @@
 KtCallExpression(64,67): 'f()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /invoke(<extension receiver>: kotlin.Int): kotlin.Unit
     ]

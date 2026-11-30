@@ -1,0 +1,9 @@
+Apache License 2.0
+
+This module implements LeakCanary boundary watch for OHOS KMP DFX.
+
+Implementation approach was informed by the Apache 2.0 reference project
+KMPLeakCanary-main (ByteDance). This codebase is an independent OHOS DFX
+evolution; file headers use the project copyright above.
+
+See repository `KMPLeakCanary-main/LICENSE` for the reference project license.

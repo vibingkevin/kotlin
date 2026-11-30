@@ -1,8 +1,6 @@
 KaKotlinPropertySymbol:
-  anchorPsi: KtProperty
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -20,8 +18,6 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(/lazyProp)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -32,7 +28,6 @@ KaKotlinPropertySymbol:
           type: kotlin/String
       ]
       type: kotlin/collections/Set<kotlin/String>
-    typeParameters: []
     visibility: PRIVATE
     getContainingFileSymbol: KaFileSymbol(delegatedPropertyWithAccessors.kt)
     getContainingJvmClassName: DelegatedPropertyWithAccessorsKt
@@ -43,7 +38,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtPropertyAccessor
     annotations: []
     callableId: null
     contextParameters: []
@@ -60,8 +54,6 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: SOURCE
-    psi: KtPropertyAccessor
-    realPsi: KtPropertyAccessor
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -72,14 +64,12 @@ KaKotlinPropertySymbol:
           type: kotlin/String
       ]
       type: kotlin/collections/Set<kotlin/String>
-    typeParameters: []
     valueParameters: []
     visibility: PRIVATE
     getContainingFileSymbol: KaFileSymbol(delegatedPropertyWithAccessors.kt)
     getContainingJvmClassName: DelegatedPropertyWithAccessorsKt
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getLazyProp
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -92,6 +82,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -100,9 +91,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: lazyProp
   origin: SOURCE
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -114,7 +102,6 @@ KaKotlinPropertySymbol:
     ]
     type: kotlin/collections/Set<kotlin/String>
   setter: KaPropertySetterSymbol:
-    anchorPsi: KtPropertyAccessor
     annotations: []
     callableId: null
     contextParameters: []
@@ -132,11 +119,11 @@ KaKotlinPropertySymbol:
     modality: FINAL
     origin: SOURCE
     parameter: KaValueParameterSymbol:
-      anchorPsi: KtPropertyAccessor
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -154,9 +141,6 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: <set-?>
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
@@ -167,28 +151,24 @@ KaKotlinPropertySymbol:
             type: kotlin/String
         ]
         type: kotlin/collections/Set<kotlin/String>
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(delegatedPropertyWithAccessors.kt)
       getContainingJvmClassName: null
       getContainingModule: KaSourceModule "Sources of main"
       deprecation: null
       importableFqName: null
-    psi: KtPropertyAccessor
-    realPsi: KtPropertyAccessor
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: KtPropertyAccessor
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -206,9 +186,6 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: <set-?>
         origin: SOURCE
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -219,7 +196,6 @@ KaKotlinPropertySymbol:
               type: kotlin/String
           ]
           type: kotlin/collections/Set<kotlin/String>
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: KaFileSymbol(delegatedPropertyWithAccessors.kt)
         getContainingJvmClassName: null
@@ -232,7 +208,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: DelegatedPropertyWithAccessorsKt
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: setLazyProp
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -240,5 +215,7 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: DelegatedPropertyWithAccessorsKt
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getLazyProp
+  javaSetterName: setLazyProp
   isInline: false
   importableFqName: lazyProp

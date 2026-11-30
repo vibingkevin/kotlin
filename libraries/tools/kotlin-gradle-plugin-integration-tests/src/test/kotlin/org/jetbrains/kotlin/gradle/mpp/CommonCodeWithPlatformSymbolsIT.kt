@@ -12,8 +12,7 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.testbase.*
 import org.jetbrains.kotlin.gradle.util.replaceWithVersion
 import org.jetbrains.kotlin.test.TestMetadata
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInBuildToolsApi
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInCompilerInfrastructure
+import org.jetbrains.kotlin.testFederation.AffectedByCompiler
 import org.junit.jupiter.api.DisplayName
 
 /**
@@ -22,8 +21,7 @@ import org.junit.jupiter.api.DisplayName
  * [CommonCodeWithPlatformSymbolsIT] should be removed with the IC option when the underlying compiler issue is fixed
  */
 
-@MustRunOnChangesInCompilerInfrastructure
-@MustRunOnChangesInBuildToolsApi
+@AffectedByCompiler
 abstract class CommonCodeWithPlatformSymbolsITBase(
     val platformType: KotlinPlatformType,
     val taskToExecute: String,
@@ -33,22 +31,12 @@ abstract class CommonCodeWithPlatformSymbolsITBase(
         get() = super.defaultBuildOptions.copy(
             logLevel = LogLevel.DEBUG,
             languageVersion = "2.0",
+            enableUnsafeIncrementalCompilationForMultiplatform = false,
             isolatedProjects = when (platformType) {
                 KotlinPlatformType.js -> BuildOptions.IsolatedProjectsMode.DISABLED
                 else -> super.defaultBuildOptions.isolatedProjects
             }
-        ).withUnsafeOptimizationsForMultiplatform(false)
-
-    private fun BuildOptions.withUnsafeOptimizationsForMultiplatform(enabled: Boolean): BuildOptions = when (platformType) {
-        KotlinPlatformType.js -> copy(enableJsUnsafeIncrementalCompilationForMultiplatform = enabled)
-        KotlinPlatformType.wasm -> copy(enableWasmUnsafeIncrementalCompilationForMultiplatform = enabled)
-        else -> copy(enableJvmIncrementalCompilationOfCommonSources = enabled)
-    }
-
-    private fun BuildOptions.withoutJvmClasspathMetadata(): BuildOptions = when (platformType) {
-        KotlinPlatformType.jvm -> copy(jvmClasspathMetadata = false)
-        else -> this
-    }
+        )
 
     private val platformSourceSet = "${platformType.name}Main"
 
@@ -59,7 +47,7 @@ abstract class CommonCodeWithPlatformSymbolsITBase(
         project(
             "kt-62686-mpp-source-set-boundary",
             gradleVersion,
-            buildOptions = defaultBuildOptions.withUnsafeOptimizationsForMultiplatform(true).withoutJvmClasspathMetadata()
+            buildOptions = defaultBuildOptions.copy(enableUnsafeIncrementalCompilationForMultiplatform = true)
         ) {
             buildScriptInjection(setupBuildScript)
 

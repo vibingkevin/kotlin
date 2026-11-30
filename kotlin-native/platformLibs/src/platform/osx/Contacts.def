@@ -2,7 +2,6 @@ depends = CFCGTypes CFNetwork CoreFoundation CoreFoundationBase CoreGraphics Cor
 language = Objective-C
 package = platform.Contacts
 modules = Contacts
-apiNotesSwiftName = true
 
 compilerOpts = -framework Contacts
 linkerOpts = -framework Contacts

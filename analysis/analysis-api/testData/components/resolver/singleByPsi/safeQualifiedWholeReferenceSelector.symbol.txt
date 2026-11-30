@@ -1,5 +1,5 @@
 KtSafeQualifiedExpression(45,49): 'a?.y'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val y: kotlin.Int
     ]

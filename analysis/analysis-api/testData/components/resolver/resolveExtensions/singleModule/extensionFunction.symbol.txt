@@ -1,8 +1,7 @@
 KtNameReferenceExpression(73,108): 'generatedTopLevelExtensionFunction1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       generated/generatedTopLevelExtensionFunction1(<extension receiver>: kotlin.String, boolean: kotlin.Boolean): kotlin.Int
     ]

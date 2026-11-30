@@ -32,13 +32,13 @@ KtParameter(118,127): 'a: MyEnum'
   null
 
 KtTypeReference(121,127): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(121,127): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -46,8 +46,7 @@ KtUserType(121,127): 'MyEnum'
 KtNameReferenceExpression(121,127): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -65,13 +64,13 @@ KtParameter(153,168): 'b: () -> MyEnum'
   null
 
 KtTypeReference(156,168): '() -> MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function0
     ]
 
 KtFunctionType(156,168): '() -> MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function0
     ]
@@ -80,13 +79,13 @@ KtParameterList(156,158): '()'
   null
 
 KtTypeReference(162,168): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(162,168): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -94,8 +93,7 @@ KtUserType(162,168): 'MyEnum'
 KtNameReferenceExpression(162,168): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -119,13 +117,13 @@ KtParameter(187,197): 'b: () -> T'
   null
 
 KtTypeReference(190,197): '() -> T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function0
     ]
 
 KtFunctionType(190,197): '() -> T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function0
     ]
@@ -134,13 +132,13 @@ KtParameterList(190,192): '()'
   null
 
 KtTypeReference(196,197): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(196,197): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -148,20 +146,19 @@ KtUserType(196,197): 'T'
 KtNameReferenceExpression(196,197): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtTypeReference(200,201): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(200,201): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -169,14 +166,13 @@ KtUserType(200,201): 'T'
 KtNameReferenceExpression(200,201): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtCallExpression(204,210): 'TODO()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -184,8 +180,7 @@ KtCallExpression(204,210): 'TODO()'
 KtNameReferenceExpression(204,208): 'TODO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -209,13 +204,13 @@ KtParameter(223,227): 'x: X'
   null
 
 KtTypeReference(226,227): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtUserType(226,227): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
@@ -223,20 +218,19 @@ KtUserType(226,227): 'X'
 KtNameReferenceExpression(226,227): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtTypeReference(230,231): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtUserType(230,231): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
@@ -244,14 +238,13 @@ KtUserType(230,231): 'X'
 KtNameReferenceExpression(230,231): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtCallExpression(234,240): 'TODO()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -259,8 +252,7 @@ KtCallExpression(234,240): 'TODO()'
 KtNameReferenceExpression(234,238): 'TODO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -278,13 +270,13 @@ KtParameter(251,261): 'b: Boolean'
   null
 
 KtTypeReference(254,261): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
 
 KtUserType(254,261): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -292,8 +284,7 @@ KtUserType(254,261): 'Boolean'
 KtNameReferenceExpression(254,261): 'Boolean'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -302,13 +293,13 @@ KtParameter(263,269): 'i: Int'
   null
 
 KtTypeReference(266,269): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(266,269): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -316,8 +307,7 @@ KtUserType(266,269): 'Int'
 KtNameReferenceExpression(266,269): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -329,7 +319,7 @@ KtProperty(277,293): 'val L = MyEnum.X'
   null
 
 KtDotQualifiedExpression(285,293): 'MyEnum.X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
@@ -337,8 +327,7 @@ KtDotQualifiedExpression(285,293): 'MyEnum.X'
 KtNameReferenceExpression(285,291): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -346,8 +335,7 @@ KtNameReferenceExpression(285,291): 'MyEnum'
 KtNameReferenceExpression(292,293): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
@@ -356,13 +344,13 @@ KtProperty(299,414): 'val m1: MyEnum = try {'
   null
 
 KtTypeReference(307,313): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(307,313): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -370,8 +358,7 @@ KtUserType(307,313): 'MyEnum'
 KtNameReferenceExpression(307,313): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -385,8 +372,7 @@ KtBlockExpression(320,337): '{'
 KtNameReferenceExpression(330,331): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
@@ -401,13 +387,13 @@ KtParameter(344,356): 'e: Exception'
   null
 
 KtTypeReference(347,356): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
 
 KtUserType(347,356): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -415,8 +401,7 @@ KtUserType(347,356): 'Exception'
 KtNameReferenceExpression(347,356): 'Exception'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -427,8 +412,7 @@ KtBlockExpression(358,375): '{'
 KtNameReferenceExpression(368,369): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Y
     ]
@@ -443,13 +427,13 @@ KtParameter(383,395): 't: Throwable'
   null
 
 KtTypeReference(386,395): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
 
 KtUserType(386,395): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -457,8 +441,7 @@ KtUserType(386,395): 'Throwable'
 KtNameReferenceExpression(386,395): 'Throwable'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -469,8 +452,7 @@ KtBlockExpression(397,414): '{'
 KtNameReferenceExpression(407,408): 'L'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val L: MyEnum
     ]
@@ -479,13 +461,13 @@ KtProperty(420,656): 'val m2: MyEnum = try {'
   null
 
 KtTypeReference(428,434): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(428,434): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -493,8 +475,7 @@ KtUserType(428,434): 'MyEnum'
 KtNameReferenceExpression(428,434): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -508,8 +489,7 @@ KtBlockExpression(441,458): '{'
 KtNameReferenceExpression(451,452): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
@@ -524,13 +504,13 @@ KtParameter(465,477): 'e: Exception'
   null
 
 KtTypeReference(468,477): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
 
 KtUserType(468,477): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -538,8 +518,7 @@ KtUserType(468,477): 'Exception'
 KtNameReferenceExpression(468,477): 'Exception'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -556,8 +535,7 @@ KtBlockExpression(493,518): '{'
 KtNameReferenceExpression(507,508): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
@@ -572,13 +550,13 @@ KtParameter(525,537): 'e: Exception'
   null
 
 KtTypeReference(528,537): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
 
 KtUserType(528,537): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -586,8 +564,7 @@ KtUserType(528,537): 'Exception'
 KtNameReferenceExpression(528,537): 'Exception'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -598,8 +575,7 @@ KtBlockExpression(539,564): '{'
 KtNameReferenceExpression(553,554): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Y
     ]
@@ -614,13 +590,13 @@ KtParameter(572,584): 't: Throwable'
   null
 
 KtTypeReference(575,584): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
 
 KtUserType(575,584): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -628,8 +604,7 @@ KtUserType(575,584): 'Throwable'
 KtNameReferenceExpression(575,584): 'Throwable'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -640,8 +615,7 @@ KtBlockExpression(586,611): '{'
 KtNameReferenceExpression(600,601): 'L'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val L: MyEnum
     ]
@@ -656,13 +630,13 @@ KtParameter(625,637): 't: Throwable'
   null
 
 KtTypeReference(628,637): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
 
 KtUserType(628,637): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -670,8 +644,7 @@ KtUserType(628,637): 'Throwable'
 KtNameReferenceExpression(628,637): 'Throwable'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -682,14 +655,13 @@ KtBlockExpression(639,656): '{'
 KtNameReferenceExpression(649,650): 'L'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val L: MyEnum
     ]
 
 KtCallExpression(662,803): 'foo('
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo(a: MyEnum): kotlin.Unit
     ]
@@ -697,8 +669,7 @@ KtCallExpression(662,803): 'foo('
 KtNameReferenceExpression(662,665): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo(a: MyEnum): kotlin.Unit
     ]
@@ -718,8 +689,7 @@ KtBlockExpression(679,704): '{'
 KtNameReferenceExpression(693,694): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
@@ -734,13 +704,13 @@ KtParameter(711,723): 'e: Exception'
   null
 
 KtTypeReference(714,723): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
 
 KtUserType(714,723): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -748,8 +718,7 @@ KtUserType(714,723): 'Exception'
 KtNameReferenceExpression(714,723): 'Exception'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -760,8 +729,7 @@ KtBlockExpression(725,750): '{'
 KtNameReferenceExpression(739,740): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Y
     ]
@@ -776,13 +744,13 @@ KtParameter(758,770): 't: Throwable'
   null
 
 KtTypeReference(761,770): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
 
 KtUserType(761,770): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -790,8 +758,7 @@ KtUserType(761,770): 'Throwable'
 KtNameReferenceExpression(761,770): 'Throwable'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -802,14 +769,13 @@ KtBlockExpression(772,797): '{'
 KtNameReferenceExpression(786,787): 'L'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val L: MyEnum
     ]
 
 KtCallExpression(809,963): 'myRunWithMyEnum {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRunWithMyEnum(b: () -> MyEnum): kotlin.Unit
     ]
@@ -817,8 +783,7 @@ KtCallExpression(809,963): 'myRunWithMyEnum {'
 KtNameReferenceExpression(809,824): 'myRunWithMyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRunWithMyEnum(b: () -> MyEnum): kotlin.Unit
     ]
@@ -844,8 +809,7 @@ KtBlockExpression(839,864): '{'
 KtNameReferenceExpression(853,854): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
@@ -860,13 +824,13 @@ KtParameter(871,883): 'e: Exception'
   null
 
 KtTypeReference(874,883): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
 
 KtUserType(874,883): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -874,8 +838,7 @@ KtUserType(874,883): 'Exception'
 KtNameReferenceExpression(874,883): 'Exception'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -886,8 +849,7 @@ KtBlockExpression(885,910): '{'
 KtNameReferenceExpression(899,900): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Y
     ]
@@ -902,13 +864,13 @@ KtParameter(918,930): 't: Throwable'
   null
 
 KtTypeReference(921,930): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
 
 KtUserType(921,930): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -916,8 +878,7 @@ KtUserType(921,930): 'Throwable'
 KtNameReferenceExpression(921,930): 'Throwable'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -928,14 +889,13 @@ KtBlockExpression(932,957): '{'
 KtNameReferenceExpression(946,947): 'L'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val L: MyEnum
     ]
 
 KtCallExpression(969,1121): 'myRun<MyEnum> {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRun(b: () -> T): T
     ]
@@ -943,8 +903,7 @@ KtCallExpression(969,1121): 'myRun<MyEnum> {'
 KtNameReferenceExpression(969,974): 'myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRun(b: () -> T): T
     ]
@@ -956,13 +915,13 @@ KtTypeProjection(975,981): 'MyEnum'
   null
 
 KtTypeReference(975,981): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(975,981): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -970,8 +929,7 @@ KtUserType(975,981): 'MyEnum'
 KtNameReferenceExpression(975,981): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -997,8 +955,7 @@ KtBlockExpression(997,1022): '{'
 KtNameReferenceExpression(1011,1012): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
@@ -1013,13 +970,13 @@ KtParameter(1029,1041): 'e: Exception'
   null
 
 KtTypeReference(1032,1041): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
 
 KtUserType(1032,1041): 'Exception'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -1027,8 +984,7 @@ KtUserType(1032,1041): 'Exception'
 KtNameReferenceExpression(1032,1041): 'Exception'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Exception
     ]
@@ -1039,8 +995,7 @@ KtBlockExpression(1043,1068): '{'
 KtNameReferenceExpression(1057,1058): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Y
     ]
@@ -1055,13 +1010,13 @@ KtParameter(1076,1088): 't: Throwable'
   null
 
 KtTypeReference(1079,1088): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
 
 KtUserType(1079,1088): 'Throwable'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -1069,8 +1024,7 @@ KtUserType(1079,1088): 'Throwable'
 KtNameReferenceExpression(1079,1088): 'Throwable'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Throwable
     ]
@@ -1081,8 +1035,7 @@ KtBlockExpression(1090,1115): '{'
 KtNameReferenceExpression(1104,1105): 'L'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val L: MyEnum
     ]

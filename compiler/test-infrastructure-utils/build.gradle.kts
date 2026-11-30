@@ -1,15 +1,15 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
+    id("project-tests-convention")
     id("gradle-plugin-compiler-dependency-configuration")
 }
 
 dependencies {
     testFixturesImplementation(libs.opentest4j)
-    testFixturesImplementation(libs.junit.jupiter.api)
-
     testFixturesApi(testFixtures(project(":compiler:test-infrastructure-utils.common")))
     testFixturesImplementation(project(":compiler:fir:entrypoint"))
     testFixturesImplementation(project(":compiler:cli"))
@@ -37,5 +37,5 @@ optInToK1Deprecation()
 testsJar()
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 }

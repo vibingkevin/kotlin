@@ -5,7 +5,7 @@ KtFile: FunctionsWithFunctionReceivers.kt
     <empty list>
   PsiComment(EOL_COMMENT)('// COMPILATION_ERRORS')
   PsiWhiteSpace('\n\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     TYPE_REFERENCE
@@ -67,7 +67,7 @@ KtFile: FunctionsWithFunctionReceivers.kt
       PsiElement(LPAR)('(')
       PsiElement(RPAR)(')')
   PsiWhiteSpace('\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     TYPE_REFERENCE
@@ -145,7 +145,7 @@ KtFile: FunctionsWithFunctionReceivers.kt
       PsiElement(RPAR)(')')
     PsiElement(SEMICOLON)(';')
   PsiWhiteSpace('\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     TYPE_REFERENCE
@@ -223,7 +223,7 @@ KtFile: FunctionsWithFunctionReceivers.kt
       PsiElement(LBRACE)('{')
       PsiElement(RBRACE)('}')
   PsiWhiteSpace('\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     TYPE_PARAMETER_LIST
@@ -302,7 +302,7 @@ KtFile: FunctionsWithFunctionReceivers.kt
   PsiErrorElement:Expecting a top level declaration
     PsiElement(RPAR)(')')
   PsiWhiteSpace('\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     TYPE_PARAMETER_LIST
@@ -359,7 +359,7 @@ KtFile: FunctionsWithFunctionReceivers.kt
       PsiElement(LPAR)('(')
       PsiElement(RPAR)(')')
   PsiWhiteSpace('\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     TYPE_REFERENCE
@@ -389,7 +389,7 @@ KtFile: FunctionsWithFunctionReceivers.kt
       PsiElement(LPAR)('(')
       PsiElement(RPAR)(')')
   PsiWhiteSpace('\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     TYPE_REFERENCE
@@ -421,7 +421,7 @@ KtFile: FunctionsWithFunctionReceivers.kt
       PsiElement(LPAR)('(')
       PsiElement(RPAR)(')')
   PsiWhiteSpace('\n\n')
-  FUNCTION
+  FUN
     PsiComment(EOL_COMMENT)('//--------------')
     PsiWhiteSpace('\n')
     PsiElement(fun)('fun')

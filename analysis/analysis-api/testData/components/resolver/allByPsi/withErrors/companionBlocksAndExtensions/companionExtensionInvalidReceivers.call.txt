@@ -1,152 +1,152 @@
 KtFile: 'companionExtensionInvalidReceivers.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   null
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtClass(65,72): 'class C'
+KtClass(57,64): 'class C'
   null
 
-KtClass(73,83): 'class G<T>'
+KtClass(65,75): 'class G<T>'
   null
 
-KtTypeParameterList(80,83): '<T>'
+KtTypeParameterList(72,75): '<T>'
   null
 
-KtTypeParameter(81,82): 'T'
+KtTypeParameter(73,74): 'T'
   null
 
-KtObjectDeclaration(84,92): 'object O'
+KtObjectDeclaration(76,84): 'object O'
   null
 
-KtNamedFunction(94,132): 'companion fun C?.nullableReceiver() {}'
+KtNamedFunction(86,124): 'companion fun C?.nullableReceiver() {}'
   null
 
-KtDeclarationModifierList(94,103): 'companion'
+KtDeclarationModifierList(86,95): 'companion'
   null
 
-KtTypeReference(108,110): 'C?'
+KtTypeReference(100,102): 'C?'
   null
 
-KtNullableType(108,110): 'C?'
+KtNullableType(100,102): 'C?'
   null
 
-KtUserType(108,109): 'C'
+KtUserType(100,101): 'C'
   null
 
-KtNameReferenceExpression(108,109): 'C'
+KtNameReferenceExpression(100,101): 'C'
   null
 
-KtParameterList(127,129): '()'
+KtParameterList(119,121): '()'
   null
 
-KtBlockExpression(130,132): '{}'
+KtBlockExpression(122,124): '{}'
   null
 
-KtNamedFunction(133,168): 'companion fun O.objectReceiver() {}'
+KtNamedFunction(125,160): 'companion fun O.objectReceiver() {}'
   null
 
-KtDeclarationModifierList(133,142): 'companion'
+KtDeclarationModifierList(125,134): 'companion'
   null
 
-KtTypeReference(147,148): 'O'
+KtTypeReference(139,140): 'O'
   null
 
-KtUserType(147,148): 'O'
+KtUserType(139,140): 'O'
   null
 
-KtNameReferenceExpression(147,148): 'O'
+KtNameReferenceExpression(139,140): 'O'
   null
 
-KtParameterList(163,165): '()'
+KtParameterList(155,157): '()'
   null
 
-KtBlockExpression(166,168): '{}'
+KtBlockExpression(158,160): '{}'
   null
 
-KtNamedFunction(169,230): 'companion inline fun <reified T> T.typeParameterReceiver() {}'
+KtNamedFunction(161,222): 'companion inline fun <reified T> T.typeParameterReceiver() {}'
   null
 
-KtDeclarationModifierList(169,185): 'companion inline'
+KtDeclarationModifierList(161,177): 'companion inline'
   null
 
-KtTypeParameterList(190,201): '<reified T>'
+KtTypeParameterList(182,193): '<reified T>'
   null
 
-KtTypeParameter(191,200): 'reified T'
+KtTypeParameter(183,192): 'reified T'
   null
 
-KtDeclarationModifierList(191,198): 'reified'
+KtDeclarationModifierList(183,190): 'reified'
   null
 
-KtTypeReference(202,203): 'T'
+KtTypeReference(194,195): 'T'
   null
 
-KtUserType(202,203): 'T'
+KtUserType(194,195): 'T'
   null
 
-KtNameReferenceExpression(202,203): 'T'
+KtNameReferenceExpression(194,195): 'T'
   null
 
-KtParameterList(225,227): '()'
+KtParameterList(217,219): '()'
   null
 
-KtBlockExpression(228,230): '{}'
+KtBlockExpression(220,222): '{}'
   null
 
-KtNamedFunction(231,281): 'companion fun G<String>.typeArgumentsReceiver() {}'
+KtNamedFunction(223,273): 'companion fun G<String>.typeArgumentsReceiver() {}'
   null
 
-KtDeclarationModifierList(231,240): 'companion'
+KtDeclarationModifierList(223,232): 'companion'
   null
 
-KtTypeReference(245,254): 'G<String>'
+KtTypeReference(237,246): 'G<String>'
   null
 
-KtUserType(245,254): 'G<String>'
+KtUserType(237,246): 'G<String>'
   null
 
-KtNameReferenceExpression(245,246): 'G'
+KtNameReferenceExpression(237,238): 'G'
   null
 
-KtTypeArgumentList(246,254): '<String>'
+KtTypeArgumentList(238,246): '<String>'
   null
 
-KtTypeProjection(247,253): 'String'
+KtTypeProjection(239,245): 'String'
   null
 
-KtTypeReference(247,253): 'String'
+KtTypeReference(239,245): 'String'
   null
 
-KtUserType(247,253): 'String'
+KtUserType(239,245): 'String'
   null
 
-KtNameReferenceExpression(247,253): 'String'
+KtNameReferenceExpression(239,245): 'String'
   null
 
-KtParameterList(276,278): '()'
+KtParameterList(268,270): '()'
   null
 
-KtBlockExpression(279,281): '{}'
+KtBlockExpression(271,273): '{}'
   null
 
-KtNamedFunction(283,376): 'fun usage() {'
+KtNamedFunction(275,368): 'fun usage() {'
   null
 
-KtParameterList(292,294): '()'
+KtParameterList(284,286): '()'
   null
 
-KtBlockExpression(295,376): '{'
+KtBlockExpression(287,368): '{'
   null
 
-KtDotQualifiedExpression(301,321): 'C.nullableReceiver()'
-  KaSimpleCallResolutionSuccess:
+KtDotQualifiedExpression(293,313): 'C.nullableReceiver()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -165,11 +165,11 @@ KtDotQualifiedExpression(301,321): 'C.nullableReceiver()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(301,302): 'C'
+KtNameReferenceExpression(293,294): 'C'
   null
 
-KtCallExpression(303,321): 'nullableReceiver()'
-  KaSimpleCallResolutionSuccess:
+KtCallExpression(295,313): 'nullableReceiver()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -188,8 +188,8 @@ KtCallExpression(303,321): 'nullableReceiver()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(303,319): 'nullableReceiver'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(295,311): 'nullableReceiver'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -208,32 +208,32 @@ KtNameReferenceExpression(303,319): 'nullableReceiver'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtValueArgumentList(319,321): '()'
+KtValueArgumentList(311,313): '()'
   null
 
-KtDotQualifiedExpression(326,344): 'O.objectReceiver()'
-  KaSimpleCallResolutionError:
+KtDotQualifiedExpression(318,336): 'O.objectReceiver()'
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'objectReceiver'.>
 
-KtNameReferenceExpression(326,327): 'O'
+KtNameReferenceExpression(318,319): 'O'
   null
 
-KtCallExpression(328,344): 'objectReceiver()'
-  KaSimpleCallResolutionError:
+KtCallExpression(320,336): 'objectReceiver()'
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'objectReceiver'.>
 
-KtNameReferenceExpression(328,342): 'objectReceiver'
-  KaSimpleCallResolutionError:
+KtNameReferenceExpression(320,334): 'objectReceiver'
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'objectReceiver'.>
 
-KtValueArgumentList(342,344): '()'
+KtValueArgumentList(334,336): '()'
   null
 
-KtDotQualifiedExpression(349,374): 'G.typeArgumentsReceiver()'
-  KaSimpleCallResolutionSuccess:
+KtDotQualifiedExpression(341,366): 'G.typeArgumentsReceiver()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -252,11 +252,11 @@ KtDotQualifiedExpression(349,374): 'G.typeArgumentsReceiver()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(349,350): 'G'
+KtNameReferenceExpression(341,342): 'G'
   null
 
-KtCallExpression(351,374): 'typeArgumentsReceiver()'
-  KaSimpleCallResolutionSuccess:
+KtCallExpression(343,366): 'typeArgumentsReceiver()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -275,8 +275,8 @@ KtCallExpression(351,374): 'typeArgumentsReceiver()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(351,372): 'typeArgumentsReceiver'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(343,364): 'typeArgumentsReceiver'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -295,5 +295,5 @@ KtNameReferenceExpression(351,372): 'typeArgumentsReceiver'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtValueArgumentList(372,374): '()'
+KtValueArgumentList(364,366): '()'
   null

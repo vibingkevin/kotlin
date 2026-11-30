@@ -1,4 +1,0 @@
-FUNCTION:
-  /A.equals
-EQUALITY_BOUND:
-  Missing

@@ -1,287 +1,270 @@
 KtFile: 'companionBlock.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test
     ]
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtClass(65,229): 'class C {'
+KtClass(57,221): 'class C {'
   null
 
-KtClassBody(73,229): '{'
+KtClassBody(65,221): '{'
   null
 
-KtCompanionBlock(79,163): 'companion {'
+KtCompanionBlock(71,155): 'companion {'
   null
 
-KtDeclarationModifierList(79,88): 'companion'
+KtDeclarationModifierList(71,80): 'companion'
   null
 
-KtClassBody(89,163): '{'
+KtClassBody(81,155): '{'
   null
 
-KtNamedFunction(99,111): 'fun foo() {}'
+KtNamedFunction(91,103): 'fun foo() {}'
   null
 
-KtParameterList(106,108): '()'
+KtParameterList(98,100): '()'
   null
 
-KtBlockExpression(109,111): '{}'
+KtBlockExpression(101,103): '{}'
   null
 
-KtProperty(120,131): 'val bar = 1'
+KtProperty(112,123): 'val bar = 1'
   null
 
-KtConstantExpression(130,131): '1'
+KtConstantExpression(122,123): '1'
   null
 
-KtProperty(140,157): 'val baz get() = 2'
+KtProperty(132,149): 'val baz get() = 2'
   null
 
-KtPropertyAccessor(148,157): 'get() = 2'
+KtPropertyAccessor(140,149): 'get() = 2'
   null
 
-KtParameterList(151,153): '()'
+KtParameterList(143,145): '()'
   null
 
-KtConstantExpression(156,157): '2'
+KtConstantExpression(148,149): '2'
   null
 
-KtNamedFunction(169,227): 'fun inside() {'
+KtNamedFunction(161,219): 'fun inside() {'
   null
 
-KtParameterList(179,181): '()'
+KtParameterList(171,173): '()'
   null
 
-KtBlockExpression(182,227): '{'
+KtBlockExpression(174,219): '{'
   null
 
-KtCallExpression(192,197): 'foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtCallExpression(184,189): 'foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(192,195): 'foo'
+KtNameReferenceExpression(184,187): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtValueArgumentList(195,197): '()'
+KtValueArgumentList(187,189): '()'
   null
 
-KtNameReferenceExpression(206,209): 'bar'
+KtNameReferenceExpression(198,201): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val bar: kotlin.Int
     ]
 
-KtNameReferenceExpression(218,221): 'baz'
+KtNameReferenceExpression(210,213): 'baz'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val baz: kotlin.Int
     ]
 
-KtNamedFunction(231,319): 'fun usage() {'
+KtNamedFunction(223,311): 'fun usage() {'
   null
 
-KtParameterList(240,242): '()'
+KtParameterList(232,234): '()'
   null
 
-KtBlockExpression(243,319): '{'
+KtBlockExpression(235,311): '{'
   null
 
-KtDotQualifiedExpression(249,256): 'C.foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtDotQualifiedExpression(241,248): 'C.foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(249,250): 'C'
+KtNameReferenceExpression(241,242): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtCallExpression(251,256): 'foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtCallExpression(243,248): 'foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(251,254): 'foo'
+KtNameReferenceExpression(243,246): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtValueArgumentList(254,256): '()'
+KtValueArgumentList(246,248): '()'
   null
 
-KtDotQualifiedExpression(261,266): 'C.bar'
-  KaSimpleSymbolResolutionSuccess:
+KtDotQualifiedExpression(253,258): 'C.bar'
+  KaSymbolResolutionSuccess:
     symbols = [
       val bar: kotlin.Int
     ]
 
-KtNameReferenceExpression(261,262): 'C'
+KtNameReferenceExpression(253,254): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtNameReferenceExpression(263,266): 'bar'
+KtNameReferenceExpression(255,258): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val bar: kotlin.Int
     ]
 
-KtDotQualifiedExpression(271,276): 'C.baz'
-  KaSimpleSymbolResolutionSuccess:
+KtDotQualifiedExpression(263,268): 'C.baz'
+  KaSymbolResolutionSuccess:
     symbols = [
       val baz: kotlin.Int
     ]
 
-KtNameReferenceExpression(271,272): 'C'
+KtNameReferenceExpression(263,264): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtNameReferenceExpression(273,276): 'baz'
+KtNameReferenceExpression(265,268): 'baz'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val baz: kotlin.Int
     ]
 
-KtCallableReferenceExpression(282,288): 'C::foo'
-  KaSimpleSymbolResolutionSuccess:
+KtCallableReferenceExpression(274,280): 'C::foo'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(282,283): 'C'
+KtNameReferenceExpression(274,275): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtNameReferenceExpression(285,288): 'foo'
+KtNameReferenceExpression(277,280): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtCallableReferenceExpression(293,299): 'C::bar'
-  KaSimpleSymbolResolutionSuccess:
+KtCallableReferenceExpression(285,291): 'C::bar'
+  KaSymbolResolutionSuccess:
     symbols = [
       val bar: kotlin.Int
     ]
 
-KtNameReferenceExpression(293,294): 'C'
+KtNameReferenceExpression(285,286): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtNameReferenceExpression(296,299): 'bar'
+KtNameReferenceExpression(288,291): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val bar: kotlin.Int
     ]
 
-KtDotQualifiedExpression(305,317): 'test.C.foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtDotQualifiedExpression(297,309): 'test.C.foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtDotQualifiedExpression(305,311): 'test.C'
+KtDotQualifiedExpression(297,303): 'test.C'
   null
 
-KtNameReferenceExpression(305,309): 'test'
+KtNameReferenceExpression(297,301): 'test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test
     ]
 
-KtNameReferenceExpression(310,311): 'C'
+KtNameReferenceExpression(302,303): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtCallExpression(312,317): 'foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtCallExpression(304,309): 'foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(312,315): 'foo'
+KtNameReferenceExpression(304,307): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtValueArgumentList(315,317): '()'
+KtValueArgumentList(307,309): '()'
   null

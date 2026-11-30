@@ -21,16 +21,13 @@ internal fun Project.includeCommonizedCInteropMetadata(
 }
 
 internal suspend fun Project.includeCommonizedCInteropMetadata(metadataKlib: Zip, compilation: KotlinSharedNativeCompilation) {
+    val commonizerTask = commonizeCInteropTask()?.get() ?: return
     val commonizerDependencyToken = CInteropCommonizerDependent.from(compilation) ?: return
-    val outputDirectory = commonizedOutputDirectory(commonizerDependencyToken) ?: return
+    val outputDirectory = commonizerTask.commonizedOutputDirectory(commonizerDependencyToken) ?: return
 
     metadataKlib.from(outputDirectory) { spec ->
-        spec.into(compilation.cinteropMetadataDirectoryPath())
+        spec.into(cinteropMetadataDirectoryPath(compilation.defaultSourceSet.name))
     }
-}
-
-internal fun KotlinSharedNativeCompilation.cinteropMetadataDirectoryPath(): String {
-    return cinteropMetadataDirectoryPath(defaultSourceSet.name)
 }
 
 internal object CInteropCommonizerCompositeMetadataJarBundling {

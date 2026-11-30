@@ -65,7 +65,6 @@ data class PublishedProject(
         val psmJar: File get() = path.resolve("${artifactsPrefix}-psm.jar")
         val gradleMetadata: File get() = path.resolve("${artifactsPrefix}.module")
         val swiftPmMetadata: File get() = path.resolve("${artifactsPrefix}-swiftpm-metadata.json")
-        val swiftExportMetadata: File get() = path.resolve("${artifactsPrefix}-swift-export-metadata.json")
     }
 
     val rootCoordinate: String = "$group:$name:$version"
@@ -78,11 +77,6 @@ data class PublishedProject(
         get() = Component(
             repository.resolve(group).resolve("${name}-jvm").resolve(version),
             "${name}-jvm-${version}",
-        )
-    val androidMultiplatformComponent: Component
-        get() = Component(
-            repository.resolve(group).resolve("${name}-android").resolve(version),
-            "${name}-android-${version}",
         )
 }
 
@@ -265,7 +259,12 @@ fun TestProject.includeBuild(
     }
 }
 
-fun TestProject.dumpKlibMetadataSignatures(klib: File): String {
+
+fun TestProject.dumpKlibMetadata(klib: File) = dumpKlib(klib, "dump-metadata")
+
+fun TestProject.dumpKlibMetadataSignatures(klib: File) = dumpKlib(klib, "dump-metadata-signatures")
+
+private fun TestProject.dumpKlib(klib: File, dumpMethod: String): String {
     val dumpName = "dump_${UUID.randomUUID().toString().replace("-", "_")}"
     val outputFile = projectPath.resolve(dumpName).toFile()
     outputFile.createNewFile()
@@ -294,7 +293,7 @@ fun TestProject.dumpKlibMetadataSignatures(klib: File): String {
                             null,
                             PrintStream(it),
                             System.err,
-                            arrayOf("dump-metadata", klib.path, "-dump-metadata-test-mode", "ultracompact-with-stable-order")
+                            arrayOf(dumpMethod, klib.path)
                         ) as Int
                         if (result != 0) {
                             error("Couldn't dump metadata klib at ${klib}. Stdout:\n${outputFile.readText()}")

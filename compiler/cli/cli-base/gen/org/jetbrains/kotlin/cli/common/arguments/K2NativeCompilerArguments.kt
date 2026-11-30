@@ -98,6 +98,17 @@ The default value is 1.""",
         }
 
     @Argument(
+        value = "-Xbundle-id",
+        valueDescription = "<id>",
+        description = "Bundle ID to be set in the Info.plist file of the produced framework. This option is deprecated. Please use '-Xbinary=bundleId=<id>'.",
+    )
+    var bundleId: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
         value = "-Xcache-directory",
         valueDescription = "<path>",
         description = "Path to the directory containing caches.",
@@ -175,6 +186,17 @@ The default value is 1.""",
         }
 
     @Argument(
+        value = "-Xdestroy-runtime-mode",
+        valueDescription = "<mode>",
+        description = "When to destroy the runtime – 'legacy' and 'on-shutdown' are currently supported. Note that 'legacy' mode is deprecated and will be removed.",
+    )
+    var destroyRuntimeMode: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
         value = "-Xdump-built-caches-to",
         valueDescription = "<path>",
         description = "Path to a file where the list of all cache archives produced by this build should be written.",
@@ -243,6 +265,16 @@ This library must be one of the ones passed with '-library'.""",
         }
 
     @Argument(
+        value = "-Xfake-override-validator",
+        description = "Enable the IR fake override validator.",
+    )
+    var fakeOverrideValidator: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
         value = "-Xfile-to-cache",
         valueDescription = "<path>",
         description = "Path to the file to cache.",
@@ -307,6 +339,74 @@ This library must be one of the ones passed with '-library'.""",
         set(value) {
             checkFrozen()
             field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
+        value = "-Xic-remote-namespace",
+        valueDescription = "<name>",
+        description = "Namespace used when addressing Native IC remote cache objects.",
+        delimiter = Argument.Delimiters.none,
+    )
+    var icRemoteNamespace: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
+        value = "-Xic-remote-push",
+        description = "Allow uploading Native IC remote cache entries.",
+    )
+    var icRemotePush: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xic-remote-token-read",
+        valueDescription = "<token>",
+        description = "Authorization header value for Native IC remote cache downloads.",
+        delimiter = Argument.Delimiters.none,
+    )
+    var icRemoteTokenRead: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
+        value = "-Xic-remote-token-write",
+        valueDescription = "<token>",
+        description = "Authorization header value for Native IC remote cache uploads.",
+        delimiter = Argument.Delimiters.none,
+    )
+    var icRemoteTokenWrite: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
+        value = "-Xic-remote-url",
+        valueDescription = "<url>",
+        description = "Base URL for Native IC remote cache HTTP sync.",
+        delimiter = Argument.Delimiters.none,
+    )
+    var icRemoteUrl: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
+        value = "-Xic-symbol-cache-enabled",
+        description = "Enable symbol-based incremental cache invalidation on supported targets. Set to false to use file-based invalidation. Enabled by default.",
+    )
+    var icSymbolCacheEnabled: Boolean = true
+        set(value) {
+            checkFrozen()
+            field = value
         }
 
     @Argument(
@@ -393,6 +493,16 @@ This library must be one of the ones passed with '-library'.""",
         }
 
     @Argument(
+        value = "-Xnative-debuginfo-minify",
+        description = "kotlin.native.debuginfo.minify in gradle.properties: defaults to true if unspecified (valid values: true/false). Only effective for ohos targets.",
+    )
+    var nativeDebuginfoMinify: Boolean? = null
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
         value = "-Xno-objc-generics",
         description = "Disable generics support for framework header.",
     )
@@ -473,6 +583,17 @@ This library must be one of the ones passed with '-library'.""",
         description = "Print IR.",
     )
     var printIr: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xpurge-user-libs",
+        deprecatedName = "--purge_user_libs",
+        description = "Don't link unused libraries even if explicitly specified.",
+    )
+    var purgeUserLibs: Boolean = false
         set(value) {
             checkFrozen()
             field = value
@@ -597,6 +718,19 @@ This library must be one of the ones passed with '-library'.""",
             field = if (value.isNullOrEmpty()) null else value
         }
 
+    @all:Deprecated("")
+    @Argument(
+        value = "-Xworker-exception-handling",
+        valueDescription = "<mode>",
+        description = "Unhandled exception processing in 'Worker.executeAfter'. Possible values: 'legacy' and 'use-hook'. The default value is 'legacy' and for '-memory-model experimental', the default value is 'use-hook'.",
+        deprecatedVersion = "2.4.20",
+    )
+    var workerExceptionHandling: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
     @Argument(
         value = "-Xwrite-dependencies-of-produced-klib-to",
         valueDescription = "<path>",
@@ -686,12 +820,10 @@ This library must be one of the ones passed with '-library'.""",
             field = value
         }
 
-    @all:Deprecated("Use '-generate-test-runner' ('-tr')")
     @Argument(
         value = "-generate-worker-test-runner",
         shortName = "-trw",
         description = "Produce a worker runner for unit tests.",
-        deprecatedVersion = "2.5.0",
     )
     var generateWorkerTestRunner: Boolean = false
         set(value) {

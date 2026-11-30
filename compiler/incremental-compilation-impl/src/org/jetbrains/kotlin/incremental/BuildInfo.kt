@@ -48,10 +48,8 @@ data class BuildInfo(val startTS: Long, val dependencyToAbiSnapshot: Map<String,
 
         fun read(file: File, messageCollector: MessageCollector): BuildInfo? {
             return try {
-                FileInputStream(file).use { fileStream ->
-                    ObjectInputStream(fileStream).use {
-                        it.readBuildInfo()
-                    }
+                ObjectInputStream(FileInputStream(file)).use {
+                    it.readBuildInfo()
                 }
             } catch (e: Exception) {
                 messageCollector.reportException(e, ExceptionLocation.INCREMENTAL_COMPILATION)
@@ -61,10 +59,8 @@ data class BuildInfo(val startTS: Long, val dependencyToAbiSnapshot: Map<String,
 
         fun write(icContext: IncrementalCompilationContext, buildInfo: BuildInfo, file: File) {
             icContext.transaction.write(file.toPath()) {
-                FileOutputStream(file).use { fileStream ->
-                    ObjectOutputStream(fileStream).use {
-                        it.writeBuildInfo(buildInfo)
-                    }
+                ObjectOutputStream(FileOutputStream(file)).use {
+                    it.writeBuildInfo(buildInfo)
                 }
             }
         }

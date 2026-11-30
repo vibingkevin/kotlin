@@ -1,5 +1,4 @@
 KaConstructorSymbol:
-  anchorPsi: KtPrimaryConstructor
   annotations: []
   callableId: null
   containingClassId: Anno
@@ -15,8 +14,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: SOURCE
-  psi: KtPrimaryConstructor
-  realPsi: KtPrimaryConstructor
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -25,11 +22,121 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: KaKotlinPropertySymbol:
+        annotations: []
+        backingFieldSymbol: KaBackingFieldSymbol:
+          annotations: []
+          callableId: null
+          contextParameters: []
+          contextReceivers: []
+          isActual: false
+          isCompanion: false
+          isDelegated: false
+          isExpect: false
+          isExtension: false
+          isExternal: false
+          isNotDefault: false
+          isVal: true
+          location: PROPERTY
+          modality: FINAL
+          name: field
+          origin: PROPERTY_BACKING_FIELD
+          owningProperty: KaKotlinPropertySymbol(/Anno.position)
+          receiverParameter: null
+          returnType: KaUsualClassType:
+            annotations: []
+            typeArguments: []
+            type: kotlin/String
+          visibility: PRIVATE
+          getDispatchReceiver(): KaUsualClassType:
+            annotations: []
+            typeArguments: []
+            type: Anno
+          getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
+          getContainingJvmClassName: Anno
+          getContainingModule: KaSourceModule "Sources of main"
+          deprecation: null
+          importableFqName: null
+        callableId: /Anno.position
+        contextParameters: []
+        contextReceivers: []
+        getter: KaPropertyGetterSymbol:
+          annotations: []
+          callableId: null
+          contextParameters: []
+          contextReceivers: []
+          hasStableParameterNames: true
+          isActual: false
+          isCompanion: false
+          isExpect: false
+          isExtension: false
+          isExternal: false
+          isInline: false
+          isNotDefault: false
+          isOverride: false
+          location: PROPERTY
+          modality: FINAL
+          origin: SOURCE
+          receiverParameter: null
+          returnType: KaUsualClassType:
+            annotations: []
+            typeArguments: []
+            type: kotlin/String
+          valueParameters: []
+          visibility: PUBLIC
+          getDispatchReceiver(): KaUsualClassType:
+            annotations: []
+            typeArguments: []
+            type: Anno
+          getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
+          getContainingJvmClassName: Anno
+          getContainingModule: KaSourceModule "Sources of main"
+          deprecation: null
+          importableFqName: null
+        hasBackingField: true
+        hasGetter: true
+        hasSetter: false
+        initializer: KaNonConstantInitializerValue(val position: String)
+        isActual: false
+        isCompanion: false
+        isConst: false
+        isDelegated: false
+        isExpect: false
+        isExtension: false
+        isExternal: false
+        isFromPrimaryConstructor: true
+        isLateInit: false
+        isOverride: false
+        isStatic: false
+        isVal: true
+        location: CLASS
+        modality: FINAL
+        name: position
+        origin: SOURCE
+        receiverParameter: null
+        returnType: KaUsualClassType:
+          annotations: []
+          typeArguments: []
+          type: kotlin/String
+        setter: null
+        typeParameters: []
+        visibility: PUBLIC
+        getDispatchReceiver(): KaUsualClassType:
+          annotations: []
+          typeArguments: []
+          type: Anno
+        getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
+        getContainingJvmClassName: Anno
+        getContainingModule: KaSourceModule "Sources of main"
+        deprecation: null
+        javaGetterName: getPosition
+        javaSetterName: null
+        isInline: false
+        importableFqName: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -47,15 +154,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: position
       origin: SOURCE
-      primaryConstructorProperty: KaKotlinPropertySymbol(/Anno.position)
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
       getContainingJvmClassName: Anno
@@ -68,11 +171,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: Anno
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: Anno
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: [
     kotlin/annotation/Target(allowedTargets = [kotlin.annotation.AnnotationTarget.TYPE, kotlin.annotation.AnnotationTarget.VALUE_PARAMETER])
       psi: KtAnnotationEntry
@@ -92,8 +193,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Anno
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -109,7 +208,6 @@ KaNamedClassSymbol:
   importableFqName: Anno
 
 KaContextParameterSymbol:
-  anchorPsi: KtParameter
   annotations: [
     Anno(position = "param")
       psi: KtAnnotationEntry
@@ -128,8 +226,6 @@ KaContextParameterSymbol:
   modality: FINAL
   name: parameter1
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaClassErrorType:
     annotations: [
@@ -137,7 +233,6 @@ KaContextParameterSymbol:
         psi: KtAnnotationEntry
     ]
     type: ERROR_TYPE
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
   getContainingJvmClassName: null
@@ -146,7 +241,6 @@ KaContextParameterSymbol:
   importableFqName: null
 
 KaContextParameterSymbol:
-  anchorPsi: KtParameter
   annotations: []
   callableId: null
   contextParameters: []
@@ -162,8 +256,6 @@ KaContextParameterSymbol:
   modality: FINAL
   name: parameter2
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -176,7 +268,6 @@ KaContextParameterSymbol:
         type: ERROR_TYPE
     ]
     type: kotlin/collections/List<@R|Anno|(position = String(str) [evaluated = String(str)])  ERROR CLASS: Symbol not found for Unresolved>
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
   getContainingJvmClassName: null
@@ -185,7 +276,6 @@ KaContextParameterSymbol:
   importableFqName: null
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: Foo
   classKind: CLASS
@@ -202,8 +292,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Foo
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -219,7 +307,6 @@ KaNamedClassSymbol:
   importableFqName: Foo
 
 KaContextParameterSymbol:
-  anchorPsi: KtParameter
   annotations: [
     Anno(position = "param")
       psi: KtAnnotationEntry
@@ -238,8 +325,6 @@ KaContextParameterSymbol:
   modality: FINAL
   name: parameter1
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaClassErrorType:
     annotations: [
@@ -247,7 +332,6 @@ KaContextParameterSymbol:
         psi: KtAnnotationEntry
     ]
     type: ERROR_TYPE
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
   getContainingJvmClassName: null
@@ -256,7 +340,6 @@ KaContextParameterSymbol:
   importableFqName: null
 
 KaContextParameterSymbol:
-  anchorPsi: KtParameter
   annotations: []
   callableId: null
   contextParameters: []
@@ -272,8 +355,6 @@ KaContextParameterSymbol:
   modality: FINAL
   name: parameter2
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -286,7 +367,6 @@ KaContextParameterSymbol:
         type: ERROR_TYPE
     ]
     type: kotlin/collections/List<@R|Anno|(position = String(str) [evaluated = String(str)])  ERROR CLASS: Symbol not found for Unresolved>
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
   getContainingJvmClassName: null
@@ -295,7 +375,6 @@ KaContextParameterSymbol:
   importableFqName: null
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: null
   classKind: CLASS
@@ -312,8 +391,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Foo
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -329,7 +406,6 @@ KaNamedClassSymbol:
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /foo
   contextParameters: []
@@ -353,8 +429,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: foo
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -369,11 +443,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: foo
 
 KaContextParameterSymbol:
-  anchorPsi: KtParameter
   annotations: [
     Anno(position = "param")
       psi: KtAnnotationEntry
@@ -392,8 +464,6 @@ KaContextParameterSymbol:
   modality: FINAL
   name: parameter1
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaClassErrorType:
     annotations: [
@@ -401,7 +471,6 @@ KaContextParameterSymbol:
         psi: KtAnnotationEntry
     ]
     type: ERROR_TYPE
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
   getContainingJvmClassName: null
@@ -410,7 +479,6 @@ KaContextParameterSymbol:
   importableFqName: null
 
 KaContextParameterSymbol:
-  anchorPsi: KtParameter
   annotations: []
   callableId: null
   contextParameters: []
@@ -426,8 +494,6 @@ KaContextParameterSymbol:
   modality: FINAL
   name: parameter2
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -440,7 +506,6 @@ KaContextParameterSymbol:
         type: ERROR_TYPE
     ]
     type: kotlin/collections/List<@R|Anno|(position = String(str) [evaluated = String(str)])  ERROR CLASS: Symbol not found for Unresolved>
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(danglingContextParameterAndAnnotations.kt)
   getContainingJvmClassName: null

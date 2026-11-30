@@ -1,14 +1,17 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
     api(kotlinStdlib())
     implementation(project(":kotlin-util-klib"))
+    implementation(project(":kotlin-util-klib-metadata"))
     implementation(project(":core:compiler.common"))
     implementation(project(":compiler:ir.serialization.common"))
     compileOnly(libs.intellij.fastutil)
@@ -34,7 +37,7 @@ projectTests {
     testData(project(":compiler").isolated, "testData/klib/dump-abi/malformed")
     withJsRuntime()
 
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         outputs.dir(layout.buildDirectory.dir("t"))
         useJUnitPlatform()
     }

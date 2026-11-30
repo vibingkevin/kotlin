@@ -1,0 +1,29 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.builtin>
+final fun platform.builtin/builtin_bswap16(kotlin/Short): kotlin/Short // platform.builtin/builtin_bswap16|builtin_bswap16(kotlin.Short){}[100]
+final fun platform.builtin/builtin_bswap32(kotlin/Int): kotlin/Int // platform.builtin/builtin_bswap32|builtin_bswap32(kotlin.Int){}[100]
+final fun platform.builtin/builtin_bswap64(kotlin/Long): kotlin/Long // platform.builtin/builtin_bswap64|builtin_bswap64(kotlin.Long){}[100]
+final fun platform.builtin/builtin_clear_cache(kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<*>?) // platform.builtin/builtin_clear_cache|builtin_clear_cache(kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.builtin/builtin_clz(kotlin/UInt): kotlin/Int // platform.builtin/builtin_clz|builtin_clz(kotlin.UInt){}[100]
+final fun platform.builtin/builtin_clzl(kotlin/ULong): kotlin/Int // platform.builtin/builtin_clzl|builtin_clzl(kotlin.ULong){}[100]
+final fun platform.builtin/builtin_clzll(kotlin/ULong): kotlin/Int // platform.builtin/builtin_clzll|builtin_clzll(kotlin.ULong){}[100]
+final fun platform.builtin/builtin_clzs(kotlin/UShort): kotlin/Int // platform.builtin/builtin_clzs|builtin_clzs(kotlin.UShort){}[100]
+final fun platform.builtin/builtin_ctz(kotlin/UInt): kotlin/Int // platform.builtin/builtin_ctz|builtin_ctz(kotlin.UInt){}[100]
+final fun platform.builtin/builtin_ctzl(kotlin/ULong): kotlin/Int // platform.builtin/builtin_ctzl|builtin_ctzl(kotlin.ULong){}[100]
+final fun platform.builtin/builtin_ctzll(kotlin/ULong): kotlin/Int // platform.builtin/builtin_ctzll|builtin_ctzll(kotlin.ULong){}[100]
+final fun platform.builtin/builtin_ctzs(kotlin/UShort): kotlin/Int // platform.builtin/builtin_ctzs|builtin_ctzs(kotlin.UShort){}[100]
+final fun platform.builtin/builtin_ffs(kotlin/Int): kotlin/Int // platform.builtin/builtin_ffs|builtin_ffs(kotlin.Int){}[100]
+final fun platform.builtin/builtin_ffsl(kotlin/Long): kotlin/Int // platform.builtin/builtin_ffsl|builtin_ffsl(kotlin.Long){}[100]
+final fun platform.builtin/builtin_ffsll(kotlin/Long): kotlin/Int // platform.builtin/builtin_ffsll|builtin_ffsll(kotlin.Long){}[100]
+final fun platform.builtin/builtin_parity(kotlin/Int): kotlin/Int // platform.builtin/builtin_parity|builtin_parity(kotlin.Int){}[100]
+final fun platform.builtin/builtin_parityl(kotlin/ULong): kotlin/Int // platform.builtin/builtin_parityl|builtin_parityl(kotlin.ULong){}[100]
+final fun platform.builtin/builtin_parityll(kotlin/ULong): kotlin/Int // platform.builtin/builtin_parityll|builtin_parityll(kotlin.ULong){}[100]
+final fun platform.builtin/builtin_popcount(kotlin/Int): kotlin/Int // platform.builtin/builtin_popcount|builtin_popcount(kotlin.Int){}[100]
+final fun platform.builtin/builtin_popcountl(kotlin/Long): kotlin/Int // platform.builtin/builtin_popcountl|builtin_popcountl(kotlin.Long){}[100]
+final fun platform.builtin/builtin_popcountll(kotlin/Long): kotlin/Int // platform.builtin/builtin_popcountll|builtin_popcountll(kotlin.Long){}[100]

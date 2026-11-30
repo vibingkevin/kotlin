@@ -1,13 +1,13 @@
 KtForExpression(15,32): 'for (x in Y()) {}'
   KaCompoundSymbolResolutionError:
-    simpleAttempts = [
-      KaSimpleSymbolResolutionError:
+    attempts = [
+      KaSymbolResolutionError:
         candidateSymbols = []
         diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'iterator' on receiver of type 'Y'.>,
-      KaSimpleSymbolResolutionError:
+      KaSymbolResolutionError:
         candidateSymbols = []
         diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'hasNext'.>,
-      KaSimpleSymbolResolutionError:
+      KaSymbolResolutionError:
         candidateSymbols = []
         diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'next'.>
     ]

@@ -1,5 +1,5 @@
 KtCallExpression(98,109): 'function(1)'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /function(a: kotlin.Char): kotlin.Unit,
       /function(b: kotlin.Boolean): kotlin.Unit,

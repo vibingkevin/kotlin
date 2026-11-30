@@ -1,4 +1,0 @@
-package test
-
-@kotlin.annotation.Retention(value = ...) public final annotation class SimpleAnnotation : kotlin.Annotation {
-}

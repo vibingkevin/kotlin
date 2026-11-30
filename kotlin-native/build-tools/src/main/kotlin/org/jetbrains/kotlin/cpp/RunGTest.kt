@@ -30,6 +30,7 @@ private abstract class RunGTestJob : WorkAction<RunGTestJob.Parameters> {
         val tsanSuppressionsFile: RegularFileProperty
         val executorsClasspath: ConfigurableFileCollection
         val distPath: Property<String>
+        val libCrt: RegularFileProperty
         val dataDirPath: Property<String>
         val targetName: Property<String>
         val executionTimeout: Property<Duration>
@@ -56,6 +57,10 @@ private abstract class RunGTestJob : WorkAction<RunGTestJob.Parameters> {
                 }
                 args("--target=${targetName.get()}")
                 args("--timeout=${executionTimeout.get().toKotlinDuration()}")
+                libCrt.asFile.orNull?.let { args("--libcrt=${it.absolutePath}") }
+                System.getProperty("kotlin.internal.native.test.ohosDeviceId")
+                    ?.takeIf { targetName.get().startsWith("ohos_") && it.isNotBlank() }
+                    ?.let { args("--device-id=$it") }
                 args("--")
                 args(this@with.executable.asFile.get().absolutePath)
                 args("--gtest_output=xml:${reportFileUnprocessed.asFile.get().absolutePath}")
@@ -150,6 +155,10 @@ abstract class RunGTest : DefaultTask() {
     @get:Input
     abstract val distPath: Property<String>
 
+    @get:InputFile
+    @get:Optional
+    abstract val libCrt: RegularFileProperty
+
     @get:Input
     @get:Optional
     abstract val dataDirPath: Property<String>
@@ -167,6 +176,7 @@ abstract class RunGTest : DefaultTask() {
             tsanSuppressionsFile.set(this@RunGTest.tsanSuppressionsFile)
             executorsClasspath.from(this@RunGTest.executorsClasspath)
             distPath.set(this@RunGTest.distPath)
+            libCrt.set(this@RunGTest.libCrt)
             dataDirPath.set(this@RunGTest.dataDirPath)
             targetName.set(this@RunGTest.target.get().name)
             executionTimeout.set(this@RunGTest.executionTimeout)

@@ -1,0 +1,8 @@
+package = platform.CryptoArchitectureKit.CryptoAsymKeyApi
+headers = CryptoArchitectureKit/crypto_asym_key.h
+headerFilter = CryptoArchitectureKit/crypto_asym_key.h
+depends = CryptoCommonApi
+linkerOpts = -lohcrypto
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

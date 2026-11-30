@@ -70,7 +70,7 @@ public interface KaFunctionalTypeRenderer {
                         }
                     },
                     {
-                        if (type.contextParameterTypes.isNotEmpty()) {
+                        if (type.hasContextReceivers) {
                             typeRenderer.contextReceiversRenderer.renderContextReceivers(analysisSession, type, typeRenderer, printer)
                         }
                     },

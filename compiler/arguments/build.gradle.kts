@@ -4,11 +4,13 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("org.jetbrains.kotlin.jvm")
     id("org.jetbrains.kotlin.plugin.serialization")
+    id("project-tests-convention")
     `jvm-test-suite`
-    id("test-inputs-check")
+    id("test-inputs-check-v2")
 }
 
 description = "Contains a unified representation of Kotlin compiler arguments for current and old Kotlin releases."
@@ -37,10 +39,6 @@ dependencies {
     embedded(project(":compiler:arguments.common")) {
         isTransitive = false
     }
-    compileOnly(project(":generators"))
-    embedded(project(":generators")) {
-        isTransitive = false
-    }
 
     testImplementation(kotlinTest("junit5"))
     testImplementation(project(":compiler:config.jvm"))
@@ -54,7 +52,7 @@ dependencies {
 }
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 }
 
 val generateJson = tasks.register<JavaExec>("generateJson") {
@@ -71,7 +69,6 @@ val generateJson = tasks.register<JavaExec>("generateJson") {
         listOf(outputJsonInResources.get().path)
     }
 
-    systemProperties["teamcity"] = kotlinBuildProperties.isTeamcityBuild.get()
 }
 
 tasks.named("processResources") {
@@ -127,6 +124,7 @@ testing {
             dependencies {
                 implementation(project())
                 implementation("org.jetbrains.kotlin:kotlin-test")
+                implementation(project(":compiler:test-security-manager"))
                 runtimeOnly(project(":compiler:arguments.common"))
                 implementation(relocatedStableRelease)
                 implementation(platform(libs.junit.bom))

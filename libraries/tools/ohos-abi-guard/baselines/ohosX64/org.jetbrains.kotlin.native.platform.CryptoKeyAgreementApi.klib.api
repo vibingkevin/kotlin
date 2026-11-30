@@ -1,0 +1,12 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.CryptoKeyAgreementApi>
+final fun platform.CryptoArchitectureKit.CryptoKeyAgreementApi/OH_CryptoKeyAgreement_Create(kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_CryptoKeyAgreement>>>?): kotlin/UInt // platform.CryptoArchitectureKit.CryptoKeyAgreementApi/OH_CryptoKeyAgreement_Create|OH_CryptoKeyAgreement_Create(kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_CryptoKeyAgreement>>>?){}[100]
+final fun platform.CryptoArchitectureKit.CryptoKeyAgreementApi/OH_CryptoKeyAgreement_Create(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_CryptoKeyAgreement>>>?): kotlin/UInt // platform.CryptoArchitectureKit.CryptoKeyAgreementApi/OH_CryptoKeyAgreement_Create|OH_CryptoKeyAgreement_Create(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_CryptoKeyAgreement>>>?){}[100]
+final fun platform.CryptoArchitectureKit.CryptoKeyAgreementApi/OH_CryptoKeyAgreement_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoKeyAgreement>?) // platform.CryptoArchitectureKit.CryptoKeyAgreementApi/OH_CryptoKeyAgreement_Destroy|OH_CryptoKeyAgreement_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoKeyAgreement>?){}[100]
+final fun platform.CryptoArchitectureKit.CryptoKeyAgreementApi/OH_CryptoKeyAgreement_GenerateSecret(kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoKeyAgreement>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoPrivKey>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoPubKey>?, kotlinx.cinterop/CValuesRef<platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob>?): kotlin/UInt // platform.CryptoArchitectureKit.CryptoKeyAgreementApi/OH_CryptoKeyAgreement_GenerateSecret|OH_CryptoKeyAgreement_GenerateSecret(kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoKeyAgreement>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoPrivKey>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoPubKey>?;kotlinx.cinterop.CValuesRef<platform.CryptoArchitectureKit.CryptoCommonApi.Crypto_DataBlob>?){}[100]

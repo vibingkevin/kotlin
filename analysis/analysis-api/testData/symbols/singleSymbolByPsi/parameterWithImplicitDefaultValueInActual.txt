@@ -1,9 +1,9 @@
 KaValueParameterSymbol:
-  anchorPsi: KtParameter
   annotations: []
   callableId: null
   contextParameters: []
   contextReceivers: []
+  generatedPrimaryConstructorProperty: null
   hasDeclaredDefaultValue: false
   hasDefaultValue: true
   isActual: false
@@ -21,15 +21,11 @@ KaValueParameterSymbol:
   modality: FINAL
   name: param
   origin: SOURCE
-  primaryConstructorProperty: null
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(main.kt)
   getContainingJvmClassName: test.pkg.MainKt

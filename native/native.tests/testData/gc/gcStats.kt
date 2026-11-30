@@ -1,4 +1,6 @@
 // DISABLE_NATIVE: gcType=NOOP
+// CRT does not currently provide GC.lastGCInfo statistics.
+// DISABLE_NATIVE: gcType=CMC
 // FREE_COMPILER_ARGS: -Xbinary=gcSchedulerType=manual -opt-in=kotlin.native.runtime.NativeRuntimeApi,kotlin.ExperimentalStdlibApi,kotlinx.cinterop.ExperimentalForeignApi
 import kotlin.native.runtime.GC
 import kotlin.test.*

@@ -1,9 +1,11 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -33,7 +35,7 @@ dependencies {
     testFixturesApi(platform(libs.junit.bom))
     testFixturesImplementation(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
-    testImplementation(project(":kotlinx-metadata-klib"))
+    testFixturesApi(commonDependency("org.jetbrains.kotlinx", "kotlinx-metadata-klib"))
     testFixturesImplementation(libs.kotlinx.coroutines.core) { isTransitive = false }
 
     testFixturesApi(project(":compiler:cli:cli-native-klib"))
@@ -95,7 +97,14 @@ projectTests {
     nativeTestTask("cachesTest", "caches")
     nativeTestTask("klibTest", "klib")
     nativeTestTask("standaloneTest", "standalone")
-    nativeTestTask("gcTest", "gc")
+    // The gc suite also contains tests importing platform.posix (e.g. memoryDump),
+    // so default platform libraries must be resolvable.
+    nativeTestTask("gcTest", "gc", requirePlatformLibs = true)
+    // The crt-gc suite contains tests importing platform.posix (e.g. crt_cleaner_complex_graph),
+    // so default platform libraries must be resolvable.
+    nativeTestTask("crtGcTest", "crt-gc", requirePlatformLibs = true)
+    nativeTestTask("capiTest", "capi", requirePlatformLibs = true)
+    nativeTestTask("dfxTest", "dfx", requirePlatformLibs = true)
 
     nativeTestTask(
         "test",

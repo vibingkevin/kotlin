@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.SpatialReconKit.SpatialRecon
+headers = spatial/spatial_recon_interface.h
+headerFilter = spatial/spatial_recon_interface.h
+linkerOpts = -lspatial_recon_ndk.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

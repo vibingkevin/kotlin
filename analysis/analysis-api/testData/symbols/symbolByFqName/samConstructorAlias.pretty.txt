@@ -1,1 +1,0 @@
-MyAlias(function: (kotlin.Int) -> kotlin.Int): test.MyAlias /* = test.A */

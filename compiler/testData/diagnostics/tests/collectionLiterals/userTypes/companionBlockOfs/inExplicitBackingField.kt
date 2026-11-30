@@ -1,4 +1,4 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CollectionLiterals +CompanionBlocksAndExtensions
 // RUN_PIPELINE_TILL: BACKEND
 
 class E<T>(val t: T) {

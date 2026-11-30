@@ -1,4 +1,4 @@
-// LANGUAGE: +EagerLambdaAnalysis
+// LANGUAGE: +CollectionLiterals +EagerLambdaAnalysis
 // RUN_PIPELINE_TILL: FRONTEND
 
 class A {

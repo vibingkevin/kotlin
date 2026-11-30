@@ -26,13 +26,13 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirDanglingModifierSymbol
 class FirDanglingModifierListBuilder : FirAnnotationContainerBuilder {
     var source: KtSourceElement? = null
     var resolvePhase: FirResolvePhase = FirResolvePhase.RAW_FIR
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
     lateinit var moduleData: FirModuleData
     lateinit var origin: FirDeclarationOrigin
     var attributes: FirDeclarationAttributes = FirDeclarationAttributes()
     lateinit var diagnostic: ConeDiagnostic
     lateinit var symbol: FirDanglingModifierSymbol
-    val contextParameters: MutableList<FirValueParameter> = []
+    val contextParameters: MutableList<FirValueParameter> = mutableListOf()
 
     override fun build(): FirDanglingModifierList {
         return FirDanglingModifierListImpl(

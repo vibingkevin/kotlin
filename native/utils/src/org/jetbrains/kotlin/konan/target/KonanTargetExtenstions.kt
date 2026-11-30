@@ -18,6 +18,7 @@ fun KonanTarget.binaryFormat() = when (family) {
     Family.OSX -> BinaryFormat.MACH_O
     Family.ANDROID -> BinaryFormat.ELF
     Family.LINUX -> BinaryFormat.ELF
+    Family.OHOS -> BinaryFormat.ELF
     Family.MINGW -> BinaryFormat.PE_COFF
 }
 
@@ -29,9 +30,10 @@ fun KonanTarget.pointerBits() = when (architecture) {
 }
 
 fun KonanTarget.supportsLibBacktrace(): Boolean =
-        this.family.isAppleFamily ||
-                this.family == Family.LINUX ||
-                this.family == Family.ANDROID
+    this.family.isAppleFamily ||
+            this.family == Family.LINUX ||
+            this.family == Family.ANDROID ||
+            this.family == Family.OHOS
 
 // TODO: Add explicit WATCHOS_DEVICE_ARM64 after compiler update.
 fun KonanTarget.supportsCoreSymbolication(): Boolean =
@@ -41,7 +43,7 @@ fun KonanTarget.supportsCoreSymbolication(): Boolean =
                 KonanTarget.WATCHOS_X64, KonanTarget.WATCHOS_SIMULATOR_ARM64
         )
 
-fun KonanTarget.supportsGccUnwind(): Boolean = family == Family.ANDROID || family == Family.LINUX
+fun KonanTarget.supportsGccUnwind(): Boolean = family == Family.ANDROID || family == Family.LINUX || family == Family.OHOS
 // MINGW_X64 target does not support GCC unwind, since its sysroot contains libgcc version < 12 having misfeature, see KT-49240
 fun KonanTarget.supportsWinAPIUnwind(): Boolean = this is KonanTarget.MINGW_X64
 
@@ -58,6 +60,7 @@ fun KonanTarget.supports64BitMulOverflow(): Boolean = when (this) {
 // TODO: Add explicit WATCHOS_DEVICE_ARM64 after compiler update.
 fun KonanTarget.supportsIosCrashLog(): Boolean = when (this) {
     KonanTarget.IOS_ARM64 -> true
+    KonanTarget.WATCHOS_ARM32 -> true
     KonanTarget.WATCHOS_ARM64 -> true
     KonanTarget.TVOS_ARM64 -> true
     else -> false
@@ -88,6 +91,8 @@ fun KonanTarget.needSmallBinary() = when {
 fun KonanTarget.supportedSanitizers(): List<SanitizerKind> =
     when(this) {
         is KonanTarget.LINUX_X64 -> listOf(SanitizerKind.ADDRESS, SanitizerKind.THREAD)
+        is KonanTarget.OHOS_ARM64 -> listOf(SanitizerKind.ADDRESS, SanitizerKind.HWADDRESS, SanitizerKind.THREAD)
+        is KonanTarget.OHOS_X64 -> listOf(SanitizerKind.ADDRESS)
         is KonanTarget.MACOS_X64 -> listOf(SanitizerKind.THREAD)
         is KonanTarget.MACOS_ARM64 -> listOf(SanitizerKind.THREAD)
         // TODO: Enable ASAN on macOS. Currently there's an incompatibility between clang frontend version and clang_rt.asan version.

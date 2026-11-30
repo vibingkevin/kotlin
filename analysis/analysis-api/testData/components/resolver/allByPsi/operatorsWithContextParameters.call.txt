@@ -632,7 +632,7 @@ KtProperty(797,808): 'var a = A()'
   null
 
 KtCallExpression(805,808): 'A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -649,7 +649,7 @@ KtCallExpression(805,808): 'A()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(805,806): 'A'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -672,7 +672,7 @@ KtProperty(813,838): 'var b = SimpleOperators()'
   null
 
 KtCallExpression(821,838): 'SimpleOperators()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -689,7 +689,7 @@ KtCallExpression(821,838): 'SimpleOperators()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(821,836): 'SimpleOperators'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -709,7 +709,7 @@ KtValueArgumentList(836,838): '()'
   null
 
 KtCallExpression(843,1229): 'with(A()){'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -783,7 +783,7 @@ KtCallExpression(843,1229): 'with(A()){'
       }
 
 KtNameReferenceExpression(843,847): 'with'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -863,7 +863,7 @@ KtValueArgument(848,851): 'A()'
   null
 
 KtCallExpression(848,851): 'A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -880,7 +880,7 @@ KtCallExpression(848,851): 'A()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(848,849): 'A'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -921,13 +921,12 @@ KtNameReferenceExpression(877,881): 'this'
   null
 
 KtPrefixExpression(890,899): '+thisProp'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -944,14 +943,11 @@ KtPrefixExpression(890,899): '+thisProp'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -979,13 +975,12 @@ KtPrefixExpression(890,899): '+thisProp'
       valueArgumentMapping = {}
 
 KtOperationReferenceExpression(890,891): '+'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1002,14 +997,11 @@ KtOperationReferenceExpression(890,891): '+'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1037,7 +1029,7 @@ KtOperationReferenceExpression(890,891): '+'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(891,899): 'thisProp'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -1054,13 +1046,12 @@ KtNameReferenceExpression(891,899): 'thisProp'
       typeArgumentsMapping = {}
 
 KtPrefixExpression(908,910): '+a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1077,14 +1068,11 @@ KtPrefixExpression(908,910): '+a'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1112,13 +1100,12 @@ KtPrefixExpression(908,910): '+a'
       valueArgumentMapping = {}
 
 KtOperationReferenceExpression(908,909): '+'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1135,14 +1122,11 @@ KtOperationReferenceExpression(908,909): '+'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1170,7 +1154,7 @@ KtOperationReferenceExpression(908,909): '+'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(909,910): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -1187,13 +1171,12 @@ KtNameReferenceExpression(909,910): 'a'
       typeArgumentsMapping = {}
 
 KtBinaryExpression(919,931): 'thisProp + 1'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1210,14 +1193,11 @@ KtBinaryExpression(919,931): 'thisProp + 1'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1261,7 +1241,7 @@ KtBinaryExpression(919,931): 'thisProp + 1'
       }
 
 KtNameReferenceExpression(919,927): 'thisProp'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -1278,13 +1258,12 @@ KtNameReferenceExpression(919,927): 'thisProp'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(928,929): '+'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1301,14 +1280,11 @@ KtOperationReferenceExpression(928,929): '+'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1355,13 +1331,12 @@ KtConstantExpression(930,931): '1'
   null
 
 KtBinaryExpression(940,945): 'a + 1'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1378,14 +1353,11 @@ KtBinaryExpression(940,945): 'a + 1'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1429,7 +1401,7 @@ KtBinaryExpression(940,945): 'a + 1'
       }
 
 KtNameReferenceExpression(940,941): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -1446,13 +1418,12 @@ KtNameReferenceExpression(940,941): 'a'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(942,943): '+'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1469,14 +1440,11 @@ KtOperationReferenceExpression(942,943): '+'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1523,13 +1491,12 @@ KtConstantExpression(944,945): '1'
   null
 
 KtArrayAccessExpression(954,965): 'thisProp[1]'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1546,14 +1513,11 @@ KtArrayAccessExpression(954,965): 'thisProp[1]'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1597,7 +1561,7 @@ KtArrayAccessExpression(954,965): 'thisProp[1]'
       }
 
 KtNameReferenceExpression(954,962): 'thisProp'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -1620,13 +1584,12 @@ KtConstantExpression(963,964): '1'
   null
 
 KtArrayAccessExpression(974,978): 'a[1]'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1643,14 +1606,11 @@ KtArrayAccessExpression(974,978): 'a[1]'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1694,7 +1654,7 @@ KtArrayAccessExpression(974,978): 'a[1]'
       }
 
 KtNameReferenceExpression(974,975): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -1717,13 +1677,12 @@ KtConstantExpression(976,977): '1'
   null
 
 KtBinaryExpression(987,1004): 'thisProp[1] = A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1740,14 +1699,11 @@ KtBinaryExpression(987,1004): 'thisProp[1] = A()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1805,13 +1761,12 @@ KtBinaryExpression(987,1004): 'thisProp[1] = A()'
       }
 
 KtArrayAccessExpression(987,998): 'thisProp[1]'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1828,14 +1783,11 @@ KtArrayAccessExpression(987,998): 'thisProp[1]'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -1893,7 +1845,7 @@ KtArrayAccessExpression(987,998): 'thisProp[1]'
       }
 
 KtNameReferenceExpression(987,995): 'thisProp'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -1916,13 +1868,12 @@ KtConstantExpression(996,997): '1'
   null
 
 KtOperationReferenceExpression(999,1000): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -1939,14 +1890,11 @@ KtOperationReferenceExpression(999,1000): '='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2004,7 +1952,7 @@ KtOperationReferenceExpression(999,1000): '='
       }
 
 KtCallExpression(1001,1004): 'A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -2021,7 +1969,7 @@ KtCallExpression(1001,1004): 'A()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1001,1002): 'A'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -2041,13 +1989,12 @@ KtValueArgumentList(1002,1004): '()'
   null
 
 KtBinaryExpression(1013,1023): 'a[1] = A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2064,14 +2011,11 @@ KtBinaryExpression(1013,1023): 'a[1] = A()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2129,13 +2073,12 @@ KtBinaryExpression(1013,1023): 'a[1] = A()'
       }
 
 KtArrayAccessExpression(1013,1017): 'a[1]'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2152,14 +2095,11 @@ KtArrayAccessExpression(1013,1017): 'a[1]'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2217,7 +2157,7 @@ KtArrayAccessExpression(1013,1017): 'a[1]'
       }
 
 KtNameReferenceExpression(1013,1014): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -2240,13 +2180,12 @@ KtConstantExpression(1015,1016): '1'
   null
 
 KtOperationReferenceExpression(1018,1019): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2263,14 +2202,11 @@ KtOperationReferenceExpression(1018,1019): '='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2328,7 +2264,7 @@ KtOperationReferenceExpression(1018,1019): '='
       }
 
 KtCallExpression(1020,1023): 'A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -2345,7 +2281,7 @@ KtCallExpression(1020,1023): 'A()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1020,1021): 'A'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -2365,13 +2301,12 @@ KtValueArgumentList(1021,1023): '()'
   null
 
 KtCallExpression(1032,1042): 'thisProp()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaImplicitInvokeCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2388,14 +2323,11 @@ KtCallExpression(1032,1042): 'thisProp()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2423,7 +2355,7 @@ KtCallExpression(1032,1042): 'thisProp()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1032,1040): 'thisProp'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -2443,13 +2375,12 @@ KtValueArgumentList(1040,1042): '()'
   null
 
 KtCallExpression(1051,1054): 'a()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaImplicitInvokeCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2466,14 +2397,11 @@ KtCallExpression(1051,1054): 'a()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2501,7 +2429,7 @@ KtCallExpression(1051,1054): 'a()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1051,1052): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -2521,13 +2449,12 @@ KtValueArgumentList(1052,1054): '()'
   null
 
 KtBinaryExpression(1063,1076): 'thisProp += 1'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2544,14 +2471,11 @@ KtBinaryExpression(1063,1076): 'thisProp += 1'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2595,7 +2519,7 @@ KtBinaryExpression(1063,1076): 'thisProp += 1'
       }
 
 KtNameReferenceExpression(1063,1071): 'thisProp'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -2612,13 +2536,12 @@ KtNameReferenceExpression(1063,1071): 'thisProp'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1072,1074): '+='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2635,14 +2558,11 @@ KtOperationReferenceExpression(1072,1074): '+='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2689,13 +2609,12 @@ KtConstantExpression(1075,1076): '1'
   null
 
 KtBinaryExpression(1085,1091): 'a += 1'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2712,14 +2631,11 @@ KtBinaryExpression(1085,1091): 'a += 1'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2763,7 +2679,7 @@ KtBinaryExpression(1085,1091): 'a += 1'
       }
 
 KtNameReferenceExpression(1085,1086): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -2780,13 +2696,12 @@ KtNameReferenceExpression(1085,1086): 'a'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1087,1089): '+='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -2803,14 +2718,11 @@ KtOperationReferenceExpression(1087,1089): '+='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -2866,7 +2778,6 @@ KtPostfixExpression(1100,1110): 'thisProp++'
           contextArguments = [
             KaImplicitReceiverValue:
               symbol = KaReceiverParameterSymbol:
-                anchorPsi: KtFunctionLiteral
                 annotations: []
                 callableId: null
                 contextParameters: []
@@ -2883,14 +2794,11 @@ KtPostfixExpression(1100,1110): 'thisProp++'
                 name: <receiver>
                 origin: SOURCE
                 owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-                psi: KtFunctionLiteral
-                realPsi: KtFunctionLiteral
                 receiverParameter: null
                 returnType: KaUsualClassType:
                   annotations: []
                   typeArguments: []
                   type: A
-                typeParameters: []
                 visibility: PUBLIC
               type = A
           ]
@@ -2933,7 +2841,7 @@ KtPostfixExpression(1100,1110): 'thisProp++'
         typeArgumentsMapping = {}
 
 KtNameReferenceExpression(1100,1108): 'thisProp'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -2959,7 +2867,6 @@ KtOperationReferenceExpression(1108,1110): '++'
           contextArguments = [
             KaImplicitReceiverValue:
               symbol = KaReceiverParameterSymbol:
-                anchorPsi: KtFunctionLiteral
                 annotations: []
                 callableId: null
                 contextParameters: []
@@ -2976,14 +2883,11 @@ KtOperationReferenceExpression(1108,1110): '++'
                 name: <receiver>
                 origin: SOURCE
                 owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-                psi: KtFunctionLiteral
-                realPsi: KtFunctionLiteral
                 receiverParameter: null
                 returnType: KaUsualClassType:
                   annotations: []
                   typeArguments: []
                   type: A
-                typeParameters: []
                 visibility: PUBLIC
               type = A
           ]
@@ -3026,7 +2930,7 @@ KtOperationReferenceExpression(1108,1110): '++'
         typeArgumentsMapping = {}
 
 KtBinaryExpression(1119,1126): 'a = a++'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -3044,7 +2948,7 @@ KtBinaryExpression(1119,1126): 'a = a++'
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(1119,1120): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -3062,7 +2966,7 @@ KtNameReferenceExpression(1119,1120): 'a'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1121,1122): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -3089,7 +2993,6 @@ KtPostfixExpression(1123,1126): 'a++'
           contextArguments = [
             KaImplicitReceiverValue:
               symbol = KaReceiverParameterSymbol:
-                anchorPsi: KtFunctionLiteral
                 annotations: []
                 callableId: null
                 contextParameters: []
@@ -3106,14 +3009,11 @@ KtPostfixExpression(1123,1126): 'a++'
                 name: <receiver>
                 origin: SOURCE
                 owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-                psi: KtFunctionLiteral
-                realPsi: KtFunctionLiteral
                 receiverParameter: null
                 returnType: KaUsualClassType:
                   annotations: []
                   typeArguments: []
                   type: A
-                typeParameters: []
                 visibility: PUBLIC
               type = A
           ]
@@ -3156,7 +3056,7 @@ KtPostfixExpression(1123,1126): 'a++'
         typeArgumentsMapping = {}
 
 KtNameReferenceExpression(1123,1124): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -3182,7 +3082,6 @@ KtOperationReferenceExpression(1124,1126): '++'
           contextArguments = [
             KaImplicitReceiverValue:
               symbol = KaReceiverParameterSymbol:
-                anchorPsi: KtFunctionLiteral
                 annotations: []
                 callableId: null
                 contextParameters: []
@@ -3199,14 +3098,11 @@ KtOperationReferenceExpression(1124,1126): '++'
                 name: <receiver>
                 origin: SOURCE
                 owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-                psi: KtFunctionLiteral
-                realPsi: KtFunctionLiteral
                 receiverParameter: null
                 returnType: KaUsualClassType:
                   annotations: []
                   typeArguments: []
                   type: A
-                typeParameters: []
                 visibility: PUBLIC
               type = A
           ]
@@ -3249,13 +3145,12 @@ KtOperationReferenceExpression(1124,1126): '++'
         typeArgumentsMapping = {}
 
 KtBinaryExpression(1136,1141): 'b + 1'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3272,14 +3167,11 @@ KtBinaryExpression(1136,1141): 'b + 1'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -3323,7 +3215,7 @@ KtBinaryExpression(1136,1141): 'b + 1'
       }
 
 KtNameReferenceExpression(1136,1137): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -3340,13 +3232,12 @@ KtNameReferenceExpression(1136,1137): 'b'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1138,1139): '+'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3363,14 +3254,11 @@ KtOperationReferenceExpression(1138,1139): '+'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -3417,13 +3305,12 @@ KtConstantExpression(1140,1141): '1'
   null
 
 KtPrefixExpression(1150,1152): '+b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3440,14 +3327,11 @@ KtPrefixExpression(1150,1152): '+b'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -3475,13 +3359,12 @@ KtPrefixExpression(1150,1152): '+b'
       valueArgumentMapping = {}
 
 KtOperationReferenceExpression(1150,1151): '+'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3498,14 +3381,11 @@ KtOperationReferenceExpression(1150,1151): '+'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -3533,7 +3413,7 @@ KtOperationReferenceExpression(1150,1151): '+'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1151,1152): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -3550,13 +3430,12 @@ KtNameReferenceExpression(1151,1152): 'b'
       typeArgumentsMapping = {}
 
 KtArrayAccessExpression(1161,1165): 'b[1]'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3573,14 +3452,11 @@ KtArrayAccessExpression(1161,1165): 'b[1]'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -3624,7 +3500,7 @@ KtArrayAccessExpression(1161,1165): 'b[1]'
       }
 
 KtNameReferenceExpression(1161,1162): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -3647,13 +3523,12 @@ KtConstantExpression(1163,1164): '1'
   null
 
 KtBinaryExpression(1174,1184): 'b[1] = A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3670,14 +3545,11 @@ KtBinaryExpression(1174,1184): 'b[1] = A()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -3735,13 +3607,12 @@ KtBinaryExpression(1174,1184): 'b[1] = A()'
       }
 
 KtArrayAccessExpression(1174,1178): 'b[1]'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3758,14 +3629,11 @@ KtArrayAccessExpression(1174,1178): 'b[1]'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -3823,7 +3691,7 @@ KtArrayAccessExpression(1174,1178): 'b[1]'
       }
 
 KtNameReferenceExpression(1174,1175): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -3846,13 +3714,12 @@ KtConstantExpression(1176,1177): '1'
   null
 
 KtOperationReferenceExpression(1179,1180): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3869,14 +3736,11 @@ KtOperationReferenceExpression(1179,1180): '='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -3934,7 +3798,7 @@ KtOperationReferenceExpression(1179,1180): '='
       }
 
 KtCallExpression(1181,1184): 'A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -3951,7 +3815,7 @@ KtCallExpression(1181,1184): 'A()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1181,1182): 'A'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -3971,13 +3835,12 @@ KtValueArgumentList(1182,1184): '()'
   null
 
 KtCallExpression(1193,1196): 'b()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaImplicitInvokeCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -3994,14 +3857,11 @@ KtCallExpression(1193,1196): 'b()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -4029,7 +3889,7 @@ KtCallExpression(1193,1196): 'b()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1193,1194): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -4049,13 +3909,12 @@ KtValueArgumentList(1194,1196): '()'
   null
 
 KtBinaryExpression(1205,1211): 'b += 1'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -4072,14 +3931,11 @@ KtBinaryExpression(1205,1211): 'b += 1'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -4123,7 +3979,7 @@ KtBinaryExpression(1205,1211): 'b += 1'
       }
 
 KtNameReferenceExpression(1205,1206): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -4140,13 +3996,12 @@ KtNameReferenceExpression(1205,1206): 'b'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1207,1209): '+='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtFunctionLiteral
             annotations: []
             callableId: null
             contextParameters: []
@@ -4163,14 +4018,11 @@ KtOperationReferenceExpression(1207,1209): '+='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-            psi: KtFunctionLiteral
-            realPsi: KtFunctionLiteral
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: A
-            typeParameters: []
             visibility: PUBLIC
           type = A
       ]
@@ -4226,7 +4078,6 @@ KtPostfixExpression(1220,1223): 'b++'
           contextArguments = [
             KaImplicitReceiverValue:
               symbol = KaReceiverParameterSymbol:
-                anchorPsi: KtFunctionLiteral
                 annotations: []
                 callableId: null
                 contextParameters: []
@@ -4243,14 +4094,11 @@ KtPostfixExpression(1220,1223): 'b++'
                 name: <receiver>
                 origin: SOURCE
                 owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-                psi: KtFunctionLiteral
-                realPsi: KtFunctionLiteral
                 receiverParameter: null
                 returnType: KaUsualClassType:
                   annotations: []
                   typeArguments: []
                   type: A
-                typeParameters: []
                 visibility: PUBLIC
               type = A
           ]
@@ -4293,7 +4141,7 @@ KtPostfixExpression(1220,1223): 'b++'
         typeArgumentsMapping = {}
 
 KtNameReferenceExpression(1220,1221): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -4319,7 +4167,6 @@ KtOperationReferenceExpression(1221,1223): '++'
           contextArguments = [
             KaImplicitReceiverValue:
               symbol = KaReceiverParameterSymbol:
-                anchorPsi: KtFunctionLiteral
                 annotations: []
                 callableId: null
                 contextParameters: []
@@ -4336,14 +4183,11 @@ KtOperationReferenceExpression(1221,1223): '++'
                 name: <receiver>
                 origin: SOURCE
                 owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-                psi: KtFunctionLiteral
-                realPsi: KtFunctionLiteral
                 receiverParameter: null
                 returnType: KaUsualClassType:
                   annotations: []
                   typeArguments: []
                   type: A
-                typeParameters: []
                 visibility: PUBLIC
               type = A
           ]
@@ -4398,7 +4242,7 @@ KtProperty(1260,1271): 'var a = A()'
   null
 
 KtCallExpression(1268,1271): 'A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -4415,7 +4259,7 @@ KtCallExpression(1268,1271): 'A()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1268,1269): 'A'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -4438,7 +4282,7 @@ KtProperty(1276,1301): 'var b = SimpleOperators()'
   null
 
 KtCallExpression(1284,1301): 'SimpleOperators()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -4455,7 +4299,7 @@ KtCallExpression(1284,1301): 'SimpleOperators()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1284,1299): 'SimpleOperators'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -4475,7 +4319,7 @@ KtValueArgumentList(1299,1301): '()'
   null
 
 KtPrefixExpression(1307,1309): '+a'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -4506,7 +4350,7 @@ KtPrefixExpression(1307,1309): '+a'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtOperationReferenceExpression(1307,1308): '+'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -4537,7 +4381,7 @@ KtOperationReferenceExpression(1307,1308): '+'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1308,1309): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -4554,7 +4398,7 @@ KtNameReferenceExpression(1308,1309): 'a'
       typeArgumentsMapping = {}
 
 KtBinaryExpression(1314,1319): 'a + 1'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -4601,7 +4445,7 @@ KtBinaryExpression(1314,1319): 'a + 1'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1314,1315): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -4618,7 +4462,7 @@ KtNameReferenceExpression(1314,1315): 'a'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1316,1317): '+'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -4668,7 +4512,7 @@ KtConstantExpression(1318,1319): '1'
   null
 
 KtArrayAccessExpression(1324,1328): 'a[1]'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -4715,7 +4559,7 @@ KtArrayAccessExpression(1324,1328): 'a[1]'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1324,1325): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -4738,7 +4582,7 @@ KtConstantExpression(1326,1327): '1'
   null
 
 KtBinaryExpression(1333,1343): 'a[1] = A()'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -4799,7 +4643,7 @@ KtBinaryExpression(1333,1343): 'a[1] = A()'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtArrayAccessExpression(1333,1337): 'a[1]'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -4860,7 +4704,7 @@ KtArrayAccessExpression(1333,1337): 'a[1]'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1333,1334): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -4883,7 +4727,7 @@ KtConstantExpression(1335,1336): '1'
   null
 
 KtOperationReferenceExpression(1338,1339): '='
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -4944,7 +4788,7 @@ KtOperationReferenceExpression(1338,1339): '='
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtCallExpression(1340,1343): 'A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -4961,7 +4805,7 @@ KtCallExpression(1340,1343): 'A()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1340,1341): 'A'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -4981,7 +4825,7 @@ KtValueArgumentList(1341,1343): '()'
   null
 
 KtCallExpression(1348,1351): 'a()'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaImplicitInvokeCall:
         contextArgumentMapping = {}
@@ -5012,7 +4856,7 @@ KtCallExpression(1348,1351): 'a()'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1348,1349): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5032,7 +4876,7 @@ KtValueArgumentList(1349,1351): '()'
   null
 
 KtBinaryExpression(1356,1362): 'a += 1'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5079,7 +4923,7 @@ KtBinaryExpression(1356,1362): 'a += 1'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1356,1357): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5096,7 +4940,7 @@ KtNameReferenceExpression(1356,1357): 'a'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1358,1360): '+='
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5147,7 +4991,7 @@ KtConstantExpression(1361,1362): '1'
 
 KtPostfixExpression(1367,1370): 'a++'
   KaCompoundVariableAccessCallResolutionAttempt:
-    operationCallAttempt = KaSimpleCallResolutionError:
+    operationCallAttempt = KaCallResolutionError:
       candidateCalls = [
         KaSimpleFunctionCall:
           contextArgumentMapping = {}
@@ -5176,7 +5020,7 @@ KtPostfixExpression(1367,1370): 'a++'
           valueArgumentMapping = {}
       ]
       diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
-    variableCallAttempt = KaSimpleCallResolutionSuccess:
+    variableCallAttempt = KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = null
@@ -5193,7 +5037,7 @@ KtPostfixExpression(1367,1370): 'a++'
         typeArgumentsMapping = {}
 
 KtNameReferenceExpression(1367,1368): 'a'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5211,7 +5055,7 @@ KtNameReferenceExpression(1367,1368): 'a'
 
 KtOperationReferenceExpression(1368,1370): '++'
   KaCompoundVariableAccessCallResolutionAttempt:
-    operationCallAttempt = KaSimpleCallResolutionError:
+    operationCallAttempt = KaCallResolutionError:
       candidateCalls = [
         KaSimpleFunctionCall:
           contextArgumentMapping = {}
@@ -5240,7 +5084,7 @@ KtOperationReferenceExpression(1368,1370): '++'
           valueArgumentMapping = {}
       ]
       diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
-    variableCallAttempt = KaSimpleCallResolutionSuccess:
+    variableCallAttempt = KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = null
@@ -5257,7 +5101,7 @@ KtOperationReferenceExpression(1368,1370): '++'
         typeArgumentsMapping = {}
 
 KtBinaryExpression(1376,1381): 'b + 1'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5304,7 +5148,7 @@ KtBinaryExpression(1376,1381): 'b + 1'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1376,1377): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5321,7 +5165,7 @@ KtNameReferenceExpression(1376,1377): 'b'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1378,1379): '+'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5371,7 +5215,7 @@ KtConstantExpression(1380,1381): '1'
   null
 
 KtPrefixExpression(1386,1388): '+b'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5402,7 +5246,7 @@ KtPrefixExpression(1386,1388): '+b'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtOperationReferenceExpression(1386,1387): '+'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5433,7 +5277,7 @@ KtOperationReferenceExpression(1386,1387): '+'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1387,1388): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5450,7 +5294,7 @@ KtNameReferenceExpression(1387,1388): 'b'
       typeArgumentsMapping = {}
 
 KtArrayAccessExpression(1393,1397): 'b[1]'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5497,7 +5341,7 @@ KtArrayAccessExpression(1393,1397): 'b[1]'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1393,1394): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5520,7 +5364,7 @@ KtConstantExpression(1395,1396): '1'
   null
 
 KtBinaryExpression(1402,1412): 'b[1] = A()'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5581,7 +5425,7 @@ KtBinaryExpression(1402,1412): 'b[1] = A()'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtArrayAccessExpression(1402,1406): 'b[1]'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5642,7 +5486,7 @@ KtArrayAccessExpression(1402,1406): 'b[1]'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1402,1403): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5665,7 +5509,7 @@ KtConstantExpression(1404,1405): '1'
   null
 
 KtOperationReferenceExpression(1407,1408): '='
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5726,7 +5570,7 @@ KtOperationReferenceExpression(1407,1408): '='
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtCallExpression(1409,1412): 'A()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -5743,7 +5587,7 @@ KtCallExpression(1409,1412): 'A()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(1409,1410): 'A'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -5763,7 +5607,7 @@ KtValueArgumentList(1410,1412): '()'
   null
 
 KtCallExpression(1417,1420): 'b()'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaImplicitInvokeCall:
         contextArgumentMapping = {}
@@ -5794,7 +5638,7 @@ KtCallExpression(1417,1420): 'b()'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1417,1418): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5814,7 +5658,7 @@ KtValueArgumentList(1418,1420): '()'
   null
 
 KtBinaryExpression(1425,1431): 'b += 1'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5861,7 +5705,7 @@ KtBinaryExpression(1425,1431): 'b += 1'
     diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
 
 KtNameReferenceExpression(1425,1426): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5878,7 +5722,7 @@ KtNameReferenceExpression(1425,1426): 'b'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(1427,1429): '+='
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -5929,7 +5773,7 @@ KtConstantExpression(1430,1431): '1'
 
 KtPostfixExpression(1436,1439): 'b++'
   KaCompoundVariableAccessCallResolutionAttempt:
-    operationCallAttempt = KaSimpleCallResolutionError:
+    operationCallAttempt = KaCallResolutionError:
       candidateCalls = [
         KaSimpleFunctionCall:
           contextArgumentMapping = {}
@@ -5958,7 +5802,7 @@ KtPostfixExpression(1436,1439): 'b++'
           valueArgumentMapping = {}
       ]
       diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
-    variableCallAttempt = KaSimpleCallResolutionSuccess:
+    variableCallAttempt = KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = null
@@ -5975,7 +5819,7 @@ KtPostfixExpression(1436,1439): 'b++'
         typeArgumentsMapping = {}
 
 KtNameReferenceExpression(1436,1437): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -5993,7 +5837,7 @@ KtNameReferenceExpression(1436,1437): 'b'
 
 KtOperationReferenceExpression(1437,1439): '++'
   KaCompoundVariableAccessCallResolutionAttempt:
-    operationCallAttempt = KaSimpleCallResolutionError:
+    operationCallAttempt = KaCallResolutionError:
       candidateCalls = [
         KaSimpleFunctionCall:
           contextArgumentMapping = {}
@@ -6022,7 +5866,7 @@ KtOperationReferenceExpression(1437,1439): '++'
           valueArgumentMapping = {}
       ]
       diagnostic = ERROR<NO_CONTEXT_ARGUMENT: No context argument for 'a: A' found.>
-    variableCallAttempt = KaSimpleCallResolutionSuccess:
+    variableCallAttempt = KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = null

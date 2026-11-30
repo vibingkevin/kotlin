@@ -1,5 +1,4 @@
 KaContextParameterSymbol:
-  anchorPsi: KtParameter
   annotations: [
     Anno(s = "par")
       psi: KtAnnotationEntry
@@ -18,8 +17,6 @@ KaContextParameterSymbol:
   modality: FINAL
   name: par
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: [
@@ -28,7 +25,6 @@ KaContextParameterSymbol:
     ]
     typeArguments: []
     type: @R|Anno|(s = String(foo) [evaluated = String(foo)])  kotlin/String
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(annotatedLocalContextParameterWithAnnotatedTypeOnProperty.kt)
   getContainingJvmClassName: null

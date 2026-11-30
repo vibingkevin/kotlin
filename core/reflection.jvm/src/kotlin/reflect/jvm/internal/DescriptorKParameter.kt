@@ -45,14 +45,12 @@ internal class DescriptorKParameter(
 
     override val type: KType
         get() {
-            val propertyIfAccessor = callable.propertyIfAccessor
             val type = DescriptorKType(descriptor.type) {
                 val descriptor = descriptor
 
                 if (descriptor is ReceiverParameterDescriptor &&
                     callable.instanceReceiverParameter == descriptor &&
-                    (propertyIfAccessor.overriddenStorage.isFakeOverride ||
-                            callable.descriptor.kind == CallableMemberDescriptor.Kind.FAKE_OVERRIDE)
+                    (callable.overriddenStorage.isFakeOverride || callable.descriptor.kind == CallableMemberDescriptor.Kind.FAKE_OVERRIDE)
                 ) {
                     (callable.container as? KClassImpl<*>)?.java
                         ?: throw KotlinReflectionInternalError("Cannot determine receiver Java type of inherited declaration: $descriptor")
@@ -60,7 +58,7 @@ internal class DescriptorKParameter(
                     callable.caller.parameterTypes[index]
                 }
             }
-            return if (kind == KParameter.Kind.INSTANCE) type else propertyIfAccessor.substituteType(type)
+            return if (kind == KParameter.Kind.INSTANCE) type else callable.substituteType(type)
         }
 
     override val isOptional: Boolean

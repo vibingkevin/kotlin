@@ -6,7 +6,7 @@ buildscript {
 
 apply(plugin = "maven-publish")
 
-val archives = configurations.getByName("archives")
+val archives by configurations
 
 configure<PublishingExtension> {
     publications {

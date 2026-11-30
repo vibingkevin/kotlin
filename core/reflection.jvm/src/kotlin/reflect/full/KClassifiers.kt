@@ -18,7 +18,6 @@
 
 package kotlin.reflect.full
 
-import java.lang.reflect.Type
 import kotlin.reflect.KClass
 import kotlin.reflect.KClassifier
 import kotlin.reflect.KType
@@ -61,7 +60,6 @@ internal fun KClassifier.createTypeImpl(
     nullable: Boolean = false,
     annotations: List<Annotation> = emptyList(),
     mutableCollectionClass: KClass<*>? = null,
-    computeJavaType: Lazy<Type>? = null,
 ): AbstractKType {
     if (useK1Implementation) {
         return createK1KType(arguments, nullable, mutableCollectionClass)
@@ -77,7 +75,6 @@ internal fun KClassifier.createTypeImpl(
         isNothingType = false,
         isSuspendFunctionType = false,
         mutableCollectionClass,
-        computeJavaType,
     )
 }
 

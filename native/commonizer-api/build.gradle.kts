@@ -2,11 +2,13 @@ import org.jetbrains.kotlin.nativeDistribution.useProvidedNativeBootstrapDistrib
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("gradle-plugin-published-compiler-dependency-configuration")
+    id("project-tests-convention")
     id("native-bootstrap-distribution-provisioner")
-    id("test-inputs-check")
+    id("test-inputs-check-v2")
 }
 
 kotlin {
@@ -31,7 +33,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask(javaLauncher = JdkMajorVersion.JDK_21_0) {
+    testTask(jUnitMode = JUnitMode.JUnit5, javaLauncher = JdkMajorVersion.JDK_21_0) {
         useProvidedNativeBootstrapDistribution { distribution ->
             addClasspathProperty("konan.home") {
                 from(distribution.map { it.root })

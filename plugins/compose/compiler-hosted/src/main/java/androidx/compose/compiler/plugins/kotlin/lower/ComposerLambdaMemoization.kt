@@ -26,6 +26,8 @@ import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
 import org.jetbrains.kotlin.backend.common.peek
 import org.jetbrains.kotlin.backend.common.pop
 import org.jetbrains.kotlin.backend.common.push
+import org.jetbrains.kotlin.backend.jvm.codegen.anyTypeArgument
+import org.jetbrains.kotlin.backend.jvm.ir.isInPublicInlineScope
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.ir.IrElement
@@ -41,11 +43,8 @@ import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
 import org.jetbrains.kotlin.ir.symbols.IrTypeParameterSymbol
 import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
 import org.jetbrains.kotlin.ir.types.IrType
-import org.jetbrains.kotlin.ir.types.IrTypeSystemContextImpl
 import org.jetbrains.kotlin.ir.types.isUnit
 import org.jetbrains.kotlin.ir.util.*
-import org.jetbrains.kotlin.ir.types.makeNullable
-import org.jetbrains.kotlin.ir.builders.declarations.addFunction
 import org.jetbrains.kotlin.ir.visitors.transformChildrenVoid
 import org.jetbrains.kotlin.load.kotlin.PackagePartClassUtils
 import org.jetbrains.kotlin.name.Name
@@ -270,11 +269,10 @@ private class ClassContext(override val declaration: IrClass) : DeclarationConte
 
 class ComposerLambdaMemoization(
     context: IrPluginContext,
-    irModule: IrModuleFragment,
     metrics: ModuleMetrics,
     stabilityInferencer: StabilityInferencer,
     featureFlags: FeatureFlags,
-) : AbstractComposeLowering(context, irModule, metrics, stabilityInferencer, featureFlags),
+) : AbstractComposeLowering(context, metrics, stabilityInferencer, featureFlags),
 
     ModuleLoweringPass {
 
@@ -339,7 +337,6 @@ class ComposerLambdaMemoization(
             name = Name.identifier("ComposableSingletons${"$"}$shortName")
         }.also {
             it.createThisReceiverParameter()
-            it.superTypes = listOf(context.irBuiltIns.anyType)
 
             // store the full file path to the file that this class is associated with in an
             // annotation on the class. This will be used by tooling to associate the keys
@@ -508,11 +505,7 @@ class ComposerLambdaMemoization(
                 return result
             }
 
-            return rememberFunctionReference(
-                functionReference.symbol.owner,
-                functionReference.arguments,
-                expression
-            )
+            return rememberFunctionReference(functionReference, expression)
         }
 
         return result
@@ -540,47 +533,17 @@ class ComposerLambdaMemoization(
             return result
         }
 
-        return rememberFunctionReference(
-            referencedFn = result.symbol.owner,
-            arguments = result.arguments,
-            expression = result
-        )
-    }
-
-    override fun visitRichFunctionReference(expression: IrRichFunctionReference): IrExpression {
-        val result = super.visitRichFunctionReference(expression)
-        val referencedFn = expression.reflectionTargetSymbol?.owner ?: return result
-        if (
-            inlineLambdaInfo.isInlineFunctionExpression(expression) ||
-            inlineLambdaInfo.isInlineLambda(referencedFn)
-        ) {
-            // Do not memoize function references used in inline parameters.
-            return result
-        }
-
-        if (result !is IrRichFunctionReference) {
-            // Do not memoize if the shape doesn't match
-            return result
-        }
-
-        @Suppress("UNCHECKED_CAST") // Pinky promise to not add nulls here
-        val boundValues = expression.boundValues as MutableList<IrExpression?>
-        return rememberFunctionReference(
-            referencedFn,
-            boundValues,
-            result
-        )
+        return rememberFunctionReference(result, result)
     }
 
     private fun rememberFunctionReference(
-        referencedFn: IrFunction,
-        arguments: MutableList<IrExpression?>,
+        reference: IrFunctionReference,
         expression: IrExpression,
     ): IrExpression {
         // Get the local captures for local function ref, to make sure we invalidate memoized
         // reference if its capture is different.
-        val localCaptures = if (referencedFn.visibility == DescriptorVisibilities.LOCAL) {
-            declarationContextStack.recordLocalCapture(referencedFn)
+        val localCaptures = if (reference.symbol.owner.visibility == DescriptorVisibilities.LOCAL) {
+            declarationContextStack.recordLocalCapture(reference.symbol.owner)
         } else {
             null
         }
@@ -591,9 +554,9 @@ class ComposerLambdaMemoization(
 
         if (functionContext.canRemember) {
             // Memoize the reference for <expr>::<method>
-            val argumentsAreNull = arguments.all { it == null }
+            val argumentsAreNull = reference.arguments.all { it == null }
             val argumentsAreNullOrStable =
-                arguments.all { it.isNullOrStable(fileContainingDependent = functionContext.declaration.fileOrNull) }
+                reference.arguments.all { it.isNullOrStable(fileContainingDependent = functionContext.declaration.fileOrNull) }
 
             val captures = mutableListOf<IrValueDeclaration>()
             if (localCaptures != null) {
@@ -613,12 +576,12 @@ class ComposerLambdaMemoization(
                     resultType = expression.type
                 ) {
                     // Patch reference arguments in place
-                    for (i in arguments.indices) {
-                        if (arguments[i] == null) continue
+                    for (i in reference.arguments.indices) {
+                        if (reference.arguments[i] == null) continue
 
-                        val tmp = irTemporary(arguments[i])
+                        val tmp = irTemporary(reference.arguments[i])
                         captures.add(tmp)
-                        arguments[i] = irGet(tmp)
+                        reference.arguments[i] = irGet(tmp)
                     }
 
                     +rememberExpression(
@@ -781,13 +744,18 @@ class ComposerLambdaMemoization(
         )
 
         val isComposableContext = currentFunctionContext?.composable == true
-        val originalType = functionExpression.type
-        return if (!collector.hasCaptures) {
+        if (!collector.hasCaptures) {
             val enclosingFunction = currentFunctionContext?.declaration
             val inPublicInlineScope = enclosingFunction?.isInPublicInlineScope == true
-            // lambda will be moved into ComposableSingletons, which is a non-generic object, so nothing stored there may reference type parameters of the enclosing declaration
-            // erase them to their upper bounds: the singleton is a single shared instance and genuinely is not parameterized.
-            functionExpression.type = originalType.eraseTypeParameters()
+            if (!context.platform.isJvm() && hasTypeParameter(expression.type)) {
+                // This is a workaround
+                // for TypeParameters having initial parents (old IrFunctions before deepCopy).
+                // Otherwise it doesn't compile on k/js and k/native (can't find symbols).
+                // Ideally we will find a solution to remap symbols of TypeParameters in
+                // ComposableSingletons properties after ComposerParamTransformer
+                // (deepCopy in ComposerParamTransformer didn't help).
+                return wrapFunctionExpression(declarationContext, functionExpression, collector, isComposableContext)
+            }
             val singleton = irGetComposableSingleton(
                 lambdaExpression = wrapFunctionExpression(
                     declarationContext,
@@ -795,10 +763,10 @@ class ComposerLambdaMemoization(
                     collector,
                     false
                 ),
-                lambdaType = functionExpression.type,
+                lambdaType = expression.type,
                 lambdaName = createSingletonLambdaName(functionExpression)
             )
-            if (inPublicInlineScope) {
+            return if (inPublicInlineScope) {
                 // Public inline functions can't use singleton instance because changes to the function body
                 // can cause ABI incompatibilities. Note that we still generate singleton instances
                 // to ensure that we don't break existing consumers.
@@ -815,31 +783,8 @@ class ComposerLambdaMemoization(
                 singleton
             }
         } else {
-            wrapFunctionExpression(declarationContext, functionExpression, collector, isComposableContext)
+            return wrapFunctionExpression(declarationContext, functionExpression, collector, isComposableContext)
         }
-            .implicitCastTo(originalType) // restore original type of expression after type erasure (in case of singleton get) or wrapper-induced `ComposableLambda` return type
-    }
-
-    private val typeSystem by lazy { IrTypeSystemContextImpl(context.irBuiltIns) }
-
-    /**
-     * Adjusts the type of a lambda read from ComposableSingletons (back to [expectedType], the type the lambda had before its type parameters were erased)
-     * or wrapped by one of `composableLambda*` functions (they return `ComposableLambda` so erase real lambda type)
-     *
-     * Not always needed: a function type is contravariant in its parameters, so for a lambda parameter type `P<S>` the check reduces to `P<S>` <: `P<Any?>`.
-     * not needed for covariant type arguments: `List<S>` is a subtype of `List<Any?>`
-     * but needed for invariant (`MutableList<S>`) and contravariant (`Comparator<S>`) ones, which are not
-     */
-    private fun IrExpression.implicitCastTo(expectedType: IrType): IrExpression {
-        if (type.isSubtypeOf(expectedType, typeSystem)) return this
-        return IrTypeOperatorCallImpl(
-            startOffset = startOffset,
-            endOffset = endOffset,
-            type = expectedType,
-            operator = IrTypeOperator.IMPLICIT_CAST,
-            typeOperand = expectedType,
-            argument = this,
-        )
     }
 
     private fun createSingletonLambdaName(expression: IrFunctionExpression): String {
@@ -857,6 +802,10 @@ class ComposerLambdaMemoization(
         }
     }
 
+    private fun hasTypeParameter(type: IrType): Boolean {
+        return type.anyTypeArgument { true }
+    }
+
     private fun irGetComposableSingleton(
         lambdaExpression: IrExpression,
         lambdaType: IrType,
@@ -872,32 +821,25 @@ class ComposerLambdaMemoization(
                 startOffset = SYNTHETIC_OFFSET
                 endOffset = SYNTHETIC_OFFSET
                 name = Name.identifier(lambdaName)
-                type = lambdaType.makeNullable()
+                type = lambdaType
                 visibility = DescriptorVisibilities.PRIVATE
                 isStatic = context.platform.isJvm()
             }.also { f ->
                 f.correspondingPropertySymbol = p.symbol
                 f.parent = clazz
+                f.initializer = DeclarationIrBuilder(context, clazz.symbol)
+                    .irExprBody(lambdaExpression.markIsTransformedLambda())
             }
             val getter = p.addGetter {
                 returnType = lambdaType
                 visibility = DescriptorVisibilities.INTERNAL
-                origin = IrDeclarationOrigin.GeneratedByPlugin(ComposeCompilerKey)
+                origin = IrDeclarationOrigin.DEFAULT_PROPERTY_ACCESSOR
             }.also { fn ->
                 val thisParam = clazz.thisReceiver!!.copyTo(fn)
                 fn.parent = clazz
                 fn.parameters += thisParam
                 fn.body = DeclarationIrBuilder(context, fn.symbol).irBlockBody {
-                    val backingField = p.backingField!!
-                    +irIf(
-                        condition = irEqualsNull(irGetField(irGet(thisParam), backingField)),
-                        body = irSetField(
-                            irGet(thisParam),
-                            backingField,
-                            lambdaExpression.markIsTransformedLambda()
-                        )
-                    )
-                    +irReturn(irGetField(irGet(thisParam), backingField))
+                    +irReturn(irGetField(irGet(thisParam), p.backingField!!))
                 }
             }
 
@@ -919,7 +861,7 @@ class ComposerLambdaMemoization(
                         fn.parent = clazz
                         fn.parameters += thisParam
                         fn.body = DeclarationIrBuilder(context, fn.symbol).irBlockBody {
-                            +irReturn(irCall(getter).apply { dispatchReceiver = irGet(thisParam) })
+                            +irReturn(irCall(getter))
                         }
                     }
                 }
@@ -1298,8 +1240,7 @@ class ComposerLambdaMemoization(
 
     // TODO(b/315869143): consider hoisting property reference receivers into a variable and memoizing based on them.
     private fun IrValueDeclaration.isPropertyReferenceDelegate() =
-        origin == IrDeclarationOrigin.PROPERTY_DELEGATE && this is IrVariable &&
-                (initializer is IrPropertyReference || initializer is IrRichPropertyReference)
+        origin == IrDeclarationOrigin.PROPERTY_DELEGATE && this is IrVariable && initializer is IrPropertyReference
 }
 
 // This must match the highest value of FunctionXX which is current Function22

@@ -2,9 +2,9 @@
  * Copyright 2010-2021 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
  * that can be found in the LICENSE file.
  */
+// DISABLE_NATIVE: target=ohos_arm64
 // DISABLE_NATIVE: optimizationMode=DEBUG
 // DISABLE_NATIVE: optimizationMode=NO
-// DISABLE_NATIVE: cacheMode=STATIC_ONLY_DIST
 // DISABLE_NATIVE: cacheMode=STATIC_EVERYWHERE
 // DISABLE_NATIVE: cacheMode=STATIC_PER_FILE_EVERYWHERE
 // IGNORE_KLIB_RUNTIME_ERRORS_WITH_CUSTOM_FIRST_STAGE: Native:*

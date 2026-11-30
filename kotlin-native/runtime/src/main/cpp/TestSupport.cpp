@@ -6,15 +6,15 @@
 #include "gtest/gtest.h"
 #include "gmock/gmock.h"
 
-#include "alloc/AllocatorTestSupport.hpp"
+#include "AllocatorTestSupport.hpp"
 #include "ExternalRCRef.hpp"
-#include "gc/GC.hpp"
-#include "mm/GlobalData.hpp"
-#include "mm/GlobalsRegistry.hpp"
-#include "mm/ObjectOps.hpp"
+#include "GC.hpp"
+#include "GlobalData.hpp"
+#include "GlobalsRegistry.hpp"
+#include "ObjectOps.hpp"
 #include "TestSupport.hpp"
-#include "mm/ThreadData.hpp"
-#include "mm/ThreadState.hpp"
+#include "ThreadData.hpp"
+#include "ThreadState.hpp"
 #include "ObjectTestSupport.hpp"
 
 using namespace kotlin;
@@ -60,6 +60,12 @@ extern "C" void Kotlin_TestSupport_AssertClearGlobalState() {
 void kotlin::DeinitMemoryForTests(MemoryState* memoryState) {
     DeinitMemory(memoryState);
     mm::ThreadRegistry::ClearCurrentThreadData();
+}
+
+void kotlin::RunInNewThreadAndClearHeapForTests(std::function<void()> f) {
+    RunInNewThread(f);
+    // Worker teardown publishes allocations to the shared heap.
+    mm::GlobalData::Instance().allocator().clearForTests();
 }
 
 std::ostream& kotlin::operator<<(std::ostream& stream, ThreadState state) {

@@ -7,6 +7,7 @@ package org.jetbrains.kotlin.fir.resolve.inference
 
 import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.config.LanguageFeature
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.expressions.FirExpression
 import org.jetbrains.kotlin.fir.references.builder.buildErrorNamedReference
@@ -241,7 +242,9 @@ class PostponedArgumentsAnalyzer(
 
         val outerCallsContext = CollectionLiteralOuterCandidateContext(topLevelCandidate)
 
-        runCollectionLiteralResolution(atom, precalculatedBounds, context = resolutionContext, outerCandidateContext = outerCallsContext)
+        context(resolutionContext, outerCallsContext) {
+            runCollectionLiteralResolution(atom, precalculatedBounds)
+        }
     }
 
     fun analyzeLambda(

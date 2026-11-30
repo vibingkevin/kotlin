@@ -5,7 +5,9 @@
 
 package org.jetbrains.kotlin.jps.incremental
 
-import org.junit.jupiter.api.Test
+import org.jetbrains.kotlin.jps.incremental.CacheStatus
+import org.jetbrains.kotlin.jps.incremental.loadDiff
+import org.junit.Test
 import kotlin.io.path.Path
 import kotlin.test.assertEquals
 

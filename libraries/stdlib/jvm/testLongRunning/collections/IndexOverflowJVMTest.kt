@@ -30,12 +30,12 @@ class IndexOverflowJVMTest {
             }
         }
 
-        fun assertIndexOverflow(f: () -> Any) {
+        fun assertIndexOverflow(f: () -> Unit) {
             val ex = assertFailsWith<ArithmeticException>(block = f)
             assertTrue(ex.message!!.contains("index", ignoreCase = true))
         }
 
-        fun assertCountOverflow(f: () -> Any) {
+        fun assertCountOverflow(f: () -> Unit) {
             val ex = assertFailsWith<ArithmeticException>(block = f)
             assertTrue(ex.message!!.contains("count", ignoreCase = true))
         }

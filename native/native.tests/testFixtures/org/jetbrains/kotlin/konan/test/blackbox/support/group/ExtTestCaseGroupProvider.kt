@@ -16,7 +16,6 @@ import com.intellij.psi.impl.source.tree.TreeCopyHandler
 import org.jetbrains.kotlin.CoreEnvironmentDeprecation
 import org.jetbrains.kotlin.ObsoleteTestInfrastructure
 import org.jetbrains.kotlin.builtins.StandardNames
-import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime
 import org.jetbrains.kotlin.cli.common.disposeRootInWriteAction
 import org.jetbrains.kotlin.cli.jvm.compiler.EnvironmentConfigFiles
 import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreEnvironment
@@ -186,7 +185,8 @@ private class ExtTestDataFile(
     val isRelevant: Boolean =
         // Checks TARGET_BACKEND/DONT_TARGET_EXACT_BACKEND directives.
         isCompatibleTarget(TargetBackend.NATIVE, testDataFile, /*separatedDirectiveValues=*/ true)
-                && !settings.isDisabledNative(structure.directives)
+                && (!settings.isDisabledNative(structure.directives)
+                || settings.get<ForcedNoopTestRunner>().value)
                 && INCOMPATIBLE_DIRECTIVES.none { it in structure.directives }
                 && structure.directives[API_VERSION].intersect(INCOMPATIBLE_API_VERSIONS).isEmpty()
                 && structure.directives[LANGUAGE_VERSION].intersect(INCOMPATIBLE_LANGUAGE_VERSIONS).isEmpty()
@@ -200,7 +200,7 @@ private class ExtTestDataFile(
         val args = mutableListOf<String>()
         val defaultDirectives = settings.get<RegisteredDirectives>()
         args += defaultDirectives[FREE_COMPILER_ARGS]
-        args += structure.directives[FREE_COMPILER_ARGS]
+        args += structure.directives[FREE_COMPILER_ARGS].map { PredefinedPaths.substitutePlaceholders(it, settings) }
         testDataFileSettings.languageSettings.mapTo(args) { "-XXLanguage:$it" }
         testDataFileSettings.optInsForCompiler.sorted().mapTo(args) { "-opt-in=$it" }
 
@@ -217,6 +217,7 @@ private class ExtTestDataFile(
         }
 
         args += "-opt-in=kotlin.native.internal.InternalForKotlinNative" // for `Any.isPermanent()` and `Any.isStack()`
+        args += "-opt-in=kotlin.native.internal.InternalForKotlinNativeTests" // for ReflectionPackageName
         if (!settings.withPlatformLibs && !structure.directives.contains(WITH_PLATFORM_LIBS))
             args += "-no-default-libs"
         val freeCInteropArgs = structure.directives[FREE_CINTEROP_ARGS]
@@ -314,8 +315,7 @@ private class ExtTestDataFile(
                 handler.psiFactory,
                 oldToNewPackageNameMapping,
                 basePackageName,
-                transformHelpersPackage = false,
-                reflectionPackageNameAnnotation = ReflectionPackageNameAnnotation,
+                transformHelpersPackage = false
             )
             handler.accept(visitor, emptySet())
         }
@@ -426,15 +426,12 @@ private class ExtTestDataFile(
         )
 
         val testFiltering = TestFiltering(
-            when (testKind) {
-                TestKind.REGULAR, TestKind.STANDALONE -> TCTestOutputFilter
-                TestKind.STANDALONE_LLDB -> LLDBTestOutputFilter
-                else -> TestOutputFilter.NO_FILTERING
-            }
+            if (testKind in listOf(TestKind.REGULAR, TestKind.STANDALONE)) TCTestOutputFilter
+            else TestOutputFilter.NO_FILTERING
         )
 
-        val inputDataFile = parseInputDataFile(baseDir = testDataFile.parentFile, structure.directives)
         val lldbSpec = when (testKind) {
+            TestKind.STANDALONE_LLDB -> parseReplLLDBSpec(testDataFile)
             TestKind.STANDALONE_STEPPING -> SteppingLLDBSessionSpec(structure.directives, testDataFile, originalTestSourceFiles)
             else -> null
         }
@@ -442,22 +439,15 @@ private class ExtTestDataFile(
             OutputMatcher { output -> lldbSpec.checkLLDBOutput(output, settings.get()) }
         } ?: parseOutputRegex(structure.directives)
 
-        // LLDB changes whitespace formatting across versions.
-        // Let's squash tab and space sequences to a single space while leaving newlines.
-        val outputDataSanitizer: (String) -> String = when (testKind) {
-            TestKind.STANDALONE_LLDB -> ::normalizeLldbWhitespace
-            else -> { s -> s }
-        }
-
         val expectedExitCode = if (testKind == TestKind.STANDALONE_NO_TR) parseExpectedExitCode(structure.directives)
         else ExitCode.Expected(0)
 
         val expectedTimeoutFailure = parseExpectedTimeoutFailure(structure.directives)
+        val requiresOhosApi = parseRequiresOhosApi(structure.directives)
         val executionTimeoutCheck = if (expectedTimeoutFailure != null) ExecutionTimeout.ShouldExceed(expectedTimeoutFailure)
         else ExecutionTimeout.ShouldNotExceed(settings.get<Timeouts>().executionTimeout)
 
         val fileCheckStage = retrieveFileCheckStage()
-
         val testCase = TestCase(
             id = TestCaseId.TestDataFile(testDataFile),
             kind = testKind,
@@ -465,16 +455,13 @@ private class ExtTestDataFile(
             freeCompilerArgs = assembleFreeCompilerArgs(settings),
             nominalPackageName = testDataFileSettings.nominalPackageName,
             expectedFailure = isExpectedFailure,
+            requiresOhosApi = requiresOhosApi,
             checks = TestRunChecks(
                 executionTimeoutCheck = executionTimeoutCheck,
                 testFiltering = testFiltering,
                 exitCodeCheck = expectedExitCode,
                 outputMatcher = outputMatcher,
-                outputDataFile = parseOutputDataFile(
-                    testDataFile.parentFile,
-                    structure.directives,
-                    sanitizer = outputDataSanitizer,
-                ),
+                outputDataFile = parseOutputDataFile(testDataFile.parentFile, structure.directives),
                 fileCheckMatcher = fileCheckStage?.let { TestRunCheck.FileCheckMatcher(settings, testDataFile) },
             ),
             fileCheckStage = fileCheckStage,
@@ -482,45 +469,14 @@ private class ExtTestDataFile(
                 TestKind.STANDALONE_NO_TR -> {
                     NoTestRunnerExtras(
                         entryPoint = parseEntryPoint(structure.directives),
-                        inputDataFile = inputDataFile,
+                        inputDataFile = parseInputDataFile(baseDir = testDataFile.parentFile, structure.directives),
                         arguments = parseProgramArguments(structure.directives)
                     )
                 }
                 TestKind.REGULAR, TestKind.STANDALONE -> {
                     WithTestRunnerExtras(runnerType = parseTestRunner(structure.directives))
                 }
-                TestKind.STANDALONE_LLDB -> {
-                    val locationFormat = "{ at \${line.file.basename}:\${line.number}{:\${line.column}}}"
-                    val nameFormat = "{ \${module.file.basename}{\\`\${function.name-with-args}{\${frame.no-debug}}}}"
-                    val stopReasonFormat = "{, stop reason = \${thread.stop-reason}}"
-                    val returnValFormat = "{\\nReturn value: \${thread.return-value}}{\\nCompleted expression: \${thread.completed-expression}}"
-                    val activityFormat = "{, activity = '\${thread.info.activity.name}'}{, \${thread.info.trace_messages} messages}"
-                    val lldbTestHelper = ForTestCompileRuntime.transformTestDataPath("native/native.tests/testData/scripts/konan_lldb_test_helper.py")
-                    NoTestRunnerExtras(
-                        entryPoint = parseEntryPoint(structure.directives),
-                        arguments = buildList {
-                            this += "--no-lldbinit"
-                            this += "-b"
-                            this += "-o"
-                            this += "settings set stop-disassembly-display never"
-                            this += "-o"
-                            this += "settings set frame-format \"frame #\${frame.index}: <frame pc>$nameFormat$locationFormat\\n\""
-                            this += "-o"
-                            this += "settings set thread-format \"thread #<thread id>$nameFormat$locationFormat$stopReasonFormat$returnValFormat\\n\""
-                            this += "-o"
-                            this += "settings set thread-stop-format \"thread #<thread id>$activityFormat$stopReasonFormat$returnValFormat\\n\""
-                            this += "-o"
-                            this += "command script import ${settings.get<LLDB>().prettyPrinters.absolutePath}"
-                            this += "-o"
-                            this += "command script import ${lldbTestHelper.absolutePath}"
-                            inputDataFile?.readLines()?.filterNot { it.isBlank() }?.forEach {
-                                this += "-o"
-                                this += it
-                            }
-                        }
-                    )
-                }
-                TestKind.STANDALONE_STEPPING -> {
+                TestKind.STANDALONE_LLDB, TestKind.STANDALONE_STEPPING -> {
                     NoTestRunnerExtras(
                         entryPoint = parseEntryPoint(structure.directives),
                         arguments = lldbSpec!!.generateCLIArguments(settings.get<LLDB>().prettyPrinters)
@@ -908,11 +864,3 @@ fun Settings.isIgnoredTarget(testDataFile: File): Boolean {
         disposeRootInWriteAction(disposable)
     }
 }
-
-internal fun normalizeLldbWhitespace(text: String): String =
-    text.lineSequence()
-        .map { line ->
-            if (line.isBlank()) ""
-            else line.replace(Regex("""[\t ]+"""), " ").trim()
-        }
-        .joinToString("\n")

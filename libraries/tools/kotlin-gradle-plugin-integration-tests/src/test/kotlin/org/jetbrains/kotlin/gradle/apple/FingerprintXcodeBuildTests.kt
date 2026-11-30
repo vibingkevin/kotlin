@@ -42,6 +42,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
         ":${lowerCamelCaseName(FingerprintXcodeBuild.TASK_NAME, "iphonesimulator")}"
 
     @GradleTest
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     fun `local Swift package source content change does not invalidate prepare xcodebuild dump fingerprint task`(version: GradleVersion) {
         project("empty", version) {
             val packageDependency = createPackageDependency()
@@ -52,14 +53,12 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
             build(fingerprintXcodebuildIphoneSimulatorTask) {
                 assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
             }
-
-            val fingerprintFile = localIphonesimulatorDumpFingerprintFile()
-            val initialFingerprint = parseSwiftPMFingerprint(fingerprintFile)
+            val originalFingerprint = readIphonesimulatorFingerprint()
 
             build(fingerprintXcodebuildIphoneSimulatorTask) {
                 assertTasksUpToDate(fingerprintXcodebuildIphoneSimulatorTask)
             }
-            assertEquals(initialFingerprint, parseSwiftPMFingerprint(fingerprintFile))
+            assertEquals(originalFingerprint, readIphonesimulatorFingerprint())
 
             packageDependency.writePackageDependencySource("2")
 
@@ -68,14 +67,15 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
             }
 
             assertEquals(
-                initialFingerprint,
-                parseSwiftPMFingerprint(fingerprintFile),
+                originalFingerprint,
+                readIphonesimulatorFingerprint(),
                 "Changing local Swift package source content should not invalidate the prepare fingerprint task"
             )
         }
     }
 
     @GradleTest
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     fun `adding local Swift package source file does not invalidate prepare xcodebuild dump fingerprint task`(version: GradleVersion) {
         project("empty", version) {
             val packageDependency = createPackageDependency()
@@ -85,9 +85,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
             build(fingerprintXcodebuildIphoneSimulatorTask) {
                 assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
             }
-
-            val fingerprintFile = localIphonesimulatorDumpFingerprintFile()
-            val initialFingerprint = parseSwiftPMFingerprint(fingerprintFile)
+            val originalFingerprint = readIphonesimulatorFingerprint()
 
             packageDependency.resolve("Sources/PackageDependency/Extra.swift").writeText(
                 """
@@ -102,14 +100,15 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
             }
 
             assertEquals(
-                initialFingerprint,
-                parseSwiftPMFingerprint(fingerprintFile),
+                originalFingerprint,
+                readIphonesimulatorFingerprint(),
                 "Adding a local Swift package source file should not invalidate the prepare fingerprint task"
             )
         }
     }
 
     @GradleTest
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     fun `deleting local Swift package source file does not invalidate prepare xcodebuild dump fingerprint task`(version: GradleVersion) {
         project("empty", version) {
             val packageDependency = createPackageDependency()
@@ -128,9 +127,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
             build(fingerprintXcodebuildIphoneSimulatorTask) {
                 assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
             }
-
-            val fingerprintFile = localIphonesimulatorDumpFingerprintFile()
-            val initialFingerprint = parseSwiftPMFingerprint(fingerprintFile)
+            val originalFingerprint = readIphonesimulatorFingerprint()
 
             extraSource.deleteExisting()
 
@@ -139,14 +136,15 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
             }
 
             assertEquals(
-                initialFingerprint,
-                parseSwiftPMFingerprint(fingerprintFile),
+                originalFingerprint,
+                readIphonesimulatorFingerprint(),
                 "Deleting a local Swift package source file should not invalidate the prepare fingerprint task"
             )
         }
     }
 
     @GradleTest
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     fun `changing SwiftPM build settings invalidates prepare xcodebuild dump fingerprint task`(version: GradleVersion) {
         val useAlternateDeploymentTarget = "useAlternateDeploymentTarget"
         val packageDependencyDirName = "PackageDependency"
@@ -172,23 +170,22 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
             build(fingerprintXcodebuildIphoneSimulatorTask) {
                 assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
             }
-
-            val fingerprintFile = localIphonesimulatorDumpFingerprintFile()
-            val initialFingerprint = parseSwiftPMFingerprint(fingerprintFile)
+            val originalFingerprint = readIphonesimulatorFingerprint()
 
             build(fingerprintXcodebuildIphoneSimulatorTask, "-P$useAlternateDeploymentTarget=true") {
                 assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
             }
 
             assertNotEquals(
-                initialFingerprint,
-                parseSwiftPMFingerprint(fingerprintFile),
+                originalFingerprint,
+                readIphonesimulatorFingerprint(),
                 "Changing SwiftPM build settings should invalidate the prepare fingerprint task"
             )
         }
     }
 
     @GradleTest
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     fun `changing remote SwiftPM dependency version invalidates prepare xcodebuild dump fingerprint task`(version: GradleVersion) {
         val useAlternateVersion = "useAlternateVersion"
         val repoName = "RemotePackage"
@@ -212,14 +209,11 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                 build(":convertSyntheticImportProjectIntoDefFileIphonesimulator") {
                     assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
                 }
-
-                val fingerprintFile = localIphonesimulatorDumpFingerprintFile()
-
-                val initialFingerprint = parseSwiftPMFingerprint(fingerprintFile)
-                val originalPackageFingerprint = parseSwiftPMFingerprint(localPackageFingerprintFile())
+                val originalXcodeBuildFingerprint = readIphonesimulatorFingerprint()
+                val originalPackageFingerprint = localPackageFingerprint().readText()
 
                 val lockFile =
-                    projectPath.resolve("build/kotlin/swiftSyntheticPackages/${originalPackageFingerprint.incrementalFingerprint}/Package.resolved")
+                    projectPath.resolve("build/kotlin/swiftSyntheticPackages/${originalPackageFingerprint.split("\n")[1]}/Package.resolved")
                 val originalLockFile = parsePackageResolved(lockFile.readText())
                 assertEquals(listOf("1.0.0"), originalLockFile.pins.map { it.state.version })
 
@@ -232,28 +226,25 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                 val finalLockFile = parsePackageResolved(lockFile.readText())
                 assertEquals(listOf("1.0.1"), finalLockFile.pins.map { it.state.version })
 
-                val updatedXcodebuildFingerprint = parseSwiftPMFingerprint(fingerprintFile)
-                val updatedPackageFingerprint = parseSwiftPMFingerprint(localPackageFingerprintFile())
-
                 assertNotEquals(
-                    initialFingerprint.taskInvalidationFingerprint,
-                    updatedXcodebuildFingerprint.taskInvalidationFingerprint,
+                    originalXcodeBuildFingerprint.split("\n")[0],
+                    readIphonesimulatorFingerprint().split("\n")[0],
                     "Changing a remote SwiftPM dependency version should invalidate the xcodebuild fingerprint task"
                 )
                 assertNotEquals(
-                    originalPackageFingerprint.taskInvalidationFingerprint,
-                    updatedPackageFingerprint.taskInvalidationFingerprint,
+                    originalPackageFingerprint.split("\n")[0],
+                    localPackageFingerprint().readText().split("\n")[0],
                     "Changing a remote SwiftPM dependency version should invalidate the synthetic fingerprint task"
                 )
 
                 assertEquals(
-                    initialFingerprint.incrementalFingerprint,
-                    updatedXcodebuildFingerprint.incrementalFingerprint,
+                    originalXcodeBuildFingerprint.split("\n")[1],
+                    readIphonesimulatorFingerprint().split("\n")[1],
                     "Changing a remote SwiftPM dependency version shouldn't invalidate version invariant part of the fingerprint"
                 )
                 assertEquals(
-                    originalPackageFingerprint.incrementalFingerprint,
-                    updatedPackageFingerprint.incrementalFingerprint,
+                    originalPackageFingerprint.split("\n")[1],
+                    localPackageFingerprint().readText().split("\n")[1],
                     "Changing a remote SwiftPM dependency version shouldn't invalidate version invariant part of the fingerprint"
                 )
             }
@@ -261,6 +252,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
     }
 
     @GradleTest
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     fun `changing selected SwiftPM product invalidates prepare xcodebuild dump fingerprint task`(version: GradleVersion) {
         val useAlternateProduct = "useAlternateProduct"
         val repoName = "RemotePackage"
@@ -319,8 +311,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                 build(fingerprintXcodebuildIphoneSimulatorTask) {
                     assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
                 }
-                val fingerprintFile = localIphonesimulatorDumpFingerprintFile()
-                val originalFingerprint = parseSwiftPMFingerprint(fingerprintFile)
+                val originalFingerprint = readIphonesimulatorFingerprint()
 
                 build(fingerprintXcodebuildIphoneSimulatorTask, "-P$useAlternateProduct=true") {
                     assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
@@ -328,7 +319,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
 
                 assertNotEquals(
                     originalFingerprint,
-                    parseSwiftPMFingerprint(fingerprintFile),
+                    readIphonesimulatorFingerprint(),
                     "Changing selected SwiftPM product should invalidate the xcodebuild fingerprint task"
                 )
             }
@@ -336,6 +327,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
     }
 
     @GradleTest
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     fun `changing package resolved synchronization identifier invalidates prepare xcodebuild dump fingerprint task`(version: GradleVersion) {
         val useAlternateIdentifier = "useAlternateIdentifier"
         val packageDependencyDirName = "PackageDependency"
@@ -360,8 +352,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                 build(fingerprintXcodebuildIphoneSimulatorTask) {
                     assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
                 }
-                val fingerprintFile = localIphonesimulatorDumpFingerprintFile()
-                val originalFingerprint = parseSwiftPMFingerprint(fingerprintFile)
+                val originalFingerprint = readIphonesimulatorFingerprint()
 
                 build(fingerprintXcodebuildIphoneSimulatorTask, "-P$useAlternateIdentifier=true") {
                     assertTasksExecuted(fingerprintXcodebuildIphoneSimulatorTask)
@@ -369,13 +360,14 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
 
                 assertNotEquals(
                     originalFingerprint,
-                    parseSwiftPMFingerprint(fingerprintFile),
+                    readIphonesimulatorFingerprint(),
                     "Changing Package.resolved synchronization identifier should invalidate the prepare fingerprint task"
                 )
             }
         }
     }
 
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     @GradleTest
     fun `various different dependency versions with same lock identifier generate same fingerprints`(version: GradleVersion) {
         val useMapsDifferentVersions = "useMapsDifferentVersions"
@@ -418,8 +410,8 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                     "iphonesimulator"
                 )
 
-                val kmpMapsXcodebuildFingerprint = localXcodebuildFingerprintFile("kmpMapsProject", "iphonesimulator")
-                val rootXcodebuildFingerprint = localXcodebuildFingerprintFile(sdk = "iphonesimulator")
+                val kmpMapsXcodebuildFingerprint = localXcodebuildFingerprint("kmpMapsProject", "iphonesimulator")
+                val rootXcodebuildFingerprint = localXcodebuildFingerprint(sdk = "iphonesimulator")
 
                 build(
                     ":$prepareFingerPrintIphoneos",
@@ -427,8 +419,8 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                 ) {
 
                     assertEquals(
-                        parseSwiftPMIncrementalFingerprint(kmpMapsXcodebuildFingerprint),
-                        parseSwiftPMIncrementalFingerprint(rootXcodebuildFingerprint),
+                        parseSwiftPMFingerprint(kmpMapsXcodebuildFingerprint),
+                        parseSwiftPMFingerprint(rootXcodebuildFingerprint),
                         "Projects with different dependencies and build settings should have different fingerprint"
 
                     )
@@ -440,8 +432,8 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                 ) {
 
                     assertEquals(
-                        parseSwiftPMIncrementalFingerprint(kmpMapsXcodebuildFingerprint),
-                        parseSwiftPMIncrementalFingerprint(rootXcodebuildFingerprint),
+                        parseSwiftPMFingerprint(kmpMapsXcodebuildFingerprint),
+                        parseSwiftPMFingerprint(rootXcodebuildFingerprint),
                         "Projects with different dependencies and build settings should have different fingerprint"
                     )
                 }
@@ -449,6 +441,7 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
         }
     }
 
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     @GradleTest
     fun `different dependency sets generate different fingerprints`(version: GradleVersion) {
         val useMapsRepo = "useMaps"
@@ -496,8 +489,8 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                     "iphonesimulator"
                 )
 
-                val kmpMapsXcodebuildFingerprint = localXcodebuildFingerprintFile("kmpMapsProject", "iphonesimulator")
-                val rootXcodebuildFingerprint = localXcodebuildFingerprintFile(sdk = "iphonesimulator")
+                val kmpMapsXcodebuildFingerprint = localXcodebuildFingerprint("kmpMapsProject", "iphonesimulator")
+                val rootXcodebuildFingerprint = localXcodebuildFingerprint(sdk = "iphonesimulator")
 
                 build(
                     ":$prepareFingerPrintIphoneos",
@@ -505,8 +498,8 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                 ) {
 
                     assertNotEquals(
-                        parseSwiftPMIncrementalFingerprint(kmpMapsXcodebuildFingerprint),
-                        parseSwiftPMIncrementalFingerprint(rootXcodebuildFingerprint),
+                        parseSwiftPMFingerprint(kmpMapsXcodebuildFingerprint),
+                        parseSwiftPMFingerprint(rootXcodebuildFingerprint),
                         "Projects with different dependencies and build settings should have different fingerprint"
 
                     )
@@ -518,8 +511,8 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
                 ) {
 
                     assertEquals(
-                        parseSwiftPMIncrementalFingerprint(kmpMapsXcodebuildFingerprint),
-                        parseSwiftPMIncrementalFingerprint(rootXcodebuildFingerprint),
+                        parseSwiftPMFingerprint(kmpMapsXcodebuildFingerprint),
+                        parseSwiftPMFingerprint(rootXcodebuildFingerprint),
                         "Projects with same dependencies and build settings should have same fingerprint"
 
                     )
@@ -559,4 +552,8 @@ class FingerprintXcodeBuildTests : KGPBaseTest() {
             }
         }
     }
+
+    private fun TestProject.readIphonesimulatorFingerprint(): String =
+        localIphonesimulatorDumpFingerprintFile().toFile().readText().trim()
+
 }

@@ -1,0 +1,14 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.CryptoRandApi>
+final fun platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_Create(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_CryptoRand>>>?): kotlin/UInt // platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_Create|OH_CryptoRand_Create(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_CryptoRand>>>?){}[100]
+final fun platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoRand>?) // platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_Destroy|OH_CryptoRand_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoRand>?){}[100]
+final fun platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_EnableHardwareEntropy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoRand>?): kotlin/UInt // platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_EnableHardwareEntropy|OH_CryptoRand_EnableHardwareEntropy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoRand>?){}[100]
+final fun platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_GenerateRandom(kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoRand>?, kotlin/Int, kotlinx.cinterop/CValuesRef<platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob>?): kotlin/UInt // platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_GenerateRandom|OH_CryptoRand_GenerateRandom(kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoRand>?;kotlin.Int;kotlinx.cinterop.CValuesRef<platform.CryptoArchitectureKit.CryptoCommonApi.Crypto_DataBlob>?){}[100]
+final fun platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_GetAlgoName(kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoRand>?): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_GetAlgoName|OH_CryptoRand_GetAlgoName(kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoRand>?){}[100]
+final fun platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_SetSeed(kotlinx.cinterop/CValuesRef<cnames.structs/OH_CryptoRand>?, kotlinx.cinterop/CValuesRef<platform.CryptoArchitectureKit.CryptoCommonApi/Crypto_DataBlob>?): kotlin/UInt // platform.CryptoArchitectureKit.CryptoRandApi/OH_CryptoRand_SetSeed|OH_CryptoRand_SetSeed(kotlinx.cinterop.CValuesRef<cnames.structs.OH_CryptoRand>?;kotlinx.cinterop.CValuesRef<platform.CryptoArchitectureKit.CryptoCommonApi.Crypto_DataBlob>?){}[100]

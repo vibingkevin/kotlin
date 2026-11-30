@@ -19,6 +19,7 @@ package org.jetbrains.kotlin.kapt.stubs
 import com.intellij.psi.util.PsiTreeUtil
 import com.sun.tools.javac.code.BoundKind
 import com.sun.tools.javac.tree.JCTree
+import org.jetbrains.kotlin.codegen.state.KotlinTypeMapper
 import org.jetbrains.kotlin.fir.backend.jvm.FirJvmTypeMapper
 import org.jetbrains.kotlin.fir.realPsi
 import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
@@ -29,22 +30,21 @@ import org.jetbrains.kotlin.ir.types.IrErrorType
 import org.jetbrains.kotlin.ir.types.IrSimpleType
 import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.typeOrNull
-import org.jetbrains.kotlin.kapt.base.getJavacList
 import org.jetbrains.kotlin.kapt.base.javac.kaptError
 import org.jetbrains.kotlin.kapt.base.mapJList
+import org.jetbrains.kotlin.kapt.base.mapJListIndexed
 import org.jetbrains.kotlin.kapt.stubs.ErrorTypeCorrector.TypeKind.*
-import org.jetbrains.kotlin.kapt.util.joinPairedText
 import org.jetbrains.kotlin.load.kotlin.TypeMappingMode
 import org.jetbrains.kotlin.load.kotlin.getOptimalModeForReturnType
 import org.jetbrains.kotlin.load.kotlin.getOptimalModeForValueParameter
 import org.jetbrains.kotlin.psi.*
 import org.jetbrains.kotlin.types.*
-import org.jetbrains.kotlin.types.AbstractTypeMapper.getVarianceForWildcard
 import org.jetbrains.kotlin.types.checker.SimpleClassicTypeSystemContext
 import org.jetbrains.kotlin.types.error.ErrorTypeKind
 import org.jetbrains.kotlin.types.error.ErrorUtils
 import org.jetbrains.kotlin.types.model.KotlinTypeMarker
 import org.jetbrains.kotlin.types.model.TypeParameterMarker
+import com.sun.tools.javac.util.List as JavacList
 
 private typealias SubstitutionMap = Map<String, Triple<KtTypeParameter, KtTypeProjection, ConeTypeProjection?>>
 
@@ -53,20 +53,18 @@ class ErrorTypeCorrector(
     private val typeKind: TypeKind,
     file: KtFile,
 ) {
-    private val defaultTypeText = Any::class.java.name
-    private val jcDefaultType = converter.treeMaker.FqName(Any::class.java.name)
-    private val defaultType = jcDefaultType to defaultTypeText
+    private val defaultType = converter.treeMaker.FqName(Any::class.java.name)
 
     private val treeMaker get() = converter.treeMaker
 
-    private val aliasedImports = mutableMapOf<String, Pair<JCTree.JCExpression, String>>().apply {
+    private val aliasedImports = mutableMapOf<String, JCTree.JCExpression>().apply {
         for (importDirective in file.importDirectives) {
             if (importDirective.isAllUnder) continue
 
             val aliasName = importDirective.aliasName ?: continue
             val importedFqName = importDirective.importedFqName ?: continue
 
-            this[aliasName] = treeMaker.FqName(importedFqName) to importedFqName.asString()
+            this[aliasName] = treeMaker.FqName(importedFqName)
         }
     }
 
@@ -74,14 +72,14 @@ class ErrorTypeCorrector(
         RETURN_TYPE, METHOD_PARAMETER_TYPE, SUPER_TYPE, ANNOTATION
     }
 
-    fun convert(type: KtTypeElement): Pair<JCTree.JCExpression, String> {
+    fun convert(type: KtTypeElement): JCTree.JCExpression {
         val typeReference = PsiTreeUtil.getParentOfType(type, KtTypeReference::class.java, true)
         val coneType = typeReference?.let(converter.typeReferenceToFirType::get)
 
         return convert(type, coneType, emptyMap())
     }
 
-    private fun convert(type: KtTypeElement, coneType: ConeKotlinType?, substitutions: SubstitutionMap): Pair<JCTree.JCExpression, String> {
+    private fun convert(type: KtTypeElement, coneType: ConeKotlinType?, substitutions: SubstitutionMap): JCTree.JCExpression {
         return when (type) {
             is KtUserType -> convertUserType(type, coneType, substitutions)
             is KtNullableType -> convert(type.innerType ?: return defaultType, coneType, substitutions)
@@ -90,18 +88,14 @@ class ErrorTypeCorrector(
         }
     }
 
-    private fun convert(
-        typeReference: KtTypeReference?, coneType: ConeKotlinType?, substitutions: SubstitutionMap,
-    ): Pair<JCTree.JCExpression, String> {
+    private fun convert(typeReference: KtTypeReference?, coneType: ConeKotlinType?, substitutions: SubstitutionMap): JCTree.JCExpression {
         val type = typeReference?.typeElement ?: return defaultType
         return convert(type, coneType, substitutions)
     }
 
-    private fun convertUserType(
-        type: KtUserType, coneType: ConeKotlinType?, substitutions: SubstitutionMap,
-    ): Pair<JCTree.JCExpression, String> {
+    private fun convertUserType(type: KtUserType, coneType: ConeKotlinType?, substitutions: SubstitutionMap): JCTree.JCExpression {
         if (coneType != null) {
-            return convertFirUserType(type, coneType, substitutions)
+            convertFirUserType(type, coneType, substitutions)?.let { return it }
         }
 
         val referencedName = type.referencedName ?: return defaultType
@@ -120,22 +114,21 @@ class ErrorTypeCorrector(
             qualifier != null -> {
                 val qualifierType = convertUserType(qualifier, null, substitutions)
                 if (qualifierType === defaultType) return defaultType // Do not allow to use 'defaultType' as a qualifier
-                treeMaker.Select(qualifierType.first, treeMaker.name(referencedName)) to "${qualifierType.second}.$referencedName"
+                treeMaker.Select(qualifierType, treeMaker.name(referencedName))
             }
 
-            else -> treeMaker.SimpleName(referencedName) to referencedName
+            else -> treeMaker.SimpleName(referencedName)
         }
 
         val arguments = type.typeArguments
         if (arguments.isEmpty()) return baseExpression
 
-        val convertedArguments = SimpleClassicTypeSystemContext.convertTypeArguments(
-            arguments, null, ErrorUtils.createErrorType(ErrorTypeKind.KAPT_ERROR_TYPE), substitutions
-        )
         return treeMaker.TypeApply(
-            baseExpression.first,
-            convertedArguments.getJavacList(),
-        ) to baseExpression.second + convertedArguments.toTypeArgumentsText()
+            baseExpression,
+            SimpleClassicTypeSystemContext.convertTypeArguments(
+                arguments, null, ErrorUtils.createErrorType(ErrorTypeKind.KAPT_ERROR_TYPE), substitutions
+            ),
+        )
     }
 
     private fun TypeSystemCommonBackendContext.convertTypeArguments(
@@ -143,7 +136,7 @@ class ErrorTypeCorrector(
         typeParameters: List<TypeParameterMarker>?,
         type: KotlinTypeMarker,
         substitutions: SubstitutionMap,
-    ): List<Pair<JCTree.JCExpression, String>> = arguments.mapIndexed { index, projection ->
+    ): JavacList<JCTree.JCExpression> = mapJListIndexed(arguments) { index, projection ->
         val typeMappingMode = when (typeKind) {
             //TODO figure out if the containing method is an annotation method
             RETURN_TYPE -> getOptimalModeForReturnType(type, false)
@@ -155,7 +148,9 @@ class ErrorTypeCorrector(
         val typeParameter = typeParameters?.getOrNull(index)
         val typeArgument = type.getArguments().getOrNull(index)
         val variance = if (typeArgument != null && typeParameter != null && !typeArgument.isStarProjection()) {
-            getVarianceForWildcard(typeParameter, typeArgument, typeMappingMode)
+            with(KotlinTypeMapper) {
+                getVarianceForWildcard(typeParameter, typeArgument, typeMappingMode)
+            }
         } else {
             null
         }
@@ -167,8 +162,8 @@ class ErrorTypeCorrector(
         coneProjection: ConeTypeProjection?,
         variance: Variance?,
         substitutions: SubstitutionMap
-    ): Pair<JCTree.JCExpression, String> {
-        fun unbounded() = treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.UNBOUND), null) to "?"
+    ): JCTree.JCExpression {
+        fun unbounded() = treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.UNBOUND), null)
 
         // Use unbounded wildcard when a generic argument can't be resolved
         val argumentType = projection.typeReference ?: return unbounded()
@@ -182,22 +177,18 @@ class ErrorTypeCorrector(
         val projectionKind = projection.projectionKind
 
         return when {
-            projectionKind === KtProjectionKind.STAR -> unbounded()
+            projectionKind === KtProjectionKind.STAR -> treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.UNBOUND), null)
             projectionKind === KtProjectionKind.IN || variance === Variance.IN_VARIANCE ->
-                treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.SUPER), argumentExpression.first) to
-                        "? super ${argumentExpression.second}"
+                treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.SUPER), argumentExpression)
 
             projectionKind === KtProjectionKind.OUT || variance === Variance.OUT_VARIANCE ->
-                treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.EXTENDS), argumentExpression.first) to
-                        "? extends ${argumentExpression.second}"
+                treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.EXTENDS), argumentExpression)
 
             else -> argumentExpression // invariant
         }
     }
 
-    private fun convertFunctionType(
-        type: KtFunctionType, coneType: ConeKotlinType?, substitutions: SubstitutionMap,
-    ): Pair<JCTree.JCExpression, String> {
+    private fun convertFunctionType(type: KtFunctionType, coneType: ConeKotlinType?, substitutions: SubstitutionMap): JCTree.JCExpression {
         val receiverType = type.receiverTypeReference
         val coneTypeArguments = (coneType as? ConeClassLikeType)?.typeArguments
         var parameterTypes = mapJList(type.parameters.withIndex()) { [index, parameterKtType] ->
@@ -222,9 +213,7 @@ class ErrorTypeCorrector(
         parameterTypes = parameterTypes.append(returnType)
 
         val treeMaker = converter.treeMaker
-        val name = "Function" + (parameterTypes.size - 1)
-        return treeMaker.TypeApply(treeMaker.SimpleName(name), parameterTypes.getJavacList()) to
-                name + parameterTypes.toTypeArgumentsText()
+        return treeMaker.TypeApply(treeMaker.SimpleName("Function" + (parameterTypes.size - 1)), parameterTypes)
     }
 
     private fun KtTypeParameterListOwner.getSubstitutions(actualType: KtUserType, coneType: ConeKotlinType?): SubstitutionMap {
@@ -248,9 +237,7 @@ class ErrorTypeCorrector(
     }
 
     @OptIn(SymbolInternals::class)
-    private fun convertFirUserType(
-        type: KtUserType, coneType: ConeKotlinType, substitutions: SubstitutionMap,
-    ): Pair<JCTree.JCExpression, String> {
+    private fun convertFirUserType(type: KtUserType, coneType: ConeKotlinType, substitutions: SubstitutionMap): JCTree.JCExpression? {
         val session = converter.kaptContext.firSession!!
 
         val abbreviatedType = coneType.abbreviatedType
@@ -267,7 +254,7 @@ class ErrorTypeCorrector(
                 // We only get here if some type were an error type. In other words, 'type' is either an error type or its argument,
                 // so it's impossible it to be unboxed primitive.
                 val asmType = FirJvmTypeMapper(session).mapType(coneType, TypeMappingMode.GENERIC_ARGUMENT)
-                converter.treeMaker.Type(asmType) to treeMaker.convertAsmTypeToJavaText(asmType)
+                converter.treeMaker.Type(asmType)
             }
             else -> {
                 val referencedName = type.referencedName ?: return defaultType
@@ -290,10 +277,10 @@ class ErrorTypeCorrector(
 
                         val qualifierType = convertUserType(qualifier, outerType, substitutions)
                         if (qualifierType === defaultType) return defaultType // Do not allow to use 'defaultType' as a qualifier
-                        treeMaker.Select(qualifierType.first, treeMaker.name(referencedName)) to "${qualifierType.second}.$referencedName"
+                        treeMaker.Select(qualifierType, treeMaker.name(referencedName))
                     }
 
-                    else -> treeMaker.SimpleName(referencedName) to referencedName
+                    else -> treeMaker.SimpleName(referencedName)
                 }
             }
         }
@@ -303,15 +290,11 @@ class ErrorTypeCorrector(
 
         val typeParameters =
             coneType.classId?.let(session.symbolProvider::getClassLikeSymbolByClassId)?.typeParameterSymbols?.map { it.toLookupTag() }
-        val convertedArguments = session.typeContext.convertTypeArguments(arguments, typeParameters, coneType, substitutions)
         return treeMaker.TypeApply(
-            baseExpression.first,
-            convertedArguments.getJavacList(),
-        ) to baseExpression.second + convertedArguments.toTypeArgumentsText()
+            baseExpression,
+            session.typeContext.convertTypeArguments(arguments, typeParameters, coneType, substitutions),
+        )
     }
-
-    private fun List<Pair<JCTree.JCExpression, String>>.toTypeArgumentsText(): String =
-        joinPairedText(this, "<", ">")
 }
 
 fun KotlinType.containsErrorTypes(allowedDepth: Int = 10): Boolean {
@@ -325,7 +308,6 @@ fun KotlinType.containsErrorTypes(allowedDepth: Int = 10): Boolean {
     return false
 }
 
-@Suppress("RedundantIf")
 fun IrType.containsErrorTypes(allowedDepth: Int = 10): Boolean {
     if (allowedDepth <= 0) return false
     return this is IrErrorType ||

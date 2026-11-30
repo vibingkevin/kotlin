@@ -24,10 +24,16 @@ import org.jetbrains.kotlin.js.backend.ast.metadata.synthetic
 import org.jetbrains.kotlin.js.inline.util.collectLocalVariables
 import org.jetbrains.kotlin.js.translate.utils.JsAstUtils
 
-internal class RedundantStatementElimination(private val root: JsFunction) : FunctionPostProcessorStep() {
+class RedundantStatementElimination(private val root: JsFunction) {
     private val localVars = root.collectLocalVariables()
+    private var hasChanges = false
 
-    override fun apply() {
+    fun apply(): Boolean {
+        process()
+        return hasChanges
+    }
+
+    private fun process() {
         object : JsVisitorWithContextImpl() {
             override fun visit(x: JsExpressionStatement, ctx: JsContext<JsNode>): Boolean {
                 if (!x.expression.isSuspend) {
@@ -135,6 +141,7 @@ internal class RedundantStatementElimination(private val root: JsFunction) : Fun
                     JsBinaryOperator.INOP,
                     JsBinaryOperator.INSTANCEOF -> listOf(expression)
 
+                    JsBinaryOperator.ASG,
                     JsBinaryOperator.ASG_ADD,
                     JsBinaryOperator.ASG_SUB,
                     JsBinaryOperator.ASG_MUL,
@@ -148,8 +155,6 @@ internal class RedundantStatementElimination(private val root: JsFunction) : Fun
                     JsBinaryOperator.ASG_SHRU -> listOf(expression)
                 }
             }
-
-            is JsAssignmentOperation -> listOf(expression)
 
             is JsInvocation -> {
                 if (expression.sideEffects != SideEffectKind.AFFECTS_STATE) {
@@ -196,13 +201,13 @@ internal class RedundantStatementElimination(private val root: JsFunction) : Fun
                 }
             }
 
-            is JsLiteral.JsValueLiteral, is JsThisRef -> listOf()
+            is JsLiteral.JsValueLiteral -> listOf()
 
             is JsArrayLiteral -> replaceMany(expression.expressions)
 
             is JsObjectLiteral -> expression.propertyInitializers
                 .flatMap {
-                    when (it!!) {
+                    when (it) {
                         is JsPropertyInitializer.KeyValue -> replace(it.labelExpr) + replace(it.valueExpr)
                         is JsPropertyInitializer.Spread -> replace(it.expression)
                     }

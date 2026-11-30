@@ -1,6 +1,7 @@
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
@@ -13,6 +14,7 @@ dependencies {
     testFixturesApi(project(":core:descriptors.jvm"))
     testFixturesApi(project(":core:deserialization"))
     testFixturesApi(project(":compiler:util"))
+    testFixturesApi(project(":compiler:tests-mutes"))
     testFixturesApi(project(":compiler:backend"))
     testFixturesApi(project(":compiler:ir.tree"))
     testFixturesApi(project(":compiler:fir:tree"))
@@ -39,8 +41,11 @@ dependencies {
     testFixturesApi(project(":compiler:util"))
     testFixturesApi(project(":compiler:cli"))
     testFixturesApi(project(":compiler:cli-jvm"))
+    testFixturesImplementation(project(":compiler:cli-jvm:javac-integration"))
+    testFixturesImplementation(project(":compiler:javac-wrapper"))
     testFixturesApi(project(":compiler:cli-js"))
     testFixturesApi(project(":compiler:cli-metadata"))
+    testFixturesApi(project(":analysis:light-classes-base"))
     testFixturesApi(project(":compiler:serialization"))
     testFixturesApi(project(":kotlin-preloader"))
     testFixturesApi(project(":daemon-common"))
@@ -53,7 +58,9 @@ dependencies {
     testFixturesApi(kotlinTest())
     testFixturesApi(project(":kotlin-scripting-compiler-impl"))
     testFixturesApi(testFixtures(project(":compiler:test-infrastructure-utils")))
+    testFixturesApi(libs.junit4) // for ComparisonFailure
     testFixturesApi(commonDependency("com.android.tools:r8"))
+    testFixturesApi(project(":compiler:tests-mutes:mutes-junit4"))
     testFixturesCompileOnly(commonDependency("org.jetbrains.kotlin:kotlin-reflect")) { isTransitive = false }
     testFixturesCompileOnly(toolsJarApi())
     testFixturesCompileOnly(intellijCore())
@@ -85,7 +92,7 @@ dependencies {
 
 tasks.processTestFixturesResources.configure {
     into("legacy") {
-        from(project(":compiler").isolated.projectDirectory.dir("testData")) {
+        from(project(":compiler").layout.projectDirectory.dir("testData")) {
             include("/diagnostics/helpers/types/checkTypeWithExact.kt")
         }
     }

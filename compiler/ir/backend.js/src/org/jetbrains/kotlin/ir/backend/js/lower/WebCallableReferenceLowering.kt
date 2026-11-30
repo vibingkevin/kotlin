@@ -1,13 +1,13 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.ir.backend.js.lower
 
 import org.jetbrains.kotlin.backend.common.compilationException
+import org.jetbrains.kotlin.backend.common.functionReferenceReflectedName
 import org.jetbrains.kotlin.backend.common.lower.AbstractFunctionReferenceLowering
-import org.jetbrains.kotlin.backend.common.lower.declarationsAtFunctionReferenceLowering
 import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
 import org.jetbrains.kotlin.ir.backend.js.JsCommonBackendContext
@@ -19,8 +19,11 @@ import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.expressions.IrRichFunctionReference
 import org.jetbrains.kotlin.ir.expressions.impl.IrConstImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrReturnImpl
-import org.jetbrains.kotlin.ir.functionReferenceReflectedName
-import org.jetbrains.kotlin.ir.types.*
+import org.jetbrains.kotlin.ir.types.IrSimpleType
+import org.jetbrains.kotlin.ir.types.IrType
+import org.jetbrains.kotlin.ir.types.classOrFail
+import org.jetbrains.kotlin.ir.types.getClass
+import org.jetbrains.kotlin.ir.types.typeWithArguments
 import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
@@ -108,12 +111,11 @@ abstract class WebCallableReferenceLowering(context: JsCommonBackendContext) :
 
     private fun createNameProperty(clazz: IrClass, reference: IrRichFunctionReference) {
         val reflectionTargetSymbol = reference.reflectionTargetSymbol ?: return
-        val superClass = reference.type.classOrFail.owner
-
-        // We need to have a view on the class before transformations made later in pipeline.
-        // The generated class should override the original method, and further lowerings would transformation correctly, if needed.
-        // Super class can be already transformed in case it is located in one of already processed modules.
-        val superProperty = (superClass.declarationsAtFunctionReferenceLowering ?: superClass.declarations)
+        val superProperty = reference
+            .type
+            .classOrFail
+            .owner
+            .declarations
             .filterIsInstance<IrProperty>()
             .single { it.name == StandardNames.NAME }  // In K/Wasm interfaces can have fake overridden properties from Any
 

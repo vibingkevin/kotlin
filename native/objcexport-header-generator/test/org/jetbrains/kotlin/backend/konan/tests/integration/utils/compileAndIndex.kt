@@ -30,7 +30,7 @@ internal fun compileAndIndex(
         includes = includeInfos,
         additionalPreambleLines = emptyList(),
         compilerArgs = args,
-        headerToIdMapper = HeaderToIdMapper(sysRoot = sysRoot),
+        headerToIdMapper = HeaderToIdMapper(listOf(sysRoot)),
         language = Language.OBJECTIVE_C,
         excludeSystemLibs = false,
         headerExclusionPolicy = HeaderExclusionPolicyImpl(),
@@ -39,7 +39,6 @@ internal fun compileAndIndex(
             modules = emptyList()
         ),
         objCClassesIncludingCategories = emptySet(),
-        apiNotesSwiftName = false,
         allowIncludingObjCCategoriesFromDefFile = false
     )
 

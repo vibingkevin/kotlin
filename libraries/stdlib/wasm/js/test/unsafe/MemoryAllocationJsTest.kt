@@ -2,12 +2,11 @@ package test.wasm.unsafe
 
 import kotlin.wasm.unsafe.*
 import kotlin.test.*
-import kotlin.wasm.ExperimentalWasmInterop
 
 private fun jsConcatStrings(a: String, b: String): String =
     js("a + b")
 
-@OptIn(UnsafeWasmMemoryApi::class, ExperimentalWasmInterop::class)
+@OptIn(UnsafeWasmMemoryApi::class)
 class MemoryAllocationJsTest {
     @Test
     fun testJsIntropInsideAllocations() {

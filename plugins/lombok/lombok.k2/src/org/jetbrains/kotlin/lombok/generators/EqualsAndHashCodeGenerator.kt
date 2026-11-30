@@ -10,14 +10,16 @@ import org.jetbrains.kotlin.builtins.StandardNames.HASHCODE_NAME
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
+import org.jetbrains.kotlin.fir.StandardTypes
 import org.jetbrains.kotlin.fir.caches.FirCache
 import org.jetbrains.kotlin.fir.caches.firCachesFactory
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
-import org.jetbrains.kotlin.fir.declarations.utils.isStatic
+import org.jetbrains.kotlin.fir.declarations.utils.isInterface
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationGenerationExtension
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationPredicateRegistrar
 import org.jetbrains.kotlin.fir.extensions.MemberGenerationContext
 import org.jetbrains.kotlin.fir.extensions.predicate.DeclarationPredicate
+import org.jetbrains.kotlin.fir.plugin.createMemberFunction
 import org.jetbrains.kotlin.fir.scopes.impl.FirClassDeclaredMemberScope
 import org.jetbrains.kotlin.fir.scopes.processAllFunctions
 import org.jetbrains.kotlin.fir.scopes.processAllProperties
@@ -27,9 +29,11 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.isNullableAny
 import org.jetbrains.kotlin.lombok.LombokNames
+import org.jetbrains.kotlin.lombok.config.CallSuperMode
 import org.jetbrains.kotlin.lombok.config.ConeLombokAnnotations
 import org.jetbrains.kotlin.lombok.config.lombokService
 import org.jetbrains.kotlin.lombok.generators.kotlin.findAnnotationOnPropertyOrField
+import org.jetbrains.kotlin.lombok.generators.kotlin.isRelevantForConflictsCheck
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.utils.addToStdlib.shouldNotBeCalled
@@ -114,10 +118,7 @@ class EqualsAndHashCodeGenerator(session: FirSession) : FirDeclarationGeneration
         classSymbol: FirClassSymbol<*>,
         context: MemberGenerationContext,
     ): EqualsAndHashCodeMembers? {
-        // Only a plain class gets `equals`/`hashCode`: an annotation class can hold no member at all, an enum's
-        // `equals`/`hashCode` are final, and an object is compared by identity. Every other kind is already
-        // reported as `ANNOTATION_HAS_NO_EFFECT`.
-        if (classSymbol !is FirRegularClassSymbol || !classSymbol.isPlainClass) return null
+        if (classSymbol !is FirRegularClassSymbol || classSymbol.isInterface) return null
 
         val annotation = session.lombokService.getEqualsAndHashCode(classSymbol) ?: return null
         val declaredScope = context.declaredScope
@@ -126,39 +127,60 @@ class EqualsAndHashCodeGenerator(session: FirSession) : FirDeclarationGeneration
         // The checker reports the partial-override error or the "both already exist" warning.
         if (hasUserDeclaredEqualsOrHashCode(declaredScope)) return null
 
-        val key by lazy(LazyThreadSafetyMode.NONE) {
+        val equalsSymbol: FirNamedFunctionSymbol
+        val hashCodeSymbol: FirNamedFunctionSymbol
+
+        if (classSymbol.hasJavaOrigin) {
+            equalsSymbol = classSymbol.createJavaMethod(
+                name = EQUALS_NAME,
+                valueParameters = listOf(ConeLombokValueParameter(OTHER, session.builtinTypes.nullableAnyType)),
+                returnTypeRef = session.builtinTypes.booleanType,
+                visibility = Visibilities.Public,
+                modality = Modality.OPEN,
+            ).symbol
+
+            hashCodeSymbol = classSymbol.createJavaMethod(
+                name = HASHCODE_NAME,
+                returnTypeRef = session.builtinTypes.intType,
+                valueParameters = emptyList(),
+                visibility = Visibilities.Public,
+                modality = Modality.OPEN,
+            ).symbol
+        } else {
             val propertyInfos = computePropertiesToInclude(annotation, declaredScope)
-
-            EqualsAndHashCodeGeneratorKey(
+            val key = EqualsAndHashCodeGeneratorKey(
                 propertyInfos = propertyInfos,
-                callSuper = annotation.shouldCallSuper(
-                    session.lombokService.config.equalsAndHashCodeCallSuper,
-                    classSymbol,
-                    session,
-                ),
+                callSuper = annotation.callSuper == CallSuperMode.Call,
             )
-        }
 
-        val equalsSymbol = createJavaOrKotlinMemberFunction(
-            owner = classSymbol,
-            name = EQUALS_NAME,
-            valueParameters = listOf(ConeLombokValueParameter(OTHER, session.builtinTypes.nullableAnyType)),
-            returnTypeRef = session.builtinTypes.booleanType,
-            visibility = Visibilities.Public,
-            modality = Modality.OPEN,
-            isOverride = true,
-            createKey = { key },
-        )
-        val hashCodeSymbol = createJavaOrKotlinMemberFunction(
-            owner = classSymbol,
-            name = HASHCODE_NAME,
-            valueParameters = emptyList(),
-            returnTypeRef = session.builtinTypes.intType,
-            visibility = Visibilities.Public,
-            modality = Modality.OPEN,
-            isOverride = true,
-            createKey = { key },
-        )
+            equalsSymbol = createMemberFunction(
+                owner = classSymbol,
+                key = key,
+                name = EQUALS_NAME,
+                returnType = StandardTypes.Boolean,
+            ) {
+                modality = Modality.OPEN
+                status {
+                    isOverride = true
+                    isOperator = true
+                }
+                valueParameter(OTHER, StandardTypes.NullableAny)
+                withGeneratedDefaultBody()
+            }.symbol
+
+            hashCodeSymbol = createMemberFunction(
+                owner = classSymbol,
+                key = key,
+                name = HASHCODE_NAME,
+                returnType = StandardTypes.Int,
+            ) {
+                modality = Modality.OPEN
+                status {
+                    isOverride = true
+                }
+                withGeneratedDefaultBody()
+            }.symbol
+        }
 
         return EqualsAndHashCodeMembers(equalsSymbol, hashCodeSymbol)
     }
@@ -167,7 +189,7 @@ class EqualsAndHashCodeGenerator(session: FirSession) : FirDeclarationGeneration
         var found = false
 
         declaredScope?.processAllFunctions {
-            if (it.hasReceiverOrContextParameters) return@processAllFunctions
+            if (!it.isRelevantForConflictsCheck) return@processAllFunctions
 
             // Match the canonical `equals(other: Any?)` or `hashCode` signatures only.
             found = found || (it.name == EQUALS_NAME &&
@@ -188,27 +210,28 @@ class EqualsAndHashCodeGenerator(session: FirSession) : FirDeclarationGeneration
             declaredScope?.processAllProperties { variableSymbol ->
                 val property = variableSymbol as? FirPropertySymbol ?: return@processAllProperties
 
-                // See the same guard in `ToStringGenerator`: a static property is never part of the generated
-                // members, and its getter takes no dispatch receiver for IR to pass `this`/`other` in (KT-88367).
-                if (property.isStatic) return@processAllProperties
-
                 val propertyName = property.name
 
-                if (property.findAnnotationOnPropertyOrField(LombokNames.EQUALS_AND_HASH_CODE_EXCLUDE_ID, session) != null) {
+                if (property.findAnnotationOnPropertyOrField(LombokNames.EQUALS_AND_HASH_CODE_EXCLUDE_ID, session) != null ||
+                    propertyName.identifier in annotation.excludeFields
+                ) {
                     return@processAllProperties
                 }
 
                 val includeAnnotation = property.findAnnotationOnPropertyOrField(LombokNames.EQUALS_AND_HASH_CODE_INCLUDE_ID, session)
 
-                if (includeAnnotation == null && property.isExcludedByDollarPrefix) return@processAllProperties
-
-                if (includeAnnotation == null && annotation.onlyExplicitlyIncluded ?: config.equalsAndHashCodeOnlyExplicitlyIncluded) {
+                // The deprecated-but-still-supported `of` parameter pins selection to the listed names.
+                if (annotation.ofFields != null) {
+                    if (propertyName.identifier !in annotation.ofFields) return@processAllProperties
+                } else if (includeAnnotation == null && annotation.onlyExplicitlyIncluded ?: config.equalsAndHashCodeOnlyExplicitlyIncluded) {
                     return@processAllProperties
                 }
 
                 // Same convention as ToString: properties without a backing field are treated like
                 // computed/getter-only members. Include them only if explicitly opted in.
-                add(EqualsAndHashCodePropertyInfo(propertyName, ignoreWithoutBackingField = includeAnnotation == null))
+                val ignoreWithoutBackingField = includeAnnotation == null && annotation.ofFields == null
+
+                add(EqualsAndHashCodePropertyInfo(propertyName, ignoreWithoutBackingField))
             }
         }
     }

@@ -2,7 +2,6 @@ depends = AppKit ApplicationServices CFCGTypes CFNetwork CloudKit CoreData CoreF
 language = Objective-C
 package = platform.WebKit
 modules = WebKit
-apiNotesSwiftName = true
 
 compilerOpts = -framework WebKit
 linkerOpts = -framework WebKit

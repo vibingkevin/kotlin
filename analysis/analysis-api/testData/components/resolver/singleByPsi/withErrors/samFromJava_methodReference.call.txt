@@ -1,5 +1,5 @@
 KtDotQualifiedExpression(137,160): 'handler.act(::callback)'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

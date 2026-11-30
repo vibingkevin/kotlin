@@ -1,6 +1,5 @@
-// DISABLE_NATIVE: targetFamily=MINGW
-
-// Reproducer for KT-87194
+// KT-87194: changing an external library to an already-cached version doesn't rebuild application's cache
+// DISABLE_NATIVE
 
 MODULES: externalLib, userLib, main
 

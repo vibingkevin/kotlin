@@ -1,5 +1,5 @@
 KtCallExpression(50,57): 'myRun()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/myRun(<extension receiver>: kotlin.Any): kotlin.Unit
     ]

@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("multiplatform")
     id("nodejs-configuration")
@@ -12,7 +13,7 @@ kotlin {
         nodejs()
     }
 }
-val commonMainFullSources = tasks.register<Sync>("commonMainFullSources") {
+val commonMainFullSources by task<Sync> {
     dependsOn(":prepare:build.version:writeStdlibVersion")
 
     val sources = listOf(
@@ -30,7 +31,7 @@ val commonMainFullSources = tasks.register<Sync>("commonMainFullSources") {
     into(layout.buildDirectory.dir("commonMainFullSources"))
 }
 
-val commonNonJvmMainFullSources = tasks.register<Sync>("commonNonJvmMainFullSources") {
+val commonNonJvmMainFullSources by task<Sync> {
     val sources = listOf(
         "libraries/stdlib/common-non-jvm/src/",
     )
@@ -42,7 +43,7 @@ val commonNonJvmMainFullSources = tasks.register<Sync>("commonNonJvmMainFullSour
     into(layout.buildDirectory.dir("commonNonJvmMainFullSources"))
 }
 
-val commonMainSources = tasks.register<Sync>("commonMainSources") {
+val commonMainSources by task<Sync> {
     dependsOn(commonMainFullSources)
     from {
         exclude(
@@ -90,7 +91,7 @@ val commonMainSources = tasks.register<Sync>("commonMainSources") {
     into(layout.buildDirectory.dir("commonMainSources"))
 }
 
-val commonMainCollectionSources = tasks.register<Sync>("commonMainCollectionSources") {
+val commonMainCollectionSources by task<Sync> {
     dependsOn(commonMainFullSources)
     from {
         include("libraries/stdlib/src/kotlin/collections/PrimitiveIterators.kt")
@@ -100,7 +101,7 @@ val commonMainCollectionSources = tasks.register<Sync>("commonMainCollectionSour
     into(layout.buildDirectory.dir("commonMainCollectionSources"))
 }
 
-val commonNonJvmMainSources = tasks.register<Sync>("commonNonJvmMainSources") {
+val commonNonJvmMainSources by task<Sync> {
     dependsOn(commonNonJvmMainFullSources)
     from {
         exclude(
@@ -112,7 +113,7 @@ val commonNonJvmMainSources = tasks.register<Sync>("commonNonJvmMainSources") {
     into(layout.buildDirectory.dir("commonNonJvmMainSources"))
 }
 
-val commonJsAndWasmJsSources = tasks.register<Sync>("commonJsAndWasmJsSources") {
+val commonJsAndWasmJsSources by task<Sync> {
     val jsAndWasmJsDir = file("$rootDir/libraries/stdlib/common-js-wasmjs")
 
     from("$jsAndWasmJsDir/src") {
@@ -126,7 +127,7 @@ val commonJsAndWasmJsSources = tasks.register<Sync>("commonJsAndWasmJsSources") 
     into(layout.buildDirectory.dir("commonJsAndWasmJsSources"))
 }
 
-val jsMainSources = tasks.register<Sync>("jsMainSources") {
+val jsMainSources by task<Sync> {
     dependsOn(":kotlin-stdlib:prepareJsIrMainSources")
     val jsDir = file("$rootDir/libraries/stdlib/js")
 
@@ -181,16 +182,16 @@ val jsMainSources = tasks.register<Sync>("jsMainSources") {
 
 kotlin {
     sourceSets {
-        val commonMain = getByName("commonMain") {
+        val commonMain by getting {
             kotlin.srcDir(files(commonMainSources.map { it.destinationDir }))
             kotlin.srcDir(files(commonMainCollectionSources.map { it.destinationDir }))
             kotlin.srcDir("common-src")
         }
-        val commonNonJvmMain = create("commonNonJvmMain") {
+        val commonNonJvmMain by creating {
             dependsOn(commonMain)
             kotlin.srcDir(files(commonNonJvmMainSources.map { it.destinationDir }))
         }
-        val commonJsAndWasmJs = create("commonJsAndWasmJs") {
+        val commonJsAndWasmJs by creating {
             dependsOn(commonMain)
             kotlin.srcDir(files(commonJsAndWasmJsSources.map { it.destinationDir }))
         }

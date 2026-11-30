@@ -23,6 +23,8 @@
 #endif
 
 #include <algorithm>
+#include <cstring>
+#include <string>
 
 #include "Common.h"
 #include "ExecFormat.h"
@@ -128,6 +130,7 @@ NO_INLINE std::vector<void*> kotlin::internal::GetCurrentStackTrace(size_t skipF
     // Skip GetCurrentStackTrace + anything asked by the caller.
     const size_t kSkipFrames = 1 + skipFrames;
 
+    try {
     std::vector<void*> result;
 #if USE_GCC_UNWIND
     size_t depth = 0;
@@ -159,6 +162,10 @@ NO_INLINE std::vector<void*> kotlin::internal::GetCurrentStackTrace(size_t skipF
     result.erase(result.begin(), std::next(result.begin(), kSkipFrames));
     return result;
 #endif // !USE_GCC_UNWIND
+    } catch (...) {
+        // A missing diagnostic stack is preferable to terminating the runtime on allocation failure.
+        return {};
+    }
 }
 
 // TODO: this implementation is just a hack, e.g. the result is inexact;
@@ -268,10 +275,61 @@ void formatSourceInfo(std_support::span<char> buffer, size_t frame, void* addres
     }
 }
 
+struct ResolvedFrameAddress {
+    const char* image = "???";
+    uintptr_t imageOffset = 0;
+};
+
+ResolvedFrameAddress resolveFrameAddress(const void* addr) noexcept {
+    ResolvedFrameAddress result;
+    result.imageOffset = reinterpret_cast<uintptr_t>(addr);
+#if __has_include("dlfcn.h")
+    Dl_info info{};
+    dladdr(addr, &info);
+    if (info.dli_fname) {
+        const char* tmp = strrchr(info.dli_fname, '/');
+        result.image = tmp == nullptr ? info.dli_fname : tmp + 1;
+    }
+#ifdef KONAN_OHOS
+    // Keep imageOffset module-relative for host symbolization, while AddressToSymbol below
+    // keeps the runtime virtual address required by dladdr().
+    if (info.dli_fbase != nullptr) {
+        result.imageOffset = reinterpret_cast<uintptr_t>(addr) - reinterpret_cast<uintptr_t>(info.dli_fbase);
+    }
+#endif
+#endif
+    return result;
+}
+
+std::string formatFrameLocation(const SourceInfo& info) {
+    if (info.lineNumber == -1) {
+        return "(" + info.getFileName() + ":<unknown>)";
+    }
+    if (info.column == -1) {
+        return "(" + info.getFileName() + ":" + std::to_string(info.lineNumber) + ")";
+    }
+    return "(" + info.getFileName() + ":" + std::to_string(info.lineNumber) + ":" + std::to_string(info.column)
+            + ")";
+}
+
+StackTraceFrameParts resolveFrameParts(const void* address) {
+    StackTraceFrameParts part;
+    ResolvedFrameAddress resolved = resolveFrameAddress(address);
+    char symbol[512] = "0x0";
+    ptrdiff_t symbolOffset = reinterpret_cast<ptrdiff_t>(address);
+    AddressToSymbol(address, symbol, sizeof(symbol), symbolOffset);
+    part.image = resolved.image;
+    part.imageOffset = resolved.imageOffset;
+    part.symbol = symbol;
+    part.symbolOffset = symbolOffset;
+    return part;
+}
+
 }
 
 std::vector<std::string> kotlin::GetStackTraceStrings(std_support::span<void* const> stackTrace) noexcept {
     std::vector<std::string> strings;
+    try {
     strings.reserve(stackTrace.size());
 
     // outside the loop to avoid calling constructors and destructors each time
@@ -326,7 +384,57 @@ std::vector<std::string> kotlin::GetStackTraceStrings(std_support::span<void* co
         }
     }
 
+    } catch (...) {
+        // Stack formatting is diagnostic-only; allocation failure must not terminate the runtime.
+        strings.clear();
+    }
     return strings;
+}
+
+std::vector<kotlin::StackTraceFrameParts> kotlin::GetStackTraceFrameParts(
+        std_support::span<void* const> stackTrace) noexcept {
+    std::vector<StackTraceFrameParts> parts;
+    try {
+        SourceInfo framesInfoBuffer[10];
+        for (void* rawAddress : stackTrace) {
+            if (!rawAddress || reinterpret_cast<uintptr_t>(rawAddress) == 1) continue;
+            void* address = adjustAddressForSourceInfo(rawAddress);
+            int framesCount = getSourceInfo(address, framesInfoBuffer, std::size(framesInfoBuffer));
+            bool isSomethingPrinted = false;
+            bool isSomethingHidden = false;
+            if (framesCount >= 0) {
+                int framesToPrint = std::min<int>(framesCount, std::size(framesInfoBuffer));
+                for (int i = 0; i < framesToPrint; ++i) {
+                    const SourceInfo& sourceInfo = framesInfoBuffer[i];
+                    if (sourceInfo.nodebug) {
+                        isSomethingHidden = true;
+                        continue;
+                    }
+                    if (sourceInfo.getFileName().empty()) {
+                        continue;
+                    }
+                    bool isLast = (i == framesToPrint - 1);
+                    if (isLast && framesCount != framesToPrint) {
+                        StackTraceFrameParts marker;
+                        marker.inlinedFramesSkipped = true;
+                        parts.push_back(std::move(marker));
+                    }
+                    StackTraceFrameParts part = resolveFrameParts(address);
+                    part.location = formatFrameLocation(sourceInfo);
+                    part.inlined = !isLast;
+                    parts.push_back(std::move(part));
+                    isSomethingPrinted = true;
+                }
+            }
+            if (!isSomethingPrinted && !isSomethingHidden) {
+                parts.push_back(resolveFrameParts(address));
+            }
+        }
+    } catch (...) {
+        // A diagnostic stack formatter must degrade to an incomplete trace on allocation failure.
+        parts.clear();
+    }
+    return parts;
 }
 
 void kotlin::DisallowSourceInfo() {

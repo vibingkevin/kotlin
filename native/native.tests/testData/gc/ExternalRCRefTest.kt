@@ -1,4 +1,6 @@
 // DISABLE_NATIVE: gcType=NOOP
+// CRT does not implement the weak-reference barrier used by this test.
+// DISABLE_NATIVE: gcType=CMC
 // FREE_COMPILER_ARGS: -opt-in=kotlin.experimental.ExperimentalNativeApi,kotlinx.cinterop.ExperimentalForeignApi,kotlin.native.runtime.NativeRuntimeApi,kotlin.native.internal.InternalForKotlinNative
 
 import kotlin.concurrent.AtomicInt

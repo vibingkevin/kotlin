@@ -1,59 +1,59 @@
 KtFile: 'companionExtensionInapplicableOperator.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   null
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtClass(65,72): 'class C'
+KtClass(57,64): 'class C'
   null
 
-KtNamedFunction(74,120): 'companion operator fun C.plus(i: Int): C = C()'
+KtNamedFunction(66,112): 'companion operator fun C.plus(i: Int): C = C()'
   null
 
-KtDeclarationModifierList(74,92): 'companion operator'
+KtDeclarationModifierList(66,84): 'companion operator'
   null
 
-KtTypeReference(97,98): 'C'
+KtTypeReference(89,90): 'C'
   null
 
-KtUserType(97,98): 'C'
+KtUserType(89,90): 'C'
   null
 
-KtNameReferenceExpression(97,98): 'C'
+KtNameReferenceExpression(89,90): 'C'
   null
 
-KtParameterList(103,111): '(i: Int)'
+KtParameterList(95,103): '(i: Int)'
   null
 
-KtParameter(104,110): 'i: Int'
+KtParameter(96,102): 'i: Int'
   null
 
-KtTypeReference(107,110): 'Int'
+KtTypeReference(99,102): 'Int'
   null
 
-KtUserType(107,110): 'Int'
+KtUserType(99,102): 'Int'
   null
 
-KtNameReferenceExpression(107,110): 'Int'
+KtNameReferenceExpression(99,102): 'Int'
   null
 
-KtTypeReference(113,114): 'C'
+KtTypeReference(105,106): 'C'
   null
 
-KtUserType(113,114): 'C'
+KtUserType(105,106): 'C'
   null
 
-KtNameReferenceExpression(113,114): 'C'
+KtNameReferenceExpression(105,106): 'C'
   null
 
-KtCallExpression(117,120): 'C()'
-  KaSimpleCallResolutionSuccess:
+KtCallExpression(109,112): 'C()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -69,8 +69,8 @@ KtCallExpression(117,120): 'C()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(117,118): 'C'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(109,110): 'C'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -86,20 +86,20 @@ KtNameReferenceExpression(117,118): 'C'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtValueArgumentList(118,120): '()'
+KtValueArgumentList(110,112): '()'
   null
 
-KtNamedFunction(122,151): 'fun usage() {'
+KtNamedFunction(114,143): 'fun usage() {'
   null
 
-KtParameterList(131,133): '()'
+KtParameterList(123,125): '()'
   null
 
-KtBlockExpression(134,151): '{'
+KtBlockExpression(126,143): '{'
   null
 
-KtDotQualifiedExpression(140,149): 'C.plus(1)'
-  KaSimpleCallResolutionSuccess:
+KtDotQualifiedExpression(132,141): 'C.plus(1)'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -134,11 +134,11 @@ KtDotQualifiedExpression(140,149): 'C.plus(1)'
           callableId = null)
       }
 
-KtNameReferenceExpression(140,141): 'C'
+KtNameReferenceExpression(132,133): 'C'
   null
 
-KtCallExpression(142,149): 'plus(1)'
-  KaSimpleCallResolutionSuccess:
+KtCallExpression(134,141): 'plus(1)'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -173,8 +173,8 @@ KtCallExpression(142,149): 'plus(1)'
           callableId = null)
       }
 
-KtNameReferenceExpression(142,146): 'plus'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(134,138): 'plus'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -209,11 +209,11 @@ KtNameReferenceExpression(142,146): 'plus'
           callableId = null)
       }
 
-KtValueArgumentList(146,149): '(1)'
+KtValueArgumentList(138,141): '(1)'
   null
 
-KtValueArgument(147,148): '1'
+KtValueArgument(139,140): '1'
   null
 
-KtConstantExpression(147,148): '1'
+KtConstantExpression(139,140): '1'
   null

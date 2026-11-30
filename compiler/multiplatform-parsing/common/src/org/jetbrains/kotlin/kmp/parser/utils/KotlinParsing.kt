@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -66,7 +66,7 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
                 TYPE_REF_FIRST
         private val COLON_COMMA_LBRACE_RBRACE_TYPE_REF_FIRST_SET =
             syntaxElementTypeSetOf(KtTokens.COLON, KtTokens.COMMA, KtTokens.LBRACE, KtTokens.RBRACE) + TYPE_REF_FIRST
-        private val RECEIVER_TYPE_TERMINATORS = syntaxElementTypeSetOf(KtTokens.DOT, KtTokens.SAFE_ACCESS, KtTokens.ERROR_SAFE_ACCESS)
+        private val RECEIVER_TYPE_TERMINATORS = syntaxElementTypeSetOf(KtTokens.DOT, KtTokens.SAFE_ACCESS)
 
         private val MODIFIER_WITHOUT_FUN = KtTokens.MODIFIERS - KtTokens.FUN_MODIFIER
         private val VALUE_PARAMETER_FIRST =
@@ -227,7 +227,7 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
         private val LAST_DOT_AFTER_RECEIVER_LPAR_PATTERN_SET = syntaxElementTypeSetOf(KtTokens.QUEST, KtTokens.LPAR, KtTokens.RPAR)
 
         private val LAST_DOT_AFTER_RECEIVER_NOT_LPAR_PATTERN_SET =
-            syntaxElementTypeSetOf(KtTokens.LT, KtTokens.DOT, KtTokens.SAFE_ACCESS, KtTokens.QUEST, KtTokens.ERROR_SAFE_ACCESS, KtTokens.OR)
+            syntaxElementTypeSetOf(KtTokens.LT, KtTokens.DOT, KtTokens.SAFE_ACCESS, KtTokens.QUEST)
 
         private val ACCESSOR_BODY_EXPECTED_RECOVERY_SET by lazy(LazyThreadSafetyMode.PUBLICATION) {
             ACCESSOR_FIRST_OR_PROPERTY_END + syntaxElementTypeSetOf(KtTokens.LBRACE, KtTokens.LPAR, KtTokens.EQ)
@@ -327,7 +327,7 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
         }
 
         checkUnclosedBlockComment()
-        fileMarker.done(KtNodeTypes.FILE)
+        fileMarker.done(KtNodeTypes.KT_FILE)
     }
 
     private fun checkUnclosedBlockComment() {
@@ -406,7 +406,7 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
         scriptMarker.done(KtNodeTypes.SCRIPT)
         scriptMarker.setCustomEdgeTokenBinders(PRECEDING_ALL_BINDER, TRAILING_ALL_BINDER)
 
-        fileMarker.done(KtNodeTypes.FILE)
+        fileMarker.done(KtNodeTypes.KT_FILE)
     }
 
     private fun checkForUnexpectedSymbols() {
@@ -2057,7 +2057,7 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
 
         if (!receiverPresent) return false
 
-        createTruncatedBuilder(lastDot).parseTypeRefWithoutIntersectionsOrUnions()
+        createTruncatedBuilder(lastDot).parseTypeRefWithoutIntersections()
 
         if (atSetWithRemap(RECEIVER_TYPE_TERMINATORS)) {
             advance() // expectation
@@ -2346,8 +2346,8 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
         mark.done(KtNodeTypes.TYPE_PARAMETER)
     }
 
-    fun parseTypeRefWithoutIntersectionsOrUnions() {
-        parseTypeRef(emptySyntaxElementTypeSet(), allowSimpleIntersectionTypes = false, allowUnionTypes = false)
+    fun parseTypeRefWithoutIntersections() {
+        parseTypeRef(emptySyntaxElementTypeSet(), allowSimpleIntersectionTypes = false)
     }
 
     /*
@@ -2367,11 +2367,11 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
      *   ;
      */
     fun parseTypeRef(extraRecoverySet: SyntaxElementTypeSet = emptySyntaxElementTypeSet()) {
-        parseTypeRef(extraRecoverySet, allowSimpleIntersectionTypes = true, allowUnionTypes = true)
+        parseTypeRef(extraRecoverySet, allowSimpleIntersectionTypes = true)
     }
 
-    private fun parseTypeRef(extraRecoverySet: SyntaxElementTypeSet, allowSimpleIntersectionTypes: Boolean, allowUnionTypes: Boolean) {
-        val typeRefMarker = parseTypeRefContents(extraRecoverySet, allowSimpleIntersectionTypes, allowUnionTypes)
+    private fun parseTypeRef(extraRecoverySet: SyntaxElementTypeSet, allowSimpleIntersectionTypes: Boolean) {
+        val typeRefMarker = parseTypeRefContents(extraRecoverySet, allowSimpleIntersectionTypes)
         typeRefMarker.done(KtNodeTypes.TYPE_REFERENCE)
     }
 
@@ -2380,7 +2380,6 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
     private fun parseTypeRefContents(
         extraRecoverySet: SyntaxElementTypeSet,
         allowSimpleIntersectionTypes: Boolean,
-        allowUnionTypes: Boolean,
     ): SyntaxTreeBuilder.Marker {
         val typeRefMarker = mark()
 
@@ -2419,8 +2418,7 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
                 advance() // LPAR
                 parseTypeRefContents(
                     emptySyntaxElementTypeSet(),  /* allowSimpleIntersectionTypes */
-                    allowSimpleIntersectionTypes = true,
-                    allowUnionTypes = true,
+                    true
                 ).drop() // parenthesized types, no reference element around it is needed
 
                 if (at(KtTokens.RPAR) && lookahead(1) !== KtTokens.ARROW) {
@@ -2460,31 +2458,13 @@ internal class KotlinParsing private constructor(builder: SemanticWhitespaceAwar
             leftTypeRef.done(KtNodeTypes.TYPE_REFERENCE)
 
             advance() // &
-            parseTypeRef(extraRecoverySet, allowSimpleIntersectionTypes = true, allowUnionTypes = false)
+            parseTypeRef(extraRecoverySet, allowSimpleIntersectionTypes = true)
 
             intersectionType.done(KtNodeTypes.INTERSECTION_TYPE)
             wasIntersection = true
         }
 
-        var wasUnion = false
-        if (allowUnionTypes && at(KtTokens.OR)) {
-            val firstTypeRef = typeElementMarker
-
-            typeElementMarker = typeElementMarker.precede()
-            val unionType = firstTypeRef.precede()
-
-            firstTypeRef.done(KtNodeTypes.TYPE_REFERENCE)
-
-            while (at(KtTokens.OR)) {
-                advance() // |
-                parseTypeRef(extraRecoverySet, allowSimpleIntersectionTypes = true, allowUnionTypes = false)
-            }
-
-            unionType.done(KtNodeTypes.UNION_TYPE)
-            wasUnion = true
-        }
-
-        if (typeBeforeDot && at(KtTokens.DOT) && !wasIntersection && !wasUnion && !wasFunctionTypeParsed) {
+        if (typeBeforeDot && at(KtTokens.DOT) && !wasIntersection && !wasFunctionTypeParsed) {
             // This is a receiver for a function type
             //  A.(B) -> C
             //   ^

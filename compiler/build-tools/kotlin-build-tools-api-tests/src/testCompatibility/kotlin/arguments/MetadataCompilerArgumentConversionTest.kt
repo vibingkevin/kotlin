@@ -9,7 +9,6 @@ import org.jetbrains.kotlin.buildtools.api.CompilerArgumentsParseException
 import org.jetbrains.kotlin.buildtools.api.metadata.KotlinMetadataPlatformToolchain.Companion.metadata
 import org.jetbrains.kotlin.buildtools.tests.CompilerExecutionStrategyConfiguration
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.metadata.*
-import org.jetbrains.kotlin.buildtools.tests.arguments.util.assumeArgumentAvailable
 import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest
 import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertLogContainsPatterns
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.LogLevel
@@ -82,7 +81,7 @@ internal class MetadataCompilerArgumentConversionTest : BaseCompilationTest() {
         assumeArgumentSupported()
         for (value in argumentRawValues) {
             val operation = kotlinToolchain.metadata.metadataKlibCompilationOperationBuilder(emptyList(), Paths.get(".")).apply {
-                compilerArguments.applyCommandLineArguments(expectedArgumentStringsFor(value))
+                compilerArguments.applyArgumentStrings(expectedArgumentStringsFor(value))
             }.build()
 
             assertEquals(value, getValueString(operation.compilerArguments[argumentKey]))
@@ -94,7 +93,7 @@ internal class MetadataCompilerArgumentConversionTest : BaseCompilationTest() {
     fun <T> MetadataArgumentConfiguration<T>.testNoRawArgumentStrings() {
         assumeArgumentSupported()
         val operation = kotlinToolchain.metadata.metadataKlibCompilationOperationBuilder(emptyList(), Paths.get(".")).apply {
-            compilerArguments.applyCommandLineArguments(listOf())
+            compilerArguments.applyArgumentStrings(listOf())
         }.build()
 
         assertEquals(
@@ -127,7 +126,7 @@ internal class MetadataCompilerArgumentConversionTest : BaseCompilationTest() {
             module.sourcesDirectory.resolve("box.kt").writeText("fun box(): String = \"OK\"")
             for (invalidValue in argumentConfig.invalidRawValues) {
                 module.compile(compilationConfigAction = {
-                    it.compilerArguments.applyCommandLineArguments(argumentConfig.expectedArgumentStringsFor(invalidValue))
+                    it.compilerArguments.applyArgumentStrings(argumentConfig.expectedArgumentStringsFor(invalidValue))
                 }) {
                     expectFail()
                     assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
@@ -152,6 +151,9 @@ internal class MetadataCompilerArgumentConversionTest : BaseCompilationTest() {
 
     private fun MetadataArgumentConfiguration<*>.assumeArgumentSupported() {
         assumeTrue(kotlinToolchain.supportsMetadata(), "Test requires Metadata BTA support")
-        assumeArgumentAvailable()
+        assumeTrue(
+            kotlinToolchain.getCompilerVersion() >= argumentKey.availableSinceVersion.toString(),
+            "Test requires compiler version >= ${argumentKey.availableSinceVersion}"
+        )
     }
 }

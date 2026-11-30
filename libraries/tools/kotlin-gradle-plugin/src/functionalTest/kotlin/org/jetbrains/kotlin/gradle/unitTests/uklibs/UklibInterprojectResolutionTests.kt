@@ -4,6 +4,9 @@ package org.jetbrains.kotlin.gradle.unitTests.uklibs
 
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.invoke
+import org.gradle.kotlin.dsl.project
 import org.gradle.language.jvm.tasks.ProcessResources
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
@@ -34,7 +37,7 @@ class UklibInterprojectResolutionTests {
     fun `interproject uklib resolution - transitive dependency through jvm library - resolves uklib variants in transitive dependency`() {
         val targets: KotlinMultiplatformExtension.() -> Unit = {
             iosArm64()
-            @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+            @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
             iosX64()
             jvm()
             js()
@@ -51,14 +54,16 @@ class UklibInterprojectResolutionTests {
             }
         ) {
             plugins.apply("java-library")
-            dependencies.add("api", project(":producer"))
+            dependencies {
+                "api"(project(":producer"))
+            }
         }.evaluate()
 
         val transitiveUklibConsumer = projectWithUklibs(root, "transitiveUklibConsumer") {
             kotlin {
                 targets()
                 dependencies {
-                    implementation.add(project(":directJavaConsumer"))
+                    implementation(project(":directJavaConsumer"))
                 }
             }
         }.evaluate()
@@ -247,7 +252,7 @@ class UklibInterprojectResolutionTests {
     fun `interproject uklib resolution - direct dependency a uklib producing component - with matching set of targets`() {
         val targets: KotlinMultiplatformExtension.() -> Unit = {
             iosArm64()
-            @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+            @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
             iosX64()
             jvm()
             js()
@@ -403,7 +408,7 @@ class UklibInterprojectResolutionTests {
             kotlin {
                 iosArm64()
                 iosSimulatorArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -475,7 +480,7 @@ class UklibInterprojectResolutionTests {
     fun `interproject uklib resolution - transitive dependency though a uklib producing component - with a subset of targets`() {
         val targets: KotlinMultiplatformExtension.() -> Unit = {
             iosArm64()
-            @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+            @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
             iosX64()
             jvm()
             js()
@@ -914,7 +919,7 @@ class UklibInterprojectResolutionTests {
             kotlin {
                 jvm()
                 dependencies {
-                    implementation.add(project(":producer"))
+                    implementation(project(":producer"))
                 }
             }
         }.evaluate()
@@ -941,7 +946,7 @@ class UklibInterprojectResolutionTests {
             kotlin {
                 jvm()
                 dependencies {
-                    implementation.add(project(":producer"))
+                    implementation(project(":producer"))
                 }
             }
         }.evaluate()
@@ -978,12 +983,12 @@ class UklibInterprojectResolutionTests {
         }
         a.kotlin {
             dependencies {
-                testImplementation.add(project(":b"))
+                testImplementation(project(":b"))
             }
         }
         b.kotlin {
             dependencies {
-                api.add(project(":a"))
+                api(project(":a"))
             }
         }
         a.evaluate()

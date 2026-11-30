@@ -1,5 +1,5 @@
 KtCallExpression(74,79): 'Foo()'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       <constructor>(x: T): Foo<T>
     ]

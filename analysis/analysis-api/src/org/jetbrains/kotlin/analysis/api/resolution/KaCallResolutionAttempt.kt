@@ -20,7 +20,7 @@ import kotlin.contracts.contract
 /**
  * Represents an attempt to resolve [KtResolvableCall].
  *
- * [KaCallResolutionAttempt] represents either a [simple call attempt][KaSimpleCallResolutionAttempt]
+ * [KaCallResolutionAttempt] represents either a [single call attempt][KaSingleCallResolutionAttempt]
  * or a [multi-call attempt][KaMultiCallResolutionAttempt].
  *
  * @see KaResolver.tryResolveCall
@@ -30,34 +30,16 @@ import kotlin.contracts.contract
 public sealed interface KaCallResolutionAttempt : KaLifetimeOwner
 
 /**
- * Represents an attempt to resolve a simple call (as opposed to a [multi-call][KaMultiCallResolutionAttempt]),
- * which is either a [success][KaSimpleCallResolutionSuccess] or an [error][KaSimpleCallResolutionError].
+ * Represents an attempt to resolve a single call (as opposed to a [multi-call][KaMultiCallResolutionAttempt]),
+ * which is either a [success][KaCallResolutionSuccess] or an [error][KaCallResolutionError].
  *
- * Both [KaSimpleCallResolutionSuccess.call] and [KaSimpleCallResolutionError.candidateCalls] always contain [KaSimpleCall]s.
+ * Both [KaCallResolutionSuccess.call] and [KaCallResolutionError.candidateCalls] always contain [KaSingleCall]s.
  */
 @KaExperimentalApi
-public sealed interface KaSimpleCallResolutionAttempt : KaCallResolutionAttempt
-
-/**
- * The former name of [KaSimpleCallResolutionAttempt].
- *
- * @see KaSimpleCallResolutionAttempt
- */
-@Deprecated(
-    message = "Use 'KaSimpleCallResolutionAttempt' instead",
-    replaceWith = ReplaceWith(
-        expression = "KaSimpleCallResolutionAttempt",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.KaSimpleCallResolutionAttempt"],
-    ),
-)
-@KaExperimentalApi
-public typealias KaSingleCallResolutionAttempt = KaSimpleCallResolutionAttempt
+public sealed interface KaSingleCallResolutionAttempt : KaCallResolutionAttempt
 
 /**
  * Represents an error that occurred during the resolution of a [KtResolvableCall]
- *
- * A failed [KaMultiCallResolutionAttempt] is *not* an instance of this type, so a type check against this type is
- * not a complete failure check — use [errors] or [isSuccessful] instead.
  *
  * ### Example
  *
@@ -72,14 +54,13 @@ public typealias KaSingleCallResolutionAttempt = KaSimpleCallResolutionAttempt
  * }
  * ```
  *
- * `bar()` will be resolved to [KaSimpleCallResolutionError] with `INVISIBLE_REFERENCE` diagnostic and the `bar` call
+ * `bar()` will be resolved to [KaCallResolutionError] with `INVISIBLE_REFERENCE` diagnostic and the `bar` call
  *
- * @see errors
  * @see KaResolver.tryResolveCall
  */
 @KaExperimentalApi
 @SubclassOptInRequired(KaImplementationDetail::class)
-public interface KaSimpleCallResolutionError : KaSimpleCallResolutionAttempt {
+public interface KaCallResolutionError : KaSingleCallResolutionAttempt {
     /**
      * The diagnostic associated with the error
      */
@@ -88,74 +69,37 @@ public interface KaSimpleCallResolutionError : KaSimpleCallResolutionAttempt {
     /**
      * The list of candidate calls that were considered during the resolution. Can be empty
      */
-    public val candidateCalls: List<KaSimpleCall<*, *>>
+    public val candidateCalls: List<KaSingleCall<*, *>>
 }
 
 /**
- * The former name of [KaSimpleCallResolutionError].
- *
- * @see KaSimpleCallResolutionError
- */
-@Deprecated(
-    message = "Use 'KaSimpleCallResolutionError' instead",
-    replaceWith = ReplaceWith(
-        expression = "KaSimpleCallResolutionError",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.KaSimpleCallResolutionError"],
-    ),
-)
-@KaExperimentalApi
-public typealias KaCallResolutionError = KaSimpleCallResolutionError
-
-/**
- * Represents a successful resolution of a simple [KtResolvableCall].
+ * Represents a successful resolution of a single [KtResolvableCall].
  *
  * For compound calls (e.g., `i += 1`, `for (x in list)`), see [KaMultiCallResolutionAttempt] instead.
- *
- * Success means that the resolution produced a call: the callee was resolved and carries no diagnostic of its own.
- * It does not mean that the element is free of diagnostics, as they may be attached elsewhere in the call, e.g. to an
- * argument. Use [diagnostics][org.jetbrains.kotlin.analysis.api.components.diagnostics] to check the element itself.
  *
  * @see KaResolver.tryResolveCall
  * @see KaResolver.resolveCall
  */
 @KaExperimentalApi
 @SubclassOptInRequired(KaImplementationDetail::class)
-public interface KaSimpleCallResolutionSuccess : KaSimpleCallResolutionAttempt {
+public interface KaCallResolutionSuccess : KaSingleCallResolutionAttempt {
     /**
-     * The resolved [KaSimpleCall].
+     * The resolved [KaSingleCall].
      */
-    public val call: KaSimpleCall<*, *>
+    public val call: KaSingleCall<*, *>
 }
-
-/**
- * The former name of [KaSimpleCallResolutionSuccess].
- *
- * @see KaSimpleCallResolutionSuccess
- */
-@Deprecated(
-    message = "Use 'KaSimpleCallResolutionSuccess' instead",
-    replaceWith = ReplaceWith(
-        expression = "KaSimpleCallResolutionSuccess",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.KaSimpleCallResolutionSuccess"],
-    ),
-)
-@KaExperimentalApi
-public typealias KaCallResolutionSuccess = KaSimpleCallResolutionSuccess
 
 /**
  * Represents an attempt to resolve a compound (multi) call, such as a for-loop, delegated property access,
  * or compound assignment. The assembled [call] is always a [KaMultiCall].
  *
- * Contains individual [KaSimpleCallResolutionAttempt]s for each sub-call, preserving resolution results
+ * Contains individual [KaSingleCallResolutionAttempt]s for each sub-call, preserving resolution results
  * independently — even if one sub-call fails, the results of other sub-calls are still available.
  */
 @KaExperimentalApi
 public sealed interface KaMultiCallResolutionAttempt : KaCallResolutionAttempt {
     /**
      * The assembled multi-call, or `null` if any sub-call failed.
-     *
-     * `null` if and only if at least one of the [simpleAttempts] is a [KaSimpleCallResolutionError]. The
-     * successfully resolved sub-calls remain available through [simpleAttempts] even then.
      *
      * Overridden in concrete subtypes with a more precise return type.
      */
@@ -164,18 +108,7 @@ public sealed interface KaMultiCallResolutionAttempt : KaCallResolutionAttempt {
     /**
      * The list of individual resolution attempts for each sub-call.
      */
-    public val simpleAttempts: List<KaSimpleCallResolutionAttempt>
-
-    /**
-     * The former name of [simpleAttempts].
-     *
-     * @see simpleAttempts
-     */
-    @Deprecated(
-        message = "Use 'simpleAttempts' instead",
-        replaceWith = ReplaceWith(expression = "simpleAttempts"),
-    )
-    public val attempts: List<KaSimpleCallResolutionAttempt>
+    public val attempts: List<KaSingleCallResolutionAttempt>
 }
 
 /**
@@ -198,21 +131,21 @@ public interface KaForLoopCallResolutionAttempt : KaMultiCallResolutionAttempt {
      *
      * @see KaForLoopCall.iteratorCall
      */
-    public val iteratorCallAttempt: KaSimpleCallResolutionAttempt
+    public val iteratorCallAttempt: KaSingleCallResolutionAttempt
 
     /**
      * The resolution attempt for the `hasNext()` call.
      *
      * @see KaForLoopCall.hasNextCall
      */
-    public val hasNextCallAttempt: KaSimpleCallResolutionAttempt
+    public val hasNextCallAttempt: KaSingleCallResolutionAttempt
 
     /**
      * The resolution attempt for the `next()` call.
      *
      * @see KaForLoopCall.nextCall
      */
-    public val nextCallAttempt: KaSimpleCallResolutionAttempt
+    public val nextCallAttempt: KaSingleCallResolutionAttempt
 }
 
 /**
@@ -235,21 +168,21 @@ public interface KaDelegatedPropertyCallResolutionAttempt : KaMultiCallResolutio
      *
      * @see KaDelegatedPropertyCall.valueGetterCall
      */
-    public val valueGetterCallAttempt: KaSimpleCallResolutionAttempt
+    public val valueGetterCallAttempt: KaSingleCallResolutionAttempt
 
     /**
      * The resolution attempt for the `setValue()` call. `null` for `val` properties.
      *
      * @see KaDelegatedPropertyCall.valueSetterCall
      */
-    public val valueSetterCallAttempt: KaSimpleCallResolutionAttempt?
+    public val valueSetterCallAttempt: KaSingleCallResolutionAttempt?
 
     /**
      * The resolution attempt for the `provideDelegate()` call. `null` if not applicable.
      *
      * @see KaDelegatedPropertyCall.provideDelegateCall
      */
-    public val provideDelegateCallAttempt: KaSimpleCallResolutionAttempt?
+    public val provideDelegateCallAttempt: KaSingleCallResolutionAttempt?
 }
 
 /**
@@ -275,14 +208,14 @@ public interface KaCompoundVariableAccessCallResolutionAttempt : KaMultiCallReso
      *
      * @see KaCompoundVariableAccessCall.variableCall
      */
-    public val variableCallAttempt: KaSimpleCallResolutionAttempt
+    public val variableCallAttempt: KaSingleCallResolutionAttempt
 
     /**
      * The resolution attempt for the operation call (e.g. `plus`, `inc`).
      *
      * @see KaCompoundAccessCall.operationCall
      */
-    public val operationCallAttempt: KaSimpleCallResolutionAttempt
+    public val operationCallAttempt: KaSingleCallResolutionAttempt
 }
 
 /**
@@ -308,21 +241,21 @@ public interface KaCompoundArrayAccessCallResolutionAttempt : KaMultiCallResolut
      *
      * @see KaCompoundArrayAccessCall.getterCall
      */
-    public val getterCallAttempt: KaSimpleCallResolutionAttempt
+    public val getterCallAttempt: KaSingleCallResolutionAttempt
 
     /**
      * The resolution attempt for the operation call (e.g. `plus`, `inc`).
      *
      * @see KaCompoundAccessCall.operationCall
      */
-    public val operationCallAttempt: KaSimpleCallResolutionAttempt
+    public val operationCallAttempt: KaSingleCallResolutionAttempt
 
     /**
      * The resolution attempt for the `set()` call.
      *
      * @see KaCompoundArrayAccessCall.setterCall
      */
-    public val setterCallAttempt: KaSimpleCallResolutionAttempt
+    public val setterCallAttempt: KaSingleCallResolutionAttempt
 }
 
 /**
@@ -339,170 +272,67 @@ private interface KaMultiUnknownCallResolutionAttempt : KaMultiCallResolutionAtt
 /**
  * The flattened list of resolved calls.
  *
- * - [KaSimpleCallResolutionSuccess]: the resolved [call][KaSimpleCallResolutionSuccess.call] as a single-element list.
- * - [KaSimpleCallResolutionError]: the [candidate calls][KaSimpleCallResolutionError.candidateCalls].
+ * - [KaCallResolutionSuccess]: the resolved [call][KaCallResolutionSuccess.call] as a single-element list.
+ * - [KaCallResolutionError]: the [candidate calls][KaCallResolutionError.candidateCalls].
  * - [KaMultiCallResolutionAttempt]: the assembled [call][KaMultiCallResolutionAttempt.call] if all sub-calls
- *   succeeded, or the combined calls from individual [simpleAttempts][KaMultiCallResolutionAttempt.simpleAttempts] otherwise.
+ *   succeeded, or the combined calls from individual [attempts][KaMultiCallResolutionAttempt.attempts] otherwise.
  */
 @KaExperimentalApi
-public val KaCallResolutionAttempt.calls: List<KaSimpleOrMultiCall>
-    get() = when (this) {
-        is KaSimpleCallResolutionError -> candidateCalls
-        is KaSimpleCallResolutionSuccess -> listOf(call)
-        is KaMultiCallResolutionAttempt -> call?.let(::listOf) ?: simpleAttempts.flatMap(KaSimpleCallResolutionAttempt::calls)
-    }
-
-/**
- * The only call of [calls], or `null` if the attempt has no calls or more than one.
- *
- * Unlike [successful], a call is also returned for a failed resolution, as long as [calls] holds exactly one. For a
- * failed [KaMultiCallResolutionAttempt] that entry may come from any sub-attempt — a resolved sub-call, or a candidate
- * of a failed one — so it is not necessarily a candidate for the element itself.
- *
- * For a *successful* [KaMultiCallResolutionAttempt], [calls] holds the assembled [KaMultiCall], so [single] is that
- * multi-call and its [simple]/[function]/[variable] narrowings are all `null`.
- *
- * #### Example
- *
- * ```kotlin
- * class Foo {
- *    private fun bar() {}
- * }
- *
- * fun usage(foo: Foo) {
- *    foo.bar()
- * //     ^^^^^
- * }
- * ```
- *
- * `bar()` is resolved to a [KaSimpleCallResolutionError], so [successful] is `null`, while [single] is the `bar` candidate call.
- *
- * @see calls
- * @see successful
- */
-@KaExperimentalApi
-public val KaCallResolutionAttempt.single: KaSimpleOrMultiCall?
-    get() = calls.singleOrNull()
-
-/**
- * The flattened list of simple resolution attempts.
- *
- * - [KaSimpleCallResolutionAttempt]: [this] attempt as a single-element list.
- * - [KaMultiCallResolutionAttempt]: the individual [sub-attempts][KaMultiCallResolutionAttempt.simpleAttempts].
- *
- * The list is never empty.
- */
-@KaExperimentalApi
-public val KaCallResolutionAttempt.simpleAttempts: List<KaSimpleCallResolutionAttempt>
-    get() = when (this) {
-        is KaSimpleCallResolutionAttempt -> listOf(this)
-        is KaMultiCallResolutionAttempt -> simpleAttempts
-    }
-
-/**
- * The list of errors that occurred during the resolution.
- *
- * - [KaSimpleCallResolutionSuccess]: an empty list.
- * - [KaSimpleCallResolutionError]: [this] error as a single-element list.
- * - [KaMultiCallResolutionAttempt]: the errors among the individual [sub-attempts][KaMultiCallResolutionAttempt.simpleAttempts].
- *   A multi-call attempt fails as soon as any of its sub-calls fails, so the list is empty if and only if
- *   the assembled [call][KaMultiCallResolutionAttempt.call] is not `null`.
- *
- * The list is empty if and only if the resolution succeeded. So, unlike a `this is KaSimpleCallResolutionError`
- * check, which only covers simple attempts, this property detects failures of every attempt kind.
- *
- * @see simpleAttempts
- * @see successful
- */
-@KaExperimentalApi
-public val KaCallResolutionAttempt.errors: List<KaSimpleCallResolutionError>
-    get() = when (this) {
-        is KaSimpleCallResolutionSuccess -> emptyList()
-        is KaSimpleCallResolutionError -> listOf(this)
-        is KaMultiCallResolutionAttempt -> simpleAttempts.filterIsInstance<KaSimpleCallResolutionError>()
+public val KaCallResolutionAttempt.calls: List<KaSingleOrMultiCall>
+    get() = if (this is KaCallResolutionError) {
+        candidateCalls
+    } else {
+        fold(
+            onSuccess = ::listOf,
+            onFailure = { it.flatMap(KaSingleCallResolutionAttempt::calls) },
+        )
     }
 
 /**
  * The resolved call if the resolution succeeded, or `null` if it failed.
  *
- * - [KaSimpleCallResolutionSuccess]: the resolved [call][KaSimpleCallResolutionSuccess.call].
- * - [KaSimpleCallResolutionError]: `null`.
+ * - [KaCallResolutionSuccess]: the resolved [call][KaCallResolutionSuccess.call].
+ * - [KaCallResolutionError]: `null`.
  * - [KaMultiCallResolutionAttempt]: the assembled [call][KaMultiCallResolutionAttempt.call]
  *   if all sub-calls succeeded, or `null` otherwise.
  */
 @KaExperimentalApi
-public val KaCallResolutionAttempt.successful: KaSimpleOrMultiCall?
-    get() {
-        @OptIn(ExperimentalContracts::class)
-        contract { returnsNotNull() implies (this@successful !is KaSimpleCallResolutionError) }
-
-        return when (this) {
-            is KaSimpleCallResolutionSuccess -> call
-            is KaSimpleCallResolutionError -> null
-            is KaMultiCallResolutionAttempt -> call
-        }
-    }
-
-/**
- * Whether the resolution succeeded.
- *
- * `true` if and only if [successful] is not `null`, and equivalently if and only if [errors] is empty.
- *
- * Unlike a `this is KaSimpleCallResolutionSuccess` check, which only covers simple attempts, this property also
- * accounts for [KaMultiCallResolutionAttempt], which fails as soon as any of its sub-calls fails.
- *
- * @see successful
- * @see errors
- */
-@KaExperimentalApi
-public val KaCallResolutionAttempt.isSuccessful: Boolean
-    get() {
-        @OptIn(ExperimentalContracts::class)
-        contract { returns(true) implies (this@isSuccessful !is KaSimpleCallResolutionError) }
-
-        return successful != null
-    }
-
-/**
- * The former name of [successful].
- *
- * @see successful
- */
-@Deprecated(
-    message = "Use 'successful' instead",
-    replaceWith = ReplaceWith(
-        expression = "successful",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.successful"],
-    ),
-)
-@KaExperimentalApi
-public val KaCallResolutionAttempt.successfulCall: KaSimpleOrMultiCall?
-    get() = successful
+public val KaCallResolutionAttempt.successfulCall: KaSingleOrMultiCall?
+    get() = fold(onSuccess = { it }, onFailure = { null })
 
 /**
  * Folds over a [KaCallResolutionAttempt] depending on whether the resolution succeeded.
  *
- * - [KaSimpleCallResolutionSuccess]: invokes [onSuccess] with the resolved [call][KaSimpleCallResolutionSuccess.call].
- * - [KaSimpleCallResolutionError]: invokes [onFailure] with the error wrapped in a single-element list.
+ * - [KaCallResolutionSuccess]: invokes [onSuccess] with the resolved [call][KaCallResolutionSuccess.call].
+ * - [KaCallResolutionError]: invokes [onFailure] with the error wrapped in a single-element list.
  * - [KaMultiCallResolutionAttempt]: if all sub-calls succeeded, invokes [onSuccess] with the assembled
- *   [call][KaMultiCallResolutionAttempt.call]; otherwise invokes [onFailure] with the [errors] of the failed
- *   sub-calls. The successful sub-calls are not passed to [onFailure]; use [simpleAttempts] to reach them.
+ *   [call][KaMultiCallResolutionAttempt.call]; otherwise invokes [onFailure] with the individual
+ *   [attempts][KaMultiCallResolutionAttempt.attempts].
  */
 @KaExperimentalApi
 @OptIn(ExperimentalContracts::class)
 public inline fun <T> KaCallResolutionAttempt.fold(
-    onSuccess: (KaSimpleOrMultiCall) -> T,
-    onFailure: (List<KaSimpleCallResolutionError>) -> T,
+    onSuccess: (KaSingleOrMultiCall) -> T,
+    onFailure: (List<KaSingleCallResolutionAttempt>) -> T,
 ): T {
     contract {
         callsInPlace(onSuccess, InvocationKind.AT_MOST_ONCE)
         callsInPlace(onFailure, InvocationKind.AT_MOST_ONCE)
     }
 
-    val call = successful
-    return if (call != null) {
-        onSuccess(call)
-    } else {
-        onFailure(errors)
+    val call = when (this) {
+        is KaCallResolutionSuccess -> call
+        is KaMultiCallResolutionAttempt -> call
+        else -> null
     }
+
+    if (call != null) return onSuccess(call)
+
+    val attempts = when (this) {
+        is KaCallResolutionError -> listOf(this)
+        is KaMultiCallResolutionAttempt -> attempts
+        else -> error("Unexpected ${KaCallResolutionAttempt::class.simpleName}: $this")
+    }
+
+    return onFailure(attempts)
 }

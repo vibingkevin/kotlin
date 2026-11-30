@@ -1,0 +1,308 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.NetConnection>
+final class platform.NetworkKit.NetConnection/NetConn_ConnectionProperties : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val dnsList // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.dnsList|{}dnsList[100]
+        final fun <get-dnsList>(): kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetAddr> // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.dnsList.<get-dnsList>|<get-dnsList>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=9064) */
+    final val domain // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.domain|{}domain[100]
+        final fun <get-domain>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.domain.<get-domain>|<get-domain>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=256) */
+    final val httpProxy // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.httpProxy|{}httpProxy[100]
+        final fun <get-httpProxy>(): platform.NetworkKit.NetConnection/NetConn_HttpProxy // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.httpProxy.<get-httpProxy>|<get-httpProxy>(){}[100] /* native-layout: CStruct.MemberAt(offset=67536) */
+    final val ifaceName // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.ifaceName|{}ifaceName[100]
+        final fun <get-ifaceName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.ifaceName.<get-ifaceName>|<get-ifaceName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+    final val netAddrList // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.netAddrList|{}netAddrList[100]
+        final fun <get-netAddrList>(): kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetAddr> // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.netAddrList.<get-netAddrList>|<get-netAddrList>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=770) */
+    final val routeList // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.routeList|{}routeList[100]
+        final fun <get-routeList>(): kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_Route> // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.routeList.<get-routeList>|<get-routeList>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=17356) */
+    final val tcpBufferSizes // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.tcpBufferSizes|{}tcpBufferSizes[100]
+        final fun <get-tcpBufferSizes>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.tcpBufferSizes.<get-tcpBufferSizes>|<get-tcpBufferSizes>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=512) */
+
+    final var dnsListSize // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.dnsListSize|{}dnsListSize[100]
+        final fun <get-dnsListSize>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.dnsListSize.<get-dnsListSize>|<get-dnsListSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=17352) */
+        final fun <set-dnsListSize>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.dnsListSize.<set-dnsListSize>|<set-dnsListSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=17352) */
+    final var mtu // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.mtu|{}mtu[100]
+        final fun <get-mtu>(): kotlin/UShort // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.mtu.<get-mtu>|<get-mtu>(){}[100] /* native-layout: CStruct.MemberAt(offset=768) */
+        final fun <set-mtu>(kotlin/UShort) // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.mtu.<set-mtu>|<set-mtu>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=768) */
+    final var netAddrListSize // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.netAddrListSize|{}netAddrListSize[100]
+        final fun <get-netAddrListSize>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.netAddrListSize.<get-netAddrListSize>|<get-netAddrListSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=9060) */
+        final fun <set-netAddrListSize>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.netAddrListSize.<set-netAddrListSize>|<set-netAddrListSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=9060) */
+    final var routeListSize // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.routeListSize|{}routeListSize[100]
+        final fun <get-routeListSize>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.routeListSize.<get-routeListSize>|<get-routeListSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=67532) */
+        final fun <set-routeListSize>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.routeListSize.<set-routeListSize>|<set-routeListSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=67532) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_ConnectionProperties.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=133336) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_HttpProxy : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_HttpProxy|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_HttpProxy.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val exclusionList // platform.NetworkKit.NetConnection/NetConn_HttpProxy.exclusionList|{}exclusionList[100]
+        final fun <get-exclusionList>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetConnection/NetConn_HttpProxy.exclusionList.<get-exclusionList>|<get-exclusionList>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=256) */
+    final val host // platform.NetworkKit.NetConnection/NetConn_HttpProxy.host|{}host[100]
+        final fun <get-host>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetConnection/NetConn_HttpProxy.host.<get-host>|<get-host>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var exclusionListSize // platform.NetworkKit.NetConnection/NetConn_HttpProxy.exclusionListSize|{}exclusionListSize[100]
+        final fun <get-exclusionListSize>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_HttpProxy.exclusionListSize.<get-exclusionListSize>|<get-exclusionListSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=65792) */
+        final fun <set-exclusionListSize>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_HttpProxy.exclusionListSize.<set-exclusionListSize>|<set-exclusionListSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=65792) */
+    final var port // platform.NetworkKit.NetConnection/NetConn_HttpProxy.port|{}port[100]
+        final fun <get-port>(): kotlin/UShort // platform.NetworkKit.NetConnection/NetConn_HttpProxy.port.<get-port>|<get-port>(){}[100] /* native-layout: CStruct.MemberAt(offset=65796) */
+        final fun <set-port>(kotlin/UShort) // platform.NetworkKit.NetConnection/NetConn_HttpProxy.port.<set-port>|<set-port>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=65796) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_HttpProxy.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=65800) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_NetAddr : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_NetAddr|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_NetAddr.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val address // platform.NetworkKit.NetConnection/NetConn_NetAddr.address|{}address[100]
+        final fun <get-address>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetConnection/NetConn_NetAddr.address.<get-address>|<get-address>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=3) */
+
+    final var family // platform.NetworkKit.NetConnection/NetConn_NetAddr.family|{}family[100]
+        final fun <get-family>(): kotlin/UByte // platform.NetworkKit.NetConnection/NetConn_NetAddr.family.<get-family>|<get-family>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-family>(kotlin/UByte) // platform.NetworkKit.NetConnection/NetConn_NetAddr.family.<set-family>|<set-family>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var port // platform.NetworkKit.NetConnection/NetConn_NetAddr.port|{}port[100]
+        final fun <get-port>(): kotlin/UByte // platform.NetworkKit.NetConnection/NetConn_NetAddr.port.<get-port>|<get-port>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-port>(kotlin/UByte) // platform.NetworkKit.NetConnection/NetConn_NetAddr.port.<set-port>|<set-port>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var prefixlen // platform.NetworkKit.NetConnection/NetConn_NetAddr.prefixlen|{}prefixlen[100]
+        final fun <get-prefixlen>(): kotlin/UByte // platform.NetworkKit.NetConnection/NetConn_NetAddr.prefixlen.<get-prefixlen>|<get-prefixlen>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-prefixlen>(kotlin/UByte) // platform.NetworkKit.NetConnection/NetConn_NetAddr.prefixlen.<set-prefixlen>|<set-prefixlen>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_NetAddr.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=259) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_NetCapabilities : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_NetCapabilities|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val bearerTypes // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.bearerTypes|{}bearerTypes[100]
+        final fun <get-bearerTypes>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.bearerTypes.<get-bearerTypes>|<get-bearerTypes>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=140) */
+    final val netCaps // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.netCaps|{}netCaps[100]
+        final fun <get-netCaps>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.netCaps.<get-netCaps>|<get-netCaps>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var bearerTypesSize // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.bearerTypesSize|{}bearerTypesSize[100]
+        final fun <get-bearerTypesSize>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.bearerTypesSize.<get-bearerTypesSize>|<get-bearerTypesSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=268) */
+        final fun <set-bearerTypesSize>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.bearerTypesSize.<set-bearerTypesSize>|<set-bearerTypesSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=268) */
+    final var linkDownBandwidthKbps // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.linkDownBandwidthKbps|{}linkDownBandwidthKbps[100]
+        final fun <get-linkDownBandwidthKbps>(): kotlin/UInt // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.linkDownBandwidthKbps.<get-linkDownBandwidthKbps>|<get-linkDownBandwidthKbps>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-linkDownBandwidthKbps>(kotlin/UInt) // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.linkDownBandwidthKbps.<set-linkDownBandwidthKbps>|<set-linkDownBandwidthKbps>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var linkUpBandwidthKbps // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.linkUpBandwidthKbps|{}linkUpBandwidthKbps[100]
+        final fun <get-linkUpBandwidthKbps>(): kotlin/UInt // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.linkUpBandwidthKbps.<get-linkUpBandwidthKbps>|<get-linkUpBandwidthKbps>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-linkUpBandwidthKbps>(kotlin/UInt) // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.linkUpBandwidthKbps.<set-linkUpBandwidthKbps>|<set-linkUpBandwidthKbps>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var netCapsSize // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.netCapsSize|{}netCapsSize[100]
+        final fun <get-netCapsSize>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.netCapsSize.<get-netCapsSize>|<get-netCapsSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=136) */
+        final fun <set-netCapsSize>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.netCapsSize.<set-netCapsSize>|<set-netCapsSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=136) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_NetCapabilities.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=272) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_NetConnCallback : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_NetConnCallback|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var onConnetionProperties // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onConnetionProperties|{}onConnetionProperties[100]
+        final fun <get-onConnetionProperties>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_ConnectionProperties>?, kotlin/Unit>>>? // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onConnetionProperties.<get-onConnetionProperties>|<get-onConnetionProperties>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-onConnetionProperties>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_ConnectionProperties>?, kotlin/Unit>>>?) // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onConnetionProperties.<set-onConnetionProperties>|<set-onConnetionProperties>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_NetHandle>?,kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_ConnectionProperties>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var onNetBlockStatusChange // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetBlockStatusChange|{}onNetBlockStatusChange[100]
+        final fun <get-onNetBlockStatusChange>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlin/Boolean, kotlin/Unit>>>? // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetBlockStatusChange.<get-onNetBlockStatusChange>|<get-onNetBlockStatusChange>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-onNetBlockStatusChange>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlin/Boolean, kotlin/Unit>>>?) // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetBlockStatusChange.<set-onNetBlockStatusChange>|<set-onNetBlockStatusChange>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_NetHandle>?,kotlin.Boolean,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var onNetCapabilitiesChange // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetCapabilitiesChange|{}onNetCapabilitiesChange[100]
+        final fun <get-onNetCapabilitiesChange>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetCapabilities>?, kotlin/Unit>>>? // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetCapabilitiesChange.<get-onNetCapabilitiesChange>|<get-onNetCapabilitiesChange>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-onNetCapabilitiesChange>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetCapabilities>?, kotlin/Unit>>>?) // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetCapabilitiesChange.<set-onNetCapabilitiesChange>|<set-onNetCapabilitiesChange>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_NetHandle>?,kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_NetCapabilities>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var onNetLost // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetLost|{}onNetLost[100]
+        final fun <get-onNetLost>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlin/Unit>>>? // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetLost.<get-onNetLost>|<get-onNetLost>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-onNetLost>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlin/Unit>>>?) // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetLost.<set-onNetLost>|<set-onNetLost>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_NetHandle>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var onNetUnavailable // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetUnavailable|{}onNetUnavailable[100]
+        final fun <get-onNetUnavailable>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>? // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetUnavailable.<get-onNetUnavailable>|<get-onNetUnavailable>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-onNetUnavailable>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>?) // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetUnavailable.<set-onNetUnavailable>|<set-onNetUnavailable>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function0<kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var onNetworkAvailable // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetworkAvailable|{}onNetworkAvailable[100]
+        final fun <get-onNetworkAvailable>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlin/Unit>>>? // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetworkAvailable.<get-onNetworkAvailable>|<get-onNetworkAvailable>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-onNetworkAvailable>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlin/Unit>>>?) // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.onNetworkAvailable.<set-onNetworkAvailable>|<set-onNetworkAvailable>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_NetHandle>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_NetConnCallback.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_NetHandle : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_NetHandle|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_NetHandle.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var netId // platform.NetworkKit.NetConnection/NetConn_NetHandle.netId|{}netId[100]
+        final fun <get-netId>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_NetHandle.netId.<get-netId>|<get-netId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-netId>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_NetHandle.netId.<set-netId>|<set-netId>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_NetHandle.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=4) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_NetHandleList : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_NetHandleList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_NetHandleList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val netHandles // platform.NetworkKit.NetConnection/NetConn_NetHandleList.netHandles|{}netHandles[100]
+        final fun <get-netHandles>(): kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_NetHandle> // platform.NetworkKit.NetConnection/NetConn_NetHandleList.netHandles.<get-netHandles>|<get-netHandles>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var netHandleListSize // platform.NetworkKit.NetConnection/NetConn_NetHandleList.netHandleListSize|{}netHandleListSize[100]
+        final fun <get-netHandleListSize>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_NetHandleList.netHandleListSize.<get-netHandleListSize>|<get-netHandleListSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=128) */
+        final fun <set-netHandleListSize>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_NetHandleList.netHandleListSize.<set-netHandleListSize>|<set-netHandleListSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=128) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_NetHandleList.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=132) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_NetSpecifier : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_NetSpecifier|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_NetSpecifier.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val caps // platform.NetworkKit.NetConnection/NetConn_NetSpecifier.caps|{}caps[100]
+        final fun <get-caps>(): platform.NetworkKit.NetConnection/NetConn_NetCapabilities // platform.NetworkKit.NetConnection/NetConn_NetSpecifier.caps.<get-caps>|<get-caps>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var bearerPrivateIdentifier // platform.NetworkKit.NetConnection/NetConn_NetSpecifier.bearerPrivateIdentifier|{}bearerPrivateIdentifier[100]
+        final fun <get-bearerPrivateIdentifier>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.NetConnection/NetConn_NetSpecifier.bearerPrivateIdentifier.<get-bearerPrivateIdentifier>|<get-bearerPrivateIdentifier>(){}[100] /* native-layout: CStruct.MemberAt(offset=272) */
+        final fun <set-bearerPrivateIdentifier>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.NetConnection/NetConn_NetSpecifier.bearerPrivateIdentifier.<set-bearerPrivateIdentifier>|<set-bearerPrivateIdentifier>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=272) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_NetSpecifier.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=280) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val rtt // platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo.rtt|{}rtt[100]
+        final fun <get-rtt>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo.rtt.<get-rtt>|<get-rtt>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var lossRate // platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo.lossRate|{}lossRate[100]
+        final fun <get-lossRate>(): kotlin/UByte // platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo.lossRate.<get-lossRate>|<get-lossRate>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-lossRate>(kotlin/UByte) // platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo.lossRate.<set-lossRate>|<set-lossRate>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_Route : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_Route|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_Route.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val destination // platform.NetworkKit.NetConnection/NetConn_Route.destination|{}destination[100]
+        final fun <get-destination>(): platform.NetworkKit.NetConnection/NetConn_NetAddr // platform.NetworkKit.NetConnection/NetConn_Route.destination.<get-destination>|<get-destination>(){}[100] /* native-layout: CStruct.MemberAt(offset=256) */
+    final val gateway // platform.NetworkKit.NetConnection/NetConn_Route.gateway|{}gateway[100]
+        final fun <get-gateway>(): platform.NetworkKit.NetConnection/NetConn_NetAddr // platform.NetworkKit.NetConnection/NetConn_Route.gateway.<get-gateway>|<get-gateway>(){}[100] /* native-layout: CStruct.MemberAt(offset=515) */
+    final val iface // platform.NetworkKit.NetConnection/NetConn_Route.iface|{}iface[100]
+        final fun <get-iface>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetConnection/NetConn_Route.iface.<get-iface>|<get-iface>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var hasGateway // platform.NetworkKit.NetConnection/NetConn_Route.hasGateway|{}hasGateway[100]
+        final fun <get-hasGateway>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_Route.hasGateway.<get-hasGateway>|<get-hasGateway>(){}[100] /* native-layout: CStruct.MemberAt(offset=776) */
+        final fun <set-hasGateway>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_Route.hasGateway.<set-hasGateway>|<set-hasGateway>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=776) */
+    final var isDefaultRoute // platform.NetworkKit.NetConnection/NetConn_Route.isDefaultRoute|{}isDefaultRoute[100]
+        final fun <get-isDefaultRoute>(): kotlin/Int // platform.NetworkKit.NetConnection/NetConn_Route.isDefaultRoute.<get-isDefaultRoute>|<get-isDefaultRoute>(){}[100] /* native-layout: CStruct.MemberAt(offset=780) */
+        final fun <set-isDefaultRoute>(kotlin/Int) // platform.NetworkKit.NetConnection/NetConn_Route.isDefaultRoute.<set-isDefaultRoute>|<set-isDefaultRoute>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=780) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_Route.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=784) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val address // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.address|{}address[100]
+        final fun <get-address>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.address.<get-address>|<get-address>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=1) */
+    final val rtt // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.rtt|{}rtt[100]
+        final fun <get-rtt>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.rtt.<get-rtt>|<get-rtt>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=260) */
+
+    final var jumpNo // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.jumpNo|{}jumpNo[100]
+        final fun <get-jumpNo>(): kotlin/UByte // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.jumpNo.<get-jumpNo>|<get-jumpNo>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-jumpNo>(kotlin/UByte) // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.jumpNo.<set-jumpNo>|<set-jumpNo>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=276) */
+}
+
+final class platform.NetworkKit.NetConnection/NetConn_TraceRouteOption : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var maxJumpNumber // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption.maxJumpNumber|{}maxJumpNumber[100]
+        final fun <get-maxJumpNumber>(): kotlin/UByte // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption.maxJumpNumber.<get-maxJumpNumber>|<get-maxJumpNumber>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-maxJumpNumber>(kotlin/UByte) // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption.maxJumpNumber.<set-maxJumpNumber>|<set-maxJumpNumber>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var packetsType // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption.packetsType|{}packetsType[100]
+        final fun <get-packetsType>(): kotlin/UInt // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption.packetsType.<get-packetsType>|<get-packetsType>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-packetsType>(kotlin/UInt) // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption.packetsType.<set-packetsType>|<set-packetsType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetConnection/NetConn_TraceRouteOption.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final const val platform.NetworkKit.NetConnection/NETCONN_BEARER_BLUETOOTH // platform.NetworkKit.NetConnection/NETCONN_BEARER_BLUETOOTH|{}NETCONN_BEARER_BLUETOOTH[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_BEARER_BLUETOOTH>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_BEARER_BLUETOOTH.<get-NETCONN_BEARER_BLUETOOTH>|<get-NETCONN_BEARER_BLUETOOTH>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_BEARER_CELLULAR // platform.NetworkKit.NetConnection/NETCONN_BEARER_CELLULAR|{}NETCONN_BEARER_CELLULAR[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_BEARER_CELLULAR>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_BEARER_CELLULAR.<get-NETCONN_BEARER_CELLULAR>|<get-NETCONN_BEARER_CELLULAR>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_BEARER_ETHERNET // platform.NetworkKit.NetConnection/NETCONN_BEARER_ETHERNET|{}NETCONN_BEARER_ETHERNET[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_BEARER_ETHERNET>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_BEARER_ETHERNET.<get-NETCONN_BEARER_ETHERNET>|<get-NETCONN_BEARER_ETHERNET>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_BEARER_VPN // platform.NetworkKit.NetConnection/NETCONN_BEARER_VPN|{}NETCONN_BEARER_VPN[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_BEARER_VPN>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_BEARER_VPN.<get-NETCONN_BEARER_VPN>|<get-NETCONN_BEARER_VPN>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_BEARER_WIFI // platform.NetworkKit.NetConnection/NETCONN_BEARER_WIFI|{}NETCONN_BEARER_WIFI[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_BEARER_WIFI>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_BEARER_WIFI.<get-NETCONN_BEARER_WIFI>|<get-NETCONN_BEARER_WIFI>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_INTERNAL_ERROR // platform.NetworkKit.NetConnection/NETCONN_INTERNAL_ERROR|{}NETCONN_INTERNAL_ERROR[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_INTERNAL_ERROR>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_INTERNAL_ERROR.<get-NETCONN_INTERNAL_ERROR>|<get-NETCONN_INTERNAL_ERROR>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_MAX_ADDR_SIZE // platform.NetworkKit.NetConnection/NETCONN_MAX_ADDR_SIZE|{}NETCONN_MAX_ADDR_SIZE[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_MAX_ADDR_SIZE>(): kotlin/Int // platform.NetworkKit.NetConnection/NETCONN_MAX_ADDR_SIZE.<get-NETCONN_MAX_ADDR_SIZE>|<get-NETCONN_MAX_ADDR_SIZE>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_MAX_BEARER_TYPE_SIZE // platform.NetworkKit.NetConnection/NETCONN_MAX_BEARER_TYPE_SIZE|{}NETCONN_MAX_BEARER_TYPE_SIZE[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_MAX_BEARER_TYPE_SIZE>(): kotlin/Int // platform.NetworkKit.NetConnection/NETCONN_MAX_BEARER_TYPE_SIZE.<get-NETCONN_MAX_BEARER_TYPE_SIZE>|<get-NETCONN_MAX_BEARER_TYPE_SIZE>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_MAX_CAP_SIZE // platform.NetworkKit.NetConnection/NETCONN_MAX_CAP_SIZE|{}NETCONN_MAX_CAP_SIZE[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_MAX_CAP_SIZE>(): kotlin/Int // platform.NetworkKit.NetConnection/NETCONN_MAX_CAP_SIZE.<get-NETCONN_MAX_CAP_SIZE>|<get-NETCONN_MAX_CAP_SIZE>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_MAX_EXCLUSION_SIZE // platform.NetworkKit.NetConnection/NETCONN_MAX_EXCLUSION_SIZE|{}NETCONN_MAX_EXCLUSION_SIZE[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_MAX_EXCLUSION_SIZE>(): kotlin/Int // platform.NetworkKit.NetConnection/NETCONN_MAX_EXCLUSION_SIZE.<get-NETCONN_MAX_EXCLUSION_SIZE>|<get-NETCONN_MAX_EXCLUSION_SIZE>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_MAX_NET_SIZE // platform.NetworkKit.NetConnection/NETCONN_MAX_NET_SIZE|{}NETCONN_MAX_NET_SIZE[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_MAX_NET_SIZE>(): kotlin/Int // platform.NetworkKit.NetConnection/NETCONN_MAX_NET_SIZE.<get-NETCONN_MAX_NET_SIZE>|<get-NETCONN_MAX_NET_SIZE>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_MAX_ROUTE_SIZE // platform.NetworkKit.NetConnection/NETCONN_MAX_ROUTE_SIZE|{}NETCONN_MAX_ROUTE_SIZE[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_MAX_ROUTE_SIZE>(): kotlin/Int // platform.NetworkKit.NetConnection/NETCONN_MAX_ROUTE_SIZE.<get-NETCONN_MAX_ROUTE_SIZE>|<get-NETCONN_MAX_ROUTE_SIZE>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_MAX_RTT_NUM // platform.NetworkKit.NetConnection/NETCONN_MAX_RTT_NUM|{}NETCONN_MAX_RTT_NUM[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_MAX_RTT_NUM>(): kotlin/Int // platform.NetworkKit.NetConnection/NETCONN_MAX_RTT_NUM.<get-NETCONN_MAX_RTT_NUM>|<get-NETCONN_MAX_RTT_NUM>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_MAX_STR_LEN // platform.NetworkKit.NetConnection/NETCONN_MAX_STR_LEN|{}NETCONN_MAX_STR_LEN[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_MAX_STR_LEN>(): kotlin/Int // platform.NetworkKit.NetConnection/NETCONN_MAX_STR_LEN.<get-NETCONN_MAX_STR_LEN>|<get-NETCONN_MAX_STR_LEN>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY|{}NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY.<get-NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY>|<get-NETCONN_NET_CAPABILITY_CHECKING_CONNECTIVITY>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_INTERNET // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_INTERNET|{}NETCONN_NET_CAPABILITY_INTERNET[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_NET_CAPABILITY_INTERNET>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_INTERNET.<get-NETCONN_NET_CAPABILITY_INTERNET>|<get-NETCONN_NET_CAPABILITY_INTERNET>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_MMS // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_MMS|{}NETCONN_NET_CAPABILITY_MMS[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_NET_CAPABILITY_MMS>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_MMS.<get-NETCONN_NET_CAPABILITY_MMS>|<get-NETCONN_NET_CAPABILITY_MMS>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_NOT_METERED // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_NOT_METERED|{}NETCONN_NET_CAPABILITY_NOT_METERED[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_NET_CAPABILITY_NOT_METERED>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_NOT_METERED.<get-NETCONN_NET_CAPABILITY_NOT_METERED>|<get-NETCONN_NET_CAPABILITY_NOT_METERED>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_NOT_VPN // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_NOT_VPN|{}NETCONN_NET_CAPABILITY_NOT_VPN[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_NET_CAPABILITY_NOT_VPN>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_NOT_VPN.<get-NETCONN_NET_CAPABILITY_NOT_VPN>|<get-NETCONN_NET_CAPABILITY_NOT_VPN>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_PORTAL // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_PORTAL|{}NETCONN_NET_CAPABILITY_PORTAL[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_NET_CAPABILITY_PORTAL>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_PORTAL.<get-NETCONN_NET_CAPABILITY_PORTAL>|<get-NETCONN_NET_CAPABILITY_PORTAL>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_VALIDATED // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_VALIDATED|{}NETCONN_NET_CAPABILITY_VALIDATED[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_NET_CAPABILITY_VALIDATED>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_NET_CAPABILITY_VALIDATED.<get-NETCONN_NET_CAPABILITY_VALIDATED>|<get-NETCONN_NET_CAPABILITY_VALIDATED>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_OPERATION_FAILED // platform.NetworkKit.NetConnection/NETCONN_OPERATION_FAILED|{}NETCONN_OPERATION_FAILED[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_OPERATION_FAILED>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_OPERATION_FAILED.<get-NETCONN_OPERATION_FAILED>|<get-NETCONN_OPERATION_FAILED>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_PACKETS_ICMP // platform.NetworkKit.NetConnection/NETCONN_PACKETS_ICMP|{}NETCONN_PACKETS_ICMP[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_PACKETS_ICMP>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_PACKETS_ICMP.<get-NETCONN_PACKETS_ICMP>|<get-NETCONN_PACKETS_ICMP>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_PACKETS_UDP // platform.NetworkKit.NetConnection/NETCONN_PACKETS_UDP|{}NETCONN_PACKETS_UDP[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_PACKETS_UDP>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_PACKETS_UDP.<get-NETCONN_PACKETS_UDP>|<get-NETCONN_PACKETS_UDP>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_PARAMETER_ERROR // platform.NetworkKit.NetConnection/NETCONN_PARAMETER_ERROR|{}NETCONN_PARAMETER_ERROR[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_PARAMETER_ERROR>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_PARAMETER_ERROR.<get-NETCONN_PARAMETER_ERROR>|<get-NETCONN_PARAMETER_ERROR>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_PERMISSION_DENIED // platform.NetworkKit.NetConnection/NETCONN_PERMISSION_DENIED|{}NETCONN_PERMISSION_DENIED[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_PERMISSION_DENIED>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_PERMISSION_DENIED.<get-NETCONN_PERMISSION_DENIED>|<get-NETCONN_PERMISSION_DENIED>(){}[100]
+final const val platform.NetworkKit.NetConnection/NETCONN_SUCCESS // platform.NetworkKit.NetConnection/NETCONN_SUCCESS|{}NETCONN_SUCCESS[100]
+    final fun platform.NetworkKit.NetConnection/<get-NETCONN_SUCCESS>(): kotlin/UInt // platform.NetworkKit.NetConnection/NETCONN_SUCCESS.<get-NETCONN_SUCCESS>|<get-NETCONN_SUCCESS>(){}[100]
+
+final fun platform.NetworkKit.NetConnection/OHOS_NetConn_RegisterDnsResolver(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<platform.posix/addrinfo>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.posix/addrinfo>>>?, kotlin/Int>>>?): kotlin/Int // platform.NetworkKit.NetConnection/OHOS_NetConn_RegisterDnsResolver|OHOS_NetConn_RegisterDnsResolver(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<platform.posix.addrinfo>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.posix.addrinfo>>>?,kotlin.Int>>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OHOS_NetConn_UnregisterDnsResolver(): kotlin/Int // platform.NetworkKit.NetConnection/OHOS_NetConn_UnregisterDnsResolver|OHOS_NetConn_UnregisterDnsResolver(){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_BindSocket(kotlin/Int, kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetHandle>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_BindSocket|OH_NetConn_BindSocket(kotlin.Int;kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetHandle>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_FreeDnsResult(kotlinx.cinterop/CValuesRef<platform.posix/addrinfo>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_FreeDnsResult|OH_NetConn_FreeDnsResult(kotlinx.cinterop.CValuesRef<platform.posix.addrinfo>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_GetAddrInfo(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.posix/addrinfo>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.posix/addrinfo>>>?, kotlin/Int): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_GetAddrInfo|OH_NetConn_GetAddrInfo(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.posix.addrinfo>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.posix.addrinfo>>>?;kotlin.Int){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_GetAllNets(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetHandleList>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_GetAllNets|OH_NetConn_GetAllNets(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetHandleList>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_GetConnectionProperties(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_ConnectionProperties>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_GetConnectionProperties|OH_NetConn_GetConnectionProperties(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetHandle>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_ConnectionProperties>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_GetDefaultHttpProxy(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_HttpProxy>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_GetDefaultHttpProxy|OH_NetConn_GetDefaultHttpProxy(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_HttpProxy>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_GetDefaultNet(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetHandle>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_GetDefaultNet|OH_NetConn_GetDefaultNet(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetHandle>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_GetNetCapabilities(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetHandle>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetCapabilities>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_GetNetCapabilities|OH_NetConn_GetNetCapabilities(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetHandle>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetCapabilities>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_GetPacUrl(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/UInt // platform.NetworkKit.NetConnection/OH_NetConn_GetPacUrl|OH_NetConn_GetPacUrl(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_HasDefaultNet(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_HasDefaultNet|OH_NetConn_HasDefaultNet(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_IsDefaultNetMetered(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_IsDefaultNetMetered|OH_NetConn_IsDefaultNetMetered(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_QueryProbeResult(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int, kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_ProbeResultInfo>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_QueryProbeResult|OH_NetConn_QueryProbeResult(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int;kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_ProbeResultInfo>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_QueryTraceRoute(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_TraceRouteOption>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_TraceRouteInfo>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_QueryTraceRoute|OH_NetConn_QueryTraceRoute(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_TraceRouteOption>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_TraceRouteInfo>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_RefreshGlobalHttpProxyWithCallback(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlin/Int, kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_HttpProxy>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_RefreshGlobalHttpProxyWithCallback|OH_NetConn_RefreshGlobalHttpProxyWithCallback(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlin.Int,kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_HttpProxy>?,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_RegisterAppHttpProxyCallback(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkKit.NetConnection/NetConn_HttpProxy>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_RegisterAppHttpProxyCallback|OH_NetConn_RegisterAppHttpProxyCallback(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkKit.NetConnection.NetConn_HttpProxy>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_RegisterCustomDnsResolver(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<platform.posix/addrinfo>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.posix/addrinfo>>>?, kotlin/Int>>>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_RegisterCustomDnsResolver|OH_NetConn_RegisterCustomDnsResolver(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<platform.posix.addrinfo>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.posix.addrinfo>>>?,kotlin.Int>>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_RegisterDefaultNetConnCallback(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetConnCallback>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_RegisterDefaultNetConnCallback|OH_NetConn_RegisterDefaultNetConnCallback(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetConnCallback>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_RegisterDnsResolver(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<platform.posix/addrinfo>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.posix/addrinfo>>>?, kotlin/Int>>>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_RegisterDnsResolver|OH_NetConn_RegisterDnsResolver(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<platform.posix.addrinfo>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.posix.addrinfo>>>?,kotlin.Int>>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_RegisterNetConnCallback(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetSpecifier>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_NetConnCallback>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_RegisterNetConnCallback|OH_NetConn_RegisterNetConnCallback(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetSpecifier>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_NetConnCallback>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_SetAppHttpProxy(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetConnection/NetConn_HttpProxy>?): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_SetAppHttpProxy|OH_NetConn_SetAppHttpProxy(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetConnection.NetConn_HttpProxy>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_SetPacUrl(kotlin/String?): kotlin/UInt // platform.NetworkKit.NetConnection/OH_NetConn_SetPacUrl|OH_NetConn_SetPacUrl(kotlin.String?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_SetPacUrl(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/UInt // platform.NetworkKit.NetConnection/OH_NetConn_SetPacUrl|OH_NetConn_SetPacUrl(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_UnregisterAppHttpProxyCallback(kotlin/UInt) // platform.NetworkKit.NetConnection/OH_NetConn_UnregisterAppHttpProxyCallback|OH_NetConn_UnregisterAppHttpProxyCallback(kotlin.UInt){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_UnregisterCustomDnsResolver(): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_UnregisterCustomDnsResolver|OH_NetConn_UnregisterCustomDnsResolver(){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_UnregisterDnsResolver(): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_UnregisterDnsResolver|OH_NetConn_UnregisterDnsResolver(){}[100]
+final fun platform.NetworkKit.NetConnection/OH_NetConn_UnregisterNetConnCallback(kotlin/UInt): kotlin/Int // platform.NetworkKit.NetConnection/OH_NetConn_UnregisterNetConnCallback|OH_NetConn_UnregisterNetConnCallback(kotlin.UInt){}[100]

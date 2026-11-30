@@ -2,7 +2,6 @@ depends = CFCGTypes CoreFoundation CoreFoundationBase CoreGraphics CoreLocation 
 language = Objective-C
 package = platform.EventKit
 modules = EventKit
-apiNotesSwiftName = true
 
 compilerOpts = -framework EventKit
 linkerOpts = -framework EventKit

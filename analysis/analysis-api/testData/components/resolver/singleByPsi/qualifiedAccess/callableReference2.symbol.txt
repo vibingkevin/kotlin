@@ -1,8 +1,7 @@
 KtNameReferenceExpression(102,104): 'AA'
   isImplicitReferenceToCompanion: true
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/bar/baz/AA.Companion
     ]

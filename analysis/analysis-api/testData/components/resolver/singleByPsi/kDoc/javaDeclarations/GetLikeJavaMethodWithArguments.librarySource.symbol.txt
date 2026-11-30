@@ -1,6 +1,6 @@
 <caret_1>:
   KDocName(25,40): 'Storage.getProp'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /Storage.getProp(<dispatch receiver>: Storage, p0: kotlin.String!): kotlin.String!
       ]

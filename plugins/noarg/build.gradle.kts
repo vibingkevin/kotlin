@@ -2,10 +2,12 @@ description = "Kotlin NoArg Compiler Plugin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -47,7 +49,7 @@ javadocJar()
 testsJar()
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 
     testGenerator("org.jetbrains.kotlin.noarg.TestGeneratorKt", generateTestsInBuildDirectory = true)
 

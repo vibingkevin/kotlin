@@ -6,7 +6,6 @@
 package org.jetbrains.kotlin.fir.analysis.checkers.declaration
 
 import org.jetbrains.kotlin.KtFakeSourceElementKind
-import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.contracts.description.isDefinitelyVisited
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
@@ -20,38 +19,33 @@ import org.jetbrains.kotlin.fir.analysis.checkers.contains
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
 import org.jetbrains.kotlin.fir.analysis.checkers.getModifierList
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors
-import org.jetbrains.kotlin.fir.declarations.*
-import org.jetbrains.kotlin.fir.declarations.utils.*
-import org.jetbrains.kotlin.fir.isEnabled
-import org.jetbrains.kotlin.fir.resolve.dfa.cfg.ControlFlowGraph
+import org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess
+import org.jetbrains.kotlin.fir.declarations.FirAnonymousInitializer
+import org.jetbrains.kotlin.fir.declarations.FirClass
+import org.jetbrains.kotlin.fir.declarations.FirConstructor
+import org.jetbrains.kotlin.fir.declarations.FirControlFlowGraphOwner
+import org.jetbrains.kotlin.fir.declarations.FirProperty
+import org.jetbrains.kotlin.fir.declarations.FirRegularClass
+import org.jetbrains.kotlin.fir.declarations.processAllDeclaredCallables
+import org.jetbrains.kotlin.fir.declarations.utils.canHaveAbstractDeclaration
+import org.jetbrains.kotlin.fir.declarations.utils.isAbstract
+import org.jetbrains.kotlin.fir.declarations.utils.isInterface
+import org.jetbrains.kotlin.fir.declarations.utils.isLateInit
+import org.jetbrains.kotlin.fir.declarations.utils.visibility
 import org.jetbrains.kotlin.fir.resolve.dfa.cfg.NormalPath
 import org.jetbrains.kotlin.fir.resolve.dfa.controlFlowGraph
-import org.jetbrains.kotlin.fir.symbols.impl.*
+import org.jetbrains.kotlin.fir.symbols.impl.FirCallableSymbol
+import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
+import org.jetbrains.kotlin.fir.symbols.impl.FirErrorPropertySymbol
+import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 import org.jetbrains.kotlin.lexer.KtTokens
 
 // See old FE's [DeclarationsChecker]
 object FirMemberPropertiesChecker : FirClassChecker(MppCheckerKind.Common) {
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirClass) {
-        val memberGraph = declaration.controlFlowGraphReference?.controlFlowGraph
-        if (memberGraph != null) {
-            val info = declaration.collectInitializationInfo(memberGraph, static = false)
-            checkMemberPropertyInitialization(memberGraph, declaration, info)
-        }
-
-        val staticGraph = declaration.staticControlFlowGraphReference?.controlFlowGraph
-        if (staticGraph != null && LanguageFeature.ProperUninitializedEnumEntryAccessAnalysis.isEnabled()) {
-            declaration.collectInitializationInfo(staticGraph, static = true)
-        }
-    }
-
-    context(context: CheckerContext, reporter: DiagnosticReporter)
-    private fun checkMemberPropertyInitialization(
-        graph: ControlFlowGraph,
-        declaration: FirClass,
-        info: VariableInitializationInfo?,
-    ) {
-        var reachedDeadEnd = graph.enterNode.isDead
+        val info = declaration.collectInitializationInfo()
+        var reachedDeadEnd = declaration.controlFlowGraphReference?.controlFlowGraph?.enterNode?.isDead == true
         // Order is important here, so we have to use declarations directly
         @OptIn(DirectDeclarationsAccess::class)
         for (innerDeclaration in declaration.declarations) {
@@ -65,11 +59,9 @@ object FirMemberPropertiesChecker : FirClassChecker(MppCheckerKind.Common) {
             when (innerDeclaration) {
                 is FirProperty,
                 is FirAnonymousInitializer,
-                is FirConstructor,
-                    -> {
+                is FirConstructor -> {
                     // Can't just look at each property's graph's enterNode because they may have no graph if there is no initializer.
-                    val innerDeclarationGraph = innerDeclaration.controlFlowGraphReference?.controlFlowGraph
-                    reachedDeadEnd = reachedDeadEnd || innerDeclarationGraph?.exitNode?.isDead == true
+                    reachedDeadEnd = reachedDeadEnd || innerDeclaration.controlFlowGraphReference?.controlFlowGraph?.exitNode?.isDead == true
                 }
                 else -> {}
             }
@@ -78,12 +70,11 @@ object FirMemberPropertiesChecker : FirClassChecker(MppCheckerKind.Common) {
 
     context(context: CheckerContext, reporter: DiagnosticReporter)
     private fun FirClass.collectInitializationInfo(
-        graph: ControlFlowGraph,
-        static: Boolean,
     ): VariableInitializationInfo? {
-        val memberPropertySymbols = mutableSetOf<FirVariableSymbol<*>>()
+        val graph = (this as? FirControlFlowGraphOwner)?.controlFlowGraphReference?.controlFlowGraph ?: return null
+        val memberPropertySymbols = mutableSetOf<FirPropertySymbol>()
         symbol.processAllDeclaredCallables(context.session) { symbol ->
-            if (symbol is FirVariableSymbol && symbol.isCompanionBlockMember == static && symbol.requiresInitialization(isForInitialization = true)) {
+            if (symbol is FirPropertySymbol && symbol.requiresInitialization(isForInitialization = true)) {
                 memberPropertySymbols += symbol
             }
         }
@@ -126,8 +117,7 @@ internal fun checkProperty(
         if (containingDeclaration.isInterface &&
             Visibilities.isPrivate(propertySymbol.visibility) &&
             !isAbstract &&
-            propertySymbol.getterSymbol?.isDefault != false &&
-            !propertySymbol.isCompanionBlockMember
+            propertySymbol.getterSymbol?.isDefault != false
         ) {
             propertySymbol.source?.let {
                 reporter.reportOn(it, FirErrors.PRIVATE_PROPERTY_IN_INTERFACE)

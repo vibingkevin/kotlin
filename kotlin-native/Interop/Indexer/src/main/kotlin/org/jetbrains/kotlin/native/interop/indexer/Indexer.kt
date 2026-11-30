@@ -95,38 +95,6 @@ private class ObjCCategoryImpl(
 
 public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boolean = false) : NativeIndex() {
 
-    private val apiNotes: ApiNotes? by lazy {
-        if (library.apiNotesSwiftName) {
-            ApiNotes.load(library).also { apiNotes ->
-                if (apiNotes == null) {
-                    val modules = (library.headerFilter as? NativeLibraryHeaderFilter.Predefined)?.modules.orEmpty()
-                    val forModules = if (modules.isEmpty()) "" else " for module(s) ${modules.joinToString()}"
-                    System.err.println(
-                            "warning: apiNotesSwiftName is enabled${forModules}, but no API notes were found."
-                    )
-                }
-            }
-        } else {
-            null
-        }
-    }
-
-    /**
-     * The API notes [ApiNotes.Context] for the Objective-C class/protocol (or the class behind a category)
-     * that [memberCursor] — a method or property — belongs to, or `null` if there are no notes for it.
-     */
-    private fun apiNotesContainer(memberCursor: CValue<CXCursor>): ApiNotes.Context? {
-        return apiNotes?.let {
-            val parent = clang_getCursorSemanticParent(memberCursor)
-            return when (parent.kind) {
-                CXCursorKind.CXCursor_ObjCInterfaceDecl -> it.objCClass(getCursorSpelling(parent))
-                CXCursorKind.CXCursor_ObjCProtocolDecl -> it.protocol(getCursorSpelling(parent))
-                CXCursorKind.CXCursor_ObjCCategoryDecl -> it.objCClass(getCursorSpelling(getObjCCategoryClassCursor(parent)))
-                else -> null
-            }
-        }
-    }
-
     private sealed class DeclarationID {
         data class USR(val usr: String) : DeclarationID()
         data class Spelling(val spelling: String) : DeclarationID()
@@ -489,8 +457,7 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
                     isForwardDeclaration = false,
                     binaryName = getObjCBinaryName(cursor).takeIf { it != name },
                     typeParameters = parameters,
-                    // API notes supersede the in-header `swift_name` attribute, matching Clang.
-                    swiftName = apiNotes?.objCClass(name)?.swiftName ?: readSwiftName(cursor)
+                    swiftName = readSwiftName(cursor)
             )
         }) { objcClass ->
             addChildrenToObjCContainer(cursor, objcClass)
@@ -564,8 +531,7 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
                     binaryName = binaryName,
                     location = getLocation(cursor),
                     isForwardDeclaration = false,
-                    // API notes supersede the in-header `swift_name` attribute, matching Clang.
-                    swiftName = apiNotes?.protocol(name)?.swiftName ?: readSwiftName(cursor)
+                    swiftName = readSwiftName(cursor)
             )
         }) {
             addChildrenToObjCContainer(cursor, it)
@@ -639,10 +605,15 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
 
         if (underlying == UnsupportedType) return underlying
 
-        if (clang_getCursorLexicalParent(declCursor).kind != CXCursorKind.CXCursor_TranslationUnit) {
-            // Objective-C type parameters are represented as non-top-level typedefs.
-            // Erase for now:
-            return underlying
+        val lexicalParent = clang_getCursorLexicalParent(declCursor)
+        if (lexicalParent.kind != CXCursorKind.CXCursor_TranslationUnit) {
+            val isCppExternCBlockTypedef = library.language == Language.CPP &&
+                    lexicalParent.kind == CXCursorKind.CXCursor_LinkageSpec
+            if (!isCppExternCBlockTypedef) {
+                // Objective-C type parameters are represented as non-top-level typedefs.
+                // Erase for now:
+                return underlying
+            }
         }
 
         if (library.language == Language.OBJECTIVE_C) {
@@ -659,6 +630,9 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
             }
         }
 
+        if (library.language == Language.CPP && underlying is CBoolType) {
+            return CPPBoolType
+        }
 
 
         if ((underlying is RecordType && underlying.decl.spelling.split(' ').last() == name) ||
@@ -699,6 +673,7 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
         }
 
         CXTypeKind.CXType_UChar, CXTypeKind.CXType_UShort,
+        CXTypeKind.CXType_Char16, CXTypeKind.CXType_Char32,
         CXTypeKind.CXType_UInt, CXTypeKind.CXType_ULong, CXTypeKind.CXType_ULongLong -> IntegerType(
                 size = type.getSize().toInt(),
                 isSigned = false,
@@ -737,7 +712,14 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
             }
         }
 
-        CXTypeKind.CXType_Bool -> CBoolType
+        CXTypeKind.CXType_Bool -> {
+            // In C++ mode, use CPPBoolType; in C mode, use CBoolType
+            if (library.language == Language.CPP) {
+                CPPBoolType
+            } else {
+                CBoolType
+            }
+        }
 
         else -> UnsupportedType
     }
@@ -1046,7 +1028,8 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
 
             CXIdxEntity_Variable -> {
                 val parentKind = info.semanticContainer!!.pointed.cursor.kind
-                if (parentKind == CXCursorKind.CXCursor_TranslationUnit || parentKind == CXCursorKind.CXCursor_Namespace) {
+                if (parentKind == CXCursorKind.CXCursor_TranslationUnit || parentKind == CXCursorKind.CXCursor_Namespace
+                   || (parentKind == CXCursorKind.CXCursor_LinkageSpec && this.library.language == Language.CPP)) {
                     // Top-level or namespace member. Skip class static members - they are loaded by visitClass
                     globalById.getOrPut(getDeclarationId(cursor)) {
                         val definitionCursor = findDefinition(cursor)
@@ -1062,7 +1045,9 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
                                 type = convertCursorType(cursor),
                                 isConst = clang_isConstQualifiedType(clang_getCursorType(cursor)) != 0,
                                 directAccess = directAccess,
-                                parentName = null
+                                parentName = null,
+                                declarationSpelling = getGlobalDeclarationSpelling(cursor, entityName).ifEmpty { null },
+                                isDeclarationOnly = clang_Cursor_isNull(clang_Cursor_getVarDeclInitializer(cursor)) != 0
                         )
                     }
                 }
@@ -1109,10 +1094,7 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
                     }
 
                     if (getter != null) {
-                        // API notes supersede the in-header `swift_name` attribute, matching Clang.
-                        val swiftName = apiNotesContainer(cursor)?.property(entityName!!, isInstance = !getter.isClass)?.swiftName
-                                ?: readSwiftName(cursor)
-                        val property = ObjCProperty(entityName!!, getter, setter, swiftName)
+                        val property = ObjCProperty(entityName!!, getter, setter, readSwiftName(cursor))
                         val objCContainer: ObjCContainerImpl? = when (container.kind) {
                             CXCursorKind.CXCursor_ObjCCategoryDecl -> getObjCCategoryAt(container)
                             CXCursorKind.CXCursor_ObjCInterfaceDecl -> getObjCClassAt(container)
@@ -1179,8 +1161,24 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
         }
 
         val isVararg = clang_Cursor_isVariadic(cursor) != 0
+        val declarationSpelling =  if (library.language == Language.CPP) getFunctionDeclarationSpelling(cursor, name) else null
+        return FunctionDecl(name, parameters, returnType, isVararg, directAccess, null, declarationSpelling)
+    }
 
-        return FunctionDecl(name, parameters, returnType, isVararg, directAccess)
+    private fun getFunctionDeclarationSpelling(cursor: CValue<CXCursor>, name: String): String {
+        val cursorType = clang_getCursorType(cursor)
+        val typeSpelling = clang_getTypeSpelling(cursorType).convertAndDispose()
+        if (typeSpelling.isEmpty()) return ""
+        val decl = if (" (" in typeSpelling) typeSpelling.replaceFirst(" (", " $name(")
+        else typeSpelling.replaceFirst("(", " $name(")
+        return decl
+    }
+
+    private fun getGlobalDeclarationSpelling(cursor: CValue<CXCursor>, name: String): String {
+        val cursorType = clang_getCursorType(cursor)
+        val typeSpelling = clang_getTypeSpelling(cursorType).convertAndDispose()
+        if (typeSpelling.isEmpty()) return ""
+        return "$typeSpelling $name"
     }
 
     private fun getObjCMethod(cursor: CValue<CXCursor>): ObjCMethodOrUnavailableMethod? {
@@ -1222,8 +1220,7 @@ public open class NativeIndexImpl(val library: NativeLibrary, val verbose: Boole
                 isInit = (clang_Cursor_isObjCInitMethod(cursor) != 0),
                 isExplicitlyDesignatedInitializer = hasAttribute(cursor, OBJC_DESIGNATED_INITIALIZER),
                 isDirect = hasAttribute(cursor, OBJC_DIRECT),
-                // API notes supersede the in-header `swift_name` attribute, matching Clang.
-                swiftName = apiNotesContainer(cursor)?.method(selector, isInstance = !isClass)?.swiftName ?: readSwiftName(cursor),
+                swiftName = readSwiftName(cursor),
         )
     }
 
@@ -1333,7 +1330,9 @@ private fun indexDeclarations(
                 nativeIndex.typesDefinitions = indexTranslationUnitsForTypesDefinitions(index, allTranslationUnits)
 
                 unitsToProcess.forEach {
-                    indexTranslationUnit(index, it, CXIndexOpt_IndexGeneratedDeclarations, object : Indexer {
+                    // LLVM 19 does not expose CXIndexOpt_IndexGeneratedDeclarations.
+                    // Use the indexing options supported by this toolchain.
+                    indexTranslationUnit(index, it, CXIndexOpt_None, object : Indexer {
                         override fun indexDeclaration(info: CXIdxDeclInfo) {
                             val file = memScoped {
                                 val fileVar = alloc<CXFileVar>()

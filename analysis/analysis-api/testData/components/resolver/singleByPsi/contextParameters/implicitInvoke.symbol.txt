@@ -1,5 +1,5 @@
 KtCallExpression(117,127): 'thisProp()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /invoke(<extension receiver>: A): kotlin.Unit
     ]

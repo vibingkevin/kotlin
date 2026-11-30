@@ -1,5 +1,4 @@
 KaConstructorSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: null
   containingClassId: test/E
@@ -15,8 +14,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: SOURCE_MEMBER_GENERATED
-  psi: KtClass
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -29,5 +26,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: test.E
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: test.E

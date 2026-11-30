@@ -1,7 +1,6 @@
 packages: 0
 classifiers: 1
   KaNamedClassSymbol:
-    anchorPsi: null
     annotations: []
     classId: foo/AllOpenGenerated
     classKind: CLASS
@@ -18,8 +17,6 @@ classifiers: 1
     modality: FINAL
     name: AllOpenGenerated
     origin: PLUGIN
-    psi: null
-    realPsi: null
     superTypes: [
       KaUsualClassType:
         annotations: []

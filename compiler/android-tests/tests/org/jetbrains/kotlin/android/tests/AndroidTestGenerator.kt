@@ -38,7 +38,8 @@ internal fun patchFilesAndAddTest(
     testFile: File,
     module: TestModule,
     services: TestServices,
-    filesHolder: CodegenTestsOnAndroidGenerator.FilesWriter
+    filesHolder: CodegenTestsOnAndroidGenerator.FilesWriter,
+    pathManager: PathManager
 ): FqName {
     val newPackagePrefix = testFile.relativeTo(File("").canonicalFile).path.replace("\\\\|-|\\.|/".toRegex(), "_")
     val oldPackage = Ref<FqName>()

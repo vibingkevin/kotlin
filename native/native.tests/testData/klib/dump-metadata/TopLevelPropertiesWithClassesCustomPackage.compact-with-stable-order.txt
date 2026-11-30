@@ -1,5 +1,5 @@
 library {
-  // module name: <main>
+  // module name: <TopLevelPropertiesWithClassesCustomPackage.kt>
 
   library fragment {
     // package name: custom.pkg

@@ -1,6 +1,6 @@
 // RUN_PIPELINE_TILL: FRONTEND
 // ISSUE: KT-76548
-// LANGUAGE: +StrictEquals
+// LANGUAGE: +ContextSensitiveResolutionUsingExpectedType
 
 sealed class MySealed {
     data object X : MySealed() {}
@@ -15,9 +15,9 @@ fun <T : MySealed> foo(a: T) {
     val L = MySealed.X
 
     if (a == X) {}
-    if (<!EQUALITY_NOT_APPLICABLE_BY_EQUALITY_BOUNDS!>a == Y<!>) {}
+    if (a == Y) {}
     if (a != X) {}
-    if (<!EQUALITY_NOT_APPLICABLE_BY_EQUALITY_BOUNDS!>a != Y<!>) {}
+    if (a != Y) {}
     if (a === X) {}
     if (<!EQUALITY_NOT_APPLICABLE!>a === Y<!>) {}
     if (a !== X) {}
@@ -38,7 +38,7 @@ fun <T : MySealed> foo(a: T) {
 
     when {
         a == X -> {}
-        <!EQUALITY_NOT_APPLICABLE_BY_EQUALITY_BOUNDS!>a != Y<!> -> {}
+        a != Y -> {}
     }
 
     when {
@@ -51,13 +51,13 @@ fun <T : MySealed> foo(a: T) {
 
     when (a) {
         X -> {}
-        <!EQUALITY_NOT_APPLICABLE_BY_EQUALITY_BOUNDS!>Y<!>, L -> {}
+        Y, L -> {}
         is Derived -> {}
     }
 
     when (val c = a) {
         X -> {}
-        <!EQUALITY_NOT_APPLICABLE_BY_EQUALITY_BOUNDS!>Y<!>, L -> {}
+        Y, L -> {}
         is Derived -> {}
     }
 

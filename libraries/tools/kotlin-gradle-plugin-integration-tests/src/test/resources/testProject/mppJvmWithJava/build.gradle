@@ -12,7 +12,9 @@ repositories {
 kotlin {
     jvmToolchain(8)
 
-    jvm("jvmWithJava") { }
+    jvm("jvmWithJava") {
+        withJava()
+    }
 }
 
 

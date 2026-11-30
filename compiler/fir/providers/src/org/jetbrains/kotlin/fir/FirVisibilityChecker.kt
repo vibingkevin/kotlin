@@ -279,11 +279,9 @@ abstract class FirVisibilityChecker : FirComposableSessionComponent<FirVisibilit
             Visibilities.Protected -> {
                 val ownerId = symbol.getOwnerLookupTag()
                 ownerId != null && canSeeProtectedMemberOf(
-                    symbol,
-                    containingDeclarations,
-                    dispatchReceiver,
-                    ownerId,
-                    session,
+                    symbol, containingDeclarations, dispatchReceiver, ownerId, session,
+                    isVariableOrNamedFunction = symbol.isVariableOrNamedFunction(),
+                    symbol.fir is FirSyntheticPropertyAccessor,
                     supertypeSupplier
                 )
             }
@@ -472,19 +470,15 @@ abstract class FirVisibilityChecker : FirComposableSessionComponent<FirVisibilit
         dispatchReceiver: FirExpression?,
         ownerLookupTag: ConeClassLikeLookupTag,
         session: FirSession,
-        supertypeSupplier: SupertypeSupplier,
+        isVariableOrNamedFunction: Boolean,
+        isSyntheticProperty: Boolean,
+        supertypeSupplier: SupertypeSupplier
     ): Boolean {
-        // Note: dispatch receiver isn't relevant for protected static
-        // See e.g. diagnostics/tests/visibility/packagePrivateStatic.kt
-        val isStatic = usedSymbol is FirCallableSymbol && usedSymbol.isStatic
-        val isVariableOrNamedFunction = usedSymbol.isVariableOrNamedFunction()
-        val isSyntheticProperty = usedSymbol.fir is FirSyntheticPropertyAccessor
-
         if (canSeePrivateMemberOf(
                 usedSymbol,
                 containingDeclarationOfUseSite,
                 ownerLookupTag,
-                dispatchReceiver.takeUnless { isStatic },
+                dispatchReceiver,
                 isVariableOrNamedFunction,
                 session
             )
@@ -495,7 +489,7 @@ abstract class FirVisibilityChecker : FirComposableSessionComponent<FirVisibilit
                 val boundSymbol = containingDeclaration.symbol
                 if (canSeeProtectedMemberOf(
                         boundSymbol.fir,
-                        dispatchReceiver.takeUnless { isStatic },
+                        dispatchReceiver,
                         ownerLookupTag,
                         session,
                         isVariableOrNamedFunction,

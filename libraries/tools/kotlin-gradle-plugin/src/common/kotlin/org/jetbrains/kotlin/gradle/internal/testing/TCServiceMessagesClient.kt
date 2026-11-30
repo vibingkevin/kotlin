@@ -516,21 +516,6 @@ internal open class TCServiceMessagesClient(
     private fun pop() = leaf!!.also { leaf = it.parent }
 
     fun ensureNodesClosed(root: RootNode? = null, cause: Throwable? = null, throwError: Boolean = true): Error? {
-        fun createTestProcessCrashedError(currentTest: TestNode?, output: String): Error {
-            return Error(
-                buildString {
-                    append("Test running process exited unexpectedly.\n")
-                    if (currentTest != null) {
-                        append("Current test: ${currentTest.cleanName}\n")
-                    }
-                    if (output.isNotBlank()) {
-                        append("Process output:\n $output")
-                    }
-                },
-                cause
-            )
-        }
-
         val ts = System.currentTimeMillis()
 
         when (leaf) {
@@ -538,28 +523,38 @@ internal open class TCServiceMessagesClient(
             root -> close(ts, leaf!!.localId)
             else -> {
                 val output = StringBuilder()
-                var currentError: Error? = null
+                var currentTest: TestNode? = null
 
                 while (leaf != null) {
                     val currentLeaf = leaf!!
 
                     if (currentLeaf is TestNode) {
+                        currentTest = currentLeaf
                         output.append(currentLeaf.allOutput)
-                        currentError = createTestProcessCrashedError(currentLeaf, output.toString())
-                        currentLeaf.failure(TestFailed(currentLeaf.cleanName, currentError), false)
+                        currentLeaf.failure(TestFailed(currentLeaf.cleanName, null as Throwable?), false)
                     }
 
                     close(ts, currentLeaf.localId)
                 }
 
-                if (currentError == null) {
-                    currentError = createTestProcessCrashedError(currentTest = null, output.toString())
-                }
+                @Suppress("ThrowableNotThrown")
+                val error = Error(
+                    buildString {
+                        append("Test running process exited unexpectedly.\n")
+                        if (currentTest != null) {
+                            append("Current test: ${currentTest.cleanName}\n")
+                        }
+                        if (output.toString().isNotBlank()) {
+                            append("Process output:\n $output")
+                        }
+                    },
+                    cause
+                )
 
                 if (throwError) {
-                    throw currentError
+                    throw error
                 } else {
-                    return currentError
+                    return error
                 }
             }
         }

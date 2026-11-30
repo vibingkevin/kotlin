@@ -134,13 +134,12 @@ KtNameReferenceExpression(197,201): 'Left'
   null
 
 KtNameReferenceExpression(205,206): 'x'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -157,14 +156,11 @@ KtNameReferenceExpression(205,206): 'x'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/getOrElse1)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: MySealed
-            typeParameters: []
             visibility: PUBLIC
           type = MySealed
         type = MySealed.Left
@@ -196,13 +192,12 @@ KtNameReferenceExpression(214,219): 'Right'
   null
 
 KtNameReferenceExpression(223,224): 'y'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -219,14 +214,11 @@ KtNameReferenceExpression(223,224): 'y'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/getOrElse1)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: MySealed
-            typeParameters: []
             visibility: PUBLIC
           type = MySealed
         type = MySealed.Right
@@ -282,7 +274,7 @@ KtNameReferenceExpression(272,276): 'Left'
   null
 
 KtNameReferenceExpression(280,281): 'x'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'x'.>
 
@@ -302,6 +294,6 @@ KtNameReferenceExpression(289,294): 'Right'
   null
 
 KtNameReferenceExpression(298,299): 'y'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'y'.>

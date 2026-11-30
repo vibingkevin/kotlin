@@ -30,7 +30,7 @@ class ConcurrentModificationTest {
 
             val iterator = collection.createIterator()
 
-            val _ = iteratorOp.precedingFunction?.invoke(iterator)
+            iteratorOp.precedingFunction?.invoke(iterator)
             collectionOp.function.invoke(collection)
 
             val message = "listOp: ${collectionOp.description}, iteratorOp: ${iteratorOp.description}"
@@ -40,7 +40,7 @@ class ConcurrentModificationTest {
                 }
             } else {
                 try {
-                    val _ = iteratorOp.function.invoke(iterator)
+                    iteratorOp.function.invoke(iterator)
                 } catch (e: Throwable) {
                     fail("$message. Expected no exception, but was $e")
                 }
@@ -125,10 +125,9 @@ class ConcurrentModificationTest {
             CollectionOperation("retainAll(emptyList())") { retainAll(emptyList()) },
 
             CollectionOperation("clear()") { clear() },
-            CollectionOperation("iterator.remove()") { iterator().apply { val _ = next(); remove() } },
+            CollectionOperation("iterator.remove()") { iterator().apply { next(); remove() } },
         ).also { ops ->
-            // TODO(KT-89006): change .also to .let
-            val _ = ops + ops.map {
+            ops + ops.map {
                 CollectionOperation("subList(1, size)." + it.description, it.throwsCME) { it.function.invoke(subList(1, size)) }
             }
         }
@@ -146,7 +145,7 @@ class ConcurrentModificationTest {
         }
 
         testThrowsCME { action ->
-            val _ = buildList(4) {
+            buildList(4) {
                 addAll(listOf("a", "b", "c", "d"))
                 action(this)
             }
@@ -171,7 +170,7 @@ class ConcurrentModificationTest {
         }
 
         testThrowsCME { action ->
-            val _ = buildList(10) {
+            buildList(10) {
                 addAll(listOf("a", "b", "c", "d"))
                 action(this)
             }
@@ -258,7 +257,6 @@ class ConcurrentModificationTest {
     }
 
     @Test
-    @Suppress("RETURN_VALUE_NOT_USED", "RETURN_VALUE_NOT_USED_COERCION")
     fun subList() {
         if (TestPlatform.current == TestPlatform.Js) return
 
@@ -311,7 +309,7 @@ class ConcurrentModificationTest {
         }
 
         testThrowsCME { action ->
-            val _ = buildList {
+            buildList {
                 addAll(listOf("a", "b", "c", "d"))
                 val subList = subList(0, size)
                 add("e")
@@ -361,7 +359,7 @@ class ConcurrentModificationTest {
             CollectionOperation("retainAll(emptyList())") { retainAll(emptyList()) },
 
             CollectionOperation("clear()") { clear() },
-            CollectionOperation("iterator.remove()") { iterator().apply { val _ = next(); remove() } },
+            CollectionOperation("iterator.remove()") { iterator().apply { next(); remove() } },
         )
 
         fun testThrowsCME(withMutableSet: WithCollection<MutableSet<String>>) {
@@ -391,7 +389,7 @@ class ConcurrentModificationTest {
         }
 
         testThrowsCME { action ->
-            val _ = buildSet(10) {
+            buildSet(10) {
                 addAll(elements)
                 action(this)
             }
@@ -430,7 +428,7 @@ class ConcurrentModificationTest {
             CollectionOperation("putAll(non-existing)") { putAll(mapOf("e" to "e", "f" to "f")) },
 
             CollectionOperation("clear()") { clear() },
-            CollectionOperation("iterator.remove()") { iterator().apply { val _ = next(); remove() } },
+            CollectionOperation("iterator.remove()") { iterator().apply { next(); remove() } },
         )
 
         fun testThrowsCME(withMutableMap: WithCollection<MutableMap<String, String>>) {
@@ -463,7 +461,7 @@ class ConcurrentModificationTest {
             }
         }
         testThrowsCME { action ->
-            val _ = buildMap(10) {
+            buildMap(10) {
                 putAll(entries)
                 action(this)
             }
@@ -496,15 +494,14 @@ private class CollectionOperation<C>(
 
 private class IteratorOperation<I>(
     val description: String,
-    val precedingFunction: (I.() -> Any?)? = null,
-    val function: I.() -> Any?
+    val precedingFunction: (I.() -> Unit)? = null,
+    val function: I.() -> Unit
 )
 
 private fun <E> iteratorOperations() = listOf<IteratorOperation<MutableIterator<E>>>(
-    IteratorOperation("next()") { val _ = next() },
+    IteratorOperation("next()") { next() },
     IteratorOperation("remove()", { next() }) { remove() }
 )
-
 private val listIteratorOperations = listOf<IteratorOperation<MutableListIterator<String>>>(
     IteratorOperation("next()") { next() },
     IteratorOperation("remove()", { next() }) { remove() },

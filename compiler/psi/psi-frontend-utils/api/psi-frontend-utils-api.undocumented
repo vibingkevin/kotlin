@@ -11,6 +11,7 @@ org.jetbrains.kotlin.resolve.TargetAllowedPredicate.isAllowed(KotlinTarget, Lang
 org.jetbrains.kotlin.resolve.allowedInContextParameters
 org.jetbrains.kotlin.resolve.always(KotlinTarget, KotlinTarget)
 org.jetbrains.kotlin.resolve.compatibility(KtKeywordToken, KtKeywordToken)
+org.jetbrains.kotlin.resolve.compatibilityTypeMap
 org.jetbrains.kotlin.resolve.defaultVisibilityTargetPredicate
 org.jetbrains.kotlin.resolve.deprecatedParentTargetMap
 org.jetbrains.kotlin.resolve.deprecatedTargetPredicateMap

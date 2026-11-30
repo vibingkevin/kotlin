@@ -66,15 +66,15 @@ class JsVars : SourceInfoAwareJsNode, JsStatement, Iterable<JsVars.JsVar> {
      * A single variable-value binding.
      */
     class JsVar(
-        var declarable: JsDeclarable,
+        var assignable: JsAssignable,
         var initExpression: JsExpression? = null
     ) : SourceInfoAwareJsNode(), HasName {
-        constructor(name: JsName, initExpression: JsExpression? = null) : this(JsDeclarable.Named(name), initExpression)
+        constructor(name: JsName, initExpression: JsExpression? = null) : this(JsAssignable.Named(name), initExpression)
 
-        override fun getName() = (declarable as? HasName)?.name
+        override fun getName() = (assignable as? HasName)?.name
 
         override fun setName(name: JsName?) {
-            (declarable as? HasName)?.name = name
+            (assignable as? HasName)?.name = name
         }
 
         override fun accept(v: JsVisitor) {
@@ -82,22 +82,22 @@ class JsVars : SourceInfoAwareJsNode, JsStatement, Iterable<JsVars.JsVar> {
         }
 
         override fun acceptChildren(visitor: JsVisitor) {
-            visitor.accept(declarable)
+            visitor.accept(assignable)
             visitor.accept(initExpression)
         }
 
         override fun traverse(v: JsVisitorWithContext, ctx: JsContext<*>) {
             if (v.visit(this, ctx)) {
-                declarable = v.accept(declarable)
+                assignable = v.accept(assignable)
                 initExpression = v.accept(initExpression)
             }
             v.endVisit(this, ctx)
         }
 
         override fun deepCopy(): JsVar {
-            if (initExpression == null) return JsVar(declarable)
+            if (initExpression == null) return JsVar(assignable)
 
-            return JsVar(declarable.deepCopy(), initExpression?.deepCopy()).withMetadataFrom(this)
+            return JsVar(assignable.deepCopy(), initExpression?.deepCopy()).withMetadataFrom(this)
         }
     }
 

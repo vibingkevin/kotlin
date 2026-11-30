@@ -24,6 +24,8 @@ struct EmptyPayload {
 
 kotlin::test_support::TypeInfoHolder theAnyTypeInfoHolder{kotlin::test_support::TypeInfoHolder::ObjectBuilder<EmptyPayload>()};
 kotlin::test_support::TypeInfoHolder theArrayTypeInfoHolder{kotlin::test_support::TypeInfoHolder::ArrayBuilder<kotlin::mm::RefField>()};
+kotlin::test_support::TypeInfoHolder theArkWeakableTypeInfoHolder{
+        kotlin::test_support::TypeInfoHolder::ObjectBuilder<EmptyPayload>()};
 kotlin::test_support::TypeInfoHolder theBooleanArrayTypeInfoHolder{kotlin::test_support::TypeInfoHolder::ArrayBuilder<KBoolean>()};
 kotlin::test_support::TypeInfoHolder theByteArrayTypeInfoHolder{kotlin::test_support::TypeInfoHolder::ArrayBuilder<KByte>()};
 kotlin::test_support::TypeInfoHolder theCharArrayTypeInfoHolder{kotlin::test_support::TypeInfoHolder::ArrayBuilder<KChar>()};
@@ -58,9 +60,28 @@ struct KBox {
 } // namespace
 
 extern "C" {
+#ifdef ENABLE_STACKMAP
+// Runtime C++ tests do not link the compiler-generated K2R assembly.
+uintptr_t unwindPCForK2RStubStart = 0;
+uintptr_t unwindPCForK2RStubEnd = 0;
+#endif
+
+#ifdef KONAN_OHOS
+// GoogleTest death tests capture stderr from the child process.
+int32_t Kotlin_printToOhosHiLog = 0;
+
+// The OHOS exception reporter references a getter normally emitted from Throwable.kt.
+__attribute__((weak)) OBJ_GETTER(Kotlin_Throwable_getStackTrace, KRef throwable) {
+    (void)throwable;
+    RETURN_OBJ(nullptr);
+}
+#endif
+
 
 extern const int32_t Kotlin_needDebugInfo = 1;
 extern const int32_t Kotlin_runtimeAssertsMode = static_cast<int32_t>(kotlin::compiler::RuntimeAssertsMode::kPanic);
+extern const int32_t Kotlin_memoryManagerMode = static_cast<int32_t>(kotlin::compiler::MemoryManagerMode::kNative);
+extern const int32_t Kotlin_isHwasanEnabled = 0;
 #if KONAN_WINDOWS
 extern const int32_t Kotlin_disableMmap = 1;
 #else
@@ -81,6 +102,7 @@ extern const int32_t Kotlin_latin1Strings = 1;
 
 extern const TypeInfo* theAnyTypeInfo = theAnyTypeInfoHolder.typeInfo();
 extern const TypeInfo* theArrayTypeInfo = theArrayTypeInfoHolder.typeInfo();
+extern const TypeInfo* theArkWeakableTypeInfo = theArkWeakableTypeInfoHolder.typeInfo();
 extern const TypeInfo* theBooleanArrayTypeInfo = theBooleanArrayTypeInfoHolder.typeInfo();
 extern const TypeInfo* theByteArrayTypeInfo = theByteArrayTypeInfoHolder.typeInfo();
 extern const TypeInfo* theCharArrayTypeInfo = theCharArrayTypeInfoHolder.typeInfo();
@@ -113,11 +135,19 @@ RUNTIME_NORETURN OBJ_GETTER(makeRegularWeakReferenceImpl, KRef, void*) {
     throw std::runtime_error("Not implemented for tests");
 }
 
+RUNTIME_NORETURN OBJ_GETTER0(makeCRTWeakReferenceImpl) {
+    throw std::runtime_error("Not implemented for tests");
+}
+
 RUNTIME_NORETURN OBJ_GETTER(makePermanentWeakReferenceImpl, void*) {
     throw std::runtime_error("Not implemented for tests");
 }
 
 RUNTIME_NORETURN OBJ_GETTER(makeObjCWeakReferenceImpl, void*) {
+    throw std::runtime_error("Not implemented for tests");
+}
+
+RUNTIME_NORETURN OBJ_GETTER(makeArkWeakReferenceImpl, KRef) {
     throw std::runtime_error("Not implemented for tests");
 }
 
@@ -130,6 +160,16 @@ void checkRangeIndexes(KInt from, KInt to, KInt size) {
     if (from > to) {
         throw std::invalid_argument("Illegal argument: from > to, from=" + std::to_string(from) + ", to=" + std::to_string(to));
     }
+}
+
+void ThrowRangeIndexOutOfBoundsException(KInt from, KInt to, KInt size) {
+    throw std::out_of_range("fromIndex: " + std::to_string(from)
+            + ", toIndex: " + std::to_string(to)
+            + ", size: " + std::to_string(size));
+}
+
+void ThrowRangeIllegalArgumentException(KInt from, KInt to) {
+    throw std::invalid_argument("fromIndex: " + std::to_string(from) + " > toIndex: " + std::to_string(to));
 }
 
 kotlin::mm::RawExternalRCRef* RUNTIME_NORETURN WorkerExecuteLaunchpad(KRef (*job)(KRef, ObjHeader**), kotlin::mm::RawExternalRCRef* jobArgument) {
@@ -193,10 +233,10 @@ void RUNTIME_NORETURN ThrowIllegalStateException() {
 }
 
 void RUNTIME_NORETURN ThrowIllegalStateExceptionWithMessage(KConstRef message) {
-    throw std::runtime_error("Not implemented for tests");
+    throw std::runtime_error(kotlin::to_string<KStringConversionMode::REPLACE_INVALID>(message));
 }
 
-void RUNTIME_NORETURN StaticInitializationFailure(KRef reason, const TypeInfo* typeInfo) {
+void RUNTIME_NORETURN ThrowFileFailedToInitializeException(KRef reason) {
     throw std::runtime_error("Not implemented for tests");
 }
 
@@ -246,7 +286,9 @@ void Kotlin_Internal_GC_GCInfoBuilder_setSecondPauseEndTime(KRef thiz, KLong val
 void Kotlin_Internal_GC_GCInfoBuilder_setPostGcCleanupTime(KRef thiz, KLong value) {
     throw std::runtime_error("Not implemented for tests");
 }
-void Kotlin_Internal_GC_GCInfoBuilder_setRootSet(KRef thiz, KLong threadLocalReferences, KLong stackReferences, KLong globalReferences, KLong stableReferences) {
+void Kotlin_Internal_GC_GCInfoBuilder_setRootSet(KRef thiz, KLong threadLocalReferences, KLong stackReferences,
+                                                  KLong globalReferences, KLong stableReferences,
+                                                  KLong kHandleReferences) {
     throw std::runtime_error("Not implemented for tests");
 }
 void Kotlin_Internal_GC_GCInfoBuilder_setMarkStats(KRef thiz, KLong markedCount) {

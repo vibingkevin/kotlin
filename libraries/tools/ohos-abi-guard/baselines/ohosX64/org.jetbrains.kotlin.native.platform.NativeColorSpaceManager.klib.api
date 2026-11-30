@@ -1,0 +1,121 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.NativeColorSpaceManager>
+final class platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var bX // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.bX|{}bX[100]
+        final fun <get-bX>(): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.bX.<get-bX>|<get-bX>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-bX>(kotlin/Float) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.bX.<set-bX>|<set-bX>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var bY // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.bY|{}bY[100]
+        final fun <get-bY>(): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.bY.<get-bY>|<get-bY>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-bY>(kotlin/Float) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.bY.<set-bY>|<set-bY>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var gX // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.gX|{}gX[100]
+        final fun <get-gX>(): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.gX.<get-gX>|<get-gX>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-gX>(kotlin/Float) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.gX.<set-gX>|<set-gX>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var gY // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.gY|{}gY[100]
+        final fun <get-gY>(): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.gY.<get-gY>|<get-gY>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-gY>(kotlin/Float) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.gY.<set-gY>|<set-gY>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var rX // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.rX|{}rX[100]
+        final fun <get-rX>(): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.rX.<get-rX>|<get-rX>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-rX>(kotlin/Float) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.rX.<set-rX>|<set-rX>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var rY // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.rY|{}rY[100]
+        final fun <get-rY>(): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.rY.<get-rY>|<get-rY>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-rY>(kotlin/Float) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.rY.<set-rY>|<set-rY>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var wX // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.wX|{}wX[100]
+        final fun <get-wX>(): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.wX.<get-wX>|<get-wX>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-wX>(kotlin/Float) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.wX.<set-wX>|<set-wX>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var wY // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.wY|{}wY[100]
+        final fun <get-wY>(): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.wY.<get-wY>|<get-wY>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-wY>(kotlin/Float) // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.wY.<set-wY>|<set-wY>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=32) */
+}
+
+final class platform.ArkGraphics2D.NativeColorSpaceManager/WhitePointArray : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.NativeColorSpaceManager/WhitePointArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.NativeColorSpaceManager/WhitePointArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val arr // platform.ArkGraphics2D.NativeColorSpaceManager/WhitePointArray.arr|{}arr[100]
+        final fun <get-arr>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.ArkGraphics2D.NativeColorSpaceManager/WhitePointArray.arr.<get-arr>|<get-arr>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.NativeColorSpaceManager/WhitePointArray.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/ADOBE_RGB // platform.ArkGraphics2D.NativeColorSpaceManager/ADOBE_RGB|{}ADOBE_RGB[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-ADOBE_RGB>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/ADOBE_RGB.<get-ADOBE_RGB>|<get-ADOBE_RGB>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/ADOBE_RGB_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/ADOBE_RGB_LIMIT|{}ADOBE_RGB_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-ADOBE_RGB_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/ADOBE_RGB_LIMIT.<get-ADOBE_RGB_LIMIT>|<get-ADOBE_RGB_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_HLG // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_HLG|{}BT2020_HLG[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT2020_HLG>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_HLG.<get-BT2020_HLG>|<get-BT2020_HLG>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_HLG_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_HLG_LIMIT|{}BT2020_HLG_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT2020_HLG_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_HLG_LIMIT.<get-BT2020_HLG_LIMIT>|<get-BT2020_HLG_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_LOG_FULL // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_LOG_FULL|{}BT2020_LOG_FULL[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT2020_LOG_FULL>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_LOG_FULL.<get-BT2020_LOG_FULL>|<get-BT2020_LOG_FULL>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_LOG_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_LOG_LIMIT|{}BT2020_LOG_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT2020_LOG_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_LOG_LIMIT.<get-BT2020_LOG_LIMIT>|<get-BT2020_LOG_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_PQ // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_PQ|{}BT2020_PQ[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT2020_PQ>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_PQ.<get-BT2020_PQ>|<get-BT2020_PQ>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_PQ_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_PQ_LIMIT|{}BT2020_PQ_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT2020_PQ_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT2020_PQ_LIMIT.<get-BT2020_PQ_LIMIT>|<get-BT2020_PQ_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT601_EBU // platform.ArkGraphics2D.NativeColorSpaceManager/BT601_EBU|{}BT601_EBU[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT601_EBU>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT601_EBU.<get-BT601_EBU>|<get-BT601_EBU>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT601_EBU_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/BT601_EBU_LIMIT|{}BT601_EBU_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT601_EBU_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT601_EBU_LIMIT.<get-BT601_EBU_LIMIT>|<get-BT601_EBU_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT601_SMPTE_C // platform.ArkGraphics2D.NativeColorSpaceManager/BT601_SMPTE_C|{}BT601_SMPTE_C[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT601_SMPTE_C>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT601_SMPTE_C.<get-BT601_SMPTE_C>|<get-BT601_SMPTE_C>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT601_SMPTE_C_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/BT601_SMPTE_C_LIMIT|{}BT601_SMPTE_C_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT601_SMPTE_C_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT601_SMPTE_C_LIMIT.<get-BT601_SMPTE_C_LIMIT>|<get-BT601_SMPTE_C_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT709 // platform.ArkGraphics2D.NativeColorSpaceManager/BT709|{}BT709[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT709>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT709.<get-BT709>|<get-BT709>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/BT709_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/BT709_LIMIT|{}BT709_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-BT709_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/BT709_LIMIT.<get-BT709_LIMIT>|<get-BT709_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/CUSTOM // platform.ArkGraphics2D.NativeColorSpaceManager/CUSTOM|{}CUSTOM[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-CUSTOM>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/CUSTOM.<get-CUSTOM>|<get-CUSTOM>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/DCI_P3 // platform.ArkGraphics2D.NativeColorSpaceManager/DCI_P3|{}DCI_P3[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-DCI_P3>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/DCI_P3.<get-DCI_P3>|<get-DCI_P3>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3 // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3|{}DISPLAY_P3[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-DISPLAY_P3>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3.<get-DISPLAY_P3>|<get-DISPLAY_P3>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_HLG // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_HLG|{}DISPLAY_P3_HLG[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-DISPLAY_P3_HLG>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_HLG.<get-DISPLAY_P3_HLG>|<get-DISPLAY_P3_HLG>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_LIMIT|{}DISPLAY_P3_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-DISPLAY_P3_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_LIMIT.<get-DISPLAY_P3_LIMIT>|<get-DISPLAY_P3_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_PQ // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_PQ|{}DISPLAY_P3_PQ[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-DISPLAY_P3_PQ>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_PQ.<get-DISPLAY_P3_PQ>|<get-DISPLAY_P3_PQ>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_SRGB // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_SRGB|{}DISPLAY_P3_SRGB[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-DISPLAY_P3_SRGB>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_P3_SRGB.<get-DISPLAY_P3_SRGB>|<get-DISPLAY_P3_SRGB>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_SRGB // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_SRGB|{}DISPLAY_SRGB[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-DISPLAY_SRGB>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/DISPLAY_SRGB.<get-DISPLAY_SRGB>|<get-DISPLAY_SRGB>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_BT2020 // platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_BT2020|{}LINEAR_BT2020[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-LINEAR_BT2020>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_BT2020.<get-LINEAR_BT2020>|<get-LINEAR_BT2020>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_BT709 // platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_BT709|{}LINEAR_BT709[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-LINEAR_BT709>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_BT709.<get-LINEAR_BT709>|<get-LINEAR_BT709>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_P3 // platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_P3|{}LINEAR_P3[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-LINEAR_P3>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_P3.<get-LINEAR_P3>|<get-LINEAR_P3>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_SRGB // platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_SRGB|{}LINEAR_SRGB[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-LINEAR_SRGB>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/LINEAR_SRGB.<get-LINEAR_SRGB>|<get-LINEAR_SRGB>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/NONE // platform.ArkGraphics2D.NativeColorSpaceManager/NONE|{}NONE[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-NONE>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/NONE.<get-NONE>|<get-NONE>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/P3_HLG // platform.ArkGraphics2D.NativeColorSpaceManager/P3_HLG|{}P3_HLG[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-P3_HLG>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/P3_HLG.<get-P3_HLG>|<get-P3_HLG>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/P3_HLG_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/P3_HLG_LIMIT|{}P3_HLG_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-P3_HLG_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/P3_HLG_LIMIT.<get-P3_HLG_LIMIT>|<get-P3_HLG_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/P3_PQ // platform.ArkGraphics2D.NativeColorSpaceManager/P3_PQ|{}P3_PQ[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-P3_PQ>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/P3_PQ.<get-P3_PQ>|<get-P3_PQ>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/P3_PQ_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/P3_PQ_LIMIT|{}P3_PQ_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-P3_PQ_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/P3_PQ_LIMIT.<get-P3_PQ_LIMIT>|<get-P3_PQ_LIMIT>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/SRGB // platform.ArkGraphics2D.NativeColorSpaceManager/SRGB|{}SRGB[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-SRGB>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/SRGB.<get-SRGB>|<get-SRGB>(){}[100]
+final const val platform.ArkGraphics2D.NativeColorSpaceManager/SRGB_LIMIT // platform.ArkGraphics2D.NativeColorSpaceManager/SRGB_LIMIT|{}SRGB_LIMIT[100]
+    final fun platform.ArkGraphics2D.NativeColorSpaceManager/<get-SRGB_LIMIT>(): kotlin/UInt // platform.ArkGraphics2D.NativeColorSpaceManager/SRGB_LIMIT.<get-SRGB_LIMIT>|<get-SRGB_LIMIT>(){}[100]
+
+final fun platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_CreateFromName(kotlin/UInt): kotlinx.cinterop/CPointer<cnames.structs/OH_NativeColorSpaceManager>? // platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_CreateFromName|OH_NativeColorSpaceManager_CreateFromName(kotlin.UInt){}[100]
+final fun platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma(kotlinx.cinterop/CValue<platform.ArkGraphics2D.NativeColorSpaceManager/ColorSpacePrimaries>, kotlin/Float): kotlinx.cinterop/CPointer<cnames.structs/OH_NativeColorSpaceManager>? // platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma|OH_NativeColorSpaceManager_CreateFromPrimariesAndGamma(kotlinx.cinterop.CValue<platform.ArkGraphics2D.NativeColorSpaceManager.ColorSpacePrimaries>;kotlin.Float){}[100]
+final fun platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeColorSpaceManager>?) // platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_Destroy|OH_NativeColorSpaceManager_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeColorSpaceManager>?){}[100]
+final fun platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_GetColorSpaceName(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeColorSpaceManager>?): kotlin/Int // platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_GetColorSpaceName|OH_NativeColorSpaceManager_GetColorSpaceName(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeColorSpaceManager>?){}[100]
+final fun platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_GetGamma(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeColorSpaceManager>?): kotlin/Float // platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_GetGamma|OH_NativeColorSpaceManager_GetGamma(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeColorSpaceManager>?){}[100]
+final fun platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_GetWhitePoint(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeColorSpaceManager>?): kotlinx.cinterop/CValue<platform.ArkGraphics2D.NativeColorSpaceManager/WhitePointArray> // platform.ArkGraphics2D.NativeColorSpaceManager/OH_NativeColorSpaceManager_GetWhitePoint|OH_NativeColorSpaceManager_GetWhitePoint(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeColorSpaceManager>?){}[100]

@@ -65,11 +65,7 @@ public:
 };
 
 template <typename TestCase>
-class ObjectTestSupportObjectTest : public testing::Test {
-    void TearDown() override {
-        mm::GlobalData::Instance().allocator().clearForTests();
-    }
-};
+class ObjectTestSupportObjectTest : public testing::Test {};
 using ObjectTestCases = testing::Types<RegularObjectTestCase, IrregularObjectTestCase>;
 TYPED_TEST_SUITE(ObjectTestSupportObjectTest, ObjectTestCases, ObjectTestCaseNames);
 
@@ -124,7 +120,7 @@ TYPED_TEST(ObjectTestSupportObjectTest, Heap) {
     using Payload = typename TypeParam::Payload;
     test_support::TypeInfoHolder type{test_support::TypeInfoHolder::ObjectBuilder<Payload>()};
 
-    RunInNewThread([&type]() {
+    RunInNewThreadAndClearHeapForTests([&type]() {
         ObjHolder resultHolder;
         ObjHeader* result = AllocInstance(type.typeInfo(), resultHolder.slot());
         ASSERT_THAT(result, testing::Ne(nullptr));
@@ -286,11 +282,7 @@ public:
 };
 
 template <typename TestCase>
-class ObjectTestSupportArrayTest : public testing::Test {
-    void TearDown() override {
-        mm::GlobalData::Instance().allocator().clearForTests();
-    }
-};
+class ObjectTestSupportArrayTest : public testing::Test {};
 using ArrayTestCases = testing::Types<
         ArrayTestCase<mm::RefField, 0>,
         ArrayTestCase<mm::RefField, 3>,
@@ -359,7 +351,7 @@ TYPED_TEST(ObjectTestSupportArrayTest, Heap) {
     const auto typeInfo = TypeParam::GetTypeInfo();
     constexpr auto size = TypeParam::size;
 
-    RunInNewThread([typeInfo]() {
+    RunInNewThreadAndClearHeapForTests([typeInfo]() {
         ObjHolder resultHolder;
         ObjHeader* result = AllocArrayInstance(typeInfo, size, resultHolder.slot());
         ASSERT_THAT(result, testing::Ne(nullptr));

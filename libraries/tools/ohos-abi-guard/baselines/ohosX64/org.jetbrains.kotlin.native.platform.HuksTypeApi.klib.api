@@ -1,0 +1,705 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.HuksTypeApi>
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var data // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var size // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-size>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var certs // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain.certs|{}certs[100]
+        final fun <get-certs>(): kotlinx.cinterop/CPointer<platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob>? // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain.certs.<get-certs>|<get-certs>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-certs>(kotlinx.cinterop/CPointer<platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob>?) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain.certs.<set-certs>|<set-certs>(kotlinx.cinterop.CPointer<platform.UniversalKeystoreKit.HuksTypeApi.OH_Huks_Blob>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var certsCount // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain.certsCount|{}certsCount[100]
+        final fun <get-certsCount>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain.certsCount.<get-certsCount>|<get-certsCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-certsCount>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain.certsCount.<set-certsCount>|<set-certsCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_CertChain.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var aliases // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet.aliases|{}aliases[100]
+        final fun <get-aliases>(): kotlinx.cinterop/CPointer<platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob>? // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet.aliases.<get-aliases>|<get-aliases>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-aliases>(kotlinx.cinterop/CPointer<platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob>?) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet.aliases.<set-aliases>|<set-aliases>(kotlinx.cinterop.CPointer<platform.UniversalKeystoreKit.HuksTypeApi.OH_Huks_Blob>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var aliasesCnt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet.aliasesCnt|{}aliasesCnt[100]
+        final fun <get-aliasesCnt>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet.aliasesCnt.<get-aliasesCnt>|<get-aliasesCnt>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-aliasesCnt>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet.aliasesCnt.<set-aliasesCnt>|<set-aliasesCnt>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyAliasSet.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val alias // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo.alias|{}alias[100]
+        final fun <get-alias>(): platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo.alias.<get-alias>|<get-alias>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var paramSet // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo.paramSet|{}paramSet[100]
+        final fun <get-paramSet>(): kotlinx.cinterop/CPointer<platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet>? // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo.paramSet.<get-paramSet>|<get-paramSet>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-paramSet>(kotlinx.cinterop/CPointer<platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet>?) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo.paramSet.<set-paramSet>|<set-paramSet>(kotlinx.cinterop.CPointer<platform.UniversalKeystoreKit.HuksTypeApi.OH_Huks_ParamSet>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519 : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var keyAlg // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.keyAlg|{}keyAlg[100]
+        final fun <get-keyAlg>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.keyAlg.<get-keyAlg>|<get-keyAlg>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-keyAlg>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.keyAlg.<set-keyAlg>|<set-keyAlg>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.keySize|{}keySize[100]
+        final fun <get-keySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.keySize.<get-keySize>|<get-keySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-keySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.keySize.<set-keySize>|<set-keySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var priKeySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.priKeySize|{}priKeySize[100]
+        final fun <get-priKeySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.priKeySize.<get-priKeySize>|<get-priKeySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-priKeySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.priKeySize.<set-priKeySize>|<set-priKeySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var pubKeySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.pubKeySize|{}pubKeySize[100]
+        final fun <get-pubKeySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.pubKeySize.<get-pubKeySize>|<get-pubKeySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pubKeySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.pubKeySize.<set-pubKeySize>|<set-pubKeySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var reserved // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.reserved|{}reserved[100]
+        final fun <get-reserved>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.reserved.<get-reserved>|<get-reserved>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-reserved>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.reserved.<set-reserved>|<set-reserved>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterial25519.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var keyAlg // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.keyAlg|{}keyAlg[100]
+        final fun <get-keyAlg>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.keyAlg.<get-keyAlg>|<get-keyAlg>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-keyAlg>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.keyAlg.<set-keyAlg>|<set-keyAlg>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.keySize|{}keySize[100]
+        final fun <get-keySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.keySize.<get-keySize>|<get-keySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-keySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.keySize.<set-keySize>|<set-keySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var priKeySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.priKeySize|{}priKeySize[100]
+        final fun <get-priKeySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.priKeySize.<get-priKeySize>|<get-priKeySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-priKeySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.priKeySize.<set-priKeySize>|<set-priKeySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var pubKeySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.pubKeySize|{}pubKeySize[100]
+        final fun <get-pubKeySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.pubKeySize.<get-pubKeySize>|<get-pubKeySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pubKeySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.pubKeySize.<set-pubKeySize>|<set-pubKeySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var reserved // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.reserved|{}reserved[100]
+        final fun <get-reserved>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.reserved.<get-reserved>|<get-reserved>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-reserved>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.reserved.<set-reserved>|<set-reserved>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDh.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var gSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.gSize|{}gSize[100]
+        final fun <get-gSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.gSize.<get-gSize>|<get-gSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-gSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.gSize.<set-gSize>|<set-gSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var keyAlg // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.keyAlg|{}keyAlg[100]
+        final fun <get-keyAlg>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.keyAlg.<get-keyAlg>|<get-keyAlg>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-keyAlg>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.keyAlg.<set-keyAlg>|<set-keyAlg>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.keySize|{}keySize[100]
+        final fun <get-keySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.keySize.<get-keySize>|<get-keySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-keySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.keySize.<set-keySize>|<set-keySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var pSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.pSize|{}pSize[100]
+        final fun <get-pSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.pSize.<get-pSize>|<get-pSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-pSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.pSize.<set-pSize>|<set-pSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var qSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.qSize|{}qSize[100]
+        final fun <get-qSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.qSize.<get-qSize>|<get-qSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-qSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.qSize.<set-qSize>|<set-qSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var xSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.xSize|{}xSize[100]
+        final fun <get-xSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.xSize.<get-xSize>|<get-xSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-xSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.xSize.<set-xSize>|<set-xSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var ySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.ySize|{}ySize[100]
+        final fun <get-ySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.ySize.<get-ySize>|<get-ySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-ySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.ySize.<set-ySize>|<set-ySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialDsa.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=28) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var keyAlg // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.keyAlg|{}keyAlg[100]
+        final fun <get-keyAlg>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.keyAlg.<get-keyAlg>|<get-keyAlg>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-keyAlg>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.keyAlg.<set-keyAlg>|<set-keyAlg>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.keySize|{}keySize[100]
+        final fun <get-keySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.keySize.<get-keySize>|<get-keySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-keySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.keySize.<set-keySize>|<set-keySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var xSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.xSize|{}xSize[100]
+        final fun <get-xSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.xSize.<get-xSize>|<get-xSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-xSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.xSize.<set-xSize>|<set-xSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var ySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.ySize|{}ySize[100]
+        final fun <get-ySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.ySize.<get-ySize>|<get-ySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-ySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.ySize.<set-ySize>|<set-ySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var zSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.zSize|{}zSize[100]
+        final fun <get-zSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.zSize.<get-zSize>|<get-zSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-zSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.zSize.<set-zSize>|<set-zSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialEcc.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var dSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.dSize|{}dSize[100]
+        final fun <get-dSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.dSize.<get-dSize>|<get-dSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-dSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.dSize.<set-dSize>|<set-dSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var eSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.eSize|{}eSize[100]
+        final fun <get-eSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.eSize.<get-eSize>|<get-eSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-eSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.eSize.<set-eSize>|<set-eSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var keyAlg // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.keyAlg|{}keyAlg[100]
+        final fun <get-keyAlg>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.keyAlg.<get-keyAlg>|<get-keyAlg>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-keyAlg>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.keyAlg.<set-keyAlg>|<set-keyAlg>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.keySize|{}keySize[100]
+        final fun <get-keySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.keySize.<get-keySize>|<get-keySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-keySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.keySize.<set-keySize>|<set-keySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var nSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.nSize|{}nSize[100]
+        final fun <get-nSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.nSize.<get-nSize>|<get-nSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-nSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.nSize.<set-nSize>|<set-nSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_KeyMaterialRsa.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val blob // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.blob|{}blob[100]
+        final fun <get-blob>(): platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Blob // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.blob.<get-blob>|<get-blob>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var boolParam // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.boolParam|{}boolParam[100]
+        final fun <get-boolParam>(): kotlin/Boolean // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.boolParam.<get-boolParam>|<get-boolParam>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-boolParam>(kotlin/Boolean) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.boolParam.<set-boolParam>|<set-boolParam>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var int32Param // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.int32Param|{}int32Param[100]
+        final fun <get-int32Param>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.int32Param.<get-int32Param>|<get-int32Param>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-int32Param>(kotlin/Int) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.int32Param.<set-int32Param>|<set-int32Param>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var tag // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.tag|{}tag[100]
+        final fun <get-tag>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.tag.<get-tag>|<get-tag>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-tag>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.tag.<set-tag>|<set-tag>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var uint32Param // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.uint32Param|{}uint32Param[100]
+        final fun <get-uint32Param>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.uint32Param.<get-uint32Param>|<get-uint32Param>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-uint32Param>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.uint32Param.<set-uint32Param>|<set-uint32Param>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var uint64Param // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.uint64Param|{}uint64Param[100]
+        final fun <get-uint64Param>(): kotlin/ULong // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.uint64Param.<get-uint64Param>|<get-uint64Param>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-uint64Param>(kotlin/ULong) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.uint64Param.<set-uint64Param>|<set-uint64Param>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val params // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.params|{}params[100]
+        final fun <get-params>(): kotlinx.cinterop/CPointer<platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Param> // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.params.<get-params>|<get-params>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var paramSetSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.paramSetSize|{}paramSetSize[100]
+        final fun <get-paramSetSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.paramSetSize.<get-paramSetSize>|<get-paramSetSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-paramSetSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.paramSetSize.<set-paramSetSize>|<set-paramSetSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var paramsCnt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.paramsCnt|{}paramsCnt[100]
+        final fun <get-paramsCnt>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.paramsCnt.<get-paramsCnt>|<get-paramsCnt>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-paramsCnt>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.paramsCnt.<set-paramsCnt>|<set-paramsCnt>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_ParamSet.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var eOrYSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.eOrYSize|{}eOrYSize[100]
+        final fun <get-eOrYSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.eOrYSize.<get-eOrYSize>|<get-eOrYSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-eOrYSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.eOrYSize.<set-eOrYSize>|<set-eOrYSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var keyAlg // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.keyAlg|{}keyAlg[100]
+        final fun <get-keyAlg>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.keyAlg.<get-keyAlg>|<get-keyAlg>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-keyAlg>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.keyAlg.<set-keyAlg>|<set-keyAlg>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keySize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.keySize|{}keySize[100]
+        final fun <get-keySize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.keySize.<get-keySize>|<get-keySize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-keySize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.keySize.<set-keySize>|<set-keySize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var nOrXSize // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.nOrXSize|{}nOrXSize[100]
+        final fun <get-nOrXSize>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.nOrXSize.<get-nOrXSize>|<get-nOrXSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-nOrXSize>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.nOrXSize.<set-nOrXSize>|<set-nOrXSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var placeHolder // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.placeHolder|{}placeHolder[100]
+        final fun <get-placeHolder>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.placeHolder.<get-placeHolder>|<get-placeHolder>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-placeHolder>(kotlin/UInt) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.placeHolder.<set-placeHolder>|<set-placeHolder>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_PubKeyInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result : kotlinx.cinterop/CStructVar { // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var data // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var errorCode // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.errorCode|{}errorCode[100]
+        final fun <get-errorCode>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.errorCode.<get-errorCode>|<get-errorCode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-errorCode>(kotlin/Int) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.errorCode.<set-errorCode>|<set-errorCode>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var errorMsg // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.errorMsg|{}errorMsg[100]
+        final fun <get-errorMsg>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.errorMsg.<get-errorMsg>|<get-errorMsg>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-errorMsg>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.errorMsg.<set-errorMsg>|<set-errorMsg>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.UniversalKeystoreKit.HuksTypeApi/OH_Huks_Result.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final const val platform.UniversalKeystoreKit.HuksTypeApi/MAX_AUTH_TIMEOUT_SECOND // platform.UniversalKeystoreKit.HuksTypeApi/MAX_AUTH_TIMEOUT_SECOND|{}MAX_AUTH_TIMEOUT_SECOND[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-MAX_AUTH_TIMEOUT_SECOND>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/MAX_AUTH_TIMEOUT_SECOND.<get-MAX_AUTH_TIMEOUT_SECOND>|<get-MAX_AUTH_TIMEOUT_SECOND>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_3DES_KEY_SIZE_128 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_3DES_KEY_SIZE_128|{}OH_HUKS_3DES_KEY_SIZE_128[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_3DES_KEY_SIZE_128>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_3DES_KEY_SIZE_128.<get-OH_HUKS_3DES_KEY_SIZE_128>|<get-OH_HUKS_3DES_KEY_SIZE_128>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_3DES_KEY_SIZE_192 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_3DES_KEY_SIZE_192|{}OH_HUKS_3DES_KEY_SIZE_192[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_3DES_KEY_SIZE_192>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_3DES_KEY_SIZE_192.<get-OH_HUKS_3DES_KEY_SIZE_192>|<get-OH_HUKS_3DES_KEY_SIZE_192>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_128 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_128|{}OH_HUKS_AES_KEY_SIZE_128[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AES_KEY_SIZE_128>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_128.<get-OH_HUKS_AES_KEY_SIZE_128>|<get-OH_HUKS_AES_KEY_SIZE_128>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_192 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_192|{}OH_HUKS_AES_KEY_SIZE_192[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AES_KEY_SIZE_192>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_192.<get-OH_HUKS_AES_KEY_SIZE_192>|<get-OH_HUKS_AES_KEY_SIZE_192>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_256 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_256|{}OH_HUKS_AES_KEY_SIZE_256[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AES_KEY_SIZE_256>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_256.<get-OH_HUKS_AES_KEY_SIZE_256>|<get-OH_HUKS_AES_KEY_SIZE_256>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_512 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_512|{}OH_HUKS_AES_KEY_SIZE_512[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AES_KEY_SIZE_512>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AES_KEY_SIZE_512.<get-OH_HUKS_AES_KEY_SIZE_512>|<get-OH_HUKS_AES_KEY_SIZE_512>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AE_NONCE_LEN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AE_NONCE_LEN|{}OH_HUKS_AE_NONCE_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AE_NONCE_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AE_NONCE_LEN.<get-OH_HUKS_AE_NONCE_LEN>|<get-OH_HUKS_AE_NONCE_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AE_TAG_LEN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AE_TAG_LEN|{}OH_HUKS_AE_TAG_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AE_TAG_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AE_TAG_LEN.<get-OH_HUKS_AE_TAG_LEN>|<get-OH_HUKS_AE_TAG_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_3DES // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_3DES|{}OH_HUKS_ALG_3DES[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_3DES>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_3DES.<get-OH_HUKS_ALG_3DES>|<get-OH_HUKS_ALG_3DES>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_AES // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_AES|{}OH_HUKS_ALG_AES[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_AES>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_AES.<get-OH_HUKS_ALG_AES>|<get-OH_HUKS_ALG_AES>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_CMAC // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_CMAC|{}OH_HUKS_ALG_CMAC[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_CMAC>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_CMAC.<get-OH_HUKS_ALG_CMAC>|<get-OH_HUKS_ALG_CMAC>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DES // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DES|{}OH_HUKS_ALG_DES[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_DES>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DES.<get-OH_HUKS_ALG_DES>|<get-OH_HUKS_ALG_DES>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DH // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DH|{}OH_HUKS_ALG_DH[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_DH>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DH.<get-OH_HUKS_ALG_DH>|<get-OH_HUKS_ALG_DH>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DSA // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DSA|{}OH_HUKS_ALG_DSA[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_DSA>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_DSA.<get-OH_HUKS_ALG_DSA>|<get-OH_HUKS_ALG_DSA>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ECC // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ECC|{}OH_HUKS_ALG_ECC[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_ECC>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ECC.<get-OH_HUKS_ALG_ECC>|<get-OH_HUKS_ALG_ECC>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ECDH // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ECDH|{}OH_HUKS_ALG_ECDH[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_ECDH>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ECDH.<get-OH_HUKS_ALG_ECDH>|<get-OH_HUKS_ALG_ECDH>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ED25519 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ED25519|{}OH_HUKS_ALG_ED25519[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_ED25519>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_ED25519.<get-OH_HUKS_ALG_ED25519>|<get-OH_HUKS_ALG_ED25519>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_HKDF // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_HKDF|{}OH_HUKS_ALG_HKDF[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_HKDF>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_HKDF.<get-OH_HUKS_ALG_HKDF>|<get-OH_HUKS_ALG_HKDF>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_HMAC // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_HMAC|{}OH_HUKS_ALG_HMAC[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_HMAC>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_HMAC.<get-OH_HUKS_ALG_HMAC>|<get-OH_HUKS_ALG_HMAC>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_PBKDF2 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_PBKDF2|{}OH_HUKS_ALG_PBKDF2[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_PBKDF2>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_PBKDF2.<get-OH_HUKS_ALG_PBKDF2>|<get-OH_HUKS_ALG_PBKDF2>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_RSA // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_RSA|{}OH_HUKS_ALG_RSA[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_RSA>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_RSA.<get-OH_HUKS_ALG_RSA>|<get-OH_HUKS_ALG_RSA>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM2 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM2|{}OH_HUKS_ALG_SM2[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_SM2>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM2.<get-OH_HUKS_ALG_SM2>|<get-OH_HUKS_ALG_SM2>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM3 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM3|{}OH_HUKS_ALG_SM3[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_SM3>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM3.<get-OH_HUKS_ALG_SM3>|<get-OH_HUKS_ALG_SM3>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM4 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM4|{}OH_HUKS_ALG_SM4[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_SM4>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_SM4.<get-OH_HUKS_ALG_SM4>|<get-OH_HUKS_ALG_SM4>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_X25519 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_X25519|{}OH_HUKS_ALG_X25519[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ALG_X25519>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ALG_X25519.<get-OH_HUKS_ALG_X25519>|<get-OH_HUKS_ALG_X25519>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_ALWAYS_VALID // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_ALWAYS_VALID|{}OH_HUKS_AUTH_ACCESS_ALWAYS_VALID[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AUTH_ACCESS_ALWAYS_VALID>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_ALWAYS_VALID.<get-OH_HUKS_AUTH_ACCESS_ALWAYS_VALID>|<get-OH_HUKS_AUTH_ACCESS_ALWAYS_VALID>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_INVALID_CLEAR_PASSWORD // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_INVALID_CLEAR_PASSWORD|{}OH_HUKS_AUTH_ACCESS_INVALID_CLEAR_PASSWORD[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AUTH_ACCESS_INVALID_CLEAR_PASSWORD>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_INVALID_CLEAR_PASSWORD.<get-OH_HUKS_AUTH_ACCESS_INVALID_CLEAR_PASSWORD>|<get-OH_HUKS_AUTH_ACCESS_INVALID_CLEAR_PASSWORD>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_INVALID_NEW_BIO_ENROLL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_INVALID_NEW_BIO_ENROLL|{}OH_HUKS_AUTH_ACCESS_INVALID_NEW_BIO_ENROLL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AUTH_ACCESS_INVALID_NEW_BIO_ENROLL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_ACCESS_INVALID_NEW_BIO_ENROLL.<get-OH_HUKS_AUTH_ACCESS_INVALID_NEW_BIO_ENROLL>|<get-OH_HUKS_AUTH_ACCESS_INVALID_NEW_BIO_ENROLL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_CE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_CE|{}OH_HUKS_AUTH_STORAGE_LEVEL_CE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AUTH_STORAGE_LEVEL_CE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_CE.<get-OH_HUKS_AUTH_STORAGE_LEVEL_CE>|<get-OH_HUKS_AUTH_STORAGE_LEVEL_CE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_DE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_DE|{}OH_HUKS_AUTH_STORAGE_LEVEL_DE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AUTH_STORAGE_LEVEL_DE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_DE.<get-OH_HUKS_AUTH_STORAGE_LEVEL_DE>|<get-OH_HUKS_AUTH_STORAGE_LEVEL_DE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_ECE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_ECE|{}OH_HUKS_AUTH_STORAGE_LEVEL_ECE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_AUTH_STORAGE_LEVEL_ECE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_AUTH_STORAGE_LEVEL_ECE.<get-OH_HUKS_AUTH_STORAGE_LEVEL_ECE>|<get-OH_HUKS_AUTH_STORAGE_LEVEL_ECE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_BITS_PER_BYTE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_BITS_PER_BYTE|{}OH_HUKS_BITS_PER_BYTE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_BITS_PER_BYTE>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_BITS_PER_BYTE.<get-OH_HUKS_BITS_PER_BYTE>|<get-OH_HUKS_BITS_PER_BYTE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_0 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_0|{}OH_HUKS_CHALLENGE_POS_0[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_CHALLENGE_POS_0>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_0.<get-OH_HUKS_CHALLENGE_POS_0>|<get-OH_HUKS_CHALLENGE_POS_0>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_1 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_1|{}OH_HUKS_CHALLENGE_POS_1[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_CHALLENGE_POS_1>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_1.<get-OH_HUKS_CHALLENGE_POS_1>|<get-OH_HUKS_CHALLENGE_POS_1>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_2 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_2|{}OH_HUKS_CHALLENGE_POS_2[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_CHALLENGE_POS_2>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_2.<get-OH_HUKS_CHALLENGE_POS_2>|<get-OH_HUKS_CHALLENGE_POS_2>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_3 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_3|{}OH_HUKS_CHALLENGE_POS_3[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_CHALLENGE_POS_3>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_POS_3.<get-OH_HUKS_CHALLENGE_POS_3>|<get-OH_HUKS_CHALLENGE_POS_3>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_CUSTOM // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_CUSTOM|{}OH_HUKS_CHALLENGE_TYPE_CUSTOM[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_CHALLENGE_TYPE_CUSTOM>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_CUSTOM.<get-OH_HUKS_CHALLENGE_TYPE_CUSTOM>|<get-OH_HUKS_CHALLENGE_TYPE_CUSTOM>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_NONE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_NONE|{}OH_HUKS_CHALLENGE_TYPE_NONE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_CHALLENGE_TYPE_NONE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_NONE.<get-OH_HUKS_CHALLENGE_TYPE_NONE>|<get-OH_HUKS_CHALLENGE_TYPE_NONE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_NORMAL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_NORMAL|{}OH_HUKS_CHALLENGE_TYPE_NORMAL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_CHALLENGE_TYPE_NORMAL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CHALLENGE_TYPE_NORMAL.<get-OH_HUKS_CHALLENGE_TYPE_NORMAL>|<get-OH_HUKS_CHALLENGE_TYPE_NORMAL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CURVE25519_KEY_SIZE_256 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CURVE25519_KEY_SIZE_256|{}OH_HUKS_CURVE25519_KEY_SIZE_256[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_CURVE25519_KEY_SIZE_256>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_CURVE25519_KEY_SIZE_256.<get-OH_HUKS_CURVE25519_KEY_SIZE_256>|<get-OH_HUKS_CURVE25519_KEY_SIZE_256>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DES_KEY_SIZE_64 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DES_KEY_SIZE_64|{}OH_HUKS_DES_KEY_SIZE_64[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DES_KEY_SIZE_64>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DES_KEY_SIZE_64.<get-OH_HUKS_DES_KEY_SIZE_64>|<get-OH_HUKS_DES_KEY_SIZE_64>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_2048 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_2048|{}OH_HUKS_DH_KEY_SIZE_2048[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DH_KEY_SIZE_2048>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_2048.<get-OH_HUKS_DH_KEY_SIZE_2048>|<get-OH_HUKS_DH_KEY_SIZE_2048>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_3072 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_3072|{}OH_HUKS_DH_KEY_SIZE_3072[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DH_KEY_SIZE_3072>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_3072.<get-OH_HUKS_DH_KEY_SIZE_3072>|<get-OH_HUKS_DH_KEY_SIZE_3072>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_4096 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_4096|{}OH_HUKS_DH_KEY_SIZE_4096[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DH_KEY_SIZE_4096>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DH_KEY_SIZE_4096.<get-OH_HUKS_DH_KEY_SIZE_4096>|<get-OH_HUKS_DH_KEY_SIZE_4096>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_MD5 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_MD5|{}OH_HUKS_DIGEST_MD5[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DIGEST_MD5>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_MD5.<get-OH_HUKS_DIGEST_MD5>|<get-OH_HUKS_DIGEST_MD5>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_NONE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_NONE|{}OH_HUKS_DIGEST_NONE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DIGEST_NONE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_NONE.<get-OH_HUKS_DIGEST_NONE>|<get-OH_HUKS_DIGEST_NONE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA1 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA1|{}OH_HUKS_DIGEST_SHA1[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DIGEST_SHA1>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA1.<get-OH_HUKS_DIGEST_SHA1>|<get-OH_HUKS_DIGEST_SHA1>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA224 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA224|{}OH_HUKS_DIGEST_SHA224[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DIGEST_SHA224>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA224.<get-OH_HUKS_DIGEST_SHA224>|<get-OH_HUKS_DIGEST_SHA224>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA256 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA256|{}OH_HUKS_DIGEST_SHA256[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DIGEST_SHA256>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA256.<get-OH_HUKS_DIGEST_SHA256>|<get-OH_HUKS_DIGEST_SHA256>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA384 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA384|{}OH_HUKS_DIGEST_SHA384[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DIGEST_SHA384>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA384.<get-OH_HUKS_DIGEST_SHA384>|<get-OH_HUKS_DIGEST_SHA384>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA512 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA512|{}OH_HUKS_DIGEST_SHA512[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DIGEST_SHA512>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SHA512.<get-OH_HUKS_DIGEST_SHA512>|<get-OH_HUKS_DIGEST_SHA512>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SM3 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SM3|{}OH_HUKS_DIGEST_SM3[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_DIGEST_SM3>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_DIGEST_SM3.<get-OH_HUKS_DIGEST_SM3>|<get-OH_HUKS_DIGEST_SM3>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_224 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_224|{}OH_HUKS_ECC_KEY_SIZE_224[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ECC_KEY_SIZE_224>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_224.<get-OH_HUKS_ECC_KEY_SIZE_224>|<get-OH_HUKS_ECC_KEY_SIZE_224>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_256 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_256|{}OH_HUKS_ECC_KEY_SIZE_256[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ECC_KEY_SIZE_256>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_256.<get-OH_HUKS_ECC_KEY_SIZE_256>|<get-OH_HUKS_ECC_KEY_SIZE_256>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_384 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_384|{}OH_HUKS_ECC_KEY_SIZE_384[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ECC_KEY_SIZE_384>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_384.<get-OH_HUKS_ECC_KEY_SIZE_384>|<get-OH_HUKS_ECC_KEY_SIZE_384>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_521 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_521|{}OH_HUKS_ECC_KEY_SIZE_521[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ECC_KEY_SIZE_521>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ECC_KEY_SIZE_521.<get-OH_HUKS_ECC_KEY_SIZE_521>|<get-OH_HUKS_ECC_KEY_SIZE_521>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_BUSY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_BUSY|{}OH_HUKS_ERR_CODE_BUSY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_BUSY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_BUSY.<get-OH_HUKS_ERR_CODE_BUSY>|<get-OH_HUKS_ERR_CODE_BUSY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CALL_SERVICE_FAILED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CALL_SERVICE_FAILED|{}OH_HUKS_ERR_CODE_CALL_SERVICE_FAILED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_CALL_SERVICE_FAILED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CALL_SERVICE_FAILED.<get-OH_HUKS_ERR_CODE_CALL_SERVICE_FAILED>|<get-OH_HUKS_ERR_CODE_CALL_SERVICE_FAILED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_COMMUNICATION_FAIL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_COMMUNICATION_FAIL|{}OH_HUKS_ERR_CODE_COMMUNICATION_FAIL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_COMMUNICATION_FAIL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_COMMUNICATION_FAIL.<get-OH_HUKS_ERR_CODE_COMMUNICATION_FAIL>|<get-OH_HUKS_ERR_CODE_COMMUNICATION_FAIL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CREDENTIAL_NOT_EXIST // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CREDENTIAL_NOT_EXIST|{}OH_HUKS_ERR_CODE_CREDENTIAL_NOT_EXIST[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_CREDENTIAL_NOT_EXIST>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CREDENTIAL_NOT_EXIST.<get-OH_HUKS_ERR_CODE_CREDENTIAL_NOT_EXIST>|<get-OH_HUKS_ERR_CODE_CREDENTIAL_NOT_EXIST>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CRYPTO_FAIL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CRYPTO_FAIL|{}OH_HUKS_ERR_CODE_CRYPTO_FAIL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_CRYPTO_FAIL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_CRYPTO_FAIL.<get-OH_HUKS_ERR_CODE_CRYPTO_FAIL>|<get-OH_HUKS_ERR_CODE_CRYPTO_FAIL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_DEVICE_PASSWORD_UNSET // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_DEVICE_PASSWORD_UNSET|{}OH_HUKS_ERR_CODE_DEVICE_PASSWORD_UNSET[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_DEVICE_PASSWORD_UNSET>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_DEVICE_PASSWORD_UNSET.<get-OH_HUKS_ERR_CODE_DEVICE_PASSWORD_UNSET>|<get-OH_HUKS_ERR_CODE_DEVICE_PASSWORD_UNSET>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_EXCEED_LIMIT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_EXCEED_LIMIT|{}OH_HUKS_ERR_CODE_EXCEED_LIMIT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_EXCEED_LIMIT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_EXCEED_LIMIT.<get-OH_HUKS_ERR_CODE_EXCEED_LIMIT>|<get-OH_HUKS_ERR_CODE_EXCEED_LIMIT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_EXTERNAL_MODULE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_EXTERNAL_MODULE|{}OH_HUKS_ERR_CODE_EXTERNAL_MODULE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_EXTERNAL_MODULE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_EXTERNAL_MODULE.<get-OH_HUKS_ERR_CODE_EXTERNAL_MODULE>|<get-OH_HUKS_ERR_CODE_EXTERNAL_MODULE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED|{}OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED.<get-OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED>|<get-OH_HUKS_ERR_CODE_FEATURE_NOT_SUPPORTED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL|{}OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL.<get-OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL>|<get-OH_HUKS_ERR_CODE_FILE_OPERATION_FAIL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT|{}OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT.<get-OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT>|<get-OH_HUKS_ERR_CODE_ILLEGAL_ARGUMENT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY|{}OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY.<get-OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY>|<get-OH_HUKS_ERR_CODE_INSUFFICIENT_MEMORY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INTERNAL_ERROR // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INTERNAL_ERROR|{}OH_HUKS_ERR_CODE_INTERNAL_ERROR[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_INTERNAL_ERROR>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INTERNAL_ERROR.<get-OH_HUKS_ERR_CODE_INTERNAL_ERROR>|<get-OH_HUKS_ERR_CODE_INTERNAL_ERROR>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INVALID_ARGUMENT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INVALID_ARGUMENT|{}OH_HUKS_ERR_CODE_INVALID_ARGUMENT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_INVALID_ARGUMENT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INVALID_ARGUMENT.<get-OH_HUKS_ERR_CODE_INVALID_ARGUMENT>|<get-OH_HUKS_ERR_CODE_INVALID_ARGUMENT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT|{}OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT.<get-OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT>|<get-OH_HUKS_ERR_CODE_INVALID_CRYPTO_ALG_ARGUMENT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ITEM_EXISTS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ITEM_EXISTS|{}OH_HUKS_ERR_CODE_ITEM_EXISTS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_ITEM_EXISTS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ITEM_EXISTS.<get-OH_HUKS_ERR_CODE_ITEM_EXISTS>|<get-OH_HUKS_ERR_CODE_ITEM_EXISTS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ITEM_NOT_EXIST // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ITEM_NOT_EXIST|{}OH_HUKS_ERR_CODE_ITEM_NOT_EXIST[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_ITEM_NOT_EXIST>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_ITEM_NOT_EXIST.<get-OH_HUKS_ERR_CODE_ITEM_NOT_EXIST>|<get-OH_HUKS_ERR_CODE_ITEM_NOT_EXIST>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_ALREADY_EXIST // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_ALREADY_EXIST|{}OH_HUKS_ERR_CODE_KEY_ALREADY_EXIST[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_KEY_ALREADY_EXIST>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_ALREADY_EXIST.<get-OH_HUKS_ERR_CODE_KEY_ALREADY_EXIST>|<get-OH_HUKS_ERR_CODE_KEY_ALREADY_EXIST>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_PERMANENTLY_INVALIDATED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_PERMANENTLY_INVALIDATED|{}OH_HUKS_ERR_CODE_KEY_AUTH_PERMANENTLY_INVALIDATED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_KEY_AUTH_PERMANENTLY_INVALIDATED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_PERMANENTLY_INVALIDATED.<get-OH_HUKS_ERR_CODE_KEY_AUTH_PERMANENTLY_INVALIDATED>|<get-OH_HUKS_ERR_CODE_KEY_AUTH_PERMANENTLY_INVALIDATED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_TIME_OUT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_TIME_OUT|{}OH_HUKS_ERR_CODE_KEY_AUTH_TIME_OUT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_KEY_AUTH_TIME_OUT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_TIME_OUT.<get-OH_HUKS_ERR_CODE_KEY_AUTH_TIME_OUT>|<get-OH_HUKS_ERR_CODE_KEY_AUTH_TIME_OUT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_VERIFY_FAILED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_VERIFY_FAILED|{}OH_HUKS_ERR_CODE_KEY_AUTH_VERIFY_FAILED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_KEY_AUTH_VERIFY_FAILED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_KEY_AUTH_VERIFY_FAILED.<get-OH_HUKS_ERR_CODE_KEY_AUTH_VERIFY_FAILED>|<get-OH_HUKS_ERR_CODE_KEY_AUTH_VERIFY_FAILED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT|{}OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT.<get-OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT>|<get-OH_HUKS_ERR_CODE_MISSING_CRYPTO_ALG_ARGUMENT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_NOT_SUPPORTED_API // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_NOT_SUPPORTED_API|{}OH_HUKS_ERR_CODE_NOT_SUPPORTED_API[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_NOT_SUPPORTED_API>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_NOT_SUPPORTED_API.<get-OH_HUKS_ERR_CODE_NOT_SUPPORTED_API>|<get-OH_HUKS_ERR_CODE_NOT_SUPPORTED_API>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PERMISSION_FAIL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PERMISSION_FAIL|{}OH_HUKS_ERR_CODE_PERMISSION_FAIL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_PERMISSION_FAIL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PERMISSION_FAIL.<get-OH_HUKS_ERR_CODE_PERMISSION_FAIL>|<get-OH_HUKS_ERR_CODE_PERMISSION_FAIL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_INCORRECT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_INCORRECT|{}OH_HUKS_ERR_CODE_PIN_INCORRECT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_PIN_INCORRECT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_INCORRECT.<get-OH_HUKS_ERR_CODE_PIN_INCORRECT>|<get-OH_HUKS_ERR_CODE_PIN_INCORRECT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_LOCKED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_LOCKED|{}OH_HUKS_ERR_CODE_PIN_LOCKED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_PIN_LOCKED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_LOCKED.<get-OH_HUKS_ERR_CODE_PIN_LOCKED>|<get-OH_HUKS_ERR_CODE_PIN_LOCKED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_NO_AUTH // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_NO_AUTH|{}OH_HUKS_ERR_CODE_PIN_NO_AUTH[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_PIN_NO_AUTH>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_PIN_NO_AUTH.<get-OH_HUKS_ERR_CODE_PIN_NO_AUTH>|<get-OH_HUKS_ERR_CODE_PIN_NO_AUTH>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_SESSION_LIMIT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_SESSION_LIMIT|{}OH_HUKS_ERR_CODE_SESSION_LIMIT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_ERR_CODE_SESSION_LIMIT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_ERR_CODE_SESSION_LIMIT.<get-OH_HUKS_ERR_CODE_SESSION_LIMIT>|<get-OH_HUKS_ERR_CODE_SESSION_LIMIT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS|{}OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS.<get-OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS>|<get-OH_HUKS_IMPORT_WRAPPED_KEY_TOTAL_BLOBS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_CLASS_DEFAULT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_CLASS_DEFAULT|{}OH_HUKS_KEY_CLASS_DEFAULT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_CLASS_DEFAULT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_CLASS_DEFAULT.<get-OH_HUKS_KEY_CLASS_DEFAULT>|<get-OH_HUKS_KEY_CLASS_DEFAULT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_CLASS_EXTENSION // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_CLASS_EXTENSION|{}OH_HUKS_KEY_CLASS_EXTENSION[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_CLASS_EXTENSION>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_CLASS_EXTENSION.<get-OH_HUKS_KEY_CLASS_EXTENSION>|<get-OH_HUKS_KEY_CLASS_EXTENSION>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_AGREE_KEY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_AGREE_KEY|{}OH_HUKS_KEY_FLAG_AGREE_KEY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_FLAG_AGREE_KEY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_AGREE_KEY.<get-OH_HUKS_KEY_FLAG_AGREE_KEY>|<get-OH_HUKS_KEY_FLAG_AGREE_KEY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_DERIVE_KEY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_DERIVE_KEY|{}OH_HUKS_KEY_FLAG_DERIVE_KEY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_FLAG_DERIVE_KEY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_DERIVE_KEY.<get-OH_HUKS_KEY_FLAG_DERIVE_KEY>|<get-OH_HUKS_KEY_FLAG_DERIVE_KEY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_GENERATE_KEY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_GENERATE_KEY|{}OH_HUKS_KEY_FLAG_GENERATE_KEY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_FLAG_GENERATE_KEY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_GENERATE_KEY.<get-OH_HUKS_KEY_FLAG_GENERATE_KEY>|<get-OH_HUKS_KEY_FLAG_GENERATE_KEY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_IMPORT_KEY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_IMPORT_KEY|{}OH_HUKS_KEY_FLAG_IMPORT_KEY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_FLAG_IMPORT_KEY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_FLAG_IMPORT_KEY.<get-OH_HUKS_KEY_FLAG_IMPORT_KEY>|<get-OH_HUKS_KEY_FLAG_IMPORT_KEY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_AGREE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_AGREE|{}OH_HUKS_KEY_GENERATE_TYPE_AGREE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_GENERATE_TYPE_AGREE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_AGREE.<get-OH_HUKS_KEY_GENERATE_TYPE_AGREE>|<get-OH_HUKS_KEY_GENERATE_TYPE_AGREE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_DEFAULT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_DEFAULT|{}OH_HUKS_KEY_GENERATE_TYPE_DEFAULT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_GENERATE_TYPE_DEFAULT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_DEFAULT.<get-OH_HUKS_KEY_GENERATE_TYPE_DEFAULT>|<get-OH_HUKS_KEY_GENERATE_TYPE_DEFAULT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_DERIVE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_DERIVE|{}OH_HUKS_KEY_GENERATE_TYPE_DERIVE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_GENERATE_TYPE_DERIVE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_GENERATE_TYPE_DERIVE.<get-OH_HUKS_KEY_GENERATE_TYPE_DERIVE>|<get-OH_HUKS_KEY_GENERATE_TYPE_DERIVE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_AGREE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_AGREE|{}OH_HUKS_KEY_PURPOSE_AGREE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_AGREE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_AGREE.<get-OH_HUKS_KEY_PURPOSE_AGREE>|<get-OH_HUKS_KEY_PURPOSE_AGREE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_DECRYPT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_DECRYPT|{}OH_HUKS_KEY_PURPOSE_DECRYPT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_DECRYPT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_DECRYPT.<get-OH_HUKS_KEY_PURPOSE_DECRYPT>|<get-OH_HUKS_KEY_PURPOSE_DECRYPT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_DERIVE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_DERIVE|{}OH_HUKS_KEY_PURPOSE_DERIVE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_DERIVE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_DERIVE.<get-OH_HUKS_KEY_PURPOSE_DERIVE>|<get-OH_HUKS_KEY_PURPOSE_DERIVE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_ENCRYPT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_ENCRYPT|{}OH_HUKS_KEY_PURPOSE_ENCRYPT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_ENCRYPT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_ENCRYPT.<get-OH_HUKS_KEY_PURPOSE_ENCRYPT>|<get-OH_HUKS_KEY_PURPOSE_ENCRYPT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_MAC // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_MAC|{}OH_HUKS_KEY_PURPOSE_MAC[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_MAC>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_MAC.<get-OH_HUKS_KEY_PURPOSE_MAC>|<get-OH_HUKS_KEY_PURPOSE_MAC>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_SIGN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_SIGN|{}OH_HUKS_KEY_PURPOSE_SIGN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_SIGN>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_SIGN.<get-OH_HUKS_KEY_PURPOSE_SIGN>|<get-OH_HUKS_KEY_PURPOSE_SIGN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_UNWRAP // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_UNWRAP|{}OH_HUKS_KEY_PURPOSE_UNWRAP[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_UNWRAP>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_UNWRAP.<get-OH_HUKS_KEY_PURPOSE_UNWRAP>|<get-OH_HUKS_KEY_PURPOSE_UNWRAP>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_VERIFY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_VERIFY|{}OH_HUKS_KEY_PURPOSE_VERIFY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_VERIFY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_VERIFY.<get-OH_HUKS_KEY_PURPOSE_VERIFY>|<get-OH_HUKS_KEY_PURPOSE_VERIFY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_WRAP // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_WRAP|{}OH_HUKS_KEY_PURPOSE_WRAP[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_PURPOSE_WRAP>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_PURPOSE_WRAP.<get-OH_HUKS_KEY_PURPOSE_WRAP>|<get-OH_HUKS_KEY_PURPOSE_WRAP>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_KEY_PAIR // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_KEY_PAIR|{}OH_HUKS_KEY_TYPE_KEY_PAIR[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_TYPE_KEY_PAIR>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_KEY_PAIR.<get-OH_HUKS_KEY_TYPE_KEY_PAIR>|<get-OH_HUKS_KEY_TYPE_KEY_PAIR>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_PRIVATE_KEY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_PRIVATE_KEY|{}OH_HUKS_KEY_TYPE_PRIVATE_KEY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_TYPE_PRIVATE_KEY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_PRIVATE_KEY.<get-OH_HUKS_KEY_TYPE_PRIVATE_KEY>|<get-OH_HUKS_KEY_TYPE_PRIVATE_KEY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_PUBLIC_KEY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_PUBLIC_KEY|{}OH_HUKS_KEY_TYPE_PUBLIC_KEY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_TYPE_PUBLIC_KEY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_TYPE_PUBLIC_KEY.<get-OH_HUKS_KEY_TYPE_PUBLIC_KEY>|<get-OH_HUKS_KEY_TYPE_PUBLIC_KEY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_WRAP_TYPE_HUK_BASED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_WRAP_TYPE_HUK_BASED|{}OH_HUKS_KEY_WRAP_TYPE_HUK_BASED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_KEY_WRAP_TYPE_HUK_BASED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_KEY_WRAP_TYPE_HUK_BASED.<get-OH_HUKS_KEY_WRAP_TYPE_HUK_BASED>|<get-OH_HUKS_KEY_WRAP_TYPE_HUK_BASED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_KEY_ALIAS_LEN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_KEY_ALIAS_LEN|{}OH_HUKS_MAX_KEY_ALIAS_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MAX_KEY_ALIAS_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_KEY_ALIAS_LEN.<get-OH_HUKS_MAX_KEY_ALIAS_LEN>|<get-OH_HUKS_MAX_KEY_ALIAS_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_KEY_SIZE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_KEY_SIZE|{}OH_HUKS_MAX_KEY_SIZE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MAX_KEY_SIZE>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_KEY_SIZE.<get-OH_HUKS_MAX_KEY_SIZE>|<get-OH_HUKS_MAX_KEY_SIZE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_OUT_BLOB_SIZE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_OUT_BLOB_SIZE|{}OH_HUKS_MAX_OUT_BLOB_SIZE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MAX_OUT_BLOB_SIZE>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_OUT_BLOB_SIZE.<get-OH_HUKS_MAX_OUT_BLOB_SIZE>|<get-OH_HUKS_MAX_OUT_BLOB_SIZE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_PROCESS_NAME_LEN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_PROCESS_NAME_LEN|{}OH_HUKS_MAX_PROCESS_NAME_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MAX_PROCESS_NAME_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_PROCESS_NAME_LEN.<get-OH_HUKS_MAX_PROCESS_NAME_LEN>|<get-OH_HUKS_MAX_PROCESS_NAME_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_RANDOM_LEN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_RANDOM_LEN|{}OH_HUKS_MAX_RANDOM_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MAX_RANDOM_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MAX_RANDOM_LEN.<get-OH_HUKS_MAX_RANDOM_LEN>|<get-OH_HUKS_MAX_RANDOM_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CBC // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CBC|{}OH_HUKS_MODE_CBC[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MODE_CBC>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CBC.<get-OH_HUKS_MODE_CBC>|<get-OH_HUKS_MODE_CBC>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CCM // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CCM|{}OH_HUKS_MODE_CCM[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MODE_CCM>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CCM.<get-OH_HUKS_MODE_CCM>|<get-OH_HUKS_MODE_CCM>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CFB // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CFB|{}OH_HUKS_MODE_CFB[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MODE_CFB>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CFB.<get-OH_HUKS_MODE_CFB>|<get-OH_HUKS_MODE_CFB>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CTR // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CTR|{}OH_HUKS_MODE_CTR[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MODE_CTR>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_CTR.<get-OH_HUKS_MODE_CTR>|<get-OH_HUKS_MODE_CTR>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_ECB // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_ECB|{}OH_HUKS_MODE_ECB[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MODE_ECB>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_ECB.<get-OH_HUKS_MODE_ECB>|<get-OH_HUKS_MODE_ECB>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_GCM // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_GCM|{}OH_HUKS_MODE_GCM[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MODE_GCM>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_GCM.<get-OH_HUKS_MODE_GCM>|<get-OH_HUKS_MODE_GCM>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_OFB // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_OFB|{}OH_HUKS_MODE_OFB[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_MODE_OFB>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_MODE_OFB.<get-OH_HUKS_MODE_OFB>|<get-OH_HUKS_MODE_OFB>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_ISO_IEC_9796_2 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_ISO_IEC_9796_2|{}OH_HUKS_PADDING_ISO_IEC_9796_2[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_PADDING_ISO_IEC_9796_2>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_ISO_IEC_9796_2.<get-OH_HUKS_PADDING_ISO_IEC_9796_2>|<get-OH_HUKS_PADDING_ISO_IEC_9796_2>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_ISO_IEC_9797_1 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_ISO_IEC_9797_1|{}OH_HUKS_PADDING_ISO_IEC_9797_1[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_PADDING_ISO_IEC_9797_1>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_ISO_IEC_9797_1.<get-OH_HUKS_PADDING_ISO_IEC_9797_1>|<get-OH_HUKS_PADDING_ISO_IEC_9797_1>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_NONE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_NONE|{}OH_HUKS_PADDING_NONE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_PADDING_NONE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_NONE.<get-OH_HUKS_PADDING_NONE>|<get-OH_HUKS_PADDING_NONE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_OAEP // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_OAEP|{}OH_HUKS_PADDING_OAEP[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_PADDING_OAEP>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_OAEP.<get-OH_HUKS_PADDING_OAEP>|<get-OH_HUKS_PADDING_OAEP>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS1_V1_5 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS1_V1_5|{}OH_HUKS_PADDING_PKCS1_V1_5[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_PADDING_PKCS1_V1_5>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS1_V1_5.<get-OH_HUKS_PADDING_PKCS1_V1_5>|<get-OH_HUKS_PADDING_PKCS1_V1_5>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS5 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS5|{}OH_HUKS_PADDING_PKCS5[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_PADDING_PKCS5>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS5.<get-OH_HUKS_PADDING_PKCS5>|<get-OH_HUKS_PADDING_PKCS5>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS7 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS7|{}OH_HUKS_PADDING_PKCS7[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_PADDING_PKCS7>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PKCS7.<get-OH_HUKS_PADDING_PKCS7>|<get-OH_HUKS_PADDING_PKCS7>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PSS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PSS|{}OH_HUKS_PADDING_PSS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_PADDING_PSS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_PADDING_PSS.<get-OH_HUKS_PADDING_PSS>|<get-OH_HUKS_PADDING_PSS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_1024 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_1024|{}OH_HUKS_RSA_KEY_SIZE_1024[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_RSA_KEY_SIZE_1024>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_1024.<get-OH_HUKS_RSA_KEY_SIZE_1024>|<get-OH_HUKS_RSA_KEY_SIZE_1024>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_2048 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_2048|{}OH_HUKS_RSA_KEY_SIZE_2048[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_RSA_KEY_SIZE_2048>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_2048.<get-OH_HUKS_RSA_KEY_SIZE_2048>|<get-OH_HUKS_RSA_KEY_SIZE_2048>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_3072 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_3072|{}OH_HUKS_RSA_KEY_SIZE_3072[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_RSA_KEY_SIZE_3072>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_3072.<get-OH_HUKS_RSA_KEY_SIZE_3072>|<get-OH_HUKS_RSA_KEY_SIZE_3072>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_4096 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_4096|{}OH_HUKS_RSA_KEY_SIZE_4096[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_RSA_KEY_SIZE_4096>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_4096.<get-OH_HUKS_RSA_KEY_SIZE_4096>|<get-OH_HUKS_RSA_KEY_SIZE_4096>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_512 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_512|{}OH_HUKS_RSA_KEY_SIZE_512[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_RSA_KEY_SIZE_512>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_512.<get-OH_HUKS_RSA_KEY_SIZE_512>|<get-OH_HUKS_RSA_KEY_SIZE_512>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_768 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_768|{}OH_HUKS_RSA_KEY_SIZE_768[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_RSA_KEY_SIZE_768>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_KEY_SIZE_768.<get-OH_HUKS_RSA_KEY_SIZE_768>|<get-OH_HUKS_RSA_KEY_SIZE_768>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_PSS_SALT_LEN_DIGEST // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_PSS_SALT_LEN_DIGEST|{}OH_HUKS_RSA_PSS_SALT_LEN_DIGEST[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_RSA_PSS_SALT_LEN_DIGEST>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_PSS_SALT_LEN_DIGEST.<get-OH_HUKS_RSA_PSS_SALT_LEN_DIGEST>|<get-OH_HUKS_RSA_PSS_SALT_LEN_DIGEST>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_PSS_SALT_LEN_MAX // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_PSS_SALT_LEN_MAX|{}OH_HUKS_RSA_PSS_SALT_LEN_MAX[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_RSA_PSS_SALT_LEN_MAX>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_RSA_PSS_SALT_LEN_MAX.<get-OH_HUKS_RSA_PSS_SALT_LEN_MAX>|<get-OH_HUKS_RSA_PSS_SALT_LEN_MAX>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SECURE_SIGN_WITH_AUTHINFO // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SECURE_SIGN_WITH_AUTHINFO|{}OH_HUKS_SECURE_SIGN_WITH_AUTHINFO[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_SECURE_SIGN_WITH_AUTHINFO>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SECURE_SIGN_WITH_AUTHINFO.<get-OH_HUKS_SECURE_SIGN_WITH_AUTHINFO>|<get-OH_HUKS_SECURE_SIGN_WITH_AUTHINFO>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SIGNATURE_MIN_SIZE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SIGNATURE_MIN_SIZE|{}OH_HUKS_SIGNATURE_MIN_SIZE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_SIGNATURE_MIN_SIZE>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SIGNATURE_MIN_SIZE.<get-OH_HUKS_SIGNATURE_MIN_SIZE>|<get-OH_HUKS_SIGNATURE_MIN_SIZE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SM2_KEY_SIZE_256 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SM2_KEY_SIZE_256|{}OH_HUKS_SM2_KEY_SIZE_256[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_SM2_KEY_SIZE_256>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SM2_KEY_SIZE_256.<get-OH_HUKS_SM2_KEY_SIZE_256>|<get-OH_HUKS_SM2_KEY_SIZE_256>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SM4_KEY_SIZE_128 // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SM4_KEY_SIZE_128|{}OH_HUKS_SM4_KEY_SIZE_128[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_SM4_KEY_SIZE_128>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SM4_KEY_SIZE_128.<get-OH_HUKS_SM4_KEY_SIZE_128>|<get-OH_HUKS_SM4_KEY_SIZE_128>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_KEY_EXPORT_ALLOWED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_KEY_EXPORT_ALLOWED|{}OH_HUKS_STORAGE_KEY_EXPORT_ALLOWED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_STORAGE_KEY_EXPORT_ALLOWED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_KEY_EXPORT_ALLOWED.<get-OH_HUKS_STORAGE_KEY_EXPORT_ALLOWED>|<get-OH_HUKS_STORAGE_KEY_EXPORT_ALLOWED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_ONLY_USED_IN_HUKS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_ONLY_USED_IN_HUKS|{}OH_HUKS_STORAGE_ONLY_USED_IN_HUKS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_STORAGE_ONLY_USED_IN_HUKS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_ONLY_USED_IN_HUKS.<get-OH_HUKS_STORAGE_ONLY_USED_IN_HUKS>|<get-OH_HUKS_STORAGE_ONLY_USED_IN_HUKS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_PERSISTENT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_PERSISTENT|{}OH_HUKS_STORAGE_PERSISTENT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_STORAGE_PERSISTENT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_PERSISTENT.<get-OH_HUKS_STORAGE_PERSISTENT>|<get-OH_HUKS_STORAGE_PERSISTENT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_TEMP // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_TEMP|{}OH_HUKS_STORAGE_TEMP[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_STORAGE_TEMP>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_STORAGE_TEMP.<get-OH_HUKS_STORAGE_TEMP>|<get-OH_HUKS_STORAGE_TEMP>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SUCCESS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SUCCESS|{}OH_HUKS_SUCCESS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_SUCCESS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_SUCCESS.<get-OH_HUKS_SUCCESS>|<get-OH_HUKS_SUCCESS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AE_TAG // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AE_TAG|{}OH_HUKS_TAG_AE_TAG[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AE_TAG>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AE_TAG.<get-OH_HUKS_TAG_AE_TAG>|<get-OH_HUKS_TAG_AE_TAG>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AE_TAG_LEN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AE_TAG_LEN|{}OH_HUKS_TAG_AE_TAG_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AE_TAG_LEN>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AE_TAG_LEN.<get-OH_HUKS_TAG_AE_TAG_LEN>|<get-OH_HUKS_TAG_AE_TAG_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_ALG // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_ALG|{}OH_HUKS_TAG_AGREE_ALG[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AGREE_ALG>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_ALG.<get-OH_HUKS_TAG_AGREE_ALG>|<get-OH_HUKS_TAG_AGREE_ALG>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS|{}OH_HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS.<get-OH_HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS>|<get-OH_HUKS_TAG_AGREE_PRIVATE_KEY_ALIAS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PUBLIC_KEY // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PUBLIC_KEY|{}OH_HUKS_TAG_AGREE_PUBLIC_KEY[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AGREE_PUBLIC_KEY>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PUBLIC_KEY.<get-OH_HUKS_TAG_AGREE_PUBLIC_KEY>|<get-OH_HUKS_TAG_AGREE_PUBLIC_KEY>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS|{}OH_HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS.<get-OH_HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS>|<get-OH_HUKS_TAG_AGREE_PUBLIC_KEY_IS_KEY_ALIAS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ALGORITHM // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ALGORITHM|{}OH_HUKS_TAG_ALGORITHM[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ALGORITHM>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ALGORITHM.<get-OH_HUKS_TAG_ALGORITHM>|<get-OH_HUKS_TAG_ALGORITHM>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ALL_USERS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ALL_USERS|{}OH_HUKS_TAG_ALL_USERS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ALL_USERS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ALL_USERS.<get-OH_HUKS_TAG_ALL_USERS>|<get-OH_HUKS_TAG_ALL_USERS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASSOCIATED_DATA // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASSOCIATED_DATA|{}OH_HUKS_TAG_ASSOCIATED_DATA[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ASSOCIATED_DATA>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASSOCIATED_DATA.<get-OH_HUKS_TAG_ASSOCIATED_DATA>|<get-OH_HUKS_TAG_ASSOCIATED_DATA>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASYMMETRIC_PRIVATE_KEY_DATA // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASYMMETRIC_PRIVATE_KEY_DATA|{}OH_HUKS_TAG_ASYMMETRIC_PRIVATE_KEY_DATA[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ASYMMETRIC_PRIVATE_KEY_DATA>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASYMMETRIC_PRIVATE_KEY_DATA.<get-OH_HUKS_TAG_ASYMMETRIC_PRIVATE_KEY_DATA>|<get-OH_HUKS_TAG_ASYMMETRIC_PRIVATE_KEY_DATA>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASYMMETRIC_PUBLIC_KEY_DATA // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASYMMETRIC_PUBLIC_KEY_DATA|{}OH_HUKS_TAG_ASYMMETRIC_PUBLIC_KEY_DATA[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ASYMMETRIC_PUBLIC_KEY_DATA>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ASYMMETRIC_PUBLIC_KEY_DATA.<get-OH_HUKS_TAG_ASYMMETRIC_PUBLIC_KEY_DATA>|<get-OH_HUKS_TAG_ASYMMETRIC_PUBLIC_KEY_DATA>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_APPLICATION_ID // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_APPLICATION_ID|{}OH_HUKS_TAG_ATTESTATION_APPLICATION_ID[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ATTESTATION_APPLICATION_ID>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_APPLICATION_ID.<get-OH_HUKS_TAG_ATTESTATION_APPLICATION_ID>|<get-OH_HUKS_TAG_ATTESTATION_APPLICATION_ID>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_CHALLENGE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_CHALLENGE|{}OH_HUKS_TAG_ATTESTATION_CHALLENGE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ATTESTATION_CHALLENGE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_CHALLENGE.<get-OH_HUKS_TAG_ATTESTATION_CHALLENGE>|<get-OH_HUKS_TAG_ATTESTATION_CHALLENGE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_ALIAS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_ALIAS|{}OH_HUKS_TAG_ATTESTATION_ID_ALIAS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ATTESTATION_ID_ALIAS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_ALIAS.<get-OH_HUKS_TAG_ATTESTATION_ID_ALIAS>|<get-OH_HUKS_TAG_ATTESTATION_ID_ALIAS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_SEC_LEVEL_INFO // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_SEC_LEVEL_INFO|{}OH_HUKS_TAG_ATTESTATION_ID_SEC_LEVEL_INFO[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ATTESTATION_ID_SEC_LEVEL_INFO>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_SEC_LEVEL_INFO.<get-OH_HUKS_TAG_ATTESTATION_ID_SEC_LEVEL_INFO>|<get-OH_HUKS_TAG_ATTESTATION_ID_SEC_LEVEL_INFO>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_VERSION_INFO // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_VERSION_INFO|{}OH_HUKS_TAG_ATTESTATION_ID_VERSION_INFO[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ATTESTATION_ID_VERSION_INFO>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ATTESTATION_ID_VERSION_INFO.<get-OH_HUKS_TAG_ATTESTATION_ID_VERSION_INFO>|<get-OH_HUKS_TAG_ATTESTATION_ID_VERSION_INFO>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_STORAGE_LEVEL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_STORAGE_LEVEL|{}OH_HUKS_TAG_AUTH_STORAGE_LEVEL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AUTH_STORAGE_LEVEL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_STORAGE_LEVEL.<get-OH_HUKS_TAG_AUTH_STORAGE_LEVEL>|<get-OH_HUKS_TAG_AUTH_STORAGE_LEVEL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_TIMEOUT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_TIMEOUT|{}OH_HUKS_TAG_AUTH_TIMEOUT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AUTH_TIMEOUT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_TIMEOUT.<get-OH_HUKS_TAG_AUTH_TIMEOUT>|<get-OH_HUKS_TAG_AUTH_TIMEOUT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_TOKEN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_TOKEN|{}OH_HUKS_TAG_AUTH_TOKEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_AUTH_TOKEN>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_AUTH_TOKEN.<get-OH_HUKS_TAG_AUTH_TOKEN>|<get-OH_HUKS_TAG_AUTH_TOKEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_BLOCK_MODE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_BLOCK_MODE|{}OH_HUKS_TAG_BLOCK_MODE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_BLOCK_MODE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_BLOCK_MODE.<get-OH_HUKS_TAG_BLOCK_MODE>|<get-OH_HUKS_TAG_BLOCK_MODE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_CHALLENGE_POS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_CHALLENGE_POS|{}OH_HUKS_TAG_CHALLENGE_POS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_CHALLENGE_POS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_CHALLENGE_POS.<get-OH_HUKS_TAG_CHALLENGE_POS>|<get-OH_HUKS_TAG_CHALLENGE_POS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_CHALLENGE_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_CHALLENGE_TYPE|{}OH_HUKS_TAG_CHALLENGE_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_CHALLENGE_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_CHALLENGE_TYPE.<get-OH_HUKS_TAG_CHALLENGE_TYPE>|<get-OH_HUKS_TAG_CHALLENGE_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DERIVED_AGREED_KEY_STORAGE_FLAG // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DERIVED_AGREED_KEY_STORAGE_FLAG|{}OH_HUKS_TAG_DERIVED_AGREED_KEY_STORAGE_FLAG[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_DERIVED_AGREED_KEY_STORAGE_FLAG>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DERIVED_AGREED_KEY_STORAGE_FLAG.<get-OH_HUKS_TAG_DERIVED_AGREED_KEY_STORAGE_FLAG>|<get-OH_HUKS_TAG_DERIVED_AGREED_KEY_STORAGE_FLAG>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DERIVE_KEY_SIZE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DERIVE_KEY_SIZE|{}OH_HUKS_TAG_DERIVE_KEY_SIZE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_DERIVE_KEY_SIZE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DERIVE_KEY_SIZE.<get-OH_HUKS_TAG_DERIVE_KEY_SIZE>|<get-OH_HUKS_TAG_DERIVE_KEY_SIZE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DIGEST // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DIGEST|{}OH_HUKS_TAG_DIGEST[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_DIGEST>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_DIGEST.<get-OH_HUKS_TAG_DIGEST>|<get-OH_HUKS_TAG_DIGEST>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IMPORT_KEY_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IMPORT_KEY_TYPE|{}OH_HUKS_TAG_IMPORT_KEY_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_IMPORT_KEY_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IMPORT_KEY_TYPE.<get-OH_HUKS_TAG_IMPORT_KEY_TYPE>|<get-OH_HUKS_TAG_IMPORT_KEY_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_INFO // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_INFO|{}OH_HUKS_TAG_INFO[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_INFO>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_INFO.<get-OH_HUKS_TAG_INFO>|<get-OH_HUKS_TAG_INFO>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_ALLOWED_WRAP // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_ALLOWED_WRAP|{}OH_HUKS_TAG_IS_ALLOWED_WRAP[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_IS_ALLOWED_WRAP>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_ALLOWED_WRAP.<get-OH_HUKS_TAG_IS_ALLOWED_WRAP>|<get-OH_HUKS_TAG_IS_ALLOWED_WRAP>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_ASYNCHRONIZED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_ASYNCHRONIZED|{}OH_HUKS_TAG_IS_ASYNCHRONIZED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_IS_ASYNCHRONIZED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_ASYNCHRONIZED.<get-OH_HUKS_TAG_IS_ASYNCHRONIZED>|<get-OH_HUKS_TAG_IS_ASYNCHRONIZED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_DEVICE_PASSWORD_SET // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_DEVICE_PASSWORD_SET|{}OH_HUKS_TAG_IS_DEVICE_PASSWORD_SET[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_IS_DEVICE_PASSWORD_SET>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_DEVICE_PASSWORD_SET.<get-OH_HUKS_TAG_IS_DEVICE_PASSWORD_SET>|<get-OH_HUKS_TAG_IS_DEVICE_PASSWORD_SET>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_KEY_ALIAS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_KEY_ALIAS|{}OH_HUKS_TAG_IS_KEY_ALIAS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_IS_KEY_ALIAS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IS_KEY_ALIAS.<get-OH_HUKS_TAG_IS_KEY_ALIAS>|<get-OH_HUKS_TAG_IS_KEY_ALIAS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ITERATION // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ITERATION|{}OH_HUKS_TAG_ITERATION[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_ITERATION>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_ITERATION.<get-OH_HUKS_TAG_ITERATION>|<get-OH_HUKS_TAG_ITERATION>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IV // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IV|{}OH_HUKS_TAG_IV[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_IV>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_IV.<get-OH_HUKS_TAG_IV>|<get-OH_HUKS_TAG_IV>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ACCESS_GROUP // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ACCESS_GROUP|{}OH_HUKS_TAG_KEY_ACCESS_GROUP[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_ACCESS_GROUP>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ACCESS_GROUP.<get-OH_HUKS_TAG_KEY_ACCESS_GROUP>|<get-OH_HUKS_TAG_KEY_ACCESS_GROUP>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ALIAS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ALIAS|{}OH_HUKS_TAG_KEY_ALIAS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_ALIAS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ALIAS.<get-OH_HUKS_TAG_KEY_ALIAS>|<get-OH_HUKS_TAG_KEY_ALIAS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_ACCESS_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_ACCESS_TYPE|{}OH_HUKS_TAG_KEY_AUTH_ACCESS_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_AUTH_ACCESS_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_ACCESS_TYPE.<get-OH_HUKS_TAG_KEY_AUTH_ACCESS_TYPE>|<get-OH_HUKS_TAG_KEY_AUTH_ACCESS_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_ID // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_ID|{}OH_HUKS_TAG_KEY_AUTH_ID[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_AUTH_ID>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_ID.<get-OH_HUKS_TAG_KEY_AUTH_ID>|<get-OH_HUKS_TAG_KEY_AUTH_ID>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_PURPOSE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_PURPOSE|{}OH_HUKS_TAG_KEY_AUTH_PURPOSE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_AUTH_PURPOSE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_AUTH_PURPOSE.<get-OH_HUKS_TAG_KEY_AUTH_PURPOSE>|<get-OH_HUKS_TAG_KEY_AUTH_PURPOSE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_CLASS // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_CLASS|{}OH_HUKS_TAG_KEY_CLASS[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_CLASS>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_CLASS.<get-OH_HUKS_TAG_KEY_CLASS>|<get-OH_HUKS_TAG_KEY_CLASS>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_DOMAIN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_DOMAIN|{}OH_HUKS_TAG_KEY_DOMAIN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_DOMAIN>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_DOMAIN.<get-OH_HUKS_TAG_KEY_DOMAIN>|<get-OH_HUKS_TAG_KEY_DOMAIN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_FLAG // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_FLAG|{}OH_HUKS_TAG_KEY_FLAG[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_FLAG>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_FLAG.<get-OH_HUKS_TAG_KEY_FLAG>|<get-OH_HUKS_TAG_KEY_FLAG>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_GENERATE_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_GENERATE_TYPE|{}OH_HUKS_TAG_KEY_GENERATE_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_GENERATE_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_GENERATE_TYPE.<get-OH_HUKS_TAG_KEY_GENERATE_TYPE>|<get-OH_HUKS_TAG_KEY_GENERATE_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_OVERRIDE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_OVERRIDE|{}OH_HUKS_TAG_KEY_OVERRIDE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_OVERRIDE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_OVERRIDE.<get-OH_HUKS_TAG_KEY_OVERRIDE>|<get-OH_HUKS_TAG_KEY_OVERRIDE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ROLE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ROLE|{}OH_HUKS_TAG_KEY_ROLE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_ROLE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_ROLE.<get-OH_HUKS_TAG_KEY_ROLE>|<get-OH_HUKS_TAG_KEY_ROLE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_SECURE_SIGN_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_SECURE_SIGN_TYPE|{}OH_HUKS_TAG_KEY_SECURE_SIGN_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_SECURE_SIGN_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_SECURE_SIGN_TYPE.<get-OH_HUKS_TAG_KEY_SECURE_SIGN_TYPE>|<get-OH_HUKS_TAG_KEY_SECURE_SIGN_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_SIZE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_SIZE|{}OH_HUKS_TAG_KEY_SIZE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_SIZE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_SIZE.<get-OH_HUKS_TAG_KEY_SIZE>|<get-OH_HUKS_TAG_KEY_SIZE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_STORAGE_FLAG // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_STORAGE_FLAG|{}OH_HUKS_TAG_KEY_STORAGE_FLAG[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_STORAGE_FLAG>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_STORAGE_FLAG.<get-OH_HUKS_TAG_KEY_STORAGE_FLAG>|<get-OH_HUKS_TAG_KEY_STORAGE_FLAG>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_TYPE|{}OH_HUKS_TAG_KEY_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_TYPE.<get-OH_HUKS_TAG_KEY_TYPE>|<get-OH_HUKS_TAG_KEY_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_WRAP_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_WRAP_TYPE|{}OH_HUKS_TAG_KEY_WRAP_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_KEY_WRAP_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_KEY_WRAP_TYPE.<get-OH_HUKS_TAG_KEY_WRAP_TYPE>|<get-OH_HUKS_TAG_KEY_WRAP_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_NONCE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_NONCE|{}OH_HUKS_TAG_NONCE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_NONCE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_NONCE.<get-OH_HUKS_TAG_NONCE>|<get-OH_HUKS_TAG_NONCE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_NO_AUTH_REQUIRED // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_NO_AUTH_REQUIRED|{}OH_HUKS_TAG_NO_AUTH_REQUIRED[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_NO_AUTH_REQUIRED>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_NO_AUTH_REQUIRED.<get-OH_HUKS_TAG_NO_AUTH_REQUIRED>|<get-OH_HUKS_TAG_NO_AUTH_REQUIRED>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_PADDING // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_PADDING|{}OH_HUKS_TAG_PADDING[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_PADDING>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_PADDING.<get-OH_HUKS_TAG_PADDING>|<get-OH_HUKS_TAG_PADDING>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_PURPOSE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_PURPOSE|{}OH_HUKS_TAG_PURPOSE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_PURPOSE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_PURPOSE.<get-OH_HUKS_TAG_PURPOSE>|<get-OH_HUKS_TAG_PURPOSE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_RSA_PSS_SALT_LEN_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_RSA_PSS_SALT_LEN_TYPE|{}OH_HUKS_TAG_RSA_PSS_SALT_LEN_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_RSA_PSS_SALT_LEN_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_RSA_PSS_SALT_LEN_TYPE.<get-OH_HUKS_TAG_RSA_PSS_SALT_LEN_TYPE>|<get-OH_HUKS_TAG_RSA_PSS_SALT_LEN_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_SALT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_SALT|{}OH_HUKS_TAG_SALT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_SALT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_SALT.<get-OH_HUKS_TAG_SALT>|<get-OH_HUKS_TAG_SALT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_SYMMETRIC_KEY_DATA // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_SYMMETRIC_KEY_DATA|{}OH_HUKS_TAG_SYMMETRIC_KEY_DATA[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_SYMMETRIC_KEY_DATA>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_SYMMETRIC_KEY_DATA.<get-OH_HUKS_TAG_SYMMETRIC_KEY_DATA>|<get-OH_HUKS_TAG_SYMMETRIC_KEY_DATA>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_BOOL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_BOOL|{}OH_HUKS_TAG_TYPE_BOOL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_TYPE_BOOL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_BOOL.<get-OH_HUKS_TAG_TYPE_BOOL>|<get-OH_HUKS_TAG_TYPE_BOOL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_BYTES // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_BYTES|{}OH_HUKS_TAG_TYPE_BYTES[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_TYPE_BYTES>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_BYTES.<get-OH_HUKS_TAG_TYPE_BYTES>|<get-OH_HUKS_TAG_TYPE_BYTES>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_INT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_INT|{}OH_HUKS_TAG_TYPE_INT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_TYPE_INT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_INT.<get-OH_HUKS_TAG_TYPE_INT>|<get-OH_HUKS_TAG_TYPE_INT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_INVALID // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_INVALID|{}OH_HUKS_TAG_TYPE_INVALID[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_TYPE_INVALID>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_INVALID.<get-OH_HUKS_TAG_TYPE_INVALID>|<get-OH_HUKS_TAG_TYPE_INVALID>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_UINT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_UINT|{}OH_HUKS_TAG_TYPE_UINT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_TYPE_UINT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_UINT.<get-OH_HUKS_TAG_TYPE_UINT>|<get-OH_HUKS_TAG_TYPE_UINT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_ULONG // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_ULONG|{}OH_HUKS_TAG_TYPE_ULONG[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_TYPE_ULONG>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_TYPE_ULONG.<get-OH_HUKS_TAG_TYPE_ULONG>|<get-OH_HUKS_TAG_TYPE_ULONG>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_UNWRAP_ALGORITHM_SUITE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_UNWRAP_ALGORITHM_SUITE|{}OH_HUKS_TAG_UNWRAP_ALGORITHM_SUITE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_UNWRAP_ALGORITHM_SUITE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_UNWRAP_ALGORITHM_SUITE.<get-OH_HUKS_TAG_UNWRAP_ALGORITHM_SUITE>|<get-OH_HUKS_TAG_UNWRAP_ALGORITHM_SUITE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_AUTH_MODE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_AUTH_MODE|{}OH_HUKS_TAG_USER_AUTH_MODE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_USER_AUTH_MODE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_AUTH_MODE.<get-OH_HUKS_TAG_USER_AUTH_MODE>|<get-OH_HUKS_TAG_USER_AUTH_MODE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_AUTH_TYPE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_AUTH_TYPE|{}OH_HUKS_TAG_USER_AUTH_TYPE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_USER_AUTH_TYPE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_AUTH_TYPE.<get-OH_HUKS_TAG_USER_AUTH_TYPE>|<get-OH_HUKS_TAG_USER_AUTH_TYPE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_ID // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_ID|{}OH_HUKS_TAG_USER_ID[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_TAG_USER_ID>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_TAG_USER_ID.<get-OH_HUKS_TAG_USER_ID>|<get-OH_HUKS_TAG_USER_ID>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING|{}OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING.<get-OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING>|<get-OH_HUKS_UNWRAP_SUITE_ECDH_AES_256_GCM_NOPADDING>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING|{}OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING.<get-OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING>|<get-OH_HUKS_UNWRAP_SUITE_SM2_SM4_ECB_NOPADDING>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING|{}OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING.<get-OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING>|<get-OH_HUKS_UNWRAP_SUITE_X25519_AES_256_GCM_NOPADDING>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_MODE_COAUTH // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_MODE_COAUTH|{}OH_HUKS_USER_AUTH_MODE_COAUTH[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_USER_AUTH_MODE_COAUTH>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_MODE_COAUTH.<get-OH_HUKS_USER_AUTH_MODE_COAUTH>|<get-OH_HUKS_USER_AUTH_MODE_COAUTH>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_MODE_LOCAL // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_MODE_LOCAL|{}OH_HUKS_USER_AUTH_MODE_LOCAL[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_USER_AUTH_MODE_LOCAL>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_MODE_LOCAL.<get-OH_HUKS_USER_AUTH_MODE_LOCAL>|<get-OH_HUKS_USER_AUTH_MODE_LOCAL>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_FACE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_FACE|{}OH_HUKS_USER_AUTH_TYPE_FACE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_USER_AUTH_TYPE_FACE>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_FACE.<get-OH_HUKS_USER_AUTH_TYPE_FACE>|<get-OH_HUKS_USER_AUTH_TYPE_FACE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_FINGERPRINT // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_FINGERPRINT|{}OH_HUKS_USER_AUTH_TYPE_FINGERPRINT[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_USER_AUTH_TYPE_FINGERPRINT>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_FINGERPRINT.<get-OH_HUKS_USER_AUTH_TYPE_FINGERPRINT>|<get-OH_HUKS_USER_AUTH_TYPE_FINGERPRINT>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_PIN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_PIN|{}OH_HUKS_USER_AUTH_TYPE_PIN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_USER_AUTH_TYPE_PIN>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_PIN.<get-OH_HUKS_USER_AUTH_TYPE_PIN>|<get-OH_HUKS_USER_AUTH_TYPE_PIN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_TUI_PIN // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_TUI_PIN|{}OH_HUKS_USER_AUTH_TYPE_TUI_PIN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_USER_AUTH_TYPE_TUI_PIN>(): kotlin/UInt // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_USER_AUTH_TYPE_TUI_PIN.<get-OH_HUKS_USER_AUTH_TYPE_TUI_PIN>|<get-OH_HUKS_USER_AUTH_TYPE_TUI_PIN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_WRAPPED_FORMAT_MAX_SIZE // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_WRAPPED_FORMAT_MAX_SIZE|{}OH_HUKS_WRAPPED_FORMAT_MAX_SIZE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-OH_HUKS_WRAPPED_FORMAT_MAX_SIZE>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/OH_HUKS_WRAPPED_FORMAT_MAX_SIZE.<get-OH_HUKS_WRAPPED_FORMAT_MAX_SIZE>|<get-OH_HUKS_WRAPPED_FORMAT_MAX_SIZE>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/SECURE_SIGN_VERSION // platform.UniversalKeystoreKit.HuksTypeApi/SECURE_SIGN_VERSION|{}SECURE_SIGN_VERSION[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-SECURE_SIGN_VERSION>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/SECURE_SIGN_VERSION.<get-SECURE_SIGN_VERSION>|<get-SECURE_SIGN_VERSION>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/SHA256_SIGN_LEN // platform.UniversalKeystoreKit.HuksTypeApi/SHA256_SIGN_LEN|{}SHA256_SIGN_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-SHA256_SIGN_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/SHA256_SIGN_LEN.<get-SHA256_SIGN_LEN>|<get-SHA256_SIGN_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/TOKEN_CHALLENGE_LEN // platform.UniversalKeystoreKit.HuksTypeApi/TOKEN_CHALLENGE_LEN|{}TOKEN_CHALLENGE_LEN[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-TOKEN_CHALLENGE_LEN>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/TOKEN_CHALLENGE_LEN.<get-TOKEN_CHALLENGE_LEN>|<get-TOKEN_CHALLENGE_LEN>(){}[100]
+final const val platform.UniversalKeystoreKit.HuksTypeApi/TOKEN_SIZE // platform.UniversalKeystoreKit.HuksTypeApi/TOKEN_SIZE|{}TOKEN_SIZE[100]
+    final fun platform.UniversalKeystoreKit.HuksTypeApi/<get-TOKEN_SIZE>(): kotlin/Int // platform.UniversalKeystoreKit.HuksTypeApi/TOKEN_SIZE.<get-TOKEN_SIZE>|<get-TOKEN_SIZE>(){}[100]

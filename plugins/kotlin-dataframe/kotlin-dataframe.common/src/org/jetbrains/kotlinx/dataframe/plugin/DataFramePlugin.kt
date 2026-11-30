@@ -7,8 +7,4 @@ package org.jetbrains.kotlinx.dataframe.plugin
 
 import org.jetbrains.kotlin.GeneratedDeclarationKey
 
-sealed interface DataFramePlugin {
-    companion object : DataFramePlugin, GeneratedDeclarationKey()
-}
-
-data object DataFrameScope : DataFramePlugin, GeneratedDeclarationKey()
+data object DataFramePlugin : GeneratedDeclarationKey()

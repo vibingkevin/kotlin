@@ -20,15 +20,11 @@ import org.jetbrains.kotlin.TestWithWorkingDir
 import org.jetbrains.kotlin.cli.common.ExitCode
 import org.jetbrains.kotlin.cli.common.arguments.CommonCompilerArguments
 import org.jetbrains.kotlin.cli.common.arguments.parseCommandLineArguments
-import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime
 import org.jetbrains.kotlin.incremental.testingUtils.*
 import org.jetbrains.kotlin.incremental.utils.TestCompilationResult
 import org.jetbrains.kotlin.test.InTextDirectivesUtils
 import org.jetbrains.kotlin.test.testFramework.KtUsefulTestCase
-import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.Assertions
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.fail
+import org.junit.Assert
 import java.io.File
 
 abstract class AbstractIncrementalCompilerRunnerTestBase<Args : CommonCompilerArguments> : TestWithWorkingDir() {
@@ -37,13 +33,11 @@ abstract class AbstractIncrementalCompilerRunnerTestBase<Args : CommonCompilerAr
 
     protected open val moduleNames: Collection<String>? get() = null
 
-    @BeforeEach
     override fun setUp() {
         lookupsDuringTest = hashSetOf()
         super.setUp()
     }
 
-    @AfterEach
     override fun tearDown() {
         try {
             super.tearDown()
@@ -65,8 +59,8 @@ abstract class AbstractIncrementalCompilerRunnerTestBase<Args : CommonCompilerAr
 
     open fun failFile(testDir: File): File = testDir.resolve(FAIL_FILE_NAME)
 
-    fun runTest(path: String) {
-        val testDir = ForTestCompileRuntime.transformTestDataPath(path)
+    fun doTest(path: String) {
+        val testDir = File(path)
         val failFile = failFile(testDir)
         var testPassed = false
         try {
@@ -172,7 +166,7 @@ abstract class AbstractIncrementalCompilerRunnerTestBase<Args : CommonCompilerAr
         if (expectedSBWithoutErrors.toString() != actualSBWithoutErrors.toString()) {
             if (BuildLogFinder.isJpsLogFile(buildLogFile)) {
                 // JPS logs should be updated carefully, because standalone logs are a bit different (no removed classes, iterations, etc)
-                Assertions.assertEquals(expectedSB.toString(), actualSB.toString())
+                Assert.assertEquals(expectedSB.toString(), actualSB.toString())
             } else {
                 KtUsefulTestCase.assertSameLinesWithFile(buildLogFile.absolutePath, actualSB.toString(), false)
             }
@@ -203,9 +197,9 @@ abstract class AbstractIncrementalCompilerRunnerTestBase<Args : CommonCompilerAr
 
         val rebuildExpectedToSucceed = buildLogSteps.last().compileSucceeded
         val rebuildSucceeded = rebuildResult.exitCode == ExitCode.OK
-        Assertions.assertEquals(rebuildExpectedToSucceed, rebuildSucceeded, "Rebuild exit code differs from incremental exit code")
+        Assert.assertEquals("Rebuild exit code differs from incremental exit code", rebuildExpectedToSucceed, rebuildSucceeded)
 
-        Assertions.assertEquals(rebuildResult.exitCode, finalExitCode, "Compilation result differs")
+        Assert.assertEquals("Compilation result differs", rebuildResult.exitCode, finalExitCode)
         if (finalExitCode != ExitCode.OK) {
             return
         }
@@ -214,7 +208,7 @@ abstract class AbstractIncrementalCompilerRunnerTestBase<Args : CommonCompilerAr
         }
 
         // compare caches
-        Assertions.assertEquals(rebuildResult.mappingsDump, finalMappingDump)
+        assertEquals(rebuildResult.mappingsDump, finalMappingDump)
     }
 
     protected open val buildLogFinder: BuildLogFinder

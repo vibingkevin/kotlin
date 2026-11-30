@@ -12,8 +12,7 @@ import org.jetbrains.kotlin.backend.common.lower.at
 import org.jetbrains.kotlin.backend.common.lower.createIrBuilder
 import org.jetbrains.kotlin.backend.common.pop
 import org.jetbrains.kotlin.backend.common.push
-import org.jetbrains.kotlin.backend.konan.NativeBackendContext
-import org.jetbrains.kotlin.backend.konan.NativeGenerationState
+import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.backend.konan.getInlinedClassNative
 import org.jetbrains.kotlin.backend.konan.logMultiple
 import org.jetbrains.kotlin.backend.konan.util.CustomBitSet
@@ -40,7 +39,7 @@ import java.util.*
 
 internal val STATEMENT_ORIGIN_NO_CAST_NEEDED = IrStatementOriginImpl("NO_CAST_NEEDED")
 
-private fun IrSimpleFunction.isTrivialValGetter(context: NativeBackendContext) =
+private fun IrSimpleFunction.isTrivialValGetter(context: Context) =
         if (correspondingPropertySymbol?.owner?.isVar != false)
             false
         else
@@ -109,7 +108,7 @@ private sealed class Predicate {
     open fun size(): Int = 0
 
     data object False : Predicate()
-    data object True : Predicate()
+    data object Empty : Predicate()
 }
 
 private class Conjunction(val terms: List<Disjunction>) : Predicate() {
@@ -150,7 +149,7 @@ private object Predicates {
             isSuperClassCast -> {
                 if (variableIsNullable && !typeIsNullable) // (variable: A?) is A = variable != null
                     disjunctionOf(buildSimpleTerm(variable, null) setTo false)
-                else Predicate.True
+                else Predicate.Empty
             }
             else -> {
                 if (variableIsNullable && typeIsNullable) // (variable: A?) is B? = variable == null || variable is B
@@ -184,7 +183,7 @@ private object Predicates {
     fun optimizeAwayComplexTerms(predicate: Predicate, complexTermsMask: CustomBitSet): Predicate {
         val conjunction = predicate as? Conjunction ?: return predicate
         val terms = conjunction.terms.filterNot { disjunction -> disjunction.terms.intersects(complexTermsMask) }
-        return if (terms.isEmpty()) Predicate.True else Conjunction(terms)
+        return if (terms.isEmpty()) Predicate.Empty else Conjunction(terms)
     }
 
     // 010101...010101 in binary.
@@ -220,8 +219,8 @@ private object Predicates {
     fun or(leftPredicate: Predicate, rightPredicate: Predicate): Predicate = when {
         leftPredicate == Predicate.False -> rightPredicate
         rightPredicate == Predicate.False -> leftPredicate
-        leftPredicate == Predicate.True -> Predicate.True
-        rightPredicate == Predicate.True -> Predicate.True
+        leftPredicate == Predicate.Empty -> rightPredicate
+        rightPredicate == Predicate.Empty -> leftPredicate
         else -> {
             // (a1 & a2 &.. ak) | (b1 & b2 &.. bl) = &[i=1..k, j=1..l] (ai | bj)
             val leftTerms = (leftPredicate as Conjunction).terms
@@ -262,7 +261,7 @@ private object Predicates {
             }
 
             when {
-                removedCount == resultDisjunctions.size -> Predicate.True
+                removedCount == resultDisjunctions.size -> Predicate.Empty
                 else -> {
                     if (removedCount > 0)
                         resultDisjunctions.removeAll(removedMarkerSingletonList)
@@ -276,9 +275,9 @@ private object Predicates {
     fun and(leftPredicate: Predicate, rightPredicate: Predicate): Predicate {
         if (leftPredicate == Predicate.False || rightPredicate == Predicate.False)
             return Predicate.False
-        if (leftPredicate == Predicate.True)
+        if (leftPredicate == Predicate.Empty)
             return rightPredicate
-        if (rightPredicate == Predicate.True)
+        if (rightPredicate == Predicate.Empty)
             return leftPredicate
 
         // (a | b) & (!a) = b & !a
@@ -292,7 +291,7 @@ private object Predicates {
             if (term.size == 1)
                 allSingleTerms.or(term.terms)
         }
-        if (someTermBothTrueAndFalse(allSingleTerms)) // A contradicting pair of terms.
+        if (someTermBothTrueAndFalse(allSingleTerms))
             return Predicate.False
         val allSingleTermsInverted = invertTerms(allSingleTerms)
 
@@ -338,8 +337,8 @@ private object Predicates {
     }
 
     fun invert(predicate: Predicate): Predicate = when (predicate) {
-        Predicate.False -> Predicate.True
-        Predicate.True -> Predicate.False
+        Predicate.False -> Predicate.Empty
+        Predicate.Empty -> Predicate.False
         is Conjunction -> when {
             predicate.terms.size == 1 -> {
                 val terms = mutableListOf<Disjunction>()
@@ -361,7 +360,7 @@ private object Predicates {
 private const val MAX_LOOPS_DEPTH = 5
 private const val MAX_LOOP_ITERATIONS = 10
 
-internal class CastsOptimization(val context: NativeGenerationState) : BodyLoweringPass {
+internal class CastsOptimization(val context: Context) : BodyLoweringPass {
     private val not = context.irBuiltIns.booleanNotSymbol
     private val eqeq = context.irBuiltIns.eqeqSymbol
     private val eqeqeq = context.irBuiltIns.eqeqeqSymbol
@@ -399,7 +398,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
     override fun lower(irBody: IrBody, container: IrDeclaration) {
         val typeCheckResults = mutableMapOf<IrTypeOperatorCall, TypeCheckResult>()
         try {
-            irBody.accept(TypeCheckResolver(typeCheckResults), Predicate.True)
+            irBody.accept(TypeCheckResolver(typeCheckResults), Predicate.Empty)
         } catch (t: DivergingAnalysisError) {
             context.log { "ERROR: the analysis has diverged for ${container.render()}: ${t.message}\n" }
             return
@@ -469,13 +468,13 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
             var phiNodeAlias: IrValueDeclaration? = null,
             // True if a value not coming from a variable (e.g. a constant) has flowed into the phi node.
             var phiNodeHasNonVariableValue: Boolean = false,
-            var predicate: Predicate = Predicate.False,
+            var predicate: Predicate = Predicate.Empty,
             val variableAliases: MutableMap<IrVariable, IrValueDeclaration> = mutableMapOf(),
     )
 
     private data class VisitorResult(
             // The predicate after evaluating the current expression.
-            var predicate: Predicate = Predicate.True,
+            var predicate: Predicate = Predicate.Empty,
             // If the result of the current expression comes from a variable
             // (basically, IrGetValue possibly wrapped with casts/blocks etc.)
             var variable: IrValueDeclaration? = null,
@@ -486,7 +485,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
         }
 
         companion object {
-            val Unreachable = VisitorResult(Predicate.False)
+            val Nothing = VisitorResult(Predicate.False, null)
         }
     }
 
@@ -708,7 +707,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
 
         fun getFullPredicate(currentPredicate: Predicate, level: Int) =
                 usingUpperLevelPredicate(currentPredicate) {
-                    val initialPredicate: Predicate = Predicate.True
+                    val initialPredicate: Predicate = Predicate.Empty
                     upperLevelPredicates.drop(level).fold(initialPredicate) { acc, predicate ->
                         Predicates.and(acc, predicate)
                     }
@@ -735,7 +734,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                                 // Happens when a bool? variable aliases to a bool variable.
                                 NullablePredicate(
                                         ifNull = Predicate.False, // Never happens.
-                                        ifNotNull = Predicate.True
+                                        ifNotNull = Predicate.Empty
                                 )
                             }
                         }
@@ -755,11 +754,11 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
 
         private fun buildNullablePredicate(expression: IrExpression, result: VisitorResult): NullablePredicate? {
             if (!expression.type.isNullable()) {
-                result.copyFrom(expression.accept(this, Predicate.True))
-                return NullablePredicate(ifNull = Predicate.False, ifNotNull = Predicate.True)
+                result.copyFrom(expression.accept(this, Predicate.Empty))
+                return NullablePredicate(ifNull = Predicate.False, ifNotNull = Predicate.Empty)
             }
             if (expression is IrTypeOperatorCall && expression.operator == IrTypeOperator.SAFE_CAST) {
-                val (predicate, variable) = expression.argument.accept(this, Predicate.True)
+                val (predicate, variable) = expression.argument.accept(this, Predicate.Empty)
                 result.predicate = predicate
                 return if (variable == null) {
                     // Mark as unknown as an earlier loop iteration might have resolved to a variable
@@ -801,7 +800,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                     )
                 }
             }
-            result.copyFrom(expression.accept(this, Predicate.True))
+            result.copyFrom(expression.accept(this, Predicate.Empty))
             return result.variable?.let { buildNullablePredicate(it) }
         }
 
@@ -812,14 +811,14 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
             expression.matchEquality()?.let { return buildEqEq(expression, it) }
 
             if ((expression as? IrConst)?.value == true) {
-                return BooleanPredicate(ifTrue = Predicate.True, ifFalse = Predicate.False)
+                return BooleanPredicate(ifTrue = Predicate.Empty, ifFalse = Predicate.False)
             }
             if ((expression as? IrConst)?.value == false) {
-                return BooleanPredicate(ifTrue = Predicate.False, ifFalse = Predicate.True)
+                return BooleanPredicate(ifTrue = Predicate.False, ifFalse = Predicate.Empty)
             }
 
             if (expression is IrTypeOperatorCall && expression.isTypeCheck()) {
-                val (predicate, variable) = expression.argument.accept(this, Predicate.True)
+                val (predicate, variable) = expression.argument.accept(this, Predicate.Empty)
                 return if (variable == null) {
                     // Mark as unknown as an earlier loop iteration might have resolved to a variable
                     // and could have had the type check computed (see KT-86948).
@@ -840,7 +839,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                 }
             }
 
-            val (predicate, variable) = expression.accept(this, Predicate.True)
+            val (predicate, variable) = expression.accept(this, Predicate.Empty)
             return if (variable == null) {
                 val term = buildComplexTerm(expression)
                 BooleanPredicate(
@@ -890,9 +889,9 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
             val rightIsNullConst = right.isNullConst()
             return if ((leftIsNullConst || !left.type.isNullable()) && right.type.isNullable()) {
                 val leftPredicate = if (leftIsNullConst)
-                    Predicate.True
+                    Predicate.Empty
                 else
-                    left.accept(this, Predicate.True).predicate
+                    left.accept(this, Predicate.Empty).predicate
                 val rightResult = VisitorResult()
                 val nullablePredicate = usingUpperLevelPredicate(leftPredicate) { buildNullablePredicate(right, rightResult) }
                 val result = Predicates.and(leftPredicate, rightResult.predicate)
@@ -949,7 +948,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                             leftCommonPredicate,
                             Predicates.or(nullablePredicate.ifNull, nullablePredicate.ifNotNull)
                     )
-                    val rightPredicate = usingUpperLevelPredicate(leftPredicate) { right.accept(this, Predicate.True).predicate }
+                    val rightPredicate = usingUpperLevelPredicate(leftPredicate) { right.accept(this, Predicate.Empty).predicate }
                     val fullLeftIsNullPredicate = Predicates.and(leftIsNullPredicate, rightPredicate)
                     val fullLeftIsNotNullPredicate = Predicates.and(leftIsNotNullPredicate, rightPredicate)
                     val term = buildComplexTerm(expression)
@@ -968,7 +967,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                     )
                 }
             } else {
-                val result = expression.accept(this, Predicate.True).predicate
+                val result = expression.accept(this, Predicate.Empty).predicate
                 val term = buildComplexTerm(expression)
                 return BooleanPredicate(
                         ifTrue = Predicates.and(result, Predicates.disjunctionOf(term setTo true)),
@@ -994,8 +993,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
             var predicate = data
             for (child in children)
                 predicate = child.accept(this, predicate).predicate
-
-            return VisitorResult(predicate)
+            return VisitorResult(predicate, null)
         }
 
         override fun visitBlock(expression: IrBlock, data: Predicate): VisitorResult {
@@ -1031,7 +1029,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
             }
 
             return if (expression.type == nothingType)
-                VisitorResult.Unreachable
+                VisitorResult.Nothing
             else result
         }
 
@@ -1047,14 +1045,12 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                     +"    result = ${cfmpInfo.predicate.format(leafTerms)}"
                 }
             }
-
-            return VisitorResult.Unreachable
+            return VisitorResult.Nothing
         }
 
         override fun visitThrow(expression: IrThrow, data: Predicate): VisitorResult {
             expression.value.accept(this, data)
-
-            return VisitorResult.Unreachable
+            return VisitorResult.Nothing
         }
 
         override fun visitTry(aTry: IrTry, data: Predicate) = usingUpperLevelPredicate(data) {
@@ -1076,13 +1072,13 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                 }
             }
 
-            aTry.tryResult.accept(this, Predicate.True)
+            aTry.tryResult.accept(this, Predicate.Empty)
             // Conservatively assume that the try block might throw an exception right away.
             // This means no variable change inside the try clause is visible for any of the catch clauses.
             forgetChangedVariables(aTry)
 
             for (aCatch in aTry.catches) {
-                aCatch.accept(this, Predicate.True)
+                aCatch.accept(this, Predicate.Empty)
                 // Same goes for all the catch clauses (we don't know which one is going to be executed).
                 forgetChangedVariables(aCatch)
             }
@@ -1093,13 +1089,13 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
         override fun visitBreak(jump: IrBreak, data: Predicate): VisitorResult {
             breaksCFMPInfos[jump.loop]!!.merge(VisitorResult(data))
 
-            return VisitorResult.Unreachable
+            return VisitorResult.Nothing
         }
 
         override fun visitContinue(jump: IrContinue, data: Predicate): VisitorResult {
             continuesCFMPInfos[jump.loop]!!.merge(VisitorResult(data))
 
-            return VisitorResult.Unreachable
+            return VisitorResult.Nothing
         }
 
         var loopsDepth = 0
@@ -1109,7 +1105,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                 throw DivergingAnalysisError("The analysis doesn't support nested loops deeper than $MAX_LOOPS_DEPTH")
             }
 
-            var predicateAtLoopStart: Predicate = Predicate.True
+            var predicateAtLoopStart: Predicate = Predicate.Empty
             var variableAliasesAtLoopStart = variableAliases.toMutableMap()
 
             context.logMultiple {
@@ -1173,7 +1169,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                         return Predicates.and(
                                 Predicates.or(Predicates.invert(predicateAtLoopStart), prevPredicateAtLoopStart),
                                 Predicates.or(predicateAtLoopStart, Predicates.invert(predicateAtLoopStart)),
-                        ) == Predicate.True
+                        ) == Predicate.Empty
                     }
 
                     context.logMultiple {
@@ -1282,26 +1278,25 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                     return if (expression.isCast())
                         VisitorResult(
                                 Predicates.and(argumentPredicate, buildIsSubtypeOfPredicate(argumentVariable, expression.typeOperand)),
-                                variable = argumentVariable.takeIf { // Only if no box/unbox operation is needed.
+                                argumentVariable.takeIf { // Only if no box/unbox operation is needed.
                                     it.type.getInlinedClassNative() == expression.typeOperand.getInlinedClassNative()
                                 }
                         )
-                    else VisitorResult(argumentPredicate)
+                    else VisitorResult(argumentPredicate, null)
                 }
             }
-
-            return VisitorResult(argumentPredicate)
+            return VisitorResult(argumentPredicate, null)
         }
 
         override fun visitWhen(expression: IrWhen, data: Predicate): VisitorResult = usingUpperLevelPredicate(data) {
             val result = mergeControlFlow(expression) { cfmpInfo ->
-                var predicate: Predicate = Predicate.True
+                var predicate: Predicate = Predicate.Empty
                 for (branch in expression.branches) {
                     usingUpperLevelPredicate(predicate) {
                         val conditionBooleanPredicate = buildBooleanPredicate(branch.condition)
                         context.logMultiple {
                             +"WHEN: ${branch.condition.dump()}"
-                            +"    upperLevelPredicate = ${getFullPredicate(Predicate.True, 0).format(leafTerms)}"
+                            +"    upperLevelPredicate = ${getFullPredicate(Predicate.Empty, 0).format(leafTerms)}"
                             +"    condition = ${conditionBooleanPredicate.ifTrue.format(leafTerms)}"
                             +"    ~condition = ${conditionBooleanPredicate.ifFalse.format(leafTerms)}"
                             +"    result = ${cfmpInfo.predicate.format(leafTerms)}"
@@ -1393,12 +1388,12 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
         override fun visitVariable(declaration: IrVariable, data: Predicate): VisitorResult {
             val initializer = declaration.initializer
             val resultPredicate = if (initializer == null) data else setVariable(declaration, initializer, data)
-            return VisitorResult(resultPredicate)
+            return VisitorResult(resultPredicate, null)
         }
 
         override fun visitSetValue(expression: IrSetValue, data: Predicate): VisitorResult {
             val variable = expression.symbol.owner as? IrVariable ?: error("Unexpected set to ${expression.symbol.owner.render()}")
-            return VisitorResult(setVariable(variable, expression.value, data))
+            return VisitorResult(setVariable(variable, expression.value, data), null)
         }
 
         override fun visitGetValue(expression: IrGetValue, data: Predicate): VisitorResult {
@@ -1419,7 +1414,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
             val callee = expression.symbol.owner
             val correspondingProperty = callee.correspondingPropertySymbol?.owner
             val backingField = correspondingProperty?.backingField
-            return if (backingField != null && callee.isTrivialValGetter(context.context)) {
+            return if (backingField != null && callee.isTrivialValGetter(context)) {
                 val receiverResult = expression.dispatchReceiver?.accept(this, data)
                 val phantomVariable = if (receiverResult == null) {
                     topLevelPropertyPhantomVariables.getOrPut(correspondingProperty) {
@@ -1436,7 +1431,7 @@ internal class CastsOptimization(val context: NativeGenerationState) : BodyLower
                 VisitorResult(receiverResult?.predicate ?: data, phantomVariable)
             } else {
                 if (expression.type == nothingType)
-                    VisitorResult.Unreachable
+                    VisitorResult.Nothing
                 else super.visitCall(expression, data)
             }
         }

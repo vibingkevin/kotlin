@@ -14,8 +14,6 @@ import org.jetbrains.kotlin.fir.declarations.utils.isEnumClass
 import org.jetbrains.kotlin.fir.declarations.utils.isInner
 import org.jetbrains.kotlin.fir.declarations.utils.isLocal
 import org.jetbrains.kotlin.fir.diagnostics.*
-import org.jetbrains.kotlin.fir.expressions.FirExpression
-import org.jetbrains.kotlin.fir.expressions.FirPropertyAccessExpression
 import org.jetbrains.kotlin.fir.expressions.FirResolvedQualifier
 import org.jetbrains.kotlin.fir.expressions.firstQualifierPart
 import org.jetbrains.kotlin.fir.resolve.*
@@ -30,15 +28,10 @@ import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.types.builder.buildUserTypeRef
-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl
-import org.jetbrains.kotlin.fir.types.impl.FirQualifierPartImpl
-import org.jetbrains.kotlin.fir.types.impl.FirTypeArgumentListImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.resolve.calls.tower.CandidateApplicability
-import kotlin.contracts.ExperimentalContracts
-import kotlin.contracts.contract
 
 @ThreadSafeMutableState
 class FirTypeResolverImpl(private val session: FirSession) : FirTypeResolver() {
@@ -183,49 +176,6 @@ class FirTypeResolverImpl(private val session: FirSession) : FirTypeResolver() {
         return enumEntryMatchingLastQualifier?.symbol
     }
 
-    @OptIn(ExperimentalContracts::class)
-    private fun mapResultToDiagnosticOrNull(
-        result: TypeResolutionResult?,
-        symbol: FirBasedSymbol<*>?,
-        typeRef: FirUserTypeRef,
-        isOperandOfIsOperator: Boolean,
-    ): ConeDiagnostic? {
-        contract {
-            returns(null) implies (symbol is FirClassifierSymbol<*>)
-        }
-        if (symbol == null || symbol !is FirClassifierSymbol<*>) {
-            return when {
-                symbol?.fir is FirEnumEntry -> {
-                    if (isOperandOfIsOperator) {
-                        ConeSimpleDiagnostic("'is' operator can not be applied to an enum entry.", DiagnosticKind.IsEnumEntry)
-                    } else {
-                        ConeSimpleDiagnostic("An enum entry should not be used as a type.", DiagnosticKind.EnumEntryAsType)
-                    }
-                }
-                result is TypeResolutionResult.Ambiguity -> {
-                    ConeAmbiguityError(
-                        typeRef.qualifier.last().name,
-                        result.typeCandidates.first().applicability,
-                        result.typeCandidates.associateWith { it.diagnostic }
-                    )
-                }
-                else -> {
-                    ConeUnresolvedTypeQualifierError(typeRef.qualifier)
-                }
-            }
-        }
-
-        if (symbol is FirTypeParameterSymbol) {
-            for (part in typeRef.qualifier) {
-                if (part.typeArgumentList.typeArguments.isNotEmpty()) {
-                    return ConeUnexpectedTypeArgumentsError("Type arguments not allowed for type parameters", part.typeArgumentList.source)
-                }
-            }
-        }
-
-        return null
-    }
-
     /**
      * @return ConeErrorType only for completely unresolved symbols or ambiguity or type argument mapping problems
      * @return regular ConeLookupTagBasedType if resolution is successful or a single erroneous candidate was found
@@ -266,14 +216,43 @@ class FirTypeResolverImpl(private val session: FirSession) : FirTypeResolver() {
 
         val resultingArguments = allTypeArguments.toTypedArray()
 
-        val diagnostic = mapResultToDiagnosticOrNull(result, symbol, typeRef, isOperandOfIsOperator)
-        if (diagnostic != null) {
+        if (symbol == null || symbol !is FirClassifierSymbol<*>) {
+            val diagnostic = when {
+                symbol?.fir is FirEnumEntry -> {
+                    if (isOperandOfIsOperator) {
+                        ConeSimpleDiagnostic("'is' operator can not be applied to an enum entry.", DiagnosticKind.IsEnumEntry)
+                    } else {
+                        ConeSimpleDiagnostic("An enum entry should not be used as a type.", DiagnosticKind.EnumEntryAsType)
+                    }
+                }
+                result is TypeResolutionResult.Ambiguity -> {
+                    ConeAmbiguityError(
+                        typeRef.qualifier.last().name,
+                        result.typeCandidates.first().applicability,
+                        result.typeCandidates.associateWith { it.diagnostic }
+                    )
+                }
+                else -> {
+                    ConeUnresolvedTypeQualifierError(typeRef.qualifier)
+                }
+            }
             return ConeErrorType(
                 diagnostic,
                 typeArguments = resultingArguments,
                 attributes = typeRef.annotations.computeTypeAttributes(session, shouldExpandTypeAliases = true),
                 nullable = typeRef.isMarkedNullable,
             )
+        }
+
+        if (symbol is FirTypeParameterSymbol) {
+            for (part in typeRef.qualifier) {
+                if (part.typeArgumentList.typeArguments.isNotEmpty()) {
+                    return ConeErrorType(
+                        ConeUnexpectedTypeArgumentsError("Type arguments not allowed for type parameters", part.typeArgumentList.source),
+                        typeArguments = resultingArguments
+                    )
+                }
+            }
         }
 
         return symbol.constructType(
@@ -542,42 +521,6 @@ class FirTypeResolverImpl(private val session: FirSession) : FirTypeResolver() {
             hasNullableMark = qualifier.isNullableLhsForCallableReference,
             hasExplicitTypeArguments = qualifier.typeArguments.isNotEmpty(),
         )
-    }
-
-    override fun resolveEqualityBoundTypeOrNull(
-        getClassLhs: FirExpression,
-        configuration: TypeResolutionConfiguration,
-    ): ConeKotlinType? {
-        var currentPropertyAccess: FirPropertyAccessExpression? = getClassLhs as? FirPropertyAccessExpression ?: return null
-        val segmentNames = buildList {
-            while (currentPropertyAccess != null) {
-                add(currentPropertyAccess.calleeReference.name to currentPropertyAccess.source)
-                val receiver = currentPropertyAccess.explicitReceiver
-                if (receiver !is FirPropertyAccessExpression?) return null
-                currentPropertyAccess = receiver
-            }
-        }.reversed()
-        val fakeTypeRef = buildUserTypeRef {
-            isMarkedNullable = false
-            source = getClassLhs.source!!
-            qualifier.addAll(segmentNames.map { [name, source] -> FirQualifierPartImpl(source, name, FirTypeArgumentListImpl(null)) })
-        }
-        val resolutionResult = resolveUserTypeToSymbol(fakeTypeRef, configuration, SupertypeSupplier.Default, resolveDeprecations = true)
-        val symbol = resolutionResult.resolvedCandidateOrNull()?.symbol
-        val diagnostic = mapResultToDiagnosticOrNull(resolutionResult, symbol, fakeTypeRef, isOperandOfIsOperator = false)
-        if (diagnostic != null) {
-            return ConeErrorType(diagnostic)
-        }
-
-        val unexpandedType = when (symbol) {
-            is FirClassLikeSymbol<*> -> symbol.constructStarProjectedType()
-            is FirTypeParameterSymbol -> symbol.constructType()
-        }
-
-        return when {
-            aliasedTypeExpansionGloballyDisabled -> unexpandedType
-            else -> unexpandedType.fullyExpandedType(session)
-        }
     }
 
     override fun resolveType(

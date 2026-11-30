@@ -36,7 +36,6 @@ internal fun generateKotlinMultiplatformSourceSetConventionsKt(withPrinterToFile
         .replaceRegion("Native Source Set Accessors", nativeDeclarations)
         .replaceRegion("Non-Native Source Set Accessors", nonNativeDeclarations)
         .replaceRegion("Common Source Set Accessors", commonDeclarations)
-        .trimEnd()
 
     withPrinterToFile(sourceFile) {
         println(newSource)
@@ -65,7 +64,6 @@ internal fun generateKotlinMultiplatformSourceSetConventionsImplKt(withPrinterTo
         .replaceRegion("Native Source Set Accessors", nativeDeclarations)
         .replaceRegion("Non-Native Source Set Accessors", nonNativeDeclarations)
         .replaceRegion("Common Source Set Accessors", commonDeclarations)
-        .trimEnd()
 
     withPrinterToFile(sourceFile) {
         println(newSource)
@@ -94,6 +92,7 @@ private val commonSourceSetConventions = listOf(
     CommonSourceSetConvention("watchos", "all declared watchOS targets", "watchosX64", "watchosArm64"),
     CommonSourceSetConvention("macos", "all declared macOS targets", "macosX64", "macosArm64"),
     CommonSourceSetConvention("linux", "all declared Linux targets", "linuxX64", "linuxArm64"),
+    CommonSourceSetConvention("ohos", "all declared Ohos targets", "ohosArm64", "ohosArm64"),
     CommonSourceSetConvention("mingw", "all declared Mingw targets", "mingwX64", "mingwX86"),
     CommonSourceSetConvention("androidNative", "all declared Android Native targets", "androidNativeX64", "androidNativeArm64"),
     CommonSourceSetConvention("web", "all declared JS and WasmJS targets", "js", "wasmJs"),

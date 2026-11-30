@@ -1,4 +1,3 @@
-import org.gradle.kotlin.dsl.embeddedKotlinVersion
 import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
@@ -7,11 +6,19 @@ plugins {
     id("org.jetbrains.kotlin.jvm")
 }
 
+repositories {
+    maven("https://redirector.kotlinlang.org/maven/kotlin-dependencies")
+    mavenCentral { setUrl("https://cache-redirector.jetbrains.com/maven-central") }
+    gradlePluginPortal()
+
+    extra["bootstrapKotlinRepo"]?.let {
+        maven(url = it)
+    }
+}
+
 kotlin {
     @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
-    compilerVersion = embeddedKotlinVersion
-    coreLibrariesVersion = embeddedKotlinVersion
-
+    compilerVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation
     jvmToolchain(17)
 
     compilerOptions {
@@ -22,5 +29,6 @@ kotlin {
 
 dependencies {
     implementation(project(":utilities"))
+    compileOnly(kotlin("stdlib", embeddedKotlinVersion))
     compileOnly("org.jetbrains.kotlin:kotlin-gradle-plugin:${project.bootstrapKotlinVersion}")
 }

@@ -13,8 +13,9 @@ import org.jetbrains.kotlin.ir.declarations.impl.IrExternalPackageFragmentImpl
 import org.jetbrains.kotlin.ir.declarations.impl.IrFileImpl
 import org.jetbrains.kotlin.ir.symbols.impl.IrExternalPackageFragmentSymbolImpl
 import org.jetbrains.kotlin.name.FqName
-import org.jetbrains.kotlin.serialization.deserialization.descriptors.DescriptorWithContainerSource
+import org.jetbrains.kotlin.K1Deprecation
 import org.jetbrains.kotlin.serialization.deserialization.descriptors.DeserializedContainerSource
+import org.jetbrains.kotlin.serialization.deserialization.descriptors.DeserializedMemberDescriptor
 
 
 @ObsoleteDescriptorBasedAPI
@@ -23,13 +24,31 @@ val IrPackageFragment.packageFragmentDescriptor: PackageFragmentDescriptor
 
 @OptIn(ObsoleteDescriptorBasedAPI::class)
 val IrExternalPackageFragment.containerSource: DeserializedContainerSource?
-    get() = (symbol.descriptor as? DescriptorWithContainerSource)?.containerSource
+    @OptIn(K1Deprecation::class)
+    get() = (symbol.descriptor as? DeserializedMemberDescriptor)?.containerSource
 
+/**
+ * This should be a link to [IrModuleFragment] instead.
+ *
+ * Unfortunately, some package fragments (e.g. some synthetic ones and [IrExternalPackageFragment])
+ * are not located in any IR module, but still have a module descriptor.
+ */
+@OptIn(ObsoleteDescriptorBasedAPI::class)
 val IrPackageFragment.moduleDescriptor: ModuleDescriptor
-    get() = module.descriptor
+    get() = if (this is IrFileImpl) {
+        module.descriptor
+    } else {
+        packageFragmentDescriptor.containingDeclaration
+    }
 
 
 fun createEmptyExternalPackageFragment(module: IrModuleFragment, fqName: FqName): IrExternalPackageFragment =
     IrExternalPackageFragmentImpl(
-        IrExternalPackageFragmentSymbolImpl(EmptyPackageFragmentDescriptor(module.descriptor, fqName)), fqName, module
+        IrExternalPackageFragmentSymbolImpl(EmptyPackageFragmentDescriptor(module.descriptor, fqName)), fqName
+    )
+
+fun createEmptyExternalPackageFragment(module: ModuleDescriptor, fqName: FqName): IrExternalPackageFragment =
+    // TODO(KT-87300): Migrate all usages of this function to the one with `IrModuleFragment` instead of `ModuleDescriptor`
+    IrExternalPackageFragmentImpl(
+        IrExternalPackageFragmentSymbolImpl(EmptyPackageFragmentDescriptor(module, fqName)), fqName
     )

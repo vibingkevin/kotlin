@@ -1,0 +1,7 @@
+package = platform.AVSessionKit.OHAVSession
+headers = multimedia/av_session/native_avcastcontroller.h multimedia/av_session/native_avmetadata.h multimedia/av_session/native_avplaybackstate.h multimedia/av_session/native_avqueueitem.h multimedia/av_session/native_avsession.h multimedia/av_session/native_avsession_base.h multimedia/av_session/native_avsession_errors.h multimedia/av_session/native_deviceinfo.h
+headerFilter = multimedia/av_session/**
+linkerOpts = -lohavsession
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

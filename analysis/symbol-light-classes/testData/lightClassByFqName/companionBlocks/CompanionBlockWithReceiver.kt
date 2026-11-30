@@ -1,5 +1,5 @@
 // one.C
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 // COMPILATION_ERRORS
 package one
 

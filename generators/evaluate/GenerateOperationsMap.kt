@@ -5,23 +5,24 @@
 
 package org.jetbrains.kotlin.generators.evaluate
 
-import org.jetbrains.kotlin.builtins.PrimitiveType
+import org.jetbrains.kotlin.builtins.DefaultBuiltIns
+import org.jetbrains.kotlin.builtins.KotlinBuiltIns
+import org.jetbrains.kotlin.descriptors.CallableDescriptor
+import org.jetbrains.kotlin.descriptors.ClassDescriptor
+import org.jetbrains.kotlin.descriptors.FunctionDescriptor
 import org.jetbrains.kotlin.generators.util.GeneratorsFileUtil
-import org.jetbrains.kotlin.ir.BuiltInOperatorNames
 import org.jetbrains.kotlin.name.CallableId
-import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
+import org.jetbrains.kotlin.name.FqName
+import org.jetbrains.kotlin.types.KotlinType
+import org.jetbrains.kotlin.types.typeUtil.makeNotNullable
 import org.jetbrains.kotlin.util.OperatorNameConventions
 import org.jetbrains.kotlin.utils.Printer
 import java.io.File
-import kotlin.reflect.KClass
-import kotlin.reflect.KFunction
 import kotlin.reflect.full.memberFunctions
 
 val DEST_FILE: File = File("compiler/frontend.common/src/org/jetbrains/kotlin/resolve/constants/evaluate/OperationsMapGenerated.kt")
-private val EXCLUDED_FUNCTIONS: List<String> = listOf(
-    "rangeTo", "rangeUntil", "hashCode", "subSequence", "chars", "codePoints", "strip", "stripLeading", "stripTrailing",
-)
+private val EXCLUDED_FUNCTIONS: List<String> = listOf("rangeTo", "rangeUntil", "hashCode", "subSequence")
 
 fun main() {
     GeneratorsFileUtil.writeFileIfContentChanged(DEST_FILE, generate())
@@ -48,34 +49,41 @@ private fun getOperationMaps(): Pair<ArrayList<Operation>, ArrayList<Operation>>
     val unaryOperationsMap = arrayListOf<Operation>()
     val binaryOperationsMap = arrayListOf<Operation>()
 
-    val integerTypes = listOf(Byte::class, Int::class, Long::class, Short::class)
-    val fpTypes = listOf(Double::class, Float::class)
-    val allPrimitiveTypes = (integerTypes + fpTypes + listOf(Boolean::class, Char::class)).sortedBy { it.simpleName }
+    val builtIns = DefaultBuiltIns.Instance
 
-    for (klass in allPrimitiveTypes + String::class) {
-        val functions = klass.members.filter { it.name !in EXCLUDED_FUNCTIONS }
+    @Suppress("UNCHECKED_CAST")
+    val allPrimitiveTypes = builtIns.builtInsPackageScope.getContributedDescriptors()
+        .filter { it is ClassDescriptor && KotlinBuiltIns.isPrimitiveType(it.defaultType) } as List<ClassDescriptor>
+
+    val integerTypes = allPrimitiveTypes.map { it.defaultType }.filter { it.isIntegerType() }
+    val fpTypes = allPrimitiveTypes.map { it.defaultType }.filter { it.isFpType() }
+
+    for (descriptor in allPrimitiveTypes + builtIns.string) {
+        @Suppress("UNCHECKED_CAST")
+        val functions = descriptor.getMemberScope(listOf()).getContributedDescriptors()
+            .filter { it is CallableDescriptor && !EXCLUDED_FUNCTIONS.contains(it.getName().asString()) } as List<CallableDescriptor>
 
         for (function in functions) {
-            val parametersTypes = function.parameters.map { (it.type.classifier as KClass<*>).simpleName!! }
+            val parametersTypes = function.getParametersTypes().map { it.typeName }
 
             when (parametersTypes.size) {
                 1 -> unaryOperationsMap.add(
                     Operation(
-                        className = klass.simpleName,
-                        name = function.name,
+                        className = descriptor.name.asString(),
+                        name = function.name.asString(),
                         parameterTypes = parametersTypes,
-                        isFunction = function is KFunction<*>,
+                        isFunction = function is FunctionDescriptor
                     )
                 )
                 2 -> binaryOperationsMap.add(
                     Operation(
-                        className = klass.simpleName,
-                        name = function.name,
+                        className = descriptor.name.asString(),
+                        name = function.name.asString(),
                         parameterTypes = parametersTypes
                     )
                 )
                 else -> throw IllegalStateException(
-                    "Couldn't add following method from builtins to operations map: ${function.name} in class ${klass.simpleName}"
+                    "Couldn't add following method from builtins to operations map: ${function.name} in class ${descriptor.name}"
                 )
             }
         }
@@ -116,7 +124,7 @@ private fun getOperationMaps(): Pair<ArrayList<Operation>, ArrayList<Operation>>
 
     for (type in integerTypes) {
         for (otherType in integerTypes) {
-            val parameters = listOf(type, otherType).map { it.simpleName!! }
+            val parameters = listOf(type, otherType).map { it.typeName }
             binaryOperationsMap.add(Operation(className = null, name = "mod", parameterTypes = parameters))
             binaryOperationsMap.add(Operation(className = null, name = "floorDiv", parameterTypes = parameters))
         }
@@ -124,7 +132,7 @@ private fun getOperationMaps(): Pair<ArrayList<Operation>, ArrayList<Operation>>
 
     for (type in fpTypes) {
         for (otherType in fpTypes) {
-            val parameters = listOf(type, otherType).map { it.simpleName!! }
+            val parameters = listOf(type, otherType).map { it.typeName }
             binaryOperationsMap.add(Operation(className = null, name = "mod", parameterTypes = parameters))
         }
     }
@@ -159,50 +167,7 @@ private fun getOperationMaps(): Pair<ArrayList<Operation>, ArrayList<Operation>>
         }
     }
 
-    binaryOperationsMap.addAll(getBinaryIrOperationMap())
-
     return Pair(unaryOperationsMap, binaryOperationsMap)
-}
-
-// These operations are required for IR evaluation.
-// In FIR evaluator they will be ignored because these calls are impossible to present in FIR.
-private fun getBinaryIrOperationMap(): List<Operation> {
-    val operationMap = mutableListOf<Operation>()
-
-    fun addOperation(function: String, type: String) {
-        val castType = if (type == "Any") "" else " as ${type}"
-
-        operationMap.add(
-            Operation(
-                className = null,
-                packageName = "kotlin.internal.ir",
-                name = function,
-                parameterTypes = listOf(type, type),
-                customExpression = "(left${castType}) ${getIrMethodSymbolByName(function)} (right$castType)"
-            )
-        )
-    }
-
-    val compareFunction = setOf(
-        BuiltInOperatorNames.LESS, BuiltInOperatorNames.LESS_OR_EQUAL, BuiltInOperatorNames.GREATER, BuiltInOperatorNames.GREATER_OR_EQUAL
-    )
-
-    for (function in compareFunction) {
-        for (type in PrimitiveType.NUMBER_TYPES.map { it.typeName.asString() }) {
-            addOperation(function, type)
-        }
-    }
-
-    addOperation(BuiltInOperatorNames.EQEQ, "Any")
-
-    addOperation(BuiltInOperatorNames.IEEE754_EQUALS, PrimitiveType.FLOAT.typeName.asString())
-    addOperation(BuiltInOperatorNames.IEEE754_EQUALS, PrimitiveType.DOUBLE.typeName.asString())
-
-    for (function in setOf(BuiltInOperatorNames.ANDAND, BuiltInOperatorNames.OROR)) {
-        addOperation(function, PrimitiveType.BOOLEAN.typeName.asString())
-    }
-
-    return operationMap
 }
 
 private fun generateHeader(p: Printer) {
@@ -269,11 +234,7 @@ private fun generateBinaryOp(
         for ([rightType, operations] in operationsOnThisLeftType.groupBy { (val parameters = parameterTypes) -> parameters[1] }) {
             p.println("${rightType.toCompilTimeTypeFormat()} -> when (name) {")
             p.pushIndent()
-            for ((val _ = packageName, val _ = className, val name, val _ = parameterTypes, val _ = isFunction, val customExpr = customExpression) in operations) {
-                if (customExpr != null) {
-                    p.println("\"${name}\" -> return $customExpr")
-                    continue
-                }
+            for ((val _ = packageName, val _ = className, val name, val _ = parameterTypes, val _ = isFunction, val _ = customExpression) in operations) {
                 val castToRightType = if (rightType == "Any" || rightType == "Any?") "" else " as ${rightType}"
                 p.println("\"${name}\" -> return (left as ${leftType}).${name}(right$castToRightType)")
             }
@@ -284,6 +245,7 @@ private fun generateBinaryOp(
         p.popIndent()
         p.println("}")
     }
+    p.println("else -> {}")
     p.popIndent()
     p.println("}")
     p.println("return null")
@@ -382,23 +344,21 @@ private data class Operation(
         get() = CallableId(FqName(packageName), className?.let { FqName(it) }, Name.identifier(name))
 }
 
+private fun KotlinType.isIntegerType(): Boolean =
+    KotlinBuiltIns.isInt(this) || KotlinBuiltIns.isShort(this) || KotlinBuiltIns.isByte(this) || KotlinBuiltIns.isLong(this)
+
+private fun KotlinType.isFpType(): Boolean =
+    KotlinBuiltIns.isDouble(this) || KotlinBuiltIns.isFloat(this)
+
+private fun CallableDescriptor.getParametersTypes(): List<KotlinType> =
+    listOf((containingDeclaration as ClassDescriptor).defaultType) +
+            valueParameters.map { it.type.makeNotNullable() }
+
 // Formats the type to fit the Enum kotlin.resolve.constants.evaluateCompileTimeType which is all uppercase and doesn't have the concept of
 // nullability.
 private fun String.toCompilTimeTypeFormat(): String {
     return this.uppercase().removeSuffix("?")
 }
 
-private fun getIrMethodSymbolByName(methodName: String): String? {
-    return when (methodName) {
-        BuiltInOperatorNames.LESS -> "<"
-        BuiltInOperatorNames.LESS_OR_EQUAL -> "<="
-        BuiltInOperatorNames.GREATER -> ">"
-        BuiltInOperatorNames.GREATER_OR_EQUAL -> ">="
-        BuiltInOperatorNames.EQEQ -> "=="
-        BuiltInOperatorNames.EQEQEQ -> "==="
-        BuiltInOperatorNames.IEEE754_EQUALS -> "=="
-        BuiltInOperatorNames.ANDAND -> "&&"
-        BuiltInOperatorNames.OROR -> "||"
-        else -> null
-    }
-}
+private val KotlinType.typeName: String
+    get(): String = constructor.declarationDescriptor!!.name.asString()

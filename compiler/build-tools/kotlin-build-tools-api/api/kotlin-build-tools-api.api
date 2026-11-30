@@ -49,7 +49,6 @@ public final class org/jetbrains/kotlin/buildtools/api/BaseIncrementalCompilatio
 
 public abstract interface class org/jetbrains/kotlin/buildtools/api/BuildOperation {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/BuildOperation$Companion;
-	public static final field ENABLE_CLASSLOADER_CACHE Lorg/jetbrains/kotlin/buildtools/api/BuildOperation$Option;
 	public static final field METRICS_COLLECTOR Lorg/jetbrains/kotlin/buildtools/api/BuildOperation$Option;
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/BuildOperation$Option;)Ljava/lang/Object;
 }
@@ -375,6 +374,7 @@ public final class org/jetbrains/kotlin/buildtools/api/abi/KlibTargetType : java
 	public static final field TVOS_X64 Lorg/jetbrains/kotlin/buildtools/api/abi/KlibTargetType;
 	public static final field WASM_JS Lorg/jetbrains/kotlin/buildtools/api/abi/KlibTargetType;
 	public static final field WASM_WASI Lorg/jetbrains/kotlin/buildtools/api/abi/KlibTargetType;
+	public static final field WATCHOS_ARM32 Lorg/jetbrains/kotlin/buildtools/api/abi/KlibTargetType;
 	public static final field WATCHOS_ARM64 Lorg/jetbrains/kotlin/buildtools/api/abi/KlibTargetType;
 	public static final field WATCHOS_DEVICE_ARM64 Lorg/jetbrains/kotlin/buildtools/api/abi/KlibTargetType;
 	public static final field WATCHOS_SIMULATOR_ARM64 Lorg/jetbrains/kotlin/buildtools/api/abi/KlibTargetType;
@@ -467,15 +467,12 @@ public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/Co
 	public static final field X_ALLOW_CONDITION_IMPLIES_RETURNS_CONTRACTS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_ALLOW_CONTRACTS_ON_MORE_FUNCTIONS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_ALLOW_HOLDSIN_CONTRACT Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
-	public static final field X_ALLOW_PRE_17_RUNTIME_JDK Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_ALLOW_REIFIED_TYPE_IN_CATCH Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_ALLOW_RETURNS_RESULT_OF Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_ANNOTATION_DEFAULT_TARGET Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_ANNOTATION_TARGET_ALL Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
-	public static final field X_CALLABLE_REFERENCES_TO_CONTEXTUAL Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_CHECK_PHASE_CONDITIONS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_COLLECTION_LITERALS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
-	public static final field X_COMPANION_BLOCKS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_COMPANION_BLOCKS_AND_EXTENSIONS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_CONSISTENT_DATA_CLASS_COPY_VISIBILITY Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
 	public static final field X_CONTEXT_PARAMETERS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments$CommonCompilerArgument;
@@ -564,9 +561,11 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerA
 
 public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments : org/jetbrains/kotlin/buildtools/api/arguments/CommonKlibBasedArguments {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$Companion;
+	public static final field IR_OUTPUT_DIR Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$CommonJsAndWasmArgument;
 	public static final field IR_OUTPUT_NAME Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$CommonJsAndWasmArgument;
 	public static final field LIBRARIES Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$CommonJsAndWasmArgument;
 	public static final field NOPACK Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$CommonJsAndWasmArgument;
+	public static final field X_FAKE_OVERRIDE_VALIDATOR Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$CommonJsAndWasmArgument;
 	public static final field X_FRIEND_MODULES Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$CommonJsAndWasmArgument;
 	public static final field X_FRIEND_MODULES_DISABLED Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$CommonJsAndWasmArgument;
 	public static final field X_IR_MODULE_NAME Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments$CommonJsAndWasmArgument;
@@ -591,6 +590,8 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasm
 public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerKlibArguments : org/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments, org/jetbrains/kotlin/buildtools/api/arguments/CommonKlibBasedArgumentsKlibArguments {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerKlibArguments$Companion;
 	public static final field X_IR_PER_MODULE_OUTPUT_NAME Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerKlibArguments$CommonJsAndWasmCompilerKlibArgument;
+	public static final field X_IR_PRODUCE_KLIB_DIR Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerKlibArguments$CommonJsAndWasmCompilerKlibArgument;
+	public static final field X_IR_PRODUCE_KLIB_FILE Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerKlibArguments$CommonJsAndWasmCompilerKlibArgument;
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerKlibArguments$CommonJsAndWasmCompilerKlibArgument;)Ljava/lang/Object;
 }
 
@@ -619,9 +620,11 @@ public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/Co
 	public static final field SOURCE_MAP_PREFIX Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
 	public static final field X_CACHE_DIRECTORY Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
 	public static final field X_GENERATE_DTS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
+	public static final field X_INCLUDE Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
 	public static final field X_IR_DCE Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
 	public static final field X_IR_DCE_PRINT_REACHABILITY_INFO Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
 	public static final field X_IR_DCE_RUNTIME_DIAGNOSTIC Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
+	public static final field X_IR_PRODUCE_JS Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
 	public static final field X_IR_PROPERTY_LAZY_INITIALIZATION Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
 	public static final field X_STRICT_IMPLICIT_EXPORT_TYPES Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerLinkingArguments$CommonJsAndWasmCompilerLinkingArgument;)Ljava/lang/Object;
@@ -644,7 +647,6 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasm
 
 public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/CommonKlibBasedArguments : org/jetbrains/kotlin/buildtools/api/arguments/CommonCompilerArguments {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonKlibBasedArguments$Companion;
-	public static final field X_FAKE_OVERRIDE_VALIDATOR Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonKlibBasedArguments$CommonKlibBasedArgument;
 	public static final field X_KLIB_DUPLICATED_UNIQUE_NAME_STRATEGY Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonKlibBasedArguments$CommonKlibBasedArgument;
 	public static final field X_KLIB_ZIP_FILE_ACCESSOR_CACHE_LIMIT Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonKlibBasedArguments$CommonKlibBasedArgument;
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonKlibBasedArguments$CommonKlibBasedArgument;)Ljava/lang/Object;
@@ -727,7 +729,6 @@ public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/Co
 
 public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/CommonToolArguments$Builder {
 	public abstract fun applyArgumentStrings (Ljava/util/List;)V
-	public abstract fun applyCommandLineArguments (Ljava/util/List;)V
 	public abstract fun build ()Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonToolArguments;
 	public abstract fun contains (Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonToolArguments$CommonToolArgument;)Z
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/arguments/CommonToolArguments$CommonToolArgument;)Ljava/lang/Object;
@@ -775,9 +776,7 @@ public abstract interface annotation class org/jetbrains/kotlin/buildtools/api/a
 
 public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/JsCompilerArguments : org/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerArguments$Companion;
-	public static final field X_EXPORT_KDOC Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerArguments$JsCompilerArgument;
 	public static final field X_SUSPEND_LAMBDA_EXPORTING Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerArguments$JsCompilerArgument;
-	public static final field X_TYPED_ARRAYS Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerArguments$JsCompilerArgument;
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerArguments$JsCompilerArgument;)Ljava/lang/Object;
 }
 
@@ -823,13 +822,11 @@ public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/Js
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$Companion;
 	public static final field MODULE_KIND Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field TARGET Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
-	public static final field X_DTS_USE_UNKNOWN_INSTEAD_ANY Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field X_ES_ARROW_FUNCTIONS Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field X_ES_CLASSES Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field X_ES_GENERATORS Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field X_ES_LONG_AS_BIGINT Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field X_GENERATE_POLYFILLS Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
-	public static final field X_INTEGER_DIVISION_CHECK Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field X_IR_BUILD_CACHE Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field X_IR_GENERATE_INLINE_ANONYMOUS_FUNCTIONS Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
 	public static final field X_IR_KEEP Lorg/jetbrains/kotlin/buildtools/api/arguments/JsCompilerLinkingArguments$JsCompilerLinkingArgument;
@@ -929,7 +926,6 @@ public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/Jv
 	public static final field X_INDY_ALLOW_ANNOTATED_LAMBDAS Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_IR_DO_NOT_CLEAR_BINDING_CONTEXT Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_IR_INLINER Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
-	public static final field X_JAVA_DIRECT Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_JAVA_PACKAGE_PREFIX Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_JAVA_SOURCE_ROOTS Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_JDK_RELEASE Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
@@ -969,7 +965,6 @@ public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/Jv
 	public static final field X_USE_K2_KAPT Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_USE_OLD_CLASS_FILES_READING Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_USE_TYPE_TABLE Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
-	public static final field X_VALHALLA_SUPPORT Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_VALIDATE_BYTECODE Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_VALUE_CLASSES Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
 	public static final field X_WHEN_EXPRESSIONS Lorg/jetbrains/kotlin/buildtools/api/arguments/JvmCompilerArguments$JvmCompilerArgument;
@@ -1069,7 +1064,6 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/WarningLevel$Se
 public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerArguments : org/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmArguments {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerArguments$Companion;
 	public static final field X_WASM Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerArguments$WasmCompilerArgument;
-	public static final field X_WASM_TARGET Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerArguments$WasmCompilerArgument;
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerArguments$WasmCompilerArgument;)Ljava/lang/Object;
 }
 
@@ -1091,6 +1085,7 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerArg
 public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerKlibArguments : org/jetbrains/kotlin/buildtools/api/arguments/CommonJsAndWasmCompilerKlibArguments, org/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerArguments {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerKlibArguments$Companion;
 	public static final field X_WASM_KCLASS_FQN Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerKlibArguments$WasmCompilerKlibArgument;
+	public static final field X_WASM_TARGET Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerKlibArguments$WasmCompilerKlibArgument;
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerKlibArguments$WasmCompilerKlibArgument;)Ljava/lang/Object;
 }
 
@@ -1119,7 +1114,6 @@ public abstract interface class org/jetbrains/kotlin/buildtools/api/arguments/Wa
 	public static final field X_WASM_DISABLE_ARRAY_RANGE_CHECKS_SAFE_ELIMINATION Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerLinkingArguments$WasmCompilerLinkingArgument;
 	public static final field X_WASM_ENABLE_ARRAY_RANGE_CHECKS Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerLinkingArguments$WasmCompilerLinkingArgument;
 	public static final field X_WASM_ENABLE_ASSERTS Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerLinkingArguments$WasmCompilerLinkingArgument;
-	public static final field X_WASM_ENABLE_TAIL_CALLS Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerLinkingArguments$WasmCompilerLinkingArgument;
 	public static final field X_WASM_GENERATE_CLOSED_WORLD_MULTIMODULE Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerLinkingArguments$WasmCompilerLinkingArgument;
 	public static final field X_WASM_GENERATE_DWARF Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerLinkingArguments$WasmCompilerLinkingArgument;
 	public static final field X_WASM_GENERATE_WAT Lorg/jetbrains/kotlin/buildtools/api/arguments/WasmCompilerLinkingArguments$WasmCompilerLinkingArgument;
@@ -1185,7 +1179,6 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/Compatqua
 }
 
 public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/DuplicatedUniqueNameStrategy : java/lang/Enum {
-	public static final field ALLOW_ALL Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/DuplicatedUniqueNameStrategy;
 	public static final field ALLOW_ALL_WITH_WARNING Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/DuplicatedUniqueNameStrategy;
 	public static final field ALLOW_FIRST_WITH_WARNING Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/DuplicatedUniqueNameStrategy;
 	public static final field DENY Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/DuplicatedUniqueNameStrategy;
@@ -1232,7 +1225,6 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/JdkReleas
 	public static final field JDK_24 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JdkRelease;
 	public static final field JDK_25 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JdkRelease;
 	public static final field JDK_26 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JdkRelease;
-	public static final field JDK_27 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JdkRelease;
 	public static final field JDK_6 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JdkRelease;
 	public static final field JDK_7 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JdkRelease;
 	public static final field JDK_8 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JdkRelease;
@@ -1244,7 +1236,6 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/JdkReleas
 
 public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/JsEcmaVersion : java/lang/Enum {
 	public static final field ES2015 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JsEcmaVersion;
-	public static final field ES2020 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JsEcmaVersion;
 	public static final field ES5 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JsEcmaVersion;
 	public final fun getStringValue ()Ljava/lang/String;
 	public static fun valueOf (Ljava/lang/String;)Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JsEcmaVersion;
@@ -1316,7 +1307,6 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/JvmTarget
 	public static final field JVM_24 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JvmTarget;
 	public static final field JVM_25 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JvmTarget;
 	public static final field JVM_26 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JvmTarget;
-	public static final field JVM_27 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JvmTarget;
 	public static final field JVM_9 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JvmTarget;
 	public final fun getStringValue ()Ljava/lang/String;
 	public static fun valueOf (Ljava/lang/String;)Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/JvmTarget;
@@ -1351,7 +1341,6 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/KotlinVer
 	public static final field V2_4 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/KotlinVersion;
 	public static final field V2_5 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/KotlinVersion;
 	public static final field V2_6 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/KotlinVersion;
-	public static final field V2_7 Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/KotlinVersion;
 	public final fun getStringValue ()Ljava/lang/String;
 	public static fun valueOf (Ljava/lang/String;)Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/KotlinVersion;
 	public static fun values ()[Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/KotlinVersion;
@@ -1447,16 +1436,6 @@ public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/StringCon
 	public static fun values ()[Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/StringConcatMode;
 }
 
-public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/ValhallaSupportMode : java/lang/Enum {
-	public static final field ALL_VALUES Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/ValhallaSupportMode;
-	public static final field NONE Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/ValhallaSupportMode;
-	public static final field PRIMITIVES Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/ValhallaSupportMode;
-	public static final field PRIMITIVES_AND_FULL_VALUE_CLASSES Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/ValhallaSupportMode;
-	public final fun getStringValue ()Ljava/lang/String;
-	public static fun valueOf (Ljava/lang/String;)Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/ValhallaSupportMode;
-	public static fun values ()[Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/ValhallaSupportMode;
-}
-
 public final class org/jetbrains/kotlin/buildtools/api/arguments/enums/VerifyIrMode : java/lang/Enum {
 	public static final field ERROR Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/VerifyIrMode;
 	public static final field NONE Lorg/jetbrains/kotlin/buildtools/api/arguments/enums/VerifyIrMode;
@@ -1541,21 +1520,6 @@ public final class org/jetbrains/kotlin/buildtools/api/js/IncrementalModule {
 	public final fun getOutput ()Ljava/nio/file/Path;
 }
 
-public final class org/jetbrains/kotlin/buildtools/api/js/JsDtsCompilationStrategy : java/lang/Enum {
-	public static final field EACH_FILE Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsCompilationStrategy;
-	public static final field MERGED Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsCompilationStrategy;
-	public static fun valueOf (Ljava/lang/String;)Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsCompilationStrategy;
-	public static fun values ()[Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsCompilationStrategy;
-}
-
-public final class org/jetbrains/kotlin/buildtools/api/js/JsDtsGranularity : java/lang/Enum {
-	public static final field PER_FILE Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsGranularity;
-	public static final field PER_MODULE Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsGranularity;
-	public static final field WHOLE_PROGRAM Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsGranularity;
-	public static fun valueOf (Ljava/lang/String;)Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsGranularity;
-	public static fun values ()[Lorg/jetbrains/kotlin/buildtools/api/js/JsDtsGranularity;
-}
-
 public abstract interface class org/jetbrains/kotlin/buildtools/api/js/JsHistoryBasedIncrementalCompilationConfiguration : org/jetbrains/kotlin/buildtools/api/BaseIncrementalCompilationConfiguration, org/jetbrains/kotlin/buildtools/api/js/JsIncrementalCompilationConfiguration {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/js/JsHistoryBasedIncrementalCompilationConfiguration$Companion;
 	public static final field HISTORY_FILE_DIR Lorg/jetbrains/kotlin/buildtools/api/js/JsHistoryBasedIncrementalCompilationConfiguration$Option;
@@ -1589,7 +1553,6 @@ public abstract interface class org/jetbrains/kotlin/buildtools/api/js/JsIncreme
 public abstract interface class org/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain : org/jetbrains/kotlin/buildtools/api/KotlinToolchains$Toolchain {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain$Companion;
 	public static fun from (Lorg/jetbrains/kotlin/buildtools/api/KotlinToolchains;)Lorg/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain;
-	public abstract fun jsDtsGenerationOperationBuilder (Ljava/util/List;Ljava/nio/file/Path;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Builder;
 	public abstract fun jsKlibCompilationOperationBuilder (Ljava/util/List;Ljava/nio/file/Path;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsKlibCompilationOperation$Builder;
 	public abstract fun jsLinkingOperationBuilder (Ljava/nio/file/Path;Ljava/nio/file/Path;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsLinkingOperation$Builder;
 }
@@ -1599,44 +1562,10 @@ public final class org/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain$Co
 }
 
 public final class org/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchainKt {
-	public static final fun jsDtsGenerationOperation (Lorg/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain;Ljava/util/List;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function1;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation;
-	public static synthetic fun jsDtsGenerationOperation$default (Lorg/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain;Ljava/util/List;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation;
 	public static final fun jsKlibCompilationOperation (Lorg/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain;Ljava/util/List;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function1;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsKlibCompilationOperation;
 	public static synthetic fun jsKlibCompilationOperation$default (Lorg/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain;Ljava/util/List;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsKlibCompilationOperation;
 	public static final fun jsLinkingOperation (Lorg/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain;Ljava/nio/file/Path;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function1;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsLinkingOperation;
 	public static synthetic fun jsLinkingOperation$default (Lorg/jetbrains/kotlin/buildtools/api/js/JsPlatformToolchain;Ljava/nio/file/Path;Ljava/nio/file/Path;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsLinkingOperation;
-}
-
-public abstract interface class org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation : org/jetbrains/kotlin/buildtools/api/BuildOperation {
-	public static final field COMPILE_LONG_AS_BIG_INT Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;
-	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Companion;
-	public static final field DATA_CLASS_COPY_RESPECTS_CONSTRUCTOR_VISIBILITY Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;
-	public static final field EXPORT_SUSPEND_LAMBDAS Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;
-	public static final field EXPORT_UNTYPED_AS_UNKNOWN Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;
-	public static final field GRANULARITY Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;
-	public static final field IMPLEMENT_INTERFACES Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;
-	public static final field MODULE_KIND Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;
-	public static final field TS_COMPILATION_STRATEGY Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;
-	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;)Ljava/lang/Object;
-	public abstract fun getKlibs ()Ljava/util/List;
-	public abstract fun getOutputDirectory ()Ljava/nio/file/Path;
-	public abstract fun toBuilder ()Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Builder;
-}
-
-public abstract interface class org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Builder : org/jetbrains/kotlin/buildtools/api/BuildOperation$Builder {
-	public abstract fun build ()Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation;
-	public abstract fun configureFrom (Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsLinkingOperation;)V
-	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;)Ljava/lang/Object;
-	public abstract fun getKlibs ()Ljava/util/List;
-	public abstract fun getOutputDirectory ()Ljava/nio/file/Path;
-	public abstract fun set (Lorg/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option;Ljava/lang/Object;)V
-}
-
-public final class org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Companion {
-}
-
-public final class org/jetbrains/kotlin/buildtools/api/js/operations/JsDtsGenerationOperation$Option : org/jetbrains/kotlin/buildtools/api/internal/BaseOption {
-	public final fun getAvailableSinceVersion ()Lorg/jetbrains/kotlin/buildtools/api/KotlinReleaseVersion;
 }
 
 public abstract interface class org/jetbrains/kotlin/buildtools/api/js/operations/JsKlibCompilationOperation : org/jetbrains/kotlin/buildtools/api/BaseCompilationOperation, org/jetbrains/kotlin/buildtools/api/CancellableBuildOperation {
@@ -1798,9 +1727,11 @@ public class org/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncremental
 	public static final field FORCE_RECOMPILATION Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
 	public static final field KEEP_IC_CACHES_IN_MEMORY Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
 	public static final field MODULE_BUILD_DIR Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
+	public static final field MONOTONOUS_INCREMENTAL_COMPILE_SET_EXPANSION Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
 	public static final field OUTPUT_DIRS Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
 	public static final field PRECISE_JAVA_TRACKING Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
 	public static final field ROOT_PROJECT_DIR Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
+	public static final field UNSAFE_INCREMENTAL_COMPILATION_FOR_MULTIPLATFORM Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
 	public static final field USE_FIR_RUNNER Lorg/jetbrains/kotlin/buildtools/api/jvm/JvmSnapshotBasedIncrementalCompilationConfiguration$Option;
 	public fun <init> (Ljava/nio/file/Path;Lorg/jetbrains/kotlin/buildtools/api/SourcesChanges;Ljava/util/List;)V
 	public fun <init> (Ljava/nio/file/Path;Lorg/jetbrains/kotlin/buildtools/api/SourcesChanges;Ljava/util/List;Ljava/nio/file/Path;)V
@@ -1880,7 +1811,6 @@ public final class org/jetbrains/kotlin/buildtools/api/jvm/operations/DiscoverSc
 
 public abstract interface class org/jetbrains/kotlin/buildtools/api/jvm/operations/JvmClasspathSnapshottingOperation : org/jetbrains/kotlin/buildtools/api/BuildOperation {
 	public static final field Companion Lorg/jetbrains/kotlin/buildtools/api/jvm/operations/JvmClasspathSnapshottingOperation$Companion;
-	public static final field EXPAND_TYPE_ALIASES Lorg/jetbrains/kotlin/buildtools/api/jvm/operations/JvmClasspathSnapshottingOperation$Option;
 	public static final field GRANULARITY Lorg/jetbrains/kotlin/buildtools/api/jvm/operations/JvmClasspathSnapshottingOperation$Option;
 	public static final field PARSE_INLINED_LOCAL_CLASSES Lorg/jetbrains/kotlin/buildtools/api/jvm/operations/JvmClasspathSnapshottingOperation$Option;
 	public abstract fun get (Lorg/jetbrains/kotlin/buildtools/api/jvm/operations/JvmClasspathSnapshottingOperation$Option;)Ljava/lang/Object;

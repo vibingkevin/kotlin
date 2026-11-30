@@ -1,0 +1,11 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.LINX>
+final fun platform.LinxKit.LINX/HMS_LINX_HotspotAccelerateBegin(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.LinxKit.LINX/HMS_LINX_HotspotAccelerateBegin|HMS_LINX_HotspotAccelerateBegin(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.LinxKit.LINX/HMS_LINX_HotspotAccelerateEnd(kotlin/UInt): kotlin/Int // platform.LinxKit.LINX/HMS_LINX_HotspotAccelerateEnd|HMS_LINX_HotspotAccelerateEnd(kotlin.UInt){}[100]
+final fun platform.LinxKit.LINX/HMS_LINX_HotspotAccelerateInit(): kotlin/Int // platform.LinxKit.LINX/HMS_LINX_HotspotAccelerateInit|HMS_LINX_HotspotAccelerateInit(){}[100]

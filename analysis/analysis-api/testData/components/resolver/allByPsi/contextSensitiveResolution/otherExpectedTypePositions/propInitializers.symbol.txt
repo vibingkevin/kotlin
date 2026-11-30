@@ -38,13 +38,13 @@ KtProperty(160,190): 'val enumProp: MyEnum = Option1'
   null
 
 KtTypeReference(174,180): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(174,180): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -52,8 +52,7 @@ KtUserType(174,180): 'MyEnum'
 KtNameReferenceExpression(174,180): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -61,8 +60,7 @@ KtNameReferenceExpression(174,180): 'MyEnum'
 KtNameReferenceExpression(183,190): 'Option1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option1
     ]
@@ -71,13 +69,13 @@ KtProperty(199,226): 'val stringProp: String = ""'
   null
 
 KtTypeReference(215,221): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(215,221): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -85,8 +83,7 @@ KtUserType(215,221): 'String'
 KtNameReferenceExpression(215,221): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -103,8 +100,7 @@ KtParameterList(248,250): '()'
 KtNameReferenceExpression(253,260): 'Option1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option1
     ]
@@ -113,7 +109,7 @@ KtProperty(270,306): 'val EnumOptionAlias = MyEnum.Option1'
   null
 
 KtDotQualifiedExpression(292,306): 'MyEnum.Option1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option1
     ]
@@ -121,8 +117,7 @@ KtDotQualifiedExpression(292,306): 'MyEnum.Option1'
 KtNameReferenceExpression(292,298): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -130,8 +125,7 @@ KtNameReferenceExpression(292,298): 'MyEnum'
 KtNameReferenceExpression(299,306): 'Option1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option1
     ]
@@ -140,7 +134,7 @@ KtProperty(308,340): 'val OptionAlias = MyEnum.Option2'
   null
 
 KtDotQualifiedExpression(326,340): 'MyEnum.Option2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option2
     ]
@@ -148,8 +142,7 @@ KtDotQualifiedExpression(326,340): 'MyEnum.Option2'
 KtNameReferenceExpression(326,332): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -157,8 +150,7 @@ KtNameReferenceExpression(326,332): 'MyEnum'
 KtNameReferenceExpression(333,340): 'Option2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option2
     ]
@@ -167,13 +159,13 @@ KtProperty(342,375): 'val tlEnumProp1: MyEnum = Option1'
   null
 
 KtTypeReference(359,365): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(359,365): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -181,8 +173,7 @@ KtUserType(359,365): 'MyEnum'
 KtNameReferenceExpression(359,365): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -190,8 +181,7 @@ KtNameReferenceExpression(359,365): 'MyEnum'
 KtNameReferenceExpression(368,375): 'Option1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option1
     ]
@@ -200,13 +190,13 @@ KtProperty(376,413): 'val tlEnumProp2: MyEnum = OptionAlias'
   null
 
 KtTypeReference(393,399): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(393,399): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -214,8 +204,7 @@ KtUserType(393,399): 'MyEnum'
 KtNameReferenceExpression(393,399): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -223,8 +212,7 @@ KtNameReferenceExpression(393,399): 'MyEnum'
 KtNameReferenceExpression(402,413): 'OptionAlias'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val OptionAlias: MyEnum
     ]
@@ -233,13 +221,13 @@ KtProperty(414,448): 'val tlEnumProp3: MyEnum = enumProp'
   null
 
 KtTypeReference(431,437): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(431,437): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -247,8 +235,7 @@ KtUserType(431,437): 'MyEnum'
 KtNameReferenceExpression(431,437): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -256,8 +243,7 @@ KtNameReferenceExpression(431,437): 'MyEnum'
 KtNameReferenceExpression(440,448): 'enumProp'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val enumProp: MyEnum
     ]
@@ -266,13 +252,13 @@ KtProperty(449,487): 'val topLevelProp4: MyEnum = stringProp'
   null
 
 KtTypeReference(468,474): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(468,474): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -280,8 +266,7 @@ KtUserType(468,474): 'MyEnum'
 KtNameReferenceExpression(468,474): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -289,8 +274,7 @@ KtNameReferenceExpression(468,474): 'MyEnum'
 KtNameReferenceExpression(477,487): 'stringProp'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val stringProp: kotlin.String
     ]
@@ -308,13 +292,13 @@ KtProperty(518,541): 'var m: MyEnum = Option1'
   null
 
 KtTypeReference(525,531): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(525,531): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -322,8 +306,7 @@ KtUserType(525,531): 'MyEnum'
 KtNameReferenceExpression(525,531): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -331,14 +314,13 @@ KtNameReferenceExpression(525,531): 'MyEnum'
 KtNameReferenceExpression(534,541): 'Option1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option1
     ]
 
 KtBinaryExpression(546,557): 'm = Option1'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var m: MyEnum
     ]
@@ -346,8 +328,7 @@ KtBinaryExpression(546,557): 'm = Option1'
 KtNameReferenceExpression(546,547): 'm'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var m: MyEnum
     ]
@@ -355,20 +336,18 @@ KtNameReferenceExpression(546,547): 'm'
 KtOperationReferenceExpression(548,549): '='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtNameReferenceExpression(550,557): 'Option1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option1
     ]
 
 KtBinaryExpression(562,577): 'm = OptionAlias'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var m: MyEnum
     ]
@@ -376,8 +355,7 @@ KtBinaryExpression(562,577): 'm = OptionAlias'
 KtNameReferenceExpression(562,563): 'm'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var m: MyEnum
     ]
@@ -385,20 +363,18 @@ KtNameReferenceExpression(562,563): 'm'
 KtOperationReferenceExpression(564,565): '='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtNameReferenceExpression(566,577): 'OptionAlias'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val OptionAlias: MyEnum
     ]
 
 KtBinaryExpression(582,596): 'm = stringProp'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var m: MyEnum
     ]
@@ -406,8 +382,7 @@ KtBinaryExpression(582,596): 'm = stringProp'
 KtNameReferenceExpression(582,583): 'm'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var m: MyEnum
     ]
@@ -415,14 +390,12 @@ KtNameReferenceExpression(582,583): 'm'
 KtOperationReferenceExpression(584,585): '='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtNameReferenceExpression(586,596): 'stringProp'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val stringProp: kotlin.String
     ]
@@ -437,13 +410,13 @@ KtParameter(628,650): 'arg1: MyEnum = Option1'
   null
 
 KtTypeReference(634,640): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(634,640): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -451,8 +424,7 @@ KtUserType(634,640): 'MyEnum'
 KtNameReferenceExpression(634,640): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -460,8 +432,7 @@ KtNameReferenceExpression(634,640): 'MyEnum'
 KtNameReferenceExpression(643,650): 'Option1'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option1
     ]
@@ -470,13 +441,13 @@ KtParameter(652,675): 'arg2: MyEnum = enumProp'
   null
 
 KtTypeReference(658,664): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(658,664): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -484,8 +455,7 @@ KtUserType(658,664): 'MyEnum'
 KtNameReferenceExpression(658,664): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -493,8 +463,7 @@ KtNameReferenceExpression(658,664): 'MyEnum'
 KtNameReferenceExpression(667,675): 'enumProp'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val enumProp: MyEnum
     ]
@@ -512,13 +481,13 @@ KtParameter(706,730): 'arg: MyEnum = stringProp'
   null
 
 KtTypeReference(711,717): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(711,717): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -526,8 +495,7 @@ KtUserType(711,717): 'MyEnum'
 KtNameReferenceExpression(711,717): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -535,8 +503,7 @@ KtNameReferenceExpression(711,717): 'MyEnum'
 KtNameReferenceExpression(720,730): 'stringProp'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val stringProp: kotlin.String
     ]
@@ -557,13 +524,13 @@ KtParameter(752,778): 'val prop: MyEnum = Option2'
   null
 
 KtTypeReference(762,768): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(762,768): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -571,8 +538,7 @@ KtUserType(762,768): 'MyEnum'
 KtNameReferenceExpression(762,768): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -580,8 +546,7 @@ KtNameReferenceExpression(762,768): 'MyEnum'
 KtNameReferenceExpression(771,778): 'Option2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.Option2
     ]
@@ -593,13 +558,13 @@ KtProperty(786,814): 'val prop2: MyEnum = enumProp'
   null
 
 KtTypeReference(797,803): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(797,803): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -607,8 +572,7 @@ KtUserType(797,803): 'MyEnum'
 KtNameReferenceExpression(797,803): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -616,8 +580,7 @@ KtNameReferenceExpression(797,803): 'MyEnum'
 KtNameReferenceExpression(806,814): 'enumProp'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val enumProp: MyEnum
     ]
@@ -626,13 +589,13 @@ KtProperty(819,849): 'val prop3: MyEnum = stringProp'
   null
 
 KtTypeReference(830,836): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(830,836): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -640,8 +603,7 @@ KtUserType(830,836): 'MyEnum'
 KtNameReferenceExpression(830,836): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -649,8 +611,7 @@ KtNameReferenceExpression(830,836): 'MyEnum'
 KtNameReferenceExpression(839,849): 'stringProp'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val stringProp: kotlin.String
     ]

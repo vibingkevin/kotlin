@@ -28,7 +28,6 @@ import org.jetbrains.kotlin.fir.checkers.registerExperimentalCheckers
 import org.jetbrains.kotlin.fir.checkers.registerExtraCommonCheckers
 import org.jetbrains.kotlin.fir.deserialization.ModuleDataProvider
 import org.jetbrains.kotlin.fir.extensions.FirExtensionRegistrar
-import org.jetbrains.kotlin.fir.session.environment.AbstractProjectEnvironment
 import org.jetbrains.kotlin.fir.resolve.ImplicitIntegerCoercionModuleCapability
 import org.jetbrains.kotlin.fir.resolve.providers.impl.FirBuiltinSyntheticFunctionInterfaceProvider
 import org.jetbrains.kotlin.fir.resolve.providers.impl.syntheticFunctionInterfacesSymbolProvider
@@ -169,7 +168,7 @@ open class FirFrontendFacade(testServices: TestServices) : FrontendFacade<FirOut
         moduleDataProvider: ModuleDataProvider,
         configuration: CompilerConfiguration,
         extensionRegistrars: List<FirExtensionRegistrar>,
-        jvmSessionFactoryContext: FirJvmSessionFactory.Context?,
+        jvmSessionFactoryContext: FirJvmSessionFactory.Context?
     ): FirSession {
         val languageVersionSettings = module.languageVersionSettings
         val targetPlatform = module.targetPlatform(testServices)
@@ -222,7 +221,6 @@ open class FirFrontendFacade(testServices: TestServices) : FrontendFacade<FirOut
                         extensionRegistrars,
                         languageVersionSettings,
                         jvmSessionFactoryContext,
-                        createJavaFacade = AbstractProjectEnvironment::getFirJavaFacade,
                     ).also(::registerExtraComponents)
                 }
             }
@@ -305,7 +303,7 @@ open class FirFrontendFacade(testServices: TestServices) : FrontendFacade<FirOut
             sessionConfigurator,
             jvmSessionFactoryContext,
             project,
-            ktFiles.values,
+            ktFiles.values
         )
 
         val firAnalyzerFacade = FirAnalyzerFacade(
@@ -374,7 +372,6 @@ open class FirFrontendFacade(testServices: TestServices) : FrontendFacade<FirOut
                     jvmSessionFactoryContext!!,
                     needRegisterJavaElementFinder = true,
                     kmpModuleKind = KmpModuleKind.SingleModule,
-                    createJavaFacade = AbstractProjectEnvironment::getFirJavaFacade,
                     init = sessionConfigurator,
                 ).also(::registerExtraComponents)
             }

@@ -91,7 +91,7 @@ object RedundantVisibilityModifierSyntaxChecker : FirDeclarationSyntaxChecker<Fi
     private fun checkElementAndReport(
         element: FirDeclaration,
         defaultVisibility: Visibility,
-    ): Unit = checkElementAndReport(
+    ) = checkElementAndReport(
         element,
         defaultVisibility,
         context.findClosest()
@@ -102,7 +102,7 @@ object RedundantVisibilityModifierSyntaxChecker : FirDeclarationSyntaxChecker<Fi
         element: FirDeclaration,
         defaultVisibility: Visibility,
         containingDeclarationSymbol: FirBasedSymbol<*>?,
-    ): Unit = checkElementWithImplicitVisibilityAndReport(
+    ) = checkElementWithImplicitVisibilityAndReport(
         element,
         element.implicitVisibility(defaultVisibility),
         containingDeclarationSymbol

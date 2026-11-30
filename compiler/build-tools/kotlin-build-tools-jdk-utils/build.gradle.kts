@@ -1,9 +1,11 @@
 
 import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     kotlin("jvm")
 }
 
@@ -14,17 +16,17 @@ dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-stdlib:$coreDepsVersion")
 }
 
-jvmToolchains {
-    jdkVersion = JdkMajorVersion.JDK_21_0
-    targetBytecodeVersion = JdkMajorVersion.JDK_1_8
+configureJvmToolchain(JdkMajorVersion.JDK_21_0)
 
-    // `classLoaderUtils.kt` references the JDK 9+ API under runtime check.
-    // So the modern JDK API should be available for compile tasks.
-    jdkApiVersion = jdkVersion
+java {
+    targetCompatibility = JavaVersion.VERSION_1_8
 }
 
 kotlin {
     explicitApi()
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_1_8)
+    }
     @OptIn(ExperimentalBuildToolsApi::class, ExperimentalKotlinGradlePluginApi::class)
     compilerVersion.set(libs.versions.kotlin.`for`.gradle.plugins.compilation)
 }

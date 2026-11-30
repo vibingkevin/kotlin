@@ -66,7 +66,7 @@ class SamWrapperTransformer(transformationInfo: SamWrapperTransformationInfo, pr
                 )
             }
 
-        }, LOADABLE_DESCRIPTORS_ATTRIBUTE_PROTOTYPES, ClassReader.SKIP_FRAMES)
+        }, ClassReader.SKIP_FRAMES)
         classBuilder.done(inliningContext.state.config.generateSmapCopyToAnnotation)
 
         return transformationResult

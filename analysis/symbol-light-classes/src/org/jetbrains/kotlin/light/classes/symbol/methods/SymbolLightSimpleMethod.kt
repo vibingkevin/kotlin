@@ -11,11 +11,9 @@ import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.mutate
 import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.KaSession
-import org.jetbrains.kotlin.analysis.api.components.asPsiType
-import org.jetbrains.kotlin.analysis.api.javaInterop.javaMethodName
-import org.jetbrains.kotlin.analysis.api.session.useSiteSession
 import org.jetbrains.kotlin.analysis.api.symbols.KaNamedFunctionSymbol
-import org.jetbrains.kotlin.analysis.api.types.*
+import org.jetbrains.kotlin.analysis.api.types.KaType
+import org.jetbrains.kotlin.analysis.api.types.KaTypeMappingMode
 import org.jetbrains.kotlin.asJava.builder.LightMemberOrigin
 import org.jetbrains.kotlin.asJava.classes.lazyPub
 import org.jetbrains.kotlin.lexer.KtTokens
@@ -54,7 +52,7 @@ internal open class SymbolLightSimpleMethod protected constructor(
             if (isJvmExposedBoxed) {
                 computeJvmExposeBoxedMethodName(functionSymbol, defaultName)
             } else {
-                functionSymbol.javaMethodName ?: defaultName
+                computeJvmMethodName(functionSymbol, defaultName)
             }
         }
     }
@@ -193,10 +191,9 @@ internal open class SymbolLightSimpleMethod protected constructor(
         withFunctionSymbol { it.isOverride }
     }
 
-    context(session: KaSession)
-    private fun isVoidType(type: KaType): Boolean {
+    private fun KaSession.isVoidType(type: KaType): Boolean {
         val expandedType = type.fullyExpandedType
-        return expandedType.classId == KaStandardTypeClassIds.UNIT && !expandedType.isMarkedNullable
+        return expandedType.isUnitType && !expandedType.isMarkedNullable
     }
 
     private val _returnedType: PsiType by lazyPub {
@@ -227,12 +224,11 @@ internal open class SymbolLightSimpleMethod protected constructor(
 
     companion object {
         /**
-         * @param suppressValueClass whether suppress the [containingClass] check for [isKotlinValueClass]
+         * @param suppressValueClass whether suppress the [containingClass] check for [isValueClass]
          * @param staticsFromCompanion whether this function was called to materialize static members from a companion object
          *  * inside the containing class
          */
-        context(_: KaSession)
-        internal fun createSimpleMethods(
+        internal fun KaSession.createSimpleMethods(
             containingClass: SymbolLightClassBase,
             result: MutableList<PsiMethod>,
             functionSymbol: KaNamedFunctionSymbol,
@@ -255,7 +251,7 @@ internal open class SymbolLightSimpleMethod protected constructor(
             val isNonMaterializableValueClassFunction = !suppressValueClass &&
                     // Static methods should be materialized even inside value classes if possible
                     !staticsFromCompanion &&
-                    containingClass.isKotlinValueClass &&
+                    containingClass.isValueClass &&
                     // Overrides are materialized by default
                     !functionSymbol.isOverride
 
@@ -267,11 +263,7 @@ internal open class SymbolLightSimpleMethod protected constructor(
                 methodIndexBase = methodIndex,
             ) { methodIndex, valueParameterPickMask, hasValueClassInParameterType ->
                 val hasMangledNameDueValueClassesInSignature = hasMangledNameDueValueClassesInSignature(
-                    // Not every value class in a parameter position mangles the name, so the check cannot be reused from above
-                    hasManglingValueClassInParameterType = hasManglingValueClassInParameterPosition(
-                        callableSymbol = functionSymbol,
-                        valueParameterPickMask = valueParameterPickMask,
-                    ),
+                    hasValueClassInParameterType = hasValueClassInParameterType,
                     hasValueClassInReturnType = hasValueClassInReturnType,
                     isTopLevel = isTopLevel,
                 )

@@ -5,22 +5,19 @@
 
 package org.jetbrains.kotlin.buildtools.internal.js
 
+import org.jetbrains.kotlin.buildtools.api.ProjectId
 import org.jetbrains.kotlin.buildtools.api.js.JsPlatformToolchain
-import org.jetbrains.kotlin.buildtools.api.js.operations.JsDtsGenerationOperation
 import org.jetbrains.kotlin.buildtools.api.js.operations.JsKlibCompilationOperation
 import org.jetbrains.kotlin.buildtools.api.js.operations.JsLinkingOperation
-import org.jetbrains.kotlin.buildtools.internal.js.operations.JsDtsGenerationOperationImpl
 import org.jetbrains.kotlin.buildtools.internal.js.operations.JsKlibCompilationOperationImpl
 import org.jetbrains.kotlin.buildtools.internal.js.operations.JsLinkingOperationImpl
+import java.io.File
 import java.nio.file.Path
 
-internal class JsPlatformToolchainImpl(private val compilerVersion: String) : JsPlatformToolchain {
+internal class JsPlatformToolchainImpl(private val compilerVersion: String, private val buildIdToSessionFlagFile: MutableMap<ProjectId, File>) : JsPlatformToolchain {
     override fun jsLinkingOperationBuilder(klib: Path, destination: Path): JsLinkingOperation.Builder =
-        JsLinkingOperationImpl(klib, destination)
+        JsLinkingOperationImpl(klib, destination, buildIdToSessionFlagFile = buildIdToSessionFlagFile)
 
     override fun jsKlibCompilationOperationBuilder(sources: List<Path>, destination: Path): JsKlibCompilationOperation.Builder =
-        JsKlibCompilationOperationImpl(sources, destination, compilerVersion = compilerVersion)
-
-    override fun jsDtsGenerationOperationBuilder(klibs: List<Path>, outputDirectory: Path): JsDtsGenerationOperation.Builder =
-        JsDtsGenerationOperationImpl(klibs, outputDirectory)
+        JsKlibCompilationOperationImpl(sources, destination, buildIdToSessionFlagFile = buildIdToSessionFlagFile, compilerVersion = compilerVersion)
 }

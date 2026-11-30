@@ -346,9 +346,6 @@ message Function {
   optional Type receiver_type = 5;
   optional int32 receiver_type_id = 8 [(type_id_in_table) = true];
 
-  optional Type companion_extension_receiver_type = 14;
-  optional int32 companion_extension_receiver_type_id = 15 [(type_id_in_table) = true];
-
   repeated Type context_receiver_type = 10;
   repeated int32 context_receiver_type_id = 11 [packed = true, (type_id_in_table) = true];
 
@@ -403,9 +400,6 @@ message Property {
 
   optional Type receiver_type = 5;
   optional int32 receiver_type_id = 10 [(type_id_in_table) = true];
-
-  optional Type companion_extension_receiver_type = 18;
-  optional int32 companion_extension_receiver_type_id = 19 [(type_id_in_table) = true];
 
   repeated Type context_receiver_type = 12;
   repeated int32 context_receiver_type_id = 13 [packed = true, (type_id_in_table) = true];
@@ -469,9 +463,6 @@ message ValueParameter {
   repeated Annotation annotation = 7;
 
   optional Annotation.Argument.Value annotation_parameter_default_value = 8;
-
-  optional Type equality_bound_type = 9;
-  optional int32 equality_bound_type_id = 10 [(type_id_in_table) = true];
 
   extensions 100 to 199;
 }
@@ -636,9 +627,6 @@ message Effect {
 
     // ReturnsResultOf(callable: ParameterReference)
     RETURNS_RESULT_OF = 3;
-
-    // ReturnsParameter(callable: ParameterReference)
-    RETURNS_PARAMETER = 4;
   }
   optional EffectType effect_type = 1;
 

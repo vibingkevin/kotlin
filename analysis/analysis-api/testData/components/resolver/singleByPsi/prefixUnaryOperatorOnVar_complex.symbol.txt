@@ -1,5 +1,5 @@
 KtPrefixExpression(80,83): '++f'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var f: Foo,
       /inc(<extension receiver>: R): R

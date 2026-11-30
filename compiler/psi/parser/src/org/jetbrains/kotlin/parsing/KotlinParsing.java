@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -50,7 +50,7 @@ public class KotlinParsing extends AbstractKotlinParsing {
             TokenSet.orSet(TokenSet.create(LBRACE, RBRACE), TYPE_REF_FIRST);
     private static final TokenSet COLON_COMMA_LBRACE_RBRACE_TYPE_REF_FIRST_SET =
             TokenSet.orSet(TokenSet.create(COLON, COMMA, LBRACE, RBRACE), TYPE_REF_FIRST);
-    private static final TokenSet RECEIVER_TYPE_TERMINATORS = TokenSet.create(DOT, SAFE_ACCESS, ERROR_SAFE_ACCESS);
+    private static final TokenSet RECEIVER_TYPE_TERMINATORS = TokenSet.create(DOT, SAFE_ACCESS);
     private static final TokenSet VALUE_PARAMETER_FIRST =
             TokenSet.orSet(
                     TokenSet.create(IDENTIFIER, LBRACKET, VAL_KEYWORD, VAR_KEYWORD),
@@ -134,12 +134,7 @@ public class KotlinParsing extends AbstractKotlinParsing {
                     if (topLevel && (atSet(definitelyOutOfReceiverSet) || at(LPAR))) return true;
                     if (topLevel && at(IDENTIFIER)) {
                         IElementType lookahead = lookahead(1);
-                        return lookahead != LT &&
-                               lookahead != DOT &&
-                               lookahead != SAFE_ACCESS &&
-                               lookahead != QUEST &&
-                               lookahead != ERROR_SAFE_ACCESS &&
-                               lookahead != OR;
+                        return lookahead != LT && lookahead != DOT && lookahead != SAFE_ACCESS && lookahead != QUEST;
                     }
                     return false;
                 }
@@ -180,7 +175,7 @@ public class KotlinParsing extends AbstractKotlinParsing {
         }
 
         checkUnclosedBlockComment();
-        fileMarker.done(FILE);
+        fileMarker.done(KT_FILE);
     }
 
     private void checkUnclosedBlockComment() {
@@ -259,7 +254,7 @@ public class KotlinParsing extends AbstractKotlinParsing {
         scriptMarker.done(SCRIPT);
         scriptMarker.setCustomEdgeTokenBinders(PRECEDING_ALL_BINDER, TRAILING_ALL_BINDER);
 
-        fileMarker.done(FILE);
+        fileMarker.done(KT_FILE);
     }
 
     private void checkForUnexpectedSymbols() {
@@ -1921,7 +1916,7 @@ public class KotlinParsing extends AbstractKotlinParsing {
 
         if (!receiverPresent) return false;
 
-        createTruncatedBuilder(lastDot).parseTypeRefWithoutIntersectionsOrUnions();
+        createTruncatedBuilder(lastDot).parseTypeRefWithoutIntersections();
 
         if (atSet(RECEIVER_TYPE_TERMINATORS)) {
             advance(); // expectation
@@ -2231,22 +2226,22 @@ public class KotlinParsing extends AbstractKotlinParsing {
         parseTypeRef(TokenSet.EMPTY);
     }
 
-    void parseTypeRefWithoutIntersectionsOrUnions() {
-        parseTypeRef(TokenSet.EMPTY, /* allowSimpleIntersectionTypes */ false, /* allowUnionTypes */ false);
+    void parseTypeRefWithoutIntersections() {
+        parseTypeRef(TokenSet.EMPTY, /* allowSimpleIntersectionTypes */ false);
     }
 
     void parseTypeRef(TokenSet extraRecoverySet) {
-        parseTypeRef(extraRecoverySet, /* allowSimpleIntersectionTypes */ true, /* allowUnionTypes */ true);
+        parseTypeRef(extraRecoverySet, /* allowSimpleIntersectionTypes */ true);
     }
 
-    private void parseTypeRef(TokenSet extraRecoverySet, boolean allowSimpleIntersectionTypes, boolean allowUnionTypes) {
-        PsiBuilder.Marker typeRefMarker = parseTypeRefContents(extraRecoverySet, allowSimpleIntersectionTypes, allowUnionTypes);
+    private void parseTypeRef(TokenSet extraRecoverySet, boolean allowSimpleIntersectionTypes) {
+        PsiBuilder.Marker typeRefMarker = parseTypeRefContents(extraRecoverySet, allowSimpleIntersectionTypes);
         typeRefMarker.done(TYPE_REFERENCE);
     }
 
     // The extraRecoverySet is needed for the foo(bar<x, 1, y>(z)) case, to tell whether we should stop
     // on expression-indicating symbols or not
-    private PsiBuilder.Marker parseTypeRefContents(TokenSet extraRecoverySet, boolean allowSimpleIntersectionTypes, boolean allowUnionTypes) {
+    private PsiBuilder.Marker parseTypeRefContents(TokenSet extraRecoverySet, boolean allowSimpleIntersectionTypes) {
         PsiBuilder.Marker typeRefMarker = mark();
 
         parseTypeModifierList();
@@ -2278,7 +2273,7 @@ public class KotlinParsing extends AbstractKotlinParsing {
 
             // This may be a function parameter list or just a parenthesized type
             advance(); // LPAR
-            parseTypeRefContents(TokenSet.EMPTY, /* allowSimpleIntersectionTypes */ true, true).drop(); // parenthesized types, no reference element around it is needed
+            parseTypeRefContents(TokenSet.EMPTY, /* allowSimpleIntersectionTypes */ true).drop(); // parenthesized types, no reference element around it is needed
 
             if (at(RPAR) && lookahead(1) != ARROW) {
                 // It's a parenthesized type
@@ -2320,31 +2315,13 @@ public class KotlinParsing extends AbstractKotlinParsing {
             leftTypeRef.done(TYPE_REFERENCE);
 
             advance(); // &
-            parseTypeRef(extraRecoverySet, /* allowSimpleIntersectionTypes */ true, /* allowUnionTypes */ false);
+            parseTypeRef(extraRecoverySet, /* allowSimpleIntersectionTypes */ true);
 
             intersectionType.done(INTERSECTION_TYPE);
             wasIntersection = true;
         }
 
-        boolean wasUnion = false;
-        if (allowUnionTypes && at(OR)) {
-            PsiBuilder.Marker firstTypeRef = typeElementMarker;
-
-            typeElementMarker = typeElementMarker.precede();
-            PsiBuilder.Marker unionType = firstTypeRef.precede();
-
-            firstTypeRef.done(TYPE_REFERENCE);
-
-            while (at(OR)) {
-                advance(); // |
-                parseTypeRef(extraRecoverySet, /* allowSimpleUnionTypes */ true, /* allowUnionTypes */ false);
-            }
-
-            unionType.done(UNION_TYPE);
-            wasUnion = true;
-        }
-
-        if (typeBeforeDot && at(DOT) && !wasIntersection && !wasUnion && !wasFunctionTypeParsed) {
+        if (typeBeforeDot && at(DOT) && !wasIntersection && !wasFunctionTypeParsed) {
             // This is a receiver for a function type
             //  A.(B) -> C
             //   ^

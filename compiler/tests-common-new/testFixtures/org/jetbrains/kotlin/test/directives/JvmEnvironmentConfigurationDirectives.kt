@@ -33,6 +33,10 @@ object JvmEnvironmentConfigurationDirectives : SimpleDirectivesContainer() {
 
     val USE_PSI_CLASS_FILES_READING by directive("Use a slower (PSI-based) class files reading implementation")
 
+    val USE_JAVAC by directive("Enable javac integration (has no effect on non-K1 tests)")
+    val JAVAC_EXPECTED_FILE by directive("Dump descriptors to .javac.txt file if $USE_JAVAC is enabled")
+    val SKIP_JAVAC by directive("Skip the test if $USE_JAVAC is enabled")
+
     val PROVIDE_JAVA_AS_BINARIES by directive(
         "Compile Kotlin with classpath JAR binaries for all .java sources instead of with .java sources themselves"
     )
@@ -73,14 +77,12 @@ object JvmEnvironmentConfigurationDirectives : SimpleDirectivesContainer() {
     )
 
     val USE_LEGACY_REFLECTION_IMPLEMENTATION by directive("Use legacy reflection implementation based on K1 compiler code")
-    val USE_K1_REFLECTION_IMPLEMENTATION_FOR_MEMBERS by directive(
-        "Use legacy reflection implementation based on K1 compiler code only for Kotlin member functions, " +
-                "Kotlin member properties and Java member properties"
-    )
     val LOAD_METADATA_DIRECTLY_IN_REFLECTION by directive(
         "Read metadata in kotlin-reflect directly, without first wrapping it in descriptors, " +
                 "like how it eventually will work after the K1-based implementation is removed"
     )
+
+    val USE_NEW_REFLECTION_FAKE_OVERRIDE_IMPLEMENTATION by directive("Use new reflection fake override implementation")
 
     val IGNORED_ANNOTATIONS_FOR_BRIDGES by stringDirective("Ignored annotations for bridges")
 

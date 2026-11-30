@@ -11,37 +11,35 @@ KtProperty(3,49): '// FILE: main.kt'
   null
 
 KtTypeReference(27,40): 'Hidden.Nested'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /Hidden.Nested
     ]
     diagnostic = ERROR<INVISIBLE_REFERENCE: Cannot access 'class Nested : Any': it is public in 'Hidden'.>
 
 KtUserType(27,40): 'Hidden.Nested'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /Hidden.Nested
     ]
     diagnostic = ERROR<INVISIBLE_REFERENCE: Cannot access 'class Nested : Any': it is public in 'Hidden'.>
 
 KtUserType(27,33): 'Hidden'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<INVISIBLE_REFERENCE: Cannot access 'class Nested : Any': it is public in 'Hidden'.>
 
 KtNameReferenceExpression(27,33): 'Hidden'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<INVISIBLE_REFERENCE: Cannot access 'class Nested : Any': it is public in 'Hidden'.>
 
 KtNameReferenceExpression(34,40): 'Nested'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /Hidden.Nested
     ]
@@ -56,5 +54,4 @@ KtConstantExpression(43,47): 'null'
 KtOperationReferenceExpression(47,49): '!!'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null

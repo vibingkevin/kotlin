@@ -1,3 +1,0 @@
-expression: this.value
-expression PSI: KtDotQualifiedExpression
-type: kotlin.String

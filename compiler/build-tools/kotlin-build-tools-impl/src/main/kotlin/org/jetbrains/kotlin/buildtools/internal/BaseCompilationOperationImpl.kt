@@ -3,11 +3,14 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
+@file:OptIn(ExperimentalCompilerArgument::class)
+
 package org.jetbrains.kotlin.buildtools.internal
 
 import org.jetbrains.kotlin.build.report.metrics.*
 import org.jetbrains.kotlin.build.report.reportPerformanceData
 import org.jetbrains.kotlin.buildtools.api.*
+import org.jetbrains.kotlin.buildtools.api.arguments.ExperimentalCompilerArgument
 import org.jetbrains.kotlin.buildtools.api.jvm.operations.JvmCompilationOperation.CompilerArgumentsLogLevel
 import org.jetbrains.kotlin.buildtools.api.trackers.CompilerLookupTracker
 import org.jetbrains.kotlin.buildtools.internal.DaemonExecutionPolicyImpl.Companion.DAEMON_RUN_DIR_PATH
@@ -28,7 +31,6 @@ import org.jetbrains.kotlin.cli.common.CLICompiler
 import org.jetbrains.kotlin.cli.common.CompilerSystemProperties
 import org.jetbrains.kotlin.cli.common.ExitCode
 import org.jetbrains.kotlin.cli.common.arguments.CommonCompilerArguments
-import org.jetbrains.kotlin.cli.jvm.plugins.PluginsLoader
 import org.jetbrains.kotlin.compilerRunner.KotlinCompilerRunnerUtils
 import org.jetbrains.kotlin.compilerRunner.toArgumentStrings
 import org.jetbrains.kotlin.config.Services
@@ -39,6 +41,7 @@ import org.jetbrains.kotlin.incremental.components.LookupInfo
 import org.jetbrains.kotlin.incremental.components.LookupTracker
 import org.jetbrains.kotlin.progress.CompilationCanceledStatus
 import java.io.ByteArrayOutputStream
+import java.io.File
 import java.io.ObjectOutputStream
 import java.io.Serializable
 import java.net.URLClassLoader
@@ -48,6 +51,7 @@ import java.rmi.RemoteException
 
 internal abstract class BaseCompilationOperationImpl<BtaCompilerArgs : CommonCompilerArgumentsImpl, CompilerArgs : CommonCompilerArguments>(
     override val compilerArguments: BtaCompilerArgs,
+    protected val buildIdToSessionFlagFile: MutableMap<ProjectId, File>,
 ) : CancellableBuildOperationImpl<CompilationResult>(), BaseCompilationOperation, BaseCompilationOperation.Builder {
 
     @UseFromImplModuleRestricted
@@ -65,18 +69,14 @@ internal abstract class BaseCompilationOperationImpl<BtaCompilerArgs : CommonCom
 
     operator fun <V> get(key: Option<V>): V = options[key]
 
+    @OptIn(UseFromImplModuleRestricted::class)
     operator fun <V> set(key: Option<V>, value: V) {
         options[key] = value
     }
 
     class Option<V>(id: String, default: V) : BaseOptionWithDefault<V>(id, defaultValue = default)
 
-    override fun executeCancellableImpl(
-        projectId: ProjectId,
-        executionPolicy: ExecutionPolicy,
-        logger: KotlinLogger?,
-        executionContext: ExecutionContext
-    ): CompilationResult {
+    override fun executeCancellableImpl(projectId: ProjectId, executionPolicy: ExecutionPolicy, logger: KotlinLogger?): CompilationResult {
         val compilerMessageRenderer = this[COMPILER_MESSAGE_RENDERER]
         val kotlinLogger = logger ?: DefaultKotlinLogger
         compilerArguments.reportRestrictedViolations(kotlinLogger)
@@ -85,25 +85,19 @@ internal abstract class BaseCompilationOperationImpl<BtaCompilerArgs : CommonCom
             return CompilationResult.COMPILATION_ERROR
         }
         val loggerAdapter = KotlinLoggerMessageCollectorAdapter(kotlinLogger, compilerMessageRenderer, compilerArguments[WERROR])
-        compilerArguments.reportArgumentParseWarnings(loggerAdapter, createAndPrepareCompilerArguments())
-        val hasArgumentParsingErrors = loggerAdapter.hasErrors()
-        val result = when (executionPolicy) {
+
+        return when (executionPolicy) {
             InProcessExecutionPolicyImpl -> {
-                compileInProcess(loggerAdapter, executionContext)
+                compileInProcess(loggerAdapter)
             }
             is DaemonExecutionPolicyImpl -> {
-                compileWithDaemon(executionPolicy, loggerAdapter, executionContext)
+                compileWithDaemon(projectId, executionPolicy, loggerAdapter)
             }
             else -> {
                 CompilationResult.COMPILATION_ERROR.also {
                     loggerAdapter.kotlinLogger.error("Unknown execution mode: ${executionPolicy::class.qualifiedName}")
                 }
             }
-        }
-        return if (hasArgumentParsingErrors && result == CompilationResult.COMPILATION_SUCCESS) {
-            CompilationResult.COMPILATION_ERROR
-        } else {
-            result
         }
     }
 
@@ -152,12 +146,15 @@ internal abstract class BaseCompilationOperationImpl<BtaCompilerArgs : CommonCom
     }
 
     private fun compileWithDaemon(
+        projectId: ProjectId,
         executionPolicy: DaemonExecutionPolicyImpl,
         loggerAdapter: KotlinLoggerMessageCollectorAdapter,
-        executionContext: ExecutionContext,
     ): CompilationResult {
         loggerAdapter.kotlinLogger.debug("Compiling using the daemon strategy")
         val compilerId = CompilerId.makeCompilerId(getCurrentClasspath())
+        val sessionIsAliveFlagFile = buildIdToSessionFlagFile.computeIfAbsent(projectId) {
+            createSessionIsAliveFlagFile()
+        }
 
         val daemonLogOptions = DaemonLogOptions(
             logsPath = executionPolicy[LOGS_PATH].absolutePathStringOrThrow(),
@@ -194,7 +191,7 @@ internal abstract class BaseCompilationOperationImpl<BtaCompilerArgs : CommonCom
             KotlinCompilerRunnerUtils.newDaemonConnection(
                 compilerId,
                 clientIsAliveFile,
-                executionContext.sessionIsAliveFlagFile.value,
+                sessionIsAliveFlagFile,
                 loggerAdapter,
                 loggerAdapter.kotlinLogger.isDebugEnabled || System.getProperty("kotlin.daemon.debug.log")?.toBooleanStrictOrNull() ?: true,
                 daemonJVMOptions = jvmOptions,
@@ -262,21 +259,20 @@ internal abstract class BaseCompilationOperationImpl<BtaCompilerArgs : CommonCom
 
     abstract fun shouldCompileIncrementally(): Boolean
 
-    protected open fun compileInProcess(loggerAdapter: KotlinLoggerMessageCollectorAdapter, executionContext: ExecutionContext): CompilationResult {
+    protected open fun compileInProcess(loggerAdapter: KotlinLoggerMessageCollectorAdapter): CompilationResult {
         loggerAdapter.kotlinLogger.debug("Compiling using the in-process strategy")
         val arguments = createAndPrepareCompilerArguments()
 
         return if (shouldCompileIncrementally()) {
-            compileIncrementallyInProcess(arguments, loggerAdapter, executionContext)
+            compileIncrementallyInProcess(arguments, loggerAdapter)
         } else {
-            compileInProcessWithoutIc(arguments, loggerAdapter, executionContext)
+            compileInProcessWithoutIc(arguments, loggerAdapter)
         }
     }
 
     abstract fun compileIncrementallyInProcess(
         arguments: CompilerArgs,
         loggerAdapter: KotlinLoggerMessageCollectorAdapter,
-        executionContext: ExecutionContext,
     ): CompilationResult
 
     abstract fun createCompiler(): CLICompiler<CompilerArgs>
@@ -286,7 +282,6 @@ internal abstract class BaseCompilationOperationImpl<BtaCompilerArgs : CommonCom
     private fun compileInProcessWithoutIc(
         arguments: CompilerArgs,
         loggerAdapter: KotlinLoggerMessageCollectorAdapter,
-        executionContext: ExecutionContext,
     ): CompilationResult {
         val compiler = createCompiler()
         arguments.addSources()
@@ -298,7 +293,6 @@ internal abstract class BaseCompilationOperationImpl<BtaCompilerArgs : CommonCom
             get(IMPORT_TRACKER)?.let { tracker: CompilerImportTracker ->
                 register(ImportTracker::class.java, ImportTrackerAdapter(tracker))
             }
-            executionContext.classloadersCache?.let { register(PluginsLoader::class.java, it.asPluginsLoader()) }
         }.build()
         logCompilerArguments(loggerAdapter, arguments, get(COMPILER_ARGUMENTS_LOG_LEVEL))
         val metricsReporter = getMetricsReporter()

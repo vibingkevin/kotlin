@@ -19,15 +19,16 @@ package org.jetbrains.kotlin.kapt.stubs
 import com.sun.tools.javac.code.BoundKind
 import com.sun.tools.javac.code.TypeTag
 import com.sun.tools.javac.tree.JCTree.*
-import org.jetbrains.kotlin.kapt.base.getJavacList
+import org.jetbrains.kotlin.kapt.base.mapJList
+import org.jetbrains.kotlin.kapt.base.mapJListIndexed
 import org.jetbrains.kotlin.kapt.javac.KaptTreeMaker
 import org.jetbrains.kotlin.kapt.stubs.ElementKind.*
-import org.jetbrains.kotlin.kapt.util.appendListIfNonEmpty
 import org.jetbrains.kotlin.utils.SmartList
 import org.jetbrains.org.objectweb.asm.Opcodes
 import org.jetbrains.org.objectweb.asm.signature.SignatureReader
 import org.jetbrains.org.objectweb.asm.signature.SignatureVisitor
 import java.util.*
+import com.sun.tools.javac.util.List as JavacList
 
 /*
     Root (Class)
@@ -88,51 +89,59 @@ internal enum class ElementKind {
 }
 
 private class SignatureNode(val kind: ElementKind, val name: String? = null) {
-    val children: MutableList<SignatureNode> = SmartList()
+    val children: MutableList<SignatureNode> = SmartList<SignatureNode>()
 }
 
 class SignatureParser(private val treeMaker: KaptTreeMaker) {
     class ClassGenericSignature(
-        val typeParameters: List<Pair<JCTypeParameter, String>>,
-        val superClass: Pair<JCExpression, String>,
-        val interfaces: List<Pair<JCExpression, String>>
+        val typeParameters: JavacList<JCTypeParameter>,
+        val superClass: JCExpression,
+        val interfaces: JavacList<JCExpression>
     )
 
     class MethodGenericSignature(
-        val typeParameters: List<Pair<JCTypeParameter, String>>,
-        val parameterTypes: List<Pair<JCExpression, String>>,
-        val exceptionTypes: List<Pair<JCExpression, String>>,
-        val returnType: Pair<JCExpression, String>?,
-    ) {
-        fun withRefinedReturnType(newReturnType: Pair<JCExpression, String>?) =
-            if (newReturnType == null) this
-            else MethodGenericSignature(
-                typeParameters,
-                parameterTypes,
-                exceptionTypes,
-                newReturnType
-            )
-    }
+        val typeParameters: JavacList<JCTypeParameter>,
+        val parameterTypes: JavacList<JCVariableDecl>,
+        val exceptionTypes: JavacList<JCExpression>,
+        val returnType: JCExpression?
+    )
 
-    fun parseClassSignature(signature: String): ClassGenericSignature {
+    fun parseClassSignature(
+        signature: String?,
+        rawSuperClass: JCExpression,
+        rawInterfaces: JavacList<JCExpression>
+    ): ClassGenericSignature {
+        if (signature == null) {
+            return ClassGenericSignature(JavacList.nil(), rawSuperClass, rawInterfaces)
+        }
+
         val root = parse(signature)
         val typeParameters = smartList()
         val superClasses = smartList()
         val interfaces = smartList()
         root.split(typeParameters, TypeParameter, superClasses, SuperClass, interfaces, Interface)
 
-        val parsedTypeParameters = typeParameters.map { parseTypeParameter(it) }
-        val superClass = parseType(superClasses.single().children.single())
-        val parsedInterfaces = interfaces.map { parseType(it.children.single()) }
-        return ClassGenericSignature(parsedTypeParameters, superClass, parsedInterfaces)
+        val jcTypeParameters = mapJList(typeParameters) { parseTypeParameter(it) }
+        val jcSuperClass = parseType(superClasses.single().children.single())
+        val jcInterfaces = mapJList(interfaces) { parseType(it.children.single()) }
+        return ClassGenericSignature(jcTypeParameters, jcSuperClass, jcInterfaces)
     }
 
     fun parseMethodSignature(
-        signature: String,
-        rawParameterTypes: List<Pair<JCExpression, String>>,
-        hasReturnType: Boolean,
-        nonErrorParameterTypeProvider: (Int, () -> Pair<JCExpression, String>) -> Pair<JCExpression, String>
+        signature: String?,
+        rawParameters: JavacList<JCVariableDecl>,
+        rawExceptionTypes: JavacList<JCExpression>,
+        rawReturnType: JCExpression?,
+        nonErrorParameterTypeProvider: (Int, () -> JCExpression) -> JCExpression
     ): MethodGenericSignature {
+        if (signature == null) {
+            val parameters = mapJListIndexed(rawParameters) { index, it ->
+                val nonErrorType = nonErrorParameterTypeProvider(index) { it.vartype }
+                treeMaker.VarDef(it.modifiers, it.getName(), nonErrorType, it.initializer)
+            }
+            return MethodGenericSignature(JavacList.nil(), parameters, rawExceptionTypes, rawReturnType)
+        }
+
         val root = parse(signature)
         val typeParameters = smartList()
         val parameterTypes = smartList()
@@ -140,20 +149,26 @@ class SignatureParser(private val treeMaker: KaptTreeMaker) {
         val returnTypes = smartList()
         root.split(typeParameters, TypeParameter, parameterTypes, ParameterType, exceptionTypes, ExceptionType, returnTypes, ReturnType)
 
-        val parsedTypeParameters = typeParameters.map { parseTypeParameter(it) }
-        assert(rawParameterTypes.size >= parameterTypes.size)
-        val offset = rawParameterTypes.size - parameterTypes.size
-        val parsedParameterTypes = rawParameterTypes.take(offset) + parameterTypes.mapIndexed { index, it ->
-            nonErrorParameterTypeProvider(index) { parseType(it.children.single()) }
+        val jcTypeParameters = mapJList(typeParameters) { parseTypeParameter(it) }
+        assert(rawParameters.size >= parameterTypes.size)
+        val offset = rawParameters.size - parameterTypes.size
+        val jcParameters = mapJListIndexed(parameterTypes) { index, it ->
+            val rawParameter = rawParameters[index + offset]
+            val nonErrorType = nonErrorParameterTypeProvider(index) { parseType(it.children.single()) }
+
+            treeMaker.VarDef(rawParameter.modifiers, rawParameter.getName(), nonErrorType, rawParameter.initializer)
         }
-        val parsedExceptionTypes = exceptionTypes.map { parseType(it) }
-        val returnType = if (hasReturnType) parseType(returnTypes.single().children.single()) else null
-        return MethodGenericSignature(parsedTypeParameters, parsedParameterTypes, parsedExceptionTypes, returnType)
+        val jcExceptionTypes = mapJList(exceptionTypes) { parseType(it) }
+        val jcReturnType = if (rawReturnType == null) null else parseType(returnTypes.single().children.single())
+        return MethodGenericSignature(jcTypeParameters, jcParameters, jcExceptionTypes, jcReturnType)
     }
 
     fun parseFieldSignature(
-        signature: String,
-    ): Pair<JCExpression, String> {
+        signature: String?,
+        rawType: JCExpression
+    ): JCExpression {
+        if (signature == null) return rawType
+
         val root = parse(signature)
         val superClass = root.children.single()
         assert(superClass.kind == SuperClass)
@@ -161,7 +176,7 @@ class SignatureParser(private val treeMaker: KaptTreeMaker) {
         return parseType(superClass.children.single())
     }
 
-    private fun parseTypeParameter(node: SignatureNode): Pair<JCTypeParameter, String> {
+    private fun parseTypeParameter(node: SignatureNode): JCTypeParameter {
         assert(node.kind == TypeParameter)
 
         val classBounds = smartList()
@@ -169,116 +184,76 @@ class SignatureParser(private val treeMaker: KaptTreeMaker) {
         node.split(classBounds, ClassBound, interfaceBounds, InterfaceBound)
         assert(classBounds.size <= 1)
 
-        val parsedClassBound = classBounds.firstOrNull()?.let { parseBound(it) }
-        val jcClassBound = parsedClassBound?.first
-        val parsedInterfaceBounds = interfaceBounds.map { parseBound(it) }
-        val jcInterfaceBounds = parsedInterfaceBounds.getJavacList()
+        val jcClassBound = classBounds.firstOrNull()?.let { parseBound(it) }
+        val jcInterfaceBounds = mapJList(interfaceBounds) { parseBound(it) }
         val allBounds = if (jcClassBound != null) jcInterfaceBounds.prepend(jcClassBound) else jcInterfaceBounds
-
-        val text = buildString {
-            append(node.name!!)
-            if (allBounds.isNotEmpty()) {
-                append(" extends ")
-            }
-            if (parsedClassBound != null) {
-                append(parsedClassBound.second)
-                append(" & ")
-            }
-            for ([_, parsedInterfaceBound] in parsedInterfaceBounds) {
-                append(parsedInterfaceBound)
-                append(" & ")
-            }
-            if (allBounds.isNotEmpty()) {
-                setLength(length - " & ".length)
-            }
-        }
-        return treeMaker.TypeParameter(treeMaker.name(node.name!!), allBounds) to text
+        return treeMaker.TypeParameter(treeMaker.name(node.name!!), allBounds)
     }
 
-    private fun parseBound(node: SignatureNode): Pair<JCExpression, String> {
+    private fun parseBound(node: SignatureNode): JCExpression {
         assert(node.kind == ClassBound || node.kind == InterfaceBound)
         return parseType(node.children.single())
     }
 
-    private fun parseType(node: SignatureNode): Pair<JCExpression, String> {
+    private fun parseType(node: SignatureNode): JCExpression {
         val kind = node.kind
         return when (kind) {
             ClassType -> {
                 val typeArgs = mutableListOf<SignatureNode>()
                 val innerClasses = mutableListOf<SignatureNode>()
                 node.split(typeArgs, TypeArgument, innerClasses, InnerClass)
-                val convertedTypeArgs: List<Pair<JCExpression, String>> = typeArgs.map { convertTypeArgument(it) }
 
-                val sb = StringBuilder()
-                sb.append(treeMaker.getQualifiedName(node.name!!))
-                sb.appendTypeArguments(convertedTypeArgs)
-                var expression = makeExpressionForClassTypeWithArguments(treeMaker.FqName(node.name), convertedTypeArgs)
-                if (innerClasses.isEmpty()) return expression to sb.toString()
+                var expression = makeExpressionForClassTypeWithArguments(treeMaker.FqName(node.name!!), typeArgs)
+                if (innerClasses.isEmpty()) return expression
 
                 for (innerClass in innerClasses) {
-                    val convertedInnerClassArgs: List<Pair<JCExpression, String>> =
-                        innerClass.children.map { convertTypeArgument(it) }
                     expression = makeExpressionForClassTypeWithArguments(
                         treeMaker.Select(expression, treeMaker.name(innerClass.name!!)),
-                        convertedInnerClassArgs
+                        innerClass.children
                     )
-                    sb.append(".").append(innerClass.name)
-                    sb.appendTypeArguments(convertedInnerClassArgs)
                 }
 
-                expression to sb.toString()
+                expression
             }
 
-            TypeVariable -> treeMaker.SimpleName(node.name!!) to node.name
-            ArrayType -> {
-                val elementType = parseType(node.children.single())
-                treeMaker.TypeArray(elementType.first) to "${elementType.second}[]"
-            }
+            TypeVariable -> treeMaker.SimpleName(node.name!!)
+            ArrayType -> treeMaker.TypeArray(parseType(node.children.single()))
             PrimitiveType -> {
-                when (node.name!!.single()) {
-                    'V' -> treeMaker.TypeIdent(TypeTag.VOID) to "void"
-                    'Z' -> treeMaker.TypeIdent(TypeTag.BOOLEAN) to "boolean"
-                    'C' -> treeMaker.TypeIdent(TypeTag.CHAR) to "char"
-                    'B' -> treeMaker.TypeIdent(TypeTag.BYTE) to "byte"
-                    'S' -> treeMaker.TypeIdent(TypeTag.SHORT) to "short"
-                    'I' -> treeMaker.TypeIdent(TypeTag.INT) to "int"
-                    'F' -> treeMaker.TypeIdent(TypeTag.FLOAT) to "float"
-                    'J' -> treeMaker.TypeIdent(TypeTag.LONG) to "long"
-                    'D' -> treeMaker.TypeIdent(TypeTag.DOUBLE) to "double"
+                val typeTag = when (node.name!!.single()) {
+                    'V' -> TypeTag.VOID
+                    'Z' -> TypeTag.BOOLEAN
+                    'C' -> TypeTag.CHAR
+                    'B' -> TypeTag.BYTE
+                    'S' -> TypeTag.SHORT
+                    'I' -> TypeTag.INT
+                    'F' -> TypeTag.FLOAT
+                    'J' -> TypeTag.LONG
+                    'D' -> TypeTag.DOUBLE
                     else -> error("Illegal primitive type ${node.name}")
                 }
+                treeMaker.TypeIdent(typeTag)
             }
 
             else -> error("Unsupported type: $node")
         }
     }
 
-    private fun makeExpressionForClassTypeWithArguments(
-        fqNameExpression: JCExpression,
-        args: List<Pair<JCExpression, String>>,
-    ): JCExpression {
+    private fun makeExpressionForClassTypeWithArguments(fqNameExpression: JCExpression, args: List<SignatureNode>): JCExpression {
         if (args.isEmpty()) return fqNameExpression
 
-        return treeMaker.TypeApply(fqNameExpression, args.getJavacList())
+        return treeMaker.TypeApply(fqNameExpression, mapJList(args) { arg ->
+            assert(arg.kind == TypeArgument) { "Unexpected kind ${arg.kind}, $TypeArgument expected" }
+            val variance = arg.name ?: return@mapJList treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.UNBOUND), null)
+
+            val argType = parseType(arg.children.single())
+            when (variance.single()) {
+                '=' -> argType
+                '+' -> treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.EXTENDS), argType)
+                '-' -> treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.SUPER), argType)
+                else -> error("Unknown variance, '=', '+' or '-' expected")
+            }
+        })
     }
-
-    private fun convertTypeArgument(arg: SignatureNode): Pair<JCExpression, String> {
-        assert(arg.kind == TypeArgument) { "Unexpected kind ${arg.kind}, $TypeArgument expected" }
-
-        val variance = arg.name ?: return treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.UNBOUND), null) to "?"
-        val argType = parseType(arg.children.single())
-        return when (variance.single()) {
-            '=' -> argType
-            '+' -> treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.EXTENDS), argType.first) to
-                    "? extends ${argType.second}"
-            '-' -> treeMaker.Wildcard(treeMaker.TypeBoundKind(BoundKind.SUPER), argType.first) to
-                    "? super ${argType.second}"
-            else -> error("Unknown variance, '=', '+' or '-' expected")
-        }
-    }
-
-    private fun StringBuilder.appendTypeArguments(typeArgs: List<Pair<JCExpression, String>>) =
-        appendListIfNonEmpty(typeArgs, "<", ">") { it.second }
 
     private fun parse(signature: String): SignatureNode {
         val parser = SignatureParserVisitor()

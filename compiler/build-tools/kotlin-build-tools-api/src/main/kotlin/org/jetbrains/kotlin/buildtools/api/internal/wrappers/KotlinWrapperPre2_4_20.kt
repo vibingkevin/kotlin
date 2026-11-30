@@ -27,10 +27,8 @@ import java.nio.file.Path
  */
 @Suppress("ClassName")
 internal class KotlinWrapperPre2_4_20(
-    override val base: KotlinToolchains,
-) : KotlinToolchains by base, KotlinToolchainsWrapper {
-
-    override val implClassloader: ClassLoader by lazy { getImplClassloader() }
+    private val base: KotlinToolchains,
+) : KotlinToolchains by base {
 
     @Suppress("UNCHECKED_CAST")
     override fun <T : KotlinToolchains.Toolchain> getToolchain(type: Class<T>): T = when (type) {
@@ -94,7 +92,7 @@ internal class KotlinWrapperPre2_4_20(
         override fun <V> set(key: JvmCompilerArguments.JvmCompilerArgument<V>, value: V) {
             when (key) {
                 JvmCompilerArguments.CLASSPATH,
-                @OptIn(RemovedCompilerArgument::class) JvmCompilerArguments.X_KLIB,
+                JvmCompilerArguments.X_KLIB,
                 JvmCompilerArguments.X_MODULE_PATH,
                     -> {
                     @Suppress("UNCHECKED_CAST")

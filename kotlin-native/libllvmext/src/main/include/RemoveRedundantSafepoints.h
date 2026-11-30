@@ -10,9 +10,20 @@
 
 LLVM_C_EXTERN_C_BEGIN
 
-void LLVMKotlinRemoveRedundantSafepoints(LLVMModuleRef M,
-                                         int IsSafePointInliningAllowed);
+enum SafepointExpansionMode {
+    SAFEPOINT_EXPANSION_NONE = 0,
+    SAFEPOINT_EXPANSION_NATIVE = 1,
+    SAFEPOINT_EXPANSION_CRT_FASTPATH = 2,
+    SAFEPOINT_EXPANSION_CRT_NO_FASTPATH = 3,
+};
+
+void LLVMKotlinRemoveRedundantSafepoints(
+    LLVMModuleRef module,
+    int isSafePointInliningAllowed,
+    int enableStackmap,
+    enum SafepointExpansionMode safepointExpansionMode,
+    int isHWAsanEnabled);
 
 LLVM_C_EXTERN_C_END
 
-#endif
+#endif // LIBLLVMEXT_REMOVE_REDUNDANT_SAFEPOINTS_H

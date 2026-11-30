@@ -8,6 +8,7 @@ package org.jetbrains.kotlin.backend.konan.lower
 import org.jetbrains.kotlin.backend.common.FileLoweringPass
 import org.jetbrains.kotlin.backend.common.lower.*
 import org.jetbrains.kotlin.backend.konan.*
+import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.backend.konan.ir.buildSimpleAnnotation
 import org.jetbrains.kotlin.backend.konan.IntrinsicType
 import org.jetbrains.kotlin.backend.konan.ir.tryGetIntrinsicType
@@ -38,7 +39,7 @@ enum class AtomicFunctionType {
 private var IrField.atomicFunction: MutableMap<AtomicFunctionType, IrSimpleFunction>? by irAttribute(copyByDefault = false)
 internal var IrSimpleFunction.volatileField: IrField? by irAttribute(copyByDefault = false)
 
-internal class VolatileFieldsLowering(val context: NativeLoweringContext) : FileLoweringPass {
+internal class VolatileFieldsLowering(val context: Context) : FileLoweringPass {
     private val symbols = context.symbols
     private val irBuiltins = context.irBuiltIns
     private fun IrBuilderWithScope.irByteToBool(expression: IrExpression) = irCall(symbols.areEqualByValue[PrimitiveBinaryType.BYTE]!!).apply {
@@ -65,10 +66,9 @@ internal class VolatileFieldsLowering(val context: NativeLoweringContext) : File
         require(scope != null)
         require(scope is IrClass || scope is IrFile)
         parent = scope
-        val receiverParameter = property.getter?.dispatchReceiverParameter
-        if (receiverParameter != null) {
+        if (scope is IrClass) {
             parameters += buildReceiverParameter {
-                type = receiverParameter.type
+                type = scope.defaultType
                 startOffset = irField.startOffset
                 endOffset = irField.endOffset
             }

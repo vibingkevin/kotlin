@@ -3,7 +3,7 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=WithoutFileAnnotationAndPack
   partSimpleName: "WithoutFileAnnotationAndPackageDeclarationKt"
   PACKAGE_DIRECTIVE
   IMPORT_LIST
-  FUNCTION[fqName=foo, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=foo]
+  FUN[fqName=foo, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=foo]
     MODIFIER_LIST[]
       ANNOTATION_ENTRY[hasValueArguments=false, shortName=ann]
         CONSTRUCTOR_CALLEE
@@ -15,6 +15,5 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=WithoutFileAnnotationAndPack
       NULLABLE_TYPE
         USER_TYPE
           REFERENCE_EXPRESSION[referencedName=String]
-    NULL[kind=NULL, value=null]
   CLASS[classId=/ann, fqName=ann, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=ann, superNames=[]]
     MODIFIER_LIST[annotation]

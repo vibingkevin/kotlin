@@ -85,10 +85,9 @@ class AdditionalBuiltInsMembersSignatureListsTest {
                     else
                         scope.getContributedFunctions(Name.identifier(stringName), NoLookupLocation.FROM_TEST)
 
-                val matchingFunction = functions.singleOrNull {
+                functions.singleOrNull {
                     it.isEffectivelyPublicApi && it.computeJvmDescriptor() == jvmDescriptor
-                }
-                if (matchingFunction == null) fail("Expected single function with signature $jvmDescriptor in $internalName")
+                } ?: fail("Expected single function with signature $jvmDescriptor in $internalName")
             }
         }
     }

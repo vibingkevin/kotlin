@@ -6,6 +6,8 @@
 package org.jetbrains.kotlin.buildtools.internal.wasm.operations
 
 import org.jetbrains.kotlin.buildtools.api.CompilationResult
+import org.jetbrains.kotlin.buildtools.api.ProjectId
+import org.jetbrains.kotlin.buildtools.api.arguments.ExperimentalCompilerArgument
 import org.jetbrains.kotlin.buildtools.api.wasm.operations.WasmLinkingOperation
 import org.jetbrains.kotlin.buildtools.internal.*
 import org.jetbrains.kotlin.buildtools.internal.arguments.WasmArgumentsImpl
@@ -17,23 +19,27 @@ import org.jetbrains.kotlin.daemon.common.CompileService
 import org.jetbrains.kotlin.daemon.common.IncrementalCompilationOptions
 import java.nio.file.Path
 
+@OptIn(ExperimentalCompilerArgument::class)
 internal class WasmLinkingOperationImpl private constructor(
     override val options: Options = Options(WasmLinkingOperation::class),
     override val klib: Path,
     override val destination: Path,
     compilerArguments: WasmArgumentsImpl = WasmArgumentsImpl(),
-) : BaseCompilationOperationImpl<WasmArgumentsImpl, KotlinWasmCompilerArguments>(compilerArguments),
+    buildIdToSessionFlagFile: MutableMap<ProjectId, java.io.File>,
+) : BaseCompilationOperationImpl<WasmArgumentsImpl, KotlinWasmCompilerArguments>(compilerArguments, buildIdToSessionFlagFile),
     WasmLinkingOperation, WasmLinkingOperation.Builder,
     DeepCopyable<WasmLinkingOperationImpl> {
     constructor(
         klib: Path,
         destination: Path,
         compilerArguments: WasmArgumentsImpl = WasmArgumentsImpl(),
+        buildIdToSessionFlagFile: MutableMap<ProjectId, java.io.File>,
     ) : this(
         options = Options(WasmLinkingOperation::class),
         klib = klib,
         destination = destination,
         compilerArguments = compilerArguments,
+        buildIdToSessionFlagFile = buildIdToSessionFlagFile
     ) {
         initializeOptions(this::class, options)
     }
@@ -46,6 +52,7 @@ internal class WasmLinkingOperationImpl private constructor(
             klib,
             destination,
             compilerArguments.deepCopy(),
+            buildIdToSessionFlagFile,
         )
     }
 
@@ -54,7 +61,6 @@ internal class WasmLinkingOperationImpl private constructor(
 
     @UseFromImplModuleRestricted
     override fun <V> set(key: WasmLinkingOperation.Option<V>, value: V) {
-        checkOptionIsAvailableForVersion(key)
         options[key] = value
     }
 
@@ -103,7 +109,6 @@ internal class WasmLinkingOperationImpl private constructor(
     override fun compileIncrementallyInProcess(
         arguments: KotlinWasmCompilerArguments,
         loggerAdapter: KotlinLoggerMessageCollectorAdapter,
-        executionContext: ExecutionContext
     ): CompilationResult {
         error("Linking doesn't support incremental compilation")
     }

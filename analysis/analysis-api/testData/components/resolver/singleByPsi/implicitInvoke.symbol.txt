@@ -1,5 +1,5 @@
 KtCallExpression(110,117): 'x(true)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       x(b: kotlin.Boolean): kotlin.Unit
     ]

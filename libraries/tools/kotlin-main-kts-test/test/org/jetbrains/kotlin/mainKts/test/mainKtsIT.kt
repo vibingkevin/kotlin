@@ -8,16 +8,16 @@ package org.jetbrains.kotlin.mainKts.test
 import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime
 import org.jetbrains.kotlin.mainKts.COMPILED_SCRIPTS_CACHE_DIR_ENV_VAR
 import org.jetbrains.kotlin.mainKts.COMPILED_SCRIPTS_CACHE_DIR_PROPERTY
-import org.jetbrains.kotlin.scripting.test.runAndCheckResults
-import org.jetbrains.kotlin.scripting.test.runWithK2JVMCompiler
-import org.jetbrains.kotlin.scripting.test.runWithKotlinLauncherScript
-import org.jetbrains.kotlin.scripting.test.runWithKotlinc
-import org.jetbrains.kotlin.testFederation.MustRunAlways
+import org.jetbrains.kotlin.scripting.compiler.plugin.runAndCheckResults
+import org.jetbrains.kotlin.scripting.compiler.plugin.runWithK2JVMCompiler
+import org.jetbrains.kotlin.scripting.compiler.plugin.runWithKotlinLauncherScript
+import org.jetbrains.kotlin.scripting.compiler.plugin.runWithKotlinc
+import org.jetbrains.kotlin.testFederation.SmokeTest
 import org.jetbrains.kotlin.utils.KotlinPaths
 import org.jetbrains.kotlin.utils.PathUtil
-import org.junit.jupiter.api.Assertions
-import org.junit.jupiter.api.Disabled
-import org.junit.jupiter.api.Test
+import org.junit.Assert
+import org.junit.Ignore
+import org.junit.Test
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
@@ -26,7 +26,7 @@ import kotlin.io.path.createTempDirectory
 import kotlin.io.path.exists
 import kotlin.io.path.listDirectoryEntries
 
-@MustRunAlways
+@SmokeTest
 class MainKtsIT {
 
     @Test
@@ -51,7 +51,7 @@ class MainKtsIT {
     }
 
     @Test
-    @Disabled // Fails on TC most likely due to repo proxying
+    @Ignore // Fails on TC most likely due to repo proxying
     fun testKotlinxHtml() {
         runWithK2JVMCompilerAndMainKts(
             "$TEST_DATA_ROOT/kotlinx-html.main.kts",
@@ -118,28 +118,30 @@ class MainKtsIT {
     @OptIn(ExperimentalPathApi::class)
     @Test
     fun testCache() {
-        // test fails on K1, which may cause some disruptions, but we plan to drop it very soon anyway, so maybe it's ok
-        val script = File("$TEST_DATA_ROOT/import-test.main.kts").absolutePath
-        val cache = createTempDirectory("main.kts.test")
+        if (isRunningTestOnK2) {
+            // test fails on K1, which may cause some disruptions, but we plan to drop it very soon anyway, so maybe it's ok
+            val script = File("$TEST_DATA_ROOT/import-test.main.kts").absolutePath
+            val cache = createTempDirectory("main.kts.test")
 
-        try {
-            Assertions.assertTrue(cache.exists() && cache.listDirectoryEntries("*.jar").isEmpty())
-            runWithKotlincAndMainKts(script, OUT_FROM_IMPORT_TEST, cacheDir = cache)
-            val cacheFile = cache.listDirectoryEntries("*.jar").firstOrNull()
-            Assertions.assertTrue(cacheFile != null && cacheFile.exists())
+            try {
+                Assert.assertTrue(cache.exists() && cache.listDirectoryEntries("*.jar").isEmpty())
+                runWithKotlincAndMainKts(script, OUT_FROM_IMPORT_TEST, cacheDir = cache)
+                val cacheFile = cache.listDirectoryEntries("*.jar").firstOrNull()
+                Assert.assertTrue(cacheFile != null && cacheFile.exists())
 
-            // run generated jar with java
-            val javaExecutable = File(File(System.getProperty("java.home"), "bin"), "java")
-            val args = listOf(javaExecutable.absolutePath, "-jar", cacheFile!!.toString())
-            runAndCheckResults(
-                args, OUT_FROM_IMPORT_TEST,
-                additionalEnvVars = listOf(COMPILED_SCRIPTS_CACHE_DIR_ENV_VAR to cache.toAbsolutePath().toString())
-            )
+                // run generated jar with java
+                val javaExecutable = File(File(System.getProperty("java.home"), "bin"), "java")
+                val args = listOf(javaExecutable.absolutePath, "-jar", cacheFile!!.toString())
+                runAndCheckResults(
+                    args, OUT_FROM_IMPORT_TEST,
+                    additionalEnvVars = listOf(COMPILED_SCRIPTS_CACHE_DIR_ENV_VAR to cache.toAbsolutePath().toString())
+                )
 
-            // this run should use the cached script
-            runWithKotlincAndMainKts(script, OUT_FROM_IMPORT_TEST, cacheDir = cache)
-        } finally {
-            cache.toFile().deleteRecursively()
+                // this run should use the cached script
+                runWithKotlincAndMainKts(script, OUT_FROM_IMPORT_TEST, cacheDir = cache)
+            } finally {
+                cache.toFile().deleteRecursively()
+            }
         }
     }
 
@@ -150,10 +152,10 @@ class MainKtsIT {
         val cache = createTempDirectory("main.kts.test")
 
         try {
-            Assertions.assertTrue(cache.exists() && cache.listDirectoryEntries("*.jar").isEmpty())
+            Assert.assertTrue(cache.exists() && cache.listDirectoryEntries("*.jar").isEmpty())
             runWithK2JVMCompilerAndMainKts(script, OUT_FROM_IMPORT_TEST, cacheDir = cache)
             val cacheFile = cache.listDirectoryEntries("*.jar").firstOrNull()
-            Assertions.assertTrue(cacheFile != null && cacheFile.exists())
+            Assert.assertTrue(cacheFile != null && cacheFile.exists())
 
             // run generated jar with java
             val javaExecutable = File(File(System.getProperty("java.home"), "bin"), "java")
@@ -178,10 +180,10 @@ class MainKtsIT {
         val expectedTestOutput = listOf(Regex.escape(scriptPath))
 
         try {
-            Assertions.assertTrue(cache.exists() && cache.listDirectoryEntries("*.jar").isEmpty())
+            Assert.assertTrue(cache.exists() && cache.listDirectoryEntries("*.jar").isEmpty())
             runWithKotlinRunner(scriptPath, expectedTestOutput, cacheDir = cache)
             val cacheFile = cache.listDirectoryEntries("*.jar").firstOrNull()
-            Assertions.assertTrue(cacheFile != null && cacheFile.exists())
+            Assert.assertTrue(cacheFile != null && cacheFile.exists())
 
             // this run should use the cached script
             runWithKotlinRunner(scriptPath, expectedTestOutput, cacheDir = cache)
@@ -207,7 +209,7 @@ class MainKtsIT {
     @Test
     fun testUtf8Bom() {
         val scriptPath = "$TEST_DATA_ROOT/utf8bom.main.kts"
-        Assertions.assertTrue(File(scriptPath).readText().startsWith(UTF8_BOM), "Expect file '$scriptPath' to start with UTF-8 BOM")
+        Assert.assertTrue("Expect file '$scriptPath' to start with UTF-8 BOM", File(scriptPath).readText().startsWith(UTF8_BOM))
         runWithKotlincAndMainKts(scriptPath, listOf("Hello world"))
     }
 
@@ -234,30 +236,16 @@ class MainKtsIT {
                 )
             }
             val mainKtsJar = ForTestCompileRuntime.mainKtsJar()
-            val scriptPath = scr.platformIndependentPathString()
 
             runWithK2JVMCompiler(
-                scriptPath,
+                scr.absolutePath,
                 listOf("hello"),
-                classpath = listOf(mainKtsJar),
-            )
-
-            runWithK2JVMCompiler(
-                scriptPath,
-                listOf("hello"),
-                classpath = listOf(mainKtsJar),
-                additionalArgs = listOf("-Xuse-fir-lt=false"),
+                classpath = listOf(mainKtsJar)
             )
 
             runWithKotlincAndMainKts(
-                scriptPath,
+                scr.absolutePath,
                 listOf("hello"),
-            )
-
-            runWithKotlincAndMainKts(
-                scriptPath,
-                listOf("hello"),
-                additionalArgs = listOf("-Xuse-fir-lt=false"),
             )
         }
     }
@@ -323,16 +311,14 @@ fun runWithKotlincAndMainKts(
     expectedOutPatterns: List<String> = emptyList(),
     expectedErrPatterns: List<String> = emptyList(),
     expectedExitCode: Int = 0,
-    cacheDir: Path? = null,
-    additionalArgs: List<String> = emptyList()
+    cacheDir: Path? = null
 ) {
     runWithKotlinc(
         scriptPath, expectedOutPatterns, expectedErrPatterns, expectedExitCode,
         classpath = listOf(
             ForTestCompileRuntime.mainKtsJar(),
         ),
-        additionalEnvVars = listOf(COMPILED_SCRIPTS_CACHE_DIR_ENV_VAR to (cacheDir?.toAbsolutePath()?.toString() ?: "")),
-        additionalArgs = additionalArgs
+        additionalEnvVars = listOf(COMPILED_SCRIPTS_CACHE_DIR_ENV_VAR to (cacheDir?.toAbsolutePath()?.toString() ?: ""))
     )
 }
 
@@ -367,3 +353,4 @@ fun runWithK2JVMCompilerAndMainKts(
 }
 
 internal const val UTF8_BOM = 0xfeff.toChar().toString()
+

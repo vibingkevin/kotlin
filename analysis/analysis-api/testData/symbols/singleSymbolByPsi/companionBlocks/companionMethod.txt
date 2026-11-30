@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /static1
   contextParameters: []
@@ -23,10 +22,7 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: static1
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: KaReceiverParameterSymbol:
-    anchorPsi: KtTypeReference
     annotations: []
     callableId: null
     contextParameters: []
@@ -43,14 +39,11 @@ KaNamedFunctionSymbol:
     name: <receiver>
     origin: SOURCE
     owningCallableSymbol: KaNamedFunctionSymbol(/static1)
-    psi: KtTypeReference
-    realPsi: KtTypeReference
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: Foo
-    typeParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(companionMethod.kt)
     getContainingJvmClassName: CompanionMethodKt
@@ -70,5 +63,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: static1
   importableFqName: static1

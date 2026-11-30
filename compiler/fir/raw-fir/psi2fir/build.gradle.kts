@@ -5,10 +5,11 @@
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-coverage-convention")
+    id("project-tests-convention")
     id("require-explicit-types")
 }
 
@@ -23,7 +24,6 @@ dependencies {
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter.api)
-    testImplementation(project(":compiler:multiplatform-parsing"))
     testRuntimeOnly(libs.junit.jupiter.engine)
     testRuntimeOnly(libs.junit.platform.launcher)
 
@@ -33,6 +33,8 @@ dependencies {
     testFixturesApi(commonDependency("org.jetbrains.kotlin:kotlin-reflect")) { isTransitive = false }
 
     testCompileOnly(kotlinTest("junit"))
+
+    testFixturesCompileOnly(intellijCore())
 }
 
 sourceSets {
@@ -55,7 +57,7 @@ kotlin {
 }
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         workingDir = rootDir
     }
 

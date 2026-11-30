@@ -1,0 +1,9 @@
+package = platform.ArkUI.OH_DisplayManager
+headers = window_manager/oh_display_capture.h window_manager/oh_display_info.h window_manager/oh_display_manager.h
+headerFilter = window_manager/**
+depends = Image_NativeModule
+linkerOpts = -lnative_display_manager
+strictEnums = NativeDisplayManager_Rotation
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

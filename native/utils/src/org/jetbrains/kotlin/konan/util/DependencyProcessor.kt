@@ -17,7 +17,9 @@
 package org.jetbrains.kotlin.konan.util
 
 import org.jetbrains.kotlin.io.propertyList
+import org.jetbrains.kotlin.konan.file.use
 import org.jetbrains.kotlin.konan.properties.KonanPropertiesLoader
+import org.jetbrains.kotlin.konan.properties.Properties
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.RandomAccessFile
@@ -25,7 +27,14 @@ import java.net.InetAddress
 import java.net.URL
 import java.net.UnknownHostException
 import java.nio.file.Paths
-import java.util.Properties
+
+internal fun parseDependenciesUrls(dependenciesUrl: String): List<String> {
+    val urls = dependenciesUrl.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+    if (urls.isEmpty()) {
+        throw IllegalStateException("No dependencies URLs configured in dependenciesUrl")
+    }
+    return urls
+}
 
 private val Properties.dependenciesUrl: String
     get() = getProperty("dependenciesUrl")
@@ -77,18 +86,13 @@ sealed class DependencySource {
     sealed class Remote : DependencySource() {
         class Public(val subDirectory: String? = null) : Remote()
         object Internal : Remote()
-
-        /**
-         * A dependency downloaded from an explicit, full [url] (host and filename need not follow the
-         * `dependenciesUrl/<name>.<ext>` convention). Used for artifacts that live outside the standard dependency
-         * repositories, e.g. a whole Xcode `.xip`.
-         */
-        class Url(val url: String) : Remote()
     }
 }
 
 /**
- * Inspects [dependencies] and downloads all the missing ones into [dependenciesDirectory] from [dependenciesUrl].
+ * Inspects [dependencies] and downloads all the missing ones into [dependenciesDirectory].
+ * [dependenciesUrl] may contain multiple comma-separated repository base URLs. For each dependency,
+ * repositories are tried in order; the first successful download is used.
  * If [airplaneMode] is true will throw a RuntimeException instead of downloading.
  */
 class DependencyProcessor(
@@ -104,6 +108,7 @@ class DependencyProcessor(
     private val deleteArchives: Boolean = true,
     private val archiveType: ArchiveType = ArchiveType.systemDefault,
 ) {
+    private val dependenciesUrls = parseDependenciesUrls(dependenciesUrl)
 
     private val dependenciesDirectory by lazy {
         dependenciesRoot.apply { mkdirs() }
@@ -183,7 +188,7 @@ class DependencyProcessor(
         }
     }
 
-    private fun downloadDependency(dependency: String, url: URL, archiveExtractor: ArchiveExtractor) {
+    private fun downloadDependency(dependency: String, baseUrls: List<String>, archiveExtractor: ArchiveExtractor) {
         val depDir = File(dependenciesDirectory, dependency)
         val depName = depDir.name
 
@@ -218,7 +223,8 @@ class DependencyProcessor(
                     Set `airplaneMode = false` in konan.properties to download it.
                 """.trimIndent())
             }
-            downloader.download(url, archive)
+            val sources = baseUrls.map { URL("$it/$fileName") }
+            downloader.downloadFirstAvailable(sources, archive)
         }
         println("Extracting dependency: $archive into $dependenciesDirectory")
         archiveExtractor.extract(archive, dependenciesDirectory, archiveType)
@@ -239,7 +245,6 @@ class DependencyProcessor(
                 is DependencySource.Local -> candidate.takeIf { it.path.exists() }
                 is DependencySource.Remote.Public -> candidate
                 DependencySource.Remote.Internal -> candidate.takeIf { InternalServer.isAvailable }
-                is DependencySource.Remote.Url -> candidate
             }
         }.firstOrNull()
 
@@ -306,18 +311,18 @@ class DependencyProcessor(
             RandomAccessFile(lockFile, "rw").use {
                 it.channel.lock().use {
                     remoteDependencies.forEach { (dependency, candidate) ->
-                        val fileName = "$dependency.${archiveType.fileExtension}"
-                        val url = when (candidate) {
-                            is DependencySource.Remote.Public -> if (candidate.subDirectory != null) {
-                                URL("$dependenciesUrl/${candidate.subDirectory}/$fileName")
-                            } else {
-                                URL("$dependenciesUrl/$fileName")
+                        val baseUrls = when (candidate) {
+                            is DependencySource.Remote.Public -> dependenciesUrls.map { url ->
+                                if (candidate.subDirectory != null) {
+                                    "$url/${candidate.subDirectory}"
+                                } else {
+                                    url
+                                }
                             }
-                            DependencySource.Remote.Internal -> URL("${InternalServer.url}/$fileName")
-                            is DependencySource.Remote.Url -> URL(candidate.url)
+                            DependencySource.Remote.Internal -> listOf(InternalServer.url)
                         }
                         // TODO: consider using different caches for different remotes.
-                        downloadDependency(dependency, url, archiveExtractor)
+                        downloadDependency(dependency, baseUrls, archiveExtractor)
                     }
                 }
             }

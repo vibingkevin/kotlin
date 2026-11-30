@@ -22,15 +22,13 @@
 @file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.SealedClassNonDeprecated::class, "22ExportedKotlinPackages3orgO6kotlinO3fooO6commonE24SealedClassNonDeprecatedC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.SealedNonOptInClass::class, "22ExportedKotlinPackages3orgO6kotlinO3fooO6commonE19SealedNonOptInClassC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.SealedOptInClass::class, "22ExportedKotlinPackages3orgO6kotlinO3fooO6commonE16SealedOptInClassC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.InterfaceC::class, "_ExportedKotlinPackages_org_kotlin_foo_InterfaceC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.QueryResult::class, "_ExportedKotlinPackages_org_kotlin_foo_QueryResult")
-@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.SealedInterfaceA::class, "_ExportedKotlinPackages_org_kotlin_foo_SealedInterfaceA")
-@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.SealedInterfaceB::class, "_ExportedKotlinPackages_org_kotlin_foo_SealedInterfaceB")
-@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.QueryResult.AsyncValue::class, "6common61_ExportedKotlinPackages_org_kotlin_foo_QueryResult_AsyncValueC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.QueryResult.Value::class, "6common56_ExportedKotlinPackages_org_kotlin_foo_QueryResult_ValueC")
+@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.InterfaceC::class, "_InterfaceC")
+@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.SealedInterfaceA::class, "_SealedInterfaceA")
+@file:kotlin.native.internal.objc.BindClassToObjCName(org.kotlin.foo.SealedInterfaceB::class, "_SealedInterfaceB")
 
 import kotlin.native.internal.ExportedBridge
 import kotlinx.cinterop.*
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ExportedBridge("org_kotlin_foo_ClassC_init_allocate")
 public fun org_kotlin_foo_ClassC_init_allocate(): kotlin.native.internal.NativePtr {
@@ -95,56 +93,6 @@ public fun org_kotlin_foo_DeprecatedWarningSubClass_init_initialize__TypesOfArgu
     val ____kt = kotlin.native.internal.ref.dereferenceExternalRCRef(__kt)!!
     val _result = run { kotlin.native.internal.initInstance(____kt, org.kotlin.foo.DeprecatedWarningSubClass()) }
     return run { _result; true }
-}
-
-@ExportedBridge("org_kotlin_foo_EnumClassA_ONE")
-public fun org_kotlin_foo_EnumClassA_ONE(): kotlin.native.internal.NativePtr {
-    val _result = run { org.kotlin.foo.EnumClassA.ONE }
-    return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_EnumClassA_THREE")
-public fun org_kotlin_foo_EnumClassA_THREE(): kotlin.native.internal.NativePtr {
-    val _result = run { org.kotlin.foo.EnumClassA.THREE }
-    return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_EnumClassA_TWO")
-public fun org_kotlin_foo_EnumClassA_TWO(): kotlin.native.internal.NativePtr {
-    val _result = run { org.kotlin.foo.EnumClassA.TWO }
-    return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_EnumClassA_ordinal")
-public fun org_kotlin_foo_EnumClassA_ordinal(self: kotlin.native.internal.NativePtr): Int {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as org.kotlin.foo.EnumClassA
-    val _result = run { __self.ordinal }
-    return _result
-}
-
-@ExportedBridge("org_kotlin_foo_EnumClassB_FIVE")
-public fun org_kotlin_foo_EnumClassB_FIVE(): kotlin.native.internal.NativePtr {
-    val _result = run { org.kotlin.foo.EnumClassB.FIVE }
-    return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_EnumClassB_FOUR")
-public fun org_kotlin_foo_EnumClassB_FOUR(): kotlin.native.internal.NativePtr {
-    val _result = run { org.kotlin.foo.EnumClassB.FOUR }
-    return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_EnumClassB_SIX")
-public fun org_kotlin_foo_EnumClassB_SIX(): kotlin.native.internal.NativePtr {
-    val _result = run { org.kotlin.foo.EnumClassB.SIX }
-    return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_EnumClassB_ordinal")
-public fun org_kotlin_foo_EnumClassB_ordinal(self: kotlin.native.internal.NativePtr): Int {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as org.kotlin.foo.EnumClassB
-    val _result = run { __self.ordinal }
-    return _result
 }
 
 @ExportedBridge("org_kotlin_foo_MyClassA_init_allocate")
@@ -240,46 +188,4 @@ public fun org_kotlin_foo_NonSealedOptInClass_init_initialize__TypesOfArguments_
     val ____kt = kotlin.native.internal.ref.dereferenceExternalRCRef(__kt)!!
     val _result = run { kotlin.native.internal.initInstance(____kt, org.kotlin.foo.NonSealedOptInClass()) }
     return run { _result; true }
-}
-
-@ExportedBridge("org_kotlin_foo_QueryResult_AsyncValue_init_allocate")
-public fun org_kotlin_foo_QueryResult_AsyncValue_init_allocate(): kotlin.native.internal.NativePtr {
-    val _result = run { kotlin.native.internal.createUninitializedInstance<org.kotlin.foo.QueryResult.AsyncValue<kotlin.Any?>>() }
-    return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_QueryResult_AsyncValue_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer_Swift_Optional_anyU20KotlinRuntimeSupport__KotlinBridgeable___")
-public fun org_kotlin_foo_QueryResult_AsyncValue_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer_Swift_Optional_anyU20KotlinRuntimeSupport__KotlinBridgeable___(__kt: kotlin.native.internal.NativePtr, value: kotlin.native.internal.NativePtr): Boolean {
-    val ____kt = kotlin.native.internal.ref.dereferenceExternalRCRef(__kt)!!
-    val __value = if (value == kotlin.native.internal.NativePtr.NULL) null else kotlin.native.internal.ref.dereferenceExternalRCRef(value) as kotlin.Any
-    val _result = run { kotlin.native.internal.initInstance(____kt, org.kotlin.foo.QueryResult.AsyncValue<kotlin.Any?>(__value)) }
-    return run { _result; true }
-}
-
-@ExportedBridge("org_kotlin_foo_QueryResult_AsyncValue_value_get")
-public fun org_kotlin_foo_QueryResult_AsyncValue_value_get(self: kotlin.native.internal.NativePtr): kotlin.native.internal.NativePtr {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as org.kotlin.foo.QueryResult.AsyncValue<kotlin.Any?>
-    val _result = run { __self.value }
-    return if (_result == null) kotlin.native.internal.NativePtr.NULL else kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_QueryResult_Value_init_allocate")
-public fun org_kotlin_foo_QueryResult_Value_init_allocate(): kotlin.native.internal.NativePtr {
-    val _result = run { kotlin.native.internal.createUninitializedInstance<org.kotlin.foo.QueryResult.Value<kotlin.Any?>>() }
-    return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("org_kotlin_foo_QueryResult_Value_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer_Swift_Optional_anyU20KotlinRuntimeSupport__KotlinBridgeable___")
-public fun org_kotlin_foo_QueryResult_Value_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer_Swift_Optional_anyU20KotlinRuntimeSupport__KotlinBridgeable___(__kt: kotlin.native.internal.NativePtr, value: kotlin.native.internal.NativePtr): Boolean {
-    val ____kt = kotlin.native.internal.ref.dereferenceExternalRCRef(__kt)!!
-    val __value = if (value == kotlin.native.internal.NativePtr.NULL) null else kotlin.native.internal.ref.dereferenceExternalRCRef(value) as kotlin.Any
-    val _result = run { kotlin.native.internal.initInstance(____kt, org.kotlin.foo.QueryResult.Value<kotlin.Any?>(__value)) }
-    return run { _result; true }
-}
-
-@ExportedBridge("org_kotlin_foo_QueryResult_Value_value_get")
-public fun org_kotlin_foo_QueryResult_Value_value_get(self: kotlin.native.internal.NativePtr): kotlin.native.internal.NativePtr {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as org.kotlin.foo.QueryResult.Value<kotlin.Any?>
-    val _result = run { __self.value }
-    return if (_result == null) kotlin.native.internal.NativePtr.NULL else kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
 }

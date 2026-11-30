@@ -130,7 +130,7 @@ private fun generateBtaOptions(arguments: List<Array<String>>, genDir: Path, kot
             val output = generator.generateArgumentsForLevel(currentLevel.level, currentLevel.parentName, currentLevel.additionalInterfaces)
             output.generatedFiles.forEach { [path, content] ->
                 val genFile = genDir.resolve(path)
-                GeneratorsFileUtil.writeFileIfContentChanged(genFile.toFile(), content, logNotChanged = false)
+                GeneratorsFileUtil.writeFileIfContentChanged(genFile.toFile(), content, logNotChanged = false, forbidGenerationOnTeamcity = false)
                 generatedFiles.add(genFile)
             }
             levelsToProcess += currentLevel.level.nestedLevels.flatMap { level ->
@@ -167,6 +167,7 @@ private fun generateBtaVersion(localArgs: Array<String>, genDir: Path, kotlinVer
             file = genFile.toFile(),
             newText = content,
             logNotChanged = false,
+            forbidGenerationOnTeamcity = false
         )
         generatedFiles.add(genFile)
     }
@@ -177,12 +178,21 @@ private fun generateBtaVersion(localArgs: Array<String>, genDir: Path, kotlinVer
 private fun SyntheticArgumentInterface.toLevelWithParent(
     targetPackage: String,
 ): LevelWithParent = LevelWithParent(
-    syntheticLevels.getValue(name),
+    KotlinCompilerArgumentsLevel(
+        name,
+        level.arguments.filter { it.restrictedToCompilerPhase == restrictedToCompilerPhase }.toSet(),
+        if (syntheticArgumentInterfaces.any { this in it.parentInterfaces }) {
+            setOf(DummyLevel)
+        } else emptySet(),
+        level.modifiers
+    ),
     parentInterfaces.firstOrNull()?.let {
         ClassName(targetPackage, it.name)
     } ?: ClassName(targetPackage, "CommonCompilerArguments"),
     parentInterfaces.map { ClassName(targetPackage, it.name) }
 )
+
+val DummyLevel = KotlinCompilerArgumentsLevel("", emptySet(), emptySet(), emptySet())
 
 internal interface BtaOptionsGenerator {
     val targetPackage: String

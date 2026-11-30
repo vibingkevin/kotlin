@@ -1,8 +1,6 @@
 KaKotlinPropertySymbol:
-  anchorPsi: KtProperty
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -20,13 +18,10 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(/KotlinClass.propertyWithFlexibleDnnImplicitType)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaFlexibleType:
       annotations: []
       type: java/util/function/Function<kotlin/String!, ft<T & Any, T?>>!
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -45,7 +40,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -62,13 +56,10 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: SOURCE
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaFlexibleType:
       annotations: []
       type: java/util/function/Function<kotlin/String!, ft<T & Any, T?>>!
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -83,7 +74,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: KotlinClass
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getPropertyWithFlexibleDnnImplicitType
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -96,6 +86,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -104,9 +95,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: propertyWithFlexibleDnnImplicitType
   origin: SOURCE
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -126,5 +114,7 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: KotlinClass
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getPropertyWithFlexibleDnnImplicitType
+  javaSetterName: null
   isInline: false
   importableFqName: null

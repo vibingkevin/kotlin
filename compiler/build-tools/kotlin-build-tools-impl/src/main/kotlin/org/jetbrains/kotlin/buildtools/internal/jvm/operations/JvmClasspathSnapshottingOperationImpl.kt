@@ -48,19 +48,11 @@ internal class JvmClasspathSnapshottingOperationImpl private constructor(
     override val usesApplicationEnvironment: Boolean
         get() = false
 
-    override fun executeImpl(
-        projectId: ProjectId,
-        executionPolicy: ExecutionPolicy,
-        logger: KotlinLogger?,
-        executionContext: ExecutionContext
-    ): ClasspathEntrySnapshot {
+    override fun executeImpl(projectId: ProjectId, executionPolicy: ExecutionPolicy, logger: KotlinLogger?): ClasspathEntrySnapshot {
         val granularity: ClassSnapshotGranularity = get(GRANULARITY)
         val parseInlinedLocalClasses: Boolean = get(PARSE_INLINED_LOCAL_CLASSES)
-        val expandTypeAliases: Boolean = get(EXPAND_TYPE_ALIASES)
         val origin = ClasspathEntrySnapshotter.snapshot(
-            classpathEntry.toFile(),
-            ClasspathEntrySnapshotter.Settings(granularity, parseInlinedLocalClasses, expandTypeAliases),
-            getMetricsReporter()
+            classpathEntry.toFile(), ClasspathEntrySnapshotter.Settings(granularity, parseInlinedLocalClasses), getMetricsReporter()
         )
         return ClasspathEntrySnapshotImpl(origin)
     }
@@ -78,7 +70,5 @@ internal class JvmClasspathSnapshottingOperationImpl private constructor(
         val GRANULARITY: Option<ClassSnapshotGranularity> = Option("GRANULARITY", ClassSnapshotGranularity.CLASS_MEMBER_LEVEL)
 
         val PARSE_INLINED_LOCAL_CLASSES: Option<Boolean> = Option("PARSE_INLINED_LOCAL_CLASSES", true)
-
-        val EXPAND_TYPE_ALIASES: Option<Boolean> = Option("EXPAND_TYPE_ALIASES", false)
     }
 }

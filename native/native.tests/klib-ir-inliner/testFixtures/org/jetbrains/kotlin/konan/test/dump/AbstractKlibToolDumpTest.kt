@@ -5,6 +5,7 @@
 
 package org.jetbrains.kotlin.konan.test.dump
 
+import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.konan.test.Fir2IrCliNativeFacade
 import org.jetbrains.kotlin.konan.test.FirCliNativeFacade
 import org.jetbrains.kotlin.konan.test.KlibSerializerNativeCliFacade
@@ -12,6 +13,7 @@ import org.jetbrains.kotlin.konan.test.NativePreSerializationLoweringCliFacade
 import org.jetbrains.kotlin.konan.test.blackbox.AbstractNativeCoreTest
 import org.jetbrains.kotlin.konan.test.services.CInteropTestSkipper
 import org.jetbrains.kotlin.konan.test.suppressors.NativeTestsSuppressor
+import org.jetbrains.kotlin.library.KotlinIrSignatureVersion
 import org.jetbrains.kotlin.platform.konan.NativePlatforms
 import org.jetbrains.kotlin.test.Constructor
 import org.jetbrains.kotlin.test.FirParser
@@ -23,6 +25,7 @@ import org.jetbrains.kotlin.test.builders.klibArtifactsHandlersStep
 import org.jetbrains.kotlin.test.builders.loweredIrHandlersStep
 import org.jetbrains.kotlin.test.configuration.commonIrHandlersForCodegenTest
 import org.jetbrains.kotlin.test.directives.ConfigurationDirectives.WITH_STDLIB
+import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives.LANGUAGE
 import org.jetbrains.kotlin.test.directives.configureFirParser
 import org.jetbrains.kotlin.test.frontend.fir.handlers.FirDiagnosticsHandler
 import org.jetbrains.kotlin.test.frontend.objcinterop.ObjCInteropFacade
@@ -35,9 +38,6 @@ import org.jetbrains.kotlin.test.utils.MultiModuleInfoDumper
 import org.junit.jupiter.api.Tag
 import java.io.File
 
-/**
- * An abstract test runner for one of the KLIB tool's `dump-XXX` commands.
- */
 @Tag("klib")
 abstract class AbstractKlibToolDumpTest : AbstractNativeCoreTest() {
     override fun configure(builder: TestConfigurationBuilder) = with(builder) {
@@ -55,10 +55,16 @@ abstract class AbstractKlibToolDumpTest : AbstractNativeCoreTest() {
         }
         defaultDirectives {
             +WITH_STDLIB
+            LANGUAGE with listOf(
+                "+${LanguageFeature.IrIntraModuleInlinerBeforeKlibSerialization.name}",
+                "+${LanguageFeature.IrCrossModuleInlinerBeforeKlibSerialization.name}",
+            )
         }
 
         useMetaTestConfigurators(::CInteropTestSkipper)
         useFailureSuppressors(::NativeTestsSuppressor)
+
+        facadeStep(::ObjCInteropFacade)
 
         configureFirParser(FirParser.LightTree)
         facadeStep(::FirCliNativeFacade)
@@ -76,47 +82,29 @@ abstract class AbstractKlibToolDumpTest : AbstractNativeCoreTest() {
 
         facadeStep(::KlibSerializerNativeCliFacade)
 
-        /*
-         * Both `KlibSerializerNativeCliFacade` and `ObjCInteropFacade` produce Klib artifact, which means that
-         * the later one rewrites the first one inside the test infra. Modules with objc interop are expected to
-         * have no kotlin files, so it's acceptable to just run the `ObjCInteropFacade` last so its output would
-         * be used for compilation of other modules
-         */
-        facadeStep(::ObjCInteropFacade)
-
         klibArtifactsHandlersStep {
             useHandlers(getDumpHandlers())
         }
     }
 
-    protected abstract fun getDumpHandlers(): List<Constructor<AbstractKlibToolDumpHandler<*>>>
+    protected abstract fun getDumpHandlers(): List<Constructor<AbstractKlibToolDumpHandler>>
 }
 
-/**
- * Implementations of this interface are supposed to keep various arguments that influence the way how
- * a certain kind of KLIB dump is performed. See inheritors for examples.
- */
-interface KlibToolDumpHandlerVariation {
-    val dumpFileSuffix: String
-}
-
-/**
- * An abstract test handler for one of the KLIB tool's `dump-XXX` commands.
- */
-abstract class AbstractKlibToolDumpHandler<V : KlibToolDumpHandlerVariation>(
+abstract class AbstractKlibToolDumpHandler(
     testServices: TestServices,
+    private val suffix: String?,
 ) : BinaryArtifactHandler<BinaryArtifacts.KLib>(
     testServices = testServices,
     artifactKind = ArtifactKinds.KLib,
     failureDisablesNextSteps = false,
     doNotRunIfThereWerePreviousFailures = false,
 ) {
-    protected abstract val variation: V
+    protected abstract val signatureVersion: KotlinIrSignatureVersion?
 
     private val dumper: MultiModuleInfoDumper = MultiModuleInfoDumper()
 
     final override fun processModule(module: TestModule, info: BinaryArtifacts.KLib) {
-        val dump = makeDump(info.outputFile, module) ?: return
+        val dump = makeDump(info.outputFile) ?: return
         dumper.builderForModule(module.name).appendLine(dump)
     }
 
@@ -125,7 +113,8 @@ abstract class AbstractKlibToolDumpHandler<V : KlibToolDumpHandlerVariation>(
 
         val dumpFile = buildString {
             append(originalTestDataFile.removeSuffix(".kt").removeSuffix(".def"))
-            append(variation.dumpFileSuffix)
+            suffix?.let { append('.').append(it) }
+            signatureVersion?.let { append(".v").append(it.number) }
             append(".txt")
         }
 
@@ -136,5 +125,5 @@ abstract class AbstractKlibToolDumpHandler<V : KlibToolDumpHandlerVariation>(
     }
 
     /** Returns the text of the dump, if dump is available for the given type of KLIB. */
-    protected abstract fun makeDump(klib: File, module: TestModule): String?
+    protected abstract fun makeDump(klib: File): String?
 }

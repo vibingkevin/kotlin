@@ -28,10 +28,12 @@ public actual inline fun <T> (suspend () -> T).startCoroutineUninterceptedOrRetu
 ): Any? {
     val wrappedCompletion = wrapWithContinuationImpl(completion)
     val function = this as? Function1<Continuation<T>, Any?>
-    return if (function == null)
-        startCoroutineUninterceptedOrReturnFallback(this, wrappedCompletion)
-    else
-        function.invoke(wrappedCompletion)
+    return invokeDirectCoroutine(wrappedCompletion) {
+        if (function == null)
+            startCoroutineUninterceptedOrReturnFallback(this, wrappedCompletion)
+        else
+            function.invoke(wrappedCompletion)
+    }
 }
 
 @Suppress("UNCHECKED_CAST")
@@ -66,10 +68,12 @@ public actual inline fun <R, T> (suspend R.() -> T).startCoroutineUninterceptedO
 ): Any? {
     val wrappedCompletion = wrapWithContinuationImpl(completion)
     val function = this as? Function2<R, Continuation<T>, Any?>
-    return if (function == null)
-        startCoroutineUninterceptedOrReturnFallback(this, receiver, wrappedCompletion)
-    else
-        function.invoke(receiver, wrappedCompletion)
+    return invokeDirectCoroutine(wrappedCompletion) {
+        if (function == null)
+            startCoroutineUninterceptedOrReturnFallback(this, receiver, wrappedCompletion)
+        else
+            function.invoke(receiver, wrappedCompletion)
+    }
 }
 
 @Suppress("UNCHECKED_CAST")
@@ -94,10 +98,12 @@ internal actual inline fun <R, P, T> (suspend R.(P) -> T).startCoroutineUninterc
 ): Any? {
     val wrappedCompletion = wrapWithContinuationImpl(completion)
     val function = this as? Function3<R, P, Continuation<T>, Any?>
-    return if (function == null)
-        startCoroutineUninterceptedOrReturnFallback(this, receiver, param, wrappedCompletion)
-    else
-        function.invoke(receiver, param, wrappedCompletion)
+    return invokeDirectCoroutine(wrappedCompletion) {
+        if (function == null)
+            startCoroutineUninterceptedOrReturnFallback(this, receiver, param, wrappedCompletion)
+        else
+            function.invoke(receiver, param, wrappedCompletion)
+    }
 }
 
 @Suppress("UNCHECKED_CAST")
@@ -291,6 +297,40 @@ internal inline fun createContinuationArgumentFromCallback(
 
         return Unit // Not suspended.
     }
+}
+
+@PublishedApi
+internal inline fun invokeDirectCoroutine(completion: Continuation<*>, invoke: () -> Any?): Any? {
+    val scope = beginDirectCoroutineProbe(completion) ?: return invoke()
+    var suspended = false
+    try {
+        val result = invoke()
+        suspended = result === COROUTINE_SUSPENDED
+        return result
+    } finally {
+        scope.finish(suspended)
+    }
+}
+
+@PublishedApi
+internal class DirectCoroutineProbeScope(
+    private val probe: ProbeCompletionContinuation<*>,
+    private val previous: CoroutineProbeActivation?,
+) {
+    @PublishedApi
+    internal fun finish(suspended: Boolean) {
+        CoroutineProbeActivationHolder.current = previous
+        if (!suspended) probe.finishBody()
+    }
+}
+
+@PublishedApi
+internal fun beginDirectCoroutineProbe(completion: Continuation<*>): DirectCoroutineProbeScope? {
+    val probe = (completion as? BaseContinuationImpl)?.completion as? ProbeCompletionContinuation<*>
+        ?: return null
+    val scope = DirectCoroutineProbeScope(probe, CoroutineProbeActivationHolder.current)
+    CoroutineProbeActivationHolder.current = beginCoroutineProbeActivation(completion)
+    return scope
 }
 
 @PublishedApi

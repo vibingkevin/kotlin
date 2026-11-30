@@ -1,7 +1,9 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
+    id("project-tests-convention")
     id("java-test-fixtures")
 }
 
@@ -33,7 +35,7 @@ sourceSets {
 configureKotlinCompileTasksGradleCompatibility()
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 }
 
 publish()

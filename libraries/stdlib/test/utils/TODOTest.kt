@@ -33,11 +33,11 @@ class TODOTest {
         }
     }
 
-    private fun assertNotImplemented(block: () -> Any?) {
+    private fun assertNotImplemented(block: () -> Unit) {
         assertFailsWith<NotImplementedError>(block = block)
     }
 
-    private fun assertNotImplementedWithMessage(message: String, block: () -> Any?) {
+    private fun assertNotImplementedWithMessage(message: String, block: () -> Unit) {
         val e = assertFailsWith<NotImplementedError>(block = block)
         assertTrue(message in e.message!!)
     }

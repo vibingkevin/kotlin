@@ -17,10 +17,9 @@
 package androidx.compose.compiler.plugins.kotlin
 
 import androidx.compose.compiler.plugins.kotlin.lower.DurableKeyVisitor
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
+import junit.framework.TestCase
 
-class DurableKeyTests {
+class DurableKeyTests : TestCase() {
     private fun visit(block: DurableKeyVisitor.() -> Unit) = DurableKeyVisitor().block()
 
     private fun DurableKeyVisitor.assertKey(prefix: String, expected: String) {
@@ -31,18 +30,16 @@ class DurableKeyTests {
 
     private fun DurableKeyVisitor.assertDuplicate(prefix: String, expected: String) {
         val [key, success] = buildPath(prefix)
-        assertEquals(expected, key)
+        assertEquals(key, expected)
         assert(!success) { "Expected duplicate, but wasn't: $key" }
     }
 
-    @Test
     fun testBasic() = visit {
         enter("a") {
             assertKey("b", "b/a")
         }
     }
 
-    @Test
     fun testBasicNonSiblings() = visit {
         enter("a") {
             assertKey("b", "b/a")
@@ -50,7 +47,6 @@ class DurableKeyTests {
         }
     }
 
-    @Test
     fun testSiblings() = visit {
         siblings("a") {
             enter("b") { assertKey("i", "i/b/a") }
@@ -60,7 +56,6 @@ class DurableKeyTests {
         }
     }
 
-    @Test
     fun testNestedSiblings() = visit {
         siblings("a") {
             siblings {
@@ -70,7 +65,6 @@ class DurableKeyTests {
         }
     }
 
-    @Test
     fun testDuplicateFailure() = visit {
         siblings("a") {
             enter("b") { assertKey("i", "i/b/a") }

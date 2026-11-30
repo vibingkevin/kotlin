@@ -6,12 +6,20 @@
 package org.jetbrains.kotlin.objcexport
 
 import org.jetbrains.kotlin.analysis.api.symbols.KaPropertySymbol
+import org.jetbrains.kotlin.backend.konan.objCMacroDefinitions
 import org.jetbrains.kotlin.objcexport.analysisApiUtils.getFunctionMethodBridge
 
+/**
+ * Setter needs to be defined only for properties with [reservedPropertyNames]
+ * ```c
+ * @interface Foo
+ * @property (getter=bool, setter=setBool) BOOL bool_
+ * @end
+ * ```
+ */
 internal fun ObjCExportContext.getObjCPropertySetter(symbol: KaPropertySymbol, objCName: String): String? {
-    // See KaPropertySymbol.requiresAccessor() to know when an explicit setter is required.
-    if (!symbol.needsAccessor(objCName, exportSession.configuration.explicitMethodFamilyName))
-        return null
+
+    if (!symbol.hasReservedName && symbol.name.asString() !in objCMacroDefinitions) return null
 
     val setterName = symbol.setter?.let {
         val setterSelector = getSelector(it, getFunctionMethodBridge(it))

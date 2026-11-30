@@ -11,7 +11,6 @@ import org.jetbrains.kotlin.wasm.test.handlers.WasmVMException
 import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import org.opentest4j.MultipleFailuresError
 import org.opentest4j.TestAbortedException
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
@@ -38,12 +37,10 @@ class CustomWasmWasiCompilerFirstStageSanity :
 
     @Test
     fun checkIncorrectBoxResult() {
-        val exception = assertThrows<MultipleFailuresError> {
+        val exception = assertThrows<WasmVMException> {
             runTest(testDataRoot + "incorrectBoxResult.kt")
         }
-        checkIncorrectBoxResult(exception.failures[0] as WasmVMException, "incorrectBoxResult/dev")
-        checkIncorrectBoxResult(exception.failures[1] as WasmVMException, "incorrectBoxResult/dce")
-        assertEquals(2, exception.failures.size)
+        checkIncorrectBoxResult(exception, "incorrectBoxResult")
     }
 
     private fun checkIncorrectBoxResult(exception: WasmVMException, testName: String) {
@@ -52,7 +49,7 @@ class CustomWasmWasiCompilerFirstStageSanity :
         exception.cause!!.message!!.let {
             // WASI helper uses single quotes: Expected 'OK'
             assertContains(it, "Wrong box result 'FAIL'; Expected 'OK'", message = it)
-            assertContains(it, testName)
+            assertContains(it, "$testName/dev")
         }
     }
 
@@ -67,12 +64,10 @@ class CustomWasmWasiCompilerFirstStageSanity :
 
     @Test
     fun checkNotMutedWithIgnoreRuntimeErrors2ndStage() {
-        val exception = assertThrows<MultipleFailuresError> {
+        val exception = assertThrows<WasmVMException> {
             runTest(testDataRoot + "mutedWithIgnoreRuntimeErrors2ndStage.kt")
         }
-        checkIncorrectBoxResult(exception.failures[0] as WasmVMException, "mutedWithIgnoreRuntimeErrors2ndStage/dev")
-        checkIncorrectBoxResult(exception.failures[1] as WasmVMException, "mutedWithIgnoreRuntimeErrors2ndStage/dce")
-        assertEquals(2, exception.failures.size)
+        checkIncorrectBoxResult(exception, "mutedWithIgnoreRuntimeErrors2ndStage")
     }
 
     @Test

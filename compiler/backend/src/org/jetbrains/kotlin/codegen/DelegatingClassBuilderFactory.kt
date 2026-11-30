@@ -16,12 +16,12 @@
 
 package org.jetbrains.kotlin.codegen
 
-import org.jetbrains.kotlin.ir.declarations.IrClass
+import org.jetbrains.kotlin.resolve.jvm.diagnostics.JvmDeclarationOrigin
 
 abstract class DelegatingClassBuilderFactory(
     protected val delegate: ClassBuilderFactory
 ) : ClassBuilderFactory by delegate {
-    abstract override fun newClassBuilder(origin: IrClass?): DelegatingClassBuilder
+    abstract override fun newClassBuilder(origin: JvmDeclarationOrigin): DelegatingClassBuilder
 
     override fun asBytes(builder: ClassBuilder?): ByteArray? {
         return delegate.asBytes((builder as DelegatingClassBuilder).delegate)

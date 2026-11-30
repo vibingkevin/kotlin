@@ -262,6 +262,20 @@ fun Project.registerNativeReleasedDistribution(version: String): Provider<Native
 
 /**
  * Get Native bootstrap distribution.
+ *
+ * The Native bootstrap distribution is a prebuilt HOST toolchain (host libclang
+ * cinterop tooling and the host konanc used while building the compiler). It does
+ * not need OHOS support. By default it tracks [bootstrapKotlinVersion], but under a
+ * local bootstrap (`bootstrap.local`) that version (e.g. a `*-SNAPSHOT`) only has the
+ * locally-published JVM artifacts in `build/repo` and no `kotlin-native-prebuilt`
+ * tarball. `kotlin.native.bootstrap.prebuilt.version` overrides just this prebuilt's
+ * version so it can resolve from an upstream bootstrap repository, while the JVM
+ * plugin classpath keeps using the OHOS-aware `kotlin-native-utils` at
+ * [bootstrapKotlinVersion]. This keeps the OHOS build reproducible on any machine
+ * (the host bootstrap is downloaded, not taken from a pre-existing local artifact).
  */
 fun Project.registerNativeBootstrapDistribution(): Provider<NativeDistribution> =
-        registerNativeReleasedDistribution(bootstrapKotlinVersion)
+        registerNativeReleasedDistribution(
+                providers.gradleProperty("kotlin.native.bootstrap.prebuilt.version")
+                        .getOrElse(bootstrapKotlinVersion)
+        )

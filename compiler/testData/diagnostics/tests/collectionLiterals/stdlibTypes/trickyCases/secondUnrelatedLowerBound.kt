@@ -1,3 +1,4 @@
+// LANGUAGE: +CollectionLiterals
 // RUN_PIPELINE_TILL: BACKEND
 
 fun cond(): Boolean = true

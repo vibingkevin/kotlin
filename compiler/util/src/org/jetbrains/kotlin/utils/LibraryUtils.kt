@@ -39,7 +39,7 @@ object LibraryUtils {
         if (manifestProperties != null) {
             try {
                 val properties = Properties()
-                manifestProperties.use { properties.load(it) }
+                properties.load(manifestProperties)
                 jsStdLib = properties.getPropertyOrFail("manifest.impl.title.kotlin.javascript.stdlib")
             }
             catch (e: IOException) {

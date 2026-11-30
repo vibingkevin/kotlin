@@ -1,5 +1,5 @@
 KtCallableReferenceExpression(114,120): '::Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(value: kotlin.String): Anno
     ]

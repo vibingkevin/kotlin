@@ -11,10 +11,10 @@
 #include "gtest/gtest.h"
 
 #include "GCImplTestSupport.hpp"
-#include "mm/GlobalData.hpp"
-#include "mm/SafePoint.hpp"
+#include "GlobalData.hpp"
+#include "SafePoint.hpp"
 #include "TestSupport.hpp"
-#include "gc/TracingGCTest.hpp"
+#include "TracingGCTest.hpp"
 
 using namespace kotlin;
 

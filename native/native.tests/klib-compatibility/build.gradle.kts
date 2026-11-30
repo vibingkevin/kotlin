@@ -6,13 +6,15 @@ import org.jetbrains.kotlin.konan.util.DependencyDirectories
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
-val llvmDevBinaryDataUsage = configurations.create("llvmDevBinaryDataUsage") {
+val llvmDevBinaryDataUsage by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
 }
@@ -23,6 +25,7 @@ dependencies {
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testApi(libs.junit.vintage.engine)
 
     testFixturesApi(testFixtures(project(":compiler:tests-common")))
     testFixturesApi(testFixtures(project(":compiler:tests-common-new")))
@@ -175,12 +178,13 @@ customFirstStageTest("2.0.0")
 customFirstStageTest("2.1.0")
 customFirstStageTest("2.2.0")
 customFirstStageTest("2.3.0")
-customFirstStageTest("2.4.0")
+customFirstStageTest("2.4.0-Beta2")
 // TODO: Add a new task for the "custom-first-stage" test here.
 
 /* Custom-second-stage test task for the two compiler major versions: previous one and the latest one . */
 // TODO: Keep updating two following compiler versions to be the previous and latest ones.
-customSecondStageTest("2.4.0")
+customSecondStageTest("2.3.0")
+customSecondStageTest("2.4.0-Beta2") // TODO: change for 2.4.0, as soon it's released
 // add `customSecondStageTest("2.5.0-Beta1")`, as soon it is released, and remove 2.3.0
 
 // Backward and forward tests must be executed in the different Gradle tasks, depending on one configuration `customCompiler_$version` and task `unarchiveCustomCompiler_$version`
@@ -192,10 +196,10 @@ customSecondStageTest("2.4.0")
 // Should backward and forward tests be executed together in one Gradle task -> so/dylib versions would be inevitably mixed up
 
 // TODO: Drop these short tasks after KT-84712, when full tasks `testCustomFirstStage_$version` and `testCustomSecondStage_$version` will become very fast
-customStagesAggregateTest("2.4.0", "first")
-customStagesAggregateTest("2.4.0", "second")
+customStagesAggregateTest("2.3.0", "first")
+customStagesAggregateTest("2.3.0", "second")
 // TODO: Drop the next one after KTI migrates to execution of  `testMinimalInAggregate_firstStage` and `testMinimalInAggregate_secondStage`
-customCompilerTest(CustomCompilerVersion("2.4.0"), "testMinimalInAggregate", "aggregate-first-stage")
+customCompilerTest(CustomCompilerVersion("2.3.0"), "testMinimalInAggregate", "aggregate-first-stage")
 
 projectTests {
     testGenerator("org.jetbrains.kotlin.generators.tests.GenerateNativeKlibCompatibilityTestsKt", generateTestsInBuildDirectory = true) {

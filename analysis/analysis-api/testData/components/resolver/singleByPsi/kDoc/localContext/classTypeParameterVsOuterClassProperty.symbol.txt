@@ -1,5 +1,5 @@
 KDocName(74,76): 'TT'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       TT
     ]

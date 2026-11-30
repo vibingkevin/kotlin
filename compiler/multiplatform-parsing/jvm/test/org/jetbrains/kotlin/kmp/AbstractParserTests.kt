@@ -21,7 +21,8 @@ abstract class AbstractParserTests<OldParseElement> : AbstractRecognizerTests<
         >(), Disposable {
 
     init {
-        System.setProperty("ide.can.use.coroutines.fork", "false")
+        // TODO: Remove it once KT-81457 is fixed
+        System.setProperty("ide.enable.implicit.blocking.context", "false")
     }
 
     protected val disposable = Disposer.newDisposable("Disposable for `${javaClass.simpleName}`")

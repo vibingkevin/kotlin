@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /Marked.mustUse
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: mustUse
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -43,11 +40,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: mustUse
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: [
     kotlin/IgnorableReturnValue()
       psi: KtAnnotationEntry
@@ -74,8 +69,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: ignorable
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -94,11 +87,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: ExplicitlyIgnorable
-  javaMethodName: ignorable
   importableFqName: null
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: [
     kotlin/MustUseReturnValues()
       psi: KtAnnotationEntry
@@ -118,8 +109,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Marked
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -135,7 +124,6 @@ KaNamedClassSymbol:
   importableFqName: Marked
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /unspecified
   contextParameters: []
@@ -159,8 +147,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: unspecified
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -175,5 +161,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: unspecified
   importableFqName: unspecified

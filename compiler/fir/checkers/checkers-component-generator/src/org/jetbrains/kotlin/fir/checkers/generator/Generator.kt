@@ -144,13 +144,13 @@ class Generator(
                 for ([alias, _] in configuration.aliases.values) {
                     println("override ${alias.valDeclaration}")
                     withIndent {
-                        println("field: ${alias.mutableSetType} = []")
+                        println("field: ${alias.mutableSetType} = mutableSetOf()")
                     }
                 }
                 for ([fieldName, classFqn] in configuration.additionalCheckers) {
                     println("override val $fieldName: ${classFqn.simpleName.setType}")
                     withIndent {
-                        println("field: ${classFqn.simpleName.mutableSetType} = []")
+                        println("field: ${classFqn.simpleName.mutableSetType} = mutableSetOf()")
                     }
                 }
                 println()
@@ -317,7 +317,11 @@ class Generator(
             withIndent {
                 println("try {")
                 withIndent {
-                    println("checker.check(element, context = context, reporter = reporter)")
+                    println("context(context, reporter) {")
+                    withIndent {
+                        println("checker.check(element)")
+                    }
+                    println("}")
                 }
                 println("} catch (e: Exception) {")
                 withIndent {

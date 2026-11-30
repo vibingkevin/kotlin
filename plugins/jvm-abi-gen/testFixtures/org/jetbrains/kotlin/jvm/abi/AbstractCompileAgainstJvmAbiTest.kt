@@ -1,12 +1,11 @@
 package org.jetbrains.kotlin.jvm.abi
 
-import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime
-import org.junit.jupiter.api.Assertions.assertEquals
+import java.io.File
 import java.net.URLClassLoader
 
 abstract class AbstractCompileAgainstJvmAbiTest : BaseJvmAbiTest() {
-    fun runTest(path: String) {
-        val testDir = ForTestCompileRuntime.transformTestDataPath(path)
+    fun doTest(path: String) {
+        val testDir = File(path)
         val lib = Compilation(testDir, "lib").also { make(it) }
         val app = Compilation(testDir, "app", dependencies = listOf(lib)).also { make(it) }
         runApp(app)

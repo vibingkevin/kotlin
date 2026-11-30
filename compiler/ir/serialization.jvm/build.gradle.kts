@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
@@ -7,9 +8,11 @@ plugins {
 dependencies {
     api(project(":compiler:ir.tree"))
     api(project(":compiler:ir.serialization.common"))
-    implementation(project(":compiler:config.jvm"))
-    implementation(project(":core:compiler.common.jvm"))
+    implementation(project(":compiler:frontend"))
+    implementation(project(":core:descriptors"))
+    implementation(project(":core:descriptors.jvm"))
     implementation(project(":kotlin-util-klib-metadata"))
+    implementation(project(":compiler:frontend.java"))
 }
 
 optInToUnsafeDuringIrConstructionAPI()

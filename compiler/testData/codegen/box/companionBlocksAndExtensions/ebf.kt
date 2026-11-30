@@ -1,5 +1,5 @@
 // ISSUE: KT-87192
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 // WITH_STDLIB
 class C {
     companion {

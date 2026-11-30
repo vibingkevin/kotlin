@@ -26,7 +26,7 @@ KtBlockExpression(30,76): '{'
   null
 
 KtClassLiteralExpression(36,50): 'MyClass::class'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -34,8 +34,7 @@ KtClassLiteralExpression(36,50): 'MyClass::class'
 KtNameReferenceExpression(36,43): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -44,7 +43,7 @@ KtClassLiteralExpression(55,74): 'MyClass<Int>::class'
   null
 
 KtCallExpression(55,67): 'MyClass<Int>'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       <constructor>(): MyClass<T>
     ]
@@ -53,8 +52,7 @@ KtCallExpression(55,67): 'MyClass<Int>'
 KtNameReferenceExpression(55,62): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -66,13 +64,13 @@ KtTypeProjection(63,66): 'Int'
   null
 
 KtTypeReference(63,66): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(63,66): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -80,8 +78,7 @@ KtUserType(63,66): 'Int'
 KtNameReferenceExpression(63,66): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]

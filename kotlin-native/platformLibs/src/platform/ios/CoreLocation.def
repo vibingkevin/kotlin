@@ -2,7 +2,6 @@ depends = CFCGTypes CFNetwork CoreFoundation CoreFoundationBase Foundation Secur
 language = Objective-C
 package = platform.CoreLocation
 modules = CoreLocation
-apiNotesSwiftName = true
 
 compilerOpts = -framework CoreLocation
 linkerOpts = -framework CoreLocation

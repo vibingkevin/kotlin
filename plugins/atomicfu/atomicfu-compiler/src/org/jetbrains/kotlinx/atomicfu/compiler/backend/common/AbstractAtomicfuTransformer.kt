@@ -128,67 +128,41 @@ abstract class AbstractAtomicfuTransformer(
         }
     }
 
-    internal class DeclarationsWorklist {
-        private val toRemove: MutableList<IrDeclaration> = mutableListOf()
-        private val toInsertOrdered: MutableList<OrderedInsertion> = mutableListOf()
-
-        private data class OrderedInsertion(val toInsert: IrDeclaration, val before: IrDeclaration)
-
-        fun removeDeclaration(declaration: IrDeclaration) {
-            toRemove.add(declaration)
-        }
-
-        fun insertBefore(toInsert: IrDeclaration, before: IrDeclaration) {
-            toInsertOrdered.add(OrderedInsertion(toInsert, before))
-        }
-
-        fun applyUpdates(declarations: MutableList<IrDeclaration>) {
-            toInsertOrdered.forEach { (toInsert, before) ->
-                val idx = declarations.indexOf(before)
-                check(idx >= 0) {
-                    "Declaration was not found: ${before.render()}\nIt is required to insert ${toInsert.render()}"
-                }
-                declarations.add(idx, toInsert)
-            }
-            declarations.removeAll(toRemove)
-        }
-    }
-
     abstract inner class AtomicPropertiesTransformer : IrTransformer<IrFunction?>() {
 
         override fun visitClass(declaration: IrClass, data: IrFunction?): IrStatement {
-            val worklist = DeclarationsWorklist()
+            val declarationsToBeRemoved = mutableListOf<IrDeclaration>()
             declaration.declarations.withIndex().filter { it.value.isAtomicfuTypeProperty() }.forEach {
-                transformAtomicProperty(it.value as IrProperty, it.index, worklist)
+                transformAtomicProperty(it.value as IrProperty, it.index, declarationsToBeRemoved)
             }
-            worklist.applyUpdates(declaration.declarations)
+            declaration.declarations.removeAll(declarationsToBeRemoved)
             return super.visitClass(declaration, data)
         }
 
         override fun visitFile(declaration: IrFile, data: IrFunction?): IrFile {
-            val worklist = DeclarationsWorklist()
+            val declarationsToBeRemoved = mutableListOf<IrDeclaration>()
             declaration.declarations.withIndex().filter { it.value.isAtomicfuTypeProperty() }.forEach {
-                transformAtomicProperty(it.value as IrProperty, it.index, worklist)
+                transformAtomicProperty(it.value as IrProperty, it.index, declarationsToBeRemoved)
             }
-            worklist.applyUpdates(declaration.declarations)
+            declaration.declarations.removeAll(declarationsToBeRemoved)
             return super.visitFile(declaration, data)
         }
 
-        private fun transformAtomicProperty(atomicfuProperty: IrProperty, index: Int, worklist: DeclarationsWorklist) {
+        private fun transformAtomicProperty(atomicfuProperty: IrProperty, index: Int, declarationsToBeRemoved: MutableList<IrDeclaration>) {
             if (atomicfuProperty.backingField == null) {
                 error("Atomic property should have a backing field: ${atomicfuProperty.render()}" + CONSTRAINTS_MESSAGE)
             }
             val parentContainer = atomicfuProperty.parents.firstIsInstance<IrDeclarationContainer>()
             val atomicHandler = createAtomicHandler(atomicfuProperty, parentContainer)?.also {
                 registerAtomicHandler(atomicfuProperty, it, index, parentContainer)
-                worklist.removeDeclaration(atomicfuProperty)
+                declarationsToBeRemoved.add(atomicfuProperty)
             }
             if (atomicHandler == null) {
                 if (atomicfuProperty.isDelegatedToAtomic()) {
-                    parentContainer.transformDelegatedAtomic(atomicfuProperty, worklist)
+                    parentContainer.transformDelegatedAtomic(atomicfuProperty)
                 }
                 if (atomicfuProperty.isTrace()) {
-                    worklist.removeDeclaration(atomicfuProperty)
+                    declarationsToBeRemoved.add(atomicfuProperty)
                 }
             }
         }
@@ -225,7 +199,7 @@ abstract class AbstractAtomicfuTransformer(
          *
          * NOTE: Delegation to atomic factory and mutable delegation properties will soon be deprecated: https://github.com/Kotlin/kotlinx-atomicfu/issues/463
          */
-        private fun IrDeclarationContainer.transformDelegatedAtomic(atomicProperty: IrProperty, worklist: DeclarationsWorklist) {
+        private fun IrDeclarationContainer.transformDelegatedAtomic(atomicProperty: IrProperty) {
             val parentContainer = this
             val getDelegate = atomicProperty.backingField?.initializer?.expression
             require(getDelegate is IrCall) {
@@ -241,9 +215,7 @@ abstract class AbstractAtomicfuTransformer(
                 getDelegate.isAtomicFactoryCall() -> {
                     val delegateVolatileField = with(atomicfuSymbols.createBuilder(atomicProperty.symbol)) {
                         buildVolatileField(atomicProperty, parentContainer).also {
-                            // The field has to be inserted before the property declaration to ensure that
-                            // the field initialization will happen before the property accesses.
-                            worklist.insertBefore(toInsert = it, before = atomicProperty)
+                            declarations.add(it)
                         }
                     }
                     atomicProperty.getter?.delegateToVolatileAccessors(delegateVolatileField)
@@ -343,47 +315,24 @@ abstract class AbstractAtomicfuTransformer(
          * The following functions will be generated:
          * on JVM:
          * ```
-         * fun foo$atomicfu$AtomicFieldUpdater$Int(atomicHandler: j.u.c.a.AtomicIntegerFieldUpdater, obj: Any?, arg: Int)
-         * fun foo$atomicfu$BoxedAtomic$Int(atomicHandler: j.u.c.a.AtomicInteger, arg: Int)
-         * fun foo$atomicfu$AtomicArray$Int(atomicHandler: j.u.c.a.AtomicIntegerArray, index: Int, arg: Int)
+         * fun foo$atomicfu$AtomicFieldUpdater(atomicHandler: j.u.c.a.AtomicIntegerFieldUpdater, obj: Any?, arg: Int)
+         * fun foo$atomicfu$BoxedAtomic(atomicHandler: j.u.c.a.AtomicInteger, arg: Int)
+         * fun foo$atomicfu$AtomicArray(atomicHandler: j.u.c.a.AtomicIntegerArray, index: Int, arg: Int)
          * ```
          * On Native:
          * ```
-         * fun foo$atomicfu$PropRef$Int(atomicHandler: () -> KMutableProperty<Int>, arg: Int)
-         * fun foo$atomicfu$AtomicArray$Int(atomicHandler: kotlin.concurrent.AtomicIntArray, index: Int, arg: Int)
+         * fun foo$atomicfu$PropRef(atomicHandler: () -> KMutableProperty<Int>, arg: Int)
+         * fun foo$atomicfu$AtomicArray(atomicHandler: kotlin.concurrent.AtomicIntArray, index: Int, arg: Int)
          * ```
-         *
-         * This function also transforms getters and setters for inline extension properties.
-         * In this case, function names like `<get-bar>` and `<set-bar>` are mangled to
-         * `getBar$atomicfu$HANDLER_NAME$TYPE` and `setBar$atomicfu$HANDLER_NAME$TYPE`.
          */
         private fun IrDeclarationContainer.transformAllAtomicExtensions() {
-            val atomicExtensions = declarations.filter { declaration ->
-                declaration is IrFunction && declaration.isAtomicExtension() ||
-                        declaration is IrProperty && declaration.hasAtomicAccessors()
-            }
-            atomicExtensions.forEach { atomicExtension ->
-                when (atomicExtension) {
-                    is IrFunction -> {
-                        declarations.addAll(transformedExtensionsForAllAtomicHandlers(atomicExtension))
-                    }
-                    is IrProperty -> {
-                        declarations.addAll(atomicExtension.atomicAccessors().flatMap {
-                            transformedExtensionsForAllAtomicHandlers(it)
-                        })
-                    }
-                    else -> error("Unexpected atomic extension declaration: ${atomicExtension.render()}")
-                }
+            declarations.filter { it is IrFunction && it.isAtomicExtension() }.forEach { atomicExtension ->
+                atomicExtension as IrFunction
+                declarations.addAll(transformedExtensionsForAllAtomicHandlers(atomicExtension))
                 // the original atomic extension is removed
                 declarations.remove(atomicExtension)
             }
         }
-
-        private fun IrProperty.hasAtomicAccessors(): Boolean =
-            getter?.isAtomicExtension() == true || setter?.isAtomicExtension() == true
-
-        private fun IrProperty.atomicAccessors(): List<IrSimpleFunction> =
-            listOfNotNull(getter, setter).filter { it.isAtomicExtension() }
 
         abstract fun transformedExtensionsForAllAtomicHandlers(atomicExtension: IrFunction): List<IrSimpleFunction>
 
@@ -525,7 +474,7 @@ abstract class AbstractAtomicfuTransformer(
             }.deepCopyWithSymbols(parentFunction)
             val atomicHandlerReceiver = getAtomicHandlerReceiver(atomicHandler, dispatchReceiver, parentFunction)
             val arguments = buildList {
-                parentFunction.firstNonLocalFunctionForLambdaParent?.dispatchReceiverParameter?.let {
+                parentFunction.firstNonLocalFunctionForLambdaParent.dispatchReceiverParameter?.let {
                     add(it.capture())
                 }
                 add(atomicHandlerReceiver)
@@ -736,14 +685,13 @@ abstract class AbstractAtomicfuTransformer(
                     symbol.owner.name.asString() == APPEND &&
                     symbol.owner.dispatchReceiverParameter?.type?.isTraceBaseType() == true
 
-        // It may return null if there is no parent function, for example, if the function was called
-        // to initialize top-level property.
-        private val IrFunction.firstNonLocalFunctionForLambdaParent: IrFunction?
+        private val IrFunction.firstNonLocalFunctionForLambdaParent: IrFunction
             get() {
                 if (this.origin != IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA) return this
                 return parents.filterIsInstance<IrFunction>().firstOrNull {
                     it.origin != IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA
                 }
+                    ?: error("In the sequence of parents for the local function ${this.render()} no containing function was found" + CONSTRAINTS_MESSAGE)
             }
     }
 
@@ -936,16 +884,8 @@ abstract class AbstractAtomicfuTransformer(
         symbol.owner.correspondingPropertySymbol?.owner
             ?: error("Atomic property accessor ${this.render()} expected to have non-null correspondingPropertySymbol" + CONSTRAINTS_MESSAGE)
 
-    private fun mangleAtomicExtension(name: String, atomicHandlerType: AtomicHandlerType, valueType: IrType): String {
-        val normalizedName = if ((name.startsWith("<get-") || name.startsWith("<set-")) && name.endsWith('>')) {
-            val prefix = name.substring(1, 4) // get | set
-            val suffix = name.substring(5, name.length - 1)
-            prefix + suffix.replaceFirstChar { it.uppercase() }
-        } else {
-            name
-        }
-        return normalizedName + "$" + ATOMICFU + "$" + atomicHandlerType + "$" + if (valueType.isPrimitiveType()) valueType.classFqName?.shortName() else "Any"
-    }
+    private fun mangleAtomicExtension(name: String, atomicHandlerType: AtomicHandlerType, valueType: IrType) =
+        name + "$" + ATOMICFU + "$" + atomicHandlerType + "$" + if (valueType.isPrimitiveType()) valueType.classFqName?.shortName() else "Any"
 
     internal fun IrValueParameter.capture(): IrGetValue = IrGetValueImpl(startOffset, endOffset, symbol.owner.type, symbol)
 }

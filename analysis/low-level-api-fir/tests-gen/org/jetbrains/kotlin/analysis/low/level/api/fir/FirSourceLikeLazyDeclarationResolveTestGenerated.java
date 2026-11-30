@@ -1452,12 +1452,6 @@ public class FirSourceLikeLazyDeclarationResolveTestGenerated extends AbstractFi
     }
 
     @Test
-    @TestMetadata("compilerRequiredAliased.kt")
-    public void testCompilerRequiredAliased() {
-      run("compilerRequiredAliased.kt");
-    }
-
-    @Test
     @TestMetadata("constructorProperty_all.kt")
     public void testConstructorProperty_all() {
       run("constructorProperty_all.kt");
@@ -1497,12 +1491,6 @@ public class FirSourceLikeLazyDeclarationResolveTestGenerated extends AbstractFi
     @TestMetadata("intrinsicConstOnIncorrectProperty.kt")
     public void testIntrinsicConstOnIncorrectProperty() {
       run("intrinsicConstOnIncorrectProperty.kt");
-    }
-
-    @Test
-    @TestMetadata("targetWithContextSensitive.kt")
-    public void testTargetWithContextSensitive() {
-      run("targetWithContextSensitive.kt");
     }
 
     @Test
@@ -2550,18 +2538,6 @@ public class FirSourceLikeLazyDeclarationResolveTestGenerated extends AbstractFi
     }
 
     @Test
-    @TestMetadata("equalityBoundUsage.kt")
-    public void testEqualityBoundUsage() {
-      run("equalityBoundUsage.kt");
-    }
-
-    @Test
-    @TestMetadata("explicitEqualityBound.kt")
-    public void testExplicitEqualityBound() {
-      run("explicitEqualityBound.kt");
-    }
-
-    @Test
     @TestMetadata("functionCallWithGenericResult.kt")
     public void testFunctionCallWithGenericResult() {
       run("functionCallWithGenericResult.kt");
@@ -2685,12 +2661,6 @@ public class FirSourceLikeLazyDeclarationResolveTestGenerated extends AbstractFi
     @TestMetadata("incompleteFunctionTypeParameter.kt")
     public void testIncompleteFunctionTypeParameter() {
       run("incompleteFunctionTypeParameter.kt");
-    }
-
-    @Test
-    @TestMetadata("inheritedEqualityBound.kt")
-    public void testInheritedEqualityBound() {
-      run("inheritedEqualityBound.kt");
     }
 
     @Test
@@ -3500,18 +3470,6 @@ public class FirSourceLikeLazyDeclarationResolveTestGenerated extends AbstractFi
     }
 
     @Test
-    @TestMetadata("javaTarget.kt")
-    public void testJavaTarget() {
-      run("javaTarget.kt");
-    }
-
-    @Test
-    @TestMetadata("javaTargetWithImport.kt")
-    public void testJavaTargetWithImport() {
-      run("javaTargetWithImport.kt");
-    }
-
-    @Test
     @TestMetadata("requiredAnnotationWithFakeOverrideAsImportedArgument.kt")
     public void testRequiredAnnotationWithFakeOverrideAsImportedArgument() {
       run("requiredAnnotationWithFakeOverrideAsImportedArgument.kt");
@@ -4071,12 +4029,6 @@ public class FirSourceLikeLazyDeclarationResolveTestGenerated extends AbstractFi
     @TestMetadata("annotation.kt")
     public void testAnnotation() {
       run("annotation.kt");
-    }
-
-    @Test
-    @TestMetadata("cyclicAliasedAnnotation.kt")
-    public void testCyclicAliasedAnnotation() {
-      run("cyclicAliasedAnnotation.kt");
     }
 
     @Test

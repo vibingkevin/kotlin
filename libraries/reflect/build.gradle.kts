@@ -13,13 +13,12 @@ description = "Kotlin Full Reflection Library"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
 
-jvmToolchains {
-    targetBytecodeVersion = JdkMajorVersion.JDK_1_8
-}
+configureJvmToolchain(JdkMajorVersion.JDK_1_8)
 
 sourceSets {
     "main" {
@@ -40,35 +39,14 @@ publish()
 val core = "$rootDir/core"
 val relocatedCoreSrc = "${layout.buildDirectory.get().asFile}/core-relocated"
 
-val proguardDeps = configurations.create("proguardDeps")
-val proguardAdditionalInJars = configurations.create("proguardAdditionalInJars")
+val proguardDeps by configurations.creating
+val proguardAdditionalInJars by configurations.creating
 
-val embedded = configurations.embedded.get()
+val embedded by configurations
 embedded.isTransitive = false
 
-configurations.compileOnly.get().extendsFrom(embedded)
+configurations.getByName("compileOnly").extendsFrom(embedded)
 
-val bundle = configurations.dependencyScope("bundle")
-configurations {
-    resolvable("bundleClasses") {
-        extendsFrom(bundle)
-        attributes {
-            attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
-            attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.CLASSES))
-            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
-        }
-        isTransitive = false
-    }
-    resolvable("bundleResources") {
-        extendsFrom(bundle)
-        attributes {
-            attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
-            attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.RESOURCES))
-            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
-        }
-        isTransitive = false
-    }
-}
 dependencies {
     api(kotlinStdlib())
 
@@ -101,13 +79,11 @@ dependencies {
     // protobuf-generated classes because then we would not be able to pass protobuf obtained from descriptors to kotlin-metadata.
     compileOnly(project(":kotlin-metadata-jvm", "unshaded"))
     compileOnly(project(":kotlin-metadata"))
-    bundle(project(":kotlin-metadata"))
-    bundle(project(":kotlin-metadata-jvm"))
 }
 
 if (kotlinBuildProperties.includeJava9) {
     val java9PatchModule = configurations.register("java9PatchModule") {
-        extendsFrom(configurations.compileOnly.get())
+        extendsFrom(configurations.getByName("compileOnly"))
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
         isCanBeResolved = true
     }
@@ -149,7 +125,6 @@ class KotlinModuleShadowTransformer(private val logger: Logger) : ResourceTransf
             context.relocators.fold(content) { acc, relocator -> relocator.applyToSourceContent(acc) }
 
         logger.info("Transforming ${context.path}")
-        @Suppress("DEPRECATION") // KT-88445
         val metadata = KotlinModuleMetadata.read(context.inputStream.readBytes())
         val module = metadata.kmModule
 
@@ -183,7 +158,7 @@ class KotlinModuleShadowTransformer(private val logger: Logger) : ResourceTransf
     }
 }
 
-val reflectShadowJar = tasks.register<ShadowJar>("reflectShadowJar") {
+val reflectShadowJar by task<ShadowJar> {
     archiveClassifier.set("shadow")
     configurations = listOf(embedded)
 
@@ -191,11 +166,12 @@ val reflectShadowJar = tasks.register<ShadowJar>("reflectShadowJar") {
     if (kotlinBuildProperties.includeJava9) {
         from(sourceSets["java9"].output)
     }
-    from(project.configurations.named("bundleClasses")) {
+    from(project(":kotlin-metadata").sourceSets["main"].output) {
         exclude("META-INF/metadata.kotlin_module")
+    }
+    from(project(":kotlin-metadata-jvm").sourceSets["main"].output) {
         exclude("META-INF/metadata.jvm.kotlin_module")
     }
-    from(project.configurations.named("bundleResources").get())
     exclude("**/*.proto")
     exclude("org/jetbrains/annotations/Nls*.class")
 
@@ -212,7 +188,7 @@ val reflectShadowJar = tasks.register<ShadowJar>("reflectShadowJar") {
     }
 }
 
-val stripMetadata = tasks.register("stripMetadata") {
+val stripMetadata by tasks.registering {
     dependsOn(reflectShadowJar)
     val inputJar = provider { reflectShadowJar.get().outputs.files.singleFile }
     val outputJar = fileFrom(base.libsDirectory.asFile.get(), "${base.archivesName.get()}-$version-stripped.jar")
@@ -233,7 +209,7 @@ val stripMetadata = tasks.register("stripMetadata") {
     }
 }
 
-val proguard = tasks.register<CacheableProguardTask>("proguard") {
+val proguard by task<CacheableProguardTask> {
     dependsOn(stripMetadata)
 
     injars(mapOf("filter" to "!META-INF/versions/**"), stripMetadata.get().outputs.files)
@@ -257,7 +233,7 @@ val proguard = tasks.register<CacheableProguardTask>("proguard") {
     configuration("$core/reflection.jvm/reflection.pro")
 }
 
-val relocateCoreSources = tasks.register<Copy>("relocateCoreSources") {
+val relocateCoreSources by task<Copy> {
     val relocatedCoreSrc = relocatedCoreSrc
     val fs = serviceOf<FileSystemOperations>()
     doFirst {
@@ -321,7 +297,7 @@ val intermediate = when {
     else -> reflectShadowJar
 }
 
-val result = tasks.register<Jar>("result") {
+val result by task<Jar> {
     dependsOn(intermediate)
     from {
         zipTree(intermediate.get().singleOutputFile(layout))

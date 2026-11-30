@@ -17,15 +17,12 @@
 package org.jetbrains.kotlin.jps.build
 
 import org.jetbrains.kotlin.incremental.testingUtils.Modification
-import org.junit.jupiter.api.Test
 
 class IncrementalRenameModuleTest : AbstractIncrementalJpsTest() {
-    @Test
     fun testRenameModule() {
-        runTest("jps/jps-plugin/testData/incremental/custom/renameModule/")
+        doTest("jps/jps-plugin/testData/incremental/custom/renameModule/")
     }
 
-    @Suppress("deprecation")
     override fun performAdditionalModifications(modifications: List<Modification>) {
         projectDescriptor.project.modules.forEach { it.name += "Renamed" }
     }

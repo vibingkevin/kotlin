@@ -5,12 +5,10 @@
 
 package org.jetbrains.kotlin.test.backend.handlers
 
-import com.intellij.openapi.util.text.Strings
-import org.jetbrains.kotlin.test.Assertions
+import junit.framework.TestCase
+import junit.framework.TestCase.assertFalse
+import junit.framework.TestCase.assertNotNull
 import org.jetbrains.kotlin.test.InTextDirectivesUtils
-import org.jetbrains.kotlin.test.directives.CodegenTestDirectives
-import org.jetbrains.kotlin.test.directives.CodegenTestDirectives.CHECK_JVM_FLAGS
-import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
 import org.jetbrains.kotlin.test.model.BinaryArtifacts
 import org.jetbrains.kotlin.test.model.JvmClassFileArtifact
 import org.jetbrains.kotlin.test.model.TestModule
@@ -20,9 +18,8 @@ import org.jetbrains.kotlin.utils.rethrow
 import org.jetbrains.org.objectweb.asm.*
 import java.lang.reflect.Modifier
 import java.util.*
-
 /*
- * Test correctness of written flags in class file. Enabled by the CHECK_JVM_FLAGS directive.
+ * Test correctness of written flags in class file
  *
  *  TESTED_OBJECT_KIND - maybe class, function or property
  *  TESTED_OBJECTS - className, [function/property name], [function/property signature]
@@ -43,17 +40,12 @@ import java.util.*
  * FLAGS: ACC_PUBLIC, ACC_SYNTHETIC
  */
 class JvmWriteFlagsHandler(testServices: TestServices) : JvmBinaryArtifactHandler(testServices) {
-    override val directiveContainers: List<DirectivesContainer>
-        get() = listOf(CodegenTestDirectives)
-
     override fun processModule(module: TestModule, info: BinaryArtifacts.Jvm) {
         require(info is JvmClassFileArtifact)
-        // Only check flags when the test opts in; lets this handler be attached to a whole box suite where only some files verify them.
-        if (CHECK_JVM_FLAGS !in module.directives) return
         val classFileFactory = info.classFileFactory
         val testDataFile = testServices.moduleStructure.originalTestDataFiles.first()
-        val fileText = Strings.convertLineSeparators(testDataFile.readText())
-        val testedObjects: MutableList<TestedObject> = parseExpectedTestedObject(fileText, assertions)
+        val fileText = testDataFile.readText()
+        val testedObjects: MutableList<TestedObject> = parseExpectedTestedObject(fileText)
         for (testedObject in testedObjects) {
             var className: String? = null
             for (outputFile in classFileFactory.asList()) {
@@ -65,10 +57,10 @@ class JvmWriteFlagsHandler(testServices: TestServices) : JvmBinaryArtifactHandle
                 }
             }
 
-            assertions.assertNotNull(className) { "Couldn't find a class file with name ${testedObject.containingClass}" }
+            assertNotNull("Couldn't find a class file with name " + testedObject.containingClass, className)
 
             val outputFile = classFileFactory.get(className!!)
-            assertions.assertNotNull(outputFile)
+            assertNotNull(outputFile)
 
             val cr = ClassReader(outputFile!!.asByteArray())
             var classVisitor: TestClassVisitor = getClassVisitor(testedObject, false)
@@ -80,15 +72,16 @@ class JvmWriteFlagsHandler(testServices: TestServices) : JvmBinaryArtifactHandle
             }
 
             val isObjectExists = !InTextDirectivesUtils.findStringWithPrefixes(testedObject.textData!!, "// ABSENT: ").toBoolean()
-            assertions.assertEquals(isObjectExists, classVisitor.isExists) { "Wrong object existence state: $testedObject" }
+            TestCase.assertEquals("Wrong object existence state: $testedObject", isObjectExists, classVisitor.isExists)
 
             if (isObjectExists) {
                 val expected: Int = getExpectedFlags(testedObject.textData!!)
                 val actual = classVisitor.access
                 if (expected != actual) {
-                    assertions.assertEquals(flagsToText(expected), flagsToText(actual)) {
-                        "Wrong access flag for $testedObject \n${outputFile.asText()}"
-                    }
+                    TestCase.assertEquals(
+                        "Wrong access flag for " + testedObject + " \n" + outputFile.asText(),
+                        flagsToText(expected), flagsToText(actual)
+                    )
                 }
             }
         }
@@ -167,7 +160,7 @@ class JvmWriteFlagsHandler(testServices: TestServices) : JvmBinaryArtifactHandle
     }
 
     companion object {
-        private fun parseExpectedTestedObject(testDescription: String, assertions: Assertions): MutableList<TestedObject> {
+        private fun parseExpectedTestedObject(testDescription: String): MutableList<TestedObject> {
             val testObjectData = testDescription.substring(testDescription.indexOf("// TESTED_OBJECT_KIND")).split("\n\n".toRegex())
                 .dropLastWhile { it.isEmpty() }.toTypedArray()
             val objects: MutableList<TestedObject> = ArrayList<TestedObject>()
@@ -178,7 +171,7 @@ class JvmWriteFlagsHandler(testServices: TestServices) : JvmBinaryArtifactHandle
                 val testObject = TestedObject()
                 testObject.textData = testData
                 val testedObjects = InTextDirectivesUtils.findListWithPrefixes(testData, "// TESTED_OBJECTS: ")
-                assertions.assertFalse(testedObjects.isEmpty()) { "Cannot find TESTED_OBJECTS instruction" }
+                assertFalse("Cannot find TESTED_OBJECTS instruction", testedObjects.isEmpty())
                 testObject.containingClass = testedObjects[0]
                 when (testedObjects.size) {
                     1 -> testObject.name = testedObjects[0]
@@ -201,7 +194,7 @@ class JvmWriteFlagsHandler(testServices: TestServices) : JvmBinaryArtifactHandle
                 }
                 objects.add(testObject)
             }
-            assertions.assertFalse(objects.isEmpty()) { "Test description not present!" }
+            assertFalse("Test description not present!", objects.isEmpty())
             return objects
         }
 

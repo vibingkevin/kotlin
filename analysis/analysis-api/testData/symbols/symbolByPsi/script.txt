@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /foo
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: foo
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -39,14 +36,11 @@ KaNamedFunctionSymbol:
   getContainingModule: KaScriptModule "Script script.kts"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: foo
 
 KaKotlinPropertySymbol:
-  anchorPsi: KtProperty
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -64,14 +58,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(/b)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getContainingFileSymbol: KaFileSymbol(script.kts)
     getContainingJvmClassName: null
@@ -82,7 +73,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -99,21 +89,17 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: SOURCE
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(script.kts)
     getContainingJvmClassName: null
     getContainingModule: KaScriptModule "Script script.kts"
     deprecation: null
-    javaMethodName: getB
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -126,6 +112,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -134,9 +121,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: b
   origin: SOURCE
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -149,11 +133,12 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: null
   getContainingModule: KaScriptModule "Script script.kts"
   deprecation: null
+  javaGetterName: getB
+  javaSetterName: null
   isInline: false
   importableFqName: b
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /C.member
   contextParameters: []
@@ -177,8 +162,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: member
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -197,14 +180,11 @@ KaNamedFunctionSymbol:
   getContainingModule: KaScriptModule "Script script.kts"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: member
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: KtProperty
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -222,14 +202,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(/C.prop)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -244,7 +221,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -261,14 +237,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: SOURCE
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -279,7 +252,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: C
     getContainingModule: KaScriptModule "Script script.kts"
     deprecation: null
-    javaMethodName: getProp
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -292,6 +264,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -300,9 +273,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: prop
   origin: SOURCE
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -319,11 +289,12 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: C
   getContainingModule: KaScriptModule "Script script.kts"
   deprecation: null
+  javaGetterName: getProp
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: C
   classKind: CLASS
@@ -340,8 +311,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: C
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -357,7 +326,6 @@ KaNamedClassSymbol:
   importableFqName: C
 
 KaScriptSymbol:
-  anchorPsi: KtScript
   annotations: []
   isActual: false
   isExpect: false
@@ -366,8 +334,6 @@ KaScriptSymbol:
   modality: FINAL
   name: <script-script.kts>
   origin: SOURCE
-  psi: KtScript
-  realPsi: KtScript
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(script.kts)
   getContainingModule: KaScriptModule "Script script.kts"

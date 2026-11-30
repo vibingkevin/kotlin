@@ -88,7 +88,7 @@ class BuildServiceDeclarationIT : KGPBaseTest() {
     @OtherGradlePluginTests
     fun testKaptProject(gradleVersion: GradleVersion) {
         project(
-            "kapt/simple",
+            "kapt2/simple",
             gradleVersion,
             buildOptions = defaultBuildOptions.copy(warningMode = WarningMode.Fail)
         ) {

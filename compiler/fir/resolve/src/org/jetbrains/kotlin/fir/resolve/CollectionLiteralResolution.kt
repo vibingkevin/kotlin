@@ -7,6 +7,7 @@ package org.jetbrains.kotlin.fir.resolve
 
 import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.config.LanguageFeature
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.StandardTypes
 import org.jetbrains.kotlin.fir.declarations.FirResolvePhase
 import org.jetbrains.kotlin.fir.declarations.isDeprecationLevelHidden
@@ -278,7 +279,7 @@ private class CollectionLiteralResolutionStrategyThroughCompanion(context: Resol
             }
         }
 
-        if (context.session.languageVersionSettings.supportsFeature(LanguageFeature.CompanionBlocks)) {
+        if (context.session.languageVersionSettings.supportsFeature(LanguageFeature.CompanionBlocksAndExtensions)) {
             expectedClass.toImplicitResolvedQualifierReceiver(components, implicitReceiverSource).let {
                 if (expectedClass.staticScope(context.bodyResolveComponents)?.declaresVisibleOf(it) == true) {
                     return it

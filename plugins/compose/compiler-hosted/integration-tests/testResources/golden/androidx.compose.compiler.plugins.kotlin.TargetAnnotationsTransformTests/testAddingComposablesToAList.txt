@@ -34,7 +34,6 @@ class Scope {
           %composer.skipToGroupEnd()
         }
       }
-       as Function2<Composer, Int, Unit>
     }
   }
   val %stable: Int = IntervalList.%stable

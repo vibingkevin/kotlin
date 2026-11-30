@@ -1,11 +1,9 @@
 KtNameReferenceExpression(16,20): 'this'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       KaScriptSymbol:
-        anchorPsi: KtScript
         annotations: []
         isActual: false
         isExpect: false
@@ -14,7 +12,5 @@ KtNameReferenceExpression(16,20): 'this'
         modality: FINAL
         name: <script-ScriptThis.kts>
         origin: SOURCE
-        psi: KtScript
-        realPsi: KtScript
         visibility: LOCAL
     ]

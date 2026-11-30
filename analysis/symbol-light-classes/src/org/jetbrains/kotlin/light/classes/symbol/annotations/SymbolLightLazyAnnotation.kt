@@ -20,7 +20,11 @@ internal class SymbolLightLazyAnnotation(
     private val annotationApplication: AnnotationApplication,
     owner: PsiElement,
 ) : SymbolLightAbstractAnnotation(owner) {
-    private val classId: ClassId get() = annotationApplication.annotation.classId
+    init {
+        requireNotNull(annotationApplication.annotation.classId)
+    }
+
+    private val classId: ClassId get() = annotationApplication.annotation.classId!!
 
     private val fqName: FqName = classId.asSingleFqName()
 

@@ -3,6 +3,8 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
+@file:Suppress("FunctionName")
+
 package org.jetbrains.kotlin.gradle.regressionTests
 
 import org.gradle.api.artifacts.Configuration
@@ -13,6 +15,8 @@ import org.gradle.api.attributes.Attribute
 import org.gradle.api.attributes.AttributeContainer
 import org.gradle.api.attributes.Category
 import org.gradle.api.attributes.Usage
+import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
@@ -125,7 +129,7 @@ class ConfigurationsTest : MultiplatformExtensionTest() {
     @Test
     fun `consumable configurations except sourcesElements with platform target are marked with Category LIBRARY`() {
         kotlin.linuxX64()
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         kotlin.iosX64()
         kotlin.iosArm64()
         kotlin.jvm()
@@ -191,9 +195,9 @@ class ConfigurationsTest : MultiplatformExtensionTest() {
         val project = buildProjectWithMPP {
             kotlin {
                 js()
-                targets.withType(KotlinJsIrTarget::class.java) {
+                targets.withType<KotlinJsIrTarget> {
                     @Suppress("DEPRECATION")
-                    it.compilations.getByName("main").dependencies {
+                    compilations.getByName("main").dependencies {
                         api("test:compilation-dependency")
                     }
                 }
@@ -475,7 +479,7 @@ class ConfigurationsTest : MultiplatformExtensionTest() {
                 kotlin {
                     jvm()
                     js().nodejs()
-                    @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                    @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                     iosX64()
                     iosArm64()
                 }
@@ -514,7 +518,9 @@ class ConfigurationsTest : MultiplatformExtensionTest() {
             }
         }
 
-        project.dependencies.add("compileOnly", "org:example:1.0")
+        project.dependencies {
+            add("compileOnly", "org:example:1.0")
+        }
 
         project.evaluate()
 
@@ -530,6 +536,8 @@ class ConfigurationsTest : MultiplatformExtensionTest() {
         assertFalse(isTestDependencyPresent("debugUnitTestCompileClasspath"))
         assertFalse(isTestDependencyPresent("debugUnitTestRuntimeClasspath"))
         assertFalse(isTestDependencyPresent("releaseRuntimeClasspath"))
+        assertFalse(isTestDependencyPresent("releaseUnitTestCompileClasspath"))
+        assertFalse(isTestDependencyPresent("releaseUnitTestRuntimeClasspath"))
     }
 
     // See KT-55751
@@ -543,12 +551,12 @@ class ConfigurationsTest : MultiplatformExtensionTest() {
                 jvm { attributes { attribute(distinguishingAttribute, "jvm") } }
                 jvm("jvm2") { attributes { attribute(distinguishingAttribute, "jvm2") } }
 
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 macosX64 {
                     binaries.framework("main", listOf(NativeBuildType.DEBUG))
                 }
 
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64 {
                     binaries.framework("foo", listOf(NativeBuildType.DEBUG)) { baseName = "foo" }
                     binaries.framework("bar", listOf(NativeBuildType.DEBUG)) { baseName = "bar" }
@@ -596,7 +604,7 @@ class ConfigurationsTest : MultiplatformExtensionTest() {
             plugins.apply("maven-publish")
             kotlin {
                 jvm()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64 {
                     attributes { attribute(attribute, "foo") }
                 }

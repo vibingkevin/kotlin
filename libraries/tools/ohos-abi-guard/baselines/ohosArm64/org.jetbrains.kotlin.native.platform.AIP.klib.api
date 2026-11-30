@@ -1,0 +1,24 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.AIP>
+final const val platform.DataAugmentationKit.AIP/AIP_E_CONDITION_OVER_LIMIT // platform.DataAugmentationKit.AIP/AIP_E_CONDITION_OVER_LIMIT|{}AIP_E_CONDITION_OVER_LIMIT[100]
+    final fun platform.DataAugmentationKit.AIP/<get-AIP_E_CONDITION_OVER_LIMIT>(): kotlin/UInt // platform.DataAugmentationKit.AIP/AIP_E_CONDITION_OVER_LIMIT.<get-AIP_E_CONDITION_OVER_LIMIT>|<get-AIP_E_CONDITION_OVER_LIMIT>(){}[100]
+final const val platform.DataAugmentationKit.AIP/AIP_E_EMBEDDING_ERR // platform.DataAugmentationKit.AIP/AIP_E_EMBEDDING_ERR|{}AIP_E_EMBEDDING_ERR[100]
+    final fun platform.DataAugmentationKit.AIP/<get-AIP_E_EMBEDDING_ERR>(): kotlin/UInt // platform.DataAugmentationKit.AIP/AIP_E_EMBEDDING_ERR.<get-AIP_E_EMBEDDING_ERR>|<get-AIP_E_EMBEDDING_ERR>(){}[100]
+final const val platform.DataAugmentationKit.AIP/AIP_E_EXEC_ERR // platform.DataAugmentationKit.AIP/AIP_E_EXEC_ERR|{}AIP_E_EXEC_ERR[100]
+    final fun platform.DataAugmentationKit.AIP/<get-AIP_E_EXEC_ERR>(): kotlin/UInt // platform.DataAugmentationKit.AIP/AIP_E_EXEC_ERR.<get-AIP_E_EXEC_ERR>|<get-AIP_E_EXEC_ERR>(){}[100]
+final const val platform.DataAugmentationKit.AIP/AIP_E_INVALID_ARGS // platform.DataAugmentationKit.AIP/AIP_E_INVALID_ARGS|{}AIP_E_INVALID_ARGS[100]
+    final fun platform.DataAugmentationKit.AIP/<get-AIP_E_INVALID_ARGS>(): kotlin/UInt // platform.DataAugmentationKit.AIP/AIP_E_INVALID_ARGS.<get-AIP_E_INVALID_ARGS>|<get-AIP_E_INVALID_ARGS>(){}[100]
+final const val platform.DataAugmentationKit.AIP/AIP_E_NO_SUCH_FIELD // platform.DataAugmentationKit.AIP/AIP_E_NO_SUCH_FIELD|{}AIP_E_NO_SUCH_FIELD[100]
+    final fun platform.DataAugmentationKit.AIP/<get-AIP_E_NO_SUCH_FIELD>(): kotlin/UInt // platform.DataAugmentationKit.AIP/AIP_E_NO_SUCH_FIELD.<get-AIP_E_NO_SUCH_FIELD>|<get-AIP_E_NO_SUCH_FIELD>(){}[100]
+final const val platform.DataAugmentationKit.AIP/AIP_E_OUT_OF_RANGE // platform.DataAugmentationKit.AIP/AIP_E_OUT_OF_RANGE|{}AIP_E_OUT_OF_RANGE[100]
+    final fun platform.DataAugmentationKit.AIP/<get-AIP_E_OUT_OF_RANGE>(): kotlin/UInt // platform.DataAugmentationKit.AIP/AIP_E_OUT_OF_RANGE.<get-AIP_E_OUT_OF_RANGE>|<get-AIP_E_OUT_OF_RANGE>(){}[100]
+final const val platform.DataAugmentationKit.AIP/AIP_E_OVER_LIMIT // platform.DataAugmentationKit.AIP/AIP_E_OVER_LIMIT|{}AIP_E_OVER_LIMIT[100]
+    final fun platform.DataAugmentationKit.AIP/<get-AIP_E_OVER_LIMIT>(): kotlin/UInt // platform.DataAugmentationKit.AIP/AIP_E_OVER_LIMIT.<get-AIP_E_OVER_LIMIT>|<get-AIP_E_OVER_LIMIT>(){}[100]
+final const val platform.DataAugmentationKit.AIP/AIP_OK // platform.DataAugmentationKit.AIP/AIP_OK|{}AIP_OK[100]
+    final fun platform.DataAugmentationKit.AIP/<get-AIP_OK>(): kotlin/UInt // platform.DataAugmentationKit.AIP/AIP_OK.<get-AIP_OK>|<get-AIP_OK>(){}[100]

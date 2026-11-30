@@ -31,7 +31,7 @@ internal class JvmAbiClassInfoBuilder(private val removePrivateClasses: Boolean)
     fun addInnerClass(innerClass: String, outerClass: String?) {
         if (outerClass == null) return
         if (removePrivateClasses) {
-            innerClassToOuter.computeIfAbsent(innerClass) { outerClass }
+            innerClassToOuter.getOrPut(innerClass) { outerClass }
         }
     }
 

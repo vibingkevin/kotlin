@@ -3,6 +3,8 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
+@file:Suppress("FunctionName")
+
 package org.jetbrains.kotlin.gradle.unitTests.sources
 
 import org.jetbrains.kotlin.gradle.dsl.multiplatformExtension
@@ -34,7 +36,7 @@ class InternalKotlinSourceSetTest {
         val jvm = kotlin.jvm()
         val linux = kotlin.linuxX64()
 
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         val macos = kotlin.macosX64()
 
         val metadataCompilation = kotlin.metadata().compilations.getByName("main")
@@ -131,7 +133,7 @@ class InternalKotlinSourceSetTest {
                 jvm()
                 linuxX64()
                 linuxArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 iosArm64()
             }

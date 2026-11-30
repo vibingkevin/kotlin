@@ -1,0 +1,8 @@
+package = platform.CoreFileKit.CloudDisk
+headers = filemanagement/clouddiskmanager/cloud_disk_error_code.h filemanagement/clouddiskmanager/oh_cloud_disk_manager.h
+headerFilter = filemanagement/clouddiskmanager/**
+depends = posix
+linkerOpts = -lohclouddiskmanager
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

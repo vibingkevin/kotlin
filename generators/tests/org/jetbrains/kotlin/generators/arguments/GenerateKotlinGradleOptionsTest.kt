@@ -6,18 +6,16 @@
 @file:Suppress("PackageDirectoryMismatch")
 package org.jetbrains.kotlin.generators.arguments.test
 
+import junit.framework.TestCase
 import org.jetbrains.kotlin.generators.arguments.generateGradleCompilerTypes
 import org.jetbrains.kotlin.generators.arguments.generateKotlinGradleOptions
 import org.jetbrains.kotlin.generators.arguments.getPrinterForTests
-import org.junit.jupiter.api.Test
 
-class GenerateKotlinGradleOptionsTest {
-    @Test
+class GenerateKotlinGradleOptionsTest : TestCase() {
     fun testKotlinGradleOptionsAreUpToDate() {
         generateKotlinGradleOptions(::getPrinterForTests)
     }
 
-    @Test
     fun testKotlinGradleTypesAreUpToDate() {
         generateGradleCompilerTypes(::getPrinterForTests)
     }

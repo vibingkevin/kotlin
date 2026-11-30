@@ -10,7 +10,6 @@ import org.jetbrains.kotlin.js.config.SourceMapSourceEmbedding
 import org.jetbrains.kotlin.js.config.TsCompilationStrategy
 import org.jetbrains.kotlin.test.TargetBackend
 import org.jetbrains.kotlin.test.directives.model.DirectiveApplicability
-import org.jetbrains.kotlin.test.directives.model.SensitiveDirectiveAPI
 import org.jetbrains.kotlin.test.directives.model.SimpleDirectivesContainer
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 
@@ -93,11 +92,6 @@ object JsEnvironmentConfigurationDirectives : SimpleDirectivesContainer() {
 
     val GENERATE_STRICT_IMPLICIT_EXPORT by directive(
         description = "enable strict implicitly exported entities types inside d.ts files",
-        applicability = DirectiveApplicability.Global
-    )
-
-    val EXPORT_WITH_UNKNOWN_TYPE_INSTEAD_ANY by directive(
-        description = "Export 'dynamic' and 'Any' Kotlin types as 'unknown' TypeScript type (instead of `any`).",
         applicability = DirectiveApplicability.Global
     )
 

@@ -16,7 +16,7 @@
 
 package org.jetbrains.kotlin.js.testOld.optimizer
 
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class TemporaryAssignmentTest : BasicOptimizerTest("temporary-assignment") {
     @Test fun assignment() = box()

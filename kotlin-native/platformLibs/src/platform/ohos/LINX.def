@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.LinxKit.LINX
+headers = LinxKit/linx_hotspot.h
+headerFilter = LinxKit/linx_hotspot.h
+linkerOpts = -llinx
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

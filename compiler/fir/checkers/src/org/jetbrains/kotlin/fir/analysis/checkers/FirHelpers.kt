@@ -8,6 +8,7 @@ package org.jetbrains.kotlin.fir.analysis.checkers
 import com.intellij.lang.LighterASTNode
 import org.jetbrains.kotlin.*
 import org.jetbrains.kotlin.builtins.StandardNames
+import org.jetbrains.kotlin.builtins.StandardNames.HASHCODE_NAME
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.FullValueClassRepresentation
@@ -47,7 +48,6 @@ import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.symbols.lazyResolveToPhase
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.visitors.FirVisitorVoid
 import org.jetbrains.kotlin.lexer.KtTokens.VAL_VAR
 import org.jetbrains.kotlin.name.*
 import org.jetbrains.kotlin.psi.KtParameter
@@ -379,7 +379,7 @@ fun FirCallableSymbol<*>.getImplementationStatus(
             if (
                 parentClassSymbol is FirRegularClassSymbol &&
                 parentClassSymbol.isData &&
-                symbol.isMethodOfAny
+                symbol.matchesDataClassSyntheticMemberSignatures
             ) {
                 return ImplementationStatus.INHERITED_OR_SYNTHESIZED
             }
@@ -421,6 +421,29 @@ private fun List<FirCallableSymbol<*>>.subjectToManyNotImplemented(): Boolean {
     }
     return false
 }
+
+private val FirNamedFunctionSymbol.matchesDataClassSyntheticMemberSignatures: Boolean
+    get() {
+        val name = callableId.callableName
+        return receiverParameterSymbol == null &&
+                !hasContextParameters &&
+                (name == OperatorNameConventions.EQUALS && matchesEqualsSignature) ||
+                (name == HASHCODE_NAME && matchesHashCodeSignature) ||
+                (name == OperatorNameConventions.TO_STRING && matchesToStringSignature)
+    }
+
+// NB: we intentionally do not check return types
+private val FirNamedFunctionSymbol.matchesEqualsSignature: Boolean
+    get() {
+        val valueParameters = valueParameterSymbols
+        return valueParameters.size == 1 && valueParameters[0].resolvedReturnType.isNullableAny
+    }
+
+private val FirNamedFunctionSymbol.matchesHashCodeSignature: Boolean
+    get() = valueParameterSymbols.isEmpty()
+
+private val FirNamedFunctionSymbol.matchesToStringSignature: Boolean
+    get() = valueParameterSymbols.isEmpty()
 
 val Name.isDelegated: Boolean get() = asString().startsWith("\$\$delegate_")
 
@@ -493,11 +516,9 @@ fun checkTypeMismatch(
                 )
             ) return
 
-            val calleeSource = (rValue as? FirQualifiedAccessExpression)?.calleeReference?.source
             val factory = when {
                 !isInitializer -> FirErrors.ASSIGNMENT_TYPE_MISMATCH
                 source.elementType == KtNodeTypes.BACKING_FIELD -> FirErrors.FIELD_INITIALIZER_TYPE_MISMATCH
-                calleeSource?.kind is KtFakeSourceElementKind.DesugaredForLoop -> FirErrors.TYPE_MISMATCH
                 else -> FirErrors.INITIALIZER_TYPE_MISMATCH
             }
 
@@ -946,7 +967,7 @@ fun ConeKotlinType.forEachClassId(f: (ClassId) -> Unit) {
         is ConeCapturedType -> constructor.supertypes?.forEach { it.forEachClassId(f) }
         is ConeIntersectionType -> intersectedTypes.forEach { it.forEachClassId(f) }
         is ConeTypeParameterType -> lookupTag.symbol.resolvedBounds.forEach { it.coneType.forEachClassId(f) }
-        is ConeClassLikeType -> fullyExpandedType().classId.let(f)
+        is ConeLookupTagBasedType -> fullyExpandedType().classId?.let(f)
         is ConeStubTypeForTypeVariableInSubtyping,
         is ConeTypeVariableType,
         is ConeIntegerLiteralType -> {}
@@ -1027,31 +1048,27 @@ fun ConeKotlinType.isMalformedExpandedType(allowNullableNothing: Boolean): Boole
 }
 
 context(context: CheckerContext)
-private fun ConeKotlinType.containsMalformedArgument(allowNullableNothing: Boolean): Boolean =
+private fun ConeKotlinType.containsMalformedArgument(allowNullableNothing: Boolean) =
     typeArguments.any {
         it.type?.fullyExpandedType()?.isMalformedExpandedType(allowNullableNothing) == true
     }
 
 context(context: CheckerContext, reporter: DiagnosticReporter)
-inline fun KtSourceElement?.requireFeatureSupport(
+fun KtSourceElement?.requireFeatureSupport(
     feature: LanguageFeature,
     positioningStrategy: SourceElementPositioningStrategy? = null,
-    ifSupported: () -> Unit = {},
 ) {
     if (feature.isDisabled()) {
         reporter.reportOn(this, FirErrors.UNSUPPORTED_FEATURE, feature to context.languageVersionSettings, positioningStrategy)
-    } else {
-        ifSupported()
     }
 }
 
 context(context: CheckerContext, reporter: DiagnosticReporter)
-inline fun FirElement.requireFeatureSupport(
+fun FirElement.requireFeatureSupport(
     feature: LanguageFeature,
     positioningStrategy: SourceElementPositioningStrategy? = null,
-    ifSupported: () -> Unit = {},
 ) {
-    source.requireFeatureSupport(feature, positioningStrategy, ifSupported)
+    source.requireFeatureSupport(feature, positioningStrategy)
 }
 
 context(context: CheckerContext)
@@ -1202,7 +1219,7 @@ fun FirBasedSymbol<*>.isExportedToJs(): Boolean {
         hasAnnotationOrInsideAnnotatedClass(StandardClassIds.Annotations.jsExport, session) ||
         hasAnnotationOrInsideAnnotatedClass(StandardClassIds.Annotations.jsExportDefault, session) ||
         getAnnotationBooleanParameter(StandardClassIds.Annotations.jsImplicitExport, session) == true ||
-        getContainingFile()?.symbol.hasAnnotation(StandardClassIds.Annotations.jsExport, session)
+        getContainingFile()?.symbol?.hasAnnotation(StandardClassIds.Annotations.jsExport, session) == true
     ) {
         /**
          * The rules for exporting data class copy functions are inheriting rules for consistent `copy` visibility,
@@ -1234,26 +1251,4 @@ fun FirBasedSymbol<*>.getContainingFile(): FirFile? {
         is FirClassLikeSymbol<*> -> moduleData.session.firProvider.getFirClassifierContainerFileIfAny(this)
         else -> null
     }
-}
-
-internal fun FirDeclaration.containsErrorTypes(): Boolean {
-    var hasErrorType = false
-
-    accept(object : FirVisitorVoid() {
-        override fun visitElement(element: FirElement) {
-            element.acceptChildren(this)
-        }
-
-        override fun visitErrorTypeRef(errorTypeRef: FirErrorTypeRef) {
-            hasErrorType = true
-        }
-
-        override fun visitResolvedTypeRef(resolvedTypeRef: FirResolvedTypeRef) {
-            if (resolvedTypeRef.coneType.hasError()) {
-                hasErrorType = true
-            }
-        }
-    }, null)
-
-    return hasErrorType
 }

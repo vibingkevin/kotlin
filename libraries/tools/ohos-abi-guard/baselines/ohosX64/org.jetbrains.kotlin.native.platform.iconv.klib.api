@@ -1,0 +1,12 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.iconv>
+final fun platform.iconv/iconv(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/ULong // platform.iconv/iconv|iconv(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.iconv/iconv_close(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?): kotlin/Int // platform.iconv/iconv_close|iconv_close(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100]
+final fun platform.iconv/iconv_open(kotlin/String?, kotlin/String?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.iconv/iconv_open|iconv_open(kotlin.String?;kotlin.String?){}[100]
+final fun platform.iconv/iconv_open(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.iconv/iconv_open|iconv_open(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]

@@ -191,24 +191,6 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
-    @TestMetadata("jvmDependenciesInCommonClasspath_dir.args")
-    public void testJvmDependenciesInCommonClasspath_dir() {
-      run("jvmDependenciesInCommonClasspath_dir.args");
-    }
-
-    @Test
-    @TestMetadata("jvmDependenciesInCommonClasspath_friends.args")
-    public void testJvmDependenciesInCommonClasspath_friends() {
-      run("jvmDependenciesInCommonClasspath_friends.args");
-    }
-
-    @Test
-    @TestMetadata("jvmDependenciesInCommonClasspath_jar.args")
-    public void testJvmDependenciesInCommonClasspath_jar() {
-      run("jvmDependenciesInCommonClasspath_jar.args");
-    }
-
-    @Test
     @TestMetadata("missingFragment.args")
     public void testMissingFragment() {
       run("missingFragment.args");
@@ -233,6 +215,12 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("scriptInCommonFragment.args")
+    public void testScriptInCommonFragment() {
+      run("scriptInCommonFragment.args");
+    }
+
+    @Test
     @TestMetadata("sourceNotInAnyFragment.args")
     public void testSourceNotInAnyFragment() {
       run("sourceNotInAnyFragment.args");
@@ -248,6 +236,12 @@ public class CliTestGenerated extends AbstractCliTest {
     @TestMetadata("successfulCompilation2.args")
     public void testSuccessfulCompilation2() {
       run("successfulCompilation2.args");
+    }
+
+    @Test
+    @TestMetadata("successfulCompilationWithScript.args")
+    public void testSuccessfulCompilationWithScript() {
+      run("successfulCompilationWithScript.args");
     }
   }
 
@@ -280,6 +274,18 @@ public class CliTestGenerated extends AbstractCliTest {
     @TestMetadata("apiVersionGreaterThanLanguage.args")
     public void testApiVersionGreaterThanLanguage() {
       run("apiVersionGreaterThanLanguage.args");
+    }
+
+    @Test
+    @TestMetadata("apiVersionGreaterThanLanguageSuppress.args")
+    public void testApiVersionGreaterThanLanguageSuppress() {
+      run("apiVersionGreaterThanLanguageSuppress.args");
+    }
+
+    @Test
+    @TestMetadata("apiVersionGreaterThanLanguageSuppressUseless.args")
+    public void testApiVersionGreaterThanLanguageSuppressUseless() {
+      run("apiVersionGreaterThanLanguageSuppressUseless.args");
     }
 
     @Test
@@ -717,12 +723,6 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
-    @TestMetadata("unknownExtraFlagWithWerror.args")
-    public void testUnknownExtraFlagWithWerror() {
-      run("unknownExtraFlagWithWerror.args");
-    }
-
-    @Test
     @TestMetadata("unknownExtraFlags.args")
     public void testUnknownExtraFlags() {
       run("unknownExtraFlags.args");
@@ -1039,6 +1039,18 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("dirWithKotlinScript.args")
+    public void testDirWithKotlinScript() {
+      run("dirWithKotlinScript.args");
+    }
+
+    @Test
+    @TestMetadata("dirWithKotlinScriptPsi.args")
+    public void testDirWithKotlinScriptPsi() {
+      run("dirWithKotlinScriptPsi.args");
+    }
+
+    @Test
     @TestMetadata("dirWithOnlyNonKotlinFile.args")
     public void testDirWithOnlyNonKotlinFile() {
       run("dirWithOnlyNonKotlinFile.args");
@@ -1096,6 +1108,12 @@ public class CliTestGenerated extends AbstractCliTest {
     @TestMetadata("nonexistentPathInModule.args")
     public void testNonexistentPathInModule() {
       run("nonexistentPathInModule.args");
+    }
+
+    @Test
+    @TestMetadata("nonexistentScript.args")
+    public void testNonexistentScript() {
+      run("nonexistentScript.args");
     }
 
     @Test
@@ -1380,26 +1398,6 @@ public class CliTestGenerated extends AbstractCliTest {
   }
 
   @Nested
-  @TestMetadata("compiler/testData/cli/jvm/XminimumRuntimeJdk")
-  @TestDataPath("$PROJECT_ROOT")
-  public class XminimumRuntimeJdk {
-    private void run(String fileName) {
-      doJvmTest("compiler/testData/cli/jvm/XminimumRuntimeJdk/" + fileName);
-    }
-
-    @Test
-    public void testAllFilesPresentInXminimumRuntimeJdk() {
-      KtTestUtil.assertAllTestsPresentByMetadataWithExcluded(this.getClass(), new File("compiler/testData/cli/jvm/XminimumRuntimeJdk"), Pattern.compile("^(.+)\\.args$"), null, false);
-    }
-
-    @Test
-    @TestMetadata("minimumRuntimeJdkMinAllowed.args")
-    public void testMinimumRuntimeJdkMinAllowed() {
-      run("minimumRuntimeJdkMinAllowed.args");
-    }
-  }
-
-  @Nested
   @TestMetadata("compiler/testData/cli/jvm/XnewInference")
   @TestDataPath("$PROJECT_ROOT")
   public class XnewInference {
@@ -1454,6 +1452,12 @@ public class CliTestGenerated extends AbstractCliTest {
     @TestMetadata("multipleWarningSuppression.args")
     public void testMultipleWarningSuppression() {
       run("multipleWarningSuppression.args");
+    }
+
+    @Test
+    @TestMetadata("multipleWarningSuppressionWithDifferentArgs.args")
+    public void testMultipleWarningSuppressionWithDifferentArgs() {
+      run("multipleWarningSuppressionWithDifferentArgs.args");
     }
 
     @Test
@@ -1537,9 +1541,27 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("firMultiplatformCompilationWithPsiWithoutErrors.args")
+    public void testFirMultiplatformCompilationWithPsiWithoutErrors() {
+      run("firMultiplatformCompilationWithPsiWithoutErrors.args");
+    }
+
+    @Test
     @TestMetadata("firMultiplatformCompilationWithoutErrors.args")
     public void testFirMultiplatformCompilationWithoutErrors() {
       run("firMultiplatformCompilationWithoutErrors.args");
+    }
+
+    @Test
+    @TestMetadata("multiplatformCompilationWithCommonScript.args")
+    public void testMultiplatformCompilationWithCommonScript() {
+      run("multiplatformCompilationWithCommonScript.args");
+    }
+
+    @Test
+    @TestMetadata("multiplatformCompilationWithScript.args")
+    public void testMultiplatformCompilationWithScript() {
+      run("multiplatformCompilationWithScript.args");
     }
   }
 
@@ -1638,12 +1660,6 @@ public class CliTestGenerated extends AbstractCliTest {
     @TestMetadata("builderInferenceErrors.args")
     public void testBuilderInferenceErrors() {
       run("builderInferenceErrors.args");
-    }
-
-    @Test
-    @TestMetadata("callableReferenceToContextual.args")
-    public void testCallableReferenceToContextual() {
-      run("callableReferenceToContextual.args");
     }
 
     @Test
@@ -1749,6 +1765,12 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("experimentalCheckers.args")
+    public void testExperimentalCheckers() {
+      run("experimentalCheckers.args");
+    }
+
+    @Test
     @TestMetadata("explicitBackingFields.args")
     public void testExplicitBackingFields() {
       run("explicitBackingFields.args");
@@ -1806,6 +1828,30 @@ public class CliTestGenerated extends AbstractCliTest {
     @TestMetadata("firFriendlyErrorIfNoJdkOptionIsSet.args")
     public void testFirFriendlyErrorIfNoJdkOptionIsSet() {
       run("firFriendlyErrorIfNoJdkOptionIsSet.args");
+    }
+
+    @Test
+    @TestMetadata("firHello.args")
+    public void testFirHello() {
+      run("firHello.args");
+    }
+
+    @Test
+    @TestMetadata("firHello20.args")
+    public void testFirHello20() {
+      run("firHello20.args");
+    }
+
+    @Test
+    @TestMetadata("firLightTreeOff.args")
+    public void testFirLightTreeOff() {
+      run("firLightTreeOff.args");
+    }
+
+    @Test
+    @TestMetadata("firLightTreeOn.args")
+    public void testFirLightTreeOn() {
+      run("firLightTreeOn.args");
     }
 
     @Test
@@ -2073,6 +2119,12 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("reportPerfPsi.args")
+    public void testReportPerfPsi() {
+      run("reportPerfPsi.args");
+    }
+
+    @Test
     @TestMetadata("reportPerfWithConfigError.args")
     public void testReportPerfWithConfigError() {
       run("reportPerfWithConfigError.args");
@@ -2097,6 +2149,12 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("scriptAsRegularSourceFile.args")
+    public void testScriptAsRegularSourceFile() {
+      run("scriptAsRegularSourceFile.args");
+    }
+
+    @Test
     @TestMetadata("selfUpperBoundInference.args")
     public void testSelfUpperBoundInference() {
       run("selfUpperBoundInference.args");
@@ -2115,9 +2173,15 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
-    @TestMetadata("syntaxError.args")
-    public void testSyntaxError() {
-      run("syntaxError.args");
+    @TestMetadata("syntaxError_lt.args")
+    public void testSyntaxError_lt() {
+      run("syntaxError_lt.args");
+    }
+
+    @Test
+    @TestMetadata("syntaxError_psi.args")
+    public void testSyntaxError_psi() {
+      run("syntaxError_psi.args");
     }
 
     @Test
@@ -2154,12 +2218,6 @@ public class CliTestGenerated extends AbstractCliTest {
     @TestMetadata("unrestrictedBuilderInference.args")
     public void testUnrestrictedBuilderInference() {
       run("unrestrictedBuilderInference.args");
-    }
-
-    @Test
-    @TestMetadata("valhallaSupportIllegalConfiguration.args")
-    public void testValhallaSupportIllegalConfiguration() {
-      run("valhallaSupportIllegalConfiguration.args");
     }
 
     @Test
@@ -2321,6 +2379,12 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("experimentalCheckers.args")
+    public void testExperimentalCheckers() {
+      run("experimentalCheckers.args");
+    }
+
+    @Test
     @TestMetadata("exportKDoc.args")
     public void testExportKDoc() {
       run("exportKDoc.args");
@@ -2393,9 +2457,15 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
-    @TestMetadata("k2.args")
-    public void testK2() {
-      run("k2.args");
+    @TestMetadata("k2LightTree.args")
+    public void testK2LightTree() {
+      run("k2LightTree.args");
+    }
+
+    @Test
+    @TestMetadata("k2Psi.args")
+    public void testK2Psi() {
+      run("k2Psi.args");
     }
 
     @Test
@@ -2543,6 +2613,12 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("reportPerfPsi.args")
+    public void testReportPerfPsi() {
+      run("reportPerfPsi.args");
+    }
+
+    @Test
     @TestMetadata("reportPerfWithError.args")
     public void testReportPerfWithError() {
       run("reportPerfWithError.args");
@@ -2627,9 +2703,15 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
-    @TestMetadata("syntaxError.args")
-    public void testSyntaxError() {
-      run("syntaxError.args");
+    @TestMetadata("syntaxError_lt.args")
+    public void testSyntaxError_lt() {
+      run("syntaxError_lt.args");
+    }
+
+    @Test
+    @TestMetadata("syntaxError_psi.args")
+    public void testSyntaxError_psi() {
+      run("syntaxError_psi.args");
     }
 
     @Test
@@ -2668,18 +2750,6 @@ public class CliTestGenerated extends AbstractCliTest {
     @Test
     public void testAllFilesPresentInWasm() {
       KtTestUtil.assertAllTestsPresentByMetadataWithExcluded(this.getClass(), new File("compiler/testData/cli/wasm"), Pattern.compile("^(.+)\\.args$"), null, false);
-    }
-
-    @Test
-    @TestMetadata("distStdlibWasmJs.args")
-    public void testDistStdlibWasmJs() {
-      run("distStdlibWasmJs.args");
-    }
-
-    @Test
-    @TestMetadata("distStdlibWasmWasi.args")
-    public void testDistStdlibWasmWasi() {
-      run("distStdlibWasmWasi.args");
     }
 
     @Test
@@ -2799,6 +2869,12 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("experimentalCheckers.args")
+    public void testExperimentalCheckers() {
+      run("experimentalCheckers.args");
+    }
+
+    @Test
     @TestMetadata("extraCheckers.args")
     public void testExtraCheckers() {
       run("extraCheckers.args");
@@ -2907,15 +2983,27 @@ public class CliTestGenerated extends AbstractCliTest {
     }
 
     @Test
+    @TestMetadata("reportPerfPsi.args")
+    public void testReportPerfPsi() {
+      run("reportPerfPsi.args");
+    }
+
+    @Test
     @TestMetadata("reportPerfWithError.args")
     public void testReportPerfWithError() {
       run("reportPerfWithError.args");
     }
 
     @Test
-    @TestMetadata("syntaxError.args")
-    public void testSyntaxError() {
-      run("syntaxError.args");
+    @TestMetadata("syntaxError_lt.args")
+    public void testSyntaxError_lt() {
+      run("syntaxError_lt.args");
+    }
+
+    @Test
+    @TestMetadata("syntaxError_psi.args")
+    public void testSyntaxError_psi() {
+      run("syntaxError_psi.args");
     }
 
     @Test

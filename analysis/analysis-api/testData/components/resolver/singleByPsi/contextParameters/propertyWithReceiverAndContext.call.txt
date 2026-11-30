@@ -1,10 +1,9 @@
 KtNameReferenceExpression(122,125): 'foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = [
         KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -21,14 +20,11 @@ KtNameReferenceExpression(122,125): 'foo'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/usage)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Int
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Int,
         KaImplicitReceiverValue:

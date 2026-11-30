@@ -15,13 +15,10 @@ import org.jetbrains.kotlin.konan.test.testLibraryBKlibFile
 import org.jetbrains.kotlin.swiftexport.standalone.SwiftExportModule
 import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftExportConfig
 import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftModuleConfig
-import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftModuleExportMode
 import org.jetbrains.kotlin.swiftexport.standalone.runSwiftExport
 import org.junit.jupiter.api.Test
 import java.io.File
 
-// Uses external project klibs prebuilt for macos_arm64 only on the CI agents.
-@EnabledOnNativeTargets(targets = ["macos_arm64"])
 abstract class AbstractExternalProjectExecutionTest : AbstractSwiftExportExecutionTest() {
 
     @Test
@@ -57,11 +54,11 @@ abstract class AbstractExternalProjectExecutionTest : AbstractSwiftExportExecuti
     private fun runTestsAgainstKlib(klibSettings: Set<KlibExportSettings>, testPath: File) {
         val testModules = klibSettings.map { TestModule.Given(it.path.toFile()) }.toSet()
         val inputModules = klibSettings.map {
-            it.createInputModule(SwiftModuleConfig(rootPackage = it.rootPackage, exportMode = SwiftModuleExportMode.Full))
+            it.createInputModule(SwiftModuleConfig(rootPackage = it.rootPackage, shouldBeFullyExported = true))
         }.toSet()
 
         val swiftConfig = SwiftExportConfig(
-            outputPath = buildDir(testPath).toPath().resolve("swift_export_results"),
+            outputPath = buildDir(testPath.name).toPath().resolve("swift_export_results"),
             konanTarget = targets.testTarget,
             enableCoroutinesSupport = true,
         )

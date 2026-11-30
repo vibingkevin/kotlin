@@ -5,7 +5,7 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=FunctionTypesKt]]
   IMPORT_LIST
   CLASS[classId=/A, fqName=A, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=A, superNames=[]]
     CLASS_BODY
-  FUNCTION[fqName=<no name provided>, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=null]
+  FUN[fqName=<no name provided>, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=null]
     CLASS[classId=null, fqName=null, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=true, isTopLevel=false, name=B, superNames=[]]
   CLASS[classId=/XXX, fqName=XXX, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=XXX, superNames=[]]
     MODIFIER_LIST[abstract]
@@ -105,7 +105,6 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=FunctionTypesKt]]
               TYPE_REFERENCE
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=Int]
-        NULL[kind=NULL, value=null]
       PROPERTY[fqName=XXX.a12, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=a12]
         TYPE_REFERENCE
           NULLABLE_TYPE
@@ -118,7 +117,6 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=FunctionTypesKt]]
               TYPE_REFERENCE
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=Int]
-        NULL[kind=NULL, value=null]
       PROPERTY[fqName=XXX.a13, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=a13]
         MODIFIER_LIST[abstract]
         TYPE_REFERENCE
@@ -335,7 +333,6 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=FunctionTypesKt]]
               TYPE_REFERENCE
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=Int]
-        NULL[kind=NULL, value=null]
       PROPERTY[fqName=YYY.a12, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=a12]
         TYPE_REFERENCE
           NULLABLE_TYPE
@@ -348,7 +345,6 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=FunctionTypesKt]]
               TYPE_REFERENCE
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=Int]
-        NULL[kind=NULL, value=null]
       PROPERTY[fqName=YYY.a13, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=a13]
         MODIFIER_LIST[abstract]
         TYPE_REFERENCE

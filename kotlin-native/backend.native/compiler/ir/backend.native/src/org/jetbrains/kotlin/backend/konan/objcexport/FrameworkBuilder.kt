@@ -7,12 +7,8 @@ package org.jetbrains.kotlin.backend.konan.objcexport
 
 import org.jetbrains.kotlin.backend.konan.NativeSecondStageCompilationConfig
 import org.jetbrains.kotlin.descriptors.ModuleDescriptor
+import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.konan.target.Family
-import org.jetbrains.kotlin.io.ensureSymbolicLinkTo
-import kotlin.io.path.Path
-import java.nio.file.Path
-import kotlin.io.path.createDirectories
-import kotlin.io.path.writeBytes
 
 /**
  * Constructs an Apple framework without a binary.
@@ -26,7 +22,7 @@ internal class FrameworkBuilder(
 ) {
     fun build(
             moduleDescriptor: ModuleDescriptor,
-            frameworkDirectory: Path,
+            frameworkDirectory: File,
             frameworkName: String,
             headerLines: List<String>,
             moduleDependencies: Set<String>,
@@ -37,38 +33,38 @@ internal class FrameworkBuilder(
             Family.WATCHOS,
             Family.TVOS -> frameworkDirectory
 
-            Family.OSX -> frameworkDirectory.resolve("Versions/A")
+            Family.OSX -> frameworkDirectory.child("Versions/A")
             else -> error(target)
         }
 
-        val headers = frameworkContents.resolve("Headers")
+        val headers = frameworkContents.child("Headers")
 
-        headers.createDirectories()
+        headers.mkdirs()
         objCHeaderWriter.write("$frameworkName.h", headerLines, headers)
 
-        val modules = frameworkContents.resolve("Modules")
-        modules.createDirectories()
+        val modules = frameworkContents.child("Modules")
+        modules.mkdirs()
 
         val moduleMap = moduleMapBuilder.build(frameworkName, moduleDependencies)
 
-        modules.resolve("module.modulemap").writeBytes(moduleMap.toByteArray())
+        modules.child("module.modulemap").writeBytes(moduleMap.toByteArray())
 
         val directory = when (target.family) {
             Family.IOS,
             Family.WATCHOS,
             Family.TVOS -> frameworkContents
 
-            Family.OSX -> frameworkContents.resolve("Resources").also { it.createDirectories() }
+            Family.OSX -> frameworkContents.child("Resources").also { it.mkdirs() }
             else -> error(target)
         }
 
-        val infoPlistFile = directory.resolve("Info.plist")
+        val infoPlistFile = directory.child("Info.plist")
         val infoPlistContents = infoPListBuilder.build(frameworkName, mainPackageGuesser, moduleDescriptor)
         infoPlistFile.writeBytes(infoPlistContents.toByteArray())
         if (target.family == Family.OSX) {
-            frameworkDirectory.resolve("Versions/Current").ensureSymbolicLinkTo(Path("A"))
+            frameworkDirectory.child("Versions/Current").createAsSymlink("A")
             for (child in listOf(frameworkName, "Headers", "Modules", "Resources")) {
-                frameworkDirectory.resolve(child).ensureSymbolicLinkTo(Path("Versions/Current/$child"))
+                frameworkDirectory.child(child).createAsSymlink("Versions/Current/$child")
             }
         }
     }

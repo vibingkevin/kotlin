@@ -1,12 +1,11 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 
 package org.jetbrains.kotlin.analysis.api.standalone.fir.test.cases.session.builder
 
-import com.intellij.openapi.vfs.VirtualFile
 import com.intellij.psi.JavaPsiFacade
 import com.intellij.psi.PsiClass
 import com.intellij.psi.PsiPrimitiveType
@@ -14,31 +13,22 @@ import com.intellij.psi.PsiTypes
 import com.intellij.psi.impl.source.PsiClassReferenceType
 import com.intellij.psi.search.GlobalSearchScope
 import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
-import org.jetbrains.kotlin.analysis.api.KaImplementationDetail
 import org.jetbrains.kotlin.analysis.api.KaNonPublicApi
-import org.jetbrains.kotlin.analysis.api.KaPlatformInterface
-import org.jetbrains.kotlin.analysis.api.components.resolveToCall
-import org.jetbrains.kotlin.analysis.api.components.resolveToSymbol
-import org.jetbrains.kotlin.analysis.api.impl.base.util.LibraryUtils
+import org.jetbrains.kotlin.analysis.api.analyze
 import org.jetbrains.kotlin.analysis.api.impl.base.util.requireIsInstance
 import org.jetbrains.kotlin.analysis.api.platform.modification.publishGlobalSourceOutOfBlockModificationEvent
 import org.jetbrains.kotlin.analysis.api.platform.projectStructure.KotlinProjectStructureProvider
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaDanglingFileModule
-import org.jetbrains.kotlin.analysis.api.projectStructure.KaLibraryModule
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaSourceModule
-import org.jetbrains.kotlin.analysis.api.resolution.*
-import org.jetbrains.kotlin.analysis.api.session.analyze
+import org.jetbrains.kotlin.analysis.api.resolution.KaSuccessCallInfo
+import org.jetbrains.kotlin.analysis.api.resolution.successfulFunctionCallOrNull
+import org.jetbrains.kotlin.analysis.api.resolution.symbol
 import org.jetbrains.kotlin.analysis.api.standalone.StandaloneAnalysisAPISession
-import org.jetbrains.kotlin.analysis.api.standalone.StandaloneWorkaroundApi
 import org.jetbrains.kotlin.analysis.api.standalone.base.projectStructure.StandaloneProjectFactory
 import org.jetbrains.kotlin.analysis.api.standalone.buildStandaloneAnalysisAPISession
 import org.jetbrains.kotlin.analysis.api.standalone.fir.test.AbstractStandaloneTest
-import org.jetbrains.kotlin.analysis.api.standalone.projectStructure.StandaloneLibraryScopeConstructionMode
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.types.KaClassType
-import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds
-import org.jetbrains.kotlin.analysis.api.types.classId
-import org.jetbrains.kotlin.analysis.api.types.fullyExpandedType
 import org.jetbrains.kotlin.analysis.project.structure.builder.buildKtLibraryModule
 import org.jetbrains.kotlin.analysis.project.structure.builder.buildKtSdkModule
 import org.jetbrains.kotlin.analysis.project.structure.builder.buildKtSourceModule
@@ -59,7 +49,6 @@ import org.jetbrains.kotlin.psi.psiUtil.findDescendantOfType
 import org.jetbrains.kotlin.test.testFramework.runWriteAction
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
-import java.nio.file.Path
 import java.nio.file.Paths
 import kotlin.test.assertEquals
 
@@ -95,9 +84,9 @@ class StandaloneSessionBuilderTest : AbstractStandaloneTest() {
         val ktFile = session.modulesWithFiles.getValue(sourceModule).single() as KtFile
         analyze(ktFile) {
             val ktCallExpression = ktFile.findDescendantOfType<KtCallExpression>()!!
-            val attempt = ktCallExpression.tryResolveCall()
-            Assertions.assertInstanceOf(KaSimpleCallResolutionSuccess::class.java, attempt)
-            val symbol = attempt?.successful?.function?.symbol
+            val ktCallInfo = ktCallExpression.resolveToCall()
+            Assertions.assertInstanceOf(KaSuccessCallInfo::class.java, ktCallInfo); ktCallInfo as KaSuccessCallInfo
+            val symbol = ktCallInfo.successfulFunctionCallOrNull()?.symbol
             Assertions.assertInstanceOf(KaConstructorSymbol::class.java, symbol); symbol as KaConstructorSymbol
             Assertions.assertEquals(ClassId.topLevel(FqName("java.lang.Thread")), symbol.containingClassId)
         }
@@ -188,7 +177,7 @@ class StandaloneSessionBuilderTest : AbstractStandaloneTest() {
             )
             // expanded to `actual` `typealias`
             val expandedType = type.fullyExpandedType
-            Assertions.assertEquals(KaStandardTypeClassIds.INT, expandedType.classId)
+            Assertions.assertTrue(expandedType.isIntType)
         }
 
         // Test stdlib-common: @JvmInline in the common module
@@ -432,117 +421,6 @@ class StandaloneSessionBuilderTest : AbstractStandaloneTest() {
         val ktFile = session.modulesWithFiles.getValue(sourceModule).single() as KtFile
         val ktCallExpression = ktFile.findDescendantOfType<KtCallExpression>()!!
         ktCallExpression.assertIsSuccessfulCallOf(CallableId(FqName.ROOT, Name.identifier("foo")))
-    }
-
-    @Test
-    fun testLibraryModuleScopeUsesParentTraversalByDefault() {
-        val compiledJar = compileToJar(testDataPath("otherModuleUsage").resolve("dependent"))
-
-        lateinit var libraryModule: KaLibraryModule
-
-        val session = buildStandaloneAnalysisAPISession(disposable) {
-            buildKtModuleProvider {
-                platform = JvmPlatforms.defaultJvmPlatform
-                libraryModule = addModule(
-                    buildKtLibraryModule {
-                        addBinaryRoot(compiledJar)
-                        platform = JvmPlatforms.defaultJvmPlatform
-                        libraryName = "dependency"
-                    }
-                )
-            }
-        }
-
-        val jarRoot = getJarRootVirtualFile(compiledJar, session)
-        val fileInJar = findFirstFileInJar(jarRoot)
-
-        assertLibraryScopeKindAndContainment(libraryModule, "Parent-traversal library search scope", jarRoot, fileInJar)
-    }
-
-    @Test
-    @OptIn(StandaloneWorkaroundApi::class)
-    fun testLibraryModuleScopeRespectsProviderDefaultAndModuleOverride() {
-        val compiledJar = compileToJar(testDataPath("otherModuleUsage").resolve("dependent"))
-
-        lateinit var inheritedModule: KaLibraryModule
-        lateinit var parentTraversalModule: KaLibraryModule
-        lateinit var trieModule: KaLibraryModule
-        lateinit var enumerationModule: KaLibraryModule
-
-        val session = buildStandaloneAnalysisAPISession(disposable) {
-            buildKtModuleProvider {
-                platform = JvmPlatforms.defaultJvmPlatform
-
-                // A provider-wide default that differs from the global default ([StandaloneLibraryScopeConstructionMode.ParentTraversal]).
-                libraryScopeConstructionMode = StandaloneLibraryScopeConstructionMode.Trie
-
-                // Inherits the provider-wide default.
-                inheritedModule = addModule(
-                    buildKtLibraryModule {
-                        addBinaryRoot(compiledJar)
-                        platform = JvmPlatforms.defaultJvmPlatform
-                        libraryName = "inherited"
-                    }
-                )
-
-                // The following modules each override the provider-wide default with a specific mode.
-                parentTraversalModule = addModule(
-                    buildKtLibraryModule {
-                        addBinaryRoot(compiledJar)
-                        libraryScopeConstructionMode = StandaloneLibraryScopeConstructionMode.ParentTraversal
-                        platform = JvmPlatforms.defaultJvmPlatform
-                        libraryName = "parentTraversalOverride"
-                    }
-                )
-                trieModule = addModule(
-                    buildKtLibraryModule {
-                        addBinaryRoot(compiledJar)
-                        libraryScopeConstructionMode = StandaloneLibraryScopeConstructionMode.Trie
-                        platform = JvmPlatforms.defaultJvmPlatform
-                        libraryName = "trieOverride"
-                    }
-                )
-                enumerationModule = addModule(
-                    buildKtLibraryModule {
-                        addBinaryRoot(compiledJar)
-                        libraryScopeConstructionMode = StandaloneLibraryScopeConstructionMode.Enumeration
-                        platform = JvmPlatforms.defaultJvmPlatform
-                        libraryName = "enumerationOverride"
-                    }
-                )
-            }
-        }
-
-        val jarRoot = getJarRootVirtualFile(compiledJar, session)
-        val fileInJar = findFirstFileInJar(jarRoot)
-
-        assertLibraryScopeKindAndContainment(inheritedModule, "Trie-based library search scope", jarRoot, fileInJar)
-        assertLibraryScopeKindAndContainment(parentTraversalModule, "Parent-traversal library search scope", jarRoot, fileInJar)
-        assertLibraryScopeKindAndContainment(trieModule, "Trie-based library search scope", jarRoot, fileInJar)
-        assertLibraryScopeKindAndContainment(enumerationModule, "Enumeration-based library search scope", jarRoot, fileInJar)
-    }
-
-    private fun getJarRootVirtualFile(jar: Path, session: StandaloneAnalysisAPISession): VirtualFile =
-        StandaloneProjectFactory.getVirtualFilesForLibraryRoots(listOf(jar), session.coreApplicationEnvironment).single()
-
-    @OptIn(KaImplementationDetail::class)
-    private fun findFirstFileInJar(jarRoot: VirtualFile): VirtualFile =
-        LibraryUtils.getAllVirtualFilesFromRoot(jarRoot, includeRoot = false).first()
-
-    @OptIn(KaPlatformInterface::class)
-    private fun assertLibraryScopeKindAndContainment(
-        module: KaLibraryModule,
-        expectedDescriptionPrefix: String,
-        jarRoot: VirtualFile,
-        fileInJar: VirtualFile,
-    ) {
-        val scope = module.baseContentScope
-        Assertions.assertTrue(
-            scope.toString().startsWith(expectedDescriptionPrefix),
-            "Expected a library scope matching \"$expectedDescriptionPrefix\", but got: $scope",
-        )
-        Assertions.assertTrue(scope.contains(jarRoot), "The scope should contain the JAR root: $jarRoot")
-        Assertions.assertTrue(scope.contains(fileInJar), "The scope should contain a file from the JAR: $fileInJar")
     }
 
     @Test

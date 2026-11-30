@@ -2,7 +2,8 @@ KaFunctionType:
   abbreviation: null
   annotations: []
   classId: kotlin/reflect/KFunction3
-  contextParameterTypes: []
+  contextReceivers: []
+  hasContextReceivers: false
   hasReceiver: false
   isReflectType: true
   isSuspend: false

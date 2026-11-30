@@ -733,6 +733,28 @@ internal object KotlinToolingDiagnostics {
         }
     }
 
+    object DeprecatedGradleVersionWarning : ToolingDiagnosticFactory(WARNING, DiagnosticGroup.Kgp.Deprecation) {
+        operator fun invoke(
+            currentGradleVersion: GradleVersion,
+            nextMinimumSupportedGradleVersion: GradleVersion,
+        ) = build {
+            title("Deprecated Gradle Version")
+                .description {
+                    """
+                    The used Gradle version ($currentGradleVersion) is deprecated and will not be supported in future Kotlin Gradle Plugin releases.
+                    The minimum supported Gradle version will become $nextMinimumSupportedGradleVersion in Kotlin 2.5.0.
+
+                    This warning can be suppressed in 'gradle.properties':
+                        ${KOTLIN_SUPPRESS_GRADLE_PLUGIN_WARNINGS_PROPERTY}=$id
+                    
+                    """.trimIndent()
+                }
+                .solution {
+                    "Please update the Gradle version to at least $nextMinimumSupportedGradleVersion."
+                }
+        }
+    }
+
     object IncompatibleAgpVersionTooLowFatalError : ToolingDiagnosticFactory(FATAL, DiagnosticGroup.Kgp.Misconfiguration) {
         operator fun invoke(
             androidGradlePluginVersionString: String,
@@ -1915,14 +1937,10 @@ internal object KotlinToolingDiagnostics {
     }
 
     object SwiftExportModuleResolutionError : ToolingDiagnosticFactory(ERROR, DiagnosticGroup.Kgp.Misconfiguration) {
-        /**
-         * @param modules the modules that were requested but not found, rendered for the user
-         * @param dsl the DSL snippet the request came from, so the message points at the right place
-         */
-        operator fun invoke(modules: List<String>, dsl: String = "swiftExport { export() }") = build {
+        operator fun invoke(modules: List<String>) = build {
             title("Swift Module Resolution Error")
                 .description {
-                    "The following modules specified in $dsl were not found in the resolved components: ${
+                    "The following modules specified in swiftExport { export() } were not found in the resolved components: ${
                         modules.joinToString(
                             ", "
                         )
@@ -1931,112 +1949,6 @@ internal object KotlinToolingDiagnostics {
                 .solution {
                     "Please check the module name and ensure it is correct."
                 }
-        }
-    }
-
-    /**
-     * FATAL because it is reported after `checkKotlinGradlePluginConfigurationErrors` has run, where an ERROR would
-     * only be logged.
-     */
-    object SwiftExportDuplicateModuleNames : ToolingDiagnosticFactory(FATAL, DiagnosticGroup.Kgp.Misconfiguration) {
-        /**
-         * @param duplicates final Swift module name to the components that produced it
-         */
-        operator fun invoke(duplicates: Map<String, List<String>>) = build {
-            title("Duplicate Swift Module Names")
-                .description {
-                    "The following Swift module names are produced by more than one module (compared ignoring case):\n" +
-                            duplicates.entries.joinToString("\n") { (moduleName, owners) ->
-                                "  '$moduleName': ${owners.joinToString(", ")}"
-                            }
-                }
-                .solution {
-                    "Give each module a distinct name with " +
-                            "export { swift { xcodeIntegration { configure(dependency) { moduleName = \"...\" } } } }. " +
-                            "If the collision is with the root module's own name, rename the root module instead with " +
-                            "export { swift { moduleName = \"...\" } }."
-                }
-        }
-    }
-
-    object SwiftExportUnsupportedMetadataSchemaVersion : ToolingDiagnosticFactory(WARNING, DiagnosticGroup.Kgp.Misconfiguration) {
-        /**
-         * @param component the dependency that published the metadata, rendered for the user
-         * @param foundSchemaVersion the schema version found in the published metadata
-         * @param supportedSchemaVersion the schema version supported by this Kotlin Gradle plugin
-         */
-        operator fun invoke(component: String, foundSchemaVersion: Int, supportedSchemaVersion: Int) = build {
-            title("Unsupported Swift Export Metadata Schema Version")
-                .description {
-                    "The Swift Export metadata published by '$component' uses schema version $foundSchemaVersion, " +
-                            "but this version of the Kotlin Gradle plugin only supports schema version $supportedSchemaVersion. " +
-                            "The metadata is ignored and default Swift Export options are used for this module."
-                }
-                .solution {
-                    "Please update the Kotlin Gradle plugin to a version that supports schema version $foundSchemaVersion."
-                }
-        }
-    }
-
-    object SwiftExportMalformedMetadata : ToolingDiagnosticFactory(WARNING, DiagnosticGroup.Kgp.Misconfiguration) {
-        /**
-         * @param component the dependency that published the metadata, rendered for the user
-         * @param reason the underlying decoding failure message, if available
-         */
-        operator fun invoke(component: String, reason: String?) = build {
-            title("Malformed Swift Export Metadata")
-                .description {
-                    "The Swift Export metadata published by '$component' could not be read because it is malformed" +
-                            (reason?.let { ": $it" } ?: ".")
-                }
-                .solution {
-                    "This is likely a bug, please report it to the relevant issue tracker for '$component'."
-                }
-        }
-    }
-
-    object SwiftExportMinimumDeployTargetError : ToolingDiagnosticFactory(FATAL, DiagnosticGroup.Kgp.Misconfiguration) {
-        operator fun invoke(
-            deploymentTargetSettingName: String,
-            actualDeploymentTarget: String,
-            minimumDeploymentTarget: String,
-        ) = build {
-            title("Swift Export Deployment Target Too Low")
-                .description {
-                    """
-                    Swift Export needs $deploymentTargetSettingName to be $minimumDeploymentTarget or newer, but the Xcode target is built with $actualDeploymentTarget.
-                    The generated Swift code uses APIs that only exist since $minimumDeploymentTarget, so it cannot compile against $actualDeploymentTarget.
-                    """.trimIndent()
-                }
-                .solution {
-                    "Raise $deploymentTargetSettingName to $minimumDeploymentTarget or newer in the build settings of your Xcode target."
-                }
-        }
-    }
-
-    internal object DeprecatedSwiftExportDsl : ToolingDiagnosticFactory(WARNING, DiagnosticGroup.Kgp.Deprecation) {
-        operator fun invoke() = build {
-            title("Deprecated 'swiftExport { }' DSL")
-                .description("The 'swiftExport { }' DSL is deprecated and will be removed in Kotlin 2.7.")
-                .solution(
-                    "Move the configuration to 'export { swift { } }'. Rename 'flattenPackage' to 'rootPackage' " +
-                            "and call 'xcodeIntegration()' to register the task that embeds Swift Export's " +
-                            "output into your Xcode project."
-                )
-                .documentationLink(URI("https://kotl.in/swift-export-dsl-migration"))
-        }
-    }
-
-    internal object ConflictingSwiftExportDsls : ToolingDiagnosticFactory(ERROR, DiagnosticGroup.Kgp.Misconfiguration) {
-        operator fun invoke(projectPath: String) = build {
-            title("Both Swift Export DSLs are configured")
-                .description(
-                    "Project '$projectPath' configures both the deprecated 'swiftExport { }' DSL and the " +
-                            "'export { swift { } }' DSL. Only one of them is applied, so part of the " +
-                            "configuration is silently ignored."
-                )
-                .solution("Remove the 'swiftExport { }' block and keep the configuration in 'export { swift { } }'.")
-                .documentationLink(URI("https://kotl.in/swift-export-dsl-migration"))
         }
     }
 
@@ -2112,10 +2024,10 @@ internal object KotlinToolingDiagnostics {
         operator fun invoke(): ToolingDiagnostic = build {
             title("ABI Validation: no Maven publishing plugin")
                 .description {
-                    "The binaries source is set to Maven publications, but the Maven publishing plugin is not applied."
+                    "Source of binaries is set to Maven publications, but maven publishing plugin is not applied."
                 }
                 .solution {
-                    "Apply the `maven-publish` plugin and create a Maven publication, or specify `kotlin.abiValidation { binariesSource = MAIN_COMPILATION }` to use the output of the main compilation tasks."
+                    "Apply `maven-publish` plugin and create Maven publication, or specify `kotlin.abiValidation { binariesSource = MAIN_COMPILATION }` to use output of the main compilation tasks"
                 }
         }
     }
@@ -2124,10 +2036,10 @@ internal object KotlinToolingDiagnostics {
         operator fun invoke(): ToolingDiagnostic = build {
             title("ABI Validation: Android target unsupported with Maven binary sources mode")
                 .description {
-                    "Android targets are not supported by ABI validation when the Maven binary sources mode is enabled"
+                    "Android targets are not supported by ABI validation when Maven binary sources mode is enabled"
                 }
                 .solution {
-                    "Specify `kotlin.abiValidation { binariesSource = MAIN_COMPILATION }` to use the output of the main compilation tasks."
+                    "Specify `kotlin.abiValidation { binariesSource = MAIN_COMPILATION }` to use output of the main compilation tasks"
                 }
         }
     }
@@ -2243,7 +2155,7 @@ internal object KotlinToolingDiagnostics {
     }
 
     internal object NonKmpAgpIsDeprecated : ToolingDiagnosticFactory(WARNING, DiagnosticGroup.Kgp.Misconfiguration) {
-        operator fun invoke(androidPluginId: String, alreadyOnAgp9: Boolean) = build {
+        operator fun invoke(androidPluginId: String) = build {
             val titleStep = title(
                 "The 'org.jetbrains.kotlin.multiplatform' plugin deprecated compatibility with Android Gradle plugin: '$androidPluginId'"
             )
@@ -2255,16 +2167,7 @@ internal object KotlinToolingDiagnostics {
                         |The 'org.jetbrains.kotlin.multiplatform' plugin is not compatible with 'com.android.library' starting with Android Gradle Plugin 9.0.0.
                         """.trimMargin()
                     )
-                    .run {
-                        if (alreadyOnAgp9) {
-                            solution("Please use the 'com.android.kotlin.multiplatform.library' plugin instead of 'com.android.library'.")
-                        } else {
-                            solution(
-                                "Please update your project to AGP 9.0 or newer (see https://kotl.in/agp9-blog) and " +
-                                        "use the 'com.android.kotlin.multiplatform.library' plugin instead of 'com.android.library'."
-                            )
-                        }
-                    }
+                    .solution("Please use the 'com.android.kotlin.multiplatform.library' plugin instead of 'com.android.library'.")
             } else {
                 titleStep
                     .description(
@@ -2276,16 +2179,7 @@ internal object KotlinToolingDiagnostics {
                         |Read more: https://kotl.in/kmp-project-structure-migration
                         """.trimMargin()
                     )
-                    .run {
-                        if (alreadyOnAgp9) {
-                            solution("Please change the structure of your project and move the usage of '$androidPluginId' into a separate subproject.")
-                        } else {
-                            solution(
-                                "Please update your project to AGP 9.0 or newer (see https://kotl.in/agp9-blog), change the " +
-                                        "structure of your project and move the usage of '$androidPluginId' into a separate subproject."
-                            )
-                        }
-                    }
+                    .solution("Please change the structure of your project and move the usage of '$androidPluginId' into a separate subproject.")
             }
             solutionStep.documentationLink(URI("https://kotl.in/gradle/agp-new-kmp"))
         }
@@ -2294,17 +2188,10 @@ internal object KotlinToolingDiagnostics {
     internal object DeprecatedKotlinAndroidPlugin : ToolingDiagnosticFactory(WARNING, DiagnosticGroup.Kgp.Deprecation) {
         operator fun invoke(
             projectPath: String,
-            alreadyOnAgp9: Boolean,
         ) = build {
             title("Deprecated 'org.jetbrains.kotlin.android' plugin usage")
                 .description("The 'org.jetbrains.kotlin.android' plugin in project '$projectPath' is no longer required for Kotlin support since AGP 9.0.")
-                .run {
-                    if (alreadyOnAgp9) {
-                        solution("Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.")
-                    } else {
-                        solution("Update your project to AGP 9.0 or newer (see https://kotl.in/agp9-blog) and migrate to built-in Kotlin.")
-                    }
-                }
+                .solution("Remove both `android.builtInKotlin=true` and `android.newDsl=false` from `gradle.properties`, then migrate to built-in Kotlin.")
                 .documentationLink(URI("https://kotl.in/gradle/agp-built-in-kotlin"))
         }
     }
@@ -2420,7 +2307,7 @@ internal object KotlinToolingDiagnostics {
     }
 
     internal object SourceSetsAccessInAndroidExtension : ToolingDiagnosticFactory(
-        ERROR,
+        WARNING,
         DiagnosticGroup.Kgp.Deprecation
     ) {
         operator fun invoke(trace: Throwable? = null) = build(throwable = trace) {
@@ -2520,73 +2407,16 @@ internal object KotlinToolingDiagnostics {
         }
     }
 
-    internal object NonExistentCustomBrowserExecutable : ToolingDiagnosticFactory(
+    internal object NewJsTestDslNotSupportedForWasmError : ToolingDiagnosticFactory(
         predefinedSeverity = ERROR,
         predefinedGroup = DiagnosticGroup.Kgp.Misconfiguration,
     ) {
-        operator fun invoke(runnerName: String, executable: File) = build {
-            title { "Non-existent custom browser executable" }
+        operator fun invoke() = build {
+            title { "The new test {} DSL is currently not supported for wasmJs targets" }
                 .description {
-                    "Custom browser executable for runner '$runnerName' does not exist at path: $executable"
+                    "At the moment the new test {} DSL is not supported for wasmJs targets, support will be added in a future release."
                 }
-                .solution {
-                    "Specify a path to an existing browser executable for runner '$runnerName'"
-                }
-        }
-    }
-
-    internal object JsBrowserTestDebugRequiresChromiumRunner : ToolingDiagnosticFactory(
-        predefinedSeverity = FATAL,
-        predefinedGroup = DiagnosticGroup.Kgp.Misconfiguration,
-    ) {
-        operator fun invoke(taskPath: String, runnerNames: List<String>) = build {
-            title { "Debugging Kotlin/JS browser tests requires a Chromium browser runner" }
-                .description {
-                    "The '$taskPath' task was launched with debugger. But none of $runnerNames is Chromium."
-                }
-                .solution { "Please configure a chromium() browser runner, or run the tests without a debugger" }
-                .documentationLink(URI("https://kotl.in/new-js-browser-test-dsl"))
-        }
-    }
-
-    internal object JsBrowserTestDebugUsesFirstChromiumRunner : ToolingDiagnosticFactory(
-        predefinedSeverity = WARNING,
-        predefinedGroup = DiagnosticGroup.Kgp.Misconfiguration,
-    ) {
-        operator fun invoke(taskPath: String, chromiumRunnerNames: List<String>) = build {
-            title { "Only the first Chromium browser runner is debugged" }
-                .description {
-                    "The '$taskPath' task was launched with debugger. But multiple Chromium runners $chromiumRunnerNames are configured. " +
-                            "Only the first one '${chromiumRunnerNames.first()}' is launched."
-                }
-                .solution { "To debug another runner, declare it as the first chromium() runner in the DSL block" }
-                .documentationLink(URI("https://kotl.in/new-js-browser-test-dsl"))
-        }
-    }
-
-    internal object NoBrowserSpecifiedForJsBrowserTestFramework : ToolingDiagnosticFactory(
-        predefinedSeverity = WARNING,
-        predefinedGroup = DiagnosticGroup.Kgp.Misconfiguration,
-    ) {
-        operator fun invoke(targetName: String) = build {
-            title { "No browser runner is specified for the $targetName browser test configuration" }
-                .description {
-                    """
-                    Chromium runner will be used as default.
-                    
-                    kotlin {
-                      $targetName {
-                        browser {
-                          test {
-                            // no browser runners configured
-                            // chromium() will be used as default
-                          }
-                        }
-                      }
-                    }
-                    """.trimIndent()
-                }
-                .solution { "Please specify at least one browser runner explicitly" }
+                .solution { "For now, please use the old DSL with wasmJs targets" }
                 .documentationLink(URI("https://kotl.in/new-js-browser-test-dsl"))
         }
     }
@@ -2614,34 +2444,6 @@ internal object KotlinToolingDiagnostics {
                 }
                 .solution {
                     "Please use one of the valid values: ${validValues.joinToString(", ")}."
-                }
-        }
-    }
-
-    internal object PluginLoadedInMultipleProjectsError : ToolingDiagnosticFactory(
-        ERROR,
-        DiagnosticGroup.Kgp.Misconfiguration,
-    ) {
-        operator fun invoke(loadedInProjectsByVersion: Map<String, List<String>>) = build {
-            title {
-                "The Kotlin Gradle plugin was loaded multiple times in different subprojects, " +
-                        "which is not supported and may break the build."
-            }
-                .description {
-                    "The Kotlin plugin was loaded in the following projects:" +
-                            loadedInProjectsByVersion.toSortedMap().entries
-                                .joinToString(prefix = "\n", separator = "\n", postfix = "\n") { (version, projects) ->
-                                    projects.sorted().joinToString(limit = 4, prefix = "- ", postfix = " (version $version)") { "'$it'" }
-                                } +
-                            "This might happen in subprojects that apply the Kotlin plugins with the Gradle " +
-                            "'plugins { ... }' DSL if they specify explicit versions, even if the versions are equal."
-                }
-                .solution {
-                    "Please add the Kotlin plugin to the common parent project or the root project, then remove " +
-                            "the versions in the subprojects. If the parent project does not need the plugin, add " +
-                            "'apply false' to the plugin line. As a last resort, set the " +
-                            "kotlin.pluginLoadedInMultipleProjects.ignore=true property to suppress the error. " +
-                            "See: https://docs.gradle.org/current/userguide/plugins.html#sec:subprojects_plugins_dsl"
                 }
         }
     }

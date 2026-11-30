@@ -5,14 +5,16 @@
 
 package org.jetbrains.kotlin.js.test.handlers
 
+import org.jetbrains.kotlin.descriptors.ModuleDescriptor
 import org.jetbrains.kotlin.ir.backend.js.transformers.irToJs.TranslationMode
-import org.jetbrains.kotlin.js.parser.sourcemaps.SourceMap
+import org.jetbrains.kotlin.js.parser.sourcemaps.*
 import org.jetbrains.kotlin.test.model.TestFile
 import org.jetbrains.kotlin.test.services.TestServices
 import org.jetbrains.kotlin.test.services.configuration.JsEnvironmentConfigurator
+import org.jetbrains.kotlin.test.services.configuration.klibEnvironmentConfigurator
+import org.jetbrains.kotlin.test.services.libraryProvider
 import org.jetbrains.kotlin.test.services.moduleStructure
 import java.io.File
-import java.io.FileNotFoundException
 
 /**
  * The sourcemaps generated for test files contain relative paths that don't resolve anywhere.
@@ -33,12 +35,13 @@ class JsSourceMapPathRewriter(testServices: TestServices) : AbstractJsArtifactsC
             for (mode in supportedTranslationModes) {
                 val sourceMapFile =
                     File(JsEnvironmentConfigurator.getJsModuleArtifactPath(testServices, module.name, mode) + ".js.map")
-                try {
-                    SourceMap.replaceSources(sourceMapFile) { path ->
-                        tryToMapTestFile(allTestFiles, path) ?: path
-                    }
-                } catch (_: FileNotFoundException) {
-                    continue
+                if (!sourceMapFile.exists()) continue
+
+                val dependencies = testServices.klibEnvironmentConfigurator.getDependencyModulesFor(module, testServices)
+                SourceMap.replaceSources(sourceMapFile) { path ->
+                    tryToMapTestFile(allTestFiles, path)
+                        ?: tryToMapLibrarySourceFile(dependencies, path)
+                        ?: path
                 }
             }
         }
@@ -49,5 +52,29 @@ class JsSourceMapPathRewriter(testServices: TestServices) : AbstractJsArtifactsC
             ?: allTestFiles.find { "/${it.name}" == sourceMapPath }
             ?: return null
         return testFile.originalFile.absolutePath
+    }
+
+    /**
+     * Some heuristics to find the library source file that this [sourceMapPath] should point to.
+     * May not work in 100% of cases, but should be good enough for our tests.
+     */
+    private fun tryToMapLibrarySourceFile(dependencies: Iterable<ModuleDescriptor>, sourceMapPath: String): String? {
+        for (dependency in dependencies) {
+            val libraryFile = try {
+                File(testServices.libraryProvider.getPathByDescriptor(dependency))
+            } catch (e: NoSuchElementException) {
+                continue
+            }
+
+            // find an embracing `build` folder from either
+            // - libraries/stdlib/{js-ir-minimal-for-test|js-ir}/build/classes/kotlin/js/main
+            // - libraries/stdlib/build/libs/kotlin-stdlib-js-<version>.klib
+            val buildFolder = generateSequence(libraryFile) { it.parentFile }
+                .firstOrNull { it.name == "build" }
+            val sourceRoot: File = buildFolder?.parentFile ?: continue
+
+            return sourceRoot.absolutePath
+        }
+        return null
     }
 }

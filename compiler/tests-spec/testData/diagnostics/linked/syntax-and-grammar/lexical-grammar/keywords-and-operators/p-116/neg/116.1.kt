@@ -1,0 +1,18 @@
+// FIR_IDENTICAL
+// DIAGNOSTICS: -UNUSED_VARIABLE -ASSIGNED_BUT_NEVER_ACCESSED_VARIABLE -UNUSED_VALUE -UNUSED_PARAMETER -UNUSED_EXPRESSION
+// SKIP_TXT
+
+/*
+ * KOTLIN DIAGNOSTICS SPEC TEST (NEGATIVE)
+ *
+ * SPEC VERSION: 1.9-rfc+0.1
+ * MAIN LINK: syntax-and-grammar, lexical-grammar, keywords-and-operators -> paragraph 116 -> sentence 116
+ * NUMBER: 1
+ * DESCRIPTION: Standalone SUSPEND token as statement causes compile error
+ */
+
+// TESTCASE NUMBER: 1
+fun case1(): String {
+    <!CANNOT_INFER_PARAMETER_TYPE, FUNCTION_CALL_EXPECTED, NON_MODIFIER_FORM_FOR_BUILT_IN_SUSPEND, NO_VALUE_FOR_PARAMETER!>suspend<!>
+    return "OK"
+}

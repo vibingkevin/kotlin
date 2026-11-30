@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.gradle.logging.GradleErrorMessageCollector
 import org.jetbrains.kotlin.gradle.logging.gradleLogLevel
 import org.jetbrains.kotlin.gradle.plugin.statistics.BuildFusService
 import org.jetbrains.kotlin.gradle.plugin.statistics.NativeArgumentMetrics
+import org.jetbrains.kotlin.gradle.targets.native.ic.remote.redactNativeIcRemoteSecretsForLogging
 import org.jetbrains.kotlin.gradle.utils.escapeStringCharacters
 import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.kotlin.statistics.FusMetricRetrievalException
@@ -97,13 +98,15 @@ internal abstract class KotlinNativeToolRunner @Inject constructor(
             }
 
             try {
+                val loggedArgs = args.arguments.redactNativeIcRemoteSecretsForLogging()
+                val loggedTransformedArgs = toolArgsPair.second.redactNativeIcRemoteSecretsForLogging()
                 logger.log(
                     args.compilerArgumentsLogLevel.gradleLogLevel,
                     """
                 |Run "${toolSpec.displayName.get()}" tool in a separate JVM process
                 |Main class = ${toolSpec.mainClass.get()}
-                |Arguments = ${args.arguments.toPrettyString()}
-                |Transformed arguments = ${toolArgsPair.second.toPrettyString()}
+                |Arguments = ${loggedArgs.toPrettyString()}
+                |Transformed arguments = ${loggedTransformedArgs.toPrettyString()}
                 |Classpath = ${toolSpec.classpath.files.map { it.absolutePath }.toPrettyString()}
                 |JVM options = ${toolSpec.jvmArgs.get().toPrettyString()}
                 |Java system properties = ${systemProperties.toPrettyString()}
@@ -150,13 +153,14 @@ internal abstract class KotlinNativeToolRunner @Inject constructor(
             )
             if (toolSpec.jvmArgs.get().contains("-ea")) isolatedClassLoader.setDefaultAssertionStatus(true)
 
+            val loggedArgs = args.arguments.redactNativeIcRemoteSecretsForLogging()
             logger.log(
                 args.compilerArgumentsLogLevel.gradleLogLevel,
                 """
                 |Run in-process tool "${toolSpec.displayName.get()}"
                 |Entry point method = ${toolSpec.mainClass.get()}.${toolSpec.daemonEntryPoint.get()}
                 |Classpath = ${toolSpec.classpath.files.map { it.absolutePath }.toPrettyString()}
-                |Arguments = ${args.arguments.toPrettyString()}
+                |Arguments = ${loggedArgs.toPrettyString()}
                 """.trimMargin()
             )
 
@@ -323,7 +327,6 @@ private fun PhaseType.toGradleBuildTime() = when (this) {
     PhaseType.IrPreLowering -> IR_PRE_LOWERING
     PhaseType.IrSerialization -> IR_SERIALIZATION
     PhaseType.KlibWriting -> KLIB_WRITING
-    PhaseType.KlibMetadataWriting -> KLIB_METADATA_WRITING
     PhaseType.IrLinking -> IR_LINKING
     PhaseType.IrLowering -> IR_LOWERING
     PhaseType.Backend -> BACKEND

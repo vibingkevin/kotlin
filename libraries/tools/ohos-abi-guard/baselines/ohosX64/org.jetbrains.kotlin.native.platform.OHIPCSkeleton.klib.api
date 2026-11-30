@@ -1,0 +1,21 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.OHIPCSkeleton>
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetCallingPid(): kotlin/ULong // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetCallingPid|OH_IPCSkeleton_GetCallingPid(){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetCallingTokenId(): kotlin/ULong // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetCallingTokenId|OH_IPCSkeleton_GetCallingTokenId(){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetCallingUid(): kotlin/ULong // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetCallingUid|OH_IPCSkeleton_GetCallingUid(){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetFirstTokenId(): kotlin/ULong // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetFirstTokenId|OH_IPCSkeleton_GetFirstTokenId(){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetSelfTokenId(): kotlin/ULong // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_GetSelfTokenId|OH_IPCSkeleton_GetSelfTokenId(){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_IsHandlingTransaction(): kotlin/Int // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_IsHandlingTransaction|OH_IPCSkeleton_IsHandlingTransaction(){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_IsLocalCalling(): kotlin/Int // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_IsLocalCalling|OH_IPCSkeleton_IsLocalCalling(){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_JoinWorkThread() // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_JoinWorkThread|OH_IPCSkeleton_JoinWorkThread(){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_ResetCallingIdentity(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlin/Int, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>?): kotlin/Int // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_ResetCallingIdentity|OH_IPCSkeleton_ResetCallingIdentity(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlin.Int,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?>>>?){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_SetCallingIdentity(kotlin/String?): kotlin/Int // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_SetCallingIdentity|OH_IPCSkeleton_SetCallingIdentity(kotlin.String?){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_SetCallingIdentity(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Int // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_SetCallingIdentity|OH_IPCSkeleton_SetCallingIdentity(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_SetMaxWorkThreadNum(kotlin/Int): kotlin/Int // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_SetMaxWorkThreadNum|OH_IPCSkeleton_SetMaxWorkThreadNum(kotlin.Int){}[100]
+final fun platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_StopWorkThread() // platform.IPCKit.OHIPCSkeleton/OH_IPCSkeleton_StopWorkThread|OH_IPCSkeleton_StopWorkThread(){}[100]

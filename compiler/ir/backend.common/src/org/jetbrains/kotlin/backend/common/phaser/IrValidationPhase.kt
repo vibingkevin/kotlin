@@ -9,22 +9,17 @@ import org.jetbrains.kotlin.backend.common.LoweringContext
 import org.jetbrains.kotlin.backend.common.ModuleLoweringPass
 import org.jetbrains.kotlin.config.*
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
-import org.jetbrains.kotlin.ir.overrides.isEffectivelyPrivate
-import org.jetbrains.kotlin.ir.symbols.IrFunctionSymbol
-import org.jetbrains.kotlin.ir.util.isTypeOfIntrinsic
-import org.jetbrains.kotlin.ir.util.resolveFakeOverrideOrSelf
 import org.jetbrains.kotlin.ir.validation.*
 import org.jetbrains.kotlin.ir.validation.checkers.IrNestedOffsetRangeChecker
-import org.jetbrains.kotlin.ir.validation.checkers.declaration.IrClassSuperTypesChecker
 import org.jetbrains.kotlin.ir.validation.checkers.declaration.IrExpressionBodyInFunctionChecker
 import org.jetbrains.kotlin.ir.validation.checkers.declaration.IrFieldVisibilityChecker
 import org.jetbrains.kotlin.ir.validation.checkers.expression.InlineFunctionUseSiteChecker
-import org.jetbrains.kotlin.ir.validation.checkers.expression.IrCallValueArgumentCountChecker
 import org.jetbrains.kotlin.ir.validation.checkers.expression.IrCrossFileFieldUsageChecker
 import org.jetbrains.kotlin.ir.validation.checkers.expression.IrTypeOperatorRedundancyChecker
 import org.jetbrains.kotlin.ir.validation.checkers.expression.IrValueAccessScopeChecker
 import org.jetbrains.kotlin.ir.validation.checkers.symbol.IrVisibilityChecker
 import org.jetbrains.kotlin.ir.validation.checkers.type.IrTypeParameterScopeChecker
+import org.jetbrains.kotlin.utils.addToStdlib.applyIf
 
 abstract class IrValidationPhase<Context : LoweringContext>(val context: Context) : ModuleLoweringPass {
     protected abstract val defaultValidationConfig: IrValidatorConfig
@@ -43,98 +38,78 @@ abstract class IrValidationPhase<Context : LoweringContext>(val context: Context
     }
 }
 
-class IrValidationAfterInliningPrivateFunctionsKlibPhase<Context : LoweringContext>(
-    context: Context,
-) : IrValidationPhase<Context>(context) {
+class KlibIrValidationBeforeLoweringPhase<Context : LoweringContext>(context: Context) : IrValidationPhase<Context>(context) {
     override val defaultValidationConfig: IrValidatorConfig
         get() = IrValidatorConfig(checkTreeConsistency = true)
-            // Only checks specific to inlining.
             .withBasicChecks()
-            .withCheckers(IrVisibilityChecker.Relaxed)
-            .withInlineFunctionCallsiteCheck { inlineFunctionUseSite ->
-                // This function is equivalent to `isConsideredAsPrivateForInlining` from `ir.inline` module.
-                fun IrFunctionSymbol.isConsideredAsPrivateForInlining(): Boolean = this.isBound && owner.resolveFakeOverrideOrSelf().isEffectivelyPrivate()
-
-                // Call sites of only non-private functions are allowed at this stage.
-                !inlineFunctionUseSite.symbol.isConsideredAsPrivateForInlining()
+            .withCheckers(
+                IrValueAccessScopeChecker,
+                IrExpressionBodyInFunctionChecker,
+                IrVisibilityChecker.Relaxed,
+                IrCrossFileFieldUsageChecker,
+            )
+            .withVarargChecks()
+            //.withTypeChecks() // TODO: Re-enable checking types (KT-68663)
+            // FIXME(KT-71243): This checker should be added unconditionally, but currently the ExplicitBackingFields feature de-facto allows specifying
+            //  non-private visibilities for fields.
+            .applyIf(!context.configuration.languageVersionSettings.supportsFeature(LanguageFeature.ExplicitBackingFields)) {
+                withCheckers(IrFieldVisibilityChecker)
             }
             .withCheckersByName(context.configuration.additionalIrCheckers, listOf(IrNestedOffsetRangeChecker))
             .withoutCheckersByName(context.configuration.disableIrCheckers)
+
 }
 
-class IrValidationAfterInliningAllFunctionsKlibFirstStagePhase<Context : LoweringContext>(
+class IrValidationAfterInliningOnlyPrivateFunctionsPhase<Context : LoweringContext>(
     context: Context,
-    private val checkInlineFunctionCallSites: InlineFunctionUseSiteChecker? = null,
+    private val checkInlineFunctionCallSites: InlineFunctionUseSiteChecker,
 ) : IrValidationPhase<Context>(context) {
     override val defaultValidationConfig: IrValidatorConfig
         get() = IrValidatorConfig(checkTreeConsistency = true)
-            // Only checks specific to inlining.
-            //.withBasicChecks() // Don't run basic checks as unbound symbols may be present after inlining from other Klibs.
-            .withCheckers(IrTypeOperatorRedundancyChecker, IrTypeParameterScopeChecker)
+            .withBasicChecks()
+            //.withTypeChecks() // TODO: Re-enable checking types (KT-68663)
+            .withCheckers(IrVisibilityChecker.Relaxed)
+            .withVarargChecks()
             .withInlineFunctionCallsiteCheck(checkInlineFunctionCallSites)
             .withCheckersByName(context.configuration.additionalIrCheckers, listOf(IrNestedOffsetRangeChecker))
             .withoutCheckersByName(context.configuration.disableIrCheckers)
 }
 
-class IrValidationAfterInliningAllFunctionsKlibSecondStagePhase<Context : LoweringContext>(
+class IrValidationAfterInliningAllFunctionsOnTheSecondStagePhase<Context : LoweringContext>(
     context: Context,
+    private val checkInlineFunctionCallSites: InlineFunctionUseSiteChecker? = null,
 ) : IrValidationPhase<Context>(context) {
     override val defaultValidationConfig: IrValidatorConfig
         get() = IrValidatorConfig(checkTreeConsistency = true)
-            // All feasible checks.
             .withBasicChecks()
             .withCheckers(
-                IrCallValueArgumentCountChecker,
+                IrVisibilityChecker.Relaxed,
                 IrCrossFileFieldUsageChecker,
                 IrValueAccessScopeChecker,
-                IrTypeParameterScopeChecker,
-                IrVisibilityChecker.Relaxed,
-                //IrCallTypeArgumentCountChecker, // KT-80065
-                IrFieldVisibilityChecker,
-                IrExpressionBodyInFunctionChecker,
                 IrTypeOperatorRedundancyChecker,
-                IrClassSuperTypesChecker,
             )
-            .withVarargChecks()
             //.withTypeChecks() // TODO: Re-enable checking types (KT-68663)
-            .withInlineFunctionCallsiteCheck check@{ inlineFunctionUseSite ->
-                // No inline function call sites should remain at this stage.
-                val inlineFunction = inlineFunctionUseSite.symbol.owner
-                // it's fine to have typeOf<T>, it would be ignored by inliner and handled on the second stage of compilation
-                if (inlineFunction.symbol.isTypeOfIntrinsic()) return@check true
-                return@check inlineFunction.body == null
-            }
+            .withVarargChecks()
+            .withInlineFunctionCallsiteCheck(checkInlineFunctionCallSites)
             .withCheckersByName(context.configuration.additionalIrCheckers, listOf(IrNestedOffsetRangeChecker))
             .withoutCheckersByName(context.configuration.disableIrCheckers)
 }
 
-class IrValidationBeforeLoweringsKlibSecondStagePhase<Context : LoweringContext>(context: Context) : IrValidationPhase<Context>(context) {
+class IrValidationAfterInliningAllFunctionsOnTheFirstStagePhase<Context : LoweringContext>(
+    context: Context,
+    private val checkInlineFunctionCallSites: InlineFunctionUseSiteChecker? = null,
+) : IrValidationPhase<Context>(context) {
     override val defaultValidationConfig: IrValidatorConfig
-        get() = IrValidatorConfig(checkTreeConsistency = true, checkUnboundSymbols = true)
-            // All feasible checks.
-            .withBasicChecks()
-            .withCheckers(
-                IrCallValueArgumentCountChecker,
-                IrCrossFileFieldUsageChecker,
-                IrValueAccessScopeChecker,
-                IrTypeParameterScopeChecker,
-                IrVisibilityChecker.Relaxed,
-                //IrCallTypeArgumentCountChecker, // KT-80065
-                IrFieldVisibilityChecker,
-                IrExpressionBodyInFunctionChecker,
-                IrClassSuperTypesChecker,
-            )
-            .withVarargChecks()
-            //.withTypeChecks() // TODO: Re-enable checking types (KT-68663)
-            .withCheckersByName(context.configuration.additionalIrCheckers, listOf(IrNestedOffsetRangeChecker))
+        get() = IrValidatorConfig()
+            .withCheckers(IrTypeOperatorRedundancyChecker, IrTypeParameterScopeChecker)
+            .withInlineFunctionCallsiteCheck(checkInlineFunctionCallSites)
             .withoutCheckersByName(context.configuration.disableIrCheckers)
 }
 
-open class IrValidationAfterLoweringsSecondStagePhase<Context : LoweringContext>(context: Context) : IrValidationPhase<Context>(context) {
+open class IrValidationAfterLoweringPhase<Context : LoweringContext>(context: Context) : IrValidationPhase<Context>(context) {
     override val defaultValidationConfig: IrValidatorConfig
         get() = IrValidatorConfig(checkTreeConsistency = true)
-            // Only basic checks.
             .withBasicChecks()
-            .withoutCheckersByName(context.configuration.disableIrCheckers)
             .withCheckersByName(context.configuration.additionalIrCheckers, listOf(IrNestedOffsetRangeChecker))
+            .withoutCheckersByName(context.configuration.disableIrCheckers)
 }

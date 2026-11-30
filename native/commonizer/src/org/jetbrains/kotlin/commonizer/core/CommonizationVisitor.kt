@@ -20,7 +20,7 @@ internal class CommonizationVisitor(
     }
 
     override fun visitModuleNode(node: CirModuleNode, data: Unit) {
-        val _ = node.commonDeclaration() // commonize module
+        node.commonDeclaration() // commonize module
 
         node.packages.values.forEach { pkg ->
             pkg.accept(this, Unit)
@@ -29,7 +29,7 @@ internal class CommonizationVisitor(
 
     @Suppress("DuplicatedCode")
     override fun visitPackageNode(node: CirPackageNode, data: Unit) {
-        val _ = node.commonDeclaration() // commonize package
+        node.commonDeclaration() // commonize package
 
         node.properties.values.forEach { property ->
             property.accept(this, Unit)
@@ -49,11 +49,11 @@ internal class CommonizationVisitor(
     }
 
     override fun visitPropertyNode(node: CirPropertyNode, data: Unit) {
-        val _ = node.commonDeclaration() // commonize property
+        node.commonDeclaration() // commonize property
     }
 
     override fun visitFunctionNode(node: CirFunctionNode, data: Unit) {
-        val _ = node.commonDeclaration() // commonize function
+        node.commonDeclaration() // commonize function
     }
 
     @Suppress("DuplicatedCode")
@@ -91,10 +91,10 @@ internal class CommonizationVisitor(
     }
 
     override fun visitClassConstructorNode(node: CirClassConstructorNode, data: Unit) {
-        val _ = node.commonDeclaration() // commonize constructor
+        node.commonDeclaration() // commonize constructor
     }
 
     override fun visitTypeAliasNode(node: CirTypeAliasNode, data: Unit) {
-        val _ = node.commonDeclaration() // commonize type alias
+        node.commonDeclaration() // commonize type alias
     }
 }

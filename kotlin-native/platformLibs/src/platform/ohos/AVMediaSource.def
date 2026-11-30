@@ -1,0 +1,8 @@
+package = platform.MediaKit.AVMediaSource
+headers = multimedia/player_framework/avmedia_source.h
+headerFilter = multimedia/player_framework/avmedia_source.h
+depends = CodecBase Core
+linkerOpts = -lavmedia_source
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

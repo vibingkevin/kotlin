@@ -43,7 +43,7 @@ class KaBaseCompoundArrayAccessCall(
         get() = withValidityAssertion { backingSetterCall }
 
     @KaExperimentalApi
-    override val calls: List<KaSimpleCall<*, *>>
+    override val calls: List<KaSingleCall<*, *>>
         get() = withValidityAssertion {
             listOf(backingGetterCall, backingCompoundAccess.operationCall, backingSetterCall)
         }

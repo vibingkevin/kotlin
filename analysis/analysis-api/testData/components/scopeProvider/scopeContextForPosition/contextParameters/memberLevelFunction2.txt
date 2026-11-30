@@ -51,7 +51,6 @@ scopes:
     packages: 0
     classifiers: 1
       KaNamedClassSymbol:
-        anchorPsi: KtObjectDeclaration
         annotations: []
         classId: kotlin/String.Companion
         classKind: COMPANION_OBJECT
@@ -68,8 +67,6 @@ scopes:
         modality: FINAL
         name: Companion
         origin: LIBRARY
-        psi: KtObjectDeclaration
-        realPsi: KtObjectDeclaration
         superTypes: [
           KaUsualClassType:
             annotations: []
@@ -80,7 +77,6 @@ scopes:
         visibility: PUBLIC
     callables: 8
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: [
           kotlin/internal/IntrinsicConstEvaluation()
             psi: null
@@ -107,8 +103,6 @@ scopes:
         modality: OPEN
         name: compareTo
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -117,11 +111,11 @@ scopes:
         typeParameters: []
         valueParameters: [
           KaValueParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
             contextReceivers: []
+            generatedPrimaryConstructorProperty: null
             hasDeclaredDefaultValue: false
             hasDefaultValue: false
             isActual: false
@@ -139,20 +133,15 @@ scopes:
             modality: FINAL
             name: other
             origin: LIBRARY
-            primaryConstructorProperty: null
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/String
-            typeParameters: []
             visibility: PUBLIC
         ]
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: [
           kotlin/internal/IntrinsicConstEvaluation()
             psi: null
@@ -179,8 +168,6 @@ scopes:
         modality: OPEN
         name: equals
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -189,11 +176,11 @@ scopes:
         typeParameters: []
         valueParameters: [
           KaValueParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
             contextReceivers: []
+            generatedPrimaryConstructorProperty: null
             hasDeclaredDefaultValue: false
             hasDefaultValue: false
             isActual: false
@@ -211,20 +198,15 @@ scopes:
             modality: FINAL
             name: other
             origin: LIBRARY
-            primaryConstructorProperty: null
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any?
-            typeParameters: []
             visibility: PUBLIC
         ]
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: [
           kotlin/internal/IntrinsicConstEvaluation()
             psi: null
@@ -251,8 +233,6 @@ scopes:
         modality: OPEN
         name: get
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -261,11 +241,11 @@ scopes:
         typeParameters: []
         valueParameters: [
           KaValueParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
             contextReceivers: []
+            generatedPrimaryConstructorProperty: null
             hasDeclaredDefaultValue: false
             hasDefaultValue: false
             isActual: false
@@ -283,20 +263,15 @@ scopes:
             modality: FINAL
             name: index
             origin: LIBRARY
-            primaryConstructorProperty: null
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Int
-            typeParameters: []
             visibility: PUBLIC
         ]
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: [
           kotlin/internal/IntrinsicConstEvaluation()
             psi: null
@@ -323,8 +298,6 @@ scopes:
         modality: FINAL
         name: plus
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -333,11 +306,11 @@ scopes:
         typeParameters: []
         valueParameters: [
           KaValueParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
             contextReceivers: []
+            generatedPrimaryConstructorProperty: null
             hasDeclaredDefaultValue: false
             hasDefaultValue: false
             isActual: false
@@ -355,20 +328,15 @@ scopes:
             modality: FINAL
             name: other
             origin: LIBRARY
-            primaryConstructorProperty: null
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any?
-            typeParameters: []
             visibility: PUBLIC
         ]
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: []
         callableId: kotlin/String.subSequence
         contextParameters: []
@@ -392,8 +360,6 @@ scopes:
         modality: OPEN
         name: subSequence
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -402,11 +368,11 @@ scopes:
         typeParameters: []
         valueParameters: [
           KaValueParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
             contextReceivers: []
+            generatedPrimaryConstructorProperty: null
             hasDeclaredDefaultValue: false
             hasDefaultValue: false
             isActual: false
@@ -424,22 +390,18 @@ scopes:
             modality: FINAL
             name: startIndex
             origin: LIBRARY
-            primaryConstructorProperty: null
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Int
-            typeParameters: []
             visibility: PUBLIC
           KaValueParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
             contextReceivers: []
+            generatedPrimaryConstructorProperty: null
             hasDeclaredDefaultValue: false
             hasDefaultValue: false
             isActual: false
@@ -457,20 +419,15 @@ scopes:
             modality: FINAL
             name: endIndex
             origin: LIBRARY
-            primaryConstructorProperty: null
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Int
-            typeParameters: []
             visibility: PUBLIC
         ]
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: [
           kotlin/internal/IntrinsicConstEvaluation()
             psi: null
@@ -497,8 +454,6 @@ scopes:
         modality: OPEN
         name: toString
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -508,13 +463,11 @@ scopes:
         valueParameters: []
         visibility: PUBLIC
       KaKotlinPropertySymbol:
-        anchorPsi: KtProperty
         annotations: [
           kotlin/internal/IntrinsicConstEvaluation()
             psi: null
         ]
         backingFieldSymbol: KaBackingFieldSymbol:
-          anchorPsi: KtProperty
           annotations: []
           callableId: null
           contextParameters: []
@@ -532,20 +485,16 @@ scopes:
           name: field
           origin: PROPERTY_BACKING_FIELD
           owningProperty: KaKotlinPropertySymbol(kotlin/String.length)
-          psi: null
-          realPsi: null
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
             typeArguments: []
             type: kotlin/Int
-          typeParameters: []
           visibility: PRIVATE
         callableId: kotlin/String.length
         contextParameters: []
         contextReceivers: []
         getter: KaPropertyGetterSymbol:
-          anchorPsi: KtProperty
           annotations: []
           callableId: null
           contextParameters: []
@@ -562,14 +511,11 @@ scopes:
           location: PROPERTY
           modality: OPEN
           origin: LIBRARY
-          psi: null
-          realPsi: null
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
             typeArguments: []
             type: kotlin/Int
-          typeParameters: []
           valueParameters: []
           visibility: PUBLIC
         hasBackingField: true
@@ -583,6 +529,7 @@ scopes:
         isExpect: false
         isExtension: false
         isExternal: false
+        isFromPrimaryConstructor: false
         isLateInit: false
         isOverride: true
         isStatic: false
@@ -591,9 +538,6 @@ scopes:
         modality: OPEN
         name: length
         origin: LIBRARY
-        primaryConstructorParameter: null
-        psi: KtProperty
-        realPsi: KtProperty
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -603,7 +547,6 @@ scopes:
         typeParameters: []
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: []
         callableId: kotlin/Any.hashCode
         contextParameters: []
@@ -627,8 +570,6 @@ scopes:
         modality: OPEN
         name: hashCode
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -639,7 +580,6 @@ scopes:
         visibility: PUBLIC
     constructors: 1
       KaConstructorSymbol:
-        anchorPsi: KtPrimaryConstructor
         annotations: []
         callableId: null
         containingClassId: kotlin/String
@@ -655,8 +595,6 @@ scopes:
         location: CLASS
         modality: FINAL
         origin: LIBRARY
-        psi: KtPrimaryConstructor
-        realPsi: KtPrimaryConstructor
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -671,7 +609,6 @@ scopes:
     classifiers: 0
     callables: 2
       KaContextParameterSymbol:
-        anchorPsi: KtParameter
         annotations: []
         callableId: null
         contextParameters: []
@@ -687,21 +624,18 @@ scopes:
         modality: FINAL
         name: b
         origin: SOURCE
-        psi: KtParameter
-        realPsi: KtParameter
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: one/B
-        typeParameters: []
         visibility: PUBLIC
       KaValueParameterSymbol:
-        anchorPsi: KtParameter
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -719,15 +653,11 @@ scopes:
         modality: FINAL
         name: p
         origin: SOURCE
-        primaryConstructorProperty: null
-        psi: KtParameter
-        realPsi: KtParameter
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/Boolean
-        typeParameters: []
         visibility: PUBLIC
     constructors: 0
 
@@ -736,12 +666,10 @@ scopes:
     classifiers: 0
     callables: 4
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: []
         callableId: one/B.foo
         contextParameters: [
           KaContextParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
@@ -757,17 +685,13 @@ scopes:
             modality: FINAL
             name: b
             origin: SOURCE
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: one/B
-            typeParameters: []
             visibility: PUBLIC
           KaContextParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
@@ -783,14 +707,11 @@ scopes:
             modality: FINAL
             name: <unused var>
             origin: SOURCE
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Int
-            typeParameters: []
             visibility: PUBLIC
         ]
         contextReceivers: [
@@ -826,10 +747,7 @@ scopes:
         modality: FINAL
         name: foo
         origin: SOURCE
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: KaReceiverParameterSymbol:
-          anchorPsi: KtTypeReference
           annotations: []
           callableId: null
           contextParameters: []
@@ -846,14 +764,11 @@ scopes:
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaNamedFunctionSymbol(one/B.foo)
-          psi: KtTypeReference
-          realPsi: KtTypeReference
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
             typeArguments: []
             type: kotlin/String
-          typeParameters: []
           visibility: PUBLIC
         returnType: KaUsualClassType:
           annotations: []
@@ -862,11 +777,11 @@ scopes:
         typeParameters: []
         valueParameters: [
           KaValueParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
             contextReceivers: []
+            generatedPrimaryConstructorProperty: null
             hasDeclaredDefaultValue: false
             hasDefaultValue: false
             isActual: false
@@ -884,20 +799,15 @@ scopes:
             modality: FINAL
             name: p
             origin: SOURCE
-            primaryConstructorProperty: null
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Boolean
-            typeParameters: []
             visibility: PUBLIC
         ]
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: []
         callableId: kotlin/Any.equals
         contextParameters: []
@@ -921,8 +831,6 @@ scopes:
         modality: OPEN
         name: equals
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -931,11 +839,11 @@ scopes:
         typeParameters: []
         valueParameters: [
           KaValueParameterSymbol:
-            anchorPsi: KtParameter
             annotations: []
             callableId: null
             contextParameters: []
             contextReceivers: []
+            generatedPrimaryConstructorProperty: null
             hasDeclaredDefaultValue: false
             hasDefaultValue: false
             isActual: false
@@ -953,20 +861,15 @@ scopes:
             modality: FINAL
             name: other
             origin: LIBRARY
-            primaryConstructorProperty: null
-            psi: KtParameter
-            realPsi: KtParameter
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any?
-            typeParameters: []
             visibility: PUBLIC
         ]
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: []
         callableId: kotlin/Any.hashCode
         contextParameters: []
@@ -990,8 +893,6 @@ scopes:
         modality: OPEN
         name: hashCode
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -1001,7 +902,6 @@ scopes:
         valueParameters: []
         visibility: PUBLIC
       KaNamedFunctionSymbol:
-        anchorPsi: KtNamedFunction
         annotations: []
         callableId: kotlin/Any.toString
         contextParameters: []
@@ -1025,8 +925,6 @@ scopes:
         modality: OPEN
         name: toString
         origin: LIBRARY
-        psi: KtNamedFunction
-        realPsi: KtNamedFunction
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -1037,7 +935,6 @@ scopes:
         visibility: PUBLIC
     constructors: 1
       KaConstructorSymbol:
-        anchorPsi: KtClass
         annotations: []
         callableId: null
         containingClassId: one/B
@@ -1053,8 +950,6 @@ scopes:
         location: CLASS
         modality: FINAL
         origin: SOURCE_MEMBER_GENERATED
-        psi: KtClass
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -1074,7 +969,6 @@ scopes:
     packages: 0
     classifiers: 2
       KaNamedClassSymbol:
-        anchorPsi: KtClass
         annotations: []
         classId: one/A
         classKind: CLASS
@@ -1091,8 +985,6 @@ scopes:
         modality: FINAL
         name: A
         origin: SOURCE
-        psi: KtClass
-        realPsi: KtClass
         superTypes: [
           KaUsualClassType:
             annotations: []
@@ -1102,7 +994,6 @@ scopes:
         typeParameters: []
         visibility: PUBLIC
       KaNamedClassSymbol:
-        anchorPsi: KtClass
         annotations: []
         classId: one/B
         classKind: CLASS
@@ -1119,8 +1010,6 @@ scopes:
         modality: FINAL
         name: B
         origin: SOURCE
-        psi: KtClass
-        realPsi: KtClass
         superTypes: [
           KaUsualClassType:
             annotations: []

@@ -30,7 +30,7 @@ import org.jetbrains.kotlin.gradle.testbase.project
 import org.jetbrains.kotlin.gradle.uklibs.include
 import org.junit.jupiter.api.condition.OS
 import kotlin.String
-import kotlin.io.path.toPath
+import kotlin.io.path.readText
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 
@@ -105,12 +105,11 @@ class FingerprintSyntheticPackageTests : KGPBaseTest() {
             }
 
             val outputPath = buildScriptReturn {
-                project.tasks.withType(FingerprintSyntheticPackage::class.java).single().syntheticPackageFingerprintFile.get().asFile
+                project.tasks.withType(FingerprintSyntheticPackage::class.java).single().syntheticPackageFingerprint.get().asFile
             }.buildAndReturn("tasks", "-P${product1Parameter}=a", "-P${product2Parameter}=b")
-            val fingerprintFile = outputPath.toPath()
 
             build("fingerprint", "-P${product1Parameter}=a", "-P${product2Parameter}=b")
-            val initialFingerprint = parseSwiftPMFingerprint(fingerprintFile)
+            val initialHash = outputPath.readText()
 
             // If ordering didn't change, then the task should be UTD
             build("fingerprint", "-P${product1Parameter}=a", "-P${product2Parameter}=b") {
@@ -122,15 +121,15 @@ class FingerprintSyntheticPackageTests : KGPBaseTest() {
                 assertTasksExecuted(":fingerprint")
             }
             // but the fingerprint normalization should produce the same fingerprint
-            val secondFingerprint = parseSwiftPMFingerprint(fingerprintFile)
-            assertEquals(initialFingerprint, secondFingerprint)
+            val secondHash = outputPath.readText()
+            assertEquals(initialHash, secondHash)
 
             // And if we change values, then task and the fingerprint change
             build("fingerprint", "-P${product1Parameter}=b", "-P${product2Parameter}=c") {
                 assertTasksExecuted(":fingerprint")
             }
-            val thirdFingerprint = parseSwiftPMFingerprint(fingerprintFile)
-            assertNotEquals(initialFingerprint, thirdFingerprint)
+            val thirdHash = outputPath.readText()
+            assertNotEquals(initialHash, thirdHash)
         }
     }
 
@@ -191,14 +190,22 @@ class FingerprintSyntheticPackageTests : KGPBaseTest() {
                     )
 
                     assertEquals(
-                        parseSwiftPMFingerprint(rightProject.projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)),
-                        parseSwiftPMFingerprint(projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)),
+                        rightProject.projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)
+                            .readText()
+                            .trim(),
+                        projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)
+                            .readText()
+                            .trim(),
                         "Projects with same flattened dependency graphs and same build settings should have same fingerprint"
                     )
 
                     assertEquals(
-                        parseSwiftPMFingerprint(rightProject.projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)),
-                        parseSwiftPMFingerprint(leftProject.projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)),
+                        rightProject.projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)
+                            .readText()
+                            .trim(),
+                        leftProject.projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)
+                            .readText()
+                            .trim(),
                         "Projects with same flattened dependency products and same build settings should have same fingerprint"
                     )
                 }
@@ -256,8 +263,12 @@ class FingerprintSyntheticPackageTests : KGPBaseTest() {
                     )
 
                     assertNotEquals(
-                        parseSwiftPMFingerprint(subProject.projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)),
-                        parseSwiftPMFingerprint(projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)),
+                        subProject.projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)
+                            .readText()
+                            .trim(),
+                        projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)
+                            .readText()
+                            .trim(),
                         "Projects with different flattened dependency graphs should have different fingerprint"
                     )
                 }
@@ -295,7 +306,9 @@ class FingerprintSyntheticPackageTests : KGPBaseTest() {
                         ":${FingerprintSyntheticPackage.TASK_NAME}",
                     )
 
-                    val firstFingerprint = parseSwiftPMFingerprint(projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH))
+                    val firstFingerprint = projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)
+                        .readText()
+                        .trim()
 
                     // Rebuild with different deployment target
                     build(
@@ -306,7 +319,9 @@ class FingerprintSyntheticPackageTests : KGPBaseTest() {
                             ":${FingerprintSyntheticPackage.TASK_NAME}",
                         )
 
-                        val secondFingerprint = parseSwiftPMFingerprint(projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH))
+                        val secondFingerprint = projectPath.resolve(SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH)
+                            .readText()
+                            .trim()
 
                         assertNotEquals(
                             firstFingerprint,

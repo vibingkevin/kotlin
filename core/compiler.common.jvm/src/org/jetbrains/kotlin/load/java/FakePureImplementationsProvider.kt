@@ -15,10 +15,7 @@ object FakePureImplementationsProvider {
 
     private val pureImplementationsClassIds = mutableMapOf<ClassId, ClassId>()
     private infix fun ClassId.implementedWith(implementations: List<ClassId>) {
-        implementations.forEach {
-            require(it !in pureImplementationsClassIds)
-            pureImplementationsClassIds[it] = this
-        }
+        implementations.associateWithTo(pureImplementationsClassIds) { this }
     }
 
     init {

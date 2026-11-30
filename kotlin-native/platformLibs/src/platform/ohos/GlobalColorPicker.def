@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.PenKit.GlobalColorPicker
+headers = color_picker/native_gcp_api.h
+headerFilter = color_picker/native_gcp_api.h
+linkerOpts = -lcolorpicker_ndk.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

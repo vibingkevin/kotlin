@@ -12,7 +12,7 @@ import org.jetbrains.kotlin.backend.common.serialization.DeserializationStrategy
 import org.jetbrains.kotlin.backend.common.serialization.IrModuleDeserializer
 import org.jetbrains.kotlin.backend.common.serialization.KotlinIrLinker
 import org.jetbrains.kotlin.backend.konan.serialization.KonanManglerIr
-import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
+import org.jetbrains.kotlin.descriptors.ModuleDescriptor
 import org.jetbrains.kotlin.ir.util.KotlinMangler
 import org.jetbrains.kotlin.ir.util.SymbolTable
 import org.jetbrains.kotlin.library.KotlinAbiVersion
@@ -20,8 +20,9 @@ import org.jetbrains.kotlin.library.KotlinLibrary
 
 internal class KlibToolIrLinker(
     output: KlibToolOutput,
+    module: ModuleDescriptor,
     symbolTable: SymbolTable,
-) : KotlinIrLinker(symbolTable, errorCallback = output::logError) {
+) : KotlinIrLinker(module, symbolTable, exportedDependencies = emptyList(), errorCallback = output::logError) {
     override val irMangler: KotlinMangler.IrMangler = KonanManglerIr
 
     override val fakeOverrideBuilder = IrLinkerFakeOverrideProvider(
@@ -35,24 +36,24 @@ internal class KlibToolIrLinker(
     override val returnUnboundSymbolsIfSignatureNotFound get() = true
 
     override fun createModuleDeserializer(
-        moduleFragment: IrModuleFragment,
+        moduleDescriptor: ModuleDescriptor,
         klib: KotlinLibrary?,
         strategyResolver: (String) -> DeserializationStrategy,
     ): IrModuleDeserializer = KlibToolModuleDeserializer(
-        moduleFragment = moduleFragment,
-        klib = klib ?: error("Expecting kotlin library for $moduleFragment"),
+        module = moduleDescriptor,
+        klib = klib ?: error("Expecting kotlin library for $moduleDescriptor"),
         strategyResolver = strategyResolver
     )
 
-    override fun isBuiltInModule(module: IrModuleFragment) = false
+    override fun isBuiltInModule(moduleDescriptor: ModuleDescriptor) = false
 
     private inner class KlibToolModuleDeserializer(
-        moduleFragment: IrModuleFragment,
+        module: ModuleDescriptor,
         klib: KotlinLibrary,
         strategyResolver: (String) -> DeserializationStrategy,
     ) : BasicIrModuleDeserializer(
         linker = this,
-        moduleFragment = moduleFragment,
+        moduleDescriptor = module,
         strategyResolver = strategyResolver,
         klib = klib,
         libraryAbiVersion = klib.versions.abiVersion ?: KotlinAbiVersion.CURRENT,

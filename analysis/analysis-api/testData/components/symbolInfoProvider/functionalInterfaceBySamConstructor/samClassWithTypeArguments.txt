@@ -1,6 +1,5 @@
 CONSTRUCTOR:
   KaSamConstructorSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: /Predicate
   contextParameters: []
@@ -15,8 +14,6 @@ CONSTRUCTOR:
   modality: FINAL
   name: Predicate
   origin: SAM_CONSTRUCTOR
-  psi: KtClass
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     abbreviation: null
@@ -32,7 +29,6 @@ CONSTRUCTOR:
             annotations: []
             name: A
             symbol: KaTypeParameterSymbol:
-              anchorPsi: KtTypeParameter
               annotations: []
               isActual: false
               isExpect: false
@@ -42,8 +38,6 @@ CONSTRUCTOR:
               modality: FINAL
               name: A
               origin: SAM_CONSTRUCTOR
-              psi: KtTypeParameter
-              realPsi: null
               upperBounds: []
               variance: INVARIANT
               visibility: LOCAL
@@ -63,7 +57,6 @@ CONSTRUCTOR:
         annotations: []
         name: A
         symbol: KaTypeParameterSymbol:
-          anchorPsi: KtTypeParameter
           annotations: []
           isActual: false
           isExpect: false
@@ -73,8 +66,6 @@ CONSTRUCTOR:
           modality: FINAL
           name: A
           origin: SAM_CONSTRUCTOR
-          psi: KtTypeParameter
-          realPsi: null
           upperBounds: []
           variance: INVARIANT
           visibility: LOCAL
@@ -91,7 +82,6 @@ CONSTRUCTOR:
     hasFlexibleNullability: false
   typeParameters: [
     KaTypeParameterSymbol:
-      anchorPsi: KtTypeParameter
       annotations: []
       isActual: false
       isExpect: false
@@ -101,8 +91,6 @@ CONSTRUCTOR:
       modality: FINAL
       name: A
       origin: SAM_CONSTRUCTOR
-      psi: KtTypeParameter
-      realPsi: null
       upperBounds: []
       variance: INVARIANT
       visibility: LOCAL
@@ -113,11 +101,11 @@ CONSTRUCTOR:
   ]
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -135,15 +123,13 @@ CONSTRUCTOR:
       modality: FINAL
       name: function
       origin: SAM_CONSTRUCTOR
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaFunctionType:
         abbreviation: null
         annotations: []
         classId: kotlin/Function1
-        contextParameterTypes: []
+        contextReceivers: []
+        hasContextReceivers: false
         hasReceiver: false
         isReflectType: false
         isSuspend: false
@@ -153,7 +139,6 @@ CONSTRUCTOR:
             annotations: []
             name: A
             symbol: KaTypeParameterSymbol:
-              anchorPsi: KtTypeParameter
               annotations: []
               isActual: false
               isExpect: false
@@ -163,8 +148,6 @@ CONSTRUCTOR:
               modality: FINAL
               name: A
               origin: SAM_CONSTRUCTOR
-              psi: KtTypeParameter
-              realPsi: null
               upperBounds: []
               variance: INVARIANT
               visibility: LOCAL
@@ -189,7 +172,6 @@ CONSTRUCTOR:
                 annotations: []
                 name: A
                 symbol: KaTypeParameterSymbol:
-                  anchorPsi: KtTypeParameter
                   annotations: []
                   isActual: false
                   isExpect: false
@@ -199,8 +181,6 @@ CONSTRUCTOR:
                   modality: FINAL
                   name: A
                   origin: SAM_CONSTRUCTOR
-                  psi: KtTypeParameter
-                  realPsi: null
                   upperBounds: []
                   variance: INVARIANT
                   visibility: LOCAL
@@ -251,7 +231,6 @@ CONSTRUCTOR:
             annotations: []
             name: A
             symbol: KaTypeParameterSymbol:
-              anchorPsi: KtTypeParameter
               annotations: []
               isActual: false
               isExpect: false
@@ -261,8 +240,6 @@ CONSTRUCTOR:
               modality: FINAL
               name: A
               origin: SAM_CONSTRUCTOR
-              psi: KtTypeParameter
-              realPsi: null
               upperBounds: []
               variance: INVARIANT
               visibility: LOCAL
@@ -292,7 +269,6 @@ CONSTRUCTOR:
         isMarkedNullable: false
         isNullable: false
         hasFlexibleNullability: false
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(samClassWithTypeArguments.kt)
       getContainingJvmClassName: SamClassWithTypeArgumentsKt
@@ -305,12 +281,10 @@ CONSTRUCTOR:
   getContainingJvmClassName: SamClassWithTypeArgumentsKt
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: Predicate
 
 FUNCTIONAL INTERFACE:
   KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: Predicate
   classKind: INTERFACE
@@ -327,8 +301,6 @@ FUNCTIONAL INTERFACE:
   modality: ABSTRACT
   name: Predicate
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       abbreviation: null
@@ -348,7 +320,6 @@ FUNCTIONAL INTERFACE:
   ]
   typeParameters: [
     KaTypeParameterSymbol:
-      anchorPsi: KtTypeParameter
       annotations: []
       isActual: false
       isExpect: false
@@ -358,8 +329,6 @@ FUNCTIONAL INTERFACE:
       modality: FINAL
       name: A
       origin: SOURCE
-      psi: KtTypeParameter
-      realPsi: KtTypeParameter
       upperBounds: []
       variance: INVARIANT
       visibility: LOCAL

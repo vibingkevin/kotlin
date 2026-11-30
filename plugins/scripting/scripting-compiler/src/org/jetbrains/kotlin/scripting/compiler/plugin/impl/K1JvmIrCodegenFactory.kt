@@ -11,12 +11,14 @@ import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContextImpl
 import org.jetbrains.kotlin.backend.common.linkage.issues.checkNoUnboundSymbols
 import org.jetbrains.kotlin.backend.common.serialization.DescriptorByIdSignatureFinderImpl
+import org.jetbrains.kotlin.backend.common.serialization.KotlinIrLinker
 import org.jetbrains.kotlin.backend.jvm.*
 import org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.BackendInput
 import org.jetbrains.kotlin.backend.jvm.JvmIrCodegenFactory.IdeCodegenSettings
-import org.jetbrains.kotlin.backend.jvm.mapping.IrTypeMapper
 import org.jetbrains.kotlin.backend.jvm.mapping.mapClass
 import org.jetbrains.kotlin.backend.jvm.metadata.MetadataSerializer
+import org.jetbrains.kotlin.backend.jvm.serialization.DisabledIdSignatureDescriptor
+import org.jetbrains.kotlin.backend.jvm.serialization.JvmIdSignatureDescriptor
 import org.jetbrains.kotlin.builtins.isFunctionType
 import org.jetbrains.kotlin.codegen.ClassBuilder
 import org.jetbrains.kotlin.codegen.ClassBuilderMode
@@ -24,27 +26,24 @@ import org.jetbrains.kotlin.codegen.serialization.JvmSignatureSerializer
 import org.jetbrains.kotlin.codegen.state.GenerationState
 import org.jetbrains.kotlin.codegen.state.KotlinTypeMapperBase
 import org.jetbrains.kotlin.compiler.plugin.getCompilerExtensions
-import org.jetbrains.kotlin.config.CompilerConfiguration
-import org.jetbrains.kotlin.config.JVMConfigurationKeys
-import org.jetbrains.kotlin.config.JvmDefaultMode
-import org.jetbrains.kotlin.config.LanguageVersionSettings
+import org.jetbrains.kotlin.config.*
 import org.jetbrains.kotlin.descriptors.*
 import org.jetbrains.kotlin.descriptors.impl.LocalVariableDescriptor
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.idea.MainFunctionDetector
+import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
-import org.jetbrains.kotlin.ir.declarations.DescriptorMetadataSource
-import org.jetbrains.kotlin.ir.declarations.IrClass
-import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
-import org.jetbrains.kotlin.ir.declarations.MetadataSource
+import org.jetbrains.kotlin.ir.backend.jvm.serialization.JvmDescriptorMangler
+import org.jetbrains.kotlin.ir.backend.jvm.serialization.JvmIrLinker
+import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.declarations.impl.IrFactoryImpl
-import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
-import org.jetbrains.kotlin.ir.types.defaultType
-import org.jetbrains.kotlin.ir.util.SymbolTable
-import org.jetbrains.kotlin.ir.util.getPackageFragment
-import org.jetbrains.kotlin.ir.util.isInterface
+import org.jetbrains.kotlin.ir.expressions.*
+import org.jetbrains.kotlin.ir.symbols.*
+import org.jetbrains.kotlin.ir.util.*
+import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
+import org.jetbrains.kotlin.library.metadata.DeserializedKlibModuleOrigin
+import org.jetbrains.kotlin.library.metadata.KlibModuleOrigin
 import org.jetbrains.kotlin.load.java.DescriptorsJvmAbiUtil
-import org.jetbrains.kotlin.load.java.JvmAbi
 import org.jetbrains.kotlin.load.java.lazy.types.RawTypeImpl
 import org.jetbrains.kotlin.load.kotlin.NON_EXISTENT_CLASS_NAME
 import org.jetbrains.kotlin.metadata.ProtoBuf
@@ -70,11 +69,12 @@ import org.jetbrains.kotlin.resolve.BindingContext
 import org.jetbrains.kotlin.resolve.CleanableBindingContext
 import org.jetbrains.kotlin.resolve.DescriptorUtils
 import org.jetbrains.kotlin.resolve.descriptorUtil.classId
+import org.jetbrains.kotlin.resolve.descriptorUtil.module
 import org.jetbrains.kotlin.resolve.descriptorUtil.nonSourceAnnotations
 import org.jetbrains.kotlin.resolve.jvm.requiresFunctionNameManglingForParameterTypes
 import org.jetbrains.kotlin.resolve.jvm.requiresFunctionNameManglingForReturnType
+import org.jetbrains.kotlin.resolve.multiplatform.findCompatibleActualsForExpected
 import org.jetbrains.kotlin.scripting.compiler.plugin.impl.K1JvmSerializationBindings.*
-import org.jetbrains.kotlin.scripting.compiler.plugin.repl.JvmGeneratorExtensionsImpl
 import org.jetbrains.kotlin.serialization.DescriptorSerializer
 import org.jetbrains.kotlin.serialization.SerializableStringTable
 import org.jetbrains.kotlin.serialization.SerializerExtension
@@ -87,7 +87,7 @@ import org.jetbrains.org.objectweb.asm.commons.Method
 
 class K1JvmIrCodegenFactory(
     private val configuration: CompilerConfiguration,
-    private val externalMangler: K1JvmDescriptorMangler? = null,
+    private val externalMangler: JvmDescriptorMangler? = null,
     private val externalSymbolTable: SymbolTable? = null,
     private val jvmGeneratorExtensions: JvmGeneratorExtensionsImpl = JvmGeneratorExtensionsImpl(configuration),
     private val ideCodegenSettings: IdeCodegenSettings = IdeCodegenSettings(),
@@ -100,33 +100,39 @@ class K1JvmIrCodegenFactory(
     @K1Deprecation
     fun convertToIr(state: GenerationState, files: Collection<KtFile>, bindingContext: BindingContext): BackendInput = with(state) {
         convertToIr(
-            files, configuration, module, diagnosticReporter, bindingContext, config.languageVersionSettings,
+            files, configuration, module, diagnosticReporter, bindingContext, config.languageVersionSettings, ignoreErrors,
             skipBodies = !classBuilderMode.generateBodies
         )
     }
 
     @OptIn(ObsoleteDescriptorBasedAPI::class)
     @K1Deprecation
-    private fun convertToIr(
+    fun convertToIr(
         files: Collection<KtFile>,
         configuration: CompilerConfiguration,
         module: ModuleDescriptor,
         diagnosticReporter: DiagnosticReporter,
         bindingContext: BindingContext,
         languageVersionSettings: LanguageVersionSettings,
+        ignoreErrors: Boolean,
         skipBodies: Boolean,
     ): BackendInput {
+        val enableIdSignatures =
+            configuration.getBoolean(JVMConfigurationKeys.LINK_VIA_SIGNATURES) ||
+                    configuration[JVMConfigurationKeys.KLIB_PATHS, emptyList()].isNotEmpty()
         val [mangler, symbolTable] =
             if (externalSymbolTable != null) externalMangler!! to externalSymbolTable
             else {
-                val mangler = K1JvmDescriptorMangler(MainFunctionDetector(bindingContext, languageVersionSettings))
-                val signaturer = DisabledIdSignatureDescriptor
+                val mangler = JvmDescriptorMangler(MainFunctionDetector(bindingContext, languageVersionSettings))
+                val signaturer =
+                    if (enableIdSignatures) JvmIdSignatureDescriptor(mangler)
+                    else DisabledIdSignatureDescriptor
                 val symbolTable = SymbolTable(signaturer, IrFactoryImpl)
                 mangler to symbolTable
             }
         val psi2ir = Psi2IrTranslator(
             languageVersionSettings,
-            Psi2IrConfiguration(ignoreErrors = false, skipBodies),
+            Psi2IrConfiguration(ignoreErrors, skipBodies),
             configuration::checkNoUnboundSymbols
         )
         val psi2irContext = psi2ir.createGeneratorContext(
@@ -140,7 +146,7 @@ class K1JvmIrCodegenFactory(
 
         // Built-ins deduplication must be enabled immediately so that there is no chance for duplicate built-in symbols to occur. For
         // example, the creation of `IrPluginContextImpl` might already lead to duplicate built-in symbols via `BuiltinSymbolsBase`.
-        if (symbolTable is K1SymbolTableWithBuiltInsDeduplication) {
+        if (symbolTable is SymbolTableWithBuiltInsDeduplication) {
             symbolTable.bindBuiltIns(psi2irContext.moduleDescriptor.builtIns)
         }
 
@@ -151,6 +157,19 @@ class K1JvmIrCodegenFactory(
                 jvmGeneratorExtensions
             )
 
+        val irProvider = if (enableIdSignatures) {
+            JvmIrLinker(
+                psi2irContext.moduleDescriptor,
+                configuration,
+                JvmIrTypeSystemContext(psi2irContext.irBuiltIns),
+                symbolTable,
+                stubGenerator,
+                mangler,
+            )
+        } else {
+            stubGenerator
+        }
+
         SourceDeclarationsPreprocessor(psi2irContext).run(files)
 
         // The plugin context contains unbound symbols right after construction and has to be
@@ -160,7 +179,9 @@ class K1JvmIrCodegenFactory(
             psi2irContext.languageVersionSettings,
             symbolTable,
             psi2irContext.irBuiltIns,
-            stubGenerator,
+            irProvider,
+            @OptIn(MessageCollectorAccess::class) // deprecated in IrPluginContext
+            configuration.messageCollector,
             diagnosticReporter
         )
         for (extension in configuration.filteredExtensions) {
@@ -179,18 +200,39 @@ class K1JvmIrCodegenFactory(
             }
         }
 
+        val dependencies = if (irProvider !is KotlinIrLinker) {
+            emptyList()
+        } else {
+            psi2irContext.moduleDescriptor.collectAllDependencyModulesTransitively().map {
+                val kotlinLibrary = (it.getCapability(KlibModuleOrigin.CAPABILITY) as? DeserializedKlibModuleOrigin)?.library
+                irProvider.deserializeIrModuleHeader(it, kotlinLibrary, _moduleName = it.name.asString())
+            }
+        }
+
         val irProviders = if (ideCodegenSettings.shouldStubAndNotLinkUnboundSymbols) {
             listOf(stubGenerator)
         } else {
             val stubGeneratorForMissingClasses = DeclarationStubGeneratorForNotFoundClasses(stubGenerator)
-            listOf(stubGenerator, stubGeneratorForMissingClasses)
+            listOf(irProvider, stubGeneratorForMissingClasses)
         }
 
         val irModuleFragment = psi2ir.generateModuleFragment(psi2irContext, files, irProviders)
 
+        if (irProvider is KotlinIrLinker) {
+            irProvider.postProcess(psi2irContext.irBuiltIns, inOrAfterLinkageStep = true)
+            irProvider.clear()
+        }
+
         stubGenerator.unboundSymbolGeneration = true
 
-        if (files.none { it.isScript() }) {
+        // We need to compile all files we reference in Klibs
+        irModuleFragment.files.addAll(dependencies.flatMap { it.files })
+
+        if (ideCodegenSettings.shouldStubOrphanedExpectSymbols) {
+            irModuleFragment.stubOrphanedExpectSymbols(stubGenerator)
+        }
+
+        if (!configuration.getBoolean(JVMConfigurationKeys.DO_NOT_CLEAR_BINDING_CONTEXT) && files.none { it.isScript() }) {
             if (bindingContext !is CleanableBindingContext) {
                 error("BindingContext should be cleanable in JVM IR to avoid leaking memory: $bindingContext")
             }
@@ -207,8 +249,142 @@ class K1JvmIrCodegenFactory(
         )
     }
 
+    private fun ModuleDescriptor.collectAllDependencyModulesTransitively(): List<ModuleDescriptor> {
+        val result = LinkedHashSet<ModuleDescriptor>()
+        fun collectImpl(descriptor: ModuleDescriptor) {
+            val dependencies = descriptor.allDependencyModules
+            dependencies.forEach { if (result.add(it)) collectImpl(it) }
+        }
+        collectImpl(this)
+        return result.toList()
+    }
+
     private val CompilerConfiguration.filteredExtensions: List<IrGenerationExtension>
         get() = this.getCompilerExtensions(IrGenerationExtension)
+}
+
+/**
+ * Replaces `expect` symbols for which no `actual` counterpart exists with an `actual` stub in all files of the [IrModuleFragment]. The
+ * implementation keeps track of generated stubs and only generates a single stub for each unique `expect` symbol.
+ *
+ * [stubOrphanedExpectSymbols] is used by the IDE bytecode tool window to allow compiling source files with `expect` declarations for which
+ * the compiled module has no `actual` declaration. (The `actual` declaration would be defined in a module dependent on the compiled
+ * module, but choosing this module is non-trivial due to possibly multiple implementations of the same `expect` symbol. In addition, when
+ * generating bytecode for a single source file, the number of source files to compile should be kept low. Stubbing helps with that.)
+ */
+private fun IrModuleFragment.stubOrphanedExpectSymbols(stubGenerator: DeclarationStubGenerator) {
+    val transformer = StubOrphanedExpectSymbolTransformer(stubGenerator)
+    files.forEach(transformer::visitFile)
+}
+
+private class StubOrphanedExpectSymbolTransformer(val stubGenerator: DeclarationStubGenerator) : ExpectSymbolTransformer() {
+
+    private val stubbedClasses = mutableMapOf<ClassDescriptor, IrClassSymbol>()
+    private val stubbedProperties = mutableMapOf<PropertyDescriptor, ActualPropertyResult>()
+    private val stubbedConstructors = mutableMapOf<ClassConstructorDescriptor, IrConstructorSymbol>()
+    private val stubbedFunctions = mutableMapOf<FunctionDescriptor, IrSimpleFunctionSymbol>()
+
+    override fun getActualClass(descriptor: ClassDescriptor): IrClassSymbol? {
+        if (!descriptor.isOrphanedExpect()) return null
+
+        return stubbedClasses.getOrPut(descriptor) {
+            stubGenerator.generateClassStub(FakeActualClassDescriptor(descriptor)).symbol
+        }
+    }
+
+    override fun getActualProperty(descriptor: PropertyDescriptor): ActualPropertyResult? {
+        if (!descriptor.isOrphanedExpect()) return null
+
+        return stubbedProperties.getOrPut(descriptor) {
+            val irProperty =
+                stubGenerator.generatePropertyStub(FakeActualPropertyDescriptor(descriptor)).apply { ensureClassParent(descriptor) }
+            val irGetter = descriptor.getter?.let(::getActualFunction)
+            val irSetter = descriptor.setter?.let(::getActualFunction)
+            ActualPropertyResult(irProperty.symbol, irGetter, irSetter)
+        }
+    }
+
+    override fun getActualConstructor(descriptor: ClassConstructorDescriptor): IrConstructorSymbol? {
+        if (!descriptor.isOrphanedExpect()) return null
+
+        return stubbedConstructors.getOrPut(descriptor) {
+            stubGenerator.generateConstructorStub(FakeActualClassConstructorDescriptor(descriptor)).symbol
+        }
+    }
+
+    override fun getActualFunction(descriptor: FunctionDescriptor): IrSimpleFunctionSymbol? {
+        if (!descriptor.isOrphanedExpect()) return null
+
+        return stubbedFunctions.getOrPut(descriptor) {
+            stubGenerator
+                .generateFunctionStub(FakeActualFunctionDescriptor(descriptor), createPropertyIfNeeded = false)
+                .apply { ensureClassParent(descriptor) }
+                .symbol
+        }
+    }
+
+    /**
+     * Property getters and setters are not marked as `isExpect` even if the corresponding property is. However, we still need to stub such
+     * getters and setters, so [isTargetDeclaration] allows it.
+     */
+    @OptIn(UnsafeDuringIrConstructionAPI::class)
+    override fun isTargetDeclaration(declaration: IrDeclaration): Boolean =
+        super.isTargetDeclaration(declaration) ||
+                declaration is IrSimpleFunction && declaration.correspondingPropertySymbol?.owner?.isExpect == true
+
+    /**
+     * If an `actual` symbol exists, we shouldn't stub the `expect` symbol. This will be performed by
+     * [org.jetbrains.kotlin.backend.common.lower.ExpectDeclarationsRemoveLowering] during lowering.
+     */
+    @OptIn(K1Deprecation::class)
+    private fun MemberDescriptor.isOrphanedExpect(): Boolean = findCompatibleActualsForExpected(module).isEmpty()
+
+    /**
+     * [descriptor] should be the original descriptor, because the copied `actual` descriptor has no source.
+     */
+    private fun IrDeclaration.ensureClassParent(descriptor: MemberDescriptor) {
+        if (parent !is IrClass) {
+            parent = stubGenerator.generateOrGetFacadeClass(descriptor) ?: return
+        }
+    }
+
+}
+
+private class FakeActualClassDescriptor(original: ClassDescriptor) : ClassDescriptor by original {
+    override fun isActual(): Boolean = true
+    override fun isExpect(): Boolean = false
+
+    override fun getSource(): SourceElement = SourceElement.NO_SOURCE
+    override fun getOriginal(): ClassDescriptor = this
+}
+
+private class FakeActualPropertyDescriptor(original: PropertyDescriptor) : PropertyDescriptor by original {
+    override fun isActual(): Boolean = true
+    override fun isExpect(): Boolean = false
+
+    override fun getSource(): SourceElement = SourceElement.NO_SOURCE
+    override fun getOriginal(): PropertyDescriptor = this
+}
+
+private class FakeActualClassConstructorDescriptor(original: ClassConstructorDescriptor) : ClassConstructorDescriptor by original {
+    override fun isActual(): Boolean = true
+    override fun isExpect(): Boolean = false
+
+    override fun getSource(): SourceElement = SourceElement.NO_SOURCE
+    override fun getOriginal(): ClassConstructorDescriptor = this
+}
+
+private class FakeActualFunctionDescriptor(original: FunctionDescriptor) : FunctionDescriptor by original {
+    override fun isActual(): Boolean = true
+    override fun isExpect(): Boolean = false
+
+    // `actual` functions are stubbed without providing a body. Hence, they may not be inlined, even if the `expect` function is marked as
+    // `inline`. Given that inlining requires meaningful bodies (assuming the generated bytecode is of interest), it does not suffice to
+    // just supply an empty body stub.
+    override fun isInline(): Boolean = false
+
+    override fun getSource(): SourceElement = SourceElement.NO_SOURCE
+    override fun getOriginal(): FunctionDescriptor = this
 }
 
 private class K1JvmBackendExtension : JvmBackendExtension {
@@ -271,10 +447,10 @@ private class DescriptorMetadataSerializer(
         }
     }
 
-    override fun serialize(metadata: MetadataSource): Pair<MessageLite, JvmStringTable>? {
+    override fun serialize(metadata: MetadataSource, containingFile: MetadataSource.File?): Pair<MessageLite, JvmStringTable>? {
         val localDelegatedProperties = irClass.localDelegatedProperties
         if (localDelegatedProperties != null && localDelegatedProperties.isNotEmpty()) {
-            serializerExtension.localDelegatedProperties.put(
+            context.state.localDelegatedProperties.put(
                 // key for local delegated properties metadata in interfaces depends on jvmDefaultMode
                 if (irClass.isInterface && !context.config.jvmDefaultMode.isEnabled) context.defaultTypeMapper.mapClass(
                     context.cachedDeclarations.getDefaultImplsClass(irClass)
@@ -347,7 +523,7 @@ private class JvmSerializerExtension(
     private val jvmDefaultMode = state.config.jvmDefaultMode
     private val useOldManglingScheme = state.config.useOldManglingSchemeForFunctionsWithInlineClassesInSignatures
     private val signatureSerializer = JvmSignatureSerializerImpl(stringTable)
-    internal val localDelegatedProperties: MutableMap<Type, List<VariableDescriptorWithAccessors>> = mutableMapOf()
+    private val localDelegatedProperties = state.localDelegatedProperties
 
     override fun shouldUseTypeTable(): Boolean = useTypeTable
 
@@ -362,9 +538,7 @@ private class JvmSerializerExtension(
         }
         //TODO: support local delegated properties in new defaults scheme
         val containerAsmType =
-            if (DescriptorUtils.isInterface(descriptor) && !jvmDefaultMode.isEnabled)
-                Type.getObjectType(typeMapper.mapClass(descriptor).internalName + JvmAbi.DEFAULT_IMPLS_SUFFIX)
-            else typeMapper.mapClass(descriptor)
+            if (DescriptorUtils.isInterface(descriptor) && !jvmDefaultMode.isEnabled) typeMapper.mapDefaultImpls(descriptor) else typeMapper.mapClass(descriptor)
         writeLocalProperties(proto, containerAsmType, JvmProtoBuf.classLocalVariable)
         writeVersionRequirementForJvmDefaultIfNeeded(descriptor, proto, versionRequirementTable)
 
@@ -636,14 +810,88 @@ private class JvmSignatureSerializerImpl(stringTable: StringTable) : JvmSignatur
     }
 }
 
-@OptIn(ObsoleteDescriptorBasedAPI::class)
-internal fun KotlinTypeMapperBase.mapClass(classifier: ClassifierDescriptor): Type {
-    this as IrTypeMapper
-    return when (classifier) {
-        is ClassDescriptor ->
-            mapClass(context.symbolTable.lazyWrapper.descriptorExtension.referenceClass(classifier).owner)
-        is TypeParameterDescriptor ->
-            mapType(context.symbolTable.lazyWrapper.descriptorExtension.referenceTypeParameter(classifier).defaultType)
-        else -> error("Unknown descriptor: $classifier")
+/**
+ * [ExpectSymbolTransformer] replaces `expect` symbols in expressions with `actual` symbols. An `actual` symbol must be provided by
+ * overriding [getActualClass], [getActualProperty], [getActualConstructor], and [getActualFunction].
+ */
+@OptIn(ObsoleteDescriptorBasedAPI::class, UnsafeDuringIrConstructionAPI::class)
+abstract class ExpectSymbolTransformer : IrVisitorVoid() {
+
+    protected abstract fun getActualClass(descriptor: ClassDescriptor): IrClassSymbol?
+
+    protected data class ActualPropertyResult(
+        val propertySymbol: IrPropertySymbol,
+        val getterSymbol: IrSimpleFunctionSymbol?,
+        val setterSymbol: IrSimpleFunctionSymbol?,
+    )
+
+    protected abstract fun getActualProperty(descriptor: PropertyDescriptor): ActualPropertyResult?
+
+    protected abstract fun getActualConstructor(descriptor: ClassConstructorDescriptor): IrConstructorSymbol?
+
+    protected abstract fun getActualFunction(descriptor: FunctionDescriptor): IrSimpleFunctionSymbol?
+
+    /**
+     * [isTargetDeclaration] can be overridden to customize if an element referring to [declaration] should be transformed. This check
+     * precedes [getActualClass], [getActualProperty], and so on.
+     */
+    protected open fun isTargetDeclaration(declaration: IrDeclaration): Boolean = declaration.isExpect
+
+    override fun visitElement(element: IrElement) {
+        element.acceptChildren(this, null)
+    }
+
+    override fun visitConstructorCall(expression: IrConstructorCall) {
+        super.visitConstructorCall(expression)
+        if (!isTargetDeclaration(expression.symbol.owner)) return
+
+        expression.symbol = getActualConstructor(expression.symbol.descriptor) ?: return
+    }
+
+    override fun visitDelegatingConstructorCall(expression: IrDelegatingConstructorCall) {
+        super.visitDelegatingConstructorCall(expression)
+        if (!isTargetDeclaration(expression.symbol.owner)) return
+
+        expression.symbol = getActualConstructor(expression.symbol.descriptor) ?: return
+    }
+
+    override fun visitEnumConstructorCall(expression: IrEnumConstructorCall) {
+        super.visitEnumConstructorCall(expression)
+        if (!isTargetDeclaration(expression.symbol.owner)) return
+
+        expression.symbol = getActualConstructor(expression.symbol.descriptor) ?: return
+    }
+
+    override fun visitCall(expression: IrCall) {
+        super.visitCall(expression)
+        if (!isTargetDeclaration(expression.symbol.owner)) return
+
+        expression.symbol = getActualFunction(expression.symbol.descriptor) ?: return
+    }
+
+    override fun visitPropertyReference(expression: IrPropertyReference) {
+        super.visitPropertyReference(expression)
+        if (!isTargetDeclaration(expression.symbol.owner)) return
+
+        (val newSymbol = propertySymbol, val newGetter = getterSymbol, val newSetter = setterSymbol) = getActualProperty(expression.symbol.descriptor)
+            ?: return
+        expression.symbol = newSymbol
+        expression.getter = newGetter
+        expression.setter = newSetter
+    }
+
+    override fun visitFunctionReference(expression: IrFunctionReference) {
+        super.visitFunctionReference(expression)
+        if (!isTargetDeclaration(expression.symbol.owner)) return
+
+        expression.symbol = getActualFunction(expression.symbol.descriptor) ?: return
+    }
+
+    override fun visitClassReference(expression: IrClassReference) {
+        super.visitClassReference(expression)
+        val oldSymbol = expression.symbol as? IrClassSymbol ?: return
+        if (!isTargetDeclaration(oldSymbol.owner)) return
+
+        expression.symbol = getActualClass(oldSymbol.descriptor) ?: return
     }
 }

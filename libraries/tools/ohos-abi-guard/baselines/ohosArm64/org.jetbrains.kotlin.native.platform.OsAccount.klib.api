@@ -1,0 +1,23 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.OsAccount>
+final const val platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_ACCOUNT_NOT_FOUND // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_ACCOUNT_NOT_FOUND|{}OS_ACCOUNT_ERR_ACCOUNT_NOT_FOUND[100]
+    final fun platform.BasicServicesKit.OsAccount/<get-OS_ACCOUNT_ERR_ACCOUNT_NOT_FOUND>(): kotlin/UInt // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_ACCOUNT_NOT_FOUND.<get-OS_ACCOUNT_ERR_ACCOUNT_NOT_FOUND>|<get-OS_ACCOUNT_ERR_ACCOUNT_NOT_FOUND>(){}[100]
+final const val platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_INTERNAL_ERROR // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_INTERNAL_ERROR|{}OS_ACCOUNT_ERR_INTERNAL_ERROR[100]
+    final fun platform.BasicServicesKit.OsAccount/<get-OS_ACCOUNT_ERR_INTERNAL_ERROR>(): kotlin/UInt // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_INTERNAL_ERROR.<get-OS_ACCOUNT_ERR_INTERNAL_ERROR>|<get-OS_ACCOUNT_ERR_INTERNAL_ERROR>(){}[100]
+final const val platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_INVALID_PARAMETER // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_INVALID_PARAMETER|{}OS_ACCOUNT_ERR_INVALID_PARAMETER[100]
+    final fun platform.BasicServicesKit.OsAccount/<get-OS_ACCOUNT_ERR_INVALID_PARAMETER>(): kotlin/UInt // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_INVALID_PARAMETER.<get-OS_ACCOUNT_ERR_INVALID_PARAMETER>|<get-OS_ACCOUNT_ERR_INVALID_PARAMETER>(){}[100]
+final const val platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_OK // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_OK|{}OS_ACCOUNT_ERR_OK[100]
+    final fun platform.BasicServicesKit.OsAccount/<get-OS_ACCOUNT_ERR_OK>(): kotlin/UInt // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_OK.<get-OS_ACCOUNT_ERR_OK>|<get-OS_ACCOUNT_ERR_OK>(){}[100]
+final const val platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_PERMISSION_DENIED // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_PERMISSION_DENIED|{}OS_ACCOUNT_ERR_PERMISSION_DENIED[100]
+    final fun platform.BasicServicesKit.OsAccount/<get-OS_ACCOUNT_ERR_PERMISSION_DENIED>(): kotlin/UInt // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_PERMISSION_DENIED.<get-OS_ACCOUNT_ERR_PERMISSION_DENIED>|<get-OS_ACCOUNT_ERR_PERMISSION_DENIED>(){}[100]
+final const val platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_RESTRICTED_ACCOUNT // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_RESTRICTED_ACCOUNT|{}OS_ACCOUNT_ERR_RESTRICTED_ACCOUNT[100]
+    final fun platform.BasicServicesKit.OsAccount/<get-OS_ACCOUNT_ERR_RESTRICTED_ACCOUNT>(): kotlin/UInt // platform.BasicServicesKit.OsAccount/OS_ACCOUNT_ERR_RESTRICTED_ACCOUNT.<get-OS_ACCOUNT_ERR_RESTRICTED_ACCOUNT>|<get-OS_ACCOUNT_ERR_RESTRICTED_ACCOUNT>(){}[100]
+
+final fun platform.BasicServicesKit.OsAccount/OH_OsAccount_GetName(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong): kotlin/UInt // platform.BasicServicesKit.OsAccount/OH_OsAccount_GetName|OH_OsAccount_GetName(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.ULong){}[100]
+final fun platform.BasicServicesKit.OsAccount/OH_OsAccount_GetNameByLocalId(kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong): kotlin/UInt // platform.BasicServicesKit.OsAccount/OH_OsAccount_GetNameByLocalId|OH_OsAccount_GetNameByLocalId(kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.ULong){}[100]

@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -10,19 +10,15 @@ import org.jetbrains.kotlin.analysis.api.KaImplementationDetail
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaSourceModule
-import org.jetbrains.kotlin.analysis.api.scopes.combinedDeclaredMemberScope
-import org.jetbrains.kotlin.analysis.api.scopes.delegatedMemberScope
-import org.jetbrains.kotlin.analysis.api.scopes.staticDeclaredMemberScope
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
 import org.jetbrains.kotlin.analysis.api.types.KaClassType
-import org.jetbrains.kotlin.analysis.api.types.allSupertypes
-import org.jetbrains.kotlin.analysis.api.types.defaultType
 import org.jetbrains.kotlin.asJava.builder.LightMemberOriginForDeclaration
 import org.jetbrains.kotlin.asJava.classes.METHOD_INDEX_BASE
 import org.jetbrains.kotlin.asJava.classes.METHOD_INDEX_FOR_NON_ORIGIN_METHOD
 import org.jetbrains.kotlin.asJava.classes.lazyPub
 import org.jetbrains.kotlin.builtins.StandardNames
+import org.jetbrains.kotlin.builtins.StandardNames.HASHCODE_NAME
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.light.classes.symbol.annotations.ExcludeAnnotationFilter
@@ -48,12 +44,12 @@ import org.jetbrains.kotlin.psi.KtEnumEntry
 import org.jetbrains.kotlin.resolve.DataClassResolver
 import org.jetbrains.kotlin.resolve.jvm.diagnostics.JvmDeclarationOriginKind
 import org.jetbrains.kotlin.util.OperatorNameConventions.EQUALS
-import org.jetbrains.kotlin.util.OperatorNameConventions.HASH_CODE
 import org.jetbrains.kotlin.util.OperatorNameConventions.TO_STRING
 import org.jetbrains.kotlin.utils.addToStdlib.applyIf
 
 internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassLike {
-    val isKotlinValueClass: Boolean
+    private val isValueClass: Boolean
+    override fun isValueClass() = isValueClass
 
     constructor(
         ktModule: KaModule,
@@ -65,7 +61,7 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
         manager = manager,
     ) {
         require(classSymbol.classKind != KaClassKind.INTERFACE && classSymbol.classKind != KaClassKind.ANNOTATION_CLASS)
-        isKotlinValueClass = classSymbol.isInline
+        isValueClass = classSymbol.isInline
     }
 
     @OptIn(KaImplementationDetail::class)
@@ -77,7 +73,7 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
         classSymbolPointer = classOrObject.createSymbolPointer(ktModule),
         ktModule = ktModule,
         manager = classOrObject.manager,
-        isKotlinValueClass = classOrObject.hasModifier(KtTokens.VALUE_KEYWORD) || classOrObject.hasModifier(KtTokens.INLINE_KEYWORD),
+        isValueClass = classOrObject.hasModifier(KtTokens.VALUE_KEYWORD) || classOrObject.hasModifier(KtTokens.INLINE_KEYWORD),
     ) {
         require(classOrObject !is KtClass || !classOrObject.isInterface() && !classOrObject.isAnnotation())
     }
@@ -87,14 +83,14 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
         classSymbolPointer: KaSymbolPointer<KaNamedClassSymbol>,
         ktModule: KaModule,
         manager: PsiManager,
-        isKotlinValueClass: Boolean,
+        isValueClass: Boolean,
     ) : super(
         classOrObjectDeclaration = classOrObjectDeclaration,
         classSymbolPointer = classSymbolPointer,
         ktModule = ktModule,
         manager = manager,
     ) {
-        this.isKotlinValueClass = isKotlinValueClass
+        this.isValueClass = isValueClass
     }
 
     override fun getModifierList(): PsiModifierList = cachedValue {
@@ -186,8 +182,7 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
             ?.supportsFeature(LanguageFeature.EnumEntries) != true
     }
 
-    context(session: KaSession)
-    private fun addMethodsFromDataClass(result: MutableList<PsiMethod>, classSymbol: KaNamedClassSymbol): Unit = with(session) {
+    private fun KaSession.addMethodsFromDataClass(result: MutableList<PsiMethod>, classSymbol: KaNamedClassSymbol) {
         if (!classSymbol.isData) return
 
         // NB: componentN and copy are added during RAW FIR, but synthetic members from `Any` are not.
@@ -200,8 +195,7 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
         createMethods(this@SymbolLightClassForClassOrObject, componentAndCopyFunctions, result)
     }
 
-    context(_: KaSession)
-    private fun createMethodFromAny(functionSymbol: KaNamedFunctionSymbol, result: MutableList<PsiMethod>) {
+    private fun KaSession.createMethodFromAny(functionSymbol: KaNamedFunctionSymbol, result: MutableList<PsiMethod>) {
         // Similar to `copy`, synthetic members from `Any` should refer to `data` class as origin, not the function in `Any`.
         val lightMemberOrigin = classOrObjectDeclaration?.let { LightMemberOriginForDeclaration(it, JvmDeclarationOriginKind.OTHER) }
         createSimpleMethods(
@@ -215,14 +209,13 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
         )
     }
 
-    context(session: KaSession)
-    private fun generateMethodsFromAny(classSymbol: KaNamedClassSymbol, result: MutableList<PsiMethod>): Unit = with(session) {
+    private fun KaSession.generateMethodsFromAny(classSymbol: KaNamedClassSymbol, result: MutableList<PsiMethod>) {
         if (!classSymbol.isData && !classSymbol.isInline) return
 
         // Compiler will generate 'equals/hashCode/toString' for data/value class if they are not final.
         // We want to mimic that.
         val generatedFunctionsFromAny = classSymbol.memberScope
-            .callables(EQUALS, HASH_CODE, TO_STRING)
+            .callables(EQUALS, HASHCODE_NAME, TO_STRING)
             .filterIsInstance<KaNamedFunctionSymbol>()
             .filter { it.origin == KaSymbolOrigin.SOURCE_MEMBER_GENERATED }
 
@@ -230,12 +223,11 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
 
         // NB: functions from `Any` are not in an alphabetic order.
         functionsFromAnyByName[TO_STRING]?.let { createMethodFromAny(it, result) }
-        functionsFromAnyByName[HASH_CODE]?.let { createMethodFromAny(it, result) }
+        functionsFromAnyByName[HASHCODE_NAME]?.let { createMethodFromAny(it, result) }
         functionsFromAnyByName[EQUALS]?.let { createMethodFromAny(it, result) }
     }
 
-    context(session: KaSession)
-    private fun addDelegatesToInterfaceMethods(
+    private fun KaSession.addDelegatesToInterfaceMethods(
         result: MutableList<PsiMethod>,
         classSymbol: KaNamedClassSymbol,
         allSupertypes: List<KaClassType>
@@ -333,8 +325,7 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
         )
     }
 
-    context(session: KaSession)
-    private fun addFieldsForEnumEntries(result: MutableList<PsiField>, classSymbol: KaNamedClassSymbol) {
+    private fun KaSession.addFieldsForEnumEntries(result: MutableList<PsiField>, classSymbol: KaNamedClassSymbol) {
         if (!isEnum) return
 
         classSymbol.staticDeclaredMemberScope.callables
@@ -375,6 +366,6 @@ internal class SymbolLightClassForClassOrObject : SymbolLightClassForNamedClassL
         classSymbolPointer = classSymbolPointer,
         ktModule = ktModule,
         manager = manager,
-        isKotlinValueClass = isKotlinValueClass,
+        isValueClass = isValueClass,
     )
 }

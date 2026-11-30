@@ -1,10 +1,14 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
+
+project.configureJvmToolchain(JdkMajorVersion.JDK_1_8)
 
 dependencies {
     implementation(project(":compiler:frontend.java"))
@@ -16,7 +20,6 @@ dependencies {
     compileOnly(project(":core:reflection.common.jvm"))
 
     testFixturesApi(testFixtures(project(":compiler:tests-common")))
-    testFixturesApi(testFixtures(project(":compiler:tests-common-new")))
     testFixturesApi(testFixtures(project(":generators:test-generator")))
     testFixturesImplementation(project(":core:reflection.common.jvm"))
     testFixturesApi(intellijCore())
@@ -30,13 +33,13 @@ dependencies {
 sourceSets {
     "main" { projectDefault() }
     "testFixtures" { projectDefault() }
-    "test" { projectDefault() }
 }
 
 optInToK1Deprecation()
 
 projectTests {
     testData(project(":compiler").isolated, "testData/loadJava")
+    testData(project(":compiler").isolated, "testData/loadJava8")
     withJvmStdlibAndReflect()
     withMockJdkAnnotationsJar()
     withMockJdkRuntime()
@@ -44,12 +47,7 @@ projectTests {
     withTestJar()
     withAnnotations()
 
-    testTask(
-        javaLauncher = JdkMajorVersion.JDK_1_8,
-        maxHeapSize = testMaxHeapSizeLarge,
-        // Use Parallel GC because this test runs on JDK 8.
-        garbageCollector = GarbageCollector.Parallel,
-    )
+    testTask(jUnitMode = JUnitMode.JUnit5, javaLauncher = JdkMajorVersion.JDK_1_8)
     testGenerator("org.jetbrains.kotlin.generators.tests.GenerateRuntimeDescriptorTestsKt", generateTestsInBuildDirectory = true)
 }
 

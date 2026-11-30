@@ -174,7 +174,7 @@ private fun <F> prepareKlibSessions(
                 init = sessionConfigurator,
             )
         },
-        additionalProvidersForMetadataLibrarySessionsInHmppMode = { session, moduleDataProvider, scopeProvider, libraries, _, _ ->
+        additionalProvidersForMetadataLibrarySessionsInHmppMode = { session, moduleDataProvider, scopeProvider, libraries ->
             sessionFactory.createAdditionalDependencyProviders(session, moduleDataProvider, scopeProvider, libraries)
         },
     )
@@ -285,10 +285,10 @@ object SessionConstructionUtils {
         isScript: (F) -> Boolean,
         fileBelongsToModule: (F, String) -> Boolean,
         createMetadataSessionFactoryContextForHmppCommonLibrarySession: () -> AbstractFirMetadataSessionFactory.Context,
-        additionalProvidersForMetadataLibrarySessionsInHmppMode: AdditionalProvidersSupplierForHmpp? = null,
         createSharedLibrarySession: () -> FirSession,
-        createLibrarySession: (sharedLibrarySession: FirSession) -> Unit,
+        createLibrarySession: (sharedLibrarySession: FirSession) -> FirSession,
         createSourceSession: FirSessionProducer,
+        additionalProvidersForMetadataLibrarySessionsInHmppMode: AdditionalProvidersSupplier? = null,
     ): List<SessionWithSources<F>> {
         val languageVersionSettings = configuration.languageVersionSettings
         val [scripts, nonScriptFiles] = when (configuration.dontCreateSeparateSessionForScripts) {
@@ -320,8 +320,7 @@ object SessionConstructionUtils {
                 listOf(
                     createSingleSession(
                         nonScriptFiles, rootModuleName, libraryList, targetPlatform,
-                        sessionConfigurator, createSourceSession,
-                        metadataCompilationMode = metadataCompilationMode
+                        sessionConfigurator, createSourceSession
                     )
                 )
             }
@@ -371,8 +370,7 @@ object SessionConstructionUtils {
                 libraryList.moduleDataProvider
             ),
             targetPlatform,
-            sessionConfigurator, createSourceSession,
-            metadataCompilationMode = false
+            sessionConfigurator, createSourceSession
         )
 
     private fun <F> createSingleSession(
@@ -382,7 +380,6 @@ object SessionConstructionUtils {
         targetPlatform: TargetPlatform,
         sessionConfigurator: FirSessionConfigurator.() -> Unit,
         sourceSessionProducer: FirSessionProducer,
-        metadataCompilationMode: Boolean,
     ): SessionWithSources<F> {
         val platformModuleData = FirSourceModuleData(
             rootModuleName,
@@ -390,7 +387,6 @@ object SessionConstructionUtils {
             libraryList.dependsOnDependencies,
             libraryList.friendDependencies,
             targetPlatform,
-            isCommon = metadataCompilationMode,
         )
 
         val session = sourceSessionProducer.createSession(platformModuleData, kmpModuleKind = KmpModuleKind.SingleModule) {
@@ -505,7 +501,7 @@ object SessionConstructionUtils {
         fileBelongsToModule: (F, String) -> Boolean,
         createMetadataSessionFactoryContextForHmppCommonLibrarySession: () -> AbstractFirMetadataSessionFactory.Context,
         createFirSession: FirSessionProducer,
-        additionalProvidersForMetadataLibrarySessions: AdditionalProvidersSupplierForHmpp?,
+        additionalProvidersForMetadataLibrarySessions: AdditionalProvidersSupplier?,
     ): List<SessionWithSources<F>> {
         val moduleDataForHmppModule = LinkedHashMap<HmppCliModule, FirModuleData>()
 
@@ -562,7 +558,7 @@ object SessionConstructionUtils {
                         klibs,
                         configuration.languageVersionSettings,
                         metadataSessionFactoryContext,
-                        additionalProviders = additionalProvidersForMetadataLibrarySessions?.bind(libPaths, friendLibPaths),
+                        additionalProvidersForMetadataLibrarySessions,
                     )
                 }
             }

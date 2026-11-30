@@ -1,6 +1,7 @@
 public final class JvmOverloadsValueParameterDefaultName2Kt /* JvmOverloadsValueParameterDefaultName2Kt*/ {
 }
 
+@<error>()
 public final class StringWrapper /* StringWrapper*/ {
   @org.jetbrains.annotations.NotNull()
   private final @org.jetbrains.annotations.NotNull() java.lang.String s;

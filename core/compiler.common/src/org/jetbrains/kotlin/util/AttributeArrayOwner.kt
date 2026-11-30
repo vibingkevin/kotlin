@@ -73,7 +73,7 @@ abstract class AttributeArrayOwner<K : Any, T : Any> protected constructor(
             val content = buildString {
                 val services = typeRegistry.allValuesThreadUnsafeForRendering()
                 appendLine("[")
-                map.forEachIndexed { index, value ->
+                map.mapIndexed { index, value ->
                     val service = services.entries.firstOrNull { it.value == index }
                     appendLine("  $service[$index]: $value")
                 }

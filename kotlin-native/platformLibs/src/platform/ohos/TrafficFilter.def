@@ -1,0 +1,7 @@
+package = platform.NetworkKit.TrafficFilter
+headers = network/netmanager_ext/net_trafficfilter.h network/netmanager_ext/net_trafficfilter_type.h
+headerFilter = network/netmanager_ext/**
+linkerOpts = -lnet_trafficfilter
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

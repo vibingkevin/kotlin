@@ -1,14 +1,18 @@
-import org.jetbrains.kotlin.build.foreign.registerForeignClassUsageTasks
+import org.jetbrains.kotlin.build.foreign.CheckForeignClassUsageTask
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("gradle-plugin-compiler-dependency-configuration")
     id("kotlin-git.gradle-build-conventions.foreign-class-usage-checker")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
+
+project.configureJvmToolchain(JdkMajorVersion.JDK_1_8)
 
 dependencies {
     api(kotlinStdlib())
@@ -35,14 +39,9 @@ sourceSets {
 }
 
 projectTests {
-    testTask(
-        javaLauncher = JdkMajorVersion.JDK_1_8,
-        maxHeapSize = testMaxHeapSizeLarge,
-        // Use Parallel GC because this test runs on JDK 8.
-        garbageCollector = GarbageCollector.Parallel,
-    )
+    testTask(jUnitMode = JUnitMode.JUnit5, javaLauncher = JdkMajorVersion.JDK_1_8)
 }
 
-registerForeignClassUsageTasks {
+val checkForeignClassUsage by tasks.registering(CheckForeignClassUsageTask::class) {
     outputFile = file("api/language-version-settings-api.foreign")
 }

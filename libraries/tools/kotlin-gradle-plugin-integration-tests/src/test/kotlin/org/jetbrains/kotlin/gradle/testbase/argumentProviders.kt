@@ -16,13 +16,10 @@ import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.ArgumentsProvider
 import org.junit.jupiter.params.provider.ArgumentsSource
 import org.junit.jupiter.params.support.AnnotationConsumerInitializer
-import org.junit.jupiter.params.support.ParameterDeclaration
-import org.junit.jupiter.params.support.ParameterDeclarations
 import org.junit.platform.commons.JUnitException
 import org.junit.platform.commons.util.AnnotationUtils
 import org.junit.platform.commons.util.ReflectionUtils
 import java.io.File
-import java.util.Optional
 import java.util.stream.Stream
 import kotlin.streams.asStream
 
@@ -122,7 +119,6 @@ open class GradleParameterResolver : ParameterResolver {
 
 open class GradleArgumentsProvider : ArgumentsProvider {
     override fun provideArguments(
-        parameters: ParameterDeclarations,
         context: ExtensionContext,
     ): Stream<out Arguments> {
         val gradleVersions = gradleVersions(context)
@@ -207,7 +203,6 @@ annotation class GradleWithJdkTest
 
 class GradleAndJdkArgumentsProvider : GradleArgumentsProvider() {
     override fun provideArguments(
-        parameters: ParameterDeclarations,
         context: ExtensionContext,
     ): Stream<out Arguments> {
         val jdkAnnotation = findAnnotation<JdkVersions>(context)
@@ -287,10 +282,26 @@ class GradleAndJdkArgumentsProvider : GradleArgumentsProvider() {
         )
 
         // https://docs.gradle.org/current/userguide/compatibility.html#java_runtime
-        private val jdkGradleCompatibilityMatrix = setOf(
+        private val jdkGradleCompatibilityMatrix = setOf<GradleJavaVersionsRange>(
             GradleJavaVersionsRange(
-                gradleVersions = GradleVersion.version(TestVersions.Gradle.G_8_14)..GradleVersion.version(TestVersions.Gradle.G_8_14),
-                javaVersions = JavaVersion.VERSION_1_8..JavaVersion.VERSION_16,
+                gradleVersions = GradleVersion.version(TestVersions.Gradle.G_7_6)..GradleVersion.version(TestVersions.Gradle.G_8_2),
+                javaVersions = JavaVersion.VERSION_1_8..JavaVersion.VERSION_19,
+            ),
+            GradleJavaVersionsRange(
+                gradleVersions = GradleVersion.version(TestVersions.Gradle.G_8_3)..GradleVersion.version(TestVersions.Gradle.G_8_4),
+                javaVersions = JavaVersion.VERSION_1_8..JavaVersion.VERSION_20,
+            ),
+            GradleJavaVersionsRange(
+                gradleVersions = GradleVersion.version(TestVersions.Gradle.G_8_5)..GradleVersion.version(TestVersions.Gradle.G_8_7),
+                javaVersions = JavaVersion.VERSION_1_8..JavaVersion.VERSION_21,
+            ),
+            GradleJavaVersionsRange(
+                gradleVersions = GradleVersion.version(TestVersions.Gradle.G_8_8)..GradleVersion.version(TestVersions.Gradle.G_8_9),
+                javaVersions = JavaVersion.VERSION_1_8..JavaVersion.VERSION_22,
+            ),
+            GradleJavaVersionsRange(
+                gradleVersions = GradleVersion.version(TestVersions.Gradle.G_8_10)..GradleVersion.version(TestVersions.Gradle.G_8_13),
+                javaVersions = JavaVersion.VERSION_17..JavaVersion.VERSION_23,
             ),
             GradleJavaVersionsRange(
                 gradleVersions = GradleVersion.version(TestVersions.Gradle.G_8_14)..GradleVersion.version(TestVersions.Gradle.MAX_SUPPORTED),
@@ -327,7 +338,6 @@ annotation class GradleAndroidTest
 
 class GradleAndAgpArgumentsProvider : GradleArgumentsProvider() {
     override fun provideArguments(
-        parameters: ParameterDeclarations,
         context: ExtensionContext,
     ): Stream<out Arguments> {
         val agpVersionsAnnotation = findAnnotation<AndroidTestVersions>(context)
@@ -410,32 +420,11 @@ class DisabledIfNoArgumentsProvided : ExecutionCondition {
             .map(ArgumentsSource::value)
             .map { instantiateArgumentsProvider(it.java) }
             .map { provider -> AnnotationConsumerInitializer.initialize(context.requiredTestMethod, provider) }
-        val parameterDeclarations = createParameterDeclarations(context)
 
-        return if (argumentProviders.any { it.provideArguments(parameterDeclarations, context).count() == 0L })
+        return if (argumentProviders.any { it.provideArguments(context).count() == 0L })
             ConditionEvaluationResult.disabled("No arguments provided")
         else
             ConditionEvaluationResult.enabled("Arguments provided")
-    }
-
-    private fun createParameterDeclarations(context: ExtensionContext): ParameterDeclarations {
-        val source = context.requiredTestMethod
-        val declarations = source.parameters.mapIndexed { index, parameter ->
-            object : ParameterDeclaration {
-                override fun getAnnotatedElement() = parameter
-                override fun getParameterType() = parameter.type
-                override fun getParameterIndex() = index
-                override fun getParameterName(): Optional<String> =
-                    if (parameter.isNamePresent) Optional.of(parameter.name) else Optional.empty()
-            }
-        }
-        return object : ParameterDeclarations {
-            override fun getAll(): List<ParameterDeclaration> = declarations
-            override fun getFirst(): Optional<ParameterDeclaration> = Optional.ofNullable(declarations.firstOrNull())
-            override fun get(parameterIndex: Int): Optional<ParameterDeclaration> = Optional.ofNullable(declarations.getOrNull(parameterIndex))
-            override fun getSourceElement() = source
-            override fun getSourceElementDescription(): String = source.toGenericString()
-        }
     }
 
     private fun instantiateArgumentsProvider(clazz: Class<out ArgumentsProvider>): ArgumentsProvider {

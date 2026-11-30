@@ -4,12 +4,12 @@
 import kotlinx.serialization.*
 import kotlin.reflect.KClass
 
-<!INHERITABLE_SERIALINFO_INAPPLICABLE_TARGET!>@InheritableSerialInfo<!>
+@InheritableSerialInfo
 annotation class I(val value: String)
 
 enum class E { A, B }
 
-<!INHERITABLE_SERIALINFO_INAPPLICABLE_TARGET!>@InheritableSerialInfo<!>
+@InheritableSerialInfo
 annotation class I2(val e: E, val k: KClass<*>)
 
 @Serializable

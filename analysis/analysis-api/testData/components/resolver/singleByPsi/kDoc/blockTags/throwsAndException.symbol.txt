@@ -4,7 +4,7 @@
 
 <caret_2>:
   KDocName(29,31): 'AA'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /AA
       ]
@@ -15,35 +15,35 @@
 
 <caret_4>:
   KDocName(51,53): 'AA'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /AA
       ]
 
 <caret_5>:
   KDocName(66,75): 'Exception'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         kotlin/Exception
       ]
 
 <caret_6>:
   KDocName(77,86): 'Exception'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         kotlin/Exception
       ]
 
 <caret_7>:
   KDocName(102,111): 'Exception'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         kotlin/Exception
       ]
 
 <caret_8>:
   KDocName(113,122): 'Exception'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         kotlin/Exception
       ]

@@ -5,24 +5,24 @@
 
 package org.jetbrains.kotlin.incremental.storage
 
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.io.TempDir
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.nio.file.Files
 
 class RelocatableFileToPathConverterTest {
 
-    @field:TempDir
-    lateinit var tmpDir: File
+    @get:Rule
+    val tmpDir = TemporaryFolder()
 
     private lateinit var baseDir: File
     private lateinit var pathConverter: RelocatableFileToPathConverter
 
-    @BeforeEach
+    @Before
     fun setUp() {
-        baseDir = Files.createTempDirectory(tmpDir.toPath(), "baseDir").toFile()
+        baseDir = tmpDir.newFolder("baseDir")
         pathConverter = RelocatableFileToPathConverter(baseDir)
     }
 

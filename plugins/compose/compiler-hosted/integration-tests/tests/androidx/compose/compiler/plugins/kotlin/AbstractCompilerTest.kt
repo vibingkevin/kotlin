@@ -33,8 +33,10 @@ import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
 import org.jetbrains.kotlin.compiler.plugin.registerExtensionsForTest
 import org.jetbrains.kotlin.config.*
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
-import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.BeforeAll
+import org.junit.After
+import org.junit.BeforeClass
+import org.junit.runner.RunWith
+import org.junit.runners.Parameterized
 import java.io.File
 import java.net.URLClassLoader
 
@@ -54,7 +56,7 @@ abstract class AbstractCompilerTest {
         }
 
         @JvmStatic
-        @BeforeAll
+        @BeforeClass
         fun setSystemProperties() {
             System.setProperty("idea.home", homeDir)
             System.setProperty("user.dir", homeDir)
@@ -75,7 +77,7 @@ abstract class AbstractCompilerTest {
 
     private val testRootDisposable = Disposer.newDisposable()
 
-    @AfterEach
+    @After
     fun disposeTestRootDisposable() {
         disposeRootInWriteAction(testRootDisposable)
     }
@@ -221,6 +223,6 @@ object Classpath {
     fun composeFoundationTextJar() = jarFor<androidx.compose.foundation.text.KeyboardActions>()
     fun composeFoundationLayoutJar() = jarFor<androidx.compose.foundation.layout.RowScope>()
 
-    inline fun <reified T : Any> jarFor() = File(PathUtil.getJarPathForClass(T::class.java))
+    inline fun <reified T> jarFor() = File(PathUtil.getJarPathForClass(T::class.java))
     fun jarFor(className: String) = File(PathUtil.getJarPathForClass(Class.forName(className)))
 }

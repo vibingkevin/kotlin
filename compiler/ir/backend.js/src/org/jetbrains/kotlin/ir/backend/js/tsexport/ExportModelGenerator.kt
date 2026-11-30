@@ -22,7 +22,6 @@ import org.jetbrains.kotlin.ir.backend.js.lower.ES6_BOX_PARAMETER
 import org.jetbrains.kotlin.ir.backend.js.lower.isBoxParameter
 import org.jetbrains.kotlin.ir.backend.js.lower.isEs6ConstructorReplacement
 import org.jetbrains.kotlin.ir.backend.js.lower.isExportedDefaultImplementation
-import org.jetbrains.kotlin.ir.backend.js.tsexport.ExportedType.Primitive
 import org.jetbrains.kotlin.ir.backend.js.utils.*
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
@@ -34,7 +33,6 @@ import org.jetbrains.kotlin.ir.util.isNullable
 import org.jetbrains.kotlin.js.common.makeValidES5Identifier
 import org.jetbrains.kotlin.js.config.compileLongAsBigint
 import org.jetbrains.kotlin.js.config.compileSuspendAsJsGenerator
-import org.jetbrains.kotlin.js.config.exportUntypedAsUnknown
 import org.jetbrains.kotlin.js.util.NameTable
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.utils.*
@@ -54,19 +52,11 @@ class ExportModelGenerator(val context: JsIrBackendContext, val isEsModules: Boo
     )
 
     private fun IrClass.shouldContainImplementableSymbolProperty(hasNotExportedAbstractMember: Boolean): Boolean =
-        !hasNotExportedAbstractMember &&
-                allowImplementingInterfaces &&
-                isInterface &&
-                !isExternal &&
-                !isJsImplicitExport() &&
-                !isJsNoRuntime() &&
-                modality != Modality.SEALED
+        !hasNotExportedAbstractMember && allowImplementingInterfaces && isInterface && !isExternal && !isJsImplicitExport() && !isJsNoRuntime()
 
     private fun IrClass.shouldContainNotImplementableProperty(hasNotExportedAbstractMember: Boolean): Boolean =
-        hasNotExportedAbstractMember ||
-                isJsImplicitExport() ||
-                (!allowImplementingInterfaces && isInterface && !isExternal && !isJsNoRuntime()) ||
-                (isInterface && modality == Modality.SEALED)
+        hasNotExportedAbstractMember || isJsImplicitExport() ||
+                (!allowImplementingInterfaces && isInterface && !isExternal && !isJsNoRuntime())
 
     fun generateExport(file: IrPackageFragment): List<ExportedDeclaration> {
         val namespaceFqName = file.packageFqName
@@ -841,7 +831,7 @@ class ExportModelGenerator(val context: JsIrBackendContext, val isEsModules: Boo
     private fun exportTypeArgument(type: IrTypeArgument, typeOwner: IrDeclaration?, typeParameterScope: TypeParameterScope): ExportedType =
         when (type) {
             is IrTypeProjection -> exportType(type.type, typeParameterScope, typeOwner)
-            is IrStarProjection -> ExportedType.Primitive.Any // We keep `any` as the supertype; otherwise, the code won’t compile when the upper bound is something other than Any.
+            is IrStarProjection -> ExportedType.Primitive.Any
         }
 
     private typealias TypeParameterScope = Map<IrTypeParameterSymbol, ExportedTypeParameter>
@@ -950,9 +940,6 @@ class ExportModelGenerator(val context: JsIrBackendContext, val isEsModules: Boo
 
     private val currentlyProcessedTypes = hashSetOf<IrType>()
 
-    private val anyOrUnknown: ExportedType
-        get() = if (context.configuration.exportUntypedAsUnknown) Primitive.Unknown else Primitive.Any
-
     private fun exportType(
         type: IrType,
         typeParameterScope: TypeParameterScope,
@@ -961,7 +948,7 @@ class ExportModelGenerator(val context: JsIrBackendContext, val isEsModules: Boo
         inlineClassesShouldBeUnboxed: Boolean = false,
     ): ExportedType {
         if (type is IrDynamicType || type in currentlyProcessedTypes)
-            return anyOrUnknown
+            return ExportedType.Primitive.Any
 
         if (type !is IrSimpleType)
             return ExportedType.ErrorType("NonSimpleType ${type.render()}")
@@ -1003,7 +990,7 @@ class ExportModelGenerator(val context: JsIrBackendContext, val isEsModules: Boo
 
             nonNullType.isString() -> ExportedType.Primitive.String
             nonNullType.isThrowable() -> ExportedType.Primitive.Throwable
-            nonNullType.isAny() -> anyOrUnknown  // TODO: Should we wrap Any in a Nullable type?
+            nonNullType.isAny() -> ExportedType.Primitive.Any  // TODO: Should we wrap Any in a Nullable type?
             nonNullType.isUnit() -> ExportedType.Primitive.Unit
             nonNullType.isNothing() -> ExportedType.Primitive.Nothing
             nonNullType.isArray() -> ExportedType.Array(exportTypeArgument(nonNullType.arguments[0], typeOwner, typeParameterScope))
@@ -1067,7 +1054,7 @@ class ExportModelGenerator(val context: JsIrBackendContext, val isEsModules: Boo
                         transitiveExportedType
                             .memoryOptimizedMap { exportType(it, typeParameterScope, typeOwner) }
                             .reduce(ExportedType::IntersectionType)
-                    } ?: anyOrUnknown
+                    } ?: ExportedType.Primitive.Any
 
                     val classType = ExportedType.ClassType(
                         name = name,
@@ -1076,12 +1063,13 @@ class ExportModelGenerator(val context: JsIrBackendContext, val isEsModules: Boo
                     )
 
                     when (klass.kind) {
-                        ClassKind.ENUM_ENTRY -> ExportedType.ErrorType("Class $name with kind: ${klass.kind}")
+                        ClassKind.ANNOTATION_CLASS,
+                        ClassKind.ENUM_ENTRY,
+                            -> ExportedType.ErrorType("Class $name with kind: ${klass.kind}")
 
                         ClassKind.OBJECT -> ExportedType.TypeOf(classType)
 
                         ClassKind.CLASS,
-                        ClassKind.ANNOTATION_CLASS,
                         ClassKind.ENUM_CLASS,
                         ClassKind.INTERFACE,
                             -> classType
@@ -1246,16 +1234,10 @@ class ExportModelGenerator(val context: JsIrBackendContext, val isEsModules: Boo
                 continue
             }
 
-            val isSealed = processedClass.modality == Modality.SEALED
-
-            if (processedClass.isInterface && (!processedClass.isJsNoRuntime() || isSealed)) {
+            if (processedClass.isInterface && !processedClass.isJsNoRuntime()) {
                 if (allowImplementingInterfaces) {
                     if (!shouldCopySymbolsOfTransitiveParents) continue
-                    result[processedClass] = if (isSealed) {
-                        InterfaceSuperType.NotImplementableInterface(processedClass)
-                    } else {
-                        InterfaceSuperType.ImplementableInterface(processedClass)
-                    }
+                    result[processedClass] = InterfaceSuperType.ImplementableInterface(processedClass)
                 } else {
                     result[processedClass] = InterfaceSuperType.NotImplementableInterface(processedClass)
                     continue
@@ -1309,9 +1291,7 @@ fun DescriptorVisibility.toExportedVisibility() =
 private fun <T : ExportedDeclaration> T.withAttributesFor(declaration: IrDeclaration?): T {
     if (this is ExportedConstructor && visibility == ExportedVisibility.PRIVATE) return this
 
-    declaration?.getDeprecated()
-        ?.takeIf { declaration.getDeprecatedLevel() != DeprecationLevel.HIDDEN }
-        ?.let { attributes.add(ExportedAttribute.DeprecatedAttribute(it)) }
+    declaration?.getDeprecated()?.let { attributes.add(ExportedAttribute.DeprecatedAttribute(it)) }
 
     if (declaration?.isJsExportDefault() == true) {
         attributes.add(ExportedAttribute.DefaultExport)

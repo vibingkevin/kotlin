@@ -4,7 +4,6 @@ KtCallableReferenceExpression(102,107): '::add'
       contextArguments = []
       dispatchReceiver = KaImplicitReceiverValue:
         symbol = KaReceiverParameterSymbol:
-          anchorPsi: KtFunctionLiteral
           annotations: []
           callableId: null
           contextParameters: []
@@ -21,8 +20,6 @@ KtCallableReferenceExpression(102,107): '::add'
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
-          psi: KtFunctionLiteral
-          realPsi: KtFunctionLiteral
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
@@ -33,7 +30,6 @@ KtCallableReferenceExpression(102,107): '::add'
                 type: kotlin/String
             ]
             type: kotlin/collections/MutableList<kotlin/String>
-          typeParameters: []
           visibility: PUBLIC
         type = kotlin.collections.MutableList<kotlin.String>
       extensionReceiver = null

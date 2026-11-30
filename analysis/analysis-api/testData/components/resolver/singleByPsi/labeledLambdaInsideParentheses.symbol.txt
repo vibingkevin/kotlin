@@ -1,5 +1,5 @@
 KtCallExpression(16,32): 'bar(2, l@{ it })'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /bar(a: kotlin.Int, b: (kotlin.Int) -> kotlin.Int): kotlin.Unit
     ]

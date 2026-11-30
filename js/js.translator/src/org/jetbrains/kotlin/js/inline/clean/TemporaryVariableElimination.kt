@@ -1,6 +1,17 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ * Copyright 2010-2017 JetBrains s.r.o.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 package org.jetbrains.kotlin.js.inline.clean
@@ -85,13 +96,14 @@ import org.jetbrains.kotlin.js.translate.utils.splitToRanges
  * }
  *
  */
-internal class TemporaryVariableElimination(private val function: JsFunction) : FunctionPostProcessorStep() {
+internal class TemporaryVariableElimination(private val function: JsFunction) {
     private val root = function.body
     private val definitions = mutableMapOf<JsName, Int>()
     private val usages = mutableMapOf<JsName, Int>()
     private val definedValues = mutableMapOf<JsName, JsExpression>()
     private val temporary = mutableSetOf<JsName>()
     private val capturedInClosure = mutableSetOf<JsName>()
+    private var hasChanges = false
     private val localVariables = function.collectLocalVariables()
 
     // During `perform` phase we collect all variables we should substitute and all statements we should remove later,
@@ -101,10 +113,11 @@ internal class TemporaryVariableElimination(private val function: JsFunction) : 
 
     private val namesWithSideEffects = mutableSetOf<JsName>()
 
-    override fun apply() {
+    fun apply(): Boolean {
         analyze()
         perform()
         cleanUp()
+        return hasChanges
     }
 
     private fun analyze() {
@@ -113,16 +126,15 @@ internal class TemporaryVariableElimination(private val function: JsFunction) : 
             var localVars = mutableSetOf<JsName>()
 
             override fun visitExpressionStatement(x: JsExpressionStatement) {
-                (x.expression as? JsAssignmentOperation.Simple)?.let { expression ->
-                    return processAssignment(expression, x.synthetic) { super.visitExpressionStatement(x) }
+                (x.expression as? JsBinaryOperation)?.let { expression ->
+                    return processBinaryExpression(expression, x.synthetic) { super.visitExpressionStatement(x) }
                 }
                 super.visitExpressionStatement(x)
             }
 
-            override fun visitSimpleAssignment(x: JsAssignmentOperation.Simple) =
-                processAssignment(x, false) { super.visitSimpleAssignment(x) }
+            override fun visitBinaryExpression(x: JsBinaryOperation) = processBinaryExpression(x, false) { super.visitBinaryExpression(x) }
 
-            private fun processAssignment(expression: JsAssignmentOperation.Simple, synthetic: Boolean, orElse: () -> Unit) {
+            private fun processBinaryExpression(expression: JsBinaryOperation, synthetic: Boolean, orElse: () -> Unit) {
                 val assignment = JsAstUtils.decomposeAssignmentToVariable(expression)
                 if (assignment != null) {
                     val [name, value] = assignment
@@ -194,14 +206,6 @@ internal class TemporaryVariableElimination(private val function: JsFunction) : 
             override fun visitDefault(x: JsDefault) = withNewScope { super.visitDefault(x) }
 
             override fun visitCatch(x: JsCatch) = withNewScope { super.visitCatch(x) }
-
-            override fun visitBlock(x: JsBlock) {
-                if (x.isTransparent) {
-                    super.visitBlock(x)
-                } else {
-                    withNewScope { super.visitBlock(x) }
-                }
-            }
 
             override fun visitFunction(x: JsFunction) {
                 for (freeVar in x.collectFreeVariables()) {
@@ -500,27 +504,25 @@ internal class TemporaryVariableElimination(private val function: JsFunction) : 
             }
         }
 
-        override fun visitSimpleAssignment(x: JsAssignmentOperation.Simple) {
-            val left = x.target
-            val right = x.value
-
-            if (left is JsNameRef) {
-                val qualifier = left.qualifier
-                if (qualifier != null) {
-                    accept(qualifier)
-                }
-            } else if (left is JsArrayAccess) {
-                accept(left.arrayExpression)
-                accept(left.indexExpression)
-            }
-            // Don't visit LHS of `a = b`, since it's not a reference, it's a definition.
-
-            accept(right)
-            sideEffectOccurred = true
-        }
-
         override fun visitBinaryExpression(x: JsBinaryOperation) {
-            if (x.operator == JsBinaryOperator.AND || x.operator == JsBinaryOperator.OR) {
+            if (x.operator == JsBinaryOperator.ASG) {
+                val left = x.arg1
+                val right = x.arg2
+
+                if (left is JsNameRef) {
+                    val qualifier = left.qualifier
+                    if (qualifier != null) {
+                        accept(qualifier)
+                    }
+                } else if (left is JsArrayAccess) {
+                    accept(left.arrayExpression)
+                    accept(left.indexExpression)
+                }
+                // Don't visit LHS of `a = b`, since it's not a reference, it's a definition.
+
+                accept(right)
+                sideEffectOccurred = true
+            } else if (x.operator == JsBinaryOperator.AND || x.operator == JsBinaryOperator.OR) {
                 accept(x.arg1)
                 sideEffectOccurred = true
                 accept(x.arg2)
@@ -616,12 +618,12 @@ internal class TemporaryVariableElimination(private val function: JsFunction) : 
 
             override fun visit(x: JsContinue, ctx: JsContext<*>) = false
 
-            override fun endVisit(x: JsAssignmentOperation.Simple, ctx: JsContext<JsNode>) {
+            override fun endVisit(x: JsBinaryOperation, ctx: JsContext<JsNode>) {
                 val assignment = JsAstUtils.decomposeAssignmentToVariable(x)
                 if (assignment != null) {
                     val name = assignment.first
                     if (shouldConsiderUnused(name)) {
-                        ctx.replaceMe(accept(x.value).apply { synthetic = true })
+                        ctx.replaceMe(accept(x.arg2).apply { synthetic = true })
                     }
                 }
                 super.endVisit(x, ctx)
@@ -671,7 +673,7 @@ internal class TemporaryVariableElimination(private val function: JsFunction) : 
                 }
             }
         }
-        is JsLiteral.JsValueLiteral, is JsThisRef -> expr.toString().length < 10
+        is JsLiteral.JsValueLiteral -> expr.toString().length < 10
         is JsInvocation -> expr.sideEffects == SideEffectKind.PURE && isTrivial(expr.qualifier) && expr.arguments.all { isTrivial(it) }
         is JsArrayAccess -> isTrivial(expr.arrayExpression) && isTrivial(expr.indexExpression) && expr.sideEffects == SideEffectKind.PURE
         else -> false

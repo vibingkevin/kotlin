@@ -12,26 +12,23 @@ import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.config.AnalysisFlags
 import org.jetbrains.kotlin.config.LanguageFeature
+import org.jetbrains.kotlin.config.LanguageVersionSettings
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.annotations.AnnotationUseSiteTarget
 import org.jetbrains.kotlin.descriptors.annotations.AnnotationUseSiteTarget.*
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.utils.*
-import org.jetbrains.kotlin.fir.diagnostics.ConeCannotResolveEqualityBoundType
 import org.jetbrains.kotlin.fir.expressions.*
-import org.jetbrains.kotlin.fir.expressions.FirAnnotationCall
 import org.jetbrains.kotlin.fir.expressions.builder.buildAnnotationCallCopy
 import org.jetbrains.kotlin.fir.expressions.builder.buildAnnotationCopy
 import org.jetbrains.kotlin.fir.expressions.builder.buildExpressionStub
 import org.jetbrains.kotlin.fir.extensions.replSnippetResolveExtension
 import org.jetbrains.kotlin.fir.resolve.ScopeSession
 import org.jetbrains.kotlin.fir.resolve.TypeResolutionConfiguration
-import org.jetbrains.kotlin.fir.resolve.typeResolver
 import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeAmbiguouslyResolvedAnnotationFromPlugin
 import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeCyclicTypeBound
 import org.jetbrains.kotlin.fir.resolve.lookupSuperTypes
-import org.jetbrains.kotlin.fir.resolve.typeParameterSymbol
 import org.jetbrains.kotlin.fir.scopes.FirScope
 import org.jetbrains.kotlin.fir.scopes.createImportingScopes
 import org.jetbrains.kotlin.fir.scopes.getNestedClassifierScope
@@ -288,7 +285,7 @@ open class FirTypeResolveTransformer(
 
     private fun setAccessorTypesByPropertyType(property: FirProperty) {
         property.getter?.replaceReturnTypeRef(property.returnTypeRef)
-        property.setter?.valueParameters?.forEach { it.replaceReturnTypeRef(property.returnTypeRef) }
+        property.setter?.valueParameters?.map { it.replaceReturnTypeRef(property.returnTypeRef) }
     }
 
     override fun transformField(field: FirField, data: Any?): FirField = whileAnalysing(session, field) {
@@ -379,25 +376,12 @@ open class FirTypeResolveTransformer(
         )
     }
 
-    private fun FirValueParameter.setEqualityBoundType() {
-        val equalityBoundAnnotation = annotations.getAnnotationByClassId(StandardClassIds.Annotations.EqualityBound, session) ?: return
-        val boundArgument = equalityBoundAnnotation.findArgumentByName(StandardClassIds.Annotations.ParameterNames.equalityBound)
-        val resolvedType = (boundArgument as? FirGetClassCall)?.argument?.let { getClassLhs ->
-            val configuration = TypeResolutionConfiguration(scopes.asReversed(), classDeclarationsStack, currentFile)
-            session.typeResolver.resolveEqualityBoundTypeOrNull(getClassLhs, configuration)
-        }
-        equalityBoundType = resolvedType ?: ConeErrorType(ConeCannotResolveEqualityBoundType)
-    }
-
     override fun transformValueParameter(
         valueParameter: FirValueParameter,
         data: Any?,
     ): FirStatement = whileAnalysing(session, valueParameter) {
         withDeclaration(valueParameter) {
             valueParameter.transformReturnTypeRef(this, data)
-            if (LanguageFeature.StrictEquals.isEnabled()) {
-                valueParameter.setEqualityBoundType()
-            }
             valueParameter.transformAnnotations(this, data)
             valueParameter.transformVarargTypeToArrayType(session)
             valueParameter
@@ -614,17 +598,19 @@ open class FirTypeResolveTransformer(
      */
     private fun FirVariable.moveOrDeleteIrrelevantAnnotations() {
         if (annotations.isEmpty()) return
+        val languageVersionSettings = session.languageVersionSettings
         replaceAnnotations(annotations.filter { annotation ->
             when (annotation.useSiteTarget) {
-                null -> annotation.multiplexWithoutUseSiteTarget(this)
-                ALL -> annotation.multiplexWithAllUseSiteTarget(this)
+                null -> annotation.multiplexWithoutUseSiteTarget(this, languageVersionSettings)
+                ALL -> annotation.multiplexWithAllUseSiteTarget(this, languageVersionSettings)
                 else -> true
             }
         })
     }
 
     private fun FirAnnotation.multiplexWithoutUseSiteTarget(
-        annotated: FirDeclaration
+        annotated: FirDeclaration,
+        languageVersionSettings: LanguageVersionSettings
     ): Boolean {
         val allowedTargets = useSiteTargetsFromMetaAnnotation(session)
         return when (annotated) {
@@ -634,24 +620,15 @@ open class FirTypeResolveTransformer(
             }
             is FirProperty if annotated.fromPrimaryConstructor == true && CONSTRUCTOR_PARAMETER in allowedTargets -> {
                 when {
-                    LanguageFeature.PropertyParamAnnotationDefaultTargetMode.isDisabled() -> {
+                    !languageVersionSettings.supportsFeature(LanguageFeature.PropertyParamAnnotationDefaultTargetMode) -> {
                         false
                     }
                     // In the property-param mode,
                     // we should apply annotation also to the property (or to the field) if it's allowed
-                    PROPERTY in allowedTargets -> {
-                        // Because
-                        // useSiteTarget == null && annotated is FirProperty && annotated.fromPrimaryConstructor == true && CONSTRUCTOR_PARAMETER in allowedTargets
-                        // we know that the annotation is also on the constructor parameter, so this annotation gets a fake source kind
-                        setFakeSourceKind()
-                        true
-                    }
+                    PROPERTY in allowedTargets -> true
                     annotated.backingField != null && propertyAnnotationShouldBeMovedToField(allowedTargets) -> {
                         if (classDeclarationsStack.lastOrNull()?.classKind != ClassKind.ANNOTATION_CLASS) {
                             val backingField = annotated.backingField!!
-                            // Same as above,
-                            // we know that the annotation is also on the constructor parameter, so this one gets a fake source kind
-                            setFakeSourceKind()
                             backingField.replaceAnnotations(backingField.annotations + this)
                         }
                         false
@@ -675,9 +652,10 @@ open class FirTypeResolveTransformer(
     }
 
     private fun FirAnnotation.multiplexWithAllUseSiteTarget(
-        annotated: FirDeclaration
+        annotated: FirDeclaration,
+        languageVersionSettings: LanguageVersionSettings
     ): Boolean {
-        if (LanguageFeature.AnnotationAllUseSiteTarget.isDisabled()) {
+        if (!languageVersionSettings.supportsFeature(LanguageFeature.AnnotationAllUseSiteTarget)) {
             return true
         }
         val allowedTargets = useSiteTargetsFromMetaAnnotation(session)
@@ -699,12 +677,6 @@ open class FirTypeResolveTransformer(
                         }
                     }
                     replaceAnnotations(annotations + copy)
-
-                    if (addedSomewhere || PROPERTY in allowedTargets) {
-                        // This is definitely not the only instance of the annotation, so we apply the fake source kind
-                        copy.setFakeSourceKind()
-                    }
-
                     addedSomewhere = true
                 }
 
@@ -720,10 +692,6 @@ open class FirTypeResolveTransformer(
                 if (CONSTRUCTOR_PARAMETER in allowedTargets && annotated.fromPrimaryConstructor == true) {
                     // It's already on a constructor parameter, but we set the flag to prevent reporting an error
                     addedSomewhere = true
-                    // Because
-                    // useSiteTarget == ALL && annotated is FirProperty && annotated.fromPrimaryConstructor == true && CONSTRUCTOR_PARAMETER in allowedTargets
-                    // we know that the annotation is also on the constructor parameter, so this annotation gets a fake source kind
-                    setFakeSourceKind()
                 }
                 // If annotation isn't applicable anywhere or the property is delegated, we keep it at property to report an error later
                 PROPERTY in allowedTargets || !addedSomewhere || annotated.delegate != null
@@ -732,11 +700,6 @@ open class FirTypeResolveTransformer(
                 true
             }
         }
-    }
-
-    @OptIn(FirImplementationDetail::class)
-    private fun FirAnnotation.setFakeSourceKind() {
-        replaceSource(source?.fakeElement(KtFakeSourceElementKind.AnnotationCopyFromConstructorParameter))
     }
 
     /**

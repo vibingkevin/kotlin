@@ -13,16 +13,23 @@ import androidx.compose.compiler.mapping.render
 import androidx.compose.compiler.plugins.kotlin.facade.SourceFile
 import androidx.compose.compiler.plugins.kotlin.lower.dumpSrc
 import org.intellij.lang.annotations.Language
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.extension.RegisterExtension
-import org.junit.jupiter.params.ParameterizedClass
-import org.junit.jupiter.params.provider.ValueSource
+import org.junit.Rule
+import org.junit.runner.RunWith
+import org.junit.runners.Parameterized
+import kotlin.test.Test
 
-@ParameterizedClass(name = "mapping={0}")
-@ValueSource(booleans = [true, false])
+@RunWith(Parameterized::class)
 class GroupAnalysisCompilerTest(
-    private val validateMapping: Boolean,
+    private val validateMapping: Boolean
 ) : AbstractCompilerTest() {
+    companion object {
+        @JvmStatic
+        @Parameterized.Parameters(name = "mapping={0}")
+        fun data() = arrayOf<Any>(
+            arrayOf(true),
+            arrayOf(false),
+        )
+    }
 
     @Test
     fun topLevelFunction() {
@@ -383,41 +390,6 @@ class GroupAnalysisCompilerTest(
         """
     )
 
-    /**
-     * This is a regression test against a bug that made stack trace mapping collection fail
-     * whenever a captured boolean variable was passed through a suspend inline function.
-     * For more details, see https://issuetracker.google.com/issues/555304803.
-     */
-    @Test
-    fun booleanCapturePassedThroughSuspendInlineFunction() = groups(
-        """
-            @Composable
-            fun Test(bool1: Boolean, bool2: Boolean, string: String) {
-                LaunchedEffect(Unit) {
-                    disposingComposition {
-                         suspendContent {
-                            println(bool1)
-                            println(bool2)
-                            println(string)
-                        }
-                    }
-                }
-            }
-        """,
-        """
-            suspend inline fun disposingComposition(f: suspend () -> Unit) {
-                f()
-            }
-
-            suspend inline fun suspendContent(noinline content: @Composable () -> Unit) {
-                waitForInit()
-            }
-
-            suspend fun waitForInit() {
-            }
-        """
-    )
-
     @Test
     fun inlineWithConditional() = groups(
         """
@@ -442,7 +414,8 @@ class GroupAnalysisCompilerTest(
         allowDuplicatedKeys = true
     )
 
-    @RegisterExtension
+    @JvmField
+    @Rule
     val goldenTransformRule = GoldenTransformRule()
 
     private fun groups(

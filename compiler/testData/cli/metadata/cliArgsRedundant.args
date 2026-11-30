@@ -9,5 +9,5 @@ $STDLIB_COMMON_PATH$
 -Xwhen-guards
 -Xannotation-default-target=first-only-warn
 -Xrender-internal-diagnostic-names
--progressive=false
+-Xuse-fir-ic=false
 -Xexplicit-api=disable

@@ -41,8 +41,7 @@ class IntList : SkipWhenBaseOnly() {
         bh.consume(data.toList())
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun copyManual(bh: Blackhole) {
         skipWhenBaseOnly()
         val list = ArrayList<Int>(data.size)

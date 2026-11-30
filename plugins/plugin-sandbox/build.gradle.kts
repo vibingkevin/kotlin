@@ -5,16 +5,18 @@ import org.jetbrains.kotlin.konan.target.HostManager
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("d8-configuration")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 // WARNING: Native target is host-dependent. Re-running the same build on another host OS may give a different result.
 val nativeTargetName = HostManager.host.name
-val sandboxAnnotationsNativeRuntimeForTests = configurations.create("sandboxAnnotationsNativeRuntimeForTests") {
+val sandboxAnnotationsNativeRuntimeForTests by configurations.creating {
     attributes {
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.native)
         // WARNING: Native target is host-dependent. Re-running the same build on another host OS may give a different result.
@@ -24,7 +26,7 @@ val sandboxAnnotationsNativeRuntimeForTests = configurations.create("sandboxAnno
     }
 }
 
-val sandboxPluginForTests = configurations.create("sandboxPluginForTests")
+val sandboxPluginForTests by configurations.creating
 
 dependencies {
     implementation(project(":compiler:frontend.common.jvm"))
@@ -74,7 +76,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask() {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         useJsIrBoxTests(buildDir = layout.buildDirectory)
         useJUnitPlatform {
             excludeTags("sandbox-native")
@@ -89,9 +91,7 @@ projectTests {
         compilerPluginDependencies = listOf(sandboxPluginForTests)
     )
 
-    testGenerator("org.jetbrains.kotlin.plugin.sandbox.TestGeneratorKt", generateTestsInBuildDirectory = true) {
-        args("tolerateEmptyModels")
-    }
+    testGenerator("org.jetbrains.kotlin.plugin.sandbox.TestGeneratorKt", generateTestsInBuildDirectory = true)
 
     withJvmStdlibAndReflect()
     withScriptRuntime()

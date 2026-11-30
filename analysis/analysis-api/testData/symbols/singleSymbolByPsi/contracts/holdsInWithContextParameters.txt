@@ -1,10 +1,8 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /conditionInContext
   contextParameters: [
     KaContextParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
@@ -20,14 +18,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: a
       origin: SOURCE
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Boolean
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(holdsInWithContextParameters.kt)
       getContainingJvmClassName: HoldsInWithContextParametersKt
@@ -51,7 +46,6 @@ KaNamedFunctionSymbol:
             KaContractExplicitParameterValue:
               symbol:
                 KaContextParameterSymbol:
-                  anchorPsi: KtParameter
                   annotations: []
                   callableId: null
                   contextParameters: []
@@ -67,14 +61,11 @@ KaNamedFunctionSymbol:
                   modality: FINAL
                   name: a
                   origin: SOURCE
-                  psi: KtParameter
-                  realPsi: KtParameter
                   receiverParameter: null
                   returnType: KaUsualClassType:
                     annotations: []
                     typeArguments: []
                     type: kotlin/Boolean
-                  typeParameters: []
                   visibility: PUBLIC
                   getContainingFileSymbol: KaFileSymbol(holdsInWithContextParameters.kt)
                   getContainingJvmClassName: HoldsInWithContextParametersKt
@@ -85,11 +76,11 @@ KaNamedFunctionSymbol:
         KaContractExplicitParameterValue:
           symbol:
             KaValueParameterSymbol:
-              anchorPsi: KtParameter
               annotations: []
               callableId: null
               contextParameters: []
               contextReceivers: []
+              generatedPrimaryConstructorProperty: null
               hasDeclaredDefaultValue: false
               hasDefaultValue: false
               isActual: false
@@ -107,9 +98,6 @@ KaNamedFunctionSymbol:
               modality: FINAL
               name: block
               origin: SOURCE
-              primaryConstructorProperty: null
-              psi: KtParameter
-              realPsi: KtParameter
               receiverParameter: null
               returnType: KaFunctionType:
                 annotations: []
@@ -120,7 +108,6 @@ KaNamedFunctionSymbol:
                     type: kotlin/Int
                 ]
                 type: () -> kotlin/Int
-              typeParameters: []
               visibility: PUBLIC
               getContainingFileSymbol: KaFileSymbol(holdsInWithContextParameters.kt)
               getContainingJvmClassName: HoldsInWithContextParametersKt
@@ -146,8 +133,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: conditionInContext
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -156,11 +141,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -178,9 +163,6 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: block
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaFunctionType:
         annotations: []
@@ -191,7 +173,6 @@ KaNamedFunctionSymbol:
             type: kotlin/Int
         ]
         type: () -> kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(holdsInWithContextParameters.kt)
       getContainingJvmClassName: HoldsInWithContextParametersKt
@@ -206,5 +187,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: conditionInContext
   importableFqName: conditionInContext

@@ -7,7 +7,7 @@ A library for analyzing Kotlin code at the semantic level, providing structured 
 ## Architecture
 
 - **Platform** — Provides declarations, project structure, and modification events (IntelliJ, Standalone)
-- **Engine** — Performs code analysis using platform-provided information (based on K2 compiler)
+- **Engine** — Performs code analysis using platform-provided information (K1, K2)
 - **User** — Code that calls `analyze()` to work with symbols and types
 
 → READ [`analysis-api-platform-interface/README.md`](analysis-api-platform-interface/README.md) for detailed architecture overview
@@ -38,7 +38,7 @@ WHEN working with PSI elements:
 
 ## Working with Test Data
 
-When modifying test data files or running generated tests (`*Generated`) that compare output against `.txt` files, use `updateTestData` (to rewrite files) or `checkTestData` (to verify only) instead of standard test commands. Both take their options as `-P` properties, so changing filters between runs stays fast.
+When modifying test data files or running generated tests (`*Generated`) that compare output against `.txt` files, use `updateTestData` instead of standard test commands. **Never use `manageTestDataGlobally --mode=update`** — it re-runs Gradle configuration (1–2 min) every time a CLI flag value changes, which makes iteration painful. `updateTestData` accepts the same options as `-P` properties and keeps the configuration cache stable across runs (sub-second reconfiguration), so it is strictly better for any update workflow.
 
 ### `updateTestData` — the only recommended way to update test data
 
@@ -61,15 +61,15 @@ When modifying test data files or running generated tests (`*Generated`) that co
 
 `updateTestData` is fixed to update mode. There is no `updateTestDataGlobally` — Gradle's task-name matching runs the task in every applicable subproject when invoked from the repo root.
 
-### `checkTestData` — verification only
+### `manageTestDataGlobally --mode=check` — verification only
 
-If you specifically need to verify that existing test data is consistent without modifying anything (e.g., sanity-checking generated files after an `updateTestData` run), use `checkTestData`. It is the exact `-P`-driven counterpart of `updateTestData` but fixed to check mode: it fails on any mismatch and writes nothing.
+If you specifically need to verify that existing test data is consistent without modifying anything (e.g., sanity-checking generated files after an `updateTestData` run), use check mode:
 
 ```bash
-./gradlew checkTestData -Porg.jetbrains.kotlin.testDataManager.options.testDataPath=analysis/analysis-api/testData/components/resolver/singleByPsi/
+./gradlew manageTestDataGlobally --mode=check --test-data-path=analysis/analysis-api/testData/components/resolver/singleByPsi/
 ```
 
-Use this only for verification. For any workflow that writes test data, use `updateTestData`.
+Use this only for verification. For any workflow that writes test data, always prefer `updateTestData`.
 
 **Why use these tasks instead of plain `:test`?**
 - Run only relevant tests (filtered by path or class pattern)
@@ -85,11 +85,9 @@ For full options, see [test-data-manager-convention](../repo/gradle-build-conven
 - [`analysis-api-platform-interface/`](analysis-api-platform-interface) - Platform abstraction (declaration providers, project structure, lifetime)
 - [`analysis-api-standalone/`](analysis-api-standalone) - CLI-based implementation of the Analysis API
 - [`analysis-api-fir/`](analysis-api-fir) - K2 implementation based on FIR
-- [`analysis-api-fir-diagnostics/`](analysis-api-fir-diagnostics) - `KaFirDiagnostic` interfaces generated from the compiler's diagnostics
 - [`analysis-api-impl-base/`](analysis-api-impl-base) - Shared implementation utilities
 - [`low-level-api-fir/`](low-level-api-fir) - K2-specific infrastructure for lazy/incremental analysis
 - [`symbol-light-classes/`](symbol-light-classes) - Java PSI view of Kotlin declarations for interop
-- [`decompiled/decompiler`](decompiled/decompiler) - Decompilers, cls stub builders, and decompiled PSI
 - [`decompiled/light-classes-for-decompiled`](decompiled/light-classes-for-decompiled) - Light classes for decompiled/library code
 - [`test-data-manager/`](test-data-manager) - Infrastructure for managing test data files with variant chains
 

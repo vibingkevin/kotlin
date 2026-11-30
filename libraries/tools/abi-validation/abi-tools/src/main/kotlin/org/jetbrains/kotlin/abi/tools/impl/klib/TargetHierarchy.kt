@@ -50,6 +50,11 @@ internal object TargetHierarchy {
                 Node("androidNativeX64")
             ),
             Node(
+                "ohos",
+                Node("ohosArm64"),
+                Node("ohosX64")
+            ),
+            Node(
                 "apple",
                 Node(
                     "macos",
@@ -71,6 +76,7 @@ internal object TargetHierarchy {
                 ),
                 Node(
                     "watchos",
+                    Node("watchosArm32"),
                     Node("watchosArm64"),
                     Node("watchosX64"),
                     Node("watchosSimulatorArm64"),

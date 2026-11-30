@@ -67,10 +67,7 @@ class NativeDownloadAndPlatformLibsIT : KGPBaseTest() {
 
     // KT-71497: Generation of native distribution is not Configuration Cache friendly
     private fun BuildOptions.disableConfigurationCacheForNativeDistGeneration() =
-        copy(
-            configurationCache = ConfigurationCacheValue.DISABLED,
-            isolatedProjects = BuildOptions.IsolatedProjectsMode.DISABLED,
-        )
+        copy(configurationCache = ConfigurationCacheValue.DISABLED)
 
     @AfterEach
     fun afterEach() {

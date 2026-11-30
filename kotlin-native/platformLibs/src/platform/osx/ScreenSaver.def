@@ -2,7 +2,6 @@ depends = AppKit ApplicationServices CFCGTypes CFNetwork CloudKit CoreData CoreF
 language = Objective-C
 package = platform.ScreenSaver
 modules = ScreenSaver
-apiNotesSwiftName = true
 
 compilerOpts = -framework ScreenSaver
 linkerOpts = -framework ScreenSaver

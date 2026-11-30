@@ -16,14 +16,15 @@
 
 package androidx.compose.compiler.plugins.kotlin
 
-import org.jetbrains.kotlin.testFederation.MustRunAlways
-import org.junit.jupiter.api.Test
+import org.jetbrains.kotlin.testFederation.SmokeTest
+import org.junit.Test
+import org.junit.experimental.categories.Category
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /* ktlint-disable max-line-length */
-@MustRunAlways
+@Category(SmokeTest::class)
 class ComposeBytecodeCodegenTest : AbstractCodegenTest() {
 
     @Test
@@ -761,7 +762,7 @@ class ComposeBytecodeCodegenTest : AbstractCodegenTest() {
             """,
             validate = { bytecode ->
                 val invokeMethod = run {
-                    val staticLambdaFunctionRegex = Regex("private final static _get_lambda.*lambda%0[\\S\\s]*?\\v\\v", RegexOption.MULTILINE)
+                    val staticLambdaFunctionRegex = Regex("private final static lambda.*lambda%0[\\S\\s]*?\\v\\v", RegexOption.MULTILINE)
                     val matches = staticLambdaFunctionRegex.findAll(bytecode)
                     matches.single().value
                 }
@@ -876,7 +877,7 @@ class ComposeBytecodeCodegenTest : AbstractCodegenTest() {
             className = "TestClass",
         )
 
-        assertEquals(oldBytecode.sanitizeOffsets(), newBytecode.sanitizeOffsets())
+        assertEquals(newBytecode.sanitizeOffsets(), oldBytecode.sanitizeOffsets())
     }
 
     @Test

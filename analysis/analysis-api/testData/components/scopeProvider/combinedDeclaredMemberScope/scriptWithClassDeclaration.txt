@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /foo
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: foo
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -33,11 +30,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -55,9 +52,6 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: action
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaFunctionType:
         annotations: []
@@ -68,7 +62,6 @@ KaNamedFunctionSymbol:
             type: kotlin/Int
         ]
         type: () -> kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(scriptWithClassDeclaration.kts)
       getContainingJvmClassName: null
@@ -83,18 +76,15 @@ KaNamedFunctionSymbol:
   getContainingModule: KaScriptModule "Script scriptWithClassDeclaration.kts"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: foo
 
 KaKotlinPropertySymbol:
-  anchorPsi: KtScriptInitializer
   annotations: []
   backingFieldSymbol: null
   callableId: /$$result
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtScriptInitializer
     annotations: []
     callableId: null
     contextParameters: []
@@ -111,21 +101,17 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: PLUGIN
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(scriptWithClassDeclaration.kts)
     getContainingJvmClassName: null
     getContainingModule: KaScriptModule "Script scriptWithClassDeclaration.kts"
     deprecation: null
-    javaMethodName: get$$result
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -138,6 +124,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -146,9 +133,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: $$result
   origin: PLUGIN
-  primaryConstructorParameter: null
-  psi: KtScriptInitializer
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -161,11 +145,12 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: null
   getContainingModule: KaScriptModule "Script scriptWithClassDeclaration.kts"
   deprecation: null
+  javaGetterName: get$$result
+  javaSetterName: null
   isInline: false
   importableFqName: $$result
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: Person
   classKind: CLASS
@@ -182,8 +167,6 @@ KaNamedClassSymbol:
   modality: ABSTRACT
   name: Person
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []

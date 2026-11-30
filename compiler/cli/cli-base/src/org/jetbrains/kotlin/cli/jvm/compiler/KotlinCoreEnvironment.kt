@@ -263,7 +263,7 @@ class KotlinCoreEnvironment private constructor(
         val [roots, singleJavaFileRoots] =
             initialRoots.partition { (file) -> file.isDirectory || file.extension != JavaFileType.DEFAULT_EXTENSION }
 
-        // REPL updates classpath dynamically
+        // REPL and kapt2 update classpath dynamically
         rootsIndex = JvmDependenciesDynamicCompoundIndex(shouldOnlyFindFirstClass = true).apply {
             addIndex(JvmDependenciesIndexImpl(roots))
             updateClasspathFromRootsIndex(this)
@@ -276,7 +276,6 @@ class KotlinCoreEnvironment private constructor(
             packagePartProviders,
             SingleJavaFileRootsIndex(singleJavaFileRoots),
             configuration.getBoolean(JVMConfigurationKeys.USE_PSI_CLASS_FILES_READING),
-            javaModuleFinder,
             perfManager,
         )
 
@@ -731,7 +730,7 @@ class KotlinCoreEnvironment private constructor(
                 application.registerService(KotlinBinaryClassCache::class.java, KotlinBinaryClassCache())
                 application.registerService(JavaClassSupers::class.java, JavaClassSupersImpl::class.java)
                 application.registerService(TransactionGuard::class.java, TransactionGuardImpl::class.java)
-                application.registerService(VirtualFileSetFactory::class.java, KotlinCoreVirtualFileSetFactory)
+                application.registerService(VirtualFileSetFactory::class.java, getCompactVirtualFileSetFactory())
                 application.registerService(InternalPersistentJavaLanguageLevelReaderService::class.java, InternalPersistentJavaLanguageLevelReaderService.DefaultImpl())
             }
         }

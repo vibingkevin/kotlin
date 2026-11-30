@@ -1,7 +1,7 @@
 KtPropertyDelegate(74,109): 'by GenericDelegate<String>("hello")'
   KaDelegatedPropertyCallResolutionAttempt:
     provideDelegateCallAttempt = null
-    valueGetterCallAttempt = KaSimpleCallResolutionSuccess:
+    valueGetterCallAttempt = KaCallResolutionSuccess:
       call = KaSimpleFunctionCall:
         contextArgumentMapping = {}
         contextArguments = []
@@ -34,6 +34,6 @@ KtPropertyDelegate(74,109): 'by GenericDelegate<String>("hello")'
           callableId = myPack/GenericDelegate.getValue
         typeArgumentsMapping = {}
         valueArgumentMapping = {}
-    valueSetterCallAttempt = KaSimpleCallResolutionError:
+    valueSetterCallAttempt = KaCallResolutionError:
       candidateCalls = []
       diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'setValue' on receiver of type 'GenericDelegate<String>'.>

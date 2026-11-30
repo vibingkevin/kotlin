@@ -1,6 +1,5 @@
 Resolved constructor:
   KaConstructorSymbol:
-    anchorPsi: KtTypeAlias
     annotations: []
     callableId: null
     containingClassId: test/MyTypeAliasSecond
@@ -16,8 +15,6 @@ Resolved constructor:
     location: CLASS
     modality: FINAL
     origin: TYPEALIASED_CONSTRUCTOR
-    psi: KtTypeAlias
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -39,7 +36,6 @@ Resolved constructor:
       type: {test/MyTypeAliasSecond<T2>=} test/MyClass<test/Cell<test/Cell<T2>>>
     typeParameters: [
       KaTypeParameterSymbol:
-        anchorPsi: KtTypeParameter
         annotations: []
         isActual: false
         isExpect: false
@@ -49,8 +45,6 @@ Resolved constructor:
         modality: FINAL
         name: T2
         origin: SOURCE
-        psi: KtTypeParameter
-        realPsi: KtTypeParameter
         upperBounds: []
         variance: INVARIANT
         visibility: LOCAL
@@ -61,11 +55,11 @@ Resolved constructor:
     ]
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: KtClass
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -83,9 +77,6 @@ Resolved constructor:
         modality: FINAL
         name: t
         origin: TYPEALIASED_CONSTRUCTOR
-        primaryConstructorProperty: null
-        psi: KtClass
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -100,7 +91,6 @@ Resolved constructor:
               type: test/Cell<T2>
           ]
           type: test/Cell<test/Cell<T2>>
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: KaFileSymbol(withTypeParametersChanged_chained.kt)
         getContainingJvmClassName: null
@@ -113,12 +103,10 @@ Resolved constructor:
     getContainingJvmClassName: null
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: null
     importableFqName: test.MyTypeAliasSecond
 
 Original constructor if type aliased:
   KaConstructorSymbol:
-    anchorPsi: KtPrimaryConstructor
     annotations: []
     callableId: null
     containingClassId: test/MyClass
@@ -134,8 +122,6 @@ Original constructor if type aliased:
     location: CLASS
     modality: FINAL
     origin: SOURCE
-    psi: KtPrimaryConstructor
-    realPsi: KtPrimaryConstructor
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -147,7 +133,6 @@ Original constructor if type aliased:
       type: test/MyClass<T>
     typeParameters: [
       KaTypeParameterSymbol:
-        anchorPsi: KtTypeParameter
         annotations: []
         isActual: false
         isExpect: false
@@ -157,8 +142,6 @@ Original constructor if type aliased:
         modality: FINAL
         name: T
         origin: SOURCE
-        psi: KtTypeParameter
-        realPsi: KtTypeParameter
         upperBounds: []
         variance: INVARIANT
         visibility: LOCAL
@@ -169,11 +152,11 @@ Original constructor if type aliased:
     ]
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: KtParameter
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -191,14 +174,10 @@ Original constructor if type aliased:
         modality: FINAL
         name: t
         origin: SOURCE
-        primaryConstructorProperty: null
-        psi: KtParameter
-        realPsi: KtParameter
         receiverParameter: null
         returnType: KaTypeParameterType:
           annotations: []
           type: T
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: KaFileSymbol(withTypeParametersChanged_chained.kt)
         getContainingJvmClassName: test.MyClass
@@ -211,5 +190,4 @@ Original constructor if type aliased:
     getContainingJvmClassName: test.MyClass
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: null
     importableFqName: test.MyClass

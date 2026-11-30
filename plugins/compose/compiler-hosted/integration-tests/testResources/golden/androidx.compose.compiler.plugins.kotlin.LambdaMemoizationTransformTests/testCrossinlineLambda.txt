@@ -40,7 +40,6 @@ fun Test(%composer: Composer?, %changed: Int) {
           %composer.skipToGroupEnd()
         }
       }
-       as Function2<Composer, Int, Unit>
     }
     val tmp0_safe_receiver = lambda
     when {

@@ -1,8 +1,6 @@
 // TARGET_BACKEND: NATIVE
 // FILECHECK_STAGE: CStubs
 // FREE_COMPILER_ARGS: -Xbinary=genericSafeCasts=true
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_ONLY_DIST
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_EVERYWHERE
 
 open class RTObject
 class Glue : RTObject()
@@ -66,7 +64,8 @@ fun reproduce4(obj: Any, t: Any?): Boolean {
 // CHECK-LABEL: epilogue:
 }
 
-// CHECK-LABEL: define ptr @"kfun:#box(){}kotlin.String"
+// CHECK-STACKMAP-LABEL: define ptr addrspace(1) @"kfun:#box(){}kotlin.String"
+// CHECK-NOSTACKMAP-LABEL: define ptr @"kfun:#box(){}kotlin.String"
 fun box(): String {
     if (reproduce(StringValue(), Any())) return "FAIL KT-87261 (type check): o is Other folded to true"
     if (reproduce2(null, Any())) return "FAIL KT-87261 (nullable type operand): o is Other folded to true"

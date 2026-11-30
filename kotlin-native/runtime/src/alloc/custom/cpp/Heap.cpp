@@ -14,10 +14,10 @@
 
 #include "AtomicStack.hpp"
 #include "CustomLogging.hpp"
-#include "mm/ExtraObjectData.hpp"
+#include "ExtraObjectData.hpp"
 #include "GCApi.hpp"
 #include "Memory.h"
-#include "mm/ThreadRegistry.hpp"
+#include "ThreadRegistry.hpp"
 
 namespace kotlin::alloc {
 

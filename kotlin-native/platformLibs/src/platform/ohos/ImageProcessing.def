@@ -1,0 +1,7 @@
+package = platform.ImageKit.ImageProcessing
+headers = multimedia/video_processing_engine/image_processing.h multimedia/video_processing_engine/image_processing_types.h
+headerFilter = multimedia/video_processing_engine/**
+linkerOpts = -limage_processing
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: PsiMethodImpl
   annotations: []
   callableId: /JavaClass.add
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: add
   origin: JAVA_SOURCE
-  psi: PsiMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -33,11 +30,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: PsiParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -55,14 +52,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: s
       origin: JAVA_SOURCE
-      primaryConstructorProperty: null
-      psi: PsiParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: JavaClass
@@ -81,11 +74,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: add
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: PsiMethodImpl
   annotations: []
   callableId: /JavaClass.removeAt
   contextParameters: []
@@ -109,8 +100,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: removeAt
   origin: JAVA_SOURCE
-  psi: PsiMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -118,11 +107,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: PsiParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -140,15 +129,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: index
       origin: JAVA_SOURCE
-      primaryConstructorProperty: null
-      psi: PsiParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: JavaClass
@@ -167,11 +152,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: ExplicitlyIgnorable
-  javaMethodName: removeAt
   importableFqName: null
 
 KaConstructorSymbol:
-  anchorPsi: PsiMethodImpl
   annotations: []
   callableId: null
   containingClassId: JavaClass
@@ -187,8 +170,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_SOURCE
-  psi: PsiMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -201,5 +182,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: JavaClass
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: JavaClass

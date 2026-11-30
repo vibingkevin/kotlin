@@ -1,6 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: -CollectionLiterals
-// LANGUAGE_FEATURE_TOGGLED: CollectionLiteralsBasedAnnotationResolution
+// LATEST_LV_DIFFERENCE
 
 import kotlin.reflect.KClass
 
@@ -22,10 +21,10 @@ fun test3() {}
 @Foo([<!CLASS_LITERAL_LHS_NOT_A_CLASS!>Gen<Int>::class<!>])
 fun test4() {}
 
-@Foo([<!ARGUMENT_TYPE_MISMATCH!>""<!>])
+@Foo(<!ARGUMENT_TYPE_MISMATCH!>[""]<!>)
 fun test5() {}
 
-@Foo([Int::class, <!ARGUMENT_TYPE_MISMATCH!>1<!>])
+@Foo(<!ARGUMENT_TYPE_MISMATCH!>[Int::class, 1]<!>)
 fun test6() {}
 
 @Bar

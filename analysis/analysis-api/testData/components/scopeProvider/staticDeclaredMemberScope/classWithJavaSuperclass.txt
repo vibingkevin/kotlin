@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: test/KotlinClass.C2
   classKind: CLASS
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: C2
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -33,7 +30,6 @@ KaNamedClassSymbol:
   importableFqName: test.KotlinClass.C2
 
 KaNamedClassSymbol:
-  anchorPsi: KtObjectDeclaration
   annotations: []
   classId: test/KotlinClass.O2
   classKind: OBJECT
@@ -50,8 +46,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: O2
   origin: SOURCE
-  psi: KtObjectDeclaration
-  realPsi: KtObjectDeclaration
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -67,7 +61,6 @@ KaNamedClassSymbol:
   importableFqName: test.KotlinClass.O2
 
 KaNamedClassSymbol:
-  anchorPsi: KtObjectDeclaration
   annotations: []
   classId: test/KotlinClass.Companion
   classKind: COMPANION_OBJECT
@@ -84,8 +77,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Companion
   origin: SOURCE
-  psi: KtObjectDeclaration
-  realPsi: KtObjectDeclaration
   superTypes: [
     KaUsualClassType:
       annotations: []

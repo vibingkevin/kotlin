@@ -1,5 +1,5 @@
 KtWhenConditionInRange(169,181): 'in MyClass()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

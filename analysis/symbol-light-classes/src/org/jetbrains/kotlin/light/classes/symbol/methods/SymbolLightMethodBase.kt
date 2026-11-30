@@ -13,22 +13,26 @@ import com.intellij.psi.scope.PsiScopeProcessor
 import com.intellij.psi.util.MethodSignature
 import com.intellij.psi.util.MethodSignatureBackedByPsiMethod
 import org.jetbrains.kotlin.analysis.api.KaSession
-import org.jetbrains.kotlin.analysis.api.javaInterop.isPrimitiveBacked
-import org.jetbrains.kotlin.analysis.api.symbols.*
+import org.jetbrains.kotlin.analysis.api.projectStructure.KaSourceModule
+import org.jetbrains.kotlin.analysis.api.projectStructure.baseContextModuleOrSelf
+import org.jetbrains.kotlin.analysis.api.symbols.KaCallableSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaNamedClassSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaNamedFunctionSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaSymbolOrigin
+import org.jetbrains.kotlin.analysis.api.symbols.KaSymbolVisibility
 import org.jetbrains.kotlin.analysis.api.types.KaClassType
 import org.jetbrains.kotlin.analysis.api.types.KaType
 import org.jetbrains.kotlin.asJava.builder.LightMemberOrigin
 import org.jetbrains.kotlin.asJava.checkIsMangled
 import org.jetbrains.kotlin.asJava.classes.KotlinLightReferenceListBuilder
+import org.jetbrains.kotlin.asJava.classes.KtLightClassForFacade
 import org.jetbrains.kotlin.asJava.classes.cannotModify
 import org.jetbrains.kotlin.asJava.classes.lazyPub
 import org.jetbrains.kotlin.asJava.elements.KtLightMethod
+import org.jetbrains.kotlin.asJava.mangleInternalName
 import org.jetbrains.kotlin.light.classes.symbol.SymbolLightMemberBase
-import org.jetbrains.kotlin.light.classes.symbol.annotations.AnnotationFilter
-import org.jetbrains.kotlin.light.classes.symbol.annotations.ExcludeAnnotationFilter
-import org.jetbrains.kotlin.light.classes.symbol.annotations.getJvmExposeBoxedNameFromAnnotation
+import org.jetbrains.kotlin.light.classes.symbol.annotations.*
 import org.jetbrains.kotlin.light.classes.symbol.classes.SymbolLightClassBase
-import org.jetbrains.kotlin.light.classes.symbol.classes.computeJavaMethodName
 import org.jetbrains.kotlin.light.classes.symbol.classes.typeForValueClass
 
 internal abstract class SymbolLightMethodBase(
@@ -113,12 +117,24 @@ internal abstract class SymbolLightMethodBase(
 
     override fun getDefaultValue(): PsiAnnotationMemberValue? = null
 
-    context(_: KaSession)
-    protected fun computeJvmExposeBoxedMethodName(symbol: KaCallableSymbol, defaultName: String): String {
-        return symbol.getJvmExposeBoxedNameFromAnnotation()
-            ?: computeJavaMethodName(symbol, defaultName, ignoreValueClassMangling = true)
-            ?: defaultName
+    protected fun computeJvmMethodName(
+        symbol: KaCallableSymbol,
+        defaultName: String,
+    ): String {
+        symbol.getJvmNameFromAnnotation()?.let { return it }
+
+        if (containingClass is KtLightClassForFacade) return defaultName
+        val sourceModule = ktModule.baseContextModuleOrSelf as? KaSourceModule ?: return defaultName
+
+        if (symbol.hasPublishedApiAnnotation()) return defaultName
+        if (symbol.visibility != KaSymbolVisibility.INTERNAL) return defaultName
+        return mangleInternalName(defaultName, sourceModule.stableModuleName ?: sourceModule.name)
     }
+
+    protected fun computeJvmExposeBoxedMethodName(
+        symbol: KaCallableSymbol,
+        defaultName: String,
+    ): String = symbol.getJvmExposeBoxedNameFromAnnotation() ?: symbol.getJvmNameFromAnnotation() ?: defaultName
 
     abstract fun isOverride(): Boolean
 
@@ -128,8 +144,7 @@ internal abstract class SymbolLightMethodBase(
         get() = if (isJvmExposedBoxed) ExcludeAnnotationFilter.JvmName else ExcludeAnnotationFilter.JvmExposeBoxed
 
     // Inspired by KotlinTypeMapper#forceBoxedReturnType
-    context(session: KaSession)
-    protected fun shouldEnforceBoxedReturnType(symbol: KaCallableSymbol): Boolean {
+    protected fun KaSession.shouldEnforceBoxedReturnType(symbol: KaCallableSymbol): Boolean {
         val returnType = symbol.returnType
         return when {
             // 'invoke' methods for lambdas, function literals, and callable references

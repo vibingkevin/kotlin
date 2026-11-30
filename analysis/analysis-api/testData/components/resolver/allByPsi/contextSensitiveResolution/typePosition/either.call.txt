@@ -269,7 +269,7 @@ KtNameReferenceExpression(314,318): 'Left'
   null
 
 KtNameReferenceExpression(322,329): 'default'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -301,13 +301,12 @@ KtNameReferenceExpression(337,342): 'Right'
   null
 
 KtNameReferenceExpression(346,351): 'value'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -324,8 +323,6 @@ KtNameReferenceExpression(346,351): 'value'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/getOrElse)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
@@ -338,7 +335,6 @@ KtNameReferenceExpression(346,351): 'value'
                   type: A
               ]
               type: Either<E, A>
-            typeParameters: []
             visibility: PUBLIC
           type = Either<E, A>
         type = Either.Right<A>

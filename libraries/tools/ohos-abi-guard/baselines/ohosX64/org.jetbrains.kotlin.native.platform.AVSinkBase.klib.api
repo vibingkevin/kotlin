@@ -1,0 +1,11 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.AVSinkBase>
+final fun platform.MediaKit.AVSinkBase/OH_AVSamplesBuffer_AppendOneBuffer(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVSamplesBuffer>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVBuffer>?): kotlin/UInt // platform.MediaKit.AVSinkBase/OH_AVSamplesBuffer_AppendOneBuffer|OH_AVSamplesBuffer_AppendOneBuffer(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVSamplesBuffer>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVBuffer>?){}[100]
+final fun platform.MediaKit.AVSinkBase/OH_AVSamplesBuffer_GetRemainedCapacity(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVSamplesBuffer>?): kotlin/Int // platform.MediaKit.AVSinkBase/OH_AVSamplesBuffer_GetRemainedCapacity|OH_AVSamplesBuffer_GetRemainedCapacity(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVSamplesBuffer>?){}[100]
+final fun platform.MediaKit.AVSinkBase/OH_LowPowerAVSink_GetCapability(): kotlinx.cinterop/CPointer<cnames.structs/OH_LowPowerAVSink_Capability>? // platform.MediaKit.AVSinkBase/OH_LowPowerAVSink_GetCapability|OH_LowPowerAVSink_GetCapability(){}[100]

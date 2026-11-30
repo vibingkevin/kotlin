@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     alias(libs.plugins.gradle.node)
@@ -7,7 +8,8 @@ plugins {
     id("d8-configuration")
     id("binaryen-configuration")
     id("nodejs-configuration")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -46,7 +48,6 @@ fun Project.customCompilerTest(
     version: CustomCompilerVersion,
     taskName: String,
     tag: String,
-    enableGroupingTestEngine: Boolean = false,
     body: Test.() -> Unit = {},
 ): TaskProvider<out Task> {
     val customCompiler: Configuration = getOrCreateConfiguration("customCompiler_$version") {
@@ -60,7 +61,7 @@ fun Project.customCompilerTest(
         project.dependencies.add(name, "org.jetbrains.kotlin:kotlin-test-wasm-wasi:${version.rawVersion}")
     }
 
-    return projectTests.jsTestTask(taskName, tag, enableGroupingTestEngine = enableGroupingTestEngine) {
+    return projectTests.jsTestTask(taskName, tag) {
         addClasspathProperty(customCompiler, "kotlin.internal.wasm.test.compat.customCompilerClasspath")
         addClasspathProperty(runtimeDependencies, "kotlin.internal.wasm.test.compat.runtimeDependencies")
         systemProperty("kotlin.internal.wasm.test.compat.customCompilerVersion", version.rawVersion)
@@ -92,10 +93,7 @@ fun Project.customSecondStageTest(rawVersion: String): TaskProvider<out Task> {
     return customCompilerTest(
         version = version,
         taskName = "testCustomSecondStage_$version",
-        tag = "custom-second-stage",
-        // The custom-second-stage tests are migrated to the two-stage grouping test infrastructure
-        // (`AbstractCustomWasmJsCompilerSecondStageTest`), so the grouping test engine must be enabled.
-        enableGroupingTestEngine = true,
+        tag = "custom-second-stage"
     )
 }
 
@@ -119,10 +117,11 @@ customFirstStageTest("2.4.0")
 
 /* Custom-second-stage test task for the two compiler major versions: previous one and the latest one . */
 // TODO: Keep updating the following compiler versions to be the previous one and latest one(as as soon it's released).
+customSecondStageTest("2.3.0")
 customSecondStageTest("2.4.0")
 
 // TODO: Keep updating the following compiler version to be the previous major one.
-customStagesAggregateTest("2.4.0")
+customStagesAggregateTest("2.3.0")
 
 tasks.test {
     // The default test task does not resolve the necessary dependencies and does not set up the environment.

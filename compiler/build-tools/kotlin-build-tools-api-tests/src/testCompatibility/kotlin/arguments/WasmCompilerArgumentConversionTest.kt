@@ -12,7 +12,6 @@ import org.jetbrains.kotlin.buildtools.tests.arguments.model.wasm.NullableWasmCo
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.wasm.WasmArgumentConfiguration
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.wasm.WasmArgumentOperationKind.KLIB
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.wasm.WasmArgumentOperationKind.LINKING
-import org.jetbrains.kotlin.buildtools.tests.arguments.util.assumeArgumentAvailable
 import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest
 import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertLogContainsPatterns
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.LogLevel
@@ -80,7 +79,7 @@ internal class WasmCompilerArgumentConversionTest : BaseCompilationTest() {
         assumeArgumentSupported()
         for (value in argumentRawValues) {
             val arguments = buildArguments {
-                applyCommandLineArguments(expectedArgumentStringsFor(value))
+                applyArgumentStrings(expectedArgumentStringsFor(value))
             }
 
             assertEquals(value, getValueString(getArgument(arguments)))
@@ -92,7 +91,7 @@ internal class WasmCompilerArgumentConversionTest : BaseCompilationTest() {
     fun <T> WasmArgumentConfiguration<T>.testNoRawArgumentStrings() {
         assumeArgumentSupported()
         val arguments = buildArguments {
-            applyCommandLineArguments(listOf())
+            applyArgumentStrings(listOf())
         }
 
         assertEquals(
@@ -111,7 +110,7 @@ internal class WasmCompilerArgumentConversionTest : BaseCompilationTest() {
                 val module = module("js-ic-basic-lib")
                 for (invalidValue in argumentConfig.invalidRawValues) {
                     module.compile(compilationConfigAction = {
-                        it.compilerArguments.applyCommandLineArguments(argumentConfig.expectedArgumentStringsFor(invalidValue))
+                        it.compilerArguments.applyArgumentStrings(argumentConfig.expectedArgumentStringsFor(invalidValue))
                     }) {
                         expectFail()
                         assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
@@ -123,7 +122,7 @@ internal class WasmCompilerArgumentConversionTest : BaseCompilationTest() {
                 module.compile()
                 for (invalidValue in argumentConfig.invalidRawValues) {
                     module.link(compilationConfigAction = {
-                        it.compilerArguments.applyCommandLineArguments(argumentConfig.expectedArgumentStringsFor(invalidValue))
+                        it.compilerArguments.applyArgumentStrings(argumentConfig.expectedArgumentStringsFor(invalidValue))
                     }) {
                         expectFail()
                         assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
@@ -149,6 +148,9 @@ internal class WasmCompilerArgumentConversionTest : BaseCompilationTest() {
 
     private fun WasmArgumentConfiguration<*>.assumeArgumentSupported() {
         assumeTrue(isPlatformSupported(), "Test requires selected platform BTA support")
-        assumeArgumentAvailable()
+        assumeTrue(
+            kotlinToolchain.getCompilerVersion() >= availableSinceVersion.toString(),
+            "Test requires compiler version >= $availableSinceVersion"
+        )
     }
 }

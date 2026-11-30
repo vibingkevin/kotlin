@@ -5,14 +5,16 @@
 
 package org.jetbrains.kotlin.lombok.generators
 
+import com.intellij.psi.PsiField
+import org.jetbrains.kotlin.descriptors.java.JavaVisibilities
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess
 import org.jetbrains.kotlin.fir.declarations.utils.isStatic
 import org.jetbrains.kotlin.fir.java.declarations.FirJavaField
 import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
-import org.jetbrains.kotlin.lombok.config.AccessLevel
 import org.jetbrains.kotlin.lombok.config.ConeLombokAnnotations.AllArgsConstructor
+import org.jetbrains.kotlin.psi
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 
 class AllArgsConstructorGeneratorPart(session: FirSession) : AbstractConstructorGeneratorPart<AllArgsConstructor>(session) {
@@ -20,7 +22,7 @@ class AllArgsConstructorGeneratorPart(session: FirSession) : AbstractConstructor
         return lombokService.getAllArgsConstructor(classSymbol)
             ?: runIf(!containsExplicitConstructor(classSymbol)) {
                 lombokService.getBuilder(classSymbol)
-                    ?.let { builder -> AllArgsConstructor(AccessLevel.PACKAGE, annotation = builder.annotation) }
+                    ?.let { builder -> AllArgsConstructor(JavaVisibilities.PackageVisibility, annotation = builder.annotation) }
                     ?: lombokService.getValue(classSymbol)?.asAllArgsConstructor()
             }
     }
@@ -33,7 +35,10 @@ class AllArgsConstructorGeneratorPart(session: FirSession) : AbstractConstructor
             for (declaration in classSymbol.fir.declarations) {
                 if (declaration !is FirJavaField || declaration.isStatic) continue
 
-                if (declaration.hasInitializer && (!isAllArgsConstructor || !declaration.isVar)) continue
+                // TODO: consider adding `hasInitializer` property directly to java model
+                val hasInitializer = (declaration.source?.psi as? PsiField)?.hasInitializer() ?: false
+
+                if (hasInitializer && (!isAllArgsConstructor || !declaration.isVar)) continue
 
                 add(declaration)
             }

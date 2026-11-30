@@ -1,0 +1,48 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.BaseDdk>
+final class platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var address // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.address|{}address[100]
+        final fun <get-address>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.address.<get-address>|<get-address>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-address>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.address.<set-address>|<set-address>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var ashmemFd // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.ashmemFd|{}ashmemFd[100]
+        final fun <get-ashmemFd>(): kotlin/Int // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.ashmemFd.<get-ashmemFd>|<get-ashmemFd>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-ashmemFd>(kotlin/Int) // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.ashmemFd.<set-ashmemFd>|<set-ashmemFd>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bufferLength // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.bufferLength|{}bufferLength[100]
+        final fun <get-bufferLength>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.bufferLength.<get-bufferLength>|<get-bufferLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-bufferLength>(kotlin/UInt) // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.bufferLength.<set-bufferLength>|<set-bufferLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var offset // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-offset>(kotlin/UInt) // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var size // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-size>(kotlin/UInt) // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var transferredLength // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.transferredLength|{}transferredLength[100]
+        final fun <get-transferredLength>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.transferredLength.<get-transferredLength>|<get-transferredLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-transferredLength>(kotlin/UInt) // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.transferredLength.<set-transferredLength>|<set-transferredLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final const val platform.DriverDevelopmentKit.BaseDdk/DDK_FAILURE // platform.DriverDevelopmentKit.BaseDdk/DDK_FAILURE|{}DDK_FAILURE[100]
+    final fun platform.DriverDevelopmentKit.BaseDdk/<get-DDK_FAILURE>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_FAILURE.<get-DDK_FAILURE>|<get-DDK_FAILURE>(){}[100]
+final const val platform.DriverDevelopmentKit.BaseDdk/DDK_INVALID_OPERATION // platform.DriverDevelopmentKit.BaseDdk/DDK_INVALID_OPERATION|{}DDK_INVALID_OPERATION[100]
+    final fun platform.DriverDevelopmentKit.BaseDdk/<get-DDK_INVALID_OPERATION>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_INVALID_OPERATION.<get-DDK_INVALID_OPERATION>|<get-DDK_INVALID_OPERATION>(){}[100]
+final const val platform.DriverDevelopmentKit.BaseDdk/DDK_INVALID_PARAMETER // platform.DriverDevelopmentKit.BaseDdk/DDK_INVALID_PARAMETER|{}DDK_INVALID_PARAMETER[100]
+    final fun platform.DriverDevelopmentKit.BaseDdk/<get-DDK_INVALID_PARAMETER>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_INVALID_PARAMETER.<get-DDK_INVALID_PARAMETER>|<get-DDK_INVALID_PARAMETER>(){}[100]
+final const val platform.DriverDevelopmentKit.BaseDdk/DDK_NULL_PTR // platform.DriverDevelopmentKit.BaseDdk/DDK_NULL_PTR|{}DDK_NULL_PTR[100]
+    final fun platform.DriverDevelopmentKit.BaseDdk/<get-DDK_NULL_PTR>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_NULL_PTR.<get-DDK_NULL_PTR>|<get-DDK_NULL_PTR>(){}[100]
+final const val platform.DriverDevelopmentKit.BaseDdk/DDK_SUCCESS // platform.DriverDevelopmentKit.BaseDdk/DDK_SUCCESS|{}DDK_SUCCESS[100]
+    final fun platform.DriverDevelopmentKit.BaseDdk/<get-DDK_SUCCESS>(): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/DDK_SUCCESS.<get-DDK_SUCCESS>|<get-DDK_SUCCESS>(){}[100]
+
+final fun platform.DriverDevelopmentKit.BaseDdk/OH_DDK_CreateAshmem(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem>>>?): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/OH_DDK_CreateAshmem|OH_DDK_CreateAshmem(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.BaseDdk.DDK_Ashmem>>>?){}[100]
+final fun platform.DriverDevelopmentKit.BaseDdk/OH_DDK_DestroyAshmem(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem>?): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/OH_DDK_DestroyAshmem|OH_DDK_DestroyAshmem(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.BaseDdk.DDK_Ashmem>?){}[100]
+final fun platform.DriverDevelopmentKit.BaseDdk/OH_DDK_MapAshmem(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem>?, kotlin/UByte): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/OH_DDK_MapAshmem|OH_DDK_MapAshmem(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.BaseDdk.DDK_Ashmem>?;kotlin.UByte){}[100]
+final fun platform.DriverDevelopmentKit.BaseDdk/OH_DDK_UnmapAshmem(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.BaseDdk/DDK_Ashmem>?): kotlin/UInt // platform.DriverDevelopmentKit.BaseDdk/OH_DDK_UnmapAshmem|OH_DDK_UnmapAshmem(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.BaseDdk.DDK_Ashmem>?){}[100]

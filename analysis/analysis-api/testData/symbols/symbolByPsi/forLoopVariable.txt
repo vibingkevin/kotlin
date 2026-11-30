@@ -1,5 +1,4 @@
 KaLocalVariableSymbol:
-  anchorPsi: KtParameter
   annotations: []
   callableId: null
   contextParameters: []
@@ -16,14 +15,11 @@ KaLocalVariableSymbol:
   modality: FINAL
   name: loopVariable
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(forLoopVariable.kt)
   getContainingJvmClassName: null
@@ -32,7 +28,6 @@ KaLocalVariableSymbol:
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /usage
   contextParameters: []
@@ -56,8 +51,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: usage
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -72,5 +65,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: usage
   importableFqName: usage

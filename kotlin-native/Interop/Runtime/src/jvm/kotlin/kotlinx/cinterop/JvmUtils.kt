@@ -18,6 +18,7 @@
 
 package kotlinx.cinterop
 
+import org.jetbrains.kotlin.konan.HostLibcxxRuntimeLibraries
 import org.jetbrains.kotlin.utils.KotlinNativePaths
 import org.jetbrains.kotlin.utils.rethrow
 import java.io.File
@@ -115,6 +116,25 @@ private fun initializePath() =
                 .split(File.pathSeparatorChar)
                 .map { if (it == "") "." else it }
 
+private val stubsWithRuntimeDependencies = setOf(
+        System.mapLibraryName("llvmstubs"),
+	System.mapLibraryName("llvmstubs-ohos"),
+        System.mapLibraryName("clangstubs"),
+)
+
+private fun copyStubsRuntimeDependencies(fullLibraryPath: java.nio.file.Path, targetDir: java.nio.file.Path, fullLibraryName: String) {
+    if (fullLibraryName !in stubsWithRuntimeDependencies || !Files.isDirectory(targetDir)) return
+
+    (HostLibcxxRuntimeLibraries.SONAMES + HostLibcxxRuntimeLibraries.LLVM_SHARED_SONAME).forEach { dependency ->
+        val dependencyPath = fullLibraryPath.parent.resolve(dependency)
+        val targetPath = targetDir.resolve(dependency)
+        if (Files.exists(dependencyPath) && !Files.exists(targetPath)) {
+            Files.copy(dependencyPath, targetPath)
+            targetPath.toFile().deleteOnExit()
+        }
+    }
+}
+
 // Track the libraries that we have already loaded.
 private var loadedLibraries = mutableSetOf<String>()
 
@@ -141,6 +161,7 @@ private fun tryLoadKonanLibrary(dir: String, fullLibraryName: String, runFromDae
             Files.createLink(dest, fullLibraryPath)
         }
         // TODO: File(..).deleteOnExit() does not always work on Windows with DLLs. Maybe use FILE_FLAG_DELETE_ON_CLOSE?
+        copyStubsRuntimeDependencies(fullLibraryPath, tmpDirPath, fullLibraryName)
         tmpDirPath.toFile().deleteOnExit()
         dest.toFile().deleteOnExit()
         return dest

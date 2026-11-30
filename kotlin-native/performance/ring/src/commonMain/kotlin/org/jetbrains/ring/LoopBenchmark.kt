@@ -44,8 +44,7 @@ class Loop : SkipWhenBaseOnly() {
         bh.consume(result)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun arrayIndexLoop(bh: Blackhole) {
         skipWhenBaseOnly()
         var result = 0
@@ -74,8 +73,7 @@ class Loop : SkipWhenBaseOnly() {
         bh.consume(result)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun arrayWhileLoop(bh: Blackhole) {
         var result = 0
         var i = 0

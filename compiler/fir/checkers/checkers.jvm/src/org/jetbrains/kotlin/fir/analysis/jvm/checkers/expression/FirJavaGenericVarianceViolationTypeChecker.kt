@@ -21,7 +21,7 @@ import org.jetbrains.kotlin.fir.resolve.substitution.substitutorByMap
 import org.jetbrains.kotlin.fir.symbols.impl.FirFunctionSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirTypeParameterSymbol
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
 import org.jetbrains.kotlin.types.AbstractTypeChecker
 import org.jetbrains.kotlin.types.TypeApproximatorConfiguration
 import org.jetbrains.kotlin.types.model.typeConstructor
@@ -76,8 +76,8 @@ object FirJavaGenericVarianceViolationTypeChecker : FirFunctionCallChecker(MppCh
             val lowerBound = expectedType.lowerBound
             val upperBound = expectedType.upperBound
             val typeContext = context.session.typeContext
-            val lowerConstructor = lowerBound.typeConstructor(c = typeContext)
-            val upperConstructor = upperBound.typeConstructor(c = typeContext)
+            val lowerConstructor = lowerBound.typeConstructor(typeContext)
+            val upperConstructor = upperBound.typeConstructor(typeContext)
 
             // Use site variance projection is always the same for flexible types. So there is no need to check if declaration site is the
             // same.

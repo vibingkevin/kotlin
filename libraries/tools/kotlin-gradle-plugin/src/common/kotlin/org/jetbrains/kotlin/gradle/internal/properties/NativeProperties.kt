@@ -24,6 +24,13 @@ internal interface NativeProperties {
     val isToolchainEnabled: Provider<Boolean>
 
     /**
+     * Repository base URLs for Kotlin/Native dependencies such as LLVM and sysroot.
+     * Multiple URLs are comma-separated and tried in order.
+     * Absent when [DEPENDENCIES_URL] is unset; the distribution `konan.properties` value is used then.
+     */
+    val dependenciesUrl: Provider<String?>
+
+    /**
      * Value of 'kotlin.native.home' property.
      *
      * It may be empty.
@@ -51,6 +58,14 @@ internal interface NativeProperties {
          */
         internal val KONAN_DATA_DIR = PropertiesBuildService.NullableStringGradleProperty(
             name = "konan.data.dir"
+        )
+
+        /**
+         * Overrides `dependenciesUrl` from the Kotlin/Native distribution `konan.properties`.
+         * Used both for the Gradle dependency download and for later compiler and cinterop runs.
+         */
+        internal val DEPENDENCIES_URL = PropertiesBuildService.NullableStringGradleProperty(
+            name = "kotlin.native.dependenciesUrl"
         )
     }
 }
@@ -86,6 +101,19 @@ private class NativePropertiesLoader(private val project: Project) : NativePrope
     }
 
     override val konanDataDir: Provider<File?> = konanDataDirProperty
+
+    override val dependenciesUrl: Provider<String?> = propertiesService.flatMap { service ->
+        service.property(NativeProperties.DEPENDENCIES_URL, project).map { raw ->
+            val trimmed = raw?.trim().orEmpty()
+            if (trimmed.isEmpty()) {
+                error(
+                    "${NativeProperties.DEPENDENCIES_URL.name} must list one or more repository base URLs separated by commas. " +
+                            "Unset the property to keep dependenciesUrl from konan.properties."
+                )
+            }
+            trimmed
+        }
+    }
 
     override val downloadFromMaven: Provider<Boolean> = propertiesService.flatMap {
         it.property(NATIVE_DOWNLOAD_FROM_MAVEN, project)

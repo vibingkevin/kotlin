@@ -1,14 +1,14 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
-    id("org.jetbrains.kotlin.jvm")
 }
 
 description = 'Kotlin annotations for JVM'
 
-jvmToolchains {
-    targetBytecodeVersion.set(JdkMajorVersion.JDK_1_8)
-}
+apply plugin: 'kotlin'
+
+JvmToolchain.configureJvmToolchain(project, JdkMajorVersion.JDK_1_8)
 
 RepoArtifacts.publish(project)
 

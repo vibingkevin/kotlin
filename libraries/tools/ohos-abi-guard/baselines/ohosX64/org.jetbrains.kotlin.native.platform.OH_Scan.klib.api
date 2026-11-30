@@ -1,0 +1,113 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.OH_Scan>
+final class platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var fd // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.fd|{}fd[100]
+        final fun <get-fd>(): kotlin/Int // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.fd.<get-fd>|<get-fd>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-fd>(kotlin/Int) // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.fd.<set-fd>|<set-fd>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var isFinal // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.isFinal|{}isFinal[100]
+        final fun <get-isFinal>(): kotlin/Boolean // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.isFinal.<get-isFinal>|<get-isFinal>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-isFinal>(kotlin/Boolean) // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.isFinal.<set-isFinal>|<set-isFinal>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var progress // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.progress|{}progress[100]
+        final fun <get-progress>(): kotlin/Int // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.progress.<get-progress>|<get-progress>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-progress>(kotlin/Int) // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.progress.<set-progress>|<set-progress>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var discoverMode // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.discoverMode|{}discoverMode[100]
+        final fun <get-discoverMode>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.discoverMode.<get-discoverMode>|<get-discoverMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-discoverMode>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.discoverMode.<set-discoverMode>|<set-discoverMode>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var manufacturer // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.manufacturer|{}manufacturer[100]
+        final fun <get-manufacturer>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.manufacturer.<get-manufacturer>|<get-manufacturer>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-manufacturer>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.manufacturer.<set-manufacturer>|<set-manufacturer>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var model // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.model|{}model[100]
+        final fun <get-model>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.model.<get-model>|<get-model>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-model>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.model.<set-model>|<set-model>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var scannerId // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.scannerId|{}scannerId[100]
+        final fun <get-scannerId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.scannerId.<get-scannerId>|<get-scannerId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-scannerId>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.scannerId.<set-scannerId>|<set-scannerId>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var serialNumber // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.serialNumber|{}serialNumber[100]
+        final fun <get-serialNumber>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.serialNumber.<get-serialNumber>|<get-serialNumber>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-serialNumber>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.serialNumber.<set-serialNumber>|<set-serialNumber>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var descriptions // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.descriptions|{}descriptions[100]
+        final fun <get-descriptions>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>? // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.descriptions.<get-descriptions>|<get-descriptions>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-descriptions>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?) // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.descriptions.<set-descriptions>|<set-descriptions>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var optionCount // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.optionCount|{}optionCount[100]
+        final fun <get-optionCount>(): kotlin/Int // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.optionCount.<get-optionCount>|<get-optionCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-optionCount>(kotlin/Int) // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.optionCount.<set-optionCount>|<set-optionCount>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var ranges // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.ranges|{}ranges[100]
+        final fun <get-ranges>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>? // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.ranges.<get-ranges>|<get-ranges>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-ranges>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?) // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.ranges.<set-ranges>|<set-ranges>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var titles // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.titles|{}titles[100]
+        final fun <get-titles>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>? // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.titles.<get-titles>|<get-titles>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-titles>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?) // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.titles.<set-titles>|<set-titles>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_CANCELED // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_CANCELED|{}SCAN_ERROR_CANCELED[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_CANCELED>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_CANCELED.<get-SCAN_ERROR_CANCELED>|<get-SCAN_ERROR_CANCELED>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_COVER_OPEN // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_COVER_OPEN|{}SCAN_ERROR_COVER_OPEN[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_COVER_OPEN>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_COVER_OPEN.<get-SCAN_ERROR_COVER_OPEN>|<get-SCAN_ERROR_COVER_OPEN>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_DEVICE_BUSY // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_DEVICE_BUSY|{}SCAN_ERROR_DEVICE_BUSY[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_DEVICE_BUSY>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_DEVICE_BUSY.<get-SCAN_ERROR_DEVICE_BUSY>|<get-SCAN_ERROR_DEVICE_BUSY>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_GENERIC_FAILURE // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_GENERIC_FAILURE|{}SCAN_ERROR_GENERIC_FAILURE[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_GENERIC_FAILURE>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_GENERIC_FAILURE.<get-SCAN_ERROR_GENERIC_FAILURE>|<get-SCAN_ERROR_GENERIC_FAILURE>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_INVALID // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_INVALID|{}SCAN_ERROR_INVALID[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_INVALID>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_INVALID.<get-SCAN_ERROR_INVALID>|<get-SCAN_ERROR_INVALID>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_INVALID_PARAMETER // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_INVALID_PARAMETER|{}SCAN_ERROR_INVALID_PARAMETER[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_INVALID_PARAMETER>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_INVALID_PARAMETER.<get-SCAN_ERROR_INVALID_PARAMETER>|<get-SCAN_ERROR_INVALID_PARAMETER>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_IO_ERROR // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_IO_ERROR|{}SCAN_ERROR_IO_ERROR[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_IO_ERROR>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_IO_ERROR.<get-SCAN_ERROR_IO_ERROR>|<get-SCAN_ERROR_IO_ERROR>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_JAMMED // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_JAMMED|{}SCAN_ERROR_JAMMED[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_JAMMED>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_JAMMED.<get-SCAN_ERROR_JAMMED>|<get-SCAN_ERROR_JAMMED>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NONE // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NONE|{}SCAN_ERROR_NONE[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_NONE>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NONE.<get-SCAN_ERROR_NONE>|<get-SCAN_ERROR_NONE>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_DOCS // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_DOCS|{}SCAN_ERROR_NO_DOCS[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_NO_DOCS>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_DOCS.<get-SCAN_ERROR_NO_DOCS>|<get-SCAN_ERROR_NO_DOCS>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_MEMORY // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_MEMORY|{}SCAN_ERROR_NO_MEMORY[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_NO_MEMORY>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_MEMORY.<get-SCAN_ERROR_NO_MEMORY>|<get-SCAN_ERROR_NO_MEMORY>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_PERMISSION // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_PERMISSION|{}SCAN_ERROR_NO_PERMISSION[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_NO_PERMISSION>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_NO_PERMISSION.<get-SCAN_ERROR_NO_PERMISSION>|<get-SCAN_ERROR_NO_PERMISSION>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_RPC_FAILURE // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_RPC_FAILURE|{}SCAN_ERROR_RPC_FAILURE[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_RPC_FAILURE>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_RPC_FAILURE.<get-SCAN_ERROR_RPC_FAILURE>|<get-SCAN_ERROR_RPC_FAILURE>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_SERVER_FAILURE // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_SERVER_FAILURE|{}SCAN_ERROR_SERVER_FAILURE[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_SERVER_FAILURE>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_SERVER_FAILURE.<get-SCAN_ERROR_SERVER_FAILURE>|<get-SCAN_ERROR_SERVER_FAILURE>(){}[100]
+final const val platform.BasicServicesKit.OH_Scan/SCAN_ERROR_UNSUPPORTED // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_UNSUPPORTED|{}SCAN_ERROR_UNSUPPORTED[100]
+    final fun platform.BasicServicesKit.OH_Scan/<get-SCAN_ERROR_UNSUPPORTED>(): kotlin/UInt // platform.BasicServicesKit.OH_Scan/SCAN_ERROR_UNSUPPORTED.<get-SCAN_ERROR_UNSUPPORTED>|<get-SCAN_ERROR_UNSUPPORTED>(){}[100]
+
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_CancelScan(kotlin/String?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_CancelScan|OH_Scan_CancelScan(kotlin.String?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_CancelScan(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_CancelScan|OH_Scan_CancelScan(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_CloseScanner(kotlin/String?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_CloseScanner|OH_Scan_CloseScanner(kotlin.String?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_CloseScanner(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_CloseScanner|OH_Scan_CloseScanner(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_Exit(): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_Exit|OH_Scan_Exit(){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_GetPictureScanProgress(kotlin/String?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress>?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_GetPictureScanProgress|OH_Scan_GetPictureScanProgress(kotlin.String?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Scan.Scan_PictureScanProgress>?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_GetPictureScanProgress(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Scan/Scan_PictureScanProgress>?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_GetPictureScanProgress|OH_Scan_GetPictureScanProgress(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Scan.Scan_PictureScanProgress>?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_GetScannerParameter(kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions>? // platform.BasicServicesKit.OH_Scan/OH_Scan_GetScannerParameter|OH_Scan_GetScannerParameter(kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_GetScannerParameter(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Scan/Scan_ScannerOptions>? // platform.BasicServicesKit.OH_Scan/OH_Scan_GetScannerParameter|OH_Scan_GetScannerParameter(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_Init(): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_Init|OH_Scan_Init(){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_OpenScanner(kotlin/String?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_OpenScanner|OH_Scan_OpenScanner(kotlin.String?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_OpenScanner(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_OpenScanner|OH_Scan_OpenScanner(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_SetScannerParameter(kotlin/String?, kotlin/Int, kotlin/String?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_SetScannerParameter|OH_Scan_SetScannerParameter(kotlin.String?;kotlin.Int;kotlin.String?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_SetScannerParameter(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_SetScannerParameter|OH_Scan_SetScannerParameter(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_StartScan(kotlin/String?, kotlin/Boolean): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_StartScan|OH_Scan_StartScan(kotlin.String?;kotlin.Boolean){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_StartScan(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Boolean): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_StartScan|OH_Scan_StartScan(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Boolean){}[100]
+final fun platform.BasicServicesKit.OH_Scan/OH_Scan_StartScannerDiscovery(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Scan/Scan_ScannerDevice>>>?, kotlin/Int, kotlin/Unit>>>?): kotlin/Int // platform.BasicServicesKit.OH_Scan/OH_Scan_StartScannerDiscovery|OH_Scan_StartScannerDiscovery(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Scan.Scan_ScannerDevice>>>?,kotlin.Int,kotlin.Unit>>>?){}[100]

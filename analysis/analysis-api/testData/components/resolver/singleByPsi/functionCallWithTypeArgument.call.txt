@@ -1,5 +1,5 @@
 KtCallExpression(53,68): 'function(1, "")'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

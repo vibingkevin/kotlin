@@ -13,6 +13,7 @@
 
 #ifndef KONAN_WINDOWS
 #include <sys/mman.h>
+#include <unistd.h>
 #endif
 
 // Remove after bootstrap brings KONAN_APPLE
@@ -24,13 +25,17 @@
 #include <mach/vm_statistics.h>
 #endif
 
+#ifdef KONAN_OHOS
+#include <sys/prctl.h>
+#endif
+
 #include "CompilerConstants.hpp"
 #include "CustomAllocator.hpp"
 #include "CustomLogging.hpp"
-#include "mm/ExtraObjectData.hpp"
+#include "ExtraObjectData.hpp"
 #include "FinalizerHooks.hpp"
-#include "gc/GC.hpp"
-#include "gc/GCStatistics.hpp"
+#include "GC.hpp"
+#include "GCStatistics.hpp"
 #include "KAssert.h"
 #include "Memory.h"
 
@@ -113,13 +118,14 @@ void* kotlin::alloc::SafeAlloc(uint64_t size) noexcept {
     }
     void* memory;
     bool error;
-    if (kotlin::compiler::disableMmap()) {
+    const bool useMmap = !kotlin::compiler::disableMmap();
+    if (!useMmap) {
         memory = calloc(size, 1);
         error = memory == nullptr;
     } else {
 #if KONAN_WINDOWS
         RuntimeFail("mmap is not available on mingw");
-#elif KONAN_LINUX
+#elif KONAN_LINUX || KONAN_OHOS
         memory = mmap(nullptr, size, PROT_WRITE | PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE | MAP_NORESERVE | MAP_POPULATE, -1, 0);
         error = memory == MAP_FAILED;
 #elif KONAN_APPLE
@@ -135,6 +141,13 @@ void* kotlin::alloc::SafeAlloc(uint64_t size) noexcept {
         konan::consoleErrorf("Out of memory trying to allocate %" PRIu64 " bytes: %s. Aborting.\n", size, strerror(errno));
         std::abort();
     }
+#ifdef KONAN_OHOS
+    if (prctl(PR_SET_VMA, PR_SET_VMA_ANON_NAME,
+                        reinterpret_cast<unsigned long>(memory), size,
+                        reinterpret_cast<unsigned long>("kotlin heap")) < 0) {
+        CustomAllocDebug("error while set vma anon name");
+    }
+#endif
     allocatedBytesCounter.fetch_add(static_cast<size_t>(size), std::memory_order_relaxed);
     CustomAllocDebug("SafeAlloc(%zu) = %p", static_cast<size_t>(size), memory);
     return memory;
@@ -157,4 +170,23 @@ void kotlin::alloc::Free(void* ptr, size_t size) noexcept {
 
 size_t kotlin::alloc::GetAllocatedBytes() noexcept {
     return allocatedBytesCounter.load(std::memory_order_relaxed);
+}
+
+#ifndef KONAN_WINDOWS
+static uintptr_t g_kPageSize = sysconf(_SC_PAGESIZE);
+#endif
+
+void kotlin::alloc::ZeroAndReleasePages(void* address, size_t length) noexcept {
+#ifndef KONAN_WINDOWS
+    if (length == 0) {
+        return;
+    }
+    uint8_t* const memBegin = reinterpret_cast<uint8_t*>(address);
+    uint8_t* const memEnd = memBegin + length;
+    uint8_t* const pageBegin = reinterpret_cast<uint8_t*>(RoundUp(reinterpret_cast<uintptr_t>(memBegin), g_kPageSize));
+    uint8_t* const pageEnd = reinterpret_cast<uint8_t*>(RoundDown(reinterpret_cast<uintptr_t>(memEnd), g_kPageSize));
+    if (pageBegin < pageEnd) {
+        madvise(pageBegin, pageEnd - pageBegin, MADV_DONTNEED);
+    }
+#endif
 }

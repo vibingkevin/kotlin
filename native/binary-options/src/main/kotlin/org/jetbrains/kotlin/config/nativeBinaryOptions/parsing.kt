@@ -25,7 +25,7 @@ fun parseBinaryOptions(
             reportWarning("Unknown binary option '$key'")
             null
         } else {
-            parseBinaryOption(option, value, reportWarning)
+            parseBinaryOption(option, value, reportWarning, reportError)
         }
     }
 }
@@ -33,12 +33,18 @@ fun parseBinaryOptions(
 private fun <T : Any> parseBinaryOption(
     option: BinaryOption<T>,
     valueName: String,
-    reportWarning: (String) -> Unit
+    reportWarning: (String) -> Unit,
+    reportError: (String) -> Unit,
 ): BinaryOptionWithValue<T>? {
     val value = option.valueParser.parse(valueName)
     return if (value == null) {
-        reportWarning("Unknown value '$valueName' of binary option '${option.name}'. " +
-                "Possible values are: ${option.valueParser.validValuesHint}")
+        val message = "Unknown value '$valueName' of binary option '${option.name}'. " +
+                "Possible values are: ${option.valueParser.validValuesHint}"
+        if (option.invalidValueIsError) {
+            reportError(message)
+        } else {
+            reportWarning(message)
+        }
         null
     } else {
         BinaryOptionWithValue(option.compilerConfigurationKey, value, valueName)
@@ -52,7 +58,16 @@ private fun parseKeyValuePairs(
     if (it.isBlank()) return@mapNotNull null
     val keyValueSeparatorIndex = it.indexOf('=')
     if (keyValueSeparatorIndex > 0) {
-        it.substringBefore('=') to it.substringAfter('=')
+        val key = it.substringBefore('=')
+        val value = it.substringAfter('=')
+        if (key == BinaryOptions.PROFILE_GENERATE && value.isEmpty()) {
+            reportError(BinaryOptions.PROFILE_GENERATE_EMPTY_VALUE_ERROR)
+            null
+        } else {
+            key to value
+        }
+    } else if (it == BinaryOptions.PROFILE_GENERATE) {
+        it to BinaryOptions.PROFILE_GENERATE_DEFAULT_DIR
     } else {
         reportError("incorrect property format: expected '<key>=<value>', got '$it'")
         null

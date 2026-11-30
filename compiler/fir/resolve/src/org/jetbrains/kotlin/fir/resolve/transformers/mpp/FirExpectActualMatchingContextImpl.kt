@@ -11,7 +11,6 @@ import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.caches.getValue
 import org.jetbrains.kotlin.fir.declarations.*
-import org.jetbrains.kotlin.fir.declarations.utils.equalityBoundTypeOfParameter
 import org.jetbrains.kotlin.fir.declarations.utils.isActual
 import org.jetbrains.kotlin.fir.declarations.utils.isExpect
 import org.jetbrains.kotlin.fir.declarations.utils.isJava
@@ -23,7 +22,7 @@ import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.symbols.resolvedAnnotationsWithArguments
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
 import org.jetbrains.kotlin.mpp.*
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.ClassId
@@ -96,11 +95,9 @@ class FirExpectActualMatchingContextImpl private constructor(
         get() = asSymbol().resolvedStatus.isInner
     override val RegularClassSymbolMarker.isInlineOrValue: Boolean
         get() = asSymbol().resolvedStatus.let { it.isInline || it.isValue }
+
     override val RegularClassSymbolMarker.isFun: Boolean
         get() = asSymbol().resolvedStatus.isFun
-
-    override val RegularClassSymbolMarker.containingClass: ClassLikeSymbolMarker?
-        get() = asSymbol().getContainingClassSymbol()
 
     override val ClassLikeSymbolMarker.typeParameters: List<TypeParameterSymbolMarker>
         get() = asSymbol().typeParameterSymbols
@@ -127,20 +124,6 @@ class FirExpectActualMatchingContextImpl private constructor(
             containingExpectClass?.asSymbol()
         )
     }
-
-    override val equalityBoundMatcher: ExpectActualMatchingContext.EqualityBoundMatcher =
-        object : ExpectActualMatchingContext.EqualityBoundMatcher {
-            override fun matches(
-                expectSimpleFunction: CallableSymbolMarker,
-                actualSimpleFunction: CallableSymbolMarker,
-                substitutorMarker: TypeSubstitutorMarker,
-            ): Boolean {
-                val expectEqualityBound = (expectSimpleFunction.asSymbol() as? FirNamedFunctionSymbol)?.equalityBoundTypeOfParameter
-                val actualEqualityBound = (actualSimpleFunction.asSymbol() as? FirNamedFunctionSymbol)?.equalityBoundTypeOfParameter
-
-                return areCompatibleExpectActualTypes(expectEqualityBound, actualEqualityBound)
-            }
-        }
 
     override val CallableSymbolMarker.isExpect: Boolean
         get() = asSymbol().resolvedStatus.isExpect
@@ -522,10 +505,10 @@ class FirExpectActualMatchingContextImpl private constructor(
             get() = getAnnotationClass()?.getRetention(actualSession) == AnnotationRetention.SOURCE
 
         override val isOptIn: Boolean
-            get() = getAnnotationClass().hasAnnotation(OptInNames.REQUIRES_OPT_IN_CLASS_ID, actualSession)
+            get() = getAnnotationClass()?.hasAnnotation(OptInNames.REQUIRES_OPT_IN_CLASS_ID, actualSession) ?: false
 
         override val isOptionalExpectation: Boolean
-            get() = getAnnotationClass().hasAnnotation(StandardClassIds.Annotations.OptionalExpectation, actualSession)
+            get() = getAnnotationClass()?.hasAnnotation(StandardClassIds.Annotations.OptionalExpectation, actualSession) ?: false
 
         private fun getAnnotationClass(): FirRegularClassSymbol? =
             getAnnotationConeType()?.toRegularClassSymbol(actualSession)

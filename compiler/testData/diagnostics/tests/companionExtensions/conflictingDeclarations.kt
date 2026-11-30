@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: BACKEND
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 // DIAGNOSTICS: -CONFLICTING_JVM_DECLARATIONS
 // WITH_STDLIB
 

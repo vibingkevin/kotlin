@@ -1,0 +1,7 @@
+package = platform.AudioKit.OHMIDI
+headers = ohmidi/native_midi.h ohmidi/native_midi_base.h
+headerFilter = ohmidi/**
+linkerOpts = -lohmidi
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

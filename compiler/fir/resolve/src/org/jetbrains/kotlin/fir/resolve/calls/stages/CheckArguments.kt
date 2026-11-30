@@ -24,7 +24,6 @@ import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.resolve.calls.inference.isSubtypeConstraintCompatible
 import org.jetbrains.kotlin.types.model.anySuperTypeConstructor
 import org.jetbrains.kotlin.types.model.typeConstructor
-import org.jetbrains.kotlin.util.OnlyForDefaultLanguageFeatureDisabled
 
 internal object CheckArguments : ResolutionStage() {
     context(sink: CheckerSink, context: ResolutionContext)
@@ -67,10 +66,6 @@ internal object CheckArguments : ResolutionStage() {
                 ) {
                     sink.markCandidateForCompatibilityResolve()
                 }
-            }
-
-            candidate.shouldHaveLowPriorityDueToNumericClassConversion() -> {
-                sink.reportDiagnostic(LowerPriorityForNumericClassConversion)
             }
         }
     }
@@ -129,7 +124,6 @@ private fun Candidate.prepareExpectedType(
             }
         }
             ?: getExpectedTypeWithImplicitIntegerCoercion(context.session, argument, parameter, basicExpectedType)
-            ?: getExpectedTypeNumericClassConversion(context.session, argument, basicExpectedType)
             ?: basicExpectedType
     return this.substitutor.substituteOrSelf(expectedType)
 }
@@ -209,7 +203,7 @@ private fun FirExpression.isCallWithGenericReturnTypeAndMatchingLambda(): Boolea
     val postponedAtoms = namedReferenceWithCandidate()?.candidate?.postponedAtoms ?: return false
     return postponedAtoms.any {
         it is ConeLambdaWithTypeVariableAsExpectedTypeAtom &&
-                it.expectedType.typeConstructor(c = session.typeContext) == expressionType.typeConstructor(c = session.typeContext)
+                it.expectedType.typeConstructor(session.typeContext) == expressionType.typeConstructor(session.typeContext)
     }
 }
 
@@ -236,25 +230,6 @@ private fun getExpectedTypeWithImplicitIntegerCoercion(
     return argumentType?.withNullabilityOf(candidateExpectedType, session.typeContext)
 }
 
-@OptIn(UnresolvedExpressionTypeAccess::class)
-private fun Candidate.getExpectedTypeNumericClassConversion(
-    session: FirSession,
-    argument: FirExpression,
-    candidateExpectedType: ConeKotlinType,
-): ConeKotlinType? = argument.coneTypeOrNull
-    ?.let { getExpectedTypeWithNumericClassConversion(session, argument, it, candidateExpectedType) }
-
-fun Candidate.getExpectedTypeWithNumericClassConversion(
-    session: FirSession,
-    expression: FirExpression,
-    argumentType: ConeKotlinType,
-    candidateExpectedType: ConeKotlinType,
-): ConeKotlinType? {
-    if (!isNumericConversionPossibleBetween(from = argumentType, to = candidateExpectedType, session)) return null
-    return argumentType.withNullabilityOf(candidateExpectedType, session.typeContext)
-        .also { markUseOfNumericClassConversion(expression, candidateExpectedType) }
-}
-
 private fun FirExpression.namedReferenceWithCandidate(): FirNamedReferenceWithCandidate? =
     when (this) {
         is FirResolvable -> calleeReference as? FirNamedReferenceWithCandidate
@@ -265,6 +240,5 @@ private fun FirExpression.namedReferenceWithCandidate(): FirNamedReferenceWithCa
 context(context: ResolutionContext)
 private fun CheckerSink.markCandidateForCompatibilityResolve() {
     if (disableCompatibilityModeForNewInference()) return
-    @OptIn(OnlyForDefaultLanguageFeatureDisabled::class) // DisableCompatibilityModeForNewInference
     reportDiagnostic(LowerPriorityToPreserveCompatibilityDiagnostic)
 }

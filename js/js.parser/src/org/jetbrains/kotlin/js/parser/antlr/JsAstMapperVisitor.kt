@@ -9,7 +9,10 @@ import org.antlr.v4.runtime.ParserRuleContext
 import org.antlr.v4.runtime.Token
 import org.antlr.v4.runtime.tree.TerminalNode
 import org.jetbrains.kotlin.js.backend.ast.*
+import org.jetbrains.kotlin.js.backend.ast.JsBlock
+import org.jetbrains.kotlin.js.backend.ast.JsFunction
 import org.jetbrains.kotlin.js.backend.ast.JsFunction.Modifier
+import org.jetbrains.kotlin.js.backend.ast.JsParameter
 import org.jetbrains.kotlin.js.parser.AbortParsingException
 import org.jetbrains.kotlin.js.parser.CodePosition
 import org.jetbrains.kotlin.js.parser.ErrorReporter
@@ -127,7 +130,7 @@ internal class JsAstMapperVisitor(
             ctx.variableDeclaration().forEach {
                 add(visitNode<JsVars.JsVar>(it))
             }
-        }.applyLocation(ctx).applyComments(ctx)
+        }.applyLocation(ctx)
     }
 
     override fun visitSingleVariableDeclaration(ctx: JavaScriptParser.SingleVariableDeclarationContext): JsVars.JsVar {
@@ -135,7 +138,7 @@ internal class JsAstMapperVisitor(
     }
 
     override fun visitVariableDeclaration(ctx: JavaScriptParser.VariableDeclarationContext): JsVars.JsVar {
-        val assignable = visitNode<JsDeclarable>(ctx.assignable())
+        val assignable = visitNode<JsAssignable>(ctx.assignable())
         val initialization = ctx.singleExpression()?.let { visitNode<JsExpression>(it) }
 
         return JsVars.JsVar(assignable, initialization).applyLocation(ctx)
@@ -213,7 +216,7 @@ internal class JsAstMapperVisitor(
                     "Invalid binding variable declaration: ${namedDeclaration.text}",
                     ctx
                 ),
-                bindingVarName = declaration.declarable as? JsDeclarable.Named
+                bindingVarName = declaration.assignable as? JsAssignable.Named
                     ?: raiseParserException(
                         "Single named assignable expected, got '${
                             namedDeclaration.variableDeclaration().assignable().text
@@ -237,7 +240,7 @@ internal class JsAstMapperVisitor(
         ctx.singleExpression()?.let { unnamedExpression ->
             return JsForOf(
                 bindingVarVariant = null,
-                bindingDeclarable = null,
+                bindingAssignable = null,
                 bindingExpression = visitNode<JsExpression>(unnamedExpression),
                 iterableExpression = iterableExpression,
                 body = bodyStatement
@@ -252,7 +255,7 @@ internal class JsAstMapperVisitor(
                     "Invalid binding variable declaration: ${namedDeclaration.text}",
                     ctx
                 ),
-                bindingDeclarable = declaration.declarable,
+                bindingAssignable = declaration.assignable,
                 bindingExpression = declaration.initExpression,
                 iterableExpression = iterableExpression,
                 body = bodyStatement
@@ -382,7 +385,7 @@ internal class JsAstMapperVisitor(
     }
 
     override fun visitCatchProduction(ctx: JavaScriptParser.CatchProductionContext): JsCatch {
-        val jsCatchAssignable = visitNode<JsDeclarable>(ctx.assignable())
+        val jsCatchAssignable = visitNode<JsAssignable>(ctx.assignable())
 
         return scopeContext.enterCatch(jsCatchAssignable).apply {
             body = visitNode<JsBlock>(ctx.block())
@@ -521,7 +524,7 @@ internal class JsAstMapperVisitor(
     }
 
     override fun visitFormalParameterArg(ctx: JavaScriptParser.FormalParameterArgContext): JsParameter {
-        val assignable = visitNode<JsDeclarable>(ctx.assignable())
+        val assignable = visitNode<JsAssignable>(ctx.assignable())
         val defaultValue = ctx.singleExpression()?.let { visitNode<JsExpression>(it) }
 
         return JsParameter(assignable, defaultValue)
@@ -534,7 +537,7 @@ internal class JsAstMapperVisitor(
             ?: reportError("Only identifier rest parameters are supported yet", ctx)
         val paramName = scopeContext.localNameFor(identifier.text)
 
-        return JsParameter(JsDeclarable.Named(paramName).applyLocation(identifier), isRest = true)
+        return JsParameter(JsAssignable.Named(paramName).applyLocation(identifier), isRest = true)
             .applyLocation(ctx)
             .applyComments(ctx)
     }
@@ -640,7 +643,7 @@ internal class JsAstMapperVisitor(
         ).applyLocation(ctx)
     }
 
-    override fun visitArrayBindingPattern(ctx: JavaScriptParser.ArrayBindingPatternContext): JsDeclarable.ArrayPattern {
+    override fun visitArrayBindingPattern(ctx: JavaScriptParser.ArrayBindingPatternContext): JsAssignable.ArrayPattern {
         val items = buildList {
             ctx.arrayItemList()?.let { items ->
                 when (val firstElement = items.bindingElement()) {
@@ -648,32 +651,31 @@ internal class JsAstMapperVisitor(
                     else -> add(JsBindingArrayItem.Element(visitNode<JsBindingElement>(firstElement)).applyLocation(firstElement))
                 }
                 addAll(visitAll<JsBindingArrayItem>(items.arrayItemBinding()))
+                if (lastOrNull() is JsBindingArrayItem.Hole) {
+                    removeLast()
+                }
             }
 
             ctx.restBindingElement()?.let {
                 add(JsBindingArrayItem.Element(visitNode<JsBindingElement>(it)).applyLocation(it))
             }
-
-            if (lastOrNull() is JsBindingArrayItem.Hole) {
-                removeLast()
-            }
         }
 
-        return JsDeclarable.ArrayPattern(items).applyLocation(ctx)
+        return JsAssignable.ArrayPattern(items).applyLocation(ctx)
     }
 
-    override fun visitObjectBindingPattern(ctx: JavaScriptParser.ObjectBindingPatternContext): JsDeclarable.ObjectPattern {
+    override fun visitObjectBindingPattern(ctx: JavaScriptParser.ObjectBindingPatternContext): JsAssignable.ObjectPattern {
         check(ctx.restBindingElement() == null) { "Rest object patterns are not supported yet" }
 
         val properties = visitAll<JsBindingProperty>(ctx.propertyBindingPattern())
-        return JsDeclarable.ObjectPattern(properties).applyLocation(ctx)
+        return JsAssignable.ObjectPattern(properties).applyLocation(ctx)
     }
 
     override fun visitRegularPropertyBindingPattern(ctx: JavaScriptParser.RegularPropertyBindingPatternContext): JsBindingProperty {
         return JsBindingProperty(
             propertyName = null,
             JsBindingElement(
-                JsDeclarable.Named(bindingNameFor(ctx.identifierName().text)),
+                JsAssignable.Named(scopeContext.localNameFor(ctx.identifierName().text)),
                 defaultValue = ctx.initializer()?.singleExpression()?.let { visitNode(it) },
                 isSpread = false
             ).applyLocation(ctx)
@@ -700,14 +702,14 @@ internal class JsAstMapperVisitor(
     }
 
     override fun visitBindingElement(ctx: JavaScriptParser.BindingElementContext): JsBindingElement {
-        val target = visitNode<JsDeclarable>(ctx.assignable())
+        val target = visitNode<JsAssignable>(ctx.assignable())
         val defaultValue = ctx.initializer()?.let { visitNode<JsExpression>(it.singleExpression()) }
         return JsBindingElement(target, defaultValue, isSpread = false).applyLocation(ctx)
     }
 
     override fun visitRestBindingElement(ctx: JavaScriptParser.RestBindingElementContext): JsBindingElement {
-        val name = bindingNameFor(ctx.identifierName().text)
-        val target = JsDeclarable.Named(name).applyLocation(ctx.identifierName())
+        val name = scopeContext.localNameFor(ctx.identifierName().text)
+        val target = JsAssignable.Named(name).applyLocation(ctx.identifierName())
         return JsBindingElement(target, null, isSpread = true).applyLocation(ctx)
     }
 
@@ -868,30 +870,10 @@ internal class JsAstMapperVisitor(
         return JsPrefixOperation(JsUnaryOperator.NEG, expression).applyLocation(ctx.Minus())
     }
 
-    override fun visitAssignmentExpression(ctx: JavaScriptParser.AssignmentExpressionContext): JsAssignmentOperation.Simple {
-        val left = visitNode<JsExpression>(ctx.singleExpressionImpl(0)) as JsAssignableExpression
+    override fun visitAssignmentExpression(ctx: JavaScriptParser.AssignmentExpressionContext): JsBinaryOperation {
+        val left = visitNode<JsExpression>(ctx.singleExpressionImpl(0))
         val right = visitNode<JsExpression>(ctx.singleExpressionImpl(1))
-        return JsAssignmentOperation.Simple(left, right)
-            .applyLocation(ctx.Assign())
-            .applyComments(ctx)
-    }
-
-    override fun visitObjectDestructuringAssignmentExpression(
-        ctx: JavaScriptParser.ObjectDestructuringAssignmentExpressionContext
-    ): JsAssignmentOperation.Destructuring {
-        val target = asAssignmentTarget { visitNode<JsDeclarable.ObjectPattern>(ctx.objectBindingPattern()) }
-        val value = visitNode<JsExpression>(ctx.rhs)
-        return JsAssignmentOperation.Destructuring(target, value)
-            .applyLocation(ctx.Assign())
-            .applyComments(ctx)
-    }
-
-    override fun visitArrayDestructuringAssignmentExpression(
-        ctx: JavaScriptParser.ArrayDestructuringAssignmentExpressionContext
-    ): JsAssignmentOperation.Destructuring {
-        val target = asAssignmentTarget { visitNode<JsDeclarable.ArrayPattern>(ctx.arrayBindingPattern()) }
-        val value = visitNode<JsExpression>(ctx.rhs)
-        return JsAssignmentOperation.Destructuring(target, value)
+        return JsBinaryOperation(JsBinaryOperator.ASG, left, right)
             .applyLocation(ctx.Assign())
             .applyComments(ctx)
     }
@@ -1162,21 +1144,21 @@ internal class JsAstMapperVisitor(
         reportError("Classes are not supported yet", ctx)
     }
 
-    override fun visitAssignable(ctx: JavaScriptParser.AssignableContext): JsDeclarable {
+    override fun visitAssignable(ctx: JavaScriptParser.AssignableContext): JsAssignable {
         ctx.identifier()?.let {
-            return JsDeclarable.Named(bindingNameFor(it.text)).applyLocation(ctx)
+            return JsAssignable.Named(scopeContext.localNameFor(it.text)).applyLocation(ctx)
         }
 
         ctx.keyword()?.let {
-            return JsDeclarable.Named(bindingNameFor(it.text)).applyLocation(ctx)
+            return JsAssignable.Named(scopeContext.localNameFor(it.text)).applyLocation(ctx)
         }
 
         ctx.arrayBindingPattern()?.let {
-            return visitNode<JsDeclarable.ArrayPattern>(it)
+            return visitNode<JsAssignable.ArrayPattern>(it)
         }
 
         ctx.objectBindingPattern()?.let {
-            return visitNode<JsDeclarable.ObjectPattern>(it)
+            return visitNode<JsAssignable.ObjectPattern>(it)
         }
 
         raiseParserException("Invalid assignable '${ctx.text}'", ctx)
@@ -1436,23 +1418,6 @@ internal class JsAstMapperVisitor(
 
     private fun makeRefNode(identifier: String): JsNameRef {
         return scopeContext.globalNameFor(identifier).makeRef()
-    }
-
-    // Binding-pattern leaves declare fresh local names in a declaration context (`let { a } = ...`),
-    // but they must reference existing variables in an expression-level destructuring assignment (`({ a } = ...)`).
-    private var resolvePatternNamesAsReferences = false
-
-    private fun bindingNameFor(identifier: String): JsName =
-        if (resolvePatternNamesAsReferences) scopeContext.globalNameFor(identifier) else scopeContext.localNameFor(identifier)
-
-    private fun <T> asAssignmentTarget(block: () -> T): T {
-        val previous = resolvePatternNamesAsReferences
-        resolvePatternNamesAsReferences = true
-        try {
-            return block()
-        } finally {
-            resolvePatternNamesAsReferences = previous
-        }
     }
 
     private fun reportError(message: String, ctx: ParserRuleContext): Nothing {

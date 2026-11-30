@@ -1,13 +1,11 @@
 // TARGET_BACKEND: NATIVE
 // FILECHECK_STAGE: CStubs
-// FREE_COMPILER_ARGS: -Xbinary=genericSafeCasts=true -Xdisable-phases=ComputeTypesPass
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_ONLY_DIST
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_EVERYWHERE
+// FREE_COMPILER_ARGS: -Xbinary=genericSafeCasts=true -Xdisable-phases=ComputeTypes
 
 // KT-86948: CastsOptimization must not merge a type check/cast result across loop
 // iterations as if a node reached on one iteration is reached on every one.
-// ComputeTypesPass is disabled so that CastsOptimization is tested in isolation
-// (ComputeTypesPass mishandles the same case, see KT-86949).
+// ComputeTypes is disabled so that CastsOptimization is tested in isolation
+// (ComputeTypes mishandles the same case, see KT-86949).
 
 class A
 
@@ -73,7 +71,8 @@ fun testc(): Int {
 // CHECK-LABEL: epilogue:
 }
 
-// CHECK-LABEL: define ptr @"kfun:#box(){}kotlin.String"
+// CHECK-STACKMAP-LABEL: define ptr addrspace(1) @"kfun:#box(){}kotlin.String"
+// CHECK-NOSTACKMAP-LABEL: define ptr @"kfun:#box(){}kotlin.String"
 fun box(): String {
     if (testa()) return "FAIL KT-86948 (general position): type check wrongly optimized"
     if (testb()) return "FAIL KT-86948 (boolean var): type check wrongly optimized"

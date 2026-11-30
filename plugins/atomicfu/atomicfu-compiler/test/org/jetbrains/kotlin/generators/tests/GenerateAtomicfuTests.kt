@@ -5,25 +5,30 @@
 
 package org.jetbrains.kotlin.generators.tests
 
+import org.jetbrains.kotlin.generators.dsl.junit4.generateTestGroupSuiteWithJUnit4
 import org.jetbrains.kotlin.generators.dsl.junit5.generateTestGroupSuiteWithJUnit5
 import org.jetbrains.kotlin.generators.model.annotation
 import org.jetbrains.kotlin.konan.test.blackbox.AbstractNativeCodegenBoxTest
 import org.jetbrains.kotlin.konan.test.blackbox.support.EnforcedHostTarget
 import org.jetbrains.kotlin.konan.test.blackbox.support.group.UseExtTestCaseGroupProvider
-import org.jetbrains.kotlinx.atomicfu.incremental.AbstractIncrementalJVMWithAtomicfuRunnerTest
+import org.jetbrains.kotlin.konan.test.syntheticAccessors.AbstractNativeKlibSyntheticAccessorTest
+import org.jetbrains.kotlin.test.TargetBackend
+import org.jetbrains.kotlinx.atomicfu.incremental.AbstractIncrementalK2JVMWithAtomicfuRunnerTest
 import org.jetbrains.kotlinx.atomicfu.runners.*
 import org.junit.jupiter.api.Tag
 
 fun main(args: Array<String>) {
     System.setProperty("java.awt.headless", "true")
 
-    generateTestGroupSuiteWithJUnit5(args) {
+    generateTestGroupSuiteWithJUnit4(args) {
         testGroup("plugins/atomicfu/atomicfu-compiler/tests-gen", "plugins/atomicfu/atomicfu-compiler/testData/") {
-            testClass<AbstractIncrementalJVMWithAtomicfuRunnerTest> {
-                model("projects/", extension = null, recursive = false)
+            testClass<AbstractIncrementalK2JVMWithAtomicfuRunnerTest> {
+                model("projects/", extension = null, recursive = false, targetBackend = TargetBackend.JVM_IR)
             }
         }
+    }
 
+    generateTestGroupSuiteWithJUnit5 {
         // Atomicfu compiler plugin native tests.
         testGroup("plugins/atomicfu/atomicfu-compiler/tests-gen", "plugins/atomicfu/atomicfu-compiler/testData/box") {
             testClass<AbstractNativeCodegenBoxTest>(
@@ -32,8 +37,14 @@ fun main(args: Array<String>) {
             ) {
                 model()
             }
+            testClass<AbstractNativeCodegenBoxTest>(
+                suiteTestClassName = "AtomicfuNativeTestWithInlinedFunInKlibGenerated",
+                annotations = listOf(klibIrInliner(), *atomicfuNative(), provider<UseExtTestCaseGroupProvider>())
+            ) {
+                model()
+            }
             testClass<AbstractAtomicfuNativeKlibSyntheticAccessorTest>(
-                annotations = listOf(*klibSyntheticAccessors(), *atomicfuNative())
+                annotations = listOf(klibIrInliner(), *klibSyntheticAccessors(), *atomicfuNative())
             ) {
                 model()
             }
@@ -45,6 +56,9 @@ fun main(args: Array<String>) {
             testRunnerMethodName = "runTest0"
         ) {
             testClass<AbstractAtomicfuJsTest> {
+                model("box/")
+            }
+            testClass<AbstractAtomicfuJsWithInlinedFunInKlibTest> {
                 model("box/")
             }
         }
@@ -68,8 +82,8 @@ fun main(args: Array<String>) {
             "plugins/atomicfu/atomicfu-compiler/testData",
             testRunnerMethodName = "runTest0"
         ) {
-            testClass<AbstractAtomicfuNativeDiagnosticTest>(
-                annotations = listOf(*atomicfuNative(), provider<UseExtTestCaseGroupProvider>())
+            testClass<AbstractAtomicfuNativeWithInlinedFunInKlibDiagnosticTest>(
+                annotations = listOf(klibIrInliner(), *atomicfuNative(), provider<UseExtTestCaseGroupProvider>())
             ) {
                 model("backendDiagnostic/")
             }

@@ -35,7 +35,7 @@
             "type": "string"
           }
         },
-        "mustRunAllTestsOnChangesIn": {
+        "fullyAffectedBy": {
           "type": "array",
           "items": {
             "type": "string"

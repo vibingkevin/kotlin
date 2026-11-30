@@ -1,9 +1,10 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-coverage-convention")
+    id("project-tests-convention")
     id("require-explicit-types")
 }
 
@@ -54,7 +55,7 @@ kotlin {
 }
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         workingDir = rootDir
     }
 

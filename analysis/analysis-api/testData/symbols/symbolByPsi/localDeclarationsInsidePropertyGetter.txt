@@ -1,5 +1,4 @@
 KaLocalVariableSymbol:
-  anchorPsi: KtProperty
   annotations: []
   callableId: null
   contextParameters: []
@@ -16,14 +15,11 @@ KaLocalVariableSymbol:
   modality: FINAL
   name: localProp
   origin: SOURCE
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(localDeclarationsInsidePropertyGetter.kt)
   getContainingJvmClassName: null
@@ -32,7 +28,6 @@ KaLocalVariableSymbol:
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: null
   contextParameters: []
@@ -56,8 +51,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: localFun
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -72,11 +65,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: null
   importableFqName: null
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: null
   classKind: CLASS
@@ -93,8 +84,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: LocalClass
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -110,7 +99,6 @@ KaNamedClassSymbol:
   importableFqName: null
 
 KaTypeAliasSymbol:
-  anchorPsi: KtTypeAlias
   annotations: []
   classId: null
   expandedType: KaUsualClassType:
@@ -124,8 +112,6 @@ KaTypeAliasSymbol:
   modality: FINAL
   name: LocalTypealias
   origin: SOURCE
-  psi: KtTypeAlias
-  realPsi: KtTypeAlias
   typeParameters: []
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(localDeclarationsInsidePropertyGetter.kt)
@@ -134,10 +120,8 @@ KaTypeAliasSymbol:
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: KtProperty
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: KtProperty
     annotations: []
     callableId: null
     contextParameters: []
@@ -155,14 +139,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(/x)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getContainingFileSymbol: KaFileSymbol(localDeclarationsInsidePropertyGetter.kt)
     getContainingJvmClassName: LocalDeclarationsInsidePropertyGetterKt
@@ -173,7 +154,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtPropertyAccessor
     annotations: []
     callableId: null
     contextParameters: []
@@ -190,21 +170,17 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: SOURCE
-    psi: KtPropertyAccessor
-    realPsi: KtPropertyAccessor
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(localDeclarationsInsidePropertyGetter.kt)
     getContainingJvmClassName: LocalDeclarationsInsidePropertyGetterKt
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getX
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -217,6 +193,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -225,9 +202,6 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: x
   origin: SOURCE
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -240,5 +214,7 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: LocalDeclarationsInsidePropertyGetterKt
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getX
+  javaSetterName: null
   isInline: false
   importableFqName: x

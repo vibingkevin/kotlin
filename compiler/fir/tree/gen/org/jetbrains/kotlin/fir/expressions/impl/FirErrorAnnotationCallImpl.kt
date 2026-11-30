@@ -12,7 +12,6 @@ package org.jetbrains.kotlin.fir.expressions.impl
 
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.descriptors.annotations.AnnotationUseSiteTarget
-import org.jetbrains.kotlin.fir.FirImplementationDetail
 import org.jetbrains.kotlin.fir.MutableOrEmptyList
 import org.jetbrains.kotlin.fir.builder.toMutableOrEmpty
 import org.jetbrains.kotlin.fir.diagnostics.ConeDiagnostic
@@ -28,7 +27,7 @@ import org.jetbrains.kotlin.fir.visitors.FirVisitor
 import org.jetbrains.kotlin.fir.visitors.transformInplace
 
 internal class FirErrorAnnotationCallImpl(
-    override var source: KtSourceElement?,
+    override val source: KtSourceElement?,
     override var useSiteTarget: AnnotationUseSiteTarget?,
     override var annotationTypeRef: FirTypeRef,
     override var typeArguments: MutableOrEmptyList<FirTypeProjection>,
@@ -84,11 +83,6 @@ internal class FirErrorAnnotationCallImpl(
     }
 
     override fun replaceAnnotations(newAnnotations: List<FirAnnotation>) {}
-
-    @FirImplementationDetail
-    override fun replaceSource(newSource: KtSourceElement?) {
-        source = newSource
-    }
 
     override fun replaceUseSiteTarget(newUseSiteTarget: AnnotationUseSiteTarget?) {
         useSiteTarget = newUseSiteTarget

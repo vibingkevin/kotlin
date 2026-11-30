@@ -15,6 +15,8 @@ import org.jetbrains.kotlin.backend.common.linkage.partial.setupPartialLinkageCo
 import org.jetbrains.kotlin.backend.konan.CompilationSpawner
 import org.jetbrains.kotlin.backend.konan.KonanCompilationException
 import org.jetbrains.kotlin.backend.konan.KonanDriver
+import org.jetbrains.kotlin.backend.konan.llvm.LlvmStubsFlavorConflictNeedIsolate
+import org.jetbrains.kotlin.backend.konan.llvm.hasLlvmStubsFlavorConflict
 import org.jetbrains.kotlin.backend.konan.parseBinaryOptions
 import org.jetbrains.kotlin.backend.konan.setupFromArguments
 import org.jetbrains.kotlin.cli.CliDiagnostics
@@ -32,17 +34,18 @@ import org.jetbrains.kotlin.cli.create
 import org.jetbrains.kotlin.cli.jvm.compiler.EnvironmentConfigFiles
 import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreEnvironment
 import org.jetbrains.kotlin.cli.jvm.plugins.PluginCliParser
-import org.jetbrains.kotlin.cli.jvm.plugins.PluginsLoader
 import org.jetbrains.kotlin.cli.pipeline.CheckCompilationErrors.CheckDiagnosticCollector
 import org.jetbrains.kotlin.cli.report
+import org.jetbrains.kotlin.compilerRunner.toArgumentStrings
 import org.jetbrains.kotlin.config.*
 import org.jetbrains.kotlin.config.nativeBinaryOptions.BinaryOptions
-import org.jetbrains.kotlin.io.canonicalPathString
 import org.jetbrains.kotlin.ir.validation.IrValidationException
 import org.jetbrains.kotlin.konan.KonanPendingCompilationError
 import org.jetbrains.kotlin.konan.config.NativeConfigurationKeys
 import org.jetbrains.kotlin.konan.config.konanProducedArtifactKind
+import org.jetbrains.kotlin.konan.config.konanTarget
 import org.jetbrains.kotlin.konan.config.overrideKonanProperties
+import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.metadata.deserialization.BinaryVersion
 import org.jetbrains.kotlin.metadata.deserialization.MetadataVersion
 import org.jetbrains.kotlin.native.pipeline.NativeKlibCliPipeline
@@ -55,6 +58,9 @@ import org.jetbrains.kotlin.util.CompilerType
 import org.jetbrains.kotlin.util.PerformanceManagerImpl
 import org.jetbrains.kotlin.util.forEachStringMeasurement
 import org.jetbrains.kotlin.util.profile
+import java.io.File
+import java.lang.management.ManagementFactory
+import java.net.URLClassLoader
 
 class K2Native : CLICompiler<K2NativeCompilerArguments>() {
     override val platform: TargetPlatform = NativePlatforms.unspecifiedNativePlatform
@@ -103,6 +109,7 @@ class K2Native : CLICompiler<K2NativeCompilerArguments>() {
 
         val configuration = CompilerConfiguration.create()
 
+        configuration.put(CLIConfigurationKeys.ORIGINAL_MESSAGE_COLLECTOR_KEY, messageCollector)
         configuration.treatWarningsAsErrors = arguments.allWarningsAsErrors
 
         val collector = GroupingMessageCollector(messageCollector, arguments.allWarningsAsErrors, arguments.reportAllWarnings).also {
@@ -112,55 +119,130 @@ class K2Native : CLICompiler<K2NativeCompilerArguments>() {
 
         configuration.perfManager = performanceManager
         try {
-            withRootDisposable { rootDisposable ->
-                setupCommonArguments(configuration, arguments)
-                configuration.setupFromArguments(arguments, rootDisposable)
-                if (CheckDiagnosticCollector.checkHasErrorsAndReportToMessageCollector(configuration)) {
-                    return ExitCode.COMPILATION_ERROR
-                }
+            setupCommonArguments(configuration, arguments)
+            configuration.setupFromArguments(arguments)
+            if (CheckDiagnosticCollector.checkHasErrorsAndReportToMessageCollector(configuration)) {
+                return ExitCode.COMPILATION_ERROR
+            }
 
-                val canceledStatus = services[CompilationCanceledStatus::class.java]
-                ProgressIndicatorAndCompilationCanceledStatus.setCompilationCanceledStatus(canceledStatus)
-
-                try {
-                    setIdeaIoUseFallback()
-
-                    val code = doExecute(arguments, configuration, rootDisposable, services)
-
-                    performanceManager.notifyCompilationFinished()
-                    if (arguments.reportPerf) {
-                        collector.report(LOGGING, "PERF: " + performanceManager.getTargetInfo())
-                        performanceManager.forEachStringMeasurement {
-                            collector.report(LOGGING, "PERF: $it", null)
-                        }
-                    }
-
-                    if (arguments.dumpPerf != null) {
-                        performanceManager.dumpPerformanceReport(arguments.dumpPerf!!)
-                    }
-
-                    return if (CheckDiagnosticCollector.checkHasErrorsAndReportToMessageCollector(configuration)) ExitCode.COMPILATION_ERROR else code
-                } catch (e: CompilationCanceledException) {
-                    collector.reportCompilationCancelled(e)
-                    return ExitCode.OK
-                } catch (e: RuntimeException) {
-                    val cause = e.cause
-                    if (cause is CompilationCanceledException) {
-                        collector.reportCompilationCancelled(cause)
-                        return ExitCode.OK
-                    } else {
-                        throw e
+            configuration.konanTarget?.let { targetName ->
+                KonanTarget.predefinedTargets[targetName]?.let { target ->
+                    if (hasLlvmStubsFlavorConflict(target)) {
+                        return runK2NativeInSeparateProcess(arguments, collector)
                     }
                 }
             }
+
+            val canceledStatus = services[CompilationCanceledStatus::class.java]
+            ProgressIndicatorAndCompilationCanceledStatus.setCompilationCanceledStatus(canceledStatus)
+
+            val rootDisposable = Disposer.newDisposable("Disposable for ${CLICompiler::class.simpleName}.execImpl")
+            try {
+                setIdeaIoUseFallback()
+
+                val code = doExecute(arguments, configuration, rootDisposable)
+
+                performanceManager.notifyCompilationFinished()
+                if (arguments.reportPerf) {
+                    collector.report(LOGGING, "PERF: " + performanceManager.getTargetInfo())
+                    performanceManager.forEachStringMeasurement {
+                        collector.report(LOGGING, "PERF: $it", null)
+                    }
+                }
+
+                if (arguments.dumpPerf != null) {
+                    performanceManager.dumpPerformanceReport(arguments.dumpPerf!!)
+                }
+
+                return if (CheckDiagnosticCollector.checkHasErrorsAndReportToMessageCollector(configuration)) ExitCode.COMPILATION_ERROR else code
+            } catch (e: CompilationCanceledException) {
+                collector.reportCompilationCancelled(e)
+                return ExitCode.OK
+            } catch (e: RuntimeException) {
+                val cause = e.cause
+                if (cause is CompilationCanceledException) {
+                    collector.reportCompilationCancelled(cause)
+                    return ExitCode.OK
+                } else {
+                    throw e
+                }
+            } finally {
+                disposeRootInWriteAction(rootDisposable)
+            }
         } catch (_: CompilationErrorException) {
             return ExitCode.COMPILATION_ERROR
+        } catch (e: LlvmStubsFlavorConflictNeedIsolate) {
+            // CacheBuilder nested spawn / mid-compilation flavor switch: isolate whole compilation.
+            return runK2NativeInSeparateProcess(arguments, collector)
         } catch (t: Throwable) {
             MessageCollectorUtil.reportException(collector, t)
             return if (t is OutOfMemoryError || t.hasOOMCause()) ExitCode.OOM_ERROR else ExitCode.INTERNAL_ERROR
         } finally {
             collector.flush()
         }
+    }
+
+    /**
+     * libllvmstubs and libllvmstubs-ohos cannot coexist in one JVM (native.tests may compile OH and host targets
+     * in the same Gradle worker). Re-run the compiler in a fresh process with the same CLI arguments.
+     */
+    private fun runK2NativeInSeparateProcess(
+        arguments: K2NativeCompilerArguments,
+        messageCollector: MessageCollector,
+    ): ExitCode {
+        val javaBin = File(System.getProperty("java.home"), "bin/java")
+        val classpath = (K2Native::class.java.classLoader as? URLClassLoader)
+            ?.urLs?.joinToString(File.pathSeparator) { url ->
+                runCatching { File(url.toURI()).absolutePath }.getOrElse { url.path }
+            }
+            ?: System.getProperty("java.class.path")
+        // Match parent heap/VM tunables; KotlinNativeToolRunner defaults to -Xmx3g when unset.
+        val jvmArgs = ManagementFactory.getRuntimeMXBean().inputArguments
+            .filter { arg ->
+                when {
+                    arg == "-ea" || arg.startsWith("-Xmx") || arg.startsWith("-Xss") -> true
+                    arg.startsWith("-XX:StartFlightRecording") ||
+                        arg.startsWith("-XX:FlightRecorder") ||
+                        arg == "-XX:+FlightRecorder" ||
+                        arg == "-XX:-FlightRecorder" ||
+                        arg.startsWith("-XX:+HeapDump") ||
+                        arg.startsWith("-XX:-HeapDump") ||
+                        arg.startsWith("-XX:HeapDumpPath") ||
+                        arg.startsWith("-XX:ErrorFile") -> false
+                    arg.startsWith("-XX:") -> true
+                    else -> false
+                }
+            }
+            .let { args -> if (args.none { it.startsWith("-Xmx") }) args + "-Xmx3g" else args }
+        val propsToForward = listOf(
+            "kotlin.native.tool.runFromDaemon",
+            "kotlin.native.tool.safeLoadKonanLibrary",
+            MessageRenderer.PROPERTY_KEY,
+            "kotlin.home",
+            "kotlin.native.home",
+        )
+        val cmd = buildList {
+            add(javaBin.absolutePath)
+            addAll(jvmArgs)
+            propsToForward.forEach { key ->
+                System.getProperty(key)?.let { add("-D$key=$it") }
+            }
+            add("-cp")
+            add(classpath)
+            add("org.jetbrains.kotlin.cli.bc.K2Native")
+            addAll(arguments.toArgumentStrings())
+        }
+        messageCollector.report(LOGGING, "Re-running K/N compilation in an isolated JVM (LLVM stubs flavor switch)", null)
+        val process = ProcessBuilder(cmd)
+            .redirectErrorStream(true)
+            .start()
+        process.inputStream.bufferedReader().useLines { lines ->
+            lines.forEach { line ->
+                messageCollector.report(LOGGING, line, null)
+            }
+        }
+        val code = process.waitFor()
+        return ExitCode.entries.find { it.code == code } ?: ExitCode.COMPILATION_ERROR
     }
 
     private fun setupCommonArguments(configuration: CompilerConfiguration, arguments: K2NativeCompilerArguments) {
@@ -171,7 +253,6 @@ class K2Native : CLICompiler<K2NativeCompilerArguments>() {
         @NotNull arguments: K2NativeCompilerArguments,
         @NotNull configuration: CompilerConfiguration,
         @NotNull rootDisposable: Disposable,
-        services: Services,
     ): ExitCode {
 
         if (arguments.version) {
@@ -187,7 +268,6 @@ class K2Native : CLICompiler<K2NativeCompilerArguments>() {
                 arguments.pluginOrderConstraints,
                 configuration,
                 rootDisposable,
-                services[PluginsLoader::class.java],
             )
             if (pluginLoadResult != ExitCode.OK) return pluginLoadResult
 
@@ -206,7 +286,7 @@ class K2Native : CLICompiler<K2NativeCompilerArguments>() {
             // - intermediate Klib is compiled to binary by K2/Native backend
             if (isOneStageCompilation(arguments)) {
                 val intermediateKlib = createIntermediateKlib()
-                val klibArgs = prepareKlibArgumentsForOneStage(arguments, intermediateKlib.canonicalPathString())
+                val klibArgs = prepareKlibArgumentsForOneStage(arguments, intermediateKlib.canonicalPath)
                 val klibCompilationExitCode = doExecutePhasedKlibCompilation(
                     klibArgs, Services.EMPTY, @OptIn(MessageCollectorAccess::class) configuration.messageCollector,
                     isOneStageCompilation = true
@@ -229,6 +309,9 @@ class K2Native : CLICompiler<K2NativeCompilerArguments>() {
                     )
                 }
             }
+        } catch (e: LlvmStubsFlavorConflictNeedIsolate) {
+            // Propagate so doExecuteInAnOldWay can isolate in a fresh JVM.
+            throw e
         } catch (e: Throwable) {
             if (e is KonanCompilationException || e is CompilationErrorException || e is IrValidationException)
                 return ExitCode.COMPILATION_ERROR
@@ -281,50 +364,69 @@ class K2Native : CLICompiler<K2NativeCompilerArguments>() {
     ) {
         val perfManager = configuration.perfManager
 
-        val konanDriver = KonanDriver(environment.project, environment, configuration, perfManager) { arguments, setupConfiguration ->
-            val spawnedArguments = K2NativeCompilerArguments()
-            parseCommandLineArguments(arguments, spawnedArguments)
-            val spawnedConfiguration = CompilerConfiguration.create()
+        val konanDriver =
+            KonanDriver(environment.project, environment, configuration, perfManager, object : CompilationSpawner {
+                override fun spawn(configuration: CompilerConfiguration) {
+                    val spawnedArguments = K2NativeCompilerArguments()
+                    parseCommandLineArguments(emptyList(), spawnedArguments)
+                    val spawnedPerfManager = PerformanceManagerImpl.createChildIfNeeded(perfManager, start = true)
+                    configuration.perfManager = spawnedPerfManager
+                    @OptIn(CoreEnvironmentDeprecation::class)
+                    val spawnedEnvironment = KotlinCoreEnvironment.createForProduction(
+                        rootDisposable, configuration, EnvironmentConfigFiles.NATIVE_CONFIG_FILES
+                    )
+                    try {
+                        runKonanDriver(configuration, spawnedEnvironment, rootDisposable)
+                    } finally {
+                        perfManager?.addOtherUnitStats(spawnedPerfManager?.unitStats)
+                    }
+                }
 
-            val spawnedPerfManager = PerformanceManagerImpl.createChildIfNeeded(perfManager, start = true)
-            @OptIn(MessageCollectorAccess::class) // write access
-            spawnedConfiguration.messageCollector = configuration.messageCollector
-            spawnedConfiguration.perfManager = spawnedPerfManager
-            spawnedConfiguration.setupCommonArguments(spawnedArguments, this@K2Native::createMetadataVersion)
-            spawnedConfiguration.setupFromArguments(spawnedArguments, rootDisposable)
-            spawnedConfiguration.setupPartialLinkageConfig(configuration.partialLinkageConfig)
-            configuration.get(CommonConfigurationKeys.USE_FIR)?.let {
-                spawnedConfiguration.put(CommonConfigurationKeys.USE_FIR, it)
-            }
-            configuration.get(CommonConfigurationKeys.LANGUAGE_VERSION_SETTINGS)?.let {
-                spawnedConfiguration.put(CommonConfigurationKeys.LANGUAGE_VERSION_SETTINGS, it)
-            }
-            configuration[NativeConfigurationKeys.OVERRIDE_KONAN_PROPERTIES]?.let {
-                spawnedConfiguration.overrideKonanProperties = it
-            }
-            configuration.get(BinaryOptions.checkStateAtExternalCalls)?.let {
-                spawnedConfiguration.put(BinaryOptions.checkStateAtExternalCalls, it)
-            }
-            spawnedConfiguration.setupConfiguration()
+                override fun spawn(arguments: List<String>, setupConfiguration: CompilerConfiguration.() -> Unit) {
+                    val spawnedArguments = K2NativeCompilerArguments()
+                    parseCommandLineArguments(arguments, spawnedArguments)
+                    val spawnedConfiguration = CompilerConfiguration.create()
 
-            if (CheckDiagnosticCollector.checkHasErrorsAndReportToMessageCollector(spawnedConfiguration)) {
-                // Some errors during KotlinCoreEnvironment setup.
-                throw CompilationErrorException()
-            }
+                    val spawnedPerfManager = PerformanceManagerImpl.createChildIfNeeded(perfManager, start = true)
+                    @OptIn(MessageCollectorAccess::class) // write access
+                    spawnedConfiguration.messageCollector = configuration.messageCollector
+                    spawnedConfiguration.perfManager = spawnedPerfManager
+                    spawnedConfiguration.setupCommonArguments(spawnedArguments, this@K2Native::createMetadataVersion)
+                    spawnedConfiguration.setupFromArguments(spawnedArguments)
+                    spawnedConfiguration.setupPartialLinkageConfig(configuration.partialLinkageConfig)
+                    configuration.get(CommonConfigurationKeys.USE_FIR)?.let {
+                        spawnedConfiguration.put(CommonConfigurationKeys.USE_FIR, it)
+                    }
+                    configuration.get(CommonConfigurationKeys.LANGUAGE_VERSION_SETTINGS)?.let {
+                        spawnedConfiguration.put(CommonConfigurationKeys.LANGUAGE_VERSION_SETTINGS, it)
+                    }
+                    configuration[NativeConfigurationKeys.OVERRIDE_KONAN_PROPERTIES]?.let {
+                        spawnedConfiguration.overrideKonanProperties = it
+                    }
+                    configuration.get(BinaryOptions.checkStateAtExternalCalls)?.let {
+                        spawnedConfiguration.put(BinaryOptions.checkStateAtExternalCalls, it)
+                    }
+                    spawnedConfiguration.setupConfiguration()
 
-            val spawnedEnvironment = prepareEnvironment(spawnedArguments, spawnedConfiguration, rootDisposable)
-            // KT-71976: Should empty `arguments` be provided, prepareEnvironment() resets the keys for 1st compilation stage
-            // In order to keep them, they should be re-initialized with the second invocation of `setupConfiguration()` lambda below.
-            // Meanwhile, the first invocation is still needed to initialize other important keys before `prepareEnvironment()`
-            // TODO KT-72014: Remove the second invocation of `setupConfiguration()`
-            spawnedConfiguration.setupConfiguration()
+                    if (CheckDiagnosticCollector.checkHasErrorsAndReportToMessageCollector(spawnedConfiguration)) {
+                        // Some errors during KotlinCoreEnvironment setup.
+                        throw CompilationErrorException()
+                    }
 
-            try {
-                runKonanDriver(spawnedConfiguration, spawnedEnvironment, rootDisposable)
-            } finally {
-                perfManager?.addOtherUnitStats(spawnedPerfManager?.unitStats)
-            }
-        }
+                    val spawnedEnvironment = prepareEnvironment(spawnedArguments, spawnedConfiguration, rootDisposable)
+                    // KT-71976: Should empty `arguments` be provided, prepareEnvironment() resets the keys for 1st compilation stage
+                    // In order to keep them, they should be re-initialized with the second invocation of `setupConfiguration()` lambda below.
+                    // Meanwhile, the first invocation is still needed to initialize other important keys before `prepareEnvironment()`
+                    // TODO KT-72014: Remove the second invocation of `setupConfiguration()`
+                    spawnedConfiguration.setupConfiguration()
+
+                    try {
+                        runKonanDriver(spawnedConfiguration, spawnedEnvironment, rootDisposable)
+                    } finally {
+                        perfManager?.addOtherUnitStats(spawnedPerfManager?.unitStats)
+                    }
+                }
+            })
 
         konanDriver.run()
     }
@@ -373,15 +475,6 @@ class K2Native : CLICompiler<K2NativeCompilerArguments>() {
                 if (doMainNoExit(K2Native(), args, messageRenderer) != ExitCode.OK) {
                     throw KonanCompilationException("Compilation finished with errors")
                 }
-            }
-        }
-
-        private inline fun <T> withRootDisposable(block: (rootDisposable: Disposable) -> T): T {
-            val rootDisposable = Disposer.newDisposable("Disposable for ${CLICompiler::class.simpleName}.execImpl")
-            try {
-                return block(rootDisposable)
-            } finally {
-                disposeRootInWriteAction(rootDisposable)
             }
         }
     }

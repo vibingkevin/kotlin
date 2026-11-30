@@ -8,16 +8,20 @@ import JdkMajorVersion.JDK_21_0
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
     id("require-explicit-types")
 }
 
 dependencies {
     testFixturesApi(platform(libs.junit.bom))
     testFixturesApi(libs.junit.jupiter.api)
+    testFixturesApi(libs.junit4)
+    testFixturesCompileOnly(kotlinTest("junit"))
 
     testFixturesApi(testFixtures(project(":compiler:tests-common")))
     testFixturesApi(project(":compiler:fir:checkers"))
@@ -32,6 +36,7 @@ dependencies {
     testFixturesCompileOnly(intellijCore())
 
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.vintage.engine)
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 
@@ -44,7 +49,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask(maxHeapSize = testMaxHeapSizeLarge, defineJDKEnvVariables = listOf(JDK_1_8, JDK_21_0))
+    testTask(maxHeapSizeMb = 3072, jUnitMode = JUnitMode.JUnit5, defineJDKEnvVariables = listOf(JDK_1_8, JDK_21_0))
 
     testGenerator("org.jetbrains.kotlin.fir.TestGeneratorForLegacyFirTestsKt", generateTestsInBuildDirectory = true)
 

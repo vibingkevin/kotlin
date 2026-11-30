@@ -1,0 +1,13 @@
+# HiLog NDK cinterop for HarmonyOS.
+#
+# Why this exists: Kermit does not bind hilog at all — its ohosMain PlatformLogWriter.actual
+# resolves to CommonWriter (println). The DFX puncture still needs a hilog sink, so the binding
+# lives here.
+#
+# Link options follow the OH NDK usage (-lhilog_ndk.z, C++ mode).
+package = dfxhilog
+headers = hilog/log.h
+headerFilter = hilog/log.h
+linkerOpts = -lhilog_ndk.z
+language = C++
+compilerOpts = -std=c++17

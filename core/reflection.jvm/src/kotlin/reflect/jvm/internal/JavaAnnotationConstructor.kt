@@ -8,11 +8,8 @@ package kotlin.reflect.jvm.internal
 import org.jetbrains.kotlin.descriptors.runtime.structure.desc
 import java.lang.reflect.Method
 import kotlin.LazyThreadSafetyMode.PUBLICATION
-import kotlin.jvm.internal.CallableReference
 import kotlin.jvm.internal.FunctionBase
 import kotlin.metadata.Modality
-import kotlin.reflect.ExperimentalCompanionExtensions
-import kotlin.reflect.KClass
 import kotlin.reflect.KParameter
 import kotlin.reflect.KType
 import kotlin.reflect.KTypeParameter
@@ -65,9 +62,6 @@ internal class JavaAnnotationConstructor(
     override val arity: Int get() = methods.size
     override val overridden: Collection<ReflectKFunction> get() = emptyList()
 
-    @ExperimentalCompanionExtensions
-    override val companionExtensionClass: KClass<*>? get() = null
-
     override val caller: Caller<*> by lazy(PUBLICATION) {
         AnnotationConstructorCaller(klass.java, methods.map { it.name }, POSITIONAL_CALL, JAVA, methods)
     }
@@ -79,11 +73,6 @@ internal class JavaAnnotationConstructor(
     override fun shallowCopy(container: KDeclarationContainerImpl, overriddenStorage: KCallableOverriddenStorage): ReflectKCallable<Any?> {
         require(overriddenStorage == KCallableOverriddenStorage.EMPTY) { "Constructors cannot have fake overrides: $this" }
         return JavaAnnotationConstructor(klass)
-    }
-
-    override fun rebind(boundReceiver: Any?): ReflectKCallable<Any?> {
-        require(boundReceiver === CallableReference.NO_RECEIVER) { "Annotation constructors cannot have bound receivers: $this" }
-        return this
     }
 
     override fun equals(other: Any?): Boolean {

@@ -1,0 +1,670 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Image>
+final class platform.ImageKit.Image/ImagePacker_Opts_ : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/ImagePacker_Opts_|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/ImagePacker_Opts_.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var format // platform.ImageKit.Image/ImagePacker_Opts_.format|{}format[100]
+        final fun <get-format>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/ImagePacker_Opts_.format.<get-format>|<get-format>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-format>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/ImagePacker_Opts_.format.<set-format>|<set-format>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var quality // platform.ImageKit.Image/ImagePacker_Opts_.quality|{}quality[100]
+        final fun <get-quality>(): kotlin/Int // platform.ImageKit.Image/ImagePacker_Opts_.quality.<get-quality>|<get-quality>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-quality>(kotlin/Int) // platform.ImageKit.Image/ImagePacker_Opts_.quality.<set-quality>|<set-quality>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/ImagePacker_Opts_.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageComponent : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageComponent|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageComponent.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var byteBuffer // platform.ImageKit.Image/OhosImageComponent.byteBuffer|{}byteBuffer[100]
+        final fun <get-byteBuffer>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.ImageKit.Image/OhosImageComponent.byteBuffer.<get-byteBuffer>|<get-byteBuffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-byteBuffer>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.ImageKit.Image/OhosImageComponent.byteBuffer.<set-byteBuffer>|<set-byteBuffer>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var componentType // platform.ImageKit.Image/OhosImageComponent.componentType|{}componentType[100]
+        final fun <get-componentType>(): kotlin/Int // platform.ImageKit.Image/OhosImageComponent.componentType.<get-componentType>|<get-componentType>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-componentType>(kotlin/Int) // platform.ImageKit.Image/OhosImageComponent.componentType.<set-componentType>|<set-componentType>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var pixelStride // platform.ImageKit.Image/OhosImageComponent.pixelStride|{}pixelStride[100]
+        final fun <get-pixelStride>(): kotlin/Int // platform.ImageKit.Image/OhosImageComponent.pixelStride.<get-pixelStride>|<get-pixelStride>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-pixelStride>(kotlin/Int) // platform.ImageKit.Image/OhosImageComponent.pixelStride.<set-pixelStride>|<set-pixelStride>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var rowStride // platform.ImageKit.Image/OhosImageComponent.rowStride|{}rowStride[100]
+        final fun <get-rowStride>(): kotlin/Int // platform.ImageKit.Image/OhosImageComponent.rowStride.<get-rowStride>|<get-rowStride>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-rowStride>(kotlin/Int) // platform.ImageKit.Image/OhosImageComponent.rowStride.<set-rowStride>|<set-rowStride>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var size // platform.ImageKit.Image/OhosImageComponent.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.ImageKit.Image/OhosImageComponent.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/ULong) // platform.ImageKit.Image/OhosImageComponent.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageComponent.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.ImageKit.Image/OhosImageDecodingOps : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageDecodingOps|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageDecodingOps.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val region // platform.ImageKit.Image/OhosImageDecodingOps.region|{}region[100]
+        final fun <get-region>(): platform.ImageKit.Image/OhosImageRegion // platform.ImageKit.Image/OhosImageDecodingOps.region.<get-region>|<get-region>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final val size // platform.ImageKit.Image/OhosImageDecodingOps.size|{}size[100]
+        final fun <get-size>(): platform.ImageKit.Image/OhosImageSize // platform.ImageKit.Image/OhosImageDecodingOps.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final var editable // platform.ImageKit.Image/OhosImageDecodingOps.editable|{}editable[100]
+        final fun <get-editable>(): kotlin/Byte // platform.ImageKit.Image/OhosImageDecodingOps.editable.<get-editable>|<get-editable>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-editable>(kotlin/Byte) // platform.ImageKit.Image/OhosImageDecodingOps.editable.<set-editable>|<set-editable>(kotlin.Byte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var fitDensity // platform.ImageKit.Image/OhosImageDecodingOps.fitDensity|{}fitDensity[100]
+        final fun <get-fitDensity>(): kotlin/Int // platform.ImageKit.Image/OhosImageDecodingOps.fitDensity.<get-fitDensity>|<get-fitDensity>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-fitDensity>(kotlin/Int) // platform.ImageKit.Image/OhosImageDecodingOps.fitDensity.<set-fitDensity>|<set-fitDensity>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var index // platform.ImageKit.Image/OhosImageDecodingOps.index|{}index[100]
+        final fun <get-index>(): kotlin/UInt // platform.ImageKit.Image/OhosImageDecodingOps.index.<get-index>|<get-index>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-index>(kotlin/UInt) // platform.ImageKit.Image/OhosImageDecodingOps.index.<set-index>|<set-index>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var pixelFormat // platform.ImageKit.Image/OhosImageDecodingOps.pixelFormat|{}pixelFormat[100]
+        final fun <get-pixelFormat>(): kotlin/Int // platform.ImageKit.Image/OhosImageDecodingOps.pixelFormat.<get-pixelFormat>|<get-pixelFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-pixelFormat>(kotlin/Int) // platform.ImageKit.Image/OhosImageDecodingOps.pixelFormat.<set-pixelFormat>|<set-pixelFormat>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var rotate // platform.ImageKit.Image/OhosImageDecodingOps.rotate|{}rotate[100]
+        final fun <get-rotate>(): kotlin/UInt // platform.ImageKit.Image/OhosImageDecodingOps.rotate.<get-rotate>|<get-rotate>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-rotate>(kotlin/UInt) // platform.ImageKit.Image/OhosImageDecodingOps.rotate.<set-rotate>|<set-rotate>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var sampleSize // platform.ImageKit.Image/OhosImageDecodingOps.sampleSize|{}sampleSize[100]
+        final fun <get-sampleSize>(): kotlin/UInt // platform.ImageKit.Image/OhosImageDecodingOps.sampleSize.<get-sampleSize>|<get-sampleSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-sampleSize>(kotlin/UInt) // platform.ImageKit.Image/OhosImageDecodingOps.sampleSize.<set-sampleSize>|<set-sampleSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageDecodingOps.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=48) */
+}
+
+final class platform.ImageKit.Image/OhosImageReceiverInfo : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageReceiverInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageReceiverInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var capicity // platform.ImageKit.Image/OhosImageReceiverInfo.capicity|{}capicity[100]
+        final fun <get-capicity>(): kotlin/Int // platform.ImageKit.Image/OhosImageReceiverInfo.capicity.<get-capicity>|<get-capicity>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-capicity>(kotlin/Int) // platform.ImageKit.Image/OhosImageReceiverInfo.capicity.<set-capicity>|<set-capicity>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var format // platform.ImageKit.Image/OhosImageReceiverInfo.format|{}format[100]
+        final fun <get-format>(): kotlin/Int // platform.ImageKit.Image/OhosImageReceiverInfo.format.<get-format>|<get-format>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-format>(kotlin/Int) // platform.ImageKit.Image/OhosImageReceiverInfo.format.<set-format>|<set-format>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var height // platform.ImageKit.Image/OhosImageReceiverInfo.height|{}height[100]
+        final fun <get-height>(): kotlin/Int // platform.ImageKit.Image/OhosImageReceiverInfo.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-height>(kotlin/Int) // platform.ImageKit.Image/OhosImageReceiverInfo.height.<set-height>|<set-height>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var width // platform.ImageKit.Image/OhosImageReceiverInfo.width|{}width[100]
+        final fun <get-width>(): kotlin/Int // platform.ImageKit.Image/OhosImageReceiverInfo.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-width>(kotlin/Int) // platform.ImageKit.Image/OhosImageReceiverInfo.width.<set-width>|<set-width>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageReceiverInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageRect : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageRect|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageRect.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var height // platform.ImageKit.Image/OhosImageRect.height|{}height[100]
+        final fun <get-height>(): kotlin/Int // platform.ImageKit.Image/OhosImageRect.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-height>(kotlin/Int) // platform.ImageKit.Image/OhosImageRect.height.<set-height>|<set-height>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var width // platform.ImageKit.Image/OhosImageRect.width|{}width[100]
+        final fun <get-width>(): kotlin/Int // platform.ImageKit.Image/OhosImageRect.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-width>(kotlin/Int) // platform.ImageKit.Image/OhosImageRect.width.<set-width>|<set-width>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var x // platform.ImageKit.Image/OhosImageRect.x|{}x[100]
+        final fun <get-x>(): kotlin/Int // platform.ImageKit.Image/OhosImageRect.x.<get-x>|<get-x>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-x>(kotlin/Int) // platform.ImageKit.Image/OhosImageRect.x.<set-x>|<set-x>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var y // platform.ImageKit.Image/OhosImageRect.y|{}y[100]
+        final fun <get-y>(): kotlin/Int // platform.ImageKit.Image/OhosImageRect.y.<get-y>|<get-y>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-y>(kotlin/Int) // platform.ImageKit.Image/OhosImageRect.y.<set-y>|<set-y>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageRect.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageRegion : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageRegion|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageRegion.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var height // platform.ImageKit.Image/OhosImageRegion.height|{}height[100]
+        final fun <get-height>(): kotlin/Int // platform.ImageKit.Image/OhosImageRegion.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-height>(kotlin/Int) // platform.ImageKit.Image/OhosImageRegion.height.<set-height>|<set-height>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var width // platform.ImageKit.Image/OhosImageRegion.width|{}width[100]
+        final fun <get-width>(): kotlin/Int // platform.ImageKit.Image/OhosImageRegion.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-width>(kotlin/Int) // platform.ImageKit.Image/OhosImageRegion.width.<set-width>|<set-width>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var x // platform.ImageKit.Image/OhosImageRegion.x|{}x[100]
+        final fun <get-x>(): kotlin/Int // platform.ImageKit.Image/OhosImageRegion.x.<get-x>|<get-x>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-x>(kotlin/Int) // platform.ImageKit.Image/OhosImageRegion.x.<set-x>|<set-x>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var y // platform.ImageKit.Image/OhosImageRegion.y|{}y[100]
+        final fun <get-y>(): kotlin/Int // platform.ImageKit.Image/OhosImageRegion.y.<get-y>|<get-y>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-y>(kotlin/Int) // platform.ImageKit.Image/OhosImageRegion.y.<set-y>|<set-y>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageRegion.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageSize : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSize|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSize.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var height // platform.ImageKit.Image/OhosImageSize.height|{}height[100]
+        final fun <get-height>(): kotlin/Int // platform.ImageKit.Image/OhosImageSize.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-height>(kotlin/Int) // platform.ImageKit.Image/OhosImageSize.height.<set-height>|<set-height>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var width // platform.ImageKit.Image/OhosImageSize.width|{}width[100]
+        final fun <get-width>(): kotlin/Int // platform.ImageKit.Image/OhosImageSize.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-width>(kotlin/Int) // platform.ImageKit.Image/OhosImageSize.width.<set-width>|<set-width>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSize.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.ImageKit.Image/OhosImageSource : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSource|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSource.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var buffer // platform.ImageKit.Image/OhosImageSource.buffer|{}buffer[100]
+        final fun <get-buffer>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.ImageKit.Image/OhosImageSource.buffer.<get-buffer>|<get-buffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-buffer>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.ImageKit.Image/OhosImageSource.buffer.<set-buffer>|<set-buffer>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var bufferSize // platform.ImageKit.Image/OhosImageSource.bufferSize|{}bufferSize[100]
+        final fun <get-bufferSize>(): kotlin/ULong // platform.ImageKit.Image/OhosImageSource.bufferSize.<get-bufferSize>|<get-bufferSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-bufferSize>(kotlin/ULong) // platform.ImageKit.Image/OhosImageSource.bufferSize.<set-bufferSize>|<set-bufferSize>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var fd // platform.ImageKit.Image/OhosImageSource.fd|{}fd[100]
+        final fun <get-fd>(): kotlin/Int // platform.ImageKit.Image/OhosImageSource.fd.<get-fd>|<get-fd>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-fd>(kotlin/Int) // platform.ImageKit.Image/OhosImageSource.fd.<set-fd>|<set-fd>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var uri // platform.ImageKit.Image/OhosImageSource.uri|{}uri[100]
+        final fun <get-uri>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OhosImageSource.uri.<get-uri>|<get-uri>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-uri>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OhosImageSource.uri.<set-uri>|<set-uri>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var uriSize // platform.ImageKit.Image/OhosImageSource.uriSize|{}uriSize[100]
+        final fun <get-uriSize>(): kotlin/ULong // platform.ImageKit.Image/OhosImageSource.uriSize.<get-uriSize>|<get-uriSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-uriSize>(kotlin/ULong) // platform.ImageKit.Image/OhosImageSource.uriSize.<set-uriSize>|<set-uriSize>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSource.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.ImageKit.Image/OhosImageSourceDelayTimeList : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSourceDelayTimeList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSourceDelayTimeList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var delayTimeList // platform.ImageKit.Image/OhosImageSourceDelayTimeList.delayTimeList|{}delayTimeList[100]
+        final fun <get-delayTimeList>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/IntVarOf<kotlin/Int>>? // platform.ImageKit.Image/OhosImageSourceDelayTimeList.delayTimeList.<get-delayTimeList>|<get-delayTimeList>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-delayTimeList>(kotlinx.cinterop/CPointer<kotlinx.cinterop/IntVarOf<kotlin/Int>>?) // platform.ImageKit.Image/OhosImageSourceDelayTimeList.delayTimeList.<set-delayTimeList>|<set-delayTimeList>(kotlinx.cinterop.CPointer<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var size // platform.ImageKit.Image/OhosImageSourceDelayTimeList.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.ImageKit.Image/OhosImageSourceDelayTimeList.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/ULong) // platform.ImageKit.Image/OhosImageSourceDelayTimeList.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSourceDelayTimeList.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageSourceInfo : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSourceInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSourceInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val size // platform.ImageKit.Image/OhosImageSourceInfo.size|{}size[100]
+        final fun <get-size>(): platform.ImageKit.Image/OhosImageSize // platform.ImageKit.Image/OhosImageSourceInfo.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final var alphaType // platform.ImageKit.Image/OhosImageSourceInfo.alphaType|{}alphaType[100]
+        final fun <get-alphaType>(): kotlin/Int // platform.ImageKit.Image/OhosImageSourceInfo.alphaType.<get-alphaType>|<get-alphaType>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-alphaType>(kotlin/Int) // platform.ImageKit.Image/OhosImageSourceInfo.alphaType.<set-alphaType>|<set-alphaType>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var colorSpace // platform.ImageKit.Image/OhosImageSourceInfo.colorSpace|{}colorSpace[100]
+        final fun <get-colorSpace>(): kotlin/Int // platform.ImageKit.Image/OhosImageSourceInfo.colorSpace.<get-colorSpace>|<get-colorSpace>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-colorSpace>(kotlin/Int) // platform.ImageKit.Image/OhosImageSourceInfo.colorSpace.<set-colorSpace>|<set-colorSpace>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var density // platform.ImageKit.Image/OhosImageSourceInfo.density|{}density[100]
+        final fun <get-density>(): kotlin/Int // platform.ImageKit.Image/OhosImageSourceInfo.density.<get-density>|<get-density>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-density>(kotlin/Int) // platform.ImageKit.Image/OhosImageSourceInfo.density.<set-density>|<set-density>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var pixelFormat // platform.ImageKit.Image/OhosImageSourceInfo.pixelFormat|{}pixelFormat[100]
+        final fun <get-pixelFormat>(): kotlin/Int // platform.ImageKit.Image/OhosImageSourceInfo.pixelFormat.<get-pixelFormat>|<get-pixelFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-pixelFormat>(kotlin/Int) // platform.ImageKit.Image/OhosImageSourceInfo.pixelFormat.<set-pixelFormat>|<set-pixelFormat>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSourceInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=24) */
+}
+
+final class platform.ImageKit.Image/OhosImageSourceOps : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSourceOps|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSourceOps.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val size // platform.ImageKit.Image/OhosImageSourceOps.size|{}size[100]
+        final fun <get-size>(): platform.ImageKit.Image/OhosImageSize // platform.ImageKit.Image/OhosImageSourceOps.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var density // platform.ImageKit.Image/OhosImageSourceOps.density|{}density[100]
+        final fun <get-density>(): kotlin/Int // platform.ImageKit.Image/OhosImageSourceOps.density.<get-density>|<get-density>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-density>(kotlin/Int) // platform.ImageKit.Image/OhosImageSourceOps.density.<set-density>|<set-density>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var pixelFormat // platform.ImageKit.Image/OhosImageSourceOps.pixelFormat|{}pixelFormat[100]
+        final fun <get-pixelFormat>(): kotlin/Int // platform.ImageKit.Image/OhosImageSourceOps.pixelFormat.<get-pixelFormat>|<get-pixelFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-pixelFormat>(kotlin/Int) // platform.ImageKit.Image/OhosImageSourceOps.pixelFormat.<set-pixelFormat>|<set-pixelFormat>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSourceOps.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageSourceProperty : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSourceProperty|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSourceProperty.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var size // platform.ImageKit.Image/OhosImageSourceProperty.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.ImageKit.Image/OhosImageSourceProperty.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/ULong) // platform.ImageKit.Image/OhosImageSourceProperty.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var value // platform.ImageKit.Image/OhosImageSourceProperty.value|{}value[100]
+        final fun <get-value>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OhosImageSourceProperty.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-value>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OhosImageSourceProperty.value.<set-value>|<set-value>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSourceProperty.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageSourceSupportedFormat : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSourceSupportedFormat|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSourceSupportedFormat.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var format // platform.ImageKit.Image/OhosImageSourceSupportedFormat.format|{}format[100]
+        final fun <get-format>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OhosImageSourceSupportedFormat.format.<get-format>|<get-format>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-format>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OhosImageSourceSupportedFormat.format.<set-format>|<set-format>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var size // platform.ImageKit.Image/OhosImageSourceSupportedFormat.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.ImageKit.Image/OhosImageSourceSupportedFormat.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/ULong) // platform.ImageKit.Image/OhosImageSourceSupportedFormat.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSourceSupportedFormat.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageSourceSupportedFormatList : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSourceSupportedFormatList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSourceSupportedFormatList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var size // platform.ImageKit.Image/OhosImageSourceSupportedFormatList.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.ImageKit.Image/OhosImageSourceSupportedFormatList.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/ULong) // platform.ImageKit.Image/OhosImageSourceSupportedFormatList.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var supportedFormatList // platform.ImageKit.Image/OhosImageSourceSupportedFormatList.supportedFormatList|{}supportedFormatList[100]
+        final fun <get-supportedFormatList>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.ImageKit.Image/OhosImageSourceSupportedFormat>>>? // platform.ImageKit.Image/OhosImageSourceSupportedFormatList.supportedFormatList.<get-supportedFormatList>|<get-supportedFormatList>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-supportedFormatList>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.ImageKit.Image/OhosImageSourceSupportedFormat>>>?) // platform.ImageKit.Image/OhosImageSourceSupportedFormatList.supportedFormatList.<set-supportedFormatList>|<set-supportedFormatList>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.ImageKit.Image.OhosImageSourceSupportedFormat>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSourceSupportedFormatList.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.ImageKit.Image/OhosImageSourceUpdateData : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosImageSourceUpdateData|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosImageSourceUpdateData.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var buffer // platform.ImageKit.Image/OhosImageSourceUpdateData.buffer|{}buffer[100]
+        final fun <get-buffer>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.ImageKit.Image/OhosImageSourceUpdateData.buffer.<get-buffer>|<get-buffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-buffer>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.ImageKit.Image/OhosImageSourceUpdateData.buffer.<set-buffer>|<set-buffer>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bufferSize // platform.ImageKit.Image/OhosImageSourceUpdateData.bufferSize|{}bufferSize[100]
+        final fun <get-bufferSize>(): kotlin/ULong // platform.ImageKit.Image/OhosImageSourceUpdateData.bufferSize.<get-bufferSize>|<get-bufferSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-bufferSize>(kotlin/ULong) // platform.ImageKit.Image/OhosImageSourceUpdateData.bufferSize.<set-bufferSize>|<set-bufferSize>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var isCompleted // platform.ImageKit.Image/OhosImageSourceUpdateData.isCompleted|{}isCompleted[100]
+        final fun <get-isCompleted>(): kotlin/Byte // platform.ImageKit.Image/OhosImageSourceUpdateData.isCompleted.<get-isCompleted>|<get-isCompleted>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-isCompleted>(kotlin/Byte) // platform.ImageKit.Image/OhosImageSourceUpdateData.isCompleted.<set-isCompleted>|<set-isCompleted>(kotlin.Byte){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var offset // platform.ImageKit.Image/OhosImageSourceUpdateData.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.ImageKit.Image/OhosImageSourceUpdateData.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-offset>(kotlin/UInt) // platform.ImageKit.Image/OhosImageSourceUpdateData.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var updateLength // platform.ImageKit.Image/OhosImageSourceUpdateData.updateLength|{}updateLength[100]
+        final fun <get-updateLength>(): kotlin/UInt // platform.ImageKit.Image/OhosImageSourceUpdateData.updateLength.<get-updateLength>|<get-updateLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-updateLength>(kotlin/UInt) // platform.ImageKit.Image/OhosImageSourceUpdateData.updateLength.<set-updateLength>|<set-updateLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosImageSourceUpdateData.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.ImageKit.Image/OhosPixelMapCreateOps : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosPixelMapCreateOps|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosPixelMapCreateOps.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var alphaType // platform.ImageKit.Image/OhosPixelMapCreateOps.alphaType|{}alphaType[100]
+        final fun <get-alphaType>(): kotlin/UInt // platform.ImageKit.Image/OhosPixelMapCreateOps.alphaType.<get-alphaType>|<get-alphaType>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-alphaType>(kotlin/UInt) // platform.ImageKit.Image/OhosPixelMapCreateOps.alphaType.<set-alphaType>|<set-alphaType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var editable // platform.ImageKit.Image/OhosPixelMapCreateOps.editable|{}editable[100]
+        final fun <get-editable>(): kotlin/UInt // platform.ImageKit.Image/OhosPixelMapCreateOps.editable.<get-editable>|<get-editable>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-editable>(kotlin/UInt) // platform.ImageKit.Image/OhosPixelMapCreateOps.editable.<set-editable>|<set-editable>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var height // platform.ImageKit.Image/OhosPixelMapCreateOps.height|{}height[100]
+        final fun <get-height>(): kotlin/UInt // platform.ImageKit.Image/OhosPixelMapCreateOps.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-height>(kotlin/UInt) // platform.ImageKit.Image/OhosPixelMapCreateOps.height.<set-height>|<set-height>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var pixelFormat // platform.ImageKit.Image/OhosPixelMapCreateOps.pixelFormat|{}pixelFormat[100]
+        final fun <get-pixelFormat>(): kotlin/Int // platform.ImageKit.Image/OhosPixelMapCreateOps.pixelFormat.<get-pixelFormat>|<get-pixelFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pixelFormat>(kotlin/Int) // platform.ImageKit.Image/OhosPixelMapCreateOps.pixelFormat.<set-pixelFormat>|<set-pixelFormat>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var scaleMode // platform.ImageKit.Image/OhosPixelMapCreateOps.scaleMode|{}scaleMode[100]
+        final fun <get-scaleMode>(): kotlin/UInt // platform.ImageKit.Image/OhosPixelMapCreateOps.scaleMode.<get-scaleMode>|<get-scaleMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-scaleMode>(kotlin/UInt) // platform.ImageKit.Image/OhosPixelMapCreateOps.scaleMode.<set-scaleMode>|<set-scaleMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var width // platform.ImageKit.Image/OhosPixelMapCreateOps.width|{}width[100]
+        final fun <get-width>(): kotlin/UInt // platform.ImageKit.Image/OhosPixelMapCreateOps.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-width>(kotlin/UInt) // platform.ImageKit.Image/OhosPixelMapCreateOps.width.<set-width>|<set-width>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosPixelMapCreateOps.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=24) */
+}
+
+final class platform.ImageKit.Image/OhosPixelMapInfos : kotlinx.cinterop/CStructVar { // platform.ImageKit.Image/OhosPixelMapInfos|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ImageKit.Image/OhosPixelMapInfos.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var height // platform.ImageKit.Image/OhosPixelMapInfos.height|{}height[100]
+        final fun <get-height>(): kotlin/UInt // platform.ImageKit.Image/OhosPixelMapInfos.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-height>(kotlin/UInt) // platform.ImageKit.Image/OhosPixelMapInfos.height.<set-height>|<set-height>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var pixelFormat // platform.ImageKit.Image/OhosPixelMapInfos.pixelFormat|{}pixelFormat[100]
+        final fun <get-pixelFormat>(): kotlin/Int // platform.ImageKit.Image/OhosPixelMapInfos.pixelFormat.<get-pixelFormat>|<get-pixelFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-pixelFormat>(kotlin/Int) // platform.ImageKit.Image/OhosPixelMapInfos.pixelFormat.<set-pixelFormat>|<set-pixelFormat>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var rowSize // platform.ImageKit.Image/OhosPixelMapInfos.rowSize|{}rowSize[100]
+        final fun <get-rowSize>(): kotlin/UInt // platform.ImageKit.Image/OhosPixelMapInfos.rowSize.<get-rowSize>|<get-rowSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-rowSize>(kotlin/UInt) // platform.ImageKit.Image/OhosPixelMapInfos.rowSize.<set-rowSize>|<set-rowSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var width // platform.ImageKit.Image/OhosPixelMapInfos.width|{}width[100]
+        final fun <get-width>(): kotlin/UInt // platform.ImageKit.Image/OhosPixelMapInfos.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-width>(kotlin/UInt) // platform.ImageKit.Image/OhosPixelMapInfos.width.<set-width>|<set-width>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ImageKit.Image/OhosPixelMapInfos.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final const val platform.ImageKit.Image/IMAGE_RESULT_ADD_PIXEL_MAP_FAILED // platform.ImageKit.Image/IMAGE_RESULT_ADD_PIXEL_MAP_FAILED|{}IMAGE_RESULT_ADD_PIXEL_MAP_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_ADD_PIXEL_MAP_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_ADD_PIXEL_MAP_FAILED.<get-IMAGE_RESULT_ADD_PIXEL_MAP_FAILED>|<get-IMAGE_RESULT_ADD_PIXEL_MAP_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_ALLOCATER_TYPE_ERROR // platform.ImageKit.Image/IMAGE_RESULT_ALLOCATER_TYPE_ERROR|{}IMAGE_RESULT_ALLOCATER_TYPE_ERROR[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_ALLOCATER_TYPE_ERROR>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_ALLOCATER_TYPE_ERROR.<get-IMAGE_RESULT_ALLOCATER_TYPE_ERROR>|<get-IMAGE_RESULT_ALLOCATER_TYPE_ERROR>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_ALPHA_TYPE_ERROR // platform.ImageKit.Image/IMAGE_RESULT_ALPHA_TYPE_ERROR|{}IMAGE_RESULT_ALPHA_TYPE_ERROR[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_ALPHA_TYPE_ERROR>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_ALPHA_TYPE_ERROR.<get-IMAGE_RESULT_ALPHA_TYPE_ERROR>|<get-IMAGE_RESULT_ALPHA_TYPE_ERROR>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_BAD_PARAMETER // platform.ImageKit.Image/IMAGE_RESULT_BAD_PARAMETER|{}IMAGE_RESULT_BAD_PARAMETER[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_BAD_PARAMETER>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_BAD_PARAMETER.<get-IMAGE_RESULT_BAD_PARAMETER>|<get-IMAGE_RESULT_BAD_PARAMETER>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_BASE // platform.ImageKit.Image/IMAGE_RESULT_BASE|{}IMAGE_RESULT_BASE[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_BASE>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_BASE.<get-IMAGE_RESULT_BASE>|<get-IMAGE_RESULT_BASE>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_CHECK_FORMAT_ERROR // platform.ImageKit.Image/IMAGE_RESULT_CHECK_FORMAT_ERROR|{}IMAGE_RESULT_CHECK_FORMAT_ERROR[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_CHECK_FORMAT_ERROR>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_CHECK_FORMAT_ERROR.<get-IMAGE_RESULT_CHECK_FORMAT_ERROR>|<get-IMAGE_RESULT_CHECK_FORMAT_ERROR>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_COLOR_CONVERT // platform.ImageKit.Image/IMAGE_RESULT_COLOR_CONVERT|{}IMAGE_RESULT_COLOR_CONVERT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_COLOR_CONVERT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_COLOR_CONVERT.<get-IMAGE_RESULT_COLOR_CONVERT>|<get-IMAGE_RESULT_COLOR_CONVERT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_CREATE_DECODER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_CREATE_DECODER_FAILED|{}IMAGE_RESULT_CREATE_DECODER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_CREATE_DECODER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_CREATE_DECODER_FAILED.<get-IMAGE_RESULT_CREATE_DECODER_FAILED>|<get-IMAGE_RESULT_CREATE_DECODER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_CREATE_ENCODER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_CREATE_ENCODER_FAILED|{}IMAGE_RESULT_CREATE_ENCODER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_CREATE_ENCODER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_CREATE_ENCODER_FAILED.<get-IMAGE_RESULT_CREATE_ENCODER_FAILED>|<get-IMAGE_RESULT_CREATE_ENCODER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_CREATE_SURFACE_FAILED // platform.ImageKit.Image/IMAGE_RESULT_CREATE_SURFACE_FAILED|{}IMAGE_RESULT_CREATE_SURFACE_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_CREATE_SURFACE_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_CREATE_SURFACE_FAILED.<get-IMAGE_RESULT_CREATE_SURFACE_FAILED>|<get-IMAGE_RESULT_CREATE_SURFACE_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_CROP // platform.ImageKit.Image/IMAGE_RESULT_CROP|{}IMAGE_RESULT_CROP[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_CROP>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_CROP.<get-IMAGE_RESULT_CROP>|<get-IMAGE_RESULT_CROP>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_DATA_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_DATA_ABNORMAL|{}IMAGE_RESULT_DATA_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_DATA_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_DATA_ABNORMAL.<get-IMAGE_RESULT_DATA_ABNORMAL>|<get-IMAGE_RESULT_DATA_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_DATA_UNSUPPORT // platform.ImageKit.Image/IMAGE_RESULT_DATA_UNSUPPORT|{}IMAGE_RESULT_DATA_UNSUPPORT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_DATA_UNSUPPORT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_DATA_UNSUPPORT.<get-IMAGE_RESULT_DATA_UNSUPPORT>|<get-IMAGE_RESULT_DATA_UNSUPPORT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_DECODE_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_DECODE_ABNORMAL|{}IMAGE_RESULT_DECODE_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_DECODE_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_DECODE_ABNORMAL.<get-IMAGE_RESULT_DECODE_ABNORMAL>|<get-IMAGE_RESULT_DECODE_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_DECODE_EXIF_UNSUPPORT // platform.ImageKit.Image/IMAGE_RESULT_DECODE_EXIF_UNSUPPORT|{}IMAGE_RESULT_DECODE_EXIF_UNSUPPORT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_DECODE_EXIF_UNSUPPORT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_DECODE_EXIF_UNSUPPORT.<get-IMAGE_RESULT_DECODE_EXIF_UNSUPPORT>|<get-IMAGE_RESULT_DECODE_EXIF_UNSUPPORT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_DECODE_FAILED // platform.ImageKit.Image/IMAGE_RESULT_DECODE_FAILED|{}IMAGE_RESULT_DECODE_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_DECODE_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_DECODE_FAILED.<get-IMAGE_RESULT_DECODE_FAILED>|<get-IMAGE_RESULT_DECODE_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_DECODE_HEAD_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_DECODE_HEAD_ABNORMAL|{}IMAGE_RESULT_DECODE_HEAD_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_DECODE_HEAD_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_DECODE_HEAD_ABNORMAL.<get-IMAGE_RESULT_DECODE_HEAD_ABNORMAL>|<get-IMAGE_RESULT_DECODE_HEAD_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_ENCODE_FAILED // platform.ImageKit.Image/IMAGE_RESULT_ENCODE_FAILED|{}IMAGE_RESULT_ENCODE_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_ENCODE_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_ENCODE_FAILED.<get-IMAGE_RESULT_ENCODE_FAILED>|<get-IMAGE_RESULT_ENCODE_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_ERR_IPC // platform.ImageKit.Image/IMAGE_RESULT_ERR_IPC|{}IMAGE_RESULT_ERR_IPC[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_ERR_IPC>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_ERR_IPC.<get-IMAGE_RESULT_ERR_IPC>|<get-IMAGE_RESULT_ERR_IPC>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL|{}IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL.<get-IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL>|<get-IMAGE_RESULT_ERR_SHAMEM_DATA_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST // platform.ImageKit.Image/IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST|{}IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST.<get-IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST>|<get-IMAGE_RESULT_ERR_SHAMEM_NOT_EXIST>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_FILE_DAMAGED // platform.ImageKit.Image/IMAGE_RESULT_FILE_DAMAGED|{}IMAGE_RESULT_FILE_DAMAGED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_FILE_DAMAGED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_FILE_DAMAGED.<get-IMAGE_RESULT_FILE_DAMAGED>|<get-IMAGE_RESULT_FILE_DAMAGED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_FILE_FD_ERROR // platform.ImageKit.Image/IMAGE_RESULT_FILE_FD_ERROR|{}IMAGE_RESULT_FILE_FD_ERROR[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_FILE_FD_ERROR>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_FILE_FD_ERROR.<get-IMAGE_RESULT_FILE_FD_ERROR>|<get-IMAGE_RESULT_FILE_FD_ERROR>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_FREAD_FAILED // platform.ImageKit.Image/IMAGE_RESULT_FREAD_FAILED|{}IMAGE_RESULT_FREAD_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_FREAD_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_FREAD_FAILED.<get-IMAGE_RESULT_FREAD_FAILED>|<get-IMAGE_RESULT_FREAD_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_GET_DATA_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_GET_DATA_ABNORMAL|{}IMAGE_RESULT_GET_DATA_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_GET_DATA_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_GET_DATA_ABNORMAL.<get-IMAGE_RESULT_GET_DATA_ABNORMAL>|<get-IMAGE_RESULT_GET_DATA_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_GET_SURFACE_FAILED // platform.ImageKit.Image/IMAGE_RESULT_GET_SURFACE_FAILED|{}IMAGE_RESULT_GET_SURFACE_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_GET_SURFACE_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_GET_SURFACE_FAILED.<get-IMAGE_RESULT_GET_SURFACE_FAILED>|<get-IMAGE_RESULT_GET_SURFACE_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_HW_DECODE_FAILED // platform.ImageKit.Image/IMAGE_RESULT_HW_DECODE_FAILED|{}IMAGE_RESULT_HW_DECODE_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_HW_DECODE_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_HW_DECODE_FAILED.<get-IMAGE_RESULT_HW_DECODE_FAILED>|<get-IMAGE_RESULT_HW_DECODE_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_HW_DECODE_UNSUPPORT // platform.ImageKit.Image/IMAGE_RESULT_HW_DECODE_UNSUPPORT|{}IMAGE_RESULT_HW_DECODE_UNSUPPORT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_HW_DECODE_UNSUPPORT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_HW_DECODE_UNSUPPORT.<get-IMAGE_RESULT_HW_DECODE_UNSUPPORT>|<get-IMAGE_RESULT_HW_DECODE_UNSUPPORT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_IMAGE_RESULT_BASE // platform.ImageKit.Image/IMAGE_RESULT_IMAGE_RESULT_BASE|{}IMAGE_RESULT_IMAGE_RESULT_BASE[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_IMAGE_RESULT_BASE>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_IMAGE_RESULT_BASE.<get-IMAGE_RESULT_IMAGE_RESULT_BASE>|<get-IMAGE_RESULT_IMAGE_RESULT_BASE>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_INDEX_INVALID // platform.ImageKit.Image/IMAGE_RESULT_INDEX_INVALID|{}IMAGE_RESULT_INDEX_INVALID[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_INDEX_INVALID>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_INDEX_INVALID.<get-IMAGE_RESULT_INDEX_INVALID>|<get-IMAGE_RESULT_INDEX_INVALID>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_INIT_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_INIT_ABNORMAL|{}IMAGE_RESULT_INIT_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_INIT_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_INIT_ABNORMAL.<get-IMAGE_RESULT_INIT_ABNORMAL>|<get-IMAGE_RESULT_INIT_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_INVALID_PARAMETER // platform.ImageKit.Image/IMAGE_RESULT_INVALID_PARAMETER|{}IMAGE_RESULT_INVALID_PARAMETER[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_INVALID_PARAMETER>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_INVALID_PARAMETER.<get-IMAGE_RESULT_INVALID_PARAMETER>|<get-IMAGE_RESULT_INVALID_PARAMETER>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_JNI_ENV_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_JNI_ENV_ABNORMAL|{}IMAGE_RESULT_JNI_ENV_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_JNI_ENV_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_JNI_ENV_ABNORMAL.<get-IMAGE_RESULT_JNI_ENV_ABNORMAL>|<get-IMAGE_RESULT_JNI_ENV_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MALLOC_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_MALLOC_ABNORMAL|{}IMAGE_RESULT_MALLOC_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MALLOC_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MALLOC_ABNORMAL.<get-IMAGE_RESULT_MALLOC_ABNORMAL>|<get-IMAGE_RESULT_MALLOC_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ADAPTER_INIT_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ADAPTER_INIT_FAILED|{}IMAGE_RESULT_MEDIA_ADAPTER_INIT_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_ADAPTER_INIT_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ADAPTER_INIT_FAILED.<get-IMAGE_RESULT_MEDIA_ADAPTER_INIT_FAILED>|<get-IMAGE_RESULT_MEDIA_ADAPTER_INIT_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_BUFFER_TOO_SMALL // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_BUFFER_TOO_SMALL|{}IMAGE_RESULT_MEDIA_BUFFER_TOO_SMALL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_BUFFER_TOO_SMALL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_BUFFER_TOO_SMALL.<get-IMAGE_RESULT_MEDIA_BUFFER_TOO_SMALL>|<get-IMAGE_RESULT_MEDIA_BUFFER_TOO_SMALL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_EXIST // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_EXIST|{}IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_EXIST[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_EXIST>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_EXIST.<get-IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_EXIST>|<get-IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_EXIST>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_INIT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_INIT|{}IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_INIT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_INIT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_INIT.<get-IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_INIT>|<get-IMAGE_RESULT_MEDIA_CODEC_ADAPTER_NOT_INIT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CONFIG_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CONFIG_FAILED|{}IMAGE_RESULT_MEDIA_CONFIG_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_CONFIG_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CONFIG_FAILED.<get-IMAGE_RESULT_MEDIA_CONFIG_FAILED>|<get-IMAGE_RESULT_MEDIA_CONFIG_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CREATE_CODEC_ADAPTER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CREATE_CODEC_ADAPTER_FAILED|{}IMAGE_RESULT_MEDIA_CREATE_CODEC_ADAPTER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_CREATE_CODEC_ADAPTER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_CREATE_CODEC_ADAPTER_FAILED.<get-IMAGE_RESULT_MEDIA_CREATE_CODEC_ADAPTER_FAILED>|<get-IMAGE_RESULT_MEDIA_CREATE_CODEC_ADAPTER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DATA_UNSUPPORT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DATA_UNSUPPORT|{}IMAGE_RESULT_MEDIA_DATA_UNSUPPORT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_DATA_UNSUPPORT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DATA_UNSUPPORT.<get-IMAGE_RESULT_MEDIA_DATA_UNSUPPORT>|<get-IMAGE_RESULT_MEDIA_DATA_UNSUPPORT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DEAD_OBJECT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DEAD_OBJECT|{}IMAGE_RESULT_MEDIA_DEAD_OBJECT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_DEAD_OBJECT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DEAD_OBJECT.<get-IMAGE_RESULT_MEDIA_DEAD_OBJECT>|<get-IMAGE_RESULT_MEDIA_DEAD_OBJECT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DENCODE_ICC_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DENCODE_ICC_FAILED|{}IMAGE_RESULT_MEDIA_DENCODE_ICC_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_DENCODE_ICC_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DENCODE_ICC_FAILED.<get-IMAGE_RESULT_MEDIA_DENCODE_ICC_FAILED>|<get-IMAGE_RESULT_MEDIA_DENCODE_ICC_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DISTRIBUTE_NOT_SUPPORT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DISTRIBUTE_NOT_SUPPORT|{}IMAGE_RESULT_MEDIA_DISTRIBUTE_NOT_SUPPORT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_DISTRIBUTE_NOT_SUPPORT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DISTRIBUTE_NOT_SUPPORT.<get-IMAGE_RESULT_MEDIA_DISTRIBUTE_NOT_SUPPORT>|<get-IMAGE_RESULT_MEDIA_DISTRIBUTE_NOT_SUPPORT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DIS_PLAYER_UNSUPPORTED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DIS_PLAYER_UNSUPPORTED|{}IMAGE_RESULT_MEDIA_DIS_PLAYER_UNSUPPORTED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_DIS_PLAYER_UNSUPPORTED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_DIS_PLAYER_UNSUPPORTED.<get-IMAGE_RESULT_MEDIA_DIS_PLAYER_UNSUPPORTED>|<get-IMAGE_RESULT_MEDIA_DIS_PLAYER_UNSUPPORTED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_EARLY_PREPARE // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_EARLY_PREPARE|{}IMAGE_RESULT_MEDIA_EARLY_PREPARE[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_EARLY_PREPARE>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_EARLY_PREPARE.<get-IMAGE_RESULT_MEDIA_EARLY_PREPARE>|<get-IMAGE_RESULT_MEDIA_EARLY_PREPARE>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ENCODE_ICC_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ENCODE_ICC_FAILED|{}IMAGE_RESULT_MEDIA_ENCODE_ICC_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_ENCODE_ICC_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ENCODE_ICC_FAILED.<get-IMAGE_RESULT_MEDIA_ENCODE_ICC_FAILED>|<get-IMAGE_RESULT_MEDIA_ENCODE_ICC_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_END_OF_STREAM // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_END_OF_STREAM|{}IMAGE_RESULT_MEDIA_END_OF_STREAM[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_END_OF_STREAM>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_END_OF_STREAM.<get-IMAGE_RESULT_MEDIA_END_OF_STREAM>|<get-IMAGE_RESULT_MEDIA_END_OF_STREAM>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ERR_PLAYER_NOT_INIT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ERR_PLAYER_NOT_INIT|{}IMAGE_RESULT_MEDIA_ERR_PLAYER_NOT_INIT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_ERR_PLAYER_NOT_INIT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ERR_PLAYER_NOT_INIT.<get-IMAGE_RESULT_MEDIA_ERR_PLAYER_NOT_INIT>|<get-IMAGE_RESULT_MEDIA_ERR_PLAYER_NOT_INIT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_INVALID_OPERATION // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_INVALID_OPERATION|{}IMAGE_RESULT_MEDIA_INVALID_OPERATION[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_INVALID_OPERATION>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_INVALID_OPERATION.<get-IMAGE_RESULT_MEDIA_INVALID_OPERATION>|<get-IMAGE_RESULT_MEDIA_INVALID_OPERATION>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_INVALID_PARAM // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_INVALID_PARAM|{}IMAGE_RESULT_MEDIA_INVALID_PARAM[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_INVALID_PARAM>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_INVALID_PARAM.<get-IMAGE_RESULT_MEDIA_INVALID_PARAM>|<get-IMAGE_RESULT_MEDIA_INVALID_PARAM>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_IO_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_IO_ABNORMAL|{}IMAGE_RESULT_MEDIA_IO_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_IO_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_IO_ABNORMAL.<get-IMAGE_RESULT_MEDIA_IO_ABNORMAL>|<get-IMAGE_RESULT_MEDIA_IO_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_CLASS_NOT_EXIST // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_CLASS_NOT_EXIST|{}IMAGE_RESULT_MEDIA_JNI_CLASS_NOT_EXIST[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_JNI_CLASS_NOT_EXIST>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_CLASS_NOT_EXIST.<get-IMAGE_RESULT_MEDIA_JNI_CLASS_NOT_EXIST>|<get-IMAGE_RESULT_MEDIA_JNI_CLASS_NOT_EXIST>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_COMMON_ERROR // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_COMMON_ERROR|{}IMAGE_RESULT_MEDIA_JNI_COMMON_ERROR[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_JNI_COMMON_ERROR>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_COMMON_ERROR.<get-IMAGE_RESULT_MEDIA_JNI_COMMON_ERROR>|<get-IMAGE_RESULT_MEDIA_JNI_COMMON_ERROR>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_METHOD_NOT_EXIST // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_METHOD_NOT_EXIST|{}IMAGE_RESULT_MEDIA_JNI_METHOD_NOT_EXIST[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_JNI_METHOD_NOT_EXIST>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_METHOD_NOT_EXIST.<get-IMAGE_RESULT_MEDIA_JNI_METHOD_NOT_EXIST>|<get-IMAGE_RESULT_MEDIA_JNI_METHOD_NOT_EXIST>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_NEW_OBJ_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_NEW_OBJ_FAILED|{}IMAGE_RESULT_MEDIA_JNI_NEW_OBJ_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_JNI_NEW_OBJ_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_JNI_NEW_OBJ_FAILED.<get-IMAGE_RESULT_MEDIA_JNI_NEW_OBJ_FAILED>|<get-IMAGE_RESULT_MEDIA_JNI_NEW_OBJ_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_MALFORMED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_MALFORMED|{}IMAGE_RESULT_MEDIA_MALFORMED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_MALFORMED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_MALFORMED.<get-IMAGE_RESULT_MEDIA_MALFORMED>|<get-IMAGE_RESULT_MEDIA_MALFORMED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_MALLOC_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_MALLOC_FAILED|{}IMAGE_RESULT_MEDIA_MALLOC_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_MALLOC_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_MALLOC_FAILED.<get-IMAGE_RESULT_MEDIA_MALLOC_FAILED>|<get-IMAGE_RESULT_MEDIA_MALLOC_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NO_AVAIL_BUFFER // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NO_AVAIL_BUFFER|{}IMAGE_RESULT_MEDIA_NO_AVAIL_BUFFER[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_NO_AVAIL_BUFFER>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NO_AVAIL_BUFFER.<get-IMAGE_RESULT_MEDIA_NO_AVAIL_BUFFER>|<get-IMAGE_RESULT_MEDIA_NO_AVAIL_BUFFER>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NULL_POINTER // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NULL_POINTER|{}IMAGE_RESULT_MEDIA_NULL_POINTER[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_NULL_POINTER>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NULL_POINTER.<get-IMAGE_RESULT_MEDIA_NULL_POINTER>|<get-IMAGE_RESULT_MEDIA_NULL_POINTER>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NUMBER_OVERFLOW // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NUMBER_OVERFLOW|{}IMAGE_RESULT_MEDIA_NUMBER_OVERFLOW[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_NUMBER_OVERFLOW>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_NUMBER_OVERFLOW.<get-IMAGE_RESULT_MEDIA_NUMBER_OVERFLOW>|<get-IMAGE_RESULT_MEDIA_NUMBER_OVERFLOW>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_OUT_OF_RANGE // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_OUT_OF_RANGE|{}IMAGE_RESULT_MEDIA_OUT_OF_RANGE[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_OUT_OF_RANGE>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_OUT_OF_RANGE.<get-IMAGE_RESULT_MEDIA_OUT_OF_RANGE>|<get-IMAGE_RESULT_MEDIA_OUT_OF_RANGE>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_PERMISSION_DENIED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_PERMISSION_DENIED|{}IMAGE_RESULT_MEDIA_PERMISSION_DENIED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_PERMISSION_DENIED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_PERMISSION_DENIED.<get-IMAGE_RESULT_MEDIA_PERMISSION_DENIED>|<get-IMAGE_RESULT_MEDIA_PERMISSION_DENIED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_PIXELMAP_NOT_ALLOW_MODIFY // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_PIXELMAP_NOT_ALLOW_MODIFY|{}IMAGE_RESULT_MEDIA_PIXELMAP_NOT_ALLOW_MODIFY[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_PIXELMAP_NOT_ALLOW_MODIFY>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_PIXELMAP_NOT_ALLOW_MODIFY.<get-IMAGE_RESULT_MEDIA_PIXELMAP_NOT_ALLOW_MODIFY>|<get-IMAGE_RESULT_MEDIA_PIXELMAP_NOT_ALLOW_MODIFY>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_READ_PARCEL_FAIL // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_READ_PARCEL_FAIL|{}IMAGE_RESULT_MEDIA_READ_PARCEL_FAIL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_READ_PARCEL_FAIL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_READ_PARCEL_FAIL.<get-IMAGE_RESULT_MEDIA_READ_PARCEL_FAIL>|<get-IMAGE_RESULT_MEDIA_READ_PARCEL_FAIL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_READ_PIXELMAP_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_READ_PIXELMAP_FAILED|{}IMAGE_RESULT_MEDIA_READ_PIXELMAP_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_READ_PIXELMAP_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_READ_PIXELMAP_FAILED.<get-IMAGE_RESULT_MEDIA_READ_PIXELMAP_FAILED>|<get-IMAGE_RESULT_MEDIA_READ_PIXELMAP_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_EXIST // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_EXIST|{}IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_EXIST[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_EXIST>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_EXIST.<get-IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_EXIST>|<get-IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_EXIST>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_INIT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_INIT|{}IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_INIT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_INIT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_INIT.<get-IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_INIT>|<get-IMAGE_RESULT_MEDIA_RTSP_ADAPTER_NOT_INIT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_CAMERA_NUM_REACH_MAX // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_CAMERA_NUM_REACH_MAX|{}IMAGE_RESULT_MEDIA_RTSP_CAMERA_NUM_REACH_MAX[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_RTSP_CAMERA_NUM_REACH_MAX>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_CAMERA_NUM_REACH_MAX.<get-IMAGE_RESULT_MEDIA_RTSP_CAMERA_NUM_REACH_MAX>|<get-IMAGE_RESULT_MEDIA_RTSP_CAMERA_NUM_REACH_MAX>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_CAPTURE_NOT_INIT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_CAPTURE_NOT_INIT|{}IMAGE_RESULT_MEDIA_RTSP_CAPTURE_NOT_INIT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_RTSP_CAPTURE_NOT_INIT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_CAPTURE_NOT_INIT.<get-IMAGE_RESULT_MEDIA_RTSP_CAPTURE_NOT_INIT>|<get-IMAGE_RESULT_MEDIA_RTSP_CAPTURE_NOT_INIT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_SOURCE_URL_INVALID // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_SOURCE_URL_INVALID|{}IMAGE_RESULT_MEDIA_RTSP_SOURCE_URL_INVALID[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_RTSP_SOURCE_URL_INVALID>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_SOURCE_URL_INVALID.<get-IMAGE_RESULT_MEDIA_RTSP_SOURCE_URL_INVALID>|<get-IMAGE_RESULT_MEDIA_RTSP_SOURCE_URL_INVALID>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_SURFACE_UNSUPPORT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_SURFACE_UNSUPPORT|{}IMAGE_RESULT_MEDIA_RTSP_SURFACE_UNSUPPORT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_RTSP_SURFACE_UNSUPPORT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_SURFACE_UNSUPPORT.<get-IMAGE_RESULT_MEDIA_RTSP_SURFACE_UNSUPPORT>|<get-IMAGE_RESULT_MEDIA_RTSP_SURFACE_UNSUPPORT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_VIDEO_TRACK_NOT_FOUND // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_VIDEO_TRACK_NOT_FOUND|{}IMAGE_RESULT_MEDIA_RTSP_VIDEO_TRACK_NOT_FOUND[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_RTSP_VIDEO_TRACK_NOT_FOUND>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_RTSP_VIDEO_TRACK_NOT_FOUND.<get-IMAGE_RESULT_MEDIA_RTSP_VIDEO_TRACK_NOT_FOUND>|<get-IMAGE_RESULT_MEDIA_RTSP_VIDEO_TRACK_NOT_FOUND>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SEEK_ERR // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SEEK_ERR|{}IMAGE_RESULT_MEDIA_SEEK_ERR[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_SEEK_ERR>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SEEK_ERR.<get-IMAGE_RESULT_MEDIA_SEEK_ERR>|<get-IMAGE_RESULT_MEDIA_SEEK_ERR>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SET_VOLUME // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SET_VOLUME|{}IMAGE_RESULT_MEDIA_SET_VOLUME[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_SET_VOLUME>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SET_VOLUME.<get-IMAGE_RESULT_MEDIA_SET_VOLUME>|<get-IMAGE_RESULT_MEDIA_SET_VOLUME>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SOURCE_NOT_SET // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SOURCE_NOT_SET|{}IMAGE_RESULT_MEDIA_SOURCE_NOT_SET[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_SOURCE_NOT_SET>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_SOURCE_NOT_SET.<get-IMAGE_RESULT_MEDIA_SOURCE_NOT_SET>|<get-IMAGE_RESULT_MEDIA_SOURCE_NOT_SET>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_STATUS_ABNORMAL // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_STATUS_ABNORMAL|{}IMAGE_RESULT_MEDIA_STATUS_ABNORMAL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_STATUS_ABNORMAL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_STATUS_ABNORMAL.<get-IMAGE_RESULT_MEDIA_STATUS_ABNORMAL>|<get-IMAGE_RESULT_MEDIA_STATUS_ABNORMAL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TIMED_OUT // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TIMED_OUT|{}IMAGE_RESULT_MEDIA_TIMED_OUT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_TIMED_OUT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TIMED_OUT.<get-IMAGE_RESULT_MEDIA_TIMED_OUT>|<get-IMAGE_RESULT_MEDIA_TIMED_OUT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TOO_LARGE // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TOO_LARGE|{}IMAGE_RESULT_MEDIA_TOO_LARGE[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_TOO_LARGE>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TOO_LARGE.<get-IMAGE_RESULT_MEDIA_TOO_LARGE>|<get-IMAGE_RESULT_MEDIA_TOO_LARGE>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TRACK_NOT_ALL_SUPPORTED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TRACK_NOT_ALL_SUPPORTED|{}IMAGE_RESULT_MEDIA_TRACK_NOT_ALL_SUPPORTED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_TRACK_NOT_ALL_SUPPORTED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_TRACK_NOT_ALL_SUPPORTED.<get-IMAGE_RESULT_MEDIA_TRACK_NOT_ALL_SUPPORTED>|<get-IMAGE_RESULT_MEDIA_TRACK_NOT_ALL_SUPPORTED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_UNKNOWN // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_UNKNOWN|{}IMAGE_RESULT_MEDIA_UNKNOWN[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_UNKNOWN>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_UNKNOWN.<get-IMAGE_RESULT_MEDIA_UNKNOWN>|<get-IMAGE_RESULT_MEDIA_UNKNOWN>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_VALUE_INVALID // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_VALUE_INVALID|{}IMAGE_RESULT_MEDIA_VALUE_INVALID[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_VALUE_INVALID>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_VALUE_INVALID.<get-IMAGE_RESULT_MEDIA_VALUE_INVALID>|<get-IMAGE_RESULT_MEDIA_VALUE_INVALID>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_WRITE_PARCEL_FAIL // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_WRITE_PARCEL_FAIL|{}IMAGE_RESULT_MEDIA_WRITE_PARCEL_FAIL[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_WRITE_PARCEL_FAIL>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_WRITE_PARCEL_FAIL.<get-IMAGE_RESULT_MEDIA_WRITE_PARCEL_FAIL>|<get-IMAGE_RESULT_MEDIA_WRITE_PARCEL_FAIL>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_WRITE_PIXELMAP_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_WRITE_PIXELMAP_FAILED|{}IMAGE_RESULT_MEDIA_WRITE_PIXELMAP_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_WRITE_PIXELMAP_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_WRITE_PIXELMAP_FAILED.<get-IMAGE_RESULT_MEDIA_WRITE_PIXELMAP_FAILED>|<get-IMAGE_RESULT_MEDIA_WRITE_PIXELMAP_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ZCODEC_CREATE_FAILED // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ZCODEC_CREATE_FAILED|{}IMAGE_RESULT_MEDIA_ZCODEC_CREATE_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_ZCODEC_CREATE_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ZCODEC_CREATE_FAILED.<get-IMAGE_RESULT_MEDIA_ZCODEC_CREATE_FAILED>|<get-IMAGE_RESULT_MEDIA_ZCODEC_CREATE_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ZCODEC_NOT_EXIST // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ZCODEC_NOT_EXIST|{}IMAGE_RESULT_MEDIA_ZCODEC_NOT_EXIST[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MEDIA_ZCODEC_NOT_EXIST>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MEDIA_ZCODEC_NOT_EXIST.<get-IMAGE_RESULT_MEDIA_ZCODEC_NOT_EXIST>|<get-IMAGE_RESULT_MEDIA_ZCODEC_NOT_EXIST>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_MISMATCHED_FORMAT // platform.ImageKit.Image/IMAGE_RESULT_MISMATCHED_FORMAT|{}IMAGE_RESULT_MISMATCHED_FORMAT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_MISMATCHED_FORMAT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_MISMATCHED_FORMAT.<get-IMAGE_RESULT_MISMATCHED_FORMAT>|<get-IMAGE_RESULT_MISMATCHED_FORMAT>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_PEEK_FAILED // platform.ImageKit.Image/IMAGE_RESULT_PEEK_FAILED|{}IMAGE_RESULT_PEEK_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_PEEK_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_PEEK_FAILED.<get-IMAGE_RESULT_PEEK_FAILED>|<get-IMAGE_RESULT_PEEK_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_PLUGIN_CREATE_FAILED // platform.ImageKit.Image/IMAGE_RESULT_PLUGIN_CREATE_FAILED|{}IMAGE_RESULT_PLUGIN_CREATE_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_PLUGIN_CREATE_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_PLUGIN_CREATE_FAILED.<get-IMAGE_RESULT_PLUGIN_CREATE_FAILED>|<get-IMAGE_RESULT_PLUGIN_CREATE_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_PLUGIN_REGISTER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_PLUGIN_REGISTER_FAILED|{}IMAGE_RESULT_PLUGIN_REGISTER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_PLUGIN_REGISTER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_PLUGIN_REGISTER_FAILED.<get-IMAGE_RESULT_PLUGIN_REGISTER_FAILED>|<get-IMAGE_RESULT_PLUGIN_REGISTER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_PROPERTY_NOT_EXIST // platform.ImageKit.Image/IMAGE_RESULT_PROPERTY_NOT_EXIST|{}IMAGE_RESULT_PROPERTY_NOT_EXIST[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_PROPERTY_NOT_EXIST>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_PROPERTY_NOT_EXIST.<get-IMAGE_RESULT_PROPERTY_NOT_EXIST>|<get-IMAGE_RESULT_PROPERTY_NOT_EXIST>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_REGISTER_BUFFER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_REGISTER_BUFFER_FAILED|{}IMAGE_RESULT_REGISTER_BUFFER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_REGISTER_BUFFER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_REGISTER_BUFFER_FAILED.<get-IMAGE_RESULT_REGISTER_BUFFER_FAILED>|<get-IMAGE_RESULT_REGISTER_BUFFER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_REGISTER_LISTENER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_REGISTER_LISTENER_FAILED|{}IMAGE_RESULT_REGISTER_LISTENER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_REGISTER_LISTENER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_REGISTER_LISTENER_FAILED.<get-IMAGE_RESULT_REGISTER_LISTENER_FAILED>|<get-IMAGE_RESULT_REGISTER_LISTENER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SEEK_FAILED // platform.ImageKit.Image/IMAGE_RESULT_SEEK_FAILED|{}IMAGE_RESULT_SEEK_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SEEK_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SEEK_FAILED.<get-IMAGE_RESULT_SEEK_FAILED>|<get-IMAGE_RESULT_SEEK_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SOURCE_DATA // platform.ImageKit.Image/IMAGE_RESULT_SOURCE_DATA|{}IMAGE_RESULT_SOURCE_DATA[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SOURCE_DATA>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SOURCE_DATA.<get-IMAGE_RESULT_SOURCE_DATA>|<get-IMAGE_RESULT_SOURCE_DATA>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SOURCE_DATA_INCOMPLETE // platform.ImageKit.Image/IMAGE_RESULT_SOURCE_DATA_INCOMPLETE|{}IMAGE_RESULT_SOURCE_DATA_INCOMPLETE[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SOURCE_DATA_INCOMPLETE>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SOURCE_DATA_INCOMPLETE.<get-IMAGE_RESULT_SOURCE_DATA_INCOMPLETE>|<get-IMAGE_RESULT_SOURCE_DATA_INCOMPLETE>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SOURCE_UNRESOLVED // platform.ImageKit.Image/IMAGE_RESULT_SOURCE_UNRESOLVED|{}IMAGE_RESULT_SOURCE_UNRESOLVED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SOURCE_UNRESOLVED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SOURCE_UNRESOLVED.<get-IMAGE_RESULT_SOURCE_UNRESOLVED>|<get-IMAGE_RESULT_SOURCE_UNRESOLVED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_STREAM_SIZE_ERROR // platform.ImageKit.Image/IMAGE_RESULT_STREAM_SIZE_ERROR|{}IMAGE_RESULT_STREAM_SIZE_ERROR[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_STREAM_SIZE_ERROR>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_STREAM_SIZE_ERROR.<get-IMAGE_RESULT_STREAM_SIZE_ERROR>|<get-IMAGE_RESULT_STREAM_SIZE_ERROR>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SUCCESS // platform.ImageKit.Image/IMAGE_RESULT_SUCCESS|{}IMAGE_RESULT_SUCCESS[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SUCCESS>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SUCCESS.<get-IMAGE_RESULT_SUCCESS>|<get-IMAGE_RESULT_SUCCESS>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SURFACE_ACQUIRE_BUFFER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_SURFACE_ACQUIRE_BUFFER_FAILED|{}IMAGE_RESULT_SURFACE_ACQUIRE_BUFFER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SURFACE_ACQUIRE_BUFFER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SURFACE_ACQUIRE_BUFFER_FAILED.<get-IMAGE_RESULT_SURFACE_ACQUIRE_BUFFER_FAILED>|<get-IMAGE_RESULT_SURFACE_ACQUIRE_BUFFER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED|{}IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED.<get-IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED>|<get-IMAGE_RESULT_SURFACE_GET_PARAMETER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SURFACE_GRALLOC_BUFFER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_SURFACE_GRALLOC_BUFFER_FAILED|{}IMAGE_RESULT_SURFACE_GRALLOC_BUFFER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SURFACE_GRALLOC_BUFFER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SURFACE_GRALLOC_BUFFER_FAILED.<get-IMAGE_RESULT_SURFACE_GRALLOC_BUFFER_FAILED>|<get-IMAGE_RESULT_SURFACE_GRALLOC_BUFFER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_SURFACE_REQUEST_BUFFER_FAILED // platform.ImageKit.Image/IMAGE_RESULT_SURFACE_REQUEST_BUFFER_FAILED|{}IMAGE_RESULT_SURFACE_REQUEST_BUFFER_FAILED[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_SURFACE_REQUEST_BUFFER_FAILED>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_SURFACE_REQUEST_BUFFER_FAILED.<get-IMAGE_RESULT_SURFACE_REQUEST_BUFFER_FAILED>|<get-IMAGE_RESULT_SURFACE_REQUEST_BUFFER_FAILED>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_THIRDPART_SKIA_ERROR // platform.ImageKit.Image/IMAGE_RESULT_THIRDPART_SKIA_ERROR|{}IMAGE_RESULT_THIRDPART_SKIA_ERROR[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_THIRDPART_SKIA_ERROR>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_THIRDPART_SKIA_ERROR.<get-IMAGE_RESULT_THIRDPART_SKIA_ERROR>|<get-IMAGE_RESULT_THIRDPART_SKIA_ERROR>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_TOO_LARGE // platform.ImageKit.Image/IMAGE_RESULT_TOO_LARGE|{}IMAGE_RESULT_TOO_LARGE[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_TOO_LARGE>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_TOO_LARGE.<get-IMAGE_RESULT_TOO_LARGE>|<get-IMAGE_RESULT_TOO_LARGE>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_TRANSFORM // platform.ImageKit.Image/IMAGE_RESULT_TRANSFORM|{}IMAGE_RESULT_TRANSFORM[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_TRANSFORM>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_TRANSFORM.<get-IMAGE_RESULT_TRANSFORM>|<get-IMAGE_RESULT_TRANSFORM>(){}[100]
+final const val platform.ImageKit.Image/IMAGE_RESULT_UNKNOWN_FORMAT // platform.ImageKit.Image/IMAGE_RESULT_UNKNOWN_FORMAT|{}IMAGE_RESULT_UNKNOWN_FORMAT[100]
+    final fun platform.ImageKit.Image/<get-IMAGE_RESULT_UNKNOWN_FORMAT>(): kotlin/Int // platform.ImageKit.Image/IMAGE_RESULT_UNKNOWN_FORMAT.<get-IMAGE_RESULT_UNKNOWN_FORMAT>|<get-IMAGE_RESULT_UNKNOWN_FORMAT>(){}[100]
+final const val platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_JPEG // platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_JPEG|{}OHOS_IMAGE_COMPONENT_FORMAT_JPEG[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_COMPONENT_FORMAT_JPEG>(): kotlin/UInt // platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_JPEG.<get-OHOS_IMAGE_COMPONENT_FORMAT_JPEG>|<get-OHOS_IMAGE_COMPONENT_FORMAT_JPEG>(){}[100]
+final const val platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_U // platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_U|{}OHOS_IMAGE_COMPONENT_FORMAT_YUV_U[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_U>(): kotlin/UInt // platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_U.<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_U>|<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_U>(){}[100]
+final const val platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_V // platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_V|{}OHOS_IMAGE_COMPONENT_FORMAT_YUV_V[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_V>(): kotlin/UInt // platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_V.<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_V>|<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_V>(){}[100]
+final const val platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y // platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y|{}OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y>(): kotlin/UInt // platform.ImageKit.Image/OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y.<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y>|<get-OHOS_IMAGE_COMPONENT_FORMAT_YUV_Y>(){}[100]
+final const val platform.ImageKit.Image/OHOS_IMAGE_FORMAT_JPEG // platform.ImageKit.Image/OHOS_IMAGE_FORMAT_JPEG|{}OHOS_IMAGE_FORMAT_JPEG[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_FORMAT_JPEG>(): kotlin/UInt // platform.ImageKit.Image/OHOS_IMAGE_FORMAT_JPEG.<get-OHOS_IMAGE_FORMAT_JPEG>|<get-OHOS_IMAGE_FORMAT_JPEG>(){}[100]
+final const val platform.ImageKit.Image/OHOS_IMAGE_FORMAT_YCBCR_422_SP // platform.ImageKit.Image/OHOS_IMAGE_FORMAT_YCBCR_422_SP|{}OHOS_IMAGE_FORMAT_YCBCR_422_SP[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_FORMAT_YCBCR_422_SP>(): kotlin/UInt // platform.ImageKit.Image/OHOS_IMAGE_FORMAT_YCBCR_422_SP.<get-OHOS_IMAGE_FORMAT_YCBCR_422_SP>|<get-OHOS_IMAGE_FORMAT_YCBCR_422_SP>(){}[100]
+final const val platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE // platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE|{}OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE[100]
+    final fun platform.ImageKit.Image/<get-OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE>(): kotlin/UInt // platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE.<get-OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE>|<get-OHOS_PIXEL_MAP_ALPHA_TYPE_OPAQUE>(){}[100]
+final const val platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL // platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL|{}OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL[100]
+    final fun platform.ImageKit.Image/<get-OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL>(): kotlin/UInt // platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL.<get-OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL>|<get-OHOS_PIXEL_MAP_ALPHA_TYPE_PREMUL>(){}[100]
+final const val platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN // platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN|{}OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN[100]
+    final fun platform.ImageKit.Image/<get-OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN>(): kotlin/UInt // platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN.<get-OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN>|<get-OHOS_PIXEL_MAP_ALPHA_TYPE_UNKNOWN>(){}[100]
+final const val platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL // platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL|{}OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL[100]
+    final fun platform.ImageKit.Image/<get-OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL>(): kotlin/UInt // platform.ImageKit.Image/OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL.<get-OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL>|<get-OHOS_PIXEL_MAP_ALPHA_TYPE_UNPREMUL>(){}[100]
+final const val platform.ImageKit.Image/OHOS_PIXEL_MAP_EDITABLE // platform.ImageKit.Image/OHOS_PIXEL_MAP_EDITABLE|{}OHOS_PIXEL_MAP_EDITABLE[100]
+    final fun platform.ImageKit.Image/<get-OHOS_PIXEL_MAP_EDITABLE>(): kotlin/UInt // platform.ImageKit.Image/OHOS_PIXEL_MAP_EDITABLE.<get-OHOS_PIXEL_MAP_EDITABLE>|<get-OHOS_PIXEL_MAP_EDITABLE>(){}[100]
+final const val platform.ImageKit.Image/OHOS_PIXEL_MAP_READ_ONLY // platform.ImageKit.Image/OHOS_PIXEL_MAP_READ_ONLY|{}OHOS_PIXEL_MAP_READ_ONLY[100]
+    final fun platform.ImageKit.Image/<get-OHOS_PIXEL_MAP_READ_ONLY>(): kotlin/UInt // platform.ImageKit.Image/OHOS_PIXEL_MAP_READ_ONLY.<get-OHOS_PIXEL_MAP_READ_ONLY>|<get-OHOS_PIXEL_MAP_READ_ONLY>(){}[100]
+final const val platform.ImageKit.Image/OH_PixelMap_AntiAliasing_HIGH // platform.ImageKit.Image/OH_PixelMap_AntiAliasing_HIGH|{}OH_PixelMap_AntiAliasing_HIGH[100]
+    final fun platform.ImageKit.Image/<get-OH_PixelMap_AntiAliasing_HIGH>(): kotlin/UInt // platform.ImageKit.Image/OH_PixelMap_AntiAliasing_HIGH.<get-OH_PixelMap_AntiAliasing_HIGH>|<get-OH_PixelMap_AntiAliasing_HIGH>(){}[100]
+final const val platform.ImageKit.Image/OH_PixelMap_AntiAliasing_LOW // platform.ImageKit.Image/OH_PixelMap_AntiAliasing_LOW|{}OH_PixelMap_AntiAliasing_LOW[100]
+    final fun platform.ImageKit.Image/<get-OH_PixelMap_AntiAliasing_LOW>(): kotlin/UInt // platform.ImageKit.Image/OH_PixelMap_AntiAliasing_LOW.<get-OH_PixelMap_AntiAliasing_LOW>|<get-OH_PixelMap_AntiAliasing_LOW>(){}[100]
+final const val platform.ImageKit.Image/OH_PixelMap_AntiAliasing_MEDIUM // platform.ImageKit.Image/OH_PixelMap_AntiAliasing_MEDIUM|{}OH_PixelMap_AntiAliasing_MEDIUM[100]
+    final fun platform.ImageKit.Image/<get-OH_PixelMap_AntiAliasing_MEDIUM>(): kotlin/UInt // platform.ImageKit.Image/OH_PixelMap_AntiAliasing_MEDIUM.<get-OH_PixelMap_AntiAliasing_MEDIUM>|<get-OH_PixelMap_AntiAliasing_MEDIUM>(){}[100]
+final const val platform.ImageKit.Image/OH_PixelMap_AntiAliasing_NONE // platform.ImageKit.Image/OH_PixelMap_AntiAliasing_NONE|{}OH_PixelMap_AntiAliasing_NONE[100]
+    final fun platform.ImageKit.Image/<get-OH_PixelMap_AntiAliasing_NONE>(): kotlin/UInt // platform.ImageKit.Image/OH_PixelMap_AntiAliasing_NONE.<get-OH_PixelMap_AntiAliasing_NONE>|<get-OH_PixelMap_AntiAliasing_NONE>(){}[100]
+
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE|{}OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE.<get-OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE>|<get-OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE.<set-OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE>|<set-OHOS_IMAGE_PROPERTY_BITS_PER_SAMPLE>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL|{}OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL.<get-OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL>|<get-OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL.<set-OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL>|<set-OHOS_IMAGE_PROPERTY_COMPRESSED_BITS_PER_PIXEL>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL|{}OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL.<get-OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL>|<get-OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL.<set-OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL>|<set-OHOS_IMAGE_PROPERTY_DATE_TIME_ORIGINAL>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_EXPOSURE_TIME // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_EXPOSURE_TIME|{}OHOS_IMAGE_PROPERTY_EXPOSURE_TIME[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_EXPOSURE_TIME>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_EXPOSURE_TIME.<get-OHOS_IMAGE_PROPERTY_EXPOSURE_TIME>|<get-OHOS_IMAGE_PROPERTY_EXPOSURE_TIME>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_EXPOSURE_TIME>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_EXPOSURE_TIME.<set-OHOS_IMAGE_PROPERTY_EXPOSURE_TIME>|<set-OHOS_IMAGE_PROPERTY_EXPOSURE_TIME>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_F_NUMBER // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_F_NUMBER|{}OHOS_IMAGE_PROPERTY_F_NUMBER[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_F_NUMBER>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_F_NUMBER.<get-OHOS_IMAGE_PROPERTY_F_NUMBER>|<get-OHOS_IMAGE_PROPERTY_F_NUMBER>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_F_NUMBER>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_F_NUMBER.<set-OHOS_IMAGE_PROPERTY_F_NUMBER>|<set-OHOS_IMAGE_PROPERTY_F_NUMBER>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LATITUDE // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LATITUDE|{}OHOS_IMAGE_PROPERTY_GPS_LATITUDE[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_GPS_LATITUDE>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LATITUDE.<get-OHOS_IMAGE_PROPERTY_GPS_LATITUDE>|<get-OHOS_IMAGE_PROPERTY_GPS_LATITUDE>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_GPS_LATITUDE>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LATITUDE.<set-OHOS_IMAGE_PROPERTY_GPS_LATITUDE>|<set-OHOS_IMAGE_PROPERTY_GPS_LATITUDE>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF|{}OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF.<get-OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF>|<get-OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF.<set-OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF>|<set-OHOS_IMAGE_PROPERTY_GPS_LATITUDE_REF>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LONGITUDE // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LONGITUDE|{}OHOS_IMAGE_PROPERTY_GPS_LONGITUDE[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LONGITUDE.<get-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE>|<get-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LONGITUDE.<set-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE>|<set-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF|{}OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF.<get-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF>|<get-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF.<set-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF>|<set-OHOS_IMAGE_PROPERTY_GPS_LONGITUDE_REF>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_IMAGE_LENGTH // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_IMAGE_LENGTH|{}OHOS_IMAGE_PROPERTY_IMAGE_LENGTH[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_IMAGE_LENGTH>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_IMAGE_LENGTH.<get-OHOS_IMAGE_PROPERTY_IMAGE_LENGTH>|<get-OHOS_IMAGE_PROPERTY_IMAGE_LENGTH>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_IMAGE_LENGTH>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_IMAGE_LENGTH.<set-OHOS_IMAGE_PROPERTY_IMAGE_LENGTH>|<set-OHOS_IMAGE_PROPERTY_IMAGE_LENGTH>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_IMAGE_WIDTH // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_IMAGE_WIDTH|{}OHOS_IMAGE_PROPERTY_IMAGE_WIDTH[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_IMAGE_WIDTH>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_IMAGE_WIDTH.<get-OHOS_IMAGE_PROPERTY_IMAGE_WIDTH>|<get-OHOS_IMAGE_PROPERTY_IMAGE_WIDTH>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_IMAGE_WIDTH>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_IMAGE_WIDTH.<set-OHOS_IMAGE_PROPERTY_IMAGE_WIDTH>|<set-OHOS_IMAGE_PROPERTY_IMAGE_WIDTH>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS|{}OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS.<get-OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS>|<get-OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS.<set-OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS>|<set-OHOS_IMAGE_PROPERTY_ISO_SPEED_RATINGS>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_ORIENTATION // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_ORIENTATION|{}OHOS_IMAGE_PROPERTY_ORIENTATION[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_ORIENTATION>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_ORIENTATION.<get-OHOS_IMAGE_PROPERTY_ORIENTATION>|<get-OHOS_IMAGE_PROPERTY_ORIENTATION>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_ORIENTATION>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_ORIENTATION.<set-OHOS_IMAGE_PROPERTY_ORIENTATION>|<set-OHOS_IMAGE_PROPERTY_ORIENTATION>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_SCENE_TYPE // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_SCENE_TYPE|{}OHOS_IMAGE_PROPERTY_SCENE_TYPE[100]
+    final fun platform.ImageKit.Image/<get-OHOS_IMAGE_PROPERTY_SCENE_TYPE>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_SCENE_TYPE.<get-OHOS_IMAGE_PROPERTY_SCENE_TYPE>|<get-OHOS_IMAGE_PROPERTY_SCENE_TYPE>(){}[100]
+    final fun platform.ImageKit.Image/<set-OHOS_IMAGE_PROPERTY_SCENE_TYPE>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.ImageKit.Image/OHOS_IMAGE_PROPERTY_SCENE_TYPE.<set-OHOS_IMAGE_PROPERTY_SCENE_TYPE>|<set-OHOS_IMAGE_PROPERTY_SCENE_TYPE>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+
+final fun platform.ImageKit.Image/OH_ImagePacker_Create(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImagePacker_Create|OH_ImagePacker_Create(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImagePacker_InitNative(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CPointer<cnames.structs/napi_value__>?): kotlinx.cinterop/CPointer<cnames.structs/ImagePacker_Native_>? // platform.ImageKit.Image/OH_ImagePacker_InitNative|OH_ImagePacker_InitNative(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CPointer<cnames.structs.napi_value__>?){}[100]
+final fun platform.ImageKit.Image/OH_ImagePacker_PackToData(kotlinx.cinterop/CValuesRef<cnames.structs/ImagePacker_Native_>?, kotlinx.cinterop/CPointer<cnames.structs/napi_value__>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/ImagePacker_Opts_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/Int // platform.ImageKit.Image/OH_ImagePacker_PackToData|OH_ImagePacker_PackToData(kotlinx.cinterop.CValuesRef<cnames.structs.ImagePacker_Native_>?;kotlinx.cinterop.CPointer<cnames.structs.napi_value__>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.ImagePacker_Opts_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImagePacker_PackToFile(kotlinx.cinterop/CValuesRef<cnames.structs/ImagePacker_Native_>?, kotlinx.cinterop/CPointer<cnames.structs/napi_value__>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/ImagePacker_Opts_>?, kotlin/Int): kotlin/Int // platform.ImageKit.Image/OH_ImagePacker_PackToFile|OH_ImagePacker_PackToFile(kotlinx.cinterop.CValuesRef<cnames.structs.ImagePacker_Native_>?;kotlinx.cinterop.CPointer<cnames.structs.napi_value__>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.ImagePacker_Opts_>?;kotlin.Int){}[100]
+final fun platform.ImageKit.Image/OH_ImagePacker_Release(kotlinx.cinterop/CValuesRef<cnames.structs/ImagePacker_Native_>?): kotlin/Int // platform.ImageKit.Image/OH_ImagePacker_Release|OH_ImagePacker_Release(kotlinx.cinterop.CValuesRef<cnames.structs.ImagePacker_Native_>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_Create(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSource>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_Create|OH_ImageSource_Create(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSource>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_CreateFromData(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_CreateFromData|OH_ImageSource_CreateFromData(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_CreateFromFd(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlin/Int, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_CreateFromFd|OH_ImageSource_CreateFromFd(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlin.Int;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_CreateFromRawFile(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValue<platform.LocalizationKit.RawFile/RawFileDescriptor>, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_CreateFromRawFile|OH_ImageSource_CreateFromRawFile(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValue<platform.LocalizationKit.RawFile.RawFileDescriptor>;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_CreateFromUri(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_CreateFromUri|OH_ImageSource_CreateFromUri(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_CreateIncremental(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSource>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_CreateIncremental|OH_ImageSource_CreateIncremental(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSource>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_CreateIncrementalFromData(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_CreateIncrementalFromData|OH_ImageSource_CreateIncrementalFromData(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_CreatePixelMap(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageDecodingOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_CreatePixelMap|OH_ImageSource_CreatePixelMap(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageDecodingOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_CreatePixelMapList(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageDecodingOps>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_CreatePixelMapList|OH_ImageSource_CreatePixelMapList(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageDecodingOps>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_GetDelayTime(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceDelayTimeList>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_GetDelayTime|OH_ImageSource_GetDelayTime(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceDelayTimeList>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_GetFrameCount(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_GetFrameCount|OH_ImageSource_GetFrameCount(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_GetImageInfo(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?, kotlin/Int, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceInfo>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_GetImageInfo|OH_ImageSource_GetImageInfo(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?;kotlin.Int;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceInfo>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_GetImageProperty(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceProperty>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceProperty>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_GetImageProperty|OH_ImageSource_GetImageProperty(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceProperty>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceProperty>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_GetSupportedFormats(kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceSupportedFormatList>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_GetSupportedFormats|OH_ImageSource_GetSupportedFormats(kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceSupportedFormatList>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_InitNative(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CPointer<cnames.structs/napi_value__>?): kotlinx.cinterop/CPointer<cnames.structs/ImageSourceNative_>? // platform.ImageKit.Image/OH_ImageSource_InitNative|OH_ImageSource_InitNative(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CPointer<cnames.structs.napi_value__>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_ModifyImageProperty(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceProperty>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceProperty>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_ModifyImageProperty|OH_ImageSource_ModifyImageProperty(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceProperty>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceProperty>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_Release(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_Release|OH_ImageSource_Release(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?){}[100]
+final fun platform.ImageKit.Image/OH_ImageSource_UpdateData(kotlinx.cinterop/CValuesRef<cnames.structs/ImageSourceNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSourceUpdateData>?): kotlin/Int // platform.ImageKit.Image/OH_ImageSource_UpdateData|OH_ImageSource_UpdateData(kotlinx.cinterop.CValuesRef<cnames.structs.ImageSourceNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSourceUpdateData>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_ClipRect(kotlinx.cinterop/CValuesRef<cnames.structs/ImageNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageRect>?): kotlin/Int // platform.ImageKit.Image/OH_Image_ClipRect|OH_Image_ClipRect(kotlinx.cinterop.CValuesRef<cnames.structs.ImageNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageRect>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Format(kotlinx.cinterop/CValuesRef<cnames.structs/ImageNative_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Format|OH_Image_Format(kotlinx.cinterop.CValuesRef<cnames.structs.ImageNative_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_GetComponent(kotlinx.cinterop/CValuesRef<cnames.structs/ImageNative_>?, kotlin/Int, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageComponent>?): kotlin/Int // platform.ImageKit.Image/OH_Image_GetComponent|OH_Image_GetComponent(kotlinx.cinterop.CValuesRef<cnames.structs.ImageNative_>?;kotlin.Int;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageComponent>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_InitImageNative(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CPointer<cnames.structs/napi_value__>?): kotlinx.cinterop/CPointer<cnames.structs/ImageNative_>? // platform.ImageKit.Image/OH_Image_InitImageNative|OH_Image_InitImageNative(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CPointer<cnames.structs.napi_value__>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_CreateImageReceiver(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValue<platform.ImageKit.Image/OhosImageReceiverInfo>, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_CreateImageReceiver|OH_Image_Receiver_CreateImageReceiver(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValue<platform.ImageKit.Image.OhosImageReceiverInfo>;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_GetCapacity(kotlinx.cinterop/CValuesRef<cnames.structs/ImageReceiverNative_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_GetCapacity|OH_Image_Receiver_GetCapacity(kotlinx.cinterop.CValuesRef<cnames.structs.ImageReceiverNative_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_GetFormat(kotlinx.cinterop/CValuesRef<cnames.structs/ImageReceiverNative_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_GetFormat|OH_Image_Receiver_GetFormat(kotlinx.cinterop.CValuesRef<cnames.structs.ImageReceiverNative_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_GetReceivingSurfaceId(kotlinx.cinterop/CValuesRef<cnames.structs/ImageReceiverNative_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_GetReceivingSurfaceId|OH_Image_Receiver_GetReceivingSurfaceId(kotlinx.cinterop.CValuesRef<cnames.structs.ImageReceiverNative_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.ULong){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_GetSize(kotlinx.cinterop/CValuesRef<cnames.structs/ImageReceiverNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSize>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_GetSize|OH_Image_Receiver_GetSize(kotlinx.cinterop.CValuesRef<cnames.structs.ImageReceiverNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSize>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_InitImageReceiverNative(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CPointer<cnames.structs/napi_value__>?): kotlinx.cinterop/CPointer<cnames.structs/ImageReceiverNative_>? // platform.ImageKit.Image/OH_Image_Receiver_InitImageReceiverNative|OH_Image_Receiver_InitImageReceiverNative(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CPointer<cnames.structs.napi_value__>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_On(kotlinx.cinterop/CValuesRef<cnames.structs/ImageReceiverNative_>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_On|OH_Image_Receiver_On(kotlinx.cinterop.CValuesRef<cnames.structs.ImageReceiverNative_>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function0<kotlin.Unit>>>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_ReadLatestImage(kotlinx.cinterop/CValuesRef<cnames.structs/ImageReceiverNative_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_ReadLatestImage|OH_Image_Receiver_ReadLatestImage(kotlinx.cinterop.CValuesRef<cnames.structs.ImageReceiverNative_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_ReadNextImage(kotlinx.cinterop/CValuesRef<cnames.structs/ImageReceiverNative_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_ReadNextImage|OH_Image_Receiver_ReadNextImage(kotlinx.cinterop.CValuesRef<cnames.structs.ImageReceiverNative_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Receiver_Release(kotlinx.cinterop/CValuesRef<cnames.structs/ImageReceiverNative_>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Receiver_Release|OH_Image_Receiver_Release(kotlinx.cinterop.CValuesRef<cnames.structs.ImageReceiverNative_>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Release(kotlinx.cinterop/CValuesRef<cnames.structs/ImageNative_>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Release|OH_Image_Release(kotlinx.cinterop.CValuesRef<cnames.structs.ImageNative_>?){}[100]
+final fun platform.ImageKit.Image/OH_Image_Size(kotlinx.cinterop/CValuesRef<cnames.structs/ImageNative_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosImageSize>?): kotlin/Int // platform.ImageKit.Image/OH_Image_Size|OH_Image_Size(kotlinx.cinterop.CValuesRef<cnames.structs.ImageNative_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosImageSize>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_AccessPixels(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>>>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_AccessPixels|OH_PixelMap_AccessPixels(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>>>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_CreateAlphaPixelMap(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CPointer<cnames.structs/napi_value__>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_CreateAlphaPixelMap|OH_PixelMap_CreateAlphaPixelMap(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CPointer<cnames.structs.napi_value__>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_CreatePixelMap(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValue<platform.ImageKit.Image/OhosPixelMapCreateOps>, kotlinx.cinterop/CValuesRef<*>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_CreatePixelMap|OH_PixelMap_CreatePixelMap(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValue<platform.ImageKit.Image.OhosPixelMapCreateOps>;kotlinx.cinterop.CValuesRef<*>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_CreatePixelMapWithStride(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CValue<platform.ImageKit.Image/OhosPixelMapCreateOps>, kotlinx.cinterop/CValuesRef<*>?, kotlin/ULong, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/napi_value__>>>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_CreatePixelMapWithStride|OH_PixelMap_CreatePixelMapWithStride(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CValue<platform.ImageKit.Image.OhosPixelMapCreateOps>;kotlinx.cinterop.CValuesRef<*>?;kotlin.ULong;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.napi_value__>>>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_Crop(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_Crop|OH_PixelMap_Crop(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_Flip(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Int, kotlin/Int): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_Flip|OH_PixelMap_Flip(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Int;kotlin.Int){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_GetBytesNumberPerRow(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_GetBytesNumberPerRow|OH_PixelMap_GetBytesNumberPerRow(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_GetDensity(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_GetDensity|OH_PixelMap_GetDensity(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_GetImageInfo(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlinx.cinterop/CValuesRef<platform.ImageKit.Image/OhosPixelMapInfos>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_GetImageInfo|OH_PixelMap_GetImageInfo(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlinx.cinterop.CValuesRef<platform.ImageKit.Image.OhosPixelMapInfos>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_GetIsEditable(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_GetIsEditable|OH_PixelMap_GetIsEditable(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_InitNativePixelMap(kotlinx.cinterop/CPointer<cnames.structs/napi_env__>?, kotlinx.cinterop/CPointer<cnames.structs/napi_value__>?): kotlinx.cinterop/CPointer<cnames.structs/NativePixelMap_>? // platform.ImageKit.Image/OH_PixelMap_InitNativePixelMap|OH_PixelMap_InitNativePixelMap(kotlinx.cinterop.CPointer<cnames.structs.napi_env__>?;kotlinx.cinterop.CPointer<cnames.structs.napi_value__>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_IsSupportAlpha(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_IsSupportAlpha|OH_PixelMap_IsSupportAlpha(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_Rotate(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Float): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_Rotate|OH_PixelMap_Rotate(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Float){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_Scale(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Float, kotlin/Float): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_Scale|OH_PixelMap_Scale(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Float;kotlin.Float){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_ScaleWithAntiAliasing(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Float, kotlin/Float, kotlin/UInt): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_ScaleWithAntiAliasing|OH_PixelMap_ScaleWithAntiAliasing(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Float;kotlin.Float;kotlin.UInt){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_SetAlphaAble(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Int): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_SetAlphaAble|OH_PixelMap_SetAlphaAble(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Int){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_SetDensity(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Int): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_SetDensity|OH_PixelMap_SetDensity(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Int){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_SetOpacity(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Float): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_SetOpacity|OH_PixelMap_SetOpacity(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Float){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_Translate(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?, kotlin/Float, kotlin/Float): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_Translate|OH_PixelMap_Translate(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?;kotlin.Float;kotlin.Float){}[100]
+final fun platform.ImageKit.Image/OH_PixelMap_UnAccessPixels(kotlinx.cinterop/CValuesRef<cnames.structs/NativePixelMap_>?): kotlin/Int // platform.ImageKit.Image/OH_PixelMap_UnAccessPixels|OH_PixelMap_UnAccessPixels(kotlinx.cinterop.CValuesRef<cnames.structs.NativePixelMap_>?){}[100]

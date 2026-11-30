@@ -14,15 +14,16 @@ import org.jetbrains.kotlin.test.builders.TwoStageTestConfigurationBuilder
 import org.jetbrains.kotlin.test.directives.ModuleStructureDirectives
 import org.jetbrains.kotlin.test.model.ResultingArtifact
 import org.jetbrains.kotlin.test.runners.AbstractKotlinCompilerTest
-import org.jetbrains.kotlin.test.runners.UnspecifiedTargetBackend
 import org.jetbrains.kotlin.test.runners.toKotlinTestInfo
-import org.jetbrains.kotlin.test.services.*
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInNative
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInWasm
+import org.jetbrains.kotlin.test.services.ApplicationDisposableProvider
+import org.jetbrains.kotlin.test.services.BatchingPackageInserter
+import org.jetbrains.kotlin.test.services.KotlinStandardLibrariesPathProvider
+import org.jetbrains.kotlin.test.services.KotlinTestInfo
+import org.jetbrains.kotlin.test.services.StandardLibrariesPathProviderForKotlinProject
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.TestInfo
 
-abstract class AbstractTwoStageKotlinCompilerTest @UnspecifiedTargetBackend constructor() : AbstractTwoStageKotlinCompilerTestBase() {
+abstract class AbstractTwoStageKotlinCompilerTest : AbstractTwoStageKotlinCompilerTestBase() {
     val configurationBuilder: TwoStageTestConfigurationBuilder.() -> Unit = {
         commonConfiguration {
             AbstractKotlinCompilerTest.defaultConfiguration(this)
@@ -96,11 +97,3 @@ abstract class AbstractTwoStageKotlinCompilerTest @UnspecifiedTargetBackend cons
         nonGroupingRunner.prepareModuleStructure(filePath)
     }
 }
-
-@OptIn(UnspecifiedTargetBackend::class)
-@MustRunOnChangesInWasm
-abstract class AbstractTwoStageKotlinCompilerWasmTest : AbstractTwoStageKotlinCompilerTest()
-
-@OptIn(UnspecifiedTargetBackend::class)
-@MustRunOnChangesInNative
-abstract class AbstractTwoStageKotlinCompilerNativeTest : AbstractTwoStageKotlinCompilerTest()

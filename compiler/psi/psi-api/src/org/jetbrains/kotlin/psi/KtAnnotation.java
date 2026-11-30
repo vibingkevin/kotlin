@@ -1,45 +1,48 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ * Copyright 2010-2015 JetBrains s.r.o.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 package org.jetbrains.kotlin.psi;
 
 import com.intellij.lang.ASTNode;
-import kotlin.ReplaceWith;
-import kotlin.SubclassOptInRequired;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.jetbrains.kotlin.KtNodeTypes;
+import org.jetbrains.kotlin.KtStubBasedElementTypes;
 import org.jetbrains.kotlin.psi.stubs.KotlinPlaceHolderStub;
 
-import java.util.Arrays;
 import java.util.List;
 
 /**
- * Represents a bracketed group of annotation entries applied to the same use-site target, which avoids repeating the target for each entry.
- *
- * <h3>Example:</h3>
- * <pre>{@code
- *    @set:[Inject, Autowire]
- * // ^_____________________^
- * }</pre>
+ * A group of annotation entries applied to the same use-site target. Can be used to avoid writing use-site target multiple times.
+ * <p>
+ * Syntax examples:
+ * <ul>
+ *     <li>{@code @file:[Annotation1, Annotation2]}</li>
+ *     <li>{@code @set:[Inject, Autowire]}</li>
+ * </ul>
  * <p>
  * For a single annotation entry, see {@link KtAnnotationEntry}.
  */
-@SubclassOptInRequired(markerClass = KtImplementationDetail.class)
 public class KtAnnotation extends KtElementImplStub<KotlinPlaceHolderStub<KtAnnotation>> {
-    /** A shared empty array, which can be reused to avoid unnecessary allocations. */
-    public static final KtAnnotation[] EMPTY_ARRAY = new KtAnnotation[0];
 
-    @KtImplementationDetail
     public KtAnnotation(@NotNull ASTNode node) {
         super(node);
     }
 
-    @KtImplementationDetail
     public KtAnnotation(KotlinPlaceHolderStub<KtAnnotation> stub) {
-        super(stub, KtNodeTypes.ANNOTATION);
+        super(stub, KtStubBasedElementTypes.ANNOTATION);
     }
 
     @Override
@@ -47,31 +50,20 @@ public class KtAnnotation extends KtElementImplStub<KotlinPlaceHolderStub<KtAnno
         return visitor.visitAnnotation(this, data);
     }
 
-    /** Returns the individual annotation entries in this bracketed group, in source order. */
     public List<KtAnnotationEntry> getEntries() {
-        return Arrays.asList(getStubOrPsiChildren(KtNodeTypes.ANNOTATION_ENTRY, KtAnnotationEntry.EMPTY_ARRAY));
+        return getStubOrPsiChildrenAsList(KtStubBasedElementTypes.ANNOTATION_ENTRY);
     }
 
-    /**
-     * Returns the shared use-site target applied to all entries in this group (as in {@code @set:[...]}), or {@code null} if no use-site
-     * target is specified.
-     */
     @Nullable
+    @SuppressWarnings("deprecation") // KT-78356
     public KtAnnotationUseSiteTarget getUseSiteTarget() {
-        return getStubOrPsiChild(KtNodeTypes.ANNOTATION_TARGET, KtAnnotationUseSiteTarget.class);
+        return getStubOrPsiChild(KtStubBasedElementTypes.ANNOTATION_TARGET);
     }
 
     /**
      * @deprecated Use {@code org.jetbrains.kotlin.idea.base.psi.KotlinPsiModificationUtils.removeAnnotationEntry(this, entry)}
      * instead.
      */
-    @kotlin.Deprecated(
-            message = "Use 'org.jetbrains.kotlin.idea.base.psi.KotlinPsiModificationUtils.removeAnnotationEntry(this, entry)' instead.",
-            replaceWith = @ReplaceWith(
-                    expression = "this.removeAnnotationEntry(entry)",
-                    imports = "org.jetbrains.kotlin.idea.base.psi.removeAnnotationEntry"
-            )
-    )
     @Deprecated
     public void removeEntry(@NotNull KtAnnotationEntry entry) {
         KtPsiMutationService.getInstance().removeAnnotationEntry(this, entry);

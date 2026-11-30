@@ -21,13 +21,14 @@ import org.jetbrains.kotlin.backend.common.output.OutputFile
 import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.org.objectweb.asm.ClassReader
 import org.jetbrains.org.objectweb.asm.tree.ClassNode
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.extension.RegisterExtension
+import org.junit.Rule
+import org.junit.Test
 
 /* ktlint-disable max-line-length */
 class FunctionKeyMetaAnnotationsTests : AbstractCodegenTest() {
 
-    @RegisterExtension
+    @JvmField
+    @Rule
     val goldenTransformRule = GoldenTransformRule()
 
     override fun CompilerConfiguration.updateConfiguration() {

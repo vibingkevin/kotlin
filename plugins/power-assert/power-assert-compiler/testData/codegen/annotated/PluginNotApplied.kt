@@ -18,7 +18,7 @@ fun box(): String {
     try {
         describe("")
         return "FAIL"
-    } catch (e: NotImplementedError) {
-        return e.toString()
+    } catch (_: NotImplementedError) {
+        return "OK"
     }
 }

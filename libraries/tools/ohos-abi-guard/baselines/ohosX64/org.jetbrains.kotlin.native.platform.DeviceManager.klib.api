@@ -1,0 +1,23 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.DeviceManager>
+final const val platform.DistributedServiceKit.DeviceManager/DM_ERR_FAILED // platform.DistributedServiceKit.DeviceManager/DM_ERR_FAILED|{}DM_ERR_FAILED[100]
+    final fun platform.DistributedServiceKit.DeviceManager/<get-DM_ERR_FAILED>(): kotlin/UInt // platform.DistributedServiceKit.DeviceManager/DM_ERR_FAILED.<get-DM_ERR_FAILED>|<get-DM_ERR_FAILED>(){}[100]
+final const val platform.DistributedServiceKit.DeviceManager/DM_ERR_OBTAIN_BUNDLE_NAME // platform.DistributedServiceKit.DeviceManager/DM_ERR_OBTAIN_BUNDLE_NAME|{}DM_ERR_OBTAIN_BUNDLE_NAME[100]
+    final fun platform.DistributedServiceKit.DeviceManager/<get-DM_ERR_OBTAIN_BUNDLE_NAME>(): kotlin/UInt // platform.DistributedServiceKit.DeviceManager/DM_ERR_OBTAIN_BUNDLE_NAME.<get-DM_ERR_OBTAIN_BUNDLE_NAME>|<get-DM_ERR_OBTAIN_BUNDLE_NAME>(){}[100]
+final const val platform.DistributedServiceKit.DeviceManager/DM_ERR_OBTAIN_SERVICE // platform.DistributedServiceKit.DeviceManager/DM_ERR_OBTAIN_SERVICE|{}DM_ERR_OBTAIN_SERVICE[100]
+    final fun platform.DistributedServiceKit.DeviceManager/<get-DM_ERR_OBTAIN_SERVICE>(): kotlin/UInt // platform.DistributedServiceKit.DeviceManager/DM_ERR_OBTAIN_SERVICE.<get-DM_ERR_OBTAIN_SERVICE>|<get-DM_ERR_OBTAIN_SERVICE>(){}[100]
+final const val platform.DistributedServiceKit.DeviceManager/ERR_INVALID_PARAMETER // platform.DistributedServiceKit.DeviceManager/ERR_INVALID_PARAMETER|{}ERR_INVALID_PARAMETER[100]
+    final fun platform.DistributedServiceKit.DeviceManager/<get-ERR_INVALID_PARAMETER>(): kotlin/UInt // platform.DistributedServiceKit.DeviceManager/ERR_INVALID_PARAMETER.<get-ERR_INVALID_PARAMETER>|<get-ERR_INVALID_PARAMETER>(){}[100]
+final const val platform.DistributedServiceKit.DeviceManager/ERR_OK // platform.DistributedServiceKit.DeviceManager/ERR_OK|{}ERR_OK[100]
+    final fun platform.DistributedServiceKit.DeviceManager/<get-ERR_OK>(): kotlin/UInt // platform.DistributedServiceKit.DeviceManager/ERR_OK.<get-ERR_OK>|<get-ERR_OK>(){}[100]
+final const val platform.DistributedServiceKit.DeviceManager/ERR_PERMISSION_ERROR // platform.DistributedServiceKit.DeviceManager/ERR_PERMISSION_ERROR|{}ERR_PERMISSION_ERROR[100]
+    final fun platform.DistributedServiceKit.DeviceManager/<get-ERR_PERMISSION_ERROR>(): kotlin/UInt // platform.DistributedServiceKit.DeviceManager/ERR_PERMISSION_ERROR.<get-ERR_PERMISSION_ERROR>|<get-ERR_PERMISSION_ERROR>(){}[100]
+
+final fun platform.DistributedServiceKit.DeviceManager/OH_DeviceManager_GetLocalDeviceName(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.DistributedServiceKit.DeviceManager/OH_DeviceManager_GetLocalDeviceName|OH_DeviceManager_GetLocalDeviceName(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.DistributedServiceKit.DeviceManager/OH_DeviceManager_GetLocalDeviceNameC(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.DistributedServiceKit.DeviceManager/OH_DeviceManager_GetLocalDeviceNameC|OH_DeviceManager_GetLocalDeviceNameC(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]

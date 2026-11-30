@@ -5,12 +5,13 @@
 @file:kotlin.native.internal.objc.BindClassToObjCName(ClassWithFactoryWithoutParameters::class, "4main33ClassWithFactoryWithoutParametersC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(ObjectWithFactory::class, "4main17ObjectWithFactoryC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(UtcOffset::class, "4main9UtcOffsetC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(CompletableJob::class, "_main_CompletableJob")
-@file:kotlin.native.internal.objc.BindClassToObjCName(InterfaceWithFactory::class, "_main_InterfaceWithFactory")
-@file:kotlin.native.internal.objc.BindClassToObjCName(Job::class, "_main_Job")
+@file:kotlin.native.internal.objc.BindClassToObjCName(CompletableJob::class, "_CompletableJob")
+@file:kotlin.native.internal.objc.BindClassToObjCName(InterfaceWithFactory::class, "_InterfaceWithFactory")
+@file:kotlin.native.internal.objc.BindClassToObjCName(Job::class, "_Job")
 
 import kotlin.native.internal.ExportedBridge
 import kotlinx.cinterop.*
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ExportedBridge("ClassWithFactoryWithoutParameters_value_get")
 public fun ClassWithFactoryWithoutParameters_value_get(self: kotlin.native.internal.NativePtr): Int {

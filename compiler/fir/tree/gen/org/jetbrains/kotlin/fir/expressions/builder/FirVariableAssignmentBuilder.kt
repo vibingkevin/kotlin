@@ -23,7 +23,7 @@ import org.jetbrains.kotlin.fir.expressions.impl.FirVariableAssignmentImpl
 @FirBuilderDsl
 class FirVariableAssignmentBuilder : FirAnnotationContainerBuilder {
     var source: KtSourceElement? = null
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
     lateinit var lValue: FirExpression
     lateinit var rValue: FirExpression
 

@@ -9,27 +9,32 @@ import org.jetbrains.kotlin.builtins.StandardNames.TO_STRING_NAME
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
+import org.jetbrains.kotlin.fir.StandardTypes
 import org.jetbrains.kotlin.fir.caches.FirCache
 import org.jetbrains.kotlin.fir.caches.firCachesFactory
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
 import org.jetbrains.kotlin.fir.declarations.findArgumentByName
-import org.jetbrains.kotlin.fir.declarations.utils.isStatic
+import org.jetbrains.kotlin.fir.declarations.utils.isInterface
 import org.jetbrains.kotlin.fir.expressions.FirLiteralExpression
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationGenerationExtension
 import org.jetbrains.kotlin.fir.extensions.FirDeclarationPredicateRegistrar
 import org.jetbrains.kotlin.fir.extensions.MemberGenerationContext
 import org.jetbrains.kotlin.fir.extensions.predicate.DeclarationPredicate
+import org.jetbrains.kotlin.fir.plugin.createMemberFunction
 import org.jetbrains.kotlin.fir.scopes.impl.FirClassDeclaredMemberScope
 import org.jetbrains.kotlin.fir.scopes.processAllProperties
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirNamedFunctionSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
+import org.jetbrains.kotlin.fir.toFirResolvedTypeRef
+import org.jetbrains.kotlin.lombok.config.CallSuperMode
 import org.jetbrains.kotlin.lombok.config.ConeLombokAnnotations
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.INCLUDE_NAME
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.INCLUDE_RANK
 import org.jetbrains.kotlin.lombok.config.lombokService
 import org.jetbrains.kotlin.lombok.generators.kotlin.findAnnotationOnPropertyOrField
+import org.jetbrains.kotlin.lombok.generators.kotlin.isRelevantForConflictsCheck
 import org.jetbrains.kotlin.lombok.LombokNames
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.Name
@@ -88,9 +93,7 @@ class ToStringGenerator(session: FirSession) : FirDeclarationGenerationExtension
     }
 
     private fun initializeToStringIfNeeded(classSymbol: FirClassSymbol<*>, context: MemberGenerationContext): FirNamedFunctionSymbol? {
-        // An annotation class can hold no member at all, generating one makes the platform report
-        // `ANNOTATION_CLASS_MEMBER` on it. Both kinds are already reported as `ANNOTATION_HAS_NO_EFFECT`.
-        if (classSymbol !is FirRegularClassSymbol || !classSymbol.isSupportedLombokTarget) return null
+        if (classSymbol !is FirRegularClassSymbol || classSymbol.isInterface) return null
 
         val toStringConfig = session.lombokService.getToString(classSymbol) ?: return null
         val declaredScope = context.declaredScope
@@ -98,32 +101,39 @@ class ToStringGenerator(session: FirSession) : FirDeclarationGenerationExtension
         // Don't generate if toString() already exists in sources
         var functionWithoutParametersAlreadyExists = false
         declaredScope?.processFunctionsByName(TO_STRING_NAME) {
-            if (it.valueParameterSymbols.isEmpty() && !it.hasReceiverOrContextParameters) {
+            if (it.valueParameterSymbols.isEmpty() && it.isRelevantForConflictsCheck) {
                 functionWithoutParametersAlreadyExists = true
             }
         }
         if (functionWithoutParametersAlreadyExists) return null
 
-        return createJavaOrKotlinMemberFunction(
-            owner = classSymbol,
-            name = TO_STRING_NAME,
-            valueParameters = emptyList(),
-            returnTypeRef = session.builtinTypes.stringType,
-            visibility = Visibilities.Public,
-            modality = Modality.OPEN,
-            isOverride = true,
-            createKey = {
-                ToStringGeneratorKey(
+        return if (classSymbol.hasJavaOrigin) {
+            classSymbol.createJavaMethod(
+                name = TO_STRING_NAME,
+                valueParameters = emptyList(),
+                returnTypeRef = StandardTypes.String.toFirResolvedTypeRef(),
+                visibility = Visibilities.Public,
+                modality = Modality.OPEN,
+                isOverride = true,
+            ).symbol
+        } else {
+            createMemberFunction(
+                owner = classSymbol,
+                key = ToStringGeneratorKey(
                     className = classSymbol.classId.shortClassName.asString(),
-                    propertyInfos = this.computePropertiesToInclude(toStringConfig, declaredScope),
-                    callSuper = toStringConfig.shouldCallSuper(
-                        session.lombokService.config.toStringCallSuper,
-                        classSymbol,
-                        session,
-                    ),
-                )
-            }
-        )
+                    propertyInfos = computePropertiesToInclude(toStringConfig, declaredScope),
+                    callSuper = toStringConfig.callSuper == CallSuperMode.Call,
+                ),
+                name = TO_STRING_NAME,
+                returnType = StandardTypes.String,
+            ) {
+                modality = Modality.OPEN
+                status {
+                    isOverride = true
+                }
+                withGeneratedDefaultBody()
+            }.symbol
+        }
     }
 
     private fun computePropertiesToInclude(
@@ -135,21 +145,15 @@ class ToStringGenerator(session: FirSession) : FirDeclarationGenerationExtension
             declaredScope?.processAllProperties { variableSymbol ->
                 val property = variableSymbol as? FirPropertySymbol ?: return@processAllProperties
 
-                // Lombok never renders a static field, and a `companion { }` block declares its members as statics
-                // on the class itself, so they show up here (KT-88367). Including one also breaks IR outright: the
-                // getter of a static property has no dispatch receiver for `toString()` to pass `this` in.
-                if (property.isStatic) return@processAllProperties
-
                 val propertyName = property.name
 
-                if (property.findAnnotationOnPropertyOrField(LombokNames.TO_STRING_EXCLUDE_ID, session) != null) {
+                if (property.findAnnotationOnPropertyOrField(LombokNames.TO_STRING_EXCLUDE_ID, session) != null ||
+                    propertyName.identifier in toStringConfig.excludeFields
+                ) {
                     return@processAllProperties
                 }
 
                 val toStringIncludeAnnotation = property.findAnnotationOnPropertyOrField(LombokNames.TO_STRING_INCLUDE_ID, session)
-
-                if (toStringIncludeAnnotation == null && property.isExcludedByDollarPrefix) return@processAllProperties
-
                 val config = session.lombokService.config
 
                 // Can't check for `property.hasBackingField` right here

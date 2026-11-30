@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.*
 
 plugins {
     id("common-configuration")
-    id("test-inputs-check")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("multiplatform")
 }
@@ -16,19 +16,16 @@ kotlin {
             kotlin.srcDir("src/main/kotlin")
             compilerOptions {
                 freeCompilerArgs.add("-Xname-based-destructuring=complete")
-                freeCompilerArgs.add("-Xcollection-literals")
-                freeCompilerArgs.add("-Xcontext-sensitive-resolution")
             }
         }
         commonTest {
             dependencies {
-                implementation(project(":kotlin-test"))
+                // projectOrFiles is required for the performance project that includes kotlinx.cli compositely
+                projectOrFiles(project, ":kotlin-test")?.let { implementation(it) }
             }
             kotlin.srcDir("src/tests")
             compilerOptions {
                 freeCompilerArgs.add("-Xname-based-destructuring=complete")
-                freeCompilerArgs.add("-Xcollection-literals")
-                freeCompilerArgs.add("-Xcontext-sensitive-resolution")
             }
         }
         jvm {
@@ -41,7 +38,7 @@ kotlin {
             // JVM-specific tests and their dependencies:
             compilations["test"].defaultSourceSet {
                 dependencies {
-                    implementation(kotlinTest("junit5"))
+                    implementation(kotlinTest("junit"))
                 }
             }
 
@@ -55,8 +52,4 @@ kotlin {
             }
         }
     }
-}
-
-tasks.withType<Test>().configureEach {
-    useJUnitPlatform()
 }

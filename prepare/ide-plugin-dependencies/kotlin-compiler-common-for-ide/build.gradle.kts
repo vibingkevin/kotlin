@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
@@ -12,7 +13,12 @@ val descriptorsCompilerModules: Array<String> = CompilerModules.descriptorsCompi
  * but still somewhere between the PSI and the Analysis API implementations. Mostly related to PSI.
  */
 val otherAnalysisApiModules = listOf(
-    ":analysis:decompiled:decompiler",
+    ":analysis:decompiled:decompiler-js",
+    ":analysis:decompiled:decompiler-native",
+    ":analysis:decompiled:decompiler-to-file-stubs",
+    ":analysis:decompiled:decompiler-to-psi",
+    ":analysis:decompiled:decompiler-to-stubs",
+    ":analysis:decompiled:light-classes-for-decompiled",
     ":analysis:stubs",
 )
 

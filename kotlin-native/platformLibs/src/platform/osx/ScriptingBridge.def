@@ -2,7 +2,6 @@ depends = ApplicationServices CFCGTypes CFNetwork CoreFoundation CoreFoundationB
 language = Objective-C
 package = platform.ScriptingBridge
 modules = ScriptingBridge
-apiNotesSwiftName = true
 
 compilerOpts = -framework ScriptingBridge
 linkerOpts = -framework ScriptingBridge

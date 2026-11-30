@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +UnnamedLocalVariables
+// LANGUAGE: +CollectionLiterals, +UnnamedLocalVariables
 // WITH_STDLIB
 // LATEST_LV_DIFFERENCE
 //  ^ suspicious changes in behavior when +EagerLambdaAnalysis

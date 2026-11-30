@@ -7,11 +7,11 @@ package org.jetbrains.kotlin.js.backend.ast
 
 class JsForOf(
     bindingVarVariant: JsVars.Variant?,
-    bindingDeclarable: JsDeclarable?,
+    bindingAssignable: JsAssignable?,
     bindingExpression: JsExpression?,
     iterableExpression: JsExpression,
     body: JsStatement,
-) : JsIterableLoop(bindingVarVariant, bindingDeclarable, bindingExpression, iterableExpression, body) {
+) : JsIterableLoop(bindingVarVariant, bindingAssignable, bindingExpression, iterableExpression, body) {
     override fun accept(visitor: JsVisitor) {
         visitor.visitForOf(this)
     }
@@ -19,7 +19,7 @@ class JsForOf(
     override fun deepCopy(): JsStatement {
         return JsForOf(
             bindingVarVariant,
-            bindingDeclarable?.deepCopy(),
+            bindingAssignable?.deepCopy(),
             bindingExpression?.deepCopy(),
             iterableExpression.deepCopy(),
             body.deepCopy()

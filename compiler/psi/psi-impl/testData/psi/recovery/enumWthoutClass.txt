@@ -53,7 +53,7 @@ KtFile: enumWthoutClass.kt
   PsiErrorElement:Expecting a top level declaration
     PsiElement(IDENTIFIER)('Q')
   PsiWhiteSpace(' ')
-  FUNCTION
+  FUN
     PsiErrorElement:Expecting a top level declaration
       <empty list>
     BLOCK
@@ -68,7 +68,7 @@ KtFile: enumWthoutClass.kt
       PsiWhiteSpace('\n')
       PsiElement(RBRACE)('}')
   PsiWhiteSpace('\n\n')
-  FUNCTION
+  FUN
     PsiElement(fun)('fun')
     PsiWhiteSpace(' ')
     PsiElement(IDENTIFIER)('foo')

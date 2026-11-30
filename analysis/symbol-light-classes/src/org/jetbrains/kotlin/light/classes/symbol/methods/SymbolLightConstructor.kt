@@ -86,10 +86,7 @@ internal class SymbolLightConstructor private constructor(
             GranularModifiersBox.VISIBILITY_MODIFIERS_MAP.with(PsiModifier.PRIVATE)
 
         else -> withFunctionSymbol { symbol ->
-            // A constructor cannot be renamed, so the JVM backend makes it private instead of mangling its name
-            val visibility = if (!isJvmExposedBoxed &&
-                hasManglingValueClassInParameterPosition(symbol, valueParameterPickMask = valueParameterPickMask)
-            ) {
+            val visibility = if (!isJvmExposedBoxed && hasValueClassInSignature(symbol, valueParameterPickMask = valueParameterPickMask)) {
                 PsiModifier.PRIVATE
             } else {
                 symbol.toPsiVisibilityForMember()
@@ -102,8 +99,7 @@ internal class SymbolLightConstructor private constructor(
     override fun getReturnType(): PsiType? = null
 
     companion object {
-        context(_: KaSession)
-        internal fun createConstructors(
+        internal fun KaSession.createConstructors(
             lightClass: SymbolLightClassBase,
             declarations: Sequence<KaConstructorSymbol>,
             result: MutableList<PsiMethod>,
@@ -114,7 +110,7 @@ internal class SymbolLightConstructor private constructor(
                 return
             }
 
-            val destinationClassIsValueClass = lightClass.isKotlinValueClass
+            val destinationClassIsValueClass = lightClass.isValueClass
             for (constructor in constructors) {
                 ProgressManager.checkCanceled()
 

@@ -1,3 +1,4 @@
+// LANGUAGE: +CollectionLiterals
 // RUN_PIPELINE_TILL: FRONTEND
 // WITH_STDLIB
 

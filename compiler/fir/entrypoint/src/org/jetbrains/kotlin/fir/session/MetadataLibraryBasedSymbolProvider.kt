@@ -11,7 +11,6 @@ import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
 import org.jetbrains.kotlin.fir.declarations.FirFunction
 import org.jetbrains.kotlin.fir.declarations.FirProperty
-import org.jetbrains.kotlin.fir.declarations.FirTypeAlias
 import org.jetbrains.kotlin.fir.declarations.utils.klibFileAnnotations
 import org.jetbrains.kotlin.fir.declarations.utils.klibSourceFile
 import org.jetbrains.kotlin.fir.deserialization.*
@@ -34,7 +33,7 @@ import org.jetbrains.kotlin.protobuf.GeneratedMessageLite.GeneratedExtension
 import org.jetbrains.kotlin.resolve.CommonCompilerDeserializationConfiguration
 import org.jetbrains.kotlin.serialization.deserialization.descriptors.DeserializedContainerSource
 import org.jetbrains.kotlin.serialization.deserialization.getClassId
-import java.lang.ref.SoftReference
+import java.util.*
 
 abstract class MetadataLibraryBasedSymbolProvider<L>(
     session: FirSession,
@@ -48,22 +47,6 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
 ) {
     private class MetadataLibraryPackagePartCacheDataExtra(val library: KotlinLibrary) : PackagePartsCacheData.Extra
 
-    private inner class CachedPackageFragment(
-        val proto: ProtoBuf.PackageFragment
-    ) {
-        val nameResolver: NameResolver
-            get() = NameResolverImpl(proto.strings, proto.qualifiedNames)
-
-        val classDataFinder by lazy {
-            // Assumes the fact that the nameResolver depends only on the fragment.
-            KlibMetadataClassDataFinder(proto, nameResolver)
-        }
-
-        val fileAnnotations: List<FirAnnotation> by lazy {
-            loadAnnotationsFromMetadata(session, proto.fileAnnotationList, nameResolver, AnnotationUseSiteTarget.FILE)
-        }
-    }
-
     protected abstract fun moduleData(library: L): FirModuleData?
 
     protected abstract val fragmentNamesInLibraries: Map<String, List<L>>
@@ -74,26 +57,40 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
     private val constDeserializer = FirConstDeserializer(KlibMetadataSerializerProtocol)
     protected val deserializationConfiguration: CommonCompilerDeserializationConfiguration =
         CommonCompilerDeserializationConfiguration(session.languageVersionSettings)
+    private val cachedFragments: MutableMap<L, MutableMap<Pair<String, String>, ProtoBuf.PackageFragment>> = mutableMapOf()
+    private val fragmentToNameResolver = IdentityHashMap<ProtoBuf.PackageFragment, NameResolver>()
+    private val fragmentToKlibMetadataClassDataFinder = IdentityHashMap<ProtoBuf.PackageFragment, KlibMetadataClassDataFinder>()
+    private val fragmentToFileAnnotations = IdentityHashMap<ProtoBuf.PackageFragment, List<FirAnnotation>>()
 
-    private val cachedFragments: MutableMap<L, MutableMap<Pair<String, String>, SoftReference<CachedPackageFragment>>> = mutableMapOf()
+    private fun getFileAnnotations(fragment: ProtoBuf.PackageFragment, nameResolver: NameResolver): List<FirAnnotation> {
+        return fragmentToFileAnnotations.getOrPut(fragment) {
+            loadAnnotationsFromMetadata(session, fragment.fileAnnotationList, nameResolver, AnnotationUseSiteTarget.FILE)
+        }
+    }
 
     private fun getPackageFragment(
         resolvedLibrary: L, packageStringName: String, packageMetadataPart: String
-    ): CachedPackageFragment {
-        val slice = cachedFragments.getOrPut(resolvedLibrary) { mutableMapOf() }
-        val key = packageStringName to packageMetadataPart
+    ): ProtoBuf.PackageFragment {
+        return cachedFragments.getOrPut(resolvedLibrary) {
+            mutableMapOf()
+        }.getOrPut(packageStringName to packageMetadataPart) {
+            parsePackageFragment(metadataProvider(resolvedLibrary).getPackageFragment(packageStringName, packageMetadataPart))
+        }
+    }
 
-        return slice[key]?.get() ?: run {
-            val packageFragment = CachedPackageFragment(
-                parsePackageFragment(
-                    metadataProvider(resolvedLibrary).getPackageFragment(
-                        packageStringName,
-                        packageMetadataPart
-                    )
-                )
+    private fun getNameResolver(fragment: ProtoBuf.PackageFragment): NameResolver {
+        return fragmentToNameResolver.getOrPut(fragment) {
+            NameResolverImpl(
+                fragment.strings,
+                fragment.qualifiedNames,
             )
-            slice[key] = SoftReference(packageFragment)
-            packageFragment
+        }
+    }
+
+    private fun getFinder(fragment: ProtoBuf.PackageFragment, resolver: NameResolver): KlibMetadataClassDataFinder {
+        return fragmentToKlibMetadataClassDataFinder.getOrPut(fragment) {
+            // Assumes the fact that the nameResolver depends only on the fragment.
+            KlibMetadataClassDataFinder(fragment, resolver)
         }
     }
 
@@ -109,10 +106,14 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
             metadataProvider(resolvedLibrary).getPackageFragmentNames(packageStringName).map {
                 val fragment = getPackageFragment(resolvedLibrary, packageStringName, it)
 
+                val packageProto = fragment.`package`
+
+                val nameResolver = getNameResolver(fragment)
+
                 PackagePartsCacheData(
-                    fragment.proto.`package`,
+                    packageProto,
                     FirDeserializationContext.createForPackage(
-                        packageFqName, fragment.proto.`package`, fragment.nameResolver, moduleData,
+                        packageFqName, packageProto, nameResolver, moduleData,
                         annotationDeserializer,
                         flexibleTypeFactory,
                         constDeserializer,
@@ -120,7 +121,7 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
                         createDeserializedContainerSource(resolvedLibrary, packageFqName),
                     ),
                     (resolvedLibrary as? KotlinLibrary)?.let(::MetadataLibraryPackagePartCacheDataExtra),
-                    fileAnnotations = fragment.fileAnnotations,
+                    fileAnnotations = getFileAnnotations(fragment, nameResolver),
                 )
             }
         }
@@ -130,17 +131,17 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
 
     override fun knownTopLevelClassesInPackage(packageFqName: FqName): Set<String> =
         buildSet {
-            forEachFragmentInPackage(packageFqName) { _, fragment ->
-                for (classNameId in fragment.proto.getExtension(KlibMetadataProtoBuf.className).orEmpty()) {
-                    add(fragment.nameResolver.getClassId(classNameId).shortClassName.asString())
+            forEachFragmentInPackage(packageFqName) { _, fragment, nameResolver ->
+                for (classNameId in fragment.getExtension(KlibMetadataProtoBuf.className).orEmpty()) {
+                    add(nameResolver.getClassId(classNameId).shortClassName.asString())
                 }
             }
         }
 
     @OptIn(SymbolInternals::class)
     override fun extractClassMetadata(classId: ClassId, parentContext: FirDeserializationContext?): ClassMetadataFindResult? {
-        forEachFragmentInPackage(classId.packageFqName) { resolvedLibrary, fragment ->
-            val finder = fragment.classDataFinder
+        forEachFragmentInPackage(classId.packageFqName) { resolvedLibrary, fragment, nameResolver ->
+            val finder = getFinder(fragment, nameResolver)
             val classProto = finder.findClassData(classId)?.classProto ?: return@forEachFragmentInPackage
 
             val moduleData = moduleData(resolvedLibrary) ?: return null
@@ -155,7 +156,7 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
                     classId,
                     classProto,
                     symbol,
-                    fragment.nameResolver,
+                    nameResolver,
                     session,
                     moduleData,
                     annotationDeserializer,
@@ -172,13 +173,13 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
 
                 if (resolvedLibrary is KotlinLibrary) {
                     symbol.fir.klibSourceFile = loadKlibSourceFileExtensionOrNull(
-                        resolvedLibrary, fragment.nameResolver, classProto, KlibMetadataProtoBuf.classFile
+                        resolvedLibrary, nameResolver, classProto, KlibMetadataProtoBuf.classFile
                     )
                 }
 
                 symbol.fir.isNewPlaceForBodyGeneration = isNewPlaceForBodyGeneration(classProto)
 
-                val fileAnnotations = fragment.fileAnnotations
+                val fileAnnotations = getFileAnnotations(fragment, nameResolver)
                 if (fileAnnotations.isNotEmpty()) {
                     symbol.fir.klibFileAnnotations = fileAnnotations
                 }
@@ -190,7 +191,7 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
 
     private inline fun forEachFragmentInPackage(
         packageFqName: FqName,
-        f: (L, CachedPackageFragment) -> Unit
+        f: (L, ProtoBuf.PackageFragment, NameResolver) -> Unit
     ) {
         val packageStringName = packageFqName.asString()
 
@@ -201,19 +202,15 @@ abstract class MetadataLibraryBasedSymbolProvider<L>(
 
                 val fragment = getPackageFragment(resolvedLibrary, packageStringName, packageMetadataPart)
 
-                f(resolvedLibrary, fragment)
+                val nameResolver = getNameResolver(fragment)
+
+                f(resolvedLibrary, fragment, nameResolver)
             }
         }
     }
 
     override fun loadFunctionExtensions(packagePart: PackagePartsCacheData, proto: ProtoBuf.Function, fir: FirFunction) {
         fir.klibSourceFile = loadKlibSourceFileExtensionOrNull(packagePart, proto, KlibMetadataProtoBuf.functionFile) ?: return
-    }
-
-    override fun loadTypeAliasExtensions(
-        packagePart: PackagePartsCacheData, proto: ProtoBuf.TypeAlias, fir: FirTypeAlias,
-    ) {
-        fir.klibSourceFile = loadKlibSourceFileExtensionOrNull(packagePart, proto, KlibMetadataProtoBuf.typeAliasFile) ?: return
     }
 
     override fun loadPropertyExtensions(packagePart: PackagePartsCacheData, proto: ProtoBuf.Property, fir: FirProperty) {

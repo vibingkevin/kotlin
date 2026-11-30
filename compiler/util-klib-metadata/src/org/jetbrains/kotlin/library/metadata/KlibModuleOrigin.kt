@@ -24,21 +24,12 @@ object CurrentKlibModuleOrigin : CompiledKlibModuleOrigin()
 
 object SyntheticModulesOrigin : KlibModuleOrigin()
 
-fun KlibModuleOrigin.isCInteropLibrary(): Boolean = when (this) {
+internal fun KlibModuleOrigin.isCInteropLibrary(): Boolean = when (this) {
     is DeserializedKlibModuleOrigin -> this.library.isCInteropLibrary()
     CurrentKlibModuleOrigin, SyntheticModulesOrigin -> false
 }
 
-val ModuleDescriptor.klibModuleOriginOrNull: KlibModuleOrigin?
-    get() = this.getCapability(KlibModuleOrigin.CAPABILITY)
-
-val ModuleDescriptor.klibModuleOrigin: KlibModuleOrigin
-    get() = klibModuleOriginOrNull
-        ?: error(
-            "No KlibModuleOrigin capability in $this (${this::class.qualifiedName}). " +
-                    "Note that FirModuleDescriptor provides no capabilities; " +
-                    "use klibModuleOriginOrNull for modules that may not originate from a klib."
-        )
+val ModuleDescriptor.klibModuleOrigin: KlibModuleOrigin get() = this.getCapability(KlibModuleOrigin.CAPABILITY)!!
 
 val ModuleDescriptor.kotlinLibrary: KotlinLibrary
     get() = (this.klibModuleOrigin as DeserializedKlibModuleOrigin).library

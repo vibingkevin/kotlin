@@ -1,5 +1,5 @@
 KtAnnotationEntry(0,18): '@delegate:Suppress'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(vararg names: kotlin.String): kotlin.Suppress
     ]

@@ -1,0 +1,8 @@
+package = platform.AVCodecKit.CodecBase
+headers = multimedia/player_framework/avcodec_audio_channel_layout.h multimedia/player_framework/native_avcodec_base.h multimedia/player_framework/native_avcodec_videobase.h
+headerFilter = multimedia/player_framework/**
+depends = Core
+linkerOpts = -lnative_media_codecbase
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

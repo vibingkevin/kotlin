@@ -39,7 +39,7 @@ object Comparators {
     }.thenComparing(stableInitComparator)
         .thenComparing(stableFunctionComparator)
 
-    val stableBridgeComparator: Comparator<SirBridge> = Comparator { lhs: SirBridge, rhs: SirBridge ->
+    val stableBridgeComparator: Comparator<SirBridge> = Comparator<SirBridge> { lhs, rhs ->
         when (lhs) {
             is SirFunctionBridge -> {
                 when (rhs) {
@@ -76,7 +76,6 @@ object Comparators {
             is SirUnsupportedType -> "SirUnsupportedType"
             is SirFunctionalType -> "SirFunctionalType"
             is SirTupleType -> "SirTupleType"
-            is SirType.Metatype -> "SirTypeType"
         }
 
     private inline fun <T, reified R> Comparator<T>.thenComparing(comparator: Comparator<R>): Comparator<T> {

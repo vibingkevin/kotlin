@@ -3,13 +3,7 @@ val valWithBackingField: Int
   get
 
 val test_valWithBackingField: KProperty0<Int>
-  field = KProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return <get-valWithBackingField>()
-    }
-  )
-
+  field = ::valWithBackingField
   get
 
 var varWithBackingField: Int
@@ -18,16 +12,7 @@ var varWithBackingField: Int
   set
 
 val test_varWithBackingField: KMutableProperty0<Int>
-  field = KMutableProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return <get-varWithBackingField>()
-    }
-    /* setter = */    local fun(value: Int) {
-      return <set-varWithBackingField>(<set-?> = value)
-    }
-  )
-
+  field = ::varWithBackingField
   get
 
 var varWithBackingFieldAndAccessors: Int
@@ -40,101 +25,38 @@ var varWithBackingFieldAndAccessors: Int
   }
 
 val test_varWithBackingFieldAndAccessors: KMutableProperty0<Int>
-  field = KMutableProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return <get-varWithBackingFieldAndAccessors>()
-    }
-    /* setter = */    local fun(value: Int) {
-      return <set-varWithBackingFieldAndAccessors>(value = value)
-    }
-  )
-
+  field = ::varWithBackingFieldAndAccessors
   get
 
 val test_valWithAccessors: KProperty0<Int>
-  field = KProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return <get-valWithAccessors>()
-    }
-  )
-
+  field = ::valWithAccessors
   get
 
 val test_varWithAccessors: KMutableProperty0<Int>
-  field = KMutableProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return <get-varWithAccessors>()
-    }
-    /* setter = */    local fun(value: Int) {
-      return <set-varWithAccessors>(value = value)
-    }
-  )
-
+  field = ::varWithAccessors
   get
 
 val delegatedVal: Int /* by */
   field = Delegate
   get(): Int {
-    return #delegatedVal$delegate.getValue(thisRef = null, kProp = KProperty0<Int>(
-      /* bound = */ [],
-      /* getter = */      local fun(): Int {
-        return <get-delegatedVal>()
-      }
-    )
-)
+    return #delegatedVal$delegate.getValue(thisRef = null, kProp = ::delegatedVal)
   }
 
 val test_delegatedVal: KProperty0<Int>
-  field = KProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return <get-delegatedVal>()
-    }
-  )
-
+  field = ::delegatedVal
   get
 
 var delegatedVar: Int /* by */
   field = Delegate
   get(): Int {
-    return #delegatedVar$delegate.getValue(thisRef = null, kProp = KMutableProperty0<Int>(
-      /* bound = */ [],
-      /* getter = */      local fun(): Int {
-        return <get-delegatedVar>()
-      }
-      /* setter = */      local fun(value: Int) {
-        return <set-delegatedVar>(<set-?> = value)
-      }
-    )
-)
+    return #delegatedVar$delegate.getValue(thisRef = null, kProp = ::delegatedVar)
   }
   set(<set-?>: Int) {
-    return #delegatedVar$delegate.setValue(thisRef = null, kProp = KMutableProperty0<Int>(
-      /* bound = */ [],
-      /* getter = */      local fun(): Int {
-        return <get-delegatedVar>()
-      }
-      /* setter = */      local fun(value: Int) {
-        return <set-delegatedVar>(<set-?> = value)
-      }
-    )
-, value = <set-?>)
+    return #delegatedVar$delegate.setValue(thisRef = null, kProp = ::delegatedVar, value = <set-?>)
   }
 
 val test_delegatedVar: KMutableProperty0<Int>
-  field = KMutableProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return <get-delegatedVar>()
-    }
-    /* setter = */    local fun(value: Int) {
-      return <set-delegatedVar>(<set-?> = value)
-    }
-  )
-
+  field = ::delegatedVar
   get
 
 val constVal: Int
@@ -142,56 +64,23 @@ val constVal: Int
   get
 
 val test_constVal: KProperty0<Int>
-  field = KProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return <get-constVal>()
-    }
-  )
-
+  field = ::constVal
   get
 
 val test_J_CONST: KProperty0<Int>
-  field = KProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return 1
-    }
-  )
-
+  field = ::CONST
   get
 
 val test_J_nonConst: KMutableProperty0<Int>
-  field = KMutableProperty0<Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(): Int {
-      return #nonConst
-    }
-    /* setter = */    local fun(value: Int) {
-      return #nonConst = value
-    }
-  )
-
+  field = ::nonConst
   get
 
 val test_varWithPrivateSet: KProperty1<C, Int>
-  field = KProperty1<C, Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(p0: C): Int {
-      return p0.<get-varWithPrivateSet>()
-    }
-  )
-
+  field = C::varWithPrivateSet
   get
 
 val test_varWithProtectedSet: KProperty1<C, Int>
-  field = KProperty1<C, Int>(
-    /* bound = */ [],
-    /* getter = */    local fun(p0: C): Int {
-      return p0.<get-varWithProtectedSet>()
-    }
-  )
-
+  field = C::varWithProtectedSet
   get
 
 open class C {

@@ -5,7 +5,11 @@
 
 package org.jetbrains.kotlin.buildtools.internal
 
-import org.jetbrains.kotlin.buildtools.api.*
+import org.jetbrains.kotlin.buildtools.api.CancellableBuildOperation
+import org.jetbrains.kotlin.buildtools.api.ExecutionPolicy
+import org.jetbrains.kotlin.buildtools.api.KotlinLogger
+import org.jetbrains.kotlin.buildtools.api.OperationCancelledException
+import org.jetbrains.kotlin.buildtools.api.ProjectId
 import org.jetbrains.kotlin.progress.CompilationCanceledException
 import org.jetbrains.kotlin.progress.CompilationCanceledStatus
 import kotlin.concurrent.atomics.AtomicBoolean
@@ -48,16 +52,10 @@ internal abstract class CancellableBuildOperationImpl<R> : BuildOperationImpl<R>
         projectId: ProjectId,
         executionPolicy: ExecutionPolicy,
         logger: KotlinLogger?,
-        executionContext: ExecutionContext,
     ): R
 
-    final override fun executeImpl(
-        projectId: ProjectId,
-        executionPolicy: ExecutionPolicy,
-        logger: KotlinLogger?,
-        executionContext: ExecutionContext
-    ): R {
-        val returnValue = executeCancellableImpl(projectId, executionPolicy, logger, executionContext)
+    final override fun executeImpl(projectId: ProjectId, executionPolicy: ExecutionPolicy, logger: KotlinLogger?): R {
+        val returnValue = executeCancellableImpl(projectId, executionPolicy, logger)
         return if (isCancelled.load()) {
             throw OperationCancelledException()
         } else {

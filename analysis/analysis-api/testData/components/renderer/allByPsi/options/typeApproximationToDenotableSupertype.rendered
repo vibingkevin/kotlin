@@ -1,3 +1,0 @@
-fun flexible(j: JavaDeclaration): String?
-
-fun flexibleList(j: JavaDeclaration): List<String?>?

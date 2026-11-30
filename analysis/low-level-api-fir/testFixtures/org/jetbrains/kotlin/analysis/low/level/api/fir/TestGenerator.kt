@@ -255,13 +255,13 @@ fun main(args: Array<String>) {
                     model("compilerLikeAnalysis", pattern = TestGeneratorUtil.KT_WITHOUT_DOTS_IN_NAME)
                 }
 
-                testClass<AbstractLLDiagnosticsTest>("LLDiagnosticsCompilerLikeTestGenerated") {
+                testClass<AbstractLLDiagnosticsTest> {
                     modelInit()
                 }
-                testClass<AbstractLLReversedDiagnosticsTest>("LLReversedDiagnosticsCompilerLikeTestGenerated") {
+                testClass<AbstractLLReversedDiagnosticsTest> {
                     modelInit()
                 }
-                testClass<AbstractLLPartialDiagnosticsTest>("LLPartialDiagnosticsCompilerLikeTestGenerated") {
+                testClass<AbstractLLPartialDiagnosticsTest> {
                     modelInit()
                 }
             }

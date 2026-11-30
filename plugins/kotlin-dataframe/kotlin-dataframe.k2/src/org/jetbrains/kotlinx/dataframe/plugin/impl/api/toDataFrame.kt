@@ -272,7 +272,7 @@ internal fun KotlinTypeFacade.toDataFrame(
                     .approximateDeclarationType(Visibilities.Local, isLocal = true)
 
                 returnType = if (returnType is ConeTypeParameterType) {
-                    if (returnType.canBeNull()) {
+                    if (returnType.canBeNull(session)) {
                         session.builtinTypes.nullableAnyType.coneType
                     } else {
                         session.builtinTypes.anyType.coneType

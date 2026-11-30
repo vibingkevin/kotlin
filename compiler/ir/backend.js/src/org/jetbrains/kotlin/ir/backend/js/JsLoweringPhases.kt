@@ -18,7 +18,6 @@ import org.jetbrains.kotlin.backend.common.phaser.*
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.config.LanguageVersionSettings
 import org.jetbrains.kotlin.config.phaser.NamedCompilerPhase
-import org.jetbrains.kotlin.ir.at
 import org.jetbrains.kotlin.ir.backend.js.checkers.JsKlibErrors
 import org.jetbrains.kotlin.ir.backend.js.lower.*
 import org.jetbrains.kotlin.ir.backend.js.lower.calls.CallsLowering
@@ -31,7 +30,34 @@ import org.jetbrains.kotlin.ir.backend.js.lower.inline.RemoveInlineDeclarationsW
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
 import org.jetbrains.kotlin.ir.inline.OuterThisInInlineFunctionsSpecialAccessorLowering
 import org.jetbrains.kotlin.ir.inline.SyntheticAccessorLowering
+import org.jetbrains.kotlin.ir.inline.isConsideredAsPrivateForInlining
 import org.jetbrains.kotlin.ir.inline.loweringsOfTheFirstPhase
+import org.jetbrains.kotlin.ir.interpreter.IrInterpreterConfiguration
+import org.jetbrains.kotlin.ir.util.isTypeOfIntrinsic
+import org.jetbrains.kotlin.platform.js.JsPlatforms
+
+private fun createValidateIrAfterInliningOnlyPrivateFunctions(context: LoweringContext): IrValidationAfterInliningOnlyPrivateFunctionsPhase<LoweringContext> {
+    return IrValidationAfterInliningOnlyPrivateFunctionsPhase(
+        context,
+        checkInlineFunctionCallSites = { inlineFunctionUseSite ->
+            // Call sites of only non-private functions are allowed at this stage.
+            !inlineFunctionUseSite.symbol.isConsideredAsPrivateForInlining()
+        }
+    )
+}
+
+private fun createValidateIrAfterInliningAllFunctions(context: LoweringContext): IrValidationAfterInliningAllFunctionsOnTheSecondStagePhase<LoweringContext> {
+    return IrValidationAfterInliningAllFunctionsOnTheSecondStagePhase(
+        context,
+        checkInlineFunctionCallSites = check@{ inlineFunctionUseSite ->
+            // No inline function call sites should remain at this stage.
+            val inlineFunction = inlineFunctionUseSite.symbol.owner
+            // it's fine to have typeOf<T>, it would be ignored by inliner and handled on the second stage of compilation
+            if (inlineFunction.symbol.isTypeOfIntrinsic()) return@check true
+            return@check inlineFunction.body == null
+        }
+    )
+}
 
 @Suppress("unused")
 private fun createInventNamesForLocalFunctionsPhase(context: JsIrBackendContext): KlibInventNamesForLocalFunctions {
@@ -81,7 +107,11 @@ private fun createAutoboxingTransformerPhase(context: JsCommonBackendContext): A
 }
 
 private fun createConstEvaluationPhase(context: JsIrBackendContext): ConstEvaluationLowering {
-    return ConstEvaluationLowering(context, isFloatingPointOptimizationEnabled = false)
+    val configuration = IrInterpreterConfiguration(
+        printOnlyExceptionMessage = true,
+        platform = JsPlatforms.defaultJsPlatform,
+    )
+    return ConstEvaluationLowering(context, configuration = configuration)
 }
 
 fun jsLoweringsOfTheFirstPhase(
@@ -101,7 +131,7 @@ fun jsLoweringsOfTheFirstPhase(
 
 val jsLowerings: List<NamedCompilerPhase<JsIrBackendContext, IrModuleFragment, IrModuleFragment>> = createModulePhases(
     // BEGIN: Common Native/JS/Wasm prefix.
-    ::IrValidationBeforeLoweringsKlibSecondStagePhase,
+    ::KlibIrValidationBeforeLoweringPhase,
     ::InlineCallCycleCheckerLowering,
     ::createUpgradeCallableReferences,
     ::createJsCodeOutliningPhaseOnSecondStage,
@@ -112,10 +142,12 @@ val jsLowerings: List<NamedCompilerPhase<JsIrBackendContext, IrModuleFragment, I
     ::JsPrivateFunctionInlining,
     ::OuterThisInInlineFunctionsSpecialAccessorLowering,
     ::createSyntheticAccessorGenerationPhase,
-    ::IrValidationAfterInliningPrivateFunctionsKlibPhase,
+    // Note: The validation goes after both `inlineOnlyPrivateFunctionsPhase` and `syntheticAccessorGenerationPhase`
+    // just because it goes so in Native.
+    ::createValidateIrAfterInliningOnlyPrivateFunctions,
     ::JsAllFunctionInlining,
     ::RedundantCastsRemoverLowering,
-    ::IrValidationAfterInliningAllFunctionsKlibSecondStagePhase,
+    ::createValidateIrAfterInliningAllFunctions,
     // END: Common Native/JS/Wasm prefix.
 
     ::createConstEvaluationPhase,
@@ -160,7 +192,7 @@ val jsLowerings: List<NamedCompilerPhase<JsIrBackendContext, IrModuleFragment, I
     ::EnumEntryCreateGetInstancesFunsLowering,
     ::EnumSyntheticFunctionsAndPropertiesLowering,
     ::ObjectDeclarationLowering,
-    ::JsStaticInitializersDeclarationLowering,
+    ::WebStaticInitializersDeclarationLowering,
     ::JsStaticInitializersUsageLowering,
     ::JsInitializersLowering,
     ::JsInitializersCleanupLowering,
@@ -181,7 +213,7 @@ val jsLowerings: List<NamedCompilerPhase<JsIrBackendContext, IrModuleFragment, I
     ::RangeContainsLowering,
     ::ForLoopsLowering,
     ::PrimitiveCompanionLowering,
-    ::JsPropertyLazyInitLowering,
+    ::PropertyLazyInitLowering,
     ::RemoveInitializersForLazyProperties,
     ::JsPropertyAccessorInlineLowering,
     ::CopyAccessorBodyLowerings,
@@ -219,7 +251,7 @@ val jsLowerings: List<NamedCompilerPhase<JsIrBackendContext, IrModuleFragment, I
     ::EscapedIdentifiersLowering,
     ::MainFunctionCallWrapperLowering,
     ::CleanupLowering,
-    ::IrValidationAfterLoweringsSecondStagePhase,
+    ::IrValidationAfterLoweringPhase,
 )
 
 val optimizationLoweringList: List<NamedCompilerPhase<JsIrBackendContext, IrModuleFragment, IrModuleFragment>> = createModulePhases(
@@ -230,9 +262,6 @@ val optimizationLoweringList: List<NamedCompilerPhase<JsIrBackendContext, IrModu
     ::ES6PrimaryConstructorUsageOptimizationLowering,
     ::PurifyObjectInstanceGettersLowering,
     ::InlineObjectsWithPureInitializationLowering,
-    ::JsCleanupPurifiedLeftoverDeclarationsLowering,
-    ::JsCleanupPurifiedLeftoverUsagesLowering,
     ::MoveCallableFactoriesToDeclarationsLowering,
-    ::DeduplicateCallableReferenceFactoriesLowering,
-    ::WhileConditionFoldingLowering,
+    ::DeduplicateCallableReferenceFactoriesLowering
 )

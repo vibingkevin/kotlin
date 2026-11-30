@@ -1,0 +1,8 @@
+package = platform.MediaKit.AVImageGenerator
+headers = multimedia/player_framework/avimage_generator.h multimedia/player_framework/avimage_generator_base.h
+headerFilter = multimedia/player_framework/**
+depends = Core Image_NativeModule
+linkerOpts = -lavimage_generator
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

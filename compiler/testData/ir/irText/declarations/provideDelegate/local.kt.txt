@@ -34,15 +34,9 @@ class DelegateProvider {
 
 fun foo() {
   val testMember: String
-    val testMember$delegate: Delegate = DelegateProvider(value = "OK").provideDelegate(thisRef = null, property = KProperty0<String>(
-      /* bound = */ [],
-      /* getter = */      local fun(): String    )
-)
+    val testMember$delegate: Delegate = DelegateProvider(value = "OK").provideDelegate(thisRef = null, property = ::testMember)
     local get(): String {
-      return testMember$delegate.getValue(thisRef = null, property = KProperty0<String>(
-        /* bound = */ [],
-        /* getter = */        local fun(): String      )
-)
+      return testMember$delegate.getValue(thisRef = null, property = ::testMember)
     }
 
 }

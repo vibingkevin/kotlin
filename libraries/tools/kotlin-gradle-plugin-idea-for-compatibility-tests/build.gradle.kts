@@ -6,6 +6,7 @@
  */
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
 }
 
@@ -25,7 +26,7 @@ repositories {
 
 val classpathDestination = layout.buildDirectory.dir("classpath")
 
-val incomingClasspath = configurations.create("incomingClasspath") {
+val incomingClasspath by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
     attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
@@ -43,7 +44,7 @@ dependencies {
     }
 }
 
-val syncClasspath = tasks.register<Sync>("syncClasspath") {
+val syncClasspath by tasks.register<Sync>("syncClasspath") {
     if (isSnapshotTest) dependsOnKotlinGradlePluginInstall()
 
     from(incomingClasspath)
@@ -57,7 +58,7 @@ val syncClasspath = tasks.register<Sync>("syncClasspath") {
     }
 }
 
-val outgoingClasspath = configurations.create("outgoingClasspath") {
+val outgoingClasspath by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
     attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))

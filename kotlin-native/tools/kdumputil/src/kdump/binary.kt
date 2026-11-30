@@ -8,6 +8,7 @@ object RecordTag {
     const val THREAD = 0x05
     const val GLOBAL_ROOT = 0x06
     const val THREAD_ROOT = 0x07
+    const val STABLE_REF = 0x08
 }
 
 object RootSourceTag {
@@ -18,4 +19,5 @@ object RootSourceTag {
 object ThreadRootSourceTag {
     const val STACK = 0x01
     const val THREAD_LOCAL = 0x02
+    const val HANDLE = 0x03
 }

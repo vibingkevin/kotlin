@@ -24,6 +24,7 @@ import org.jetbrains.kotlin.name.*
 import org.jetbrains.kotlin.util.capitalizeDecapitalize.toLowerCaseAsciiOnly
 import java.util.*
 
+@OptIn(InternalSymbolFinderAPI::class)
 abstract class BackendWebSymbols(
     irBuiltIns: IrBuiltIns,
 ) : PreSerializationWebSymbols, BackendKlibSymbols(irBuiltIns) {
@@ -37,6 +38,7 @@ abstract class BackendWebSymbols(
     val coroutineImplLabelPropertyGetter by CallableIds.coroutineState.getterSymbol()
     val coroutineImplLabelPropertySetter by CallableIds.coroutineState.setterSymbol()
     val coroutineImplResultSymbolGetter by CallableIds.coroutineResult.getterSymbol()
+    val coroutineImplResultSymbolSetter by CallableIds.coroutineResult.setterSymbol()
     val coroutineImplExceptionPropertyGetter by CallableIds.coroutineException.getterSymbol()
     val coroutineImplExceptionPropertySetter by CallableIds.coroutineException.setterSymbol()
     val coroutineImplExceptionStatePropertyGetter by CallableIds.coroutineExceptionState.getterSymbol()
@@ -49,6 +51,7 @@ abstract class BackendWebSymbols(
         .functionSymbol { it.parameters.firstOrNull()?.type?.isFunctionOrKFunction() == false }
 }
 
+@OptIn(InternalSymbolFinderAPI::class)
 class BackendJsSymbols(
     irBuiltIns: IrBuiltIns,
     private val stageController: StageController,
@@ -139,8 +142,6 @@ class BackendJsSymbols(
     val jsMult by CallableIds.jsMult.functionSymbol()
     val jsDiv by CallableIds.jsDiv.functionSymbol()
     val jsMod by CallableIds.jsMod.functionSymbol()
-    val jsIdiv by CallableIds.idiv.functionSymbol()
-    val jsIrem by CallableIds.irem.functionSymbol()
 
     val jsPlusAssign by CallableIds.jsPlusAssign.functionSymbol()
     val jsMinusAssign by CallableIds.jsMinusAssign.functionSymbol()
@@ -521,8 +522,6 @@ class BackendJsSymbols(
     val signatureIdSymbol by CallableIds.signatureIdIntrinsic.functionSymbol()
 
     val constructCallableReferenceSymbol by CallableIds.constructCallableReference.functionSymbol()
-
-    val staticInitializationFailureWithClassName by CallableIds.staticInitializationFailureWithClassName.functionSymbol()
 }
 
 private object ClassIds {
@@ -590,8 +589,6 @@ private object CallableIds {
     val jsMult = "jsMult".jsCallableId
     val jsDiv = "jsDiv".jsCallableId
     val jsMod = "jsMod".jsCallableId
-    val idiv = "idiv".jsCallableId
-    val irem = "irem".jsCallableId
     val jsPlusAssign = "jsPlusAssign".jsCallableId
     val jsMinusAssign = "jsMinusAssign".jsCallableId
     val jsMultAssign = "jsMultAssign".jsCallableId
@@ -794,5 +791,4 @@ private object CallableIds {
     val test = CallableId(StandardClassIds.BASE_TEST_PACKAGE, Name.identifier("test"))
     val suite = CallableId(StandardClassIds.BASE_TEST_PACKAGE, Name.identifier("suite"))
     val EmptyContinuation = CallableId(FqName.fromSegments(listOf("kotlin", "coroutines", "js", "internal")), Name.identifier("EmptyContinuation"))
-    val staticInitializationFailureWithClassName = "staticInitializationFailureWithClassName".jsCallableId
 }

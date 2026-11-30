@@ -13,22 +13,22 @@ import org.jetbrains.kotlin.analysis.api.symbols.KaNamedFunctionSymbol
 
 @KaImplementationDetail
 class KaBaseDelegatedPropertyCallResolutionAttempt(
-    private val backingValueGetterCallAttempt: KaSimpleCallResolutionAttempt,
-    private val backingValueSetterCallAttempt: KaSimpleCallResolutionAttempt?,
-    private val backingProvideDelegateCallAttempt: KaSimpleCallResolutionAttempt?,
+    private val backingValueGetterCallAttempt: KaSingleCallResolutionAttempt,
+    private val backingValueSetterCallAttempt: KaSingleCallResolutionAttempt?,
+    private val backingProvideDelegateCallAttempt: KaSingleCallResolutionAttempt?,
 ) : KaDelegatedPropertyCallResolutionAttempt {
     override val token: KaLifetimeToken get() = backingValueGetterCallAttempt.token
 
     @Suppress("UNCHECKED_CAST")
     override val call: KaDelegatedPropertyCall?
         get() = withValidityAssertion(fun(): KaBaseDelegatedPropertyCall? {
-            val getter = backingValueGetterCallAttempt as? KaSimpleCallResolutionSuccess ?: return null
+            val getter = backingValueGetterCallAttempt as? KaCallResolutionSuccess ?: return null
             val setter = backingValueSetterCallAttempt?.let {
-                it as? KaSimpleCallResolutionSuccess ?: return null
+                it as? KaCallResolutionSuccess ?: return null
             }
 
             val provideDelegate = backingProvideDelegateCallAttempt?.let {
-                it as? KaSimpleCallResolutionSuccess ?: return null
+                it as? KaCallResolutionSuccess ?: return null
             }
 
             return KaBaseDelegatedPropertyCall(
@@ -38,10 +38,10 @@ class KaBaseDelegatedPropertyCallResolutionAttempt(
             )
         })
 
-    override val valueGetterCallAttempt: KaSimpleCallResolutionAttempt get() = withValidityAssertion { backingValueGetterCallAttempt }
-    override val valueSetterCallAttempt: KaSimpleCallResolutionAttempt? get() = withValidityAssertion { backingValueSetterCallAttempt }
-    override val provideDelegateCallAttempt: KaSimpleCallResolutionAttempt? get() = withValidityAssertion { backingProvideDelegateCallAttempt }
-    override val simpleAttempts: List<KaSimpleCallResolutionAttempt>
+    override val valueGetterCallAttempt: KaSingleCallResolutionAttempt get() = withValidityAssertion { backingValueGetterCallAttempt }
+    override val valueSetterCallAttempt: KaSingleCallResolutionAttempt? get() = withValidityAssertion { backingValueSetterCallAttempt }
+    override val provideDelegateCallAttempt: KaSingleCallResolutionAttempt? get() = withValidityAssertion { backingProvideDelegateCallAttempt }
+    override val attempts: List<KaSingleCallResolutionAttempt>
         get() = withValidityAssertion {
             listOfNotNull(
                 backingValueGetterCallAttempt,
@@ -49,7 +49,4 @@ class KaBaseDelegatedPropertyCallResolutionAttempt(
                 backingProvideDelegateCallAttempt,
             )
         }
-
-    @Deprecated("Use 'simpleAttempts' instead", ReplaceWith("simpleAttempts"))
-    override val attempts: List<KaSimpleCallResolutionAttempt> get() = simpleAttempts
 }

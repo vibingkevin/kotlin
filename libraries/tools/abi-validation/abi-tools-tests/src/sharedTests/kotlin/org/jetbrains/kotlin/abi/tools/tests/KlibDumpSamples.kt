@@ -7,18 +7,19 @@ package org.jetbrains.kotlin.abi.tools.tests
 
 import org.jetbrains.kotlin.abi.tools.KlibDump
 import org.jetbrains.kotlin.abi.tools.KlibTarget
-import org.junit.jupiter.api.io.TempDir
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.File
-import java.nio.file.Files
-import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class KlibDumpSamples {
-    @field:TempDir
-    lateinit var tempFolder: File
+    @JvmField
+    @Rule
+    var tempFolder = TemporaryFolder()
 
     fun createDumpFileWithContent(content: String): File {
-        val file = Files.createTempFile(tempFolder.toPath(), null, null).toFile()
+        val file = tempFolder.newFile()
         file.writer().use {
             it.write(content)
         }

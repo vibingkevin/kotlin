@@ -11,7 +11,6 @@ import org.gradle.testkit.runner.GradleRunner
 import org.gradle.util.GradleVersion
 import org.gradle.kotlin.dsl.*
 import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
 import org.jetbrains.kotlin.gradle.testbase.*
 import org.jetbrains.kotlin.gradle.uklibs.applyMultiplatform
@@ -27,8 +26,8 @@ import kotlin.time.Duration.Companion.milliseconds
 @JsBrowserGradlePluginTests
 class JsBrowserTestsIT : KGPBaseTest() {
 
-    override val defaultBuildOptions: BuildOptions =
-        super.defaultBuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
+    override val defaultBuildOptions: BuildOptions = super.defaultBuildOptions
+        .disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
 
     @GradleTest
     fun `verify custom custom KotlinJsTest environment variables are used to launch tests`(gradleVersion: GradleVersion) {
@@ -37,7 +36,7 @@ class JsBrowserTestsIT : KGPBaseTest() {
             gradleVersion = gradleVersion,
             buildOptions = defaultBuildOptions.copy(
                 logLevel = LogLevel.DEBUG,
-            ).disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
+            )
         ) {
             addKgpToBuildScriptCompilationClasspath()
             buildScriptInjection {
@@ -107,7 +106,7 @@ class JsBrowserTestsIT : KGPBaseTest() {
         project(
             "empty",
             gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
+            buildOptions = defaultBuildOptions
         ) {
             plugins {
                 kotlin("multiplatform")
@@ -165,12 +164,11 @@ class JsBrowserTestsIT : KGPBaseTest() {
 
     @GradleTest
     fun `smoke js browser test`(
-        gradleVersion: GradleVersion,
+        gradleVersion: GradleVersion
     ) {
         project(
             "empty",
             gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
         ) {
             plugins {
                 kotlin("multiplatform")
@@ -183,16 +181,6 @@ class JsBrowserTestsIT : KGPBaseTest() {
                             @OptIn(ExperimentalJsTestDsl::class)
                             with(test) {
                                 chromium()
-                            }
-                        }
-                    }
-
-                    @OptIn(ExperimentalWasmDsl::class)
-                    wasmJs {
-                        browser {
-                            @OptIn(ExperimentalJsTestDsl::class)
-                            test {
-                                it.chromium()
                             }
                         }
                     }
@@ -218,8 +206,7 @@ class JsBrowserTestsIT : KGPBaseTest() {
                                 assertTrue(42 == 0)
                             }
                         }
-                        """.trimIndent()
-                    )
+                        """.trimIndent())
                 }
             }
 
@@ -231,20 +218,9 @@ class JsBrowserTestsIT : KGPBaseTest() {
                 assertTasksExecuted(":prepareWebpackBundleForKotlinJsTests")
                 assertTasksFailed(":jsBrowserTest")
                 assertOutputContains("""Execute JS tests with chromium runner at URL: http.*:prepareWebpackBundleForKotlinJsTests/test.html""".toRegex())
-                assertOutputContains("chromium.JsBrowserSmokeTest.assertFails[js, browser, chromium] FAILED")
+                assertOutputContains("chromium.JsBrowserSmokeTest.assertFails[js, browser] FAILED")
                 assertOutputContains("2 tests completed, 1 failed")
-            }
-
-            buildAndFail("wasmJsBrowserTest") {
-                assumeFalse(
-                    output.contains("error while loading shared libraries: libglib-2.0"),
-                    "No libglib-2.0 on the test runner machine"
-                )
-                assertTasksExecuted(":wasmJsTestBundleAsEsm")
-                assertTasksFailed(":wasmJsBrowserTest")
-                assertOutputContains("""Execute JS tests with chromium runner at URL: http.*:wasmJsTestBundleAsEsm/test.html""".toRegex())
-                assertOutputContains("chromium.JsBrowserSmokeTest.assertFails[wasmJs, browser, chromium] FAILED")
-                assertOutputContains("2 tests completed, 1 failed")
+                // TODO: KT-86778 Add verification of test report
             }
         }
     }
@@ -253,13 +229,9 @@ class JsBrowserTestsIT : KGPBaseTest() {
     @GradleTest
     @OsCondition(
         supportedOn = [OS.LINUX, OS.MAC, OS.WINDOWS],
-        enabledOnCI = [OS.LINUX, OS.MAC]
-    )
+        enabledOnCI = [OS.LINUX, OS.MAC])
     fun `prints clear error message when a test times out`(gradleVersion: GradleVersion) {
-        project(
-            "empty", gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
-        ) {
+        project("empty", gradleVersion = gradleVersion) {
             plugins {
                 kotlin("multiplatform")
             }
@@ -307,7 +279,7 @@ class JsBrowserTestsIT : KGPBaseTest() {
 
             buildAndFail("jsBrowserTest") {
                 assertTasksFailed(":jsBrowserTest")
-                assertOutputContains("chromium.JsBrowserTimeoutTest.test[js, browser, chromium] FAILED")
+                assertOutputContains("chromium.JsBrowserTimeoutTest.test[js, browser] FAILED")
                 assertOutputContains("com.microsoft.playwright.TimeoutError: Timeout 1234ms exceeded")
             }
         }
@@ -320,7 +292,6 @@ class JsBrowserTestsIT : KGPBaseTest() {
             gradleVersion = gradleVersion,
             buildOptions = defaultBuildOptions
                 .copy(logLevel = LogLevel.DEBUG)
-                .disableIsolatedProjectsBecauseOfJsAndWasmKT75899(),
         ) {
             plugins {
                 kotlin("multiplatform") apply false

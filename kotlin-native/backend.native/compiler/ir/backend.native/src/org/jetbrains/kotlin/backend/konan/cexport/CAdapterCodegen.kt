@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2022 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -23,8 +23,8 @@ import org.jetbrains.kotlin.resolve.DescriptorUtils
  * Second phase of C Export: build bitcode bridges from C wrappers to Kotlin functions.
  */
 internal class CAdapterCodegen(
-        private val codegen: CodeGenerator,
-        override val generationState: NativeGenerationState,
+    private val codegen: CodeGenerator,
+    override val generationState: NativeGenerationState,
 ) : ContextUtils {
 
     fun buildAllAdaptersRecursively(elements: CAdapterExportedElements) {
@@ -36,6 +36,17 @@ internal class CAdapterCodegen(
     private fun ExportedElementScope.generateCAdapters(builder: (ExportedElement) -> Unit) {
         this.elements.forEach { builder(it) }
         this.scopes.forEach { it.generateCAdapters(builder) }
+    }
+
+    private fun markKonanFnBridge(functionName: String) {
+        if (!context.config.enableStackmap) return
+        val function = LLVMGetNamedFunction(llvm.module, functionName) ?: return
+        val attributeName = "konan-fn-bridge"
+        LLVMAddAttributeAtIndex(
+                function,
+                LLVMAttributeFunctionIndex,
+                LLVMCreateStringAttribute(llvm.llvmContext, attributeName, attributeName.length, "", 0),
+        )
     }
 
     private fun buildCAdapter(exportedElement: ExportedElement): Unit = with(exportedElement) {
@@ -55,13 +66,14 @@ internal class CAdapterCodegen(
                     } else {
                         // KT-45468: Alias insertion may not be handled by LLVM properly, in case callee is in the cache.
                         // Hence, insert not an alias but a wrapper, hoping it will be optimized out later.
-                        codegen.getLlvmFunctionFrom(irFunction)
+                        codegen.llvmFunction(irFunction)
                     }
 
                     val args = signature.parameterTypes.indices.map { param(it) }
                     val result = call(callee, args, exceptionHandler = ExceptionHandler.Caller, verbatim = true)
                     ret(result)
                 }
+                markKonanFnBridge(cname)
             }
             isClass -> {
                 val irClass = irSymbol.owner as IrClass
@@ -71,7 +83,7 @@ internal class CAdapterCodegen(
                         "${cname}_type",
                         null,
                         LLVMLinkage.LLVMExternalLinkage
-                ).createLlvmFunction(context, llvm.module)
+                ).createLlvmFunction(context, llvm.module).also { it.clearGcCollector() }
                 val builder = LLVMCreateBuilderInContext(llvm.llvmContext)!!
                 val bb = getTypeFunction.addBasicBlock(llvm.llvmContext)
                 LLVMPositionBuilderAtEnd(builder, bb)
@@ -86,15 +98,16 @@ internal class CAdapterCodegen(
                     )
                     generateFunction(codegen, functionProto) {
                         val value = call(
-                                codegen.getLlvmFunctionFrom(context.getObjectClassInstanceFunction(irClass)),
-                                emptyList(),
-                                Lifetime.GLOBAL,
-                                ExceptionHandler.Caller,
-                                false,
-                                returnSlot
+                            codegen.llvmFunction(context.getObjectClassInstanceFunction(irClass)),
+                            emptyList(),
+                            Lifetime.GLOBAL,
+                            ExceptionHandler.Caller,
+                            false,
+                            returnSlot
                         )
                         ret(value)
                     }
+                    markKonanFnBridge("${cname}_instance")
                 }
             }
             isEnumEntry -> {
@@ -110,6 +123,7 @@ internal class CAdapterCodegen(
                     val value = getEnumEntry(irEnumEntry, ExceptionHandler.Caller)
                     ret(value)
                 }
+                markKonanFnBridge(cname)
             }
         }
     }

@@ -11,43 +11,31 @@ fun foo1(vararg xs: Int): Int {
 }
 
 fun testSamConstructor(): KRunnable {
-  return KFunction0<Unit>(
-    /* bound = */ [],
-    /* invoke = */    local fun() {
-      return foo0()
-    }
-  )
- /*-> KRunnable */
+  return ::foo0 /*-> KRunnable */
 }
 
 fun testSamConversion() {
-  use(r = KFunction0<Unit>(
-    /* bound = */ [],
-    /* invoke = */    local fun() {
-      return foo0()
-    }
-  )
- /*-> KRunnable */)
+  use(r = ::foo0 /*-> KRunnable */)
 }
 
 fun testSamConversionOnAdapted() {
-  use(r = Function0<Unit>(
-    /* bound = */ [],
-    /* invoke = */    local fun() {
-      return foo1() /*~> Unit */
+  use(r = { // BLOCK
+    local fun foo1() {
+      foo1() /*~> Unit */
     }
-  )
- /*-> KRunnable */)
+
+    ::foo1 /*-> KRunnable */
+  })
 }
 
 fun testSamCosntructorOnAdapted(): KRunnable {
-  return Function0<Unit>(
-    /* bound = */ [],
-    /* invoke = */    local fun() {
-      return foo1() /*~> Unit */
+  return { // BLOCK
+    local fun foo1() {
+      foo1() /*~> Unit */
     }
-  )
- /*-> KRunnable */
+
+    ::foo1
+  } /*-> KRunnable */
 }
 
 fun use(r: KRunnable) {

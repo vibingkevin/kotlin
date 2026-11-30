@@ -30,17 +30,17 @@ import org.jetbrains.kotlin.cli.jvm.index.JvmDependenciesIndex
 import org.jetbrains.kotlin.cli.jvm.index.SingleJavaFileRootsIndex
 import org.jetbrains.kotlin.load.java.JavaClassFinder
 import org.jetbrains.kotlin.load.java.structure.JavaClass
-import org.jetbrains.kotlin.load.java.structure.classId
 import org.jetbrains.kotlin.load.java.structure.impl.JavaClassImpl
-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassSignatureParser
-import org.jetbrains.kotlin.load.java.structure.impl.classFiles.readBinaryJavaClass
-import org.jetbrains.kotlin.load.java.structure.impl.source.JavaElementSourceFactory
 import org.jetbrains.kotlin.load.java.structure.impl.source.SingleFileRootPsiPackage
+import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryClassSignatureParser
+import org.jetbrains.kotlin.load.java.structure.impl.classFiles.BinaryJavaClass
+import org.jetbrains.kotlin.load.java.structure.impl.classFiles.ClassifierResolutionContext
+import org.jetbrains.kotlin.load.java.structure.impl.classFiles.isNotTopLevelClass
+import org.jetbrains.kotlin.load.java.structure.impl.source.JavaElementSourceFactory
 import org.jetbrains.kotlin.load.kotlin.PackagePartProvider
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.resolve.jvm.KotlinCliJavaFileManager
-import org.jetbrains.kotlin.resolve.jvm.modules.JavaModuleFinder
 import org.jetbrains.kotlin.util.PerformanceManager
 import org.jetbrains.kotlin.util.PhaseSideType
 import org.jetbrains.kotlin.util.tryMeasureSideTime
@@ -57,9 +57,6 @@ class KotlinCliJavaFileManagerImpl(private val myPsiManager: PsiManager) : CoreJ
     private lateinit var index: JvmDependenciesIndex
     private lateinit var singleJavaFileRootsIndex: SingleJavaFileRootsIndex
     private lateinit var packagePartProviders: List<PackagePartProvider>
-
-    lateinit var javaModuleFinder: JavaModuleFinder
-        private set
 
     /**
      * Caches the [VirtualFile]s found in [index] for the key [FqName].
@@ -81,14 +78,12 @@ class KotlinCliJavaFileManagerImpl(private val myPsiManager: PsiManager) : CoreJ
         packagePartProviders: List<PackagePartProvider>,
         singleJavaFileRootsIndex: SingleJavaFileRootsIndex,
         usePsiClassFilesReading: Boolean,
-        javaModuleFinder: JavaModuleFinder,
         perfManager: PerformanceManager?,
     ) {
         this.index = index
         this.packagePartProviders = packagePartProviders
         this.singleJavaFileRootsIndex = singleJavaFileRootsIndex
         this.usePsiClassFilesReading = usePsiClassFilesReading
-        this.javaModuleFinder = javaModuleFinder
         this.perfManager = perfManager
     }
 
@@ -133,29 +128,37 @@ class KotlinCliJavaFileManagerImpl(private val myPsiManager: PsiManager) : CoreJ
 
         if (!usePsiClassFilesReading && (virtualFile.extension == "class" || virtualFile.extension == "sig")) {
             // We return all class files' names in the directory in knownClassNamesInPackage method, so one may request an inner class
-            // Note that currently we implicitly suppose that searchScope for binary classes is constant and we do not use it
-            // as a key in cache
-            // This is a true assumption by now since there are two search scopes in compiler: one for sources and another one for binary
-            // When it become wrong because we introduce the modules into CLI, it's worth to consider
-            // having different KotlinCliJavaFileManagerImpl's for different modules
-            // Cross-references from bytecode signatures resolve against `allScope`.
-            return readBinaryJavaClass(
-                classId = classId,
-                topLevelVirtualFile = virtualFile,
-                classFileContent = classFileContentFromRequest,
-                outerClassFromRequest = outerClassFromRequest,
-                binaryCache = binaryCache,
-                signatureParser = signatureParsingComponent,
-                findOuterClass = { outerClassId -> findClass(outerClassId, searchScope) },
-                resolveCrossReference = { findClass(it, allScope) },
-            )
+            return binaryCache.getOrPut(classId) {
+                // Note that currently we implicitly suppose that searchScope for binary classes is constant and we do not use it
+                // as a key in cache
+                // This is a true assumption by now since there are two search scopes in compiler: one for sources and another one for binary
+                // When it become wrong because we introduce the modules into CLI, it's worth to consider
+                // having different KotlinCliJavaFileManagerImpl's for different modules
+
+                classId.outerClassId?.let { outerClassId ->
+                    val outerClass = outerClassFromRequest ?: findClass(outerClassId, searchScope)
+
+                    return@getOrPut if (outerClass is BinaryJavaClass)
+                        outerClass.findInnerClass(classId.shortClassName, classFileContentFromRequest)
+                    else
+                        outerClass?.findInnerClass(classId.shortClassName)
+                }
+
+                // Here, we assume the class is top-level
+                val classContent = classFileContentFromRequest ?: virtualFile.contentsToByteArray()
+                if (virtualFile.nameWithoutExtension.contains("$") && isNotTopLevelClass(classContent)) return@getOrPut null
+
+                val resolver = ClassifierResolutionContext { findClass(it, allScope) }
+
+                BinaryJavaClass(
+                    virtualFile, classId.asSingleFqName(), resolver, signatureParsingComponent,
+                    outerClass = null, classContent = classContent
+                )
+            }
         }
 
         return virtualFile.findPsiClassInVirtualFile(classId.relativeClassName.asString())
             ?.let { createJavaClassByPsiClass(it) }
-            // The file is matched by location, so its `package` statement may name another class id: `foo.A` in
-            // `<root>/A.java`. See the `javaSrcWrongPackage` CLI test, KT-11474.
-            ?.takeIf { it.classId == classId }
     }
 
     private fun createJavaClassByPsiClass(psiClass: PsiClass): JavaClassImpl {
@@ -277,12 +280,8 @@ class KotlinCliJavaFileManagerImpl(private val myPsiManager: PsiManager) : CoreJ
     }
 
     override fun findModules(moduleName: String, scope: GlobalSearchScope): Collection<PsiJavaModule> {
-        // Module import declarations (`import module M;` in Java sources, JEP 511) are resolved by the platform via
-        // `JavaPsiFacade.findModules`, which delegates here.
-        val moduleInfoFile = javaModuleFinder.findModule(moduleName)?.moduleInfoFile ?: return emptySet()
-        if (moduleInfoFile !in scope) return emptySet()
-        val moduleDeclaration = (myPsiManager.findFile(moduleInfoFile) as? PsiJavaFile)?.moduleDeclaration ?: return emptySet()
-        return listOf(moduleDeclaration)
+        // TODO
+        return emptySet()
     }
 
     override fun getNonTrivialPackagePrefixes(): Collection<String> = emptyList()

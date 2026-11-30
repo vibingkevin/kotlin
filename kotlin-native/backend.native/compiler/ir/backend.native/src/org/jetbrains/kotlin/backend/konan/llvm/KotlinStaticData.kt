@@ -20,6 +20,11 @@ private fun ConstPointer.addBits(llvm: CodegenLlvmHelpers, bits: Int): ConstPoin
 internal class KotlinStaticData(override val generationState: NativeGenerationState, override val llvm: CodegenLlvmHelpers, module: LLVMModuleRef) : ContextUtils, StaticData(module, llvm) {
     private val stringLiterals = mutableMapOf<String, ConstPointer>()
 
+    private fun createRef(pointer: ConstPointer): ConstPointer {
+        if (pointer.llvmType == kObjHeaderRef) return pointer
+        return constPointer(LLVMConstAddrSpaceCast(pointer.llvm, kObjHeaderRef)!!)
+    }
+
     // Must match OBJECT_TAG_PERMANENT in C++.
     private fun permanentTag(typeInfo: ConstPointer): ConstPointer {
         return typeInfo.addBits(llvm, 1)
@@ -40,7 +45,7 @@ internal class KotlinStaticData(override val generationState: NativeGenerationSt
         global.setUnnamedAddr(true)
         global.setConstant(true)
         // value should be of struct type with first element having the object/array header layout
-        return global.pointer.getElementPtr(llvm, global.type, 0)
+        return createRef(global.pointer.getElementPtr(llvm, global.type, 0))
     }
 
     private fun createKotlinStringLiteral(value: String): ConstPointer {
@@ -76,8 +81,19 @@ internal class KotlinStaticData(override val generationState: NativeGenerationSt
 
     fun createConstKotlinArray(arrayClass: IrClass, elements: List<ConstValue>): ConstPointer {
         val arrayHeader = arrayHeader(arrayClass.typeInfoPtr, elements.size)
+        val bodyElementType = elements.firstOrNull()?.llvmType ?: llvm.int8Type
+        val normalizedElements = elements.toMutableList()
+        if (LLVMGetTypeKind(bodyElementType) == LLVMTypeKind.LLVMPointerTypeKind) {
+            normalizedElements.indices.forEach { index ->
+                val element = normalizedElements[index]
+                if (LLVMGetTypeKind(element.llvmType) == LLVMTypeKind.LLVMPointerTypeKind &&
+                        LLVMGetPointerAddressSpace(element.llvmType) != LLVMGetPointerAddressSpace(bodyElementType)) {
+                    normalizedElements[index] = constPointer(LLVMConstAddrSpaceCast(element.llvm, bodyElementType)!!)
+                }
+            }
+        }
         // (use [0 x i8] as body if there are no elements)
-        val arrayBody = ConstArray(elements.firstOrNull()?.llvmType ?: llvm.int8Type, elements)
+        val arrayBody = ConstArray(bodyElementType, normalizedElements)
         return createConstant(llvm.struct(arrayHeader, arrayBody))
     }
 
@@ -99,7 +115,11 @@ internal class KotlinStaticData(override val generationState: NativeGenerationSt
         }
         val global = this.placeGlobal(kind.llvmName, objHeader, isExported = true)
         global.setConstant(true)
-        return global.pointer
+        // In split-SO mode, protect unique instances from internalization during optimization.
+        if (context.config.moduleIncludeOnly.isNotEmpty()) {
+            llvm.splitSoTypeInfoUsedGlobals += global.pointer.llvm
+        }
+        return createRef(global.pointer)
     }
 
     fun unique(kind: UniqueKind): ConstPointer {
@@ -108,9 +128,9 @@ internal class KotlinStaticData(override val generationState: NativeGenerationSt
             UniqueKind.EMPTY_ARRAY -> context.irBuiltIns.arrayClass.owner
         }
         return if (isExternal(descriptor)) {
-            constPointer(importGlobal(kind.llvmName, runtime.objHeaderType, descriptor))
+            createRef(constPointer(importGlobal(kind.llvmName, runtime.objHeaderType, descriptor)))
         } else {
-            generationState.llvmDeclarations.forUnique(kind).pointer
+            createRef(generationState.llvmDeclarations.forUnique(kind).pointer)
         }
     }
 

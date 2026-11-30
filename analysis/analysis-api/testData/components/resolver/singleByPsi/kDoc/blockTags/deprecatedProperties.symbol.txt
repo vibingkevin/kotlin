@@ -1,13 +1,13 @@
 <caret_1>:
   KDocName(18,32): 'conPropWarning'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val conPropWarning: kotlin.Int
       ]
 
 <caret_2>:
   KDocName(48,60): 'conPropError'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val conPropError: kotlin.Int
       ]
@@ -18,14 +18,14 @@
 
 <caret_4>:
   KDocName(105,116): 'propWarning'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val propWarning: kotlin.Int
       ]
 
 <caret_5>:
   KDocName(132,141): 'propError'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val propError: kotlin.Int
       ]

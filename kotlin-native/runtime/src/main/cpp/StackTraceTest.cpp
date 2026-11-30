@@ -7,6 +7,7 @@
 
 #include <cstdlib>
 #include <signal.h>
+#include <type_traits>
 #include <unordered_set>
 
 #include "gmock/gmock.h"
@@ -21,6 +22,8 @@ using namespace kotlin;
 using testing::Not;
 
 namespace {
+
+static_assert(!std::is_nothrow_copy_assignable_v<StackTrace<>>);
 
 // Disable optimizations for these functions to avoid inlining and tail recursion optimization.
 template <size_t Capacity = kDynamicCapacity>

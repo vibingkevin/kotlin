@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: kotlin/collections/List.getFirst
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: getFirst
   origin: JAVA_SOURCE
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -46,5 +43,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: KaDeprecation(level=HIDDEN, isPropagatedToOverrides=true)
   returnValueStatus: Unspecified
-  javaMethodName: getFirst
   importableFqName: null

@@ -93,22 +93,22 @@ public func getBar(
 ) -> Swift.String {
     return __root___bar_get__TypesOfArgumentsE__Swift_Optional_main_Foo___(receiver.map { it in it.__externalRCRef() } ?? nil)
 }
-public func getFooProp(
+public func getFoo(
     _ receiver: Swift.Int32
 ) -> Swift.String {
     return __root___foo_get__TypesOfArgumentsE__Swift_Int32__(receiver)
 }
-public func getFooProp(
+public func getFoo(
     _ receiver: Swift.Int32?
 ) -> Swift.String {
     return __root___foo_get__TypesOfArgumentsE__Swift_Optional_Swift_Int32___(receiver.map { it in NSNumber(value: it) } ?? nil)
 }
-public func getFooProp(
+public func getFoo(
     _ receiver: main.Foo
 ) -> Swift.String {
     return __root___foo_get__TypesOfArgumentsE__main_Foo__(receiver.__externalRCRef())
 }
-public func getFooProp(
+public func getFoo(
     _ receiver: main.Foo?
 ) -> Swift.String {
     return __root___foo_get__TypesOfArgumentsE__Swift_Optional_main_Foo___(receiver.map { it in it.__externalRCRef() } ?? nil)
@@ -116,141 +116,29 @@ public func getFooProp(
 public func return_any_should_append_runtime_import() -> any KotlinRuntimeSupport._KotlinBridgeable {
     return KotlinRuntime.KotlinBase.__createBridgeable(externalRCRef: __root___return_any_should_append_runtime_import())
 }
-public func setFooProp(
+public func setFoo(
     _ receiver: Swift.Int32,
     v: Swift.String
 ) -> Swift.Void {
     return { __root___foo_set__TypesOfArgumentsE__Swift_Int32_Swift_String__(receiver, v); return () }()
 }
-public func setFooProp(
+public func setFoo(
     _ receiver: Swift.Int32?,
     v: Swift.String
 ) -> Swift.Void {
     return { __root___foo_set__TypesOfArgumentsE__Swift_Optional_Swift_Int32__Swift_String__(receiver.map { it in NSNumber(value: it) } ?? nil, v); return () }()
 }
-public func setFooProp(
+public func setFoo(
     _ receiver: main.Foo,
     v: Swift.String
 ) -> Swift.Void {
     return { __root___foo_set__TypesOfArgumentsE__main_Foo_Swift_String__(receiver.__externalRCRef(), v); return () }()
 }
-public func setFooProp(
+public func setFoo(
     _ receiver: main.Foo?,
     v: Swift.String
 ) -> Swift.Void {
     return { __root___foo_set__TypesOfArgumentsE__Swift_Optional_main_Foo__Swift_String__(receiver.map { it in it.__externalRCRef() } ?? nil, v); return () }()
-}
-extension main.Foo {
-    public var fooProp: Swift.String {
-        get {
-            let receiver = self
-            return main.getFooProp(receiver)
-        }
-        set(v) {
-            let receiver = self
-            return main.setFooProp(receiver, v: v)
-        }
-    }
-}
-extension main.Foo {
-    public var bar: Swift.String {
-        get {
-            let receiver = self
-            return main.getBar(receiver)
-        }
-    }
-}
-extension main.Foo {
-    public func foo() -> Swift.Void {
-        let receiver = self
-        return main.foo(receiver)
-    }
-}
-extension main.Foo {
-    public func combine(
-        foo: main.Foo
-    ) -> main.Foo {
-        let receiver = self
-        return main.combine(receiver, foo: foo)
-    }
-}
-extension Swift.Int32 {
-    public var fooProp: Swift.String {
-        get {
-            let receiver = self
-            return main.getFooProp(receiver)
-        }
-        set(v) {
-            let receiver = self
-            return main.setFooProp(receiver, v: v)
-        }
-    }
-}
-extension Swift.Int32 {
-    public var bar: Swift.String {
-        get {
-            let receiver = self
-            return main.getBar(receiver)
-        }
-    }
-}
-extension Swift.Int32 {
-    public func foo() -> Swift.Void {
-        let receiver = self
-        return main.foo(receiver)
-    }
-}
-extension Swift.Int32? {
-    public var fooProp: Swift.String {
-        get {
-            let receiver = self
-            return main.getFooProp(receiver)
-        }
-        set(v) {
-            let receiver = self
-            return main.setFooProp(receiver, v: v)
-        }
-    }
-}
-extension main.Foo? {
-    public var fooProp: Swift.String {
-        get {
-            let receiver = self
-            return main.getFooProp(receiver)
-        }
-        set(v) {
-            let receiver = self
-            return main.setFooProp(receiver, v: v)
-        }
-    }
-}
-extension Swift.Int32? {
-    public var bar: Swift.String {
-        get {
-            let receiver = self
-            return main.getBar(receiver)
-        }
-    }
-}
-extension main.Foo? {
-    public var bar: Swift.String {
-        get {
-            let receiver = self
-            return main.getBar(receiver)
-        }
-    }
-}
-extension Swift.Int32? {
-    public func foo() -> Swift.Void {
-        let receiver = self
-        return main.foo(receiver)
-    }
-}
-extension main.Foo? {
-    public func foo() -> Swift.Void {
-        let receiver = self
-        return main.foo(receiver)
-    }
 }
 extension ExportedKotlinPackages.inline {
     public final class Bar: KotlinRuntime.KotlinBase {
@@ -584,7 +472,7 @@ extension ExportedKotlinPackages.operators {
             return ExportedKotlinPackages.operators.Foo.__createClassWrapper(externalRCRef: operators_Foo_inc(self.__externalRCRef()))
         }
         public func iterator() -> any ExportedKotlinPackages.kotlin.collections.Iterator {
-            return KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: operators_Foo_iterator(self.__externalRCRef()), conformsTo: ExportedKotlinPackages.kotlin.collections.Iterator.Type.self) as! any ExportedKotlinPackages.kotlin.collections.Iterator
+            return KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: operators_Foo_iterator(self.__externalRCRef())) as! any ExportedKotlinPackages.kotlin.collections.Iterator
         }
         public func rangeTo(
             other: ExportedKotlinPackages.operators.Foo

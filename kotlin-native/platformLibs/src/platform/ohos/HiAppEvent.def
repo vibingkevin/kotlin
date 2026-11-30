@@ -1,0 +1,8 @@
+package = platform.PerformanceAnalysisKit.HiAppEvent
+headers = hiappevent/hiappevent.h hiappevent/hiappevent_cfg.h hiappevent/hiappevent_event.h hiappevent/hiappevent_param.h
+headerFilter = hiappevent/**
+linkerOpts = -lhiappevent_ndk.z
+language = C++
+strictEnums = OH_HiAppEvent_FrameworkType
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

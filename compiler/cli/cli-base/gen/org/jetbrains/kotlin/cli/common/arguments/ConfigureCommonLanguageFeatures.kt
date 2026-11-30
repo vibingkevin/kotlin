@@ -45,21 +45,12 @@ internal fun MutableMap<LanguageFeature, LanguageFeature.State>.configureCommonL
         put(LanguageFeature.AnnotationAllUseSiteTarget, LanguageFeature.State.ENABLED)
     }
 
-    if (arguments.callableReferencesToContextual) {
-        put(LanguageFeature.CallableReferencesToContextual, LanguageFeature.State.ENABLED)
-    }
-
     if (arguments.collectionLiterals) {
         put(LanguageFeature.CollectionLiterals, LanguageFeature.State.ENABLED)
     }
 
-    if (arguments.companionBlocks) {
-        put(LanguageFeature.CompanionBlocks, LanguageFeature.State.ENABLED)
-    }
-
     if (arguments.companionBlocksAndExtensions) {
-        put(LanguageFeature.CompanionBlocks, LanguageFeature.State.ENABLED)
-        put(LanguageFeature.CompanionExtensions, LanguageFeature.State.ENABLED)
+        put(LanguageFeature.CompanionBlocksAndExtensions, LanguageFeature.State.ENABLED)
     }
 
     if (arguments.consistentDataClassCopyVisibility) {
@@ -70,12 +61,20 @@ internal fun MutableMap<LanguageFeature, LanguageFeature.State>.configureCommonL
         put(LanguageFeature.ContextParameters, LanguageFeature.State.ENABLED)
     }
 
+    if (arguments.contextReceivers) {
+        put(LanguageFeature.ContextReceivers, LanguageFeature.State.ENABLED)
+    }
+
     if (arguments.contextSensitiveResolution) {
         put(LanguageFeature.ContextSensitiveResolutionUsingExpectedType, LanguageFeature.State.ENABLED)
     }
 
     if (arguments.dataFlowBasedExhaustiveness) {
         put(LanguageFeature.DataFlowBasedExhaustiveness, LanguageFeature.State.ENABLED)
+    }
+
+    if (arguments.directJavaActualization) {
+        put(LanguageFeature.DirectJavaActualization, LanguageFeature.State.ENABLED)
     }
 
     if (arguments.eagerLambdaAnalysis) {
@@ -90,6 +89,10 @@ internal fun MutableMap<LanguageFeature, LanguageFeature.State>.configureCommonL
 
     if (arguments.explicitContextArguments) {
         put(LanguageFeature.ExplicitContextArguments, LanguageFeature.State.ENABLED)
+    }
+
+    if (arguments.inlineClasses) {
+        put(LanguageFeature.InlineClasses, LanguageFeature.State.ENABLED)
     }
 
     if (arguments.intrinsicConstEvaluation) {
@@ -128,8 +131,19 @@ internal fun MutableMap<LanguageFeature, LanguageFeature.State>.configureCommonL
         put(LanguageFeature.NestedTypeAliases, LanguageFeature.State.ENABLED)
     }
 
+    if (arguments.newInference) {
+        put(LanguageFeature.NewInference, LanguageFeature.State.ENABLED)
+        put(LanguageFeature.SamConversionPerArgument, LanguageFeature.State.ENABLED)
+        put(LanguageFeature.FunctionReferenceWithDefaultValueAsOtherType, LanguageFeature.State.ENABLED)
+        put(LanguageFeature.DisableCompatibilityModeForNewInference, LanguageFeature.State.ENABLED)
+    }
+
     if (arguments.nonLocalBreakContinue) {
         put(LanguageFeature.BreakContinueInInlineLambdas, LanguageFeature.State.ENABLED)
+    }
+
+    if (arguments.unrestrictedBuilderInference) {
+        put(LanguageFeature.UnrestrictedBuilderInference, LanguageFeature.State.ENABLED)
     }
 
     if (arguments.whenGuards) {

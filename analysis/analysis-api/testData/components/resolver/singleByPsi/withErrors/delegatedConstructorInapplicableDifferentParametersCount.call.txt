@@ -1,5 +1,5 @@
 KtConstructorCalleeExpression(31,32): 'A'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaDelegatedConstructorCall:
         contextArgumentMapping = {}

@@ -2,6 +2,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
@@ -13,15 +14,17 @@ dependencies {
     testFixturesApi(platform(libs.junit.bom))
     testFixturesImplementation(libs.junit.jupiter.api)
 
-    testFixturesImplementation(kotlinTest("junit5"))
+    testFixturesImplementation(kotlinTest("junit"))
     testFixturesImplementation(project(":compiler:psi:psi-api"))
     testFixturesApi(testFixtures(project(":compiler:psi:psi-api")))
     testFixturesApi(testFixtures(project(":compiler:tests-common-new")))
     testFixturesApi(testFixtures(project(":compiler:tests-common")))
     testFixturesImplementation(project(":analysis:analysis-api-platform-interface"))
     testFixturesImplementation(project(":analysis:analysis-api"))
-    testFixturesApi(project(":analysis:analysis-api-standalone:analysis-api-standalone-fir"))
+    testFixturesApi(project(":analysis:analysis-api-standalone:analysis-api-standalone-base"))
     testFixturesImplementation(project(":analysis:analysis-api-impl-base"))
+    testFixturesImplementation(project(":analysis:decompiled:decompiler-to-psi"))
+    testFixturesImplementation(project(":analysis:decompiled:decompiler-to-file-stubs"))
     testFixturesImplementation(project(":wasm:wasm.frontend"))
     testFixturesApi(testFixtures(project(":analysis:test-data-manager")))
 }

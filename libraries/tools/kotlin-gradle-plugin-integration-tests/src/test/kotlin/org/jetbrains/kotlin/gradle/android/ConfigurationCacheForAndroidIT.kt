@@ -14,6 +14,12 @@ import org.junit.jupiter.api.DisplayName
 @AndroidGradlePluginTests
 class ConfigurationCacheForAndroidIT : AbstractConfigurationCacheIT() {
 
+    fun buildOptions(gradleVersion: GradleVersion) = if (gradleVersion.version < TestVersions.Gradle.MAX_SUPPORTED) {
+        defaultBuildOptions.disableIsolatedProjects()
+    } else {
+        defaultBuildOptions
+    }
+
     @DisplayName("works in android plus kapt project")
     @GradleAndroidTest
     @AndroidTestVersions(maxVersion = TestVersions.AGP.AGP_813)
@@ -23,9 +29,9 @@ class ConfigurationCacheForAndroidIT : AbstractConfigurationCacheIT() {
         jdkVersion: JdkVersions.ProvidedJdk,
     ) {
         project(
-            "kapt/android-dagger",
+            "kapt2/android-dagger",
             gradleVersion,
-            buildOptions = defaultBuildOptions.copy(androidVersion = agpVersion),
+            buildOptions = buildOptions(gradleVersion).copy(androidVersion = agpVersion),
             buildJdk = jdkVersion.location
         ) {
             gradleProperties.append("\nkapt.incremental.apt=false")
@@ -34,34 +40,6 @@ class ConfigurationCacheForAndroidIT : AbstractConfigurationCacheIT() {
                 ":app:compileDebugKotlin",
                 ":app:kaptDebugKotlin",
                 ":app:kaptGenerateStubsDebugKotlin",
-                suppressAgpWarnings = true,
-            )
-        }
-    }
-
-    @DisplayName("works in android plus com.android.legacy-kapt project on AGP 9 new DSL")
-    @GradleAndroidTest
-    @AndroidTestVersions(minVersion = TestVersions.AGP.AGP_90)
-    fun testAndroidLegacyKaptProject(
-        gradleVersion: GradleVersion,
-        agpVersion: String,
-        jdkVersion: JdkVersions.ProvidedJdk,
-    ) {
-        project(
-            "empty",
-            gradleVersion,
-            buildOptions = defaultBuildOptions.copy(
-                androidVersion = agpVersion,
-                enableLegacyAgpDsl = false,
-            ),
-            buildJdk = jdkVersion.location,
-        ) {
-            setUpLegacyKaptDaggerProject()
-            gradleProperties.append("\nkapt.incremental.apt=false")
-            testConfigurationCacheOf(
-                ":kaptGenerateStubsDebugKotlin",
-                ":kaptDebugKotlin",
-                ":compileDebugKotlin",
                 suppressAgpWarnings = true,
             )
         }
@@ -77,7 +55,7 @@ class ConfigurationCacheForAndroidIT : AbstractConfigurationCacheIT() {
         project(
             "AndroidProject",
             gradleVersion,
-            buildOptions = defaultBuildOptions.copy(androidVersion = agpVersion),
+            buildOptions = buildOptions(gradleVersion).copy(androidVersion = agpVersion),
             buildJdk = jdkVersion.location
         ) {
             testConfigurationCacheOf(
@@ -98,7 +76,7 @@ class ConfigurationCacheForAndroidIT : AbstractConfigurationCacheIT() {
         project(
             "AndroidIncrementalMultiModule",
             gradleVersion,
-            buildOptions = defaultBuildOptions.copy(androidVersion = agpVersion),
+            buildOptions = buildOptions(gradleVersion).copy(androidVersion = agpVersion),
             buildJdk = jdkVersion.location
         ) {
             testConfigurationCacheOf(

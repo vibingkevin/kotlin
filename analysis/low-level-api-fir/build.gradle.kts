@@ -1,14 +1,15 @@
+import org.gradle.kotlin.dsl.implementation
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
+
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
+    id("project-tests-convention")
     id("test-data-manager")
-    id("test-inputs-check")
-}
-
-val jvmAbiGenPlugin = configurations.create("jvmAbiGenPlugin") {
-    isTransitive = false
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -40,6 +41,8 @@ dependencies {
     implementation(project(":native:frontend.native"))
     implementation(project(":native:native.config"))
     implementation(project(":wasm:wasm.config"))
+    implementation(project(":analysis:decompiled:decompiler-to-file-stubs"))
+    implementation(project(":analysis:decompiled:decompiler-to-psi"))
     testFixturesApi(project(":analysis:analysis-api-fir"))
     testFixturesImplementation(project(":native:native.config"))
 
@@ -48,7 +51,7 @@ dependencies {
     implementation(project(":js:js.frontend"))
     implementation(project(":analysis:analysis-api-platform-interface"))
     implementation(project(":analysis:analysis-api"))
-    implementation(project(":analysis:analysis-internal-utils"))
+    implementation(project(":analysis:analysis-api-impl-base"))
     implementation(project(":kotlin-scripting-compiler"))
     implementation(project(":kotlin-scripting-common"))
     implementation(project(":kotlin-assignment-compiler-plugin.k2"))
@@ -64,30 +67,27 @@ dependencies {
     testFixturesApi(testFixtures(project(":compiler:tests-common-new")))
 
     testFixturesApi(libs.opentest4j)
+    testFixturesApi(project(":analysis:analysis-api-standalone:analysis-api-fir-standalone-base"))
     testFixturesCompileOnly(toolsJarApi())
     testRuntimeOnly(toolsJar())
     testFixturesApi(testFixtures(project(":compiler:tests-common")))
     testFixturesApi(testFixtures(project(":analysis:analysis-test-framework")))
     testFixturesApi(testFixtures(project(":analysis:analysis-api-impl-base")))
-    testFixturesApi(project(":analysis:analysis-internal-utils"))
     testFixturesApi(testFixtures(project(":compiler:fir:raw-fir:psi2fir")))
-    testFixturesApi(kotlinTest("junit5"))
+    testFixturesApi(kotlinTest("junit"))
     testFixturesApi(platform(libs.junit.bom))
     testFixturesApi(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
     testFixturesApi(project(":analysis:symbol-light-classes"))
     testFixturesApi(testFixtures(project(":plugins:scripting:scripting-tests")))
     testFixturesApi(project(":kotlin-scripting-common"))
+    testFixturesImplementation(testFixtures(project(":analysis:decompiled:decompiler-to-psi")))
 
     // We use 'api' instead of 'implementation' because other modules might be using these jars indirectly
     testFixturesApi(project(":plugins:plugin-sandbox"))
     testFixturesApi(testFixtures(project(":plugins:plugin-sandbox")))
 
     testImplementation(testFixtures(project(":compiler:psi:psi-api")))
-    testImplementation(libs.lincheck)
-    testImplementation(libs.junit.jupiter.params)
-
-    jvmAbiGenPlugin(project(":plugins:jvm-abi-gen"))
 }
 
 sourceSets {
@@ -111,14 +111,14 @@ kotlin {
 
 projectTests {
     testTask(
+        jUnitMode = JUnitMode.JUnit5,
+        javaLauncher = JdkMajorVersion.JDK_1_8,
         defineJDKEnvVariables = listOf(
             JdkMajorVersion.JDK_11_0, // TestsWithJava11 and others
             JdkMajorVersion.JDK_17_0, // TestsWithJava17 and others
             JdkMajorVersion.JDK_21_0  // TestsWithJava21 and others
         )
     ) {
-        addClasspathProperty(jvmAbiGenPlugin, "kotlin.jvm.abi.jar.path")
-
         if (!kotlinBuildProperties.isTeamcityBuild.get()) {
             // Ensure golden tests run first since some LL tests are complementary for the surface tests
             mustRunAfter(":analysis:analysis-api-fir:test")
@@ -147,7 +147,6 @@ projectTests {
     withScriptingPlugin()
     withTestScriptDefinition()
     withPluginSandboxAnnotations()
-    withPluginSandboxJar()
 
     @OptIn(KotlinCompilerDistUsage::class)
     withDist()
@@ -160,17 +159,19 @@ projectTests {
     }
 }
 
-kotlin {
-    compilerOptions.optIn.addAll(
-        listOf(
-            "org.jetbrains.kotlin.fir.symbols.SymbolInternals",
-            "org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess",
-            "org.jetbrains.kotlin.analysis.low.level.api.fir.LLFirInternals",
-            "org.jetbrains.kotlin.analysis.api.KaImplementationDetail",
-            "org.jetbrains.kotlin.analysis.api.KaExperimentalApi",
-            "org.jetbrains.kotlin.analysis.api.KaContextParameterApi",
+allprojects {
+    tasks.withType<KotlinJvmCompile>().configureEach {
+        compilerOptions.optIn.addAll(
+            listOf(
+                "org.jetbrains.kotlin.fir.symbols.SymbolInternals",
+                "org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess",
+                "org.jetbrains.kotlin.analysis.low.level.api.fir.LLFirInternals",
+                "org.jetbrains.kotlin.analysis.api.KaImplementationDetail",
+                "org.jetbrains.kotlin.analysis.api.KaExperimentalApi",
+                "org.jetbrains.kotlin.analysis.api.KaContextParameterApi",
+            )
         )
-    )
+    }
 }
 
 testsJar()

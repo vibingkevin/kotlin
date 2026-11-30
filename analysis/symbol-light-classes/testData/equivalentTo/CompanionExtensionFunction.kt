@@ -1,5 +1,5 @@
 // org.jetbrains.kotlin.light.classes.symbol.methods.SymbolLightSimpleMethod
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 class FooBar
 
 companion fun FooBar.gre<caret>et(): String = "Hi"

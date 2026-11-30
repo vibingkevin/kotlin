@@ -111,8 +111,9 @@ object ManagedTestAssertions {
         extension: String,
         mode: TestDataManagerMode = TestDataManagerMode.currentMode,
         sanitizer: (String) -> String = { it },
-    ): Unit =
-        assertEqualsToTestDataFile(actual, context = TestDataContext.build(testDataPath, variantChain, extension, mode, sanitizer))
+    ): Unit = context(TestDataContext.build(testDataPath, variantChain, extension, mode, sanitizer)) {
+        assertEqualsToTestDataFile(actual)
+    }
 
     context(context: TestDataContext)
     private fun assertEqualsToTestDataFile(actual: String?) {

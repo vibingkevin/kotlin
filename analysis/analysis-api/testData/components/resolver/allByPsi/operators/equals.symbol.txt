@@ -26,19 +26,19 @@ KtParameter(34,45): 'other: Any?'
   null
 
 KtTypeReference(41,45): 'Any?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any
     ]
 
 KtNullableType(41,45): 'Any?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any
     ]
 
 KtUserType(41,44): 'Any'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any
     ]
@@ -46,20 +46,19 @@ KtUserType(41,44): 'Any'
 KtNameReferenceExpression(41,44): 'Any'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any
     ]
 
 KtTypeReference(48,55): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
 
 KtUserType(48,55): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -67,8 +66,7 @@ KtUserType(48,55): 'Boolean'
 KtNameReferenceExpression(48,55): 'Boolean'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -89,7 +87,7 @@ KtProperty(83,94): 'val a = A()'
   null
 
 KtCallExpression(91,94): 'A()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): A
     ]
@@ -97,8 +95,7 @@ KtCallExpression(91,94): 'A()'
 KtNameReferenceExpression(91,92): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /A
     ]
@@ -110,7 +107,7 @@ KtProperty(99,110): 'val b = A()'
   null
 
 KtCallExpression(107,110): 'A()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): A
     ]
@@ -118,8 +115,7 @@ KtCallExpression(107,110): 'A()'
 KtNameReferenceExpression(107,108): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /A
     ]
@@ -128,7 +124,7 @@ KtValueArgumentList(108,110): '()'
   null
 
 KtBinaryExpression(115,121): 'a == b'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /A.equals(<dispatch receiver>: A, other: kotlin.Any?): kotlin.Boolean
     ]
@@ -136,8 +132,7 @@ KtBinaryExpression(115,121): 'a == b'
 KtNameReferenceExpression(115,116): 'a'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val a: A
     ]
@@ -145,8 +140,7 @@ KtNameReferenceExpression(115,116): 'a'
 KtOperationReferenceExpression(117,119): '=='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /A.equals(<dispatch receiver>: A, other: kotlin.Any?): kotlin.Boolean
     ]
@@ -154,14 +148,13 @@ KtOperationReferenceExpression(117,119): '=='
 KtNameReferenceExpression(120,121): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val b: A
     ]
 
 KtBinaryExpression(126,132): 'a != b'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /A.equals(<dispatch receiver>: A, other: kotlin.Any?): kotlin.Boolean
     ]
@@ -169,8 +162,7 @@ KtBinaryExpression(126,132): 'a != b'
 KtNameReferenceExpression(126,127): 'a'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val a: A
     ]
@@ -178,8 +170,7 @@ KtNameReferenceExpression(126,127): 'a'
 KtOperationReferenceExpression(128,130): '!='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /A.equals(<dispatch receiver>: A, other: kotlin.Any?): kotlin.Boolean
     ]
@@ -187,8 +178,7 @@ KtOperationReferenceExpression(128,130): '!='
 KtNameReferenceExpression(131,132): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val b: A
     ]
@@ -199,8 +189,7 @@ KtBinaryExpression(137,144): 'a === b'
 KtNameReferenceExpression(137,138): 'a'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val a: A
     ]
@@ -208,14 +197,12 @@ KtNameReferenceExpression(137,138): 'a'
 KtOperationReferenceExpression(139,142): '==='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtNameReferenceExpression(143,144): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val b: A
     ]
@@ -226,8 +213,7 @@ KtBinaryExpression(149,156): 'a !== b'
 KtNameReferenceExpression(149,150): 'a'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val a: A
     ]
@@ -235,14 +221,12 @@ KtNameReferenceExpression(149,150): 'a'
 KtOperationReferenceExpression(151,154): '!=='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtNameReferenceExpression(155,156): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val b: A
     ]

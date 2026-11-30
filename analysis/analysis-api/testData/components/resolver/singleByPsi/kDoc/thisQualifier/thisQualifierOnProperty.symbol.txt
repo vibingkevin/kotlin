@@ -1,8 +1,7 @@
 KDocName(8,12): 'this'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       KaReceiverParameterSymbol:
-        anchorPsi: KtTypeReference
         annotations: []
         callableId: null
         contextParameters: []
@@ -19,13 +18,10 @@ KDocName(8,12): 'this'
         name: <receiver>
         origin: SOURCE
         owningCallableSymbol: KaKotlinPropertySymbol(/foo)
-        psi: KtTypeReference
-        realPsi: KtTypeReference
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: AAA
-        typeParameters: []
         visibility: PUBLIC
     ]

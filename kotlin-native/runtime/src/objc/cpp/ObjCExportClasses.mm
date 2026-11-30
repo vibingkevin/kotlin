@@ -16,7 +16,6 @@
 #import <dispatch/dispatch.h>
 
 #import "CallsChecker.hpp"
-#import "KotlinBase.h"
 #include "ObjCBackRef.hpp"
 #import "ObjCExport.h"
 #import "ObjCExportInit.h"
@@ -31,7 +30,7 @@
 #include "swiftExportRuntime/SwiftExport.hpp"
 #include "StackTrace.hpp"
 
-extern "C" const TypeInfo* Kotlin_SwiftExport_getOrCreateTypeInfoForSwiftSubclass(Class, Class, const TypeInfo*);
+extern "C" const TypeInfo* Kotlin_SwiftExport_getOrCreateTypeInfoForSwiftSubclass(Class, const TypeInfo*);
 
 @interface NSObject (NSObjectPrivateMethods)
 // Implemented for NSObject in libobjc/NSObject.mm
@@ -198,25 +197,20 @@ using RegularRef = kotlin::mm::ObjCBackRef;
     return [[bestFittingClass alloc] initWithExternalRCRefUnsafe:ref options:KotlinBaseConstructionOptionsAsBestFittingWrapper];
 }
 
-+ (id)_createProtocolWrapperForExternalRCRef:(void *)ref conformsTo:(NS_NOESCAPE BOOL (^)(Class))conformsTo {
++ (id)_createProtocolWrapperForExternalRCRef:(void *)ref {
     RuntimeAssert(kotlin::compiler::swiftExport(), "Must be used in Swift Export only");
     kotlin::AssertThreadState(kotlin::ThreadState::kNative);
 
     auto externalRCRef = reinterpret_cast<kotlin::mm::RawExternalRCRef*>(ref);
 
     const TypeInfo *typeInfo = kotlin::mm::typeOfExternalRCRef(externalRCRef);
+    Class wrapperClass = kotlin::swiftExportRuntime::protocolWrapperFor(typeInfo);
     Class bestFittingClass = kotlin::swiftExportRuntime::classWrapperFor(typeInfo);
 
-    if (conformsTo != nil && conformsTo(bestFittingClass)) {
-        return [[bestFittingClass alloc] initWithExternalRCRefUnsafe:ref options:KotlinBaseConstructionOptionsAsBestFittingWrapper];
-    } else {
-        Class wrapperClass = kotlin::swiftExportRuntime::protocolWrapperFor(typeInfo);
+    KotlinBaseConstructionOptions options = wrapperClass == bestFittingClass ?
+        KotlinBaseConstructionOptionsAsBestFittingWrapper : KotlinBaseConstructionOptionsAsExistentialWrapper;
 
-        KotlinBaseConstructionOptions options = wrapperClass == bestFittingClass ?
-            KotlinBaseConstructionOptionsAsBestFittingWrapper : KotlinBaseConstructionOptionsAsExistentialWrapper;
-
-        return [[wrapperClass alloc] initWithExternalRCRefUnsafe:ref options:options];
-    }
+    return [[wrapperClass alloc] initWithExternalRCRefUnsafe:ref options:options];
 }
 
 /*
@@ -273,7 +267,7 @@ using RegularRef = kotlin::mm::ObjCBackRef;
         if (adapter != nullptr && adapter->objCName != nullptr) {
             Class boundClass = objc_getClass(adapter->objCName);
             if (boundClass != nil && [self class] != boundClass && [[self class] isSubclassOfClass:boundClass]) {
-                const TypeInfo* patchedTypeInfo = Kotlin_SwiftExport_getOrCreateTypeInfoForSwiftSubclass([self class], boundClass, currentTypeInfo);
+                const TypeInfo* patchedTypeInfo = Kotlin_SwiftExport_getOrCreateTypeInfoForSwiftSubclass([self class], currentTypeInfo);
                 if (patchedTypeInfo != nullptr && patchedTypeInfo != currentTypeInfo) {
                     auto* typeInfoSlot = clearPointerBits(obj->typeInfoOrMeta_, OBJECT_TAG_MASK);
                     kotlin::std_support::atomic_ref{typeInfoSlot->typeInfo_}.store(

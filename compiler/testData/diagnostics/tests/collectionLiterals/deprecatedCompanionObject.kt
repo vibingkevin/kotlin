@@ -1,5 +1,5 @@
 // ISSUE: KT-85238
-// LANGUAGE: +ContextSensitiveResolutionUsingExpectedType
+// LANGUAGE: +CollectionLiterals +ContextSensitiveResolutionUsingExpectedType
 // WITH_STDLIB
 // RUN_PIPELINE_TILL: FRONTEND
 

@@ -21,12 +21,20 @@
 #include <string>
 #include <optional>
 
+#ifdef KONAN_OHOS
+#include "napi/native_api.h"
+#include "KStringProxyOHOS.h"
+#include "ArkTSStringRef.h"
+#endif
+
 #include "CompilerConstants.hpp"
 #include "CallsChecker.hpp"
+#include "DisallowSafepointScope.h"
 #include "KAssert.h"
 #include "Exceptions.h"
 #include "Memory.h"
 #include "Natives.h"
+#include "PinScope.h"
 #include "KString.h"
 #include "Porting.h"
 #include "Types.h"
@@ -145,6 +153,7 @@ OBJ_GETTER(createStringFromUTF8, const char* utf8, uint32_t lengthBytes, bool en
 }
 
 template <KStringConversionMode mode>
+HAS_SAFEPOINT
 OBJ_GETTER(unsafeConvertToUTF8, KConstRef thiz, KInt start, KInt size) {
     std::string utf8 = kotlin::to_string<mode>(thiz, static_cast<size_t>(start), static_cast<size_t>(size));
     auto result = AllocArrayInstance(theByteArrayTypeInfo, utf8.size(), OBJ_RESULT);
@@ -170,42 +179,74 @@ PERFORMANCE_INLINE inline auto boundsCheckedIteratorAt(T string, KInt index) {
 
 } // namespace
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(CreateStringFromCString, const char* cstring) {
     RETURN_RESULT_OF(CreateStringFromUtf8, cstring, cstring ? strlen(cstring) : 0);
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(CreateStringFromUtf8, const char* utf8, uint32_t length) {
     RETURN_RESULT_OF(createStringFromUTF8, utf8, length, false);
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(CreateStringFromUtf8OrThrow, const char* utf8, uint32_t length) {
     RETURN_RESULT_OF(createStringFromUTF8, utf8, length, true);
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(CreateStringFromUtf16, const KChar* utf16, uint32_t length) {
     if (utf16 == nullptr) RETURN_OBJ(nullptr);
     RETURN_RESULT_OF(createString<StringEncoding::kUTF16>, length, [=](KChar* out) { std::copy_n(utf16, length, out); });
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(CreateUninitializedString, StringEncoding encoding, uint32_t length) {
     if (length == 0) RETURN_RESULT_OF0(TheEmptyString);
     return allocateString(encoding, length, [=](size_t sizeInChars) {
+#if KONAN_OHOS
+        RETURN_RESULT_OF(AllocStringInstance, static_cast<int32_t>(sizeInChars));
+#else
         RETURN_RESULT_OF(AllocArrayInstance, theStringTypeInfo, sizeInChars);
+#endif
     });
 }
 
+HAS_SAFEPOINT
+extern "C" OBJ_GETTER0(CreateEmptyUtf16StringForProxy) {
+    return allocateString(StringEncoding::kUTF16, 0, [=](size_t sizeInChars) {
+#if KONAN_OHOS
+        RETURN_RESULT_OF(AllocStringInstance, static_cast<int32_t>(sizeInChars));
+#else
+        RETURN_RESULT_OF(AllocArrayInstance, theStringTypeInfo, sizeInChars);
+#endif
+    });
+}
+
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(ConvertStringToUtf16, KRef kstringPtr) {
-    return encodingAware(kstringPtr, [=](auto kstring) {
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(kstringPtr)) {
+        RETURN_OBJ(kstringPtr);
+    }
+#endif
+    ObjHolder kstringHolder(kstringPtr);
+    return encodingAware(kstringHolder.obj(), [&](auto kstring) {
         if constexpr (kstring.encoding == StringEncoding::kUTF16) {
-            RETURN_OBJ(kstringPtr);
+            RETURN_OBJ(kstringHolder.obj());
         } else {
             auto length = kstring.sizeInChars();
             RETURN_RESULT_OF(createString<StringEncoding::kUTF16>, length,
-                [&](KChar* out) { std::copy_n(kstring.begin(), length, out); });
+                [length, &kstringHolder](KChar* out) {
+                    encodingAware(kstringHolder.obj(), [=](auto refreshed) {
+                        std::copy_n(refreshed.begin(), length, out);
+                    });
+                });
         }
     });
 }
 
+NO_SAFEPOINT
 extern "C" char* CreateCStringFromString(KConstRef kref) {
     if (kref == nullptr) return nullptr;
     std::string utf8 = kotlin::to_string<KStringConversionMode::UNCHECKED>(kref);
@@ -214,10 +255,12 @@ extern "C" char* CreateCStringFromString(KConstRef kref) {
     return result;
 }
 
+NO_SAFEPOINT
 extern "C" void DisposeCString(char* cstring) {
     if (cstring) std::free(cstring);
 }
 
+NO_SAFEPOINT
 extern "C" KRef CreatePermanentStringFromCString(const char* nullTerminatedUTF8) {
     // Note: this function can be called in "Native" thread state. But this is fine:
     //   while it indeed manipulates Kotlin objects, it doesn't in fact access _Kotlin heap_,
@@ -236,69 +279,156 @@ extern "C" KRef CreatePermanentStringFromCString(const char* nullTerminatedUTF8)
     }
 }
 
+NO_SAFEPOINT
 extern "C" void FreePermanentStringForTests(KConstRef header) {
     std::free(const_cast<KRef>(header));
 }
 
+
 // String.kt
+NO_SAFEPOINT
 extern "C" KInt Kotlin_String_getStringLength(KConstRef thiz) {
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thiz)) {
+        ArkTSStringRef *ref = hmm::KStringProxyGetArkTSStringRef(thiz);
+        return static_cast<KInt>(ref->getLength());
+    }
+#endif
     return encodingAware(thiz, [](auto thiz) { return thiz.sizeInChars(); });
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_String_replace, KConstRef thizPtr, KChar oldChar, KChar newChar) {
-    return encodingAware(thizPtr, [=](auto thiz) {
-        if (!thiz.canEncode(oldChar)) RETURN_OBJ(const_cast<KRef>(thizPtr));
-        if (thiz.encoding == StringEncoding::kLatin1 && thiz.canEncode(newChar)) {
-            RETURN_RESULT_OF(createString<StringEncoding::kLatin1>, thiz.sizeInUnits(),
-                [=](uint8_t* out) { std::replace_copy(thiz.begin().ptr(), thiz.end().ptr(), out, oldChar, newChar); })
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thizPtr)) {
+        return hmm::Kotlin_StringProxy_replace(thizPtr, oldChar, newChar, OBJ_RESULT);
+    }
+#endif
+    ObjHolder thizHolder(const_cast<KRef>(thizPtr));
+    return encodingAware(thizPtr, [=, &thizHolder](auto thizView) {
+        if (!thizView.canEncode(oldChar)) RETURN_OBJ(thizHolder.obj());
+        if (thizView.encoding == StringEncoding::kLatin1 && thizView.canEncode(newChar)) {
+            RETURN_RESULT_OF(createString<StringEncoding::kLatin1>, thizView.sizeInUnits(),
+                [=, &thizHolder](uint8_t* out) {
+                    using ThizView = decltype(thizView);
+                    ThizView freshThiz(StringHeader::of(thizHolder.obj()));
+                    std::replace_copy(freshThiz.begin().ptr(), freshThiz.end().ptr(), out, oldChar, newChar);
+                })
         }
-        RETURN_RESULT_OF(createString<StringEncoding::kUTF16>, thiz.sizeInChars(),
-            [=](KChar* out) { std::replace_copy(thiz.begin(), thiz.end(), out, oldChar, newChar); });
+        RETURN_RESULT_OF(createString<StringEncoding::kUTF16>, thizView.sizeInChars(),
+            [=, &thizHolder](KChar* out) {
+                using ThizView = decltype(thizView);
+                ThizView freshThiz(StringHeader::of(thizHolder.obj()));
+                std::replace_copy(freshThiz.begin(), freshThiz.end(), out, oldChar, newChar);
+            });
     });
 }
 
+template <typename ThizView, typename OtherView, typename ThizHolder, typename OtherHolder>
+OBJ_GETTER(concatStringsSameEncoding, ThizView thizView, OtherView otherView,
+           ThizHolder& thizHolder, OtherHolder& otherHolder) {
+    RETURN_RESULT_OF(createString<thizView.encoding>, thizView.sizeInUnits() + otherView.sizeInUnits(),
+        [&thizHolder, &otherHolder](auto* out) {
+            ThizView thiz_fresh(StringHeader::of(thizHolder.obj()));
+            OtherView other_fresh(StringHeader::of(otherHolder.obj()));
+            auto halfway = std::copy(thiz_fresh.begin().ptr(), thiz_fresh.end().ptr(), out);
+            std::copy(other_fresh.begin().ptr(), other_fresh.end().ptr(), halfway);
+        });
+}
+
+template <typename ThizView, typename OtherView, typename ThizHolder, typename OtherHolder>
+OBJ_GETTER(concatStringsUTF16, ThizView thizView, OtherView otherView,
+           ThizHolder& thizHolder, OtherHolder& otherHolder) {
+    RETURN_RESULT_OF(createString<StringEncoding::kUTF16>, thizView.sizeInChars() + otherView.sizeInChars(),
+        [&thizHolder, &otherHolder](KChar* out) {
+            ThizView thiz_fresh(StringHeader::of(thizHolder.obj()));
+            OtherView other_fresh(StringHeader::of(otherHolder.obj()));
+            auto halfway = std::copy(thiz_fresh.begin(), thiz_fresh.end(), out);
+            std::copy(other_fresh.begin(), other_fresh.end(), halfway);
+        });
+}
+
+#ifdef KONAN_OHOS
+static OBJ_GETTER(handleProxyStringPlus, KConstRef thiz, KConstRef other) {
+    bool isThizProxy = hmm::IsKStringProxy(thiz);
+    bool isOtherProxy = hmm::IsKStringProxy(other);
+    if (isThizProxy && isOtherProxy) {
+        return hmm::Kotlin_StringProxy_plusStringProxyImpl(thiz, other, OBJ_RESULT);
+    }
+    if (isThizProxy) {
+        return hmm::Kotlin_StringProxy_plusStringImpl(thiz, other, OBJ_RESULT);
+    }
+    if (isOtherProxy) {
+        return hmm::Kotlin_String_plusStringProxyImpl(thiz, other, OBJ_RESULT);
+    }
+    RETURN_OBJ(nullptr);
+}
+#endif
+
+template <typename ThizView, typename OtherView>
+OBJ_GETTER(concatStrings, ThizView thizView, OtherView otherView,
+           ObjHolder& thizHolder, ObjHolder& otherHolder) {
+    RuntimeAssert(thizView.sizeInChars() <= MAX_STRING_SIZE, "this cannot be this large");
+    RuntimeAssert(otherView.sizeInChars() <= MAX_STRING_SIZE, "other cannot be this large");
+    auto resultLength = thizView.sizeInChars() + otherView.sizeInChars();
+    if (resultLength > MAX_STRING_SIZE) {
+        ThrowOutOfMemoryError();
+    }
+    if (thizView.encoding == otherView.encoding &&
+        (thizView.encoding == StringEncoding::kUTF16 ||
+         thizView.sizeInUnits() < std::numeric_limits<size_t>::max() - otherView.sizeInUnits())) {
+        RETURN_RESULT_OF(concatStringsSameEncoding, thizView, otherView, thizHolder, otherHolder);
+    } else {
+        RETURN_RESULT_OF(concatStringsUTF16, thizView, otherView, thizHolder, otherHolder);
+    }
+}
+
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_String_plusImpl, KConstRef thiz, KConstRef other) {
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thiz) || hmm::IsKStringProxy(other)) {
+        RETURN_RESULT_OF(handleProxyStringPlus, thiz, other);
+    }
+#endif
     if (kotlin::compiler::latin1Strings()) {
         if (StringHeader::of(thiz)->size() == 0) RETURN_OBJ(const_cast<KRef>(other));
         if (StringHeader::of(other)->size() == 0) RETURN_OBJ(const_cast<KRef>(thiz));
     }
-    return encodingAware(thiz, other, [=](auto thiz, auto other) {
-        RuntimeAssert(thiz.sizeInChars() <= MAX_STRING_SIZE, "this cannot be this large");
-        RuntimeAssert(other.sizeInChars() <= MAX_STRING_SIZE, "other cannot be this large");
-        auto resultLength = thiz.sizeInChars() + other.sizeInChars(); // can't overflow since MAX_STRING_SIZE is (max value)/2
-        if (resultLength > MAX_STRING_SIZE) {
-            ThrowOutOfMemoryError();
-        }
-
-        if (thiz.encoding == other.encoding &&
-            // In non-UTF-16 encodings, the total size in units could still overflow, e.g.
-            // UTF-8 has characters that encode to 3 bytes while only needing 2 in UTF-16.
-            (thiz.encoding == StringEncoding::kUTF16 || thiz.sizeInUnits() < std::numeric_limits<size_t>::max() - other.sizeInUnits())
-        ) {
-            RETURN_RESULT_OF(createString<thiz.encoding>, thiz.sizeInUnits() + other.sizeInUnits(), [=](auto* out) {
-                auto halfway = std::copy(thiz.begin().ptr(), thiz.end().ptr(), out);
-                std::copy(other.begin().ptr(), other.end().ptr(), halfway);
-            });
-        } else {
-            RETURN_RESULT_OF(createString<StringEncoding::kUTF16>, thiz.sizeInChars() + other.sizeInChars(), [=](KChar* out) {
-                auto halfway = std::copy(thiz.begin(), thiz.end(), out);
-                std::copy(other.begin(), other.end(), halfway);
-            });
-        }
+    ObjHolder thizHolder(const_cast<KRef>(thiz));
+    ObjHolder otherHolder(const_cast<KRef>(other));
+    return encodingAware(thiz, other, [&](auto thizView, auto otherView) {
+        RETURN_RESULT_OF(concatStrings, thizView, otherView, thizHolder, otherHolder);
     });
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_String_unsafeStringFromCharArray, KConstRef thiz, KInt start, KInt size) {
     RuntimeAssert(thiz->type_info() == theCharArrayTypeInfo, "Must use a char array");
+    ObjHolder thizHolder(thiz);
     if (kotlin::compiler::latin1Strings() && utf16StringIsLatin1(CharArrayAddressOfElementAt(thiz->array(), start), size)) {
         RETURN_RESULT_OF(createString<StringEncoding::kLatin1>, size,
-            [=](uint8_t* out) { std::copy_n(CharArrayAddressOfElementAt(thiz->array(), start), size, out); });
+            [start, size, &thizHolder](uint8_t* out) {
+                std::copy_n(CharArrayAddressOfElementAt(thizHolder.obj()->array(), start), size, out);
+            });
     }
     RETURN_RESULT_OF(createString<StringEncoding::kUTF16>, size,
-        [=](KChar* out) { std::copy_n(CharArrayAddressOfElementAt(thiz->array(), start), size, out); });
+        [start, size, &thizHolder](KChar* out) {
+            std::copy_n(CharArrayAddressOfElementAt(thizHolder.obj()->array(), start), size, out);
+        });
 }
 
 static void Kotlin_String_overwriteArray(KConstRef string, KRef destination, KInt destinationOffset, KInt start, KInt size) {
+    // Pin both Kotlin objects across the proxy/native copy path — under CRT
+    // the GC can move them via concurrent COPY if no scope holder keeps them
+    // pinned, leaving the C++ pointers stale.
+    kotlin::EnterPinScope<void*, void*> scope((void*)string, (void*)destination);
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(string)) {
+        ArkTSStringRef *ref = hmm::KStringProxyGetArkTSStringRef(string);
+        ref->copyTo(CharArrayAddressOfElementAt(destination->array(), destinationOffset), size * sizeof(KChar), start);
+        return;
+    }
+#endif
     encodingAware(string, [=](auto string) {
         auto it = string.begin() + start;
         auto out = CharArrayAddressOfElementAt(destination->array(), destinationOffset);
@@ -310,13 +440,21 @@ static void Kotlin_String_overwriteArray(KConstRef string, KRef destination, KIn
     });
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_String_toCharArray, KConstRef string, KRef destination, KInt destinationOffset, KInt start, KInt size) {
     Kotlin_String_overwriteArray(string, destination, destinationOffset, start, size);
     RETURN_OBJ(destination);
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_String_subSequence, KConstRef thiz, KInt startIndex, KInt endIndex) {
-    return encodingAware(thiz, [=](auto thiz) {
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thiz)) {
+        return hmm::Kotlin_StringProxy_subSequence(thiz, startIndex, endIndex, OBJ_RESULT);
+    }
+#endif
+    ObjHolder thizHolder(thiz);
+    return encodingAware(thiz, [=, &thizHolder](auto thiz) {
         if (startIndex < 0 || static_cast<uint32_t>(endIndex) > thiz.sizeInChars() || startIndex > endIndex) {
             // Kotlin/JVM uses StringIndexOutOfBounds, but Native doesn't have it and this is close enough.
             ThrowArrayIndexOutOfBoundsException();
@@ -330,10 +468,20 @@ extern "C" OBJ_GETTER(Kotlin_String_subSequence, KConstRef thiz, KInt startIndex
         auto end = start + (endIndex - startIndex);
         if (isInSurrogatePair(thiz, start) || isInSurrogatePair(thiz, end)) {
             RETURN_RESULT_OF(createString<StringEncoding::kUTF16>, endIndex - startIndex,
-                [=](KChar* out) { std::copy(start, end, out); });
+                [startIndex, endIndex, &thizHolder](KChar* out) {
+                    using ThizT = decltype(thiz);
+                    ThizT thizFresh(StringHeader::of(thizHolder.obj()));
+                    std::copy(thizFresh.begin() + startIndex, thizFresh.begin() + endIndex, out);
+                });
         }
         RETURN_RESULT_OF(createString<thiz.encoding>, end.ptr() - start.ptr(),
-            [=](auto* out) { std::copy(start.ptr(), end.ptr(), out); });
+            [startIndex, endIndex, &thizHolder](auto* out) {
+                using ThizT = decltype(thiz);
+                ThizT thizFresh(StringHeader::of(thizHolder.obj()));
+                auto startFresh = thizFresh.begin() + startIndex;
+                auto endFresh = startFresh + (endIndex - startIndex);
+                std::copy(startFresh.ptr(), endFresh.ptr(), out);
+            });
     });
 }
 
@@ -354,7 +502,21 @@ static KInt Kotlin_String_compareAt(It1 it1, It1 end1, It2 it2, It2 end2) {
     return c1 < c2 ? -1 : 1;
 }
 
+HAS_SAFEPOINT_THROW
 extern "C" KInt Kotlin_String_compareTo(KConstRef thiz, KConstRef other) {
+#ifdef KONAN_OHOS
+    bool isThizProxy = hmm::IsKStringProxy(thiz);
+    bool isOtherProxy = hmm::IsKStringProxy(other);
+    if (isThizProxy && isOtherProxy) {
+        return hmm::Kotlin_StringProxy_compareToStringProxy(thiz, other);
+    }
+    if (isThizProxy) {
+        return hmm::Kotlin_StringProxy_compareToString(thiz, other);
+    }
+    if (isOtherProxy) {
+        return hmm::Kotlin_String_compareToStringProxy(thiz, other);
+    }
+#endif
     return encodingAware(thiz, other, [=](auto thiz, auto other) {
         auto begin1 = thiz.begin(), end1 = thiz.end();
         auto begin2 = other.begin(), end2 = other.end();
@@ -368,31 +530,45 @@ extern "C" KInt Kotlin_String_compareTo(KConstRef thiz, KConstRef other) {
     });
 }
 
+HAS_SAFEPOINT_THROW
 extern "C" KChar Kotlin_String_get(KConstRef thiz, KInt index) {
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thiz)) {
+        return hmm::Kotlin_StringProxy_get(thiz, index);
+    }
+#endif
     return encodingAware(thiz, [=](auto thiz) { return *boundsCheckedIteratorAt(thiz, index); });
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_ByteArray_unsafeStringFromUtf8OrThrow, KConstRef thiz, KInt start, KInt size) {
+    kotlin::EnterPinScope<void*> scope((void*)thiz);
     RETURN_RESULT_OF(CreateStringFromUtf8OrThrow, unsafeGetByteArrayData(thiz, start), size);
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_ByteArray_unsafeStringFromUtf8, KConstRef thiz, KInt start, KInt size) {
+    kotlin::EnterPinScope<void*> scope((void*)thiz);
     RETURN_RESULT_OF(CreateStringFromUtf8, unsafeGetByteArrayData(thiz, start), size);
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_String_unsafeStringToUtf8, KConstRef thiz, KInt start, KInt size) {
     RETURN_RESULT_OF(unsafeConvertToUTF8<KStringConversionMode::REPLACE_INVALID>, thiz, start, size);
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_String_unsafeStringToUtf8OrThrow, KConstRef thiz, KInt start, KInt size) {
     RETURN_RESULT_OF(unsafeConvertToUTF8<KStringConversionMode::CHECKED>, thiz, start, size);
 }
 
+HAS_SAFEPOINT
 extern "C" KInt Kotlin_StringBuilder_insertString(KRef builder, KInt distIndex, KConstRef fromString, KInt sourceIndex, KInt count) {
     Kotlin_String_overwriteArray(fromString, builder, distIndex, sourceIndex, count);
     return count;
 }
 
+NO_SAFEPOINT
 extern "C" KInt Kotlin_StringBuilder_insertInt(KRef builder, KInt position, KInt value) {
     auto toArray = builder->array();
     RuntimeAssert(toArray->count_ >= static_cast<uint32_t>(11 + position), "must be true");
@@ -418,9 +594,24 @@ static std::optional<KInt> Kotlin_String_cachedHashCode(KConstRef thiz) {
     return {};
 }
 
+HAS_SAFEPOINT
 extern "C" KBoolean Kotlin_String_equals(KConstRef thiz, KConstRef other) {
     if (thiz == other) return true;
     if (other == nullptr || other->type_info() != theStringTypeInfo) return false;
+
+#ifdef KONAN_OHOS
+    bool isThizProxy = hmm::IsKStringProxy(thiz);
+    bool isOtherProxy = hmm::IsKStringProxy(other);
+    if (isThizProxy && isOtherProxy) {
+        return hmm::Kotlin_StringProxy_equalsWithStringProxy(thiz, other);
+    }
+    if (isThizProxy) {
+        return hmm::Kotlin_StringProxy_equalsWithString(thiz, other);
+    }
+    if (isOtherProxy) {
+        return hmm::Kotlin_StringProxy_equalsWithString(other, thiz);
+    }
+#endif
 
     if (auto thizHash = Kotlin_String_cachedHashCode(thiz)) {
         if (auto otherHash = Kotlin_String_cachedHashCode(other)) {
@@ -438,8 +629,25 @@ extern "C" KBoolean Kotlin_String_equals(KConstRef thiz, KConstRef other) {
 }
 
 // Bounds checks are performed on Kotlin side
+HAS_SAFEPOINT
 extern "C" KBoolean Kotlin_String_unsafeRangeEquals(KConstRef thiz, KInt thizOffset, KConstRef other, KInt otherOffset, KInt length) {
-    return length == 0 || encodingAware(thiz, other, [=](auto thiz, auto other) {
+    if (length == 0) {
+        return true;
+    }
+#ifdef KONAN_OHOS
+    bool isThizProxy = hmm::IsKStringProxy(thiz);
+    bool isOtherProxy = hmm::IsKStringProxy(other);
+    if (isThizProxy && isOtherProxy) {
+        return hmm::Kotlin_StringProxy_unsafeRangeEqualsWithStringProxy(thiz, thizOffset, other, otherOffset, length);
+    }
+    if (isThizProxy) {
+        return hmm::Kotlin_StringProxy_unsafeRangeEqualsWithString(thiz, thizOffset, other, otherOffset, length);
+    }
+    if (isOtherProxy) {
+        return hmm::Kotlin_StringProxy_unsafeRangeEqualsWithString(other, otherOffset, thiz, thizOffset, length);
+    }
+#endif
+    return encodingAware(thiz, other, [=](auto thiz, auto other) {
         auto begin1 = thiz.begin() + thizOffset;
         auto begin2 = other.begin() + otherOffset;
         // Questionable moment: in variable-length encodings, is it more efficient to advance the iterator first
@@ -464,20 +672,29 @@ extern "C" KBoolean Kotlin_String_unsafeRangeEquals(KConstRef thiz, KInt thizOff
     });
 }
 
+NO_SAFEPOINT
 extern "C" KBoolean Kotlin_Char_isISOControl(KChar ch) {
     return (ch <= 0x1F) || (ch >= 0x7F && ch <= 0x9F);
 }
 
+NO_SAFEPOINT
 extern "C" KBoolean Kotlin_Char_isHighSurrogate(KChar ch) {
     return ((ch & 0xfc00) == 0xd800);
 }
 
+NO_SAFEPOINT
 extern "C" KBoolean Kotlin_Char_isLowSurrogate(KChar ch) {
     return ((ch & 0xfc00) == 0xdc00);
 }
 
+HAS_SAFEPOINT
 extern "C" KInt Kotlin_String_indexOfChar(KConstRef thiz, KChar ch, KInt fromIndex) {
     auto unsignedIndex = fromIndex < 0 ? 0 : static_cast<size_t>(fromIndex);
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thiz)) {
+        return hmm::Kotlin_StringProxy_indexOfChar(thiz, ch, static_cast<KInt>(unsignedIndex));
+    }
+#endif
     return encodingAware(thiz, [=](auto thiz) {
         auto i = std::min(unsignedIndex, thiz.sizeInChars());
         for (auto it = thiz.begin() + i; i < thiz.sizeInChars(); ++i) {
@@ -487,8 +704,14 @@ extern "C" KInt Kotlin_String_indexOfChar(KConstRef thiz, KChar ch, KInt fromInd
     });
 }
 
+HAS_SAFEPOINT
 extern "C" KInt Kotlin_String_lastIndexOfChar(KConstRef thiz, KChar ch, KInt fromIndex) {
     if (fromIndex < 0) return -1;
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thiz)) {
+        return hmm::Kotlin_StringProxy_lastIndexOfChar(thiz, ch, fromIndex);
+    }
+#endif
     auto unsignedIndex = static_cast<size_t>(fromIndex) + 1; // convert to exclusive bound
     return encodingAware(thiz, [=](auto thiz) {
         auto i = std::min(unsignedIndex, thiz.sizeInChars());
@@ -500,8 +723,23 @@ extern "C" KInt Kotlin_String_lastIndexOfChar(KConstRef thiz, KChar ch, KInt fro
 }
 
 // TODO: or code up Knuth-Moris-Pratt, or use std::boyer_moore_searcher (might need backporting)
+HAS_SAFEPOINT
 extern "C" KInt Kotlin_String_indexOfString(KConstRef thiz, KConstRef other, KInt fromIndex) {
     auto unsignedIndex = fromIndex < 0 ? 0 : static_cast<size_t>(fromIndex);
+#ifdef KONAN_OHOS
+    bool isThizProxy = hmm::IsKStringProxy(thiz);
+    bool isOtherProxy = hmm::IsKStringProxy(other);
+    // Both are ArkTS string proxies.
+    if (isThizProxy && isOtherProxy) {
+        return hmm::Kotlin_StringProxy_indexOfStringProxy(thiz, other, fromIndex);
+    }
+    if (isThizProxy) {
+        return hmm::Kotlin_StringProxy_indexOfString(thiz, other, fromIndex);
+    }
+    if (isOtherProxy) {
+        return hmm::Kotlin_String_indexOfStringProxy(thiz, other, fromIndex);
+    }
+#endif
     return encodingAware(thiz, other, [=](auto thiz, auto other) {
         auto thizLength = thiz.sizeInChars();
         auto otherLength = other.sizeInChars();
@@ -540,7 +778,13 @@ extern "C" KInt Kotlin_String_indexOfString(KConstRef thiz, KConstRef other, KIn
     });
 }
 
+HAS_SAFEPOINT
 extern "C" KInt Kotlin_String_hashCode(KRef thiz) {
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thiz)) {
+        return hmm::Kotlin_StringProxy_hashCode(thiz);
+    }
+#endif
     if (auto cached = Kotlin_String_cachedHashCode(thiz)) {
         return *cached;
     }
@@ -564,7 +808,13 @@ extern "C" KInt Kotlin_String_hashCode(KRef thiz) {
     return result;
 }
 
+HAS_SAFEPOINT_THROW
 extern "C" KConstNativePtr Kotlin_Arrays_getStringAddressOfElement(KConstRef thiz, KInt index) {
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(thiz)) {
+        return hmm::Kotlin_StringProxy_getStringAddressOfElement(thiz, index);
+    }
+#endif
     return encodingAware(thiz, [=](auto thiz) { return reinterpret_cast<KConstNativePtr>(boundsCheckedIteratorAt(thiz, index).ptr()); });
 }
 
@@ -611,6 +861,12 @@ template <KStringConversionMode mode>
 std::string kotlin::to_string(KConstRef kstring, size_t start, size_t size) noexcept(mode != KStringConversionMode::CHECKED) {
     CallsCheckerIgnoreGuard ignoreCallChecks;
     RuntimeAssert(kstring->type_info() == theStringTypeInfo, "A Kotlin String expected");
+#ifdef KONAN_OHOS
+    if (hmm::IsKStringProxy(kstring)) {
+        ArkTSStringRef *ref = hmm::KStringProxyGetArkTSStringRef(kstring);
+        return ref->to_string<mode>(start, size);
+    }
+#endif
     return encodingAware(kstring, [=](auto kstring) {
         auto length = kstring.sizeInChars();
         RuntimeAssert(start <= length, "start index out of bounds");

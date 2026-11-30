@@ -18,6 +18,7 @@ private data class Context(val declaration: SirDeclarationParent)
 internal class SirAsSwiftSourcesPrinter private constructor(
     private val printer: ContextualizedPrinter<Context>,
     private val stableDeclarationsOrder: Boolean,
+    private val renderDocComments: Boolean,
     private val renderDeclarationOrigins: Boolean,
     private val emptyBodyStub: SirFunctionBody
 ) : ContextualizedPrinter<Context> by printer {
@@ -26,12 +27,14 @@ internal class SirAsSwiftSourcesPrinter private constructor(
         public fun print(
             module: SirModule,
             stableDeclarationsOrder: Boolean,
+            renderDocComments: Boolean,
             renderDeclarationOrigins: Boolean,
             emptyBodyStub: SirFunctionBody
         ): String {
             val childrenPrinter = SirAsSwiftSourcesPrinter(
                 ContextualizedPrinterImpl(SmartPrinter(StringBuilder()), Context(module)),
                 stableDeclarationsOrder = stableDeclarationsOrder,
+                renderDocComments = renderDocComments,
                 renderDeclarationOrigins = renderDeclarationOrigins,
                 emptyBodyStub = emptyBodyStub,
             )
@@ -44,6 +47,7 @@ internal class SirAsSwiftSourcesPrinter private constructor(
                 val importsPrinter = SirAsSwiftSourcesPrinter(
                     ContextualizedPrinterImpl(SmartPrinter(StringBuilder()), Context(module)),
                     stableDeclarationsOrder = stableDeclarationsOrder,
+                    renderDocComments = renderDocComments,
                     renderDeclarationOrigins = renderDeclarationOrigins,
                     emptyBodyStub = emptyBodyStub,
                 )
@@ -93,8 +97,6 @@ internal class SirAsSwiftSourcesPrinter private constructor(
             is SirStruct -> printDeclaration()
             is SirProtocol -> printDeclaration()
             is SirCallable -> printDeclaration()
-            is SirGetterFunction -> getter.printDeclaration()
-            is SirSetterFunction -> setter.printDeclaration()
             is SirVariable -> printDeclaration()
             is SirTypealias -> printDeclaration()
             is SirSubscript -> printDeclaration()
@@ -276,7 +278,7 @@ internal class SirAsSwiftSourcesPrinter private constructor(
         if (this is SirAccessor) {
             if (this is SirSetter && this.parameterName != "newValue") {
                 // newValue is the default implicit setter parameter name in swift
-                print("(", this.parameterName.swiftIdentifier, ")")
+                print("(", this.parameterName, ")")
             }
         } else {
             print("(")
@@ -313,7 +315,8 @@ internal class SirAsSwiftSourcesPrinter private constructor(
     }
 
     private fun SirDeclaration.printDocumentation() {
-        documentation?.trimIndent()?.prependIndent("/// ")?.let { printlnMultiLine(it) }
+        if (!renderDocComments) return
+        documentation?.lines()?.forEach { println(it.trimIndent()) }
     }
 
     private fun SirImport.print() {
@@ -392,7 +395,7 @@ internal class SirAsSwiftSourcesPrinter private constructor(
             .takeUnless { currentContext.declaration is SirProtocol }
             ?.let { (currentContext.declaration as? SirExtension)?.let { decl -> minOf(decl.visibility, it) } ?: it }
             .takeIf { it != SirVisibility.INTERNAL }
-            ?.let { it.value + " " }
+            ?.let { it.swift + " " }
             ?: ""
     )
 
@@ -624,9 +627,18 @@ internal class SirAsSwiftSourcesPrinter private constructor(
     private val SirParameter.swiftRender: String
         get() = (argumentName?.swiftIdentifier ?: "_") +
                 (parameterName?.swiftIdentifier?.let { " $it" } ?: "") + ": " +
-                type.swiftRender(if (isVariadic) SirTypeVariance.INVARIANT else SirTypeVariance.CONTRAVARIANT) +
+                type.swiftRender((SirTypeVariance.CONTRAVARIANT)) +
                 if (isVariadic) "..." else ""
 }
+
+private val SirVisibility.swift
+    get(): String = when (this) {
+        SirVisibility.PRIVATE -> "private"
+        SirVisibility.FILEPRIVATE -> "fileprivate"
+        SirVisibility.INTERNAL -> "internal"
+        SirVisibility.PUBLIC -> "public"
+        SirVisibility.PACKAGE -> "package"
+    }
 
 private val SirClassMemberDeclaration.callableKind: SirCallableKind
     get() = when (this) {
@@ -658,6 +670,6 @@ private fun List<SirAttribute>.render(position: SirTypeVariance): String = mapNo
 private val SirType.isBivariantSelf: Boolean? get() = when (this) {
         is SirErrorType, is SirUnsupportedType -> null
         is SirExistentialType, is SirFunctionalType -> true
-        is SirTupleType, is SirType.Metatype -> false
+        is SirTupleType -> false
         is SirNominalType -> parent == null && typeArguments.isEmpty() && typeDeclaration !is SirClass /* also not actors */
     }

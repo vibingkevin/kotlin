@@ -21,6 +21,7 @@ import org.jetbrains.kotlin.konan.target.PlatformManager
 import org.jetbrains.kotlin.nativeDistribution.asNativeDistribution
 import org.jetbrains.kotlin.nativeDistribution.asProperties
 import org.jetbrains.kotlin.nativeDistribution.llvmDistributionSource
+import org.jetbrains.kotlin.nativeDistribution.llvmOhosDistributionProperties
 import org.jetbrains.kotlin.nativeDistribution.nativeProtoDistribution
 import javax.inject.Inject
 
@@ -51,12 +52,7 @@ open class PlatformManagerProvider @Inject constructor(
         }.getOrDefault(false)
         if (isNativeProtoDistribution) {
             // For proto distribution, we must patch the llvm distribution.
-            val llvmOverride = project.llvmDistributionSource.asProperties
-            if (project.isWholeXcodeProvisioningEnabled()) {
-                llvmOverride + ("useProvisionedXcode" to "true")
-            } else {
-                llvmOverride
-            }
+            project.llvmDistributionSource.asProperties + project.llvmOhosDistributionProperties
         } else {
             // For any other distribution, we shouldn't change anything.
             emptyMap()

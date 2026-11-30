@@ -8,6 +8,7 @@ package org.jetbrains.kotlin.backend.jvm
 import org.jetbrains.kotlin.backend.common.CommonBackendContext
 import org.jetbrains.kotlin.backend.common.InlineClassesUtils
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
+import org.jetbrains.kotlin.backend.common.fileForTopLevelPluginDeclarations
 import org.jetbrains.kotlin.backend.common.lower.ClosureAnnotator.ClosureBuilder
 import org.jetbrains.kotlin.backend.common.lower.InnerClassesSupport
 import org.jetbrains.kotlin.backend.jvm.caches.BridgeLoweringCache
@@ -16,31 +17,34 @@ import org.jetbrains.kotlin.backend.jvm.mapping.IrTypeMapper
 import org.jetbrains.kotlin.backend.jvm.mapping.MethodSignatureMapper
 import org.jetbrains.kotlin.codegen.state.GenerationState
 import org.jetbrains.kotlin.codegen.state.JvmBackendConfig
+import org.jetbrains.kotlin.descriptors.ClassDescriptor
+import org.jetbrains.kotlin.descriptors.TypeParameterDescriptor
 import org.jetbrains.kotlin.ir.IrBuiltIns
 import org.jetbrains.kotlin.ir.KtDiagnosticReporterWithImplicitIrBasedContext
-import org.jetbrains.kotlin.ir.at
+import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.declarations.impl.IrFactoryImpl
 import org.jetbrains.kotlin.ir.expressions.IrStatementOrigin
-import org.jetbrains.kotlin.ir.fileForTopLevelPluginDeclarations
+import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.symbols.IrFunctionSymbol
+import org.jetbrains.kotlin.ir.symbols.IrTypeParameterSymbol
 import org.jetbrains.kotlin.ir.symbols.IrValueSymbol
 import org.jetbrains.kotlin.ir.types.IrTypeSystemContext
+import org.jetbrains.kotlin.ir.types.defaultType
 import org.jetbrains.kotlin.ir.util.SymbolTable
-import org.jetbrains.kotlin.ir.util.defaultType
 import org.jetbrains.kotlin.ir.util.fileOrNull
 import org.jetbrains.kotlin.resolve.jvm.JvmClassName
 import org.jetbrains.org.objectweb.asm.Type
 
+@OptIn(ObsoleteDescriptorBasedAPI::class)
 class JvmBackendContext(
     val state: GenerationState,
     override val irBuiltIns: IrBuiltIns,
-    irModule: IrModuleFragment,
     val symbolTable: SymbolTable,
     val debuggerExtensions: JvmDebuggerExtensions?,
     val backendExtension: JvmBackendExtension,
     val irPluginContext: IrPluginContext?,
-    val evaluatorData: JvmEvaluatorData?,
+    val evaluatorData: JvmEvaluatorData?
 ) : CommonBackendContext {
     class SharedLocalDeclarationsData(
         val closureBuilders: MutableMap<IrDeclaration, ClosureBuilder> = mutableMapOf<IrDeclaration, ClosureBuilder>(),
@@ -54,8 +58,6 @@ class JvmBackendContext(
 
     override val irFactory: IrFactory = IrFactoryImpl
 
-    val specialAnnotationsProvider: JvmIrSpecialAnnotationSymbolProvider =
-        JvmIrSpecialAnnotationSymbolProvider(irBuiltIns.moduleFragment)
     override val typeSystem: IrTypeSystemContext = JvmIrTypeSystemContext(irBuiltIns)
     val defaultTypeMapper = IrTypeMapper(this)
     val defaultMethodSignatureMapper = MethodSignatureMapper(this, defaultTypeMapper)
@@ -67,15 +69,15 @@ class JvmBackendContext(
 
     override val diagnosticReporter = KtDiagnosticReporterWithImplicitIrBasedContext(state.diagnosticReporter, config.languageVersionSettings)
 
-    override val symbols = JvmSymbols(this, irModule)
+    override val symbols = JvmSymbols(this)
 
-    override val sharedVariablesManager = JvmSharedVariablesManager(symbols, irBuiltIns, irModule, irFactory)
+    override val sharedVariablesManager = JvmSharedVariablesManager(state.module, symbols, irBuiltIns, irFactory)
 
     lateinit var getIntrinsic: (IrFunctionSymbol) -> IntrinsicMarker?
 
     lateinit var enumEntriesIntrinsicMappingsCache: EnumEntriesIntrinsicMappingsCache
 
-    val isCompilingAgainstJdk8OrLater = state.jvmBackendClassResolver.resolveToClasses(
+    val isCompilingAgainstJdk8OrLater = state.jvmBackendClassResolver.resolveToClassDescriptors(
         Type.getObjectType("java/lang/invoke/LambdaMetafactory")
     ).isNotEmpty()
 
@@ -100,14 +102,16 @@ class JvmBackendContext(
         get() = error("Not supported in JVM")
 
     init {
-        state.mapInlineClass = { irClass ->
-            defaultTypeMapper.mapType(irClass.defaultType)
+        state.mapInlineClass = { descriptor ->
+            defaultTypeMapper.mapType(referenceClass(descriptor).defaultType)
         }
 
-        state.reportDuplicateClassNameError = { class1, internalName, class2 ->
-            diagnosticReporter.at(class1).report(
+        state.reportDuplicateClassNameError = { origin1, internalName, origin2 ->
+            val declaration1 = origin1.declaration as IrClass
+            val declaration2 = origin2.declaration as IrClass
+            diagnosticReporter.at(declaration1).report(
                 JvmBackendErrors.DUPLICATE_CLASS_NAMES, internalName,
-                listOf(class1, class2).joinToString { it.name.asString() },
+                listOf(declaration1, declaration2).joinToString { it.name.asString() },
             )
         }
 
@@ -115,6 +119,12 @@ class JvmBackendContext(
             declaration.fileOrNull?.fileForTopLevelPluginDeclarations == true
         }
     }
+
+    fun referenceClass(descriptor: ClassDescriptor): IrClassSymbol =
+        symbolTable.lazyWrapper.descriptorExtension.referenceClass(descriptor)
+
+    internal fun referenceTypeParameter(descriptor: TypeParameterDescriptor): IrTypeParameterSymbol =
+        symbolTable.lazyWrapper.descriptorExtension.referenceTypeParameter(descriptor)
 
     override val preferJavaLikeCounterLoop: Boolean
         get() = true

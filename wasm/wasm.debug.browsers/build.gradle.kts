@@ -5,6 +5,7 @@ description = "Simple Kotlin/Wasm devtools formatters"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("base")
     id("share-kotlin-wasm-custom-formatters")
@@ -28,19 +29,19 @@ dependencies {
     implicitDependencies("org.nodejs:node:$nodejsVersion:darwin-arm64@tar.gz")
 }
 
-val cleanBuild = tasks.register("cleanBuild", Delete::class) {
+val cleanBuild by tasks.registering(Delete::class) {
     group = "build"
 
     delete = setOf("build")
 }
 
-val cleanNpm = tasks.register("cleanNpm", Delete::class) {
+val cleanNpm by tasks.registering(Delete::class) {
     group = "build"
 
     delete = setOf("node_modules")
 }
 
-val npmBuild = tasks.register("npmBuild", NpxTask::class) {
+val npmBuild by tasks.registering(NpxTask::class) {
     group = "build"
 
     dependsOn(tasks.npmInstall)

@@ -1,0 +1,29 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.NativeDisplaySoloist>
+final class platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var expected // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.expected|{}expected[100]
+        final fun <get-expected>(): kotlin/Int // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.expected.<get-expected>|<get-expected>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-expected>(kotlin/Int) // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.expected.<set-expected>|<set-expected>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var max // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.max|{}max[100]
+        final fun <get-max>(): kotlin/Int // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.max.<get-max>|<get-max>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-max>(kotlin/Int) // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.max.<set-max>|<set-max>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var min // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.min|{}min[100]
+        final fun <get-min>(): kotlin/Int // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.min.<get-min>|<get-min>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-min>(kotlin/Int) // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.min.<set-min>|<set-min>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final fun platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_Create(kotlin/Boolean): kotlinx.cinterop/CPointer<cnames.structs/OH_DisplaySoloist>? // platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_Create|OH_DisplaySoloist_Create(kotlin.Boolean){}[100]
+final fun platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_DisplaySoloist>?): kotlin/Int // platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_Destroy|OH_DisplaySoloist_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_DisplaySoloist>?){}[100]
+final fun platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_SetExpectedFrameRateRange(kotlinx.cinterop/CValuesRef<cnames.structs/OH_DisplaySoloist>?, kotlinx.cinterop/CValuesRef<platform.ArkGraphics2D.NativeDisplaySoloist/DisplaySoloist_ExpectedRateRange>?): kotlin/Int // platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_SetExpectedFrameRateRange|OH_DisplaySoloist_SetExpectedFrameRateRange(kotlinx.cinterop.CValuesRef<cnames.structs.OH_DisplaySoloist>?;kotlinx.cinterop.CValuesRef<platform.ArkGraphics2D.NativeDisplaySoloist.DisplaySoloist_ExpectedRateRange>?){}[100]
+final fun platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_Start(kotlinx.cinterop/CValuesRef<cnames.structs/OH_DisplaySoloist>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlin/Long, kotlin/Long, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_Start|OH_DisplaySoloist_Start(kotlinx.cinterop.CValuesRef<cnames.structs.OH_DisplaySoloist>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlin.Long,kotlin.Long,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_Stop(kotlinx.cinterop/CValuesRef<cnames.structs/OH_DisplaySoloist>?): kotlin/Int // platform.ArkGraphics2D.NativeDisplaySoloist/OH_DisplaySoloist_Stop|OH_DisplaySoloist_Stop(kotlinx.cinterop.CValuesRef<cnames.structs.OH_DisplaySoloist>?){}[100]

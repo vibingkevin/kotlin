@@ -1,5 +1,5 @@
 KtCallableReferenceExpression(76,84): 'Foo::foo'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val foo: kotlin.String
     ]

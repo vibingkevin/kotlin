@@ -147,6 +147,31 @@ internal annotation class InternalForKotlinNative
 public annotation class GCUnsafeCall(val callee: String)
 
 /**
+ * A runtime call with a compiler-provided intrinsic when precise stack maps are enabled.
+ * Without precise stack maps, the call uses [callee] in the C++ runtime.
+ */
+@Target(AnnotationTarget.FUNCTION)
+@Retention(value = AnnotationRetention.BINARY)
+@InternalForKotlinNative
+public annotation class GCSafeCall(val callee: String)
+
+@Target(AnnotationTarget.FUNCTION)
+@Retention(value = AnnotationRetention.BINARY)
+@InternalForKotlinNative
+public annotation class ExportForIntrinsic
+
+/**
+ * Marks a declaration that is internal for Kotlin/Native tests and shouldn't be used externally.
+ */
+@RequiresOptIn(level = RequiresOptIn.Level.ERROR)
+@Retention(value = AnnotationRetention.BINARY)
+internal annotation class InternalForKotlinNativeTests
+
+@InternalForKotlinNativeTests
+@Target(AnnotationTarget.FILE)
+public annotation class ReflectionPackageName(val name: String)
+
+/**
  * Indicates that the marked function is an exported bridge between Kotlin and the platform.
  * This annotation prevents the function from being removed by DCE
  * and specifies a stable [bridgeName] for the function symbol.

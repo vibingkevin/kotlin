@@ -27,7 +27,7 @@ import org.jetbrains.kotlin.resolve.CleanableBindingContext
 internal class LinkKlibsContextImpl(
         config: NativeSecondStageCompilationConfig,
         private val moduleDescriptor: ModuleDescriptor,
-        private val bindingContext: BindingContext,
+        override val bindingContext: BindingContext,
 ) : BasicNativeBackendPhaseContext(config), LinkKlibsContext {
     // TODO: Invalidate properly in dispose method.
     override val symbolTable = SymbolTable(KonanIdSignaturer(KonanManglerDesc), IrFactoryImpl)

@@ -57,7 +57,7 @@ KtFile: MissingCommaInConstructorValueParameterList.kt
     CLASS_BODY
       PsiElement(LBRACE)('{')
       PsiWhiteSpace('\n    ')
-      FUNCTION
+      FUN
         MODIFIER_LIST
           PsiElement(override)('override')
         PsiWhiteSpace(' ')

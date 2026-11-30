@@ -1,0 +1,178 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.I18n>
+final class platform.LocalizationKit.I18n/AnnualTimeZoneRule : kotlinx.cinterop/CStructVar { // platform.LocalizationKit.I18n/AnnualTimeZoneRule|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.LocalizationKit.I18n/AnnualTimeZoneRule.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val dateTimeRule // platform.LocalizationKit.I18n/AnnualTimeZoneRule.dateTimeRule|{}dateTimeRule[100]
+        final fun <get-dateTimeRule>(): platform.LocalizationKit.I18n/DateTimeRule // platform.LocalizationKit.I18n/AnnualTimeZoneRule.dateTimeRule.<get-dateTimeRule>|<get-dateTimeRule>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final var dstSavings // platform.LocalizationKit.I18n/AnnualTimeZoneRule.dstSavings|{}dstSavings[100]
+        final fun <get-dstSavings>(): kotlin/Int // platform.LocalizationKit.I18n/AnnualTimeZoneRule.dstSavings.<get-dstSavings>|<get-dstSavings>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-dstSavings>(kotlin/Int) // platform.LocalizationKit.I18n/AnnualTimeZoneRule.dstSavings.<set-dstSavings>|<set-dstSavings>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var endYear // platform.LocalizationKit.I18n/AnnualTimeZoneRule.endYear|{}endYear[100]
+        final fun <get-endYear>(): kotlin/Int // platform.LocalizationKit.I18n/AnnualTimeZoneRule.endYear.<get-endYear>|<get-endYear>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-endYear>(kotlin/Int) // platform.LocalizationKit.I18n/AnnualTimeZoneRule.endYear.<set-endYear>|<set-endYear>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var name // platform.LocalizationKit.I18n/AnnualTimeZoneRule.name|{}name[100]
+        final fun <get-name>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.LocalizationKit.I18n/AnnualTimeZoneRule.name.<get-name>|<get-name>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-name>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.LocalizationKit.I18n/AnnualTimeZoneRule.name.<set-name>|<set-name>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var rawOffset // platform.LocalizationKit.I18n/AnnualTimeZoneRule.rawOffset|{}rawOffset[100]
+        final fun <get-rawOffset>(): kotlin/Int // platform.LocalizationKit.I18n/AnnualTimeZoneRule.rawOffset.<get-rawOffset>|<get-rawOffset>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-rawOffset>(kotlin/Int) // platform.LocalizationKit.I18n/AnnualTimeZoneRule.rawOffset.<set-rawOffset>|<set-rawOffset>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var startYear // platform.LocalizationKit.I18n/AnnualTimeZoneRule.startYear|{}startYear[100]
+        final fun <get-startYear>(): kotlin/Int // platform.LocalizationKit.I18n/AnnualTimeZoneRule.startYear.<get-startYear>|<get-startYear>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-startYear>(kotlin/Int) // platform.LocalizationKit.I18n/AnnualTimeZoneRule.startYear.<set-startYear>|<set-startYear>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.LocalizationKit.I18n/AnnualTimeZoneRule.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=56) */
+}
+
+final class platform.LocalizationKit.I18n/DateTimeRule : kotlinx.cinterop/CStructVar { // platform.LocalizationKit.I18n/DateTimeRule|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.LocalizationKit.I18n/DateTimeRule.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var dateRuleType // platform.LocalizationKit.I18n/DateTimeRule.dateRuleType|{}dateRuleType[100]
+        final fun <get-dateRuleType>(): kotlin/UInt // platform.LocalizationKit.I18n/DateTimeRule.dateRuleType.<get-dateRuleType>|<get-dateRuleType>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-dateRuleType>(kotlin/UInt) // platform.LocalizationKit.I18n/DateTimeRule.dateRuleType.<set-dateRuleType>|<set-dateRuleType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var dayOfMonth // platform.LocalizationKit.I18n/DateTimeRule.dayOfMonth|{}dayOfMonth[100]
+        final fun <get-dayOfMonth>(): kotlin/Int // platform.LocalizationKit.I18n/DateTimeRule.dayOfMonth.<get-dayOfMonth>|<get-dayOfMonth>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-dayOfMonth>(kotlin/Int) // platform.LocalizationKit.I18n/DateTimeRule.dayOfMonth.<set-dayOfMonth>|<set-dayOfMonth>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var dayOfWeek // platform.LocalizationKit.I18n/DateTimeRule.dayOfWeek|{}dayOfWeek[100]
+        final fun <get-dayOfWeek>(): kotlin/Int // platform.LocalizationKit.I18n/DateTimeRule.dayOfWeek.<get-dayOfWeek>|<get-dayOfWeek>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-dayOfWeek>(kotlin/Int) // platform.LocalizationKit.I18n/DateTimeRule.dayOfWeek.<set-dayOfWeek>|<set-dayOfWeek>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var millisInDay // platform.LocalizationKit.I18n/DateTimeRule.millisInDay|{}millisInDay[100]
+        final fun <get-millisInDay>(): kotlin/Int // platform.LocalizationKit.I18n/DateTimeRule.millisInDay.<get-millisInDay>|<get-millisInDay>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-millisInDay>(kotlin/Int) // platform.LocalizationKit.I18n/DateTimeRule.millisInDay.<set-millisInDay>|<set-millisInDay>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var month // platform.LocalizationKit.I18n/DateTimeRule.month|{}month[100]
+        final fun <get-month>(): kotlin/Int // platform.LocalizationKit.I18n/DateTimeRule.month.<get-month>|<get-month>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-month>(kotlin/Int) // platform.LocalizationKit.I18n/DateTimeRule.month.<set-month>|<set-month>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var timeRuleType // platform.LocalizationKit.I18n/DateTimeRule.timeRuleType|{}timeRuleType[100]
+        final fun <get-timeRuleType>(): kotlin/UInt // platform.LocalizationKit.I18n/DateTimeRule.timeRuleType.<get-timeRuleType>|<get-timeRuleType>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-timeRuleType>(kotlin/UInt) // platform.LocalizationKit.I18n/DateTimeRule.timeRuleType.<set-timeRuleType>|<set-timeRuleType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var weekInMonth // platform.LocalizationKit.I18n/DateTimeRule.weekInMonth|{}weekInMonth[100]
+        final fun <get-weekInMonth>(): kotlin/Int // platform.LocalizationKit.I18n/DateTimeRule.weekInMonth.<get-weekInMonth>|<get-weekInMonth>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-weekInMonth>(kotlin/Int) // platform.LocalizationKit.I18n/DateTimeRule.weekInMonth.<set-weekInMonth>|<set-weekInMonth>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.LocalizationKit.I18n/DateTimeRule.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=28) */
+}
+
+final class platform.LocalizationKit.I18n/InitialTimeZoneRule : kotlinx.cinterop/CStructVar { // platform.LocalizationKit.I18n/InitialTimeZoneRule|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.LocalizationKit.I18n/InitialTimeZoneRule.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var dstSavings // platform.LocalizationKit.I18n/InitialTimeZoneRule.dstSavings|{}dstSavings[100]
+        final fun <get-dstSavings>(): kotlin/Int // platform.LocalizationKit.I18n/InitialTimeZoneRule.dstSavings.<get-dstSavings>|<get-dstSavings>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-dstSavings>(kotlin/Int) // platform.LocalizationKit.I18n/InitialTimeZoneRule.dstSavings.<set-dstSavings>|<set-dstSavings>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var rawOffset // platform.LocalizationKit.I18n/InitialTimeZoneRule.rawOffset|{}rawOffset[100]
+        final fun <get-rawOffset>(): kotlin/Int // platform.LocalizationKit.I18n/InitialTimeZoneRule.rawOffset.<get-rawOffset>|<get-rawOffset>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-rawOffset>(kotlin/Int) // platform.LocalizationKit.I18n/InitialTimeZoneRule.rawOffset.<set-rawOffset>|<set-rawOffset>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.LocalizationKit.I18n/InitialTimeZoneRule.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.LocalizationKit.I18n/TimeArrayTimeZoneRule : kotlinx.cinterop/CStructVar { // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var dstSavings // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.dstSavings|{}dstSavings[100]
+        final fun <get-dstSavings>(): kotlin/Int // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.dstSavings.<get-dstSavings>|<get-dstSavings>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-dstSavings>(kotlin/Int) // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.dstSavings.<set-dstSavings>|<set-dstSavings>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var name // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.name|{}name[100]
+        final fun <get-name>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.name.<get-name>|<get-name>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-name>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.name.<set-name>|<set-name>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var numStartTimes // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.numStartTimes|{}numStartTimes[100]
+        final fun <get-numStartTimes>(): kotlin/Int // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.numStartTimes.<get-numStartTimes>|<get-numStartTimes>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-numStartTimes>(kotlin/Int) // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.numStartTimes.<set-numStartTimes>|<set-numStartTimes>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var rawOffset // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.rawOffset|{}rawOffset[100]
+        final fun <get-rawOffset>(): kotlin/Int // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.rawOffset.<get-rawOffset>|<get-rawOffset>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-rawOffset>(kotlin/Int) // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.rawOffset.<set-rawOffset>|<set-rawOffset>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var startTimes // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.startTimes|{}startTimes[100]
+        final fun <get-startTimes>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/DoubleVarOf<kotlin/Double>>? // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.startTimes.<get-startTimes>|<get-startTimes>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-startTimes>(kotlinx.cinterop/CPointer<kotlinx.cinterop/DoubleVarOf<kotlin/Double>>?) // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.startTimes.<set-startTimes>|<set-startTimes>(kotlinx.cinterop.CPointer<kotlinx.cinterop.DoubleVarOf<kotlin.Double>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var timeRuleType // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.timeRuleType|{}timeRuleType[100]
+        final fun <get-timeRuleType>(): kotlin/UInt // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.timeRuleType.<get-timeRuleType>|<get-timeRuleType>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-timeRuleType>(kotlin/UInt) // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.timeRuleType.<set-timeRuleType>|<set-timeRuleType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.LocalizationKit.I18n/TimeArrayTimeZoneRule.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.LocalizationKit.I18n/TimeZoneRuleQuery : kotlinx.cinterop/CStructVar { // platform.LocalizationKit.I18n/TimeZoneRuleQuery|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.LocalizationKit.I18n/TimeZoneRuleQuery.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var base // platform.LocalizationKit.I18n/TimeZoneRuleQuery.base|{}base[100]
+        final fun <get-base>(): kotlin/Double // platform.LocalizationKit.I18n/TimeZoneRuleQuery.base.<get-base>|<get-base>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-base>(kotlin/Double) // platform.LocalizationKit.I18n/TimeZoneRuleQuery.base.<set-base>|<set-base>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var inclusive // platform.LocalizationKit.I18n/TimeZoneRuleQuery.inclusive|{}inclusive[100]
+        final fun <get-inclusive>(): kotlin/Boolean // platform.LocalizationKit.I18n/TimeZoneRuleQuery.inclusive.<get-inclusive>|<get-inclusive>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-inclusive>(kotlin/Boolean) // platform.LocalizationKit.I18n/TimeZoneRuleQuery.inclusive.<set-inclusive>|<set-inclusive>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var prevDSTSavings // platform.LocalizationKit.I18n/TimeZoneRuleQuery.prevDSTSavings|{}prevDSTSavings[100]
+        final fun <get-prevDSTSavings>(): kotlin/Int // platform.LocalizationKit.I18n/TimeZoneRuleQuery.prevDSTSavings.<get-prevDSTSavings>|<get-prevDSTSavings>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-prevDSTSavings>(kotlin/Int) // platform.LocalizationKit.I18n/TimeZoneRuleQuery.prevDSTSavings.<set-prevDSTSavings>|<set-prevDSTSavings>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var prevRawOffset // platform.LocalizationKit.I18n/TimeZoneRuleQuery.prevRawOffset|{}prevRawOffset[100]
+        final fun <get-prevRawOffset>(): kotlin/Int // platform.LocalizationKit.I18n/TimeZoneRuleQuery.prevRawOffset.<get-prevRawOffset>|<get-prevRawOffset>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-prevRawOffset>(kotlin/Int) // platform.LocalizationKit.I18n/TimeZoneRuleQuery.prevRawOffset.<set-prevRawOffset>|<set-prevRawOffset>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var result // platform.LocalizationKit.I18n/TimeZoneRuleQuery.result|{}result[100]
+        final fun <get-result>(): kotlin/Double // platform.LocalizationKit.I18n/TimeZoneRuleQuery.result.<get-result>|<get-result>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-result>(kotlin/Double) // platform.LocalizationKit.I18n/TimeZoneRuleQuery.result.<set-result>|<set-result>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.LocalizationKit.I18n/TimeZoneRuleQuery.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.LocalizationKit.I18n/TimeZoneRules : kotlinx.cinterop/CStructVar { // platform.LocalizationKit.I18n/TimeZoneRules|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.LocalizationKit.I18n/TimeZoneRules.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val initial // platform.LocalizationKit.I18n/TimeZoneRules.initial|{}initial[100]
+        final fun <get-initial>(): platform.LocalizationKit.I18n/InitialTimeZoneRule // platform.LocalizationKit.I18n/TimeZoneRules.initial.<get-initial>|<get-initial>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var annualRules // platform.LocalizationKit.I18n/TimeZoneRules.annualRules|{}annualRules[100]
+        final fun <get-annualRules>(): kotlinx.cinterop/CPointer<platform.LocalizationKit.I18n/AnnualTimeZoneRule>? // platform.LocalizationKit.I18n/TimeZoneRules.annualRules.<get-annualRules>|<get-annualRules>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-annualRules>(kotlinx.cinterop/CPointer<platform.LocalizationKit.I18n/AnnualTimeZoneRule>?) // platform.LocalizationKit.I18n/TimeZoneRules.annualRules.<set-annualRules>|<set-annualRules>(kotlinx.cinterop.CPointer<platform.LocalizationKit.I18n.AnnualTimeZoneRule>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var numAnnualRules // platform.LocalizationKit.I18n/TimeZoneRules.numAnnualRules|{}numAnnualRules[100]
+        final fun <get-numAnnualRules>(): kotlin/ULong // platform.LocalizationKit.I18n/TimeZoneRules.numAnnualRules.<get-numAnnualRules>|<get-numAnnualRules>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-numAnnualRules>(kotlin/ULong) // platform.LocalizationKit.I18n/TimeZoneRules.numAnnualRules.<set-numAnnualRules>|<set-numAnnualRules>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var numTimeArrayRules // platform.LocalizationKit.I18n/TimeZoneRules.numTimeArrayRules|{}numTimeArrayRules[100]
+        final fun <get-numTimeArrayRules>(): kotlin/ULong // platform.LocalizationKit.I18n/TimeZoneRules.numTimeArrayRules.<get-numTimeArrayRules>|<get-numTimeArrayRules>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-numTimeArrayRules>(kotlin/ULong) // platform.LocalizationKit.I18n/TimeZoneRules.numTimeArrayRules.<set-numTimeArrayRules>|<set-numTimeArrayRules>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var timeArrayRules // platform.LocalizationKit.I18n/TimeZoneRules.timeArrayRules|{}timeArrayRules[100]
+        final fun <get-timeArrayRules>(): kotlinx.cinterop/CPointer<platform.LocalizationKit.I18n/TimeArrayTimeZoneRule>? // platform.LocalizationKit.I18n/TimeZoneRules.timeArrayRules.<get-timeArrayRules>|<get-timeArrayRules>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-timeArrayRules>(kotlinx.cinterop/CPointer<platform.LocalizationKit.I18n/TimeArrayTimeZoneRule>?) // platform.LocalizationKit.I18n/TimeZoneRules.timeArrayRules.<set-timeArrayRules>|<set-timeArrayRules>(kotlinx.cinterop.CPointer<platform.LocalizationKit.I18n.TimeArrayTimeZoneRule>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.LocalizationKit.I18n/TimeZoneRules.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final const val platform.LocalizationKit.I18n/DOM // platform.LocalizationKit.I18n/DOM|{}DOM[100]
+    final fun platform.LocalizationKit.I18n/<get-DOM>(): kotlin/UInt // platform.LocalizationKit.I18n/DOM.<get-DOM>|<get-DOM>(){}[100]
+final const val platform.LocalizationKit.I18n/DOW // platform.LocalizationKit.I18n/DOW|{}DOW[100]
+    final fun platform.LocalizationKit.I18n/<get-DOW>(): kotlin/UInt // platform.LocalizationKit.I18n/DOW.<get-DOW>|<get-DOW>(){}[100]
+final const val platform.LocalizationKit.I18n/DOW_GEQ_DOM // platform.LocalizationKit.I18n/DOW_GEQ_DOM|{}DOW_GEQ_DOM[100]
+    final fun platform.LocalizationKit.I18n/<get-DOW_GEQ_DOM>(): kotlin/UInt // platform.LocalizationKit.I18n/DOW_GEQ_DOM.<get-DOW_GEQ_DOM>|<get-DOW_GEQ_DOM>(){}[100]
+final const val platform.LocalizationKit.I18n/DOW_LEQ_DOM // platform.LocalizationKit.I18n/DOW_LEQ_DOM|{}DOW_LEQ_DOM[100]
+    final fun platform.LocalizationKit.I18n/<get-DOW_LEQ_DOM>(): kotlin/UInt // platform.LocalizationKit.I18n/DOW_LEQ_DOM.<get-DOW_LEQ_DOM>|<get-DOW_LEQ_DOM>(){}[100]
+final const val platform.LocalizationKit.I18n/ERROR_INVALID_PARAMETER // platform.LocalizationKit.I18n/ERROR_INVALID_PARAMETER|{}ERROR_INVALID_PARAMETER[100]
+    final fun platform.LocalizationKit.I18n/<get-ERROR_INVALID_PARAMETER>(): kotlin/UInt // platform.LocalizationKit.I18n/ERROR_INVALID_PARAMETER.<get-ERROR_INVALID_PARAMETER>|<get-ERROR_INVALID_PARAMETER>(){}[100]
+final const val platform.LocalizationKit.I18n/MAX_YEAR_IN_ANNUAL_TIMEZONE_RULE // platform.LocalizationKit.I18n/MAX_YEAR_IN_ANNUAL_TIMEZONE_RULE|{}MAX_YEAR_IN_ANNUAL_TIMEZONE_RULE[100]
+    final fun platform.LocalizationKit.I18n/<get-MAX_YEAR_IN_ANNUAL_TIMEZONE_RULE>(): kotlin/Int // platform.LocalizationKit.I18n/MAX_YEAR_IN_ANNUAL_TIMEZONE_RULE.<get-MAX_YEAR_IN_ANNUAL_TIMEZONE_RULE>|<get-MAX_YEAR_IN_ANNUAL_TIMEZONE_RULE>(){}[100]
+final const val platform.LocalizationKit.I18n/STANDARD_TIME // platform.LocalizationKit.I18n/STANDARD_TIME|{}STANDARD_TIME[100]
+    final fun platform.LocalizationKit.I18n/<get-STANDARD_TIME>(): kotlin/UInt // platform.LocalizationKit.I18n/STANDARD_TIME.<get-STANDARD_TIME>|<get-STANDARD_TIME>(){}[100]
+final const val platform.LocalizationKit.I18n/SUCCESS // platform.LocalizationKit.I18n/SUCCESS|{}SUCCESS[100]
+    final fun platform.LocalizationKit.I18n/<get-SUCCESS>(): kotlin/UInt // platform.LocalizationKit.I18n/SUCCESS.<get-SUCCESS>|<get-SUCCESS>(){}[100]
+final const val platform.LocalizationKit.I18n/UNEXPECTED_ERROR // platform.LocalizationKit.I18n/UNEXPECTED_ERROR|{}UNEXPECTED_ERROR[100]
+    final fun platform.LocalizationKit.I18n/<get-UNEXPECTED_ERROR>(): kotlin/UInt // platform.LocalizationKit.I18n/UNEXPECTED_ERROR.<get-UNEXPECTED_ERROR>|<get-UNEXPECTED_ERROR>(){}[100]
+final const val platform.LocalizationKit.I18n/UTC_TIME // platform.LocalizationKit.I18n/UTC_TIME|{}UTC_TIME[100]
+    final fun platform.LocalizationKit.I18n/<get-UTC_TIME>(): kotlin/UInt // platform.LocalizationKit.I18n/UTC_TIME.<get-UTC_TIME>|<get-UTC_TIME>(){}[100]
+final const val platform.LocalizationKit.I18n/WALL_TIME // platform.LocalizationKit.I18n/WALL_TIME|{}WALL_TIME[100]
+    final fun platform.LocalizationKit.I18n/<get-WALL_TIME>(): kotlin/UInt // platform.LocalizationKit.I18n/WALL_TIME.<get-WALL_TIME>|<get-WALL_TIME>(){}[100]
+
+final fun platform.LocalizationKit.I18n/OH_i18n_GetFinalStartFromAnnualTimeZoneRule(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/AnnualTimeZoneRule>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetFinalStartFromAnnualTimeZoneRule|OH_i18n_GetFinalStartFromAnnualTimeZoneRule(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.AnnualTimeZoneRule>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetFinalStartFromTimeArrayTimeZoneRule(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeArrayTimeZoneRule>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetFinalStartFromTimeArrayTimeZoneRule|OH_i18n_GetFinalStartFromTimeArrayTimeZoneRule(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeArrayTimeZoneRule>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetFirstStartFromAnnualTimeZoneRule(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/AnnualTimeZoneRule>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetFirstStartFromAnnualTimeZoneRule|OH_i18n_GetFirstStartFromAnnualTimeZoneRule(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.AnnualTimeZoneRule>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetFirstStartFromTimeArrayTimeZoneRule(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeArrayTimeZoneRule>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetFirstStartFromTimeArrayTimeZoneRule|OH_i18n_GetFirstStartFromTimeArrayTimeZoneRule(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeArrayTimeZoneRule>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetNextStartFromAnnualTimeZoneRule(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/AnnualTimeZoneRule>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetNextStartFromAnnualTimeZoneRule|OH_i18n_GetNextStartFromAnnualTimeZoneRule(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.AnnualTimeZoneRule>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetNextStartFromTimeArrayTimeZoneRule(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeArrayTimeZoneRule>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetNextStartFromTimeArrayTimeZoneRule|OH_i18n_GetNextStartFromTimeArrayTimeZoneRule(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeArrayTimeZoneRule>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetPrevStartFromAnnualTimeZoneRule(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/AnnualTimeZoneRule>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetPrevStartFromAnnualTimeZoneRule|OH_i18n_GetPrevStartFromAnnualTimeZoneRule(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.AnnualTimeZoneRule>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetPrevStartFromTimeArrayTimeZoneRule(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeArrayTimeZoneRule>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetPrevStartFromTimeArrayTimeZoneRule|OH_i18n_GetPrevStartFromTimeArrayTimeZoneRule(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeArrayTimeZoneRule>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetStartInYear(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/AnnualTimeZoneRule>?, kotlin/Int, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRuleQuery>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetStartInYear|OH_i18n_GetStartInYear(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.AnnualTimeZoneRule>?;kotlin.Int;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRuleQuery>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetStartTimeAt(kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeArrayTimeZoneRule>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/DoubleVarOf<kotlin/Double>>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetStartTimeAt|OH_i18n_GetStartTimeAt(kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeArrayTimeZoneRule>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.DoubleVarOf<kotlin.Double>>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetTimeZoneRules(kotlin/String?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRules>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetTimeZoneRules|OH_i18n_GetTimeZoneRules(kotlin.String?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRules>?){}[100]
+final fun platform.LocalizationKit.I18n/OH_i18n_GetTimeZoneRules(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.LocalizationKit.I18n/TimeZoneRules>?): kotlin/UInt // platform.LocalizationKit.I18n/OH_i18n_GetTimeZoneRules|OH_i18n_GetTimeZoneRules(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.LocalizationKit.I18n.TimeZoneRules>?){}[100]

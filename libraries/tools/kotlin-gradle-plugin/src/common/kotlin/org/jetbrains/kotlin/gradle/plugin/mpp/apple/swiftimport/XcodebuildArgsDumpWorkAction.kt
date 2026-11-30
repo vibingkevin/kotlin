@@ -26,32 +26,15 @@ internal interface XcodebuildAwaitArgsDumpWorkParameters : WorkParameters {
     val fingerprintCoordinationService: Property<SwiftImportFingerprintedCoordinationService>
     val key: Property<XcodeDumpBucketMapKey>
     val testExecutionService: Property<SwiftImportTestExecutionService>
-    val ideaSyncEnabled: Property<Boolean>
-    val errorFile: RegularFileProperty
 }
 
 // We await xcodebuilds in a work action on purpose, so that we don't block other tasks within the project from running in parallel.
 internal abstract class XcodebuildArgsDumpAwaitWorkAction : WorkAction<XcodebuildAwaitArgsDumpWorkParameters> {
-    private val logger = Logging.getLogger(XcodebuildArgsDumpAwaitWorkAction::class.java)
-
     override fun execute() {
-        logger.info("Awaiting xcodebuild dump: ${parameters.key.get()}")
-        val errorFile = parameters.errorFile.get().asFile
-        errorFile.delete()
-        try {
-            if (parameters.testExecutionService.isPresent) {
-                parameters.testExecutionService.get().beforeXcodebuildAwaitWorkerStarted()
-            }
-            parameters.fingerprintCoordinationService.get().awaitXcodeDump(parameters.key.get())
-        } catch (failure: Throwable) {
-            if (parameters.ideaSyncEnabled.get()) {
-                val errorText = "Warning: Failed to dump xcodebuild arguments: ${failure.message ?: ""}"
-                logger.warn(errorText, failure)
-                errorFile.writeText(errorText)
-            } else {
-                throw failure
-            }
+        if (parameters.testExecutionService.isPresent) {
+            parameters.testExecutionService.get().beforeXcodebuildAwaitWorkerStarted()
         }
+        parameters.fingerprintCoordinationService.get().awaitXcodeDump(parameters.key.get())
     }
 }
 
@@ -93,7 +76,6 @@ internal abstract class XcodebuildArgsDumpWorkAction @Inject constructor(
     private val logger = Logging.getLogger(XcodebuildArgsDumpWorkAction::class.java)
 
     override fun execute() {
-        logger.info("Starting xcodebuild dump ${parameters.xcodebuildExecutionFingerprint.orNull?.let { "(bucket ${it})" }}}")
         val errorFile = parameters.errorFile.get().asFile
         if (parameters.coordinationEnabled.get()) {
             if (parameters.testExecutionService.isPresent) {
@@ -119,14 +101,13 @@ internal abstract class XcodebuildArgsDumpWorkAction @Inject constructor(
                     failure = failure,
                 )
             }
-
             if (parameters.ideaSyncEnabled.get()) {
                 val errorText = "Warning: Failed to dump xcodebuild arguments: ${failure.message ?: ""}"
                 logger.warn(errorText, failure)
                 errorFile.writeText(errorText)
-            } else {
-                throw failure
+                return
             }
+            throw failure
         }
     }
 
@@ -204,10 +185,13 @@ internal abstract class XcodebuildArgsDumpWorkAction @Inject constructor(
                 "CODE_SIGN_IDENTITY=",
                 "COMPILER_INDEX_STORE_ENABLE=NO",
                 "SWIFT_INDEX_STORE_ENABLE=NO",
-                // Remove the flag below once SPM issue #10429 is fixed:
-                // https://github.com/swiftlang/swift-package-manager/issues/10429
-                "SWIFT_ENABLE_EXPLICIT_MODULES=NO",
             )
+
+            // KT-89285: xcodebuild echoes every clang/ld invocation, several megabytes per run.
+            // Without --info, ask for warnings and errors only, so failures stay visible.
+            if (!logger.isInfoEnabled) {
+                args.add("-quiet")
+            }
 
             args.addAll(parameters.additionalXcodeArgs.get())
 

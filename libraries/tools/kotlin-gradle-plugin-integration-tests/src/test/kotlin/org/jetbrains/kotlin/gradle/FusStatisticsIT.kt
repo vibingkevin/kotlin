@@ -5,16 +5,13 @@
 
 package org.jetbrains.kotlin.gradle
 
-import org.gradle.api.file.Directory
 import org.gradle.api.logging.LogLevel
-import org.gradle.api.provider.Provider
-import org.gradle.api.tasks.Internal
 import org.gradle.kotlin.dsl.kotlin
 import org.gradle.kotlin.dsl.version
+import org.gradle.testkit.runner.BuildResult
 import org.gradle.util.GradleVersion
 import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
 import org.jetbrains.kotlin.gradle.report.BuildReportType
-import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTestsLocation
 import org.jetbrains.kotlin.gradle.testbase.*
 import org.jetbrains.kotlin.gradle.testbase.BuildOptions.IsolatedProjectsMode
 import org.jetbrains.kotlin.gradle.uklibs.applyMultiplatform
@@ -25,11 +22,9 @@ import org.jetbrains.kotlin.gradle.util.replaceText
 import org.jetbrains.kotlin.gradle.util.swiftExportEmbedAndSignEnvVariables
 import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.kotlin.statistics.metrics.StringAnonymizationPolicy
-import org.jetbrains.kotlin.statistics.metrics.StringListMetrics
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.condition.OS
 import org.junit.jupiter.api.io.TempDir
-import java.net.URI
 import java.nio.file.Path
 import kotlin.io.path.*
 import kotlin.test.assertEquals
@@ -51,29 +46,31 @@ class FusStatisticsIT : KGPBaseTest() {
         "KOTLIN_COMPILER_EXECUTION_POLICY",
     )
 
+    private val GradleProject.fusStatisticsDirectory: Path
+        get() = projectPath.resolve("kotlin-profile")
+
     @JvmGradlePluginTests
     @DisplayName("for dokka")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testDokka(gradleVersion: GradleVersion) {
         project(
             "simpleProject",
             gradleVersion,
             // TODO: KT-70336 dokka doesn't support Configuration Cache
-            buildOptions = defaultBuildOptions.copy(
-                configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED,
-                isolatedProjects = IsolatedProjectsMode.DISABLED,
-            )
+            buildOptions = defaultBuildOptions.copy(configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED)
         ) {
-            applyDokka(TestVersions.ThirdPartyDependencies.DOKKA)
-            validateFusFiles(
-                "compileKotlin", "dokkaHtml",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "ENABLED_DOKKA",
-                    "ENABLED_DOKKA_HTML"
-                )
+            assertNoErrorFilesCreated {
+                applyDokka(TestVersions.ThirdPartyDependencies.DOKKA)
+                build("compileKotlin", "dokkaHtml", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "ENABLED_DOKKA",
+                        "ENABLED_DOKKA_HTML"
+                    )
+                }
             }
         }
     }
@@ -81,6 +78,9 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("for dokka v2 html doc")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testDokkaV2HtmlDoc(gradleVersion: GradleVersion) {
         val expectedDokkaFusMetrics = arrayOf(
             "ENABLED_DOKKA",
@@ -94,6 +94,9 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("for dokka v2 javadoc")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testDokkaV2Javadoc(gradleVersion: GradleVersion) {
         val expectedDokkaFusMetrics = arrayOf(
             "ENABLED_DOKKA_JAVADOC",
@@ -105,57 +108,57 @@ class FusStatisticsIT : KGPBaseTest() {
 
     private fun testDokkaPlugin(gradleVersion: GradleVersion, pluginName: String, expectedDokkaFusMetrics: Array<String>) {
         project("simpleProject", gradleVersion) {
-            settingsGradle.replaceText(
-                "repositories {",
-                """
+            assertNoErrorFilesCreated {
+                settingsGradle.replaceText(
+                    "repositories {",
+                    """
                     repositories {
                          maven { url = "https://redirector.kotlinlang.org/maven/dokka-dev" }
                 """.trimIndent()
-            )
+                )
 
-            //for templating-plugin and dokka-base plugins
-            buildGradle.replaceText(
-                "repositories {",
-                """
+                //for templating-plugin and dokka-base plugins
+                buildGradle.replaceText(
+                    "repositories {",
+                    """
                     repositories {
                          maven { url = "https://redirector.kotlinlang.org/maven/dokka-dev" }
                 """.trimIndent()
-            )
+                )
 
-            //apply Dokka plugins
-            buildGradle.replaceText(
-                "plugins {",
-                """
+                //apply Dokka plugins
+                buildGradle.replaceText(
+                    "plugins {",
+                    """
                 plugins {
                     id("$pluginName") version "${TestVersions.ThirdPartyDependencies.DOKKA_V2}"
                 """.trimIndent()
-            )
+                )
 
-            val fusReportRootDirectory = defaultFusReportRootDirectory()
+                build(
+                    "compileKotlin",
+                    "dokkaGenerate",
+                    "-Porg.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled",
+                    "-Pkotlin.session.logger.root.path=$projectPath",
+                ) {
+                    assertConfigurationCacheStored()
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(*expectedDokkaFusMetrics)
+                }
 
-            validateFusFiles(
-                "compileKotlin",
-                "dokkaGenerate",
-                "-Porg.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled",
-                buildAction = BuildActions.build,
-                fusReportRootDirectory = fusReportRootDirectory,
-                buildAssertions = { assertConfigurationCacheStored() }
-            ) { fusFiles ->
-                assertFilesCombinedContains(fusFiles, *expectedDokkaFusMetrics)
-            }
+                projectPath.resolve("kotlin-profile").deleteRecursively()
+                build("clean")
 
-            fusReportRootDirectory.deleteRecursively()
-            build("clean")
-
-            validateFusFiles(
-                "compileKotlin",
-                "dokkaGenerate",
-                "-Porg.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled",
-                buildAction = BuildActions.build,
-                fusReportRootDirectory = fusReportRootDirectory,
-                buildAssertions = { assertConfigurationCacheReused() }
-            ) { fusFiles ->
-                assertFilesCombinedContains(fusFiles, *expectedDokkaFusMetrics)
+                build(
+                    "compileKotlin",
+                    "dokkaGenerate",
+                    "-Porg.jetbrains.dokka.experimental.gradle.pluginMode=V2Enabled",
+                    "-Pkotlin.session.logger.root.path=$projectPath"
+                ) {
+                    assertConfigurationCacheReused()
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(*expectedDokkaFusMetrics)
+                }
             }
         }
     }
@@ -163,13 +166,16 @@ class FusStatisticsIT : KGPBaseTest() {
     @NativeGradlePluginTests
     @DisplayName("Verify that the metric for applying the Cocoapods plugin is being collected")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_2],
+    )
     fun testMetricCollectingOfApplyingCocoapodsPlugin(gradleVersion: GradleVersion) {
         project("native-cocoapods-template", gradleVersion) {
-            validateFusFiles(
-                "assemble",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(fusFiles, "COCOAPODS_PLUGIN_ENABLED=true", "ENABLED_HMPP=true", "MPP_PLATFORMS")
+            assertNoErrorFilesCreated {
+                build("assemble", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains("COCOAPODS_PLUGIN_ENABLED=true", "ENABLED_HMPP=true", "MPP_PLATFORMS")
+                }
             }
         }
     }
@@ -177,6 +183,9 @@ class FusStatisticsIT : KGPBaseTest() {
     @NativeGradlePluginTests
     @DisplayName("Verify that the metric for native incremental compilation")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_2],
+    )
     fun testMetricCollectingForNative(gradleVersion: GradleVersion) {
         nativeProject(
             "native-incremental-simple", gradleVersion, buildOptions = defaultBuildOptions.copy(
@@ -185,12 +194,12 @@ class FusStatisticsIT : KGPBaseTest() {
                 )
             )
         ) {
-            validateFusDirectory(
-                "linkDebugExecutableHost",
-                buildAction = BuildActions.build,
-            ) { fusDirectory ->
-                fusDirectory.assertFusReportContains("KOTLIN_INCREMENTAL_NATIVE_ENABLED=true")
-                fusDirectory.assertFusReportContainsMetricWithValues("MPP_PLATFORMS", listOf("common", HostManager.host.name))
+            assertNoErrorFilesCreated {
+                build("linkDebugExecutableHost", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains("KOTLIN_INCREMENTAL_NATIVE_ENABLED=true")
+                    fusStatisticsDirectory.assertFusReportContainsMetricWithValues("MPP_PLATFORMS", listOf("common", HostManager.host.name))
+                }
             }
         }
     }
@@ -198,15 +207,18 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("Ensure that the metric are not collected if plugins were not applied to simple project")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_2],
+    )
     fun testAppliedPluginsMetricsAreNotCollectedInSimpleProject(gradleVersion: GradleVersion) {
         project("simpleProject", gradleVersion) {
-            validateFusDirectory(
-                "assemble",
-                buildAction = BuildActions.build,
-            ) { fusDirectory ->
-                fusDirectory.assertFusReportContains(*expectedMetrics)
-                // asserts that we do not put DOKKA metrics everywhere just in case
-                fusDirectory.assertFusReportDoesNotContain("ENABLED_DOKKA_HTML", "KOTLIN_JS_PLUGIN_ENABLED")
+            assertNoErrorFilesCreated {
+                build("assemble", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(*expectedMetrics)
+                    // asserts that we do not put DOKKA metrics everywhere just in case
+                    fusStatisticsDirectory.assertFusReportDoesNotContain("ENABLED_DOKKA_HTML", "KOTLIN_JS_PLUGIN_ENABLED")
+                }
             }
         }
     }
@@ -214,18 +226,18 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("for project with buildSrc")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2]
+    )
     fun testProjectWithBuildSrcForGradleVersion7(gradleVersion: GradleVersion) {
         //KT-64022 there are different build instances in buildSrc and rest project:
         project(
             "instantExecutionWithBuildSrc",
             gradleVersion,
         ) {
-            validateFusFiles(
-                "compileKotlin",
-                buildOptions = defaultBuildOptions.copy(logLevel = LogLevel.DEBUG),
-            ) { fusFiles ->
+            build("compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath", buildOptions = defaultBuildOptions.copy(logLevel = LogLevel.DEBUG)) {
                 assertFilesCombinedContains(
-                    fusFiles,
+                    projectPath.resolve("kotlin-profile").listDirectoryEntries(),
                     *expectedMetrics,
                     "BUILD_SRC_EXISTS=true"
                 )
@@ -233,31 +245,57 @@ class FusStatisticsIT : KGPBaseTest() {
         }
     }
 
+    @DisplayName("for project with included build")
+    @GradleTest
+    @JvmGradlePluginTests
+    @GradleTestVersions(
+        maxVersion = TestVersions.Gradle.G_8_0
+    )
+    fun testProjectWithIncludedBuild(gradleVersion: GradleVersion) {
+        //KT-64022
+        //there are a different build instances in buildSrc and rest project
+
+        project("instantExecutionWithIncludedBuildPlugin", gradleVersion) {
+            build("compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath") {
+                fusStatisticsDirectory.assertAllFusReportContains(*expectedMetrics)
+            }
+            fusStatisticsDirectory.listDirectoryEntries().forEach {
+                assertTrue(it.deleteIfExists())
+            }
+
+            build("compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath") {
+                fusStatisticsDirectory.assertAllFusReportContains(*expectedMetrics)
+            }
+        }
+    }
+
     @JvmGradlePluginTests
     @DisplayName("for failed build")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testFusStatisticsForFailedBuild(gradleVersion: GradleVersion) {
         project(
             "simpleProject",
             gradleVersion,
         ) {
-            projectPath.resolve("src/main/kotlin/helloWorld.kt").modify {
-                it.replace("java.util.ArrayList", "")
-            }
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.buildAndFail,
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "BUILD_FAILED=true",
-                    "OS_TYPE",
-                    "EXECUTED_FROM_IDEA=false",
-                    "BUILD_FINISH_TIME",
-                    "GRADLE_VERSION",
-                    "KOTLIN_STDLIB_VERSION",
-                    "KOTLIN_COMPILER_VERSION",
-                )
+            assertNoErrorFilesCreated {
+                projectPath.resolve("src/main/kotlin/helloWorld.kt").modify {
+                    it.replace("java.util.ArrayList", "")
+                }
+                buildAndFail("compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "BUILD_FAILED=true",
+                        "OS_TYPE",
+                        "EXECUTED_FROM_IDEA=false",
+                        "BUILD_FINISH_TIME",
+                        "GRADLE_VERSION",
+                        "KOTLIN_STDLIB_VERSION",
+                        "KOTLIN_COMPILER_VERSION",
+                    )
+                }
             }
         }
     }
@@ -265,26 +303,30 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("fus metric for multiproject")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testFusStatisticsForMultiproject(gradleVersion: GradleVersion) {
         project(
             "incrementalMultiproject", gradleVersion,
         ) {
-            //Collect metrics from BuildMetricsService also
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-                buildOptions = defaultBuildOptions
-                    .copy(buildReport = listOf(BuildReportType.FILE))
-                    // With isolated projects enabled, it creates 2 profile files,
-                    // this behavior is tested in [org.jetbrains.kotlin.gradle.FusPluginIT.withConfigurationCacheAndProjectIsolation]
-                    .disableIsolatedProjects(),
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "CONFIGURATION_IMPLEMENTATION_COUNT=2",
-                    "NUMBER_OF_SUBPROJECTS=2",
-                    "COMPILATIONS_COUNT=2"
-                )
+            assertNoErrorFilesCreated {
+                //Collect metrics from BuildMetricsService also
+                build(
+                    "compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath",
+                    buildOptions = defaultBuildOptions
+                        .copy(buildReport = listOf(BuildReportType.FILE))
+                        // With isolated projects enabled, it creates 2 profile files,
+                        // this behavior is tested in [org.jetbrains.kotlin.gradle.FusPluginIT.withConfigurationCacheAndProjectIsolation]
+                        .disableIsolatedProjects(),
+                ) {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "CONFIGURATION_IMPLEMENTATION_COUNT=2",
+                        "NUMBER_OF_SUBPROJECTS=2",
+                        "COMPILATIONS_COUNT=2"
+                    )
+                }
             }
         }
     }
@@ -292,18 +334,18 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("test configuration time ksp metrics")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testFusStatisticsForKsp(gradleVersion: GradleVersion) {
         project("empty", gradleVersion) {
             plugins {
                 kotlin("jvm")
                 id("com.google.devtools.ksp") version (TestVersions.ThirdPartyDependencies.KSP)
             }
-            validateFusFiles(
-                "help",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
+            build("help", "-Pkotlin.session.logger.root.path=$projectPath") {
+                assertOutputDoesNotContainFusErrors()
+                fusStatisticsDirectory.assertFusReportContains(
                     "KSP_GRADLE_PLUGIN_VERSION=1.9.22"
                 )
             }
@@ -313,64 +355,31 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("fus metric for jvm feature flags")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testFusStatisticsForJvmMultiprojectWithFeatureFlags(gradleVersion: GradleVersion) {
         project(
             "incrementalMultiproject", gradleVersion,
         ) {
-            //Collect metrics from BuildMetricsService also
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-                buildOptions = defaultBuildOptions
-                    .copy(
-                        buildReport = listOf(BuildReportType.FILE),
-                        useFirJvmRunner = true,
-                    ).disableIsolatedProjects(),
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "CONFIGURATION_IMPLEMENTATION_COUNT=2",
-                    "NUMBER_OF_SUBPROJECTS=2",
-                    "COMPILATIONS_COUNT=2",
-                    "KOTLIN_INCREMENTAL_FIR_RUNNER_ENABLED=true"
-                )
-            }
-        }
-    }
-
-    @MppGradlePluginTests
-    @DisplayName("fus metrics for KMP JVM incremental compilation flags")
-    @GradleTest
-    fun testKmpJvmIncrementalCompilationFlagsMetrics(gradleVersion: GradleVersion) {
-        project("jvm-with-common", gradleVersion) {
-            validateFusFiles(
-                "compileKotlinJvm",
-                buildAction = BuildActions.build,
-                buildOptions = defaultBuildOptions.copy(
-                    jvmClasspathMetadata = true,
-                    enableJvmIncrementalCompilationOfCommonSources = true,
-                ),
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "KMP_JVM_CLASSPATH_METADATA_ENABLED=true",
-                    "KMP_JVM_INCREMENTAL_COMPILATION_OF_COMMON_SOURCES_ENABLED=true",
-                )
-            }
-
-            validateFusFiles(
-                "clean", "compileKotlinJvm",
-                buildAction = BuildActions.build,
-                buildOptions = defaultBuildOptions.copy(
-                    jvmClasspathMetadata = false,
-                    enableJvmIncrementalCompilationOfCommonSources = false,
-                ),
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "KMP_JVM_CLASSPATH_METADATA_ENABLED=false",
-                    "KMP_JVM_INCREMENTAL_COMPILATION_OF_COMMON_SOURCES_ENABLED=false",
-                )
+            assertNoErrorFilesCreated {
+                //Collect metrics from BuildMetricsService also
+                build(
+                    "compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath",
+                    buildOptions = defaultBuildOptions
+                        .copy(
+                            buildReport = listOf(BuildReportType.FILE),
+                            useFirJvmRunner = true,
+                        ).disableIsolatedProjects(),
+                ) {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "CONFIGURATION_IMPLEMENTATION_COUNT=2",
+                        "NUMBER_OF_SUBPROJECTS=2",
+                        "COMPILATIONS_COUNT=2",
+                        "KOTLIN_INCREMENTAL_FIR_RUNNER_ENABLED=true"
+                    )
+                }
             }
         }
     }
@@ -378,6 +387,9 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("general fields with configuration cache")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testFusStatisticsWithConfigurationCache(gradleVersion: GradleVersion) {
         testFusStatisticsWithConfigurationCache(gradleVersion, IsolatedProjectsMode.DISABLED)
     }
@@ -385,6 +397,9 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("general fields with configuration cache and project isolation")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testFusStatisticsWithConfigurationCacheAndProjectIsolation(gradleVersion: GradleVersion) {
         testFusStatisticsWithConfigurationCache(gradleVersion, IsolatedProjectsMode.ENABLED)
     }
@@ -398,43 +413,41 @@ class FusStatisticsIT : KGPBaseTest() {
                 buildReport = listOf(BuildReportType.FILE)
             ),
         ) {
-            val fusReportRootDirectory = defaultFusReportRootDirectory()
+            assertNoErrorFilesCreated {
+                build(
+                    "compileKotlin",
+                    "-Pkotlin.session.logger.root.path=$projectPath",
+                ) {
+                    assertConfigurationCacheStored()
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        *expectedMetrics,
+                        "CONFIGURATION_IMPLEMENTATION_COUNT=1",
+                        "NUMBER_OF_SUBPROJECTS=1",
+                        "COMPILATIONS_COUNT=1",
+                        "GRADLE_CONFIGURATION_CACHE_ENABLED=true",
+                        "GRADLE_PROJECT_ISOLATION_ENABLED=${isProjectIsolationEnabled.toBooleanFlag(gradleVersion)}",
+                    )
+                }
 
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-                fusReportRootDirectory = fusReportRootDirectory,
-                buildAssertions = { assertConfigurationCacheStored() }
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    *expectedMetrics,
-                    "CONFIGURATION_IMPLEMENTATION_COUNT=1",
-                    "NUMBER_OF_SUBPROJECTS=1",
-                    "COMPILATIONS_COUNT=1",
-                    "GRADLE_CONFIGURATION_CACHE_ENABLED=true",
-                    "GRADLE_PROJECT_ISOLATION_ENABLED=${isProjectIsolationEnabled.toBooleanFlag(gradleVersion)}",
-                )
-            }
+                fusStatisticsDirectory.listDirectoryEntries()
+                    .forEach { assertTrue(it.deleteIfExists(), "Can't delete file ${it.absolutePathString()}") }
 
-            fusReportRootDirectory.resolve("kotlin-profile").listDirectoryEntries()
-                .forEach { assertTrue(it.deleteIfExists(), "Can't delete file ${it.absolutePathString()}") }
+                build("clean", buildOptions = buildOptions)
 
-            build("clean", buildOptions = buildOptions)
-
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-                fusReportRootDirectory = fusReportRootDirectory,
-                buildAssertions = { assertConfigurationCacheReused() }
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    *expectedMetrics,
-                    "CONFIGURATION_IMPLEMENTATION_COUNT=1",
-                    "NUMBER_OF_SUBPROJECTS=1",
-                    "COMPILATIONS_COUNT=1"
-                )
+                build(
+                    "compileKotlin",
+                    "-Pkotlin.session.logger.root.path=$projectPath",
+                ) {
+                    assertConfigurationCacheReused()
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        *expectedMetrics,
+                        "CONFIGURATION_IMPLEMENTATION_COUNT=1",
+                        "NUMBER_OF_SUBPROJECTS=1",
+                        "COMPILATIONS_COUNT=1"
+                    )
+                }
             }
         }
     }
@@ -442,19 +455,24 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("configuration type metrics")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_2],
+    )
     fun testConfigurationTypeFusMetrics(gradleVersion: GradleVersion) {
         project("simpleProject", gradleVersion) {
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "CONFIGURATION_COMPILE_ONLY_COUNT=1",
-                    "CONFIGURATION_API_COUNT=1",
-                    "CONFIGURATION_IMPLEMENTATION_COUNT=1",
-                    "CONFIGURATION_RUNTIME_ONLY_COUNT=1",
-                )
+            assertNoErrorFilesCreated {
+                build(
+                    "compileKotlin",
+                    "-Pkotlin.session.logger.root.path=$projectPath",
+                ) {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "CONFIGURATION_COMPILE_ONLY_COUNT=1",
+                        "CONFIGURATION_API_COUNT=1",
+                        "CONFIGURATION_IMPLEMENTATION_COUNT=1",
+                        "CONFIGURATION_RUNTIME_ONLY_COUNT=1",
+                    )
+                }
             }
         }
     }
@@ -463,11 +481,8 @@ class FusStatisticsIT : KGPBaseTest() {
     @GradleTest
     fun testFusMetricsCanBeDisabled(gradleVersion: GradleVersion) {
         project("simpleProject", gradleVersion) {
-            build(
-                "assemble",
-                "-Pkotlin.internal.collectFUSMetrics=false",
-            ) {
-                assertFileNotExists(projectPath.resolve("kotlin-profile"))
+            build("assemble", "-Pkotlin.internal.collectFUSMetrics=false") {
+                assertFileNotExists(fusStatisticsDirectory)
             }
         }
     }
@@ -475,6 +490,8 @@ class FusStatisticsIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @GradleTest
     @GradleTestVersions(
+        minVersion = TestVersions.Gradle.G_8_2,
+        additionalVersions = [TestVersions.Gradle.G_8_2],
         // Kover triggers deprecation in Gradle 9.6.0 https://github.com/Kotlin/kotlinx-kover/issues/813
         maxVersion = TestVersions.Gradle.G_9_5,
     )
@@ -492,23 +509,25 @@ class FusStatisticsIT : KGPBaseTest() {
                         id("org.jetbrains.kotlin.plugin.serialization") version "${'$'}kotlin_version"
                     """.trimIndent()
             )
-            validateFusFiles(
-                "assemble",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "KOTLINX_KOVER_GRADLE_PLUGIN_ENABLED=true",
-                    "KOTLINX_SERIALIZATION_GRADLE_PLUGIN_ENABLED=true",
-                    "KOTLINX_ATOMICFU_GRADLE_PLUGIN_ENABLED=true",
-                    "KOTLINX_BINARY_COMPATIBILITY_GRADLE_PLUGIN_ENABLED=true",
-                )
+            assertNoErrorFilesCreated {
+                build("assemble", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "KOTLINX_KOVER_GRADLE_PLUGIN_ENABLED=true",
+                        "KOTLINX_SERIALIZATION_GRADLE_PLUGIN_ENABLED=true",
+                        "KOTLINX_ATOMICFU_GRADLE_PLUGIN_ENABLED=true",
+                        "KOTLINX_BINARY_COMPATIBILITY_GRADLE_PLUGIN_ENABLED=true",
+                    )
+                }
             }
         }
     }
 
     @MppGradlePluginTests
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_2],
+    )
     fun testWasmIncrementalStatisticCollection(gradleVersion: GradleVersion) {
         project(
             "new-mpp-wasm-test",
@@ -524,69 +543,12 @@ class FusStatisticsIT : KGPBaseTest() {
                     .replace("<JsEngine>", "nodejs")
             }
 
-            validateFusFiles(
-                "compileDevelopmentExecutableKotlinWasmJs",
-                buildAction = BuildActions.build,
-                buildAssertions = { assertTasksExecuted(":compileDevelopmentExecutableKotlinWasmJs") }
-            ) { fusFiles ->
-                assertFilesCombinedContains(fusFiles, "WASM_IR_INCREMENTAL=true")
-            }
-        }
-    }
-
-    @JsGradlePluginTests
-    @DisplayName("browser test DSL configured with options changed from defaults")
-    @GradleTest
-    @OptIn(ExperimentalJsTestDsl::class)
-    fun testJsBrowserTestDslWithChangedOptions(gradleVersion: GradleVersion) {
-        project(
-            "empty",
-            gradleVersion,
-            buildOptions = defaultBuildOptions
-                // KT-75899 Support Gradle Project Isolation in KGP JS & Wasm
-                .disableIsolatedProjectsBecauseOfJsAndWasmKT75899(),
-        ) {
-            addKgpToBuildScriptCompilationClasspath()
-            buildScriptInjection {
-                project.applyMultiplatform {
-                    js().browser {
-                        test.apply {
-                            headless.set(false)
-                            @OptIn(DelicateKotlinGradlePluginApi::class)
-                            testsLocation.set(
-                                object : KotlinJsTestsLocation {
-                                    override val bundleLocation: Provider<Directory> = project.layout.buildDirectory.dir("some_dir")
-                                    override val testHtmlFileName: Provider<String> = project.provider { "test.html" }
-
-                                    @OptIn(DelicateKotlinGradlePluginApi::class)
-                                    @get:Internal
-                                    override val url: Provider<URI> =
-                                        bundleLocation.map { it.asFile.resolve(testHtmlFileName.get()).toURI() }
-                                }
-                            )
-                            chromium {
-                                it.launchArgs.set(listOf("--no-sandbox"))
-                                it.launchEnvironmentVariables.put("KOTLIN_JS_TEST_VARIABLE", "42")
-                            }
-                            firefox()
-                        }
-                    }
+            assertNoErrorFilesCreated {
+                build("compileDevelopmentExecutableKotlinWasmJs", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertTasksExecuted(":compileDevelopmentExecutableKotlinWasmJs")
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains("WASM_IR_INCREMENTAL=true")
                 }
-            }
-
-            validateFusDirectory(
-                "assemble",
-                buildAction = BuildActions.build,
-            ) { fusDirectory ->
-                fusDirectory.assertFusReportContainsMetricWithValues(
-                    StringListMetrics.JS_TEST_BROWSER_TYPE.name,
-                    listOf("chromium", "firefox")
-                )
-                // the values are reported in the alphabetical order
-                fusDirectory.assertFusReportContainsMetricWithValues(
-                    StringListMetrics.JS_TEST_BROWSER_CHANGED_OPTION.name,
-                    listOf("headless", "launchArgs", "launchEnvironmentVariables", "testsLocation")
-                )
             }
         }
     }
@@ -594,6 +556,9 @@ class FusStatisticsIT : KGPBaseTest() {
     @DisplayName("native compiler arguments")
     @GradleTest
     @NativeGradlePluginTests
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_2],
+    )
     fun testNativeCompilerArguments(gradleVersion: GradleVersion) {
         nativeProject("native-incremental-simple", gradleVersion) {
             buildGradleKts.appendText(
@@ -609,11 +574,11 @@ class FusStatisticsIT : KGPBaseTest() {
                 """.trimMargin()
             )
 
-            validateFusFiles(
-                "linkDebugExecutableHost",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(fusFiles, "ENABLED_NOOP_GC=true")
+            assertNoErrorFilesCreated {
+                build("linkDebugExecutableHost", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains("ENABLED_NOOP_GC=true")
+                }
             }
         }
     }
@@ -623,30 +588,30 @@ class FusStatisticsIT : KGPBaseTest() {
     @DisplayName("native swift export - happy path")
     @GradleTest
     @NativeGradlePluginTests
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_2],
+    )
     fun testSwiftExportIsReported(gradleVersion: GradleVersion, @TempDir testBuildDir: Path) {
         project("empty", gradleVersion) {
-            plugins {
-                kotlin("multiplatform")
-            }
-            buildScriptInjection {
-                project.applyMultiplatform {
-                    iosArm64()
+            assertNoErrorFilesCreated {
+                plugins {
+                    kotlin("multiplatform")
                 }
-            }
+                buildScriptInjection {
+                    project.applyMultiplatform {
+                        iosArm64()
+                    }
+                }
 
-            // Check that we generate ENABLED_SWIFT_EXPORT=true when building Swift export.
-            validateFusFiles(
-                ":embedSwiftExportForXcode",
-                buildAction = { buildArguments, options, assertions ->
-                    build(
-                        buildArguments = buildArguments,
-                        buildOptions = options,
-                        environmentVariables = swiftExportEmbedAndSignEnvVariables(testBuildDir),
-                        assertions = assertions
-                    )
-                },
-            ) { fusFiles ->
-                assertFilesCombinedContains(fusFiles, "ENABLED_SWIFT_EXPORT=true")
+                // Check that we generate ENABLED_SWIFT_EXPORT=true when building Swift export.
+                build(
+                    ":embedSwiftExportForXcode",
+                    "-Pkotlin.session.logger.root.path=$projectPath",
+                    environmentVariables = swiftExportEmbedAndSignEnvVariables(testBuildDir),
+                ) {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains("ENABLED_SWIFT_EXPORT=true")
+                }
             }
         }
     }
@@ -656,6 +621,9 @@ class FusStatisticsIT : KGPBaseTest() {
     @DisplayName("native swift export - unhappy path")
     @GradleTest
     @NativeGradlePluginTests
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_2],
+    )
     fun testSwiftExportIsNotReportedWithoutNeed(gradleVersion: GradleVersion) {
         project("empty", gradleVersion) {
             plugins {
@@ -672,8 +640,8 @@ class FusStatisticsIT : KGPBaseTest() {
             }
 
             // Check that we do not generate ENABLED_SWIFT_EXPORT=true when building other Native targets.
-            validateFusDirectory(":linkDebugFrameworkIosArm64") { fusDirectory ->
-                fusDirectory.assertFusReportDoesNotContain(
+            build(":linkDebugFrameworkIosArm64", "-Pkotlin.session.logger.root.path=$projectPath") {
+                fusStatisticsDirectory.assertFusReportDoesNotContain(
                     "ENABLED_SWIFT_EXPORT=true",
                 )
             }
@@ -683,6 +651,10 @@ class FusStatisticsIT : KGPBaseTest() {
     @DisplayName("add configuration metrics after build was finish")
     @GradleTest
     @MppGradlePluginTests
+    @GradleTestVersions(
+        //test uses internal internal method `org.gradle.internal.extensions.core.serviceOf`
+        minVersion = TestVersions.Gradle.G_8_11,
+    )
     fun addConfigurationMetricsAfterFlowActionWasCalled(gradleVersion: GradleVersion) {
         project(
             "multiplatformFlowAction",
@@ -701,33 +673,33 @@ class FusStatisticsIT : KGPBaseTest() {
     @DisplayName("add configuration metrics after build was finish")
     @GradleTest
     @JvmGradlePluginTests
+    @GradleTestVersions(
+        minVersion = TestVersions.Gradle.G_8_2,
+    )
     fun concurrencyModificationExceptionTest(gradleVersion: GradleVersion) {
         val rounds = 100
+        //TODO KT-79408 fix finish file already exists error
         project(
             "multiClassloaderProject", gradleVersion,
         ) {
-            val fusReportRootDirectory = defaultFusReportRootDirectory()
-
             repeat(rounds) {
-                validateFusDirectory(
-                    "compileKotlin", "-Dorg.gradle.parallel=true",
-                    buildAction = BuildActions.build,
+                build(
+                    "compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath", "-Dorg.gradle.parallel=true",
                     buildOptions = defaultBuildOptions.copy(
                         buildReport = listOf(BuildReportType.FILE),
                         isolatedProjects = IsolatedProjectsMode.ENABLED,
                     ),
-                    fusReportRootDirectory = fusReportRootDirectory,
-                    buildAssertions = { assertOutputDoesNotContain("BuildFusService was not registered") }
-                )
+                ) {
+                    assertOutputDoesNotContain("BuildFusService was not registered")
+                    assertOutputDoesNotContainFusErrors()
+                }
 
                 build("clean", buildOptions = buildOptions)
             }
 
-            val fusDirectory = fusReportRootDirectory.resolve("kotlin-profile")
-            //every submodule will create a separate file. There are two modules in the project
-            assertEquals(rounds * 2, fusDirectory.filterKotlinFusFiles().size)
+            assertEquals(getExpectedFusFilesCount(gradleVersion, rounds), fusStatisticsDirectory.filterKotlinFusFiles().size)
 
-            fusDirectory.assertFusReportContains(
+            fusStatisticsDirectory.assertFusReportContains(
                 "CONFIGURATION_IMPLEMENTATION_COUNT",
                 "NUMBER_OF_SUBPROJECTS",
             )
@@ -745,7 +717,7 @@ class FusStatisticsIT : KGPBaseTest() {
         project(
             "simpleProject", gradleVersion,
         ) {
-            build("assemble", buildOptions = defaultBuildOptions.copy(logLevel = LogLevel.DEBUG, fusReportDirectory = { null })) {
+            build("assemble", buildOptions = defaultBuildOptions.copy(logLevel = LogLevel.DEBUG)) {
                 assertOutputContains("Fus metrics won't be collected: CI build is detected via environment variable TEAMCITY_VERSION")
             }
         }
@@ -757,19 +729,20 @@ class FusStatisticsIT : KGPBaseTest() {
     fun testBtaEnabled(gradleVersion: GradleVersion) {
         project("empty", gradleVersion) {
             plugins { kotlin("jvm") }
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(fusFiles, "KOTLIN_BTA_USED=true")
-            }
+            assertNoErrorFilesCreated {
+                build("compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains("KOTLIN_BTA_USED=true")
+                }
 
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-                buildOptions = buildOptions.copy(runViaBuildToolsApi = false),
-            ) { fusFiles ->
-                assertFilesCombinedContains(fusFiles, "KOTLIN_BTA_USED=false")
+                build(
+                    "compileKotlin",
+                    "-Pkotlin.session.logger.root.path=$projectPath",
+                    buildOptions = buildOptions.copy(runViaBuildToolsApi = false)
+                ) {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains("KOTLIN_BTA_USED=false")
+                }
             }
         }
     }
@@ -780,49 +753,58 @@ class FusStatisticsIT : KGPBaseTest() {
     fun testCompilerExecutionSettings(gradleVersion: GradleVersion) {
         val kotlinVersion = StringAnonymizationPolicy.ComponentVersionAnonymizer().anonymize(KOTLIN_VERSION, ";")
         project("simpleProject", gradleVersion) {
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "KOTLIN_GRADLE_PLUGIN_VERSION=$kotlinVersion",
-                    "KOTLIN_COMPILER_VERSION=$kotlinVersion",
-                    "KOTLIN_COMPILER_EXECUTION_POLICY=daemon",
-                )
-            }
+            assertNoErrorFilesCreated {
+                build("compileKotlin", "-Pkotlin.session.logger.root.path=$projectPath") {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "KOTLIN_GRADLE_PLUGIN_VERSION=$kotlinVersion",
+                        "KOTLIN_COMPILER_VERSION=$kotlinVersion",
+                        "KOTLIN_COMPILER_EXECUTION_POLICY=daemon",
+                    )
+                }
 
-            validateFusFiles(
-                "clean",
-                "compileKotlin",
-                "-Pkotlin.compiler.execution.strategy=in-process",
-                buildAction = BuildActions.build,
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "KOTLIN_GRADLE_PLUGIN_VERSION=$kotlinVersion",
-                    "KOTLIN_COMPILER_VERSION=$kotlinVersion",
-                    "KOTLIN_COMPILER_EXECUTION_POLICY=in-process",
-                )
-            }
-            buildScriptInjection {
-                @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
-                kotlinJvm.compilerVersion.set("2.2.20")
-                kotlinJvm.coreLibrariesVersion = "2.2.20"
-            }
-            validateFusFiles(
-                "compileKotlin",
-                buildAction = BuildActions.build,
-                buildOptions = buildOptions.copy(runViaBuildToolsApi = true),
-            ) { fusFiles ->
-                assertFilesCombinedContains(
-                    fusFiles,
-                    "KOTLIN_GRADLE_PLUGIN_VERSION=$kotlinVersion",
-                    "KOTLIN_COMPILER_VERSION=2.2.20",
-                    "KOTLIN_COMPILER_EXECUTION_POLICY=daemon",
-                )
+                build(
+                    "clean",
+                    "compileKotlin",
+                    "-Pkotlin.session.logger.root.path=$projectPath",
+                    "-Pkotlin.compiler.execution.strategy=in-process",
+                ) {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "KOTLIN_GRADLE_PLUGIN_VERSION=$kotlinVersion",
+                        "KOTLIN_COMPILER_VERSION=$kotlinVersion",
+                        "KOTLIN_COMPILER_EXECUTION_POLICY=in-process",
+                    )
+                }
+                buildScriptInjection {
+                    @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
+                    kotlinJvm.compilerVersion.set("2.2.20")
+                    kotlinJvm.coreLibrariesVersion = "2.2.20"
+                }
+                build(
+                    "compileKotlin",
+                    "-Pkotlin.session.logger.root.path=$projectPath",
+                    buildOptions = buildOptions.copy(runViaBuildToolsApi = true),
+                ) {
+                    assertOutputDoesNotContainFusErrors()
+                    fusStatisticsDirectory.assertFusReportContains(
+                        "KOTLIN_GRADLE_PLUGIN_VERSION=$kotlinVersion",
+                        "KOTLIN_COMPILER_VERSION=2.2.20",
+                        "KOTLIN_COMPILER_EXECUTION_POLICY=daemon",
+                    )
+                }
             }
         }
+    }
+
+    private fun getExpectedFusFilesCount(gradleVersion: GradleVersion, rounds: Int): Int {
+        val expectedFiles = if (gradleVersion >= GradleVersion.version(TestVersions.Gradle.G_8_9)) {
+            //every submodule will create a separate file. There are two modules in the project
+            rounds * 2
+        } else {
+            rounds
+        }
+        return expectedFiles
     }
 
     @DisplayName("FUS should not break project configuration for included build")
@@ -843,10 +825,9 @@ class FusStatisticsIT : KGPBaseTest() {
             }
             includeBuild(included)
 
-            validateFusDirectory(
-                "help",
-                buildAction = BuildActions.build,
-            )
+            build("help", "-Pkotlin.session.logger.root.path=$projectPath") {
+                assertOutputDoesNotContainFusErrors()
+            }
         }
     }
 
@@ -877,6 +858,11 @@ private fun Path.assertFusReportDoesNotContain(vararg expectedMetrics: String) {
     listDirectoryEntries().forEach {
         assertFileDoesNotContain(it, *expectedMetrics)
     }
+}
+
+private fun BuildResult.assertOutputDoesNotContainFusErrors() {
+    assertOutputDoesNotContain("finish-profile already exists")
+    assertOutputDoesNotContain("Unable to collect finish file for build")
 }
 
 private fun Path.assertFusReportContainsMetricWithValues(metricName: String, expectedValues: List<String>) {

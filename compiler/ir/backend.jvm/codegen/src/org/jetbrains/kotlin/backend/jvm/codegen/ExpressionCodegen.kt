@@ -30,7 +30,6 @@ import org.jetbrains.kotlin.config.*
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
-import org.jetbrains.kotlin.ir.at
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.expressions.*
 import org.jetbrains.kotlin.ir.expressions.impl.IrCompositeImpl
@@ -153,7 +152,7 @@ class ExpressionCodegen(
     val config: JvmBackendConfig = context.config
 
     val inlineScopesGenerator: InlineScopesGenerator? =
-        if (config.useInlineScopesNumbers)
+        if (state.configuration.getBoolean(JVMConfigurationKeys.USE_INLINE_SCOPES_NUMBERS))
             InlineScopesGenerator()
         else null
 
@@ -217,12 +216,7 @@ class ExpressionCodegen(
         mv.visitCode()
         val startLabel = markNewLabel()
         val info = BlockInfo()
-        val isHeaderMode = state.configuration.languageVersionSettings.getFlag(AnalysisFlags.headerMode)
-        // Preserve bodies of functions under inline scope for inlining.
-        val keepBodyInHeaderMode = irFunction.inlineScopeVisibility != null
-        val shouldGenerateBody =
-            state.classBuilderMode.generateBodies && (!isHeaderMode || keepBodyInHeaderMode)
-        if (shouldGenerateBody) {
+        if (state.classBuilderMode.generateBodies && !state.configuration.languageVersionSettings.getFlag(AnalysisFlags.headerMode)) {
             if (irFunction.isMultifileBridge()) {
                 // Multifile bridges need to have line number 1 to be filtered out by the intellij debugging filters.
                 mv.visitLineNumber(1, startLabel)
@@ -340,11 +334,9 @@ class ExpressionCodegen(
 
     // * Operator functions require non-null assertions on parameters even if they are private.
     // * Local function for lambda survives at this stage if it was used in 'invokedynamic'-based code.
-    // * Anonymous indy functions keep the LOCAL_FUNCTION origin and are marked by their lowering.
     // * Hidden constructors with mangled parameters require non-null assertions (see KT-53492)
     private fun shouldGenerateNonNullAssertionsForPrivateFun(irFunction: IrFunction): Boolean {
         if (irFunction is IrSimpleFunction && irFunction.isOperator || irFunction.origin == IrDeclarationOrigin.LOCAL_FUNCTION_FOR_LAMBDA) return true
-        if (irFunction.isIndyImplementationMethod) return true
         if (irFunction is IrConstructor && irFunction.hiddenConstructorMangledParams != null) return true
         return false
     }
@@ -354,12 +346,9 @@ class ExpressionCodegen(
             param.origin == IrDeclarationOrigin.MOVED_DISPATCH_RECEIVER
         )
             return
-        // `@JvmExposeBoxed` exposes boxed inline classes, so, we need to check them for null,
-        // since they are designed to be called from Java.
-        val isBoxed = isBoxedParameterOfExposedFunction(irFunction, param)
-        val asmType = typeMapper.mapType(param.type, wrapInlineClassesForExposedFunctions(irFunction, param))
+        val asmType = param.type.asmType
         val expandedType =
-            if (param.type.isInlineClassType() && !isBoxed)
+            if (param.type.isInlineClassType())
                 context.typeSystem.computeExpandedTypeForInlineClass(param.type) as? IrType ?: param.type
             else param.type
         if (!expandedType.isNullable() && !isPrimitive(asmType)) {
@@ -412,7 +401,8 @@ class ExpressionCodegen(
             return RECEIVER_PARAMETER_NAME
         }
 
-        val callableName = function.propertyIfAccessor.name
+        val callableName = (function.propertyIfAccessor as IrDeclarationWithName).name
+
         if (callableName.isSpecial) {
             return RECEIVER_PARAMETER_NAME
         }
@@ -723,7 +713,7 @@ class ExpressionCodegen(
 
     override fun visitVariable(declaration: IrVariable, data: BlockInfo): PromisedValue {
         val varType = typeMapper.mapType(declaration)
-        val index = frameMap.enter(declaration, varType)
+        val index = frameMap.enter(declaration.symbol, varType)
 
         val initializer = declaration.initializer
         if (initializer != null) {
@@ -1555,8 +1545,7 @@ class ExpressionCodegen(
             return IrCallGenerator.DefaultCallGenerator
         }
 
-        val isDefaultStubCallToImplementation = element.origin == JvmLoweredStatementOrigin.DEFAULT_STUB_CALL_TO_IMPLEMENTATION
-        if (isDefaultStubCallToImplementation && sharesParameterLayoutWithEnclosingDefaultStub(element.symbol.owner)) {
+        if (element.origin == JvmLoweredStatementOrigin.DEFAULT_STUB_CALL_TO_IMPLEMENTATION) {
             return IrInlineDefaultCodegen
         }
 
@@ -1593,21 +1582,9 @@ class ExpressionCodegen(
             mappings,
             sourceCompiler,
             reifiedTypeInliner,
-            markInlinedSuspensionPointAsUnitReturning,
-            isDefaultStubCallToImplementation,
+            markInlinedSuspensionPointAsUnitReturning
         )
     }
-
-    /**
-     * Whether [callee] and the enclosing `$default` stub use the same JVM parameter layout.
-     * [IrInlineDefaultCodegen] can reuse local slots only in this case; otherwise the general inliner has to coerce
-     * arguments, e.g. for nullable default-stub parameters of primitive-mapped type parameters. See KT-89206.
-     */
-    private fun sharesParameterLayoutWithEnclosingDefaultStub(callee: IrFunction): Boolean =
-        callee.parameters.size <= irFunction.parameters.size &&
-                callee.parameters.indices.all { index ->
-                    typeMapper.mapType(callee.parameters[index].type) == typeMapper.mapType(irFunction.parameters[index].type)
-                }
 
     private fun consumeReifiedOperationMarker(typeParameter: TypeParameterMarker) {
         require(typeParameter is IrTypeParameterSymbol)

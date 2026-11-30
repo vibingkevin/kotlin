@@ -16,10 +16,10 @@
 
 package org.jetbrains.kotlin.build
 
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
+import junit.framework.TestCase
+import org.junit.Test
 
-class SerializationUtilsTest {
+class SerializationUtilsTest : TestCase() {
     data class TestPropertyTypes(
             val intNull: Int?,
             val int: Int,
@@ -52,3 +52,4 @@ class SerializationUtilsTest {
         assertEquals(TestAddedField2(1, null), deserialized)
     }
 }
+

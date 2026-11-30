@@ -35,11 +35,11 @@ object FirCompanionExtensionChecker : FirCallableDeclarationChecker(MppCheckerKi
     override fun check(declaration: FirCallableDeclaration) {
         if (!declaration.isCompanionExtension) return
 
-        if (LanguageFeature.CompanionExtensions.isDisabled()) {
+        if (LanguageFeature.CompanionBlocksAndExtensions.isDisabled()) {
             reporter.reportOn(
                 declaration.getModifier(KtTokens.COMPANION_KEYWORD)?.source,
                 FirErrors.UNSUPPORTED_FEATURE,
-                LanguageFeature.CompanionExtensions to context.languageVersionSettings
+                LanguageFeature.CompanionBlocksAndExtensions to context.languageVersionSettings
             )
         }
 

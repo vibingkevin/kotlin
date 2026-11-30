@@ -6,20 +6,15 @@
 package org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftexport
 
 import org.gradle.api.Project
-import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.multiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.supportedAppleTargets
 import org.jetbrains.kotlin.gradle.plugin.KotlinProjectSetupCoroutine
 import org.jetbrains.kotlin.gradle.plugin.addExtension
-import org.jetbrains.kotlin.gradle.plugin.findExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XcodeEnvironment
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.registerEmbedSwiftExportTask
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftexport.internal.initSwiftExportClasspathConfigurations
-import org.jetbrains.kotlin.gradle.plugin.mpp.export.EXPORT_EXTENSION_NAME
-import org.jetbrains.kotlin.gradle.plugin.mpp.export.ExportExtension
-import org.jetbrains.kotlin.gradle.plugin.mpp.export.internal.swiftExportDependencySelectorFactory
-import org.jetbrains.kotlin.gradle.plugin.mpp.export.tasks.locateOrRegisterSwiftExportMetadataTaskAndConsumableConfiguration
+import org.jetbrains.kotlin.gradle.plugin.variantImplementationFactoryProvider
 
 internal object SwiftExportDSLConstants {
     const val SWIFT_EXPORT_EXTENSION_NAME = "swiftExport"
@@ -27,16 +22,15 @@ internal object SwiftExportDSLConstants {
 }
 
 internal val SetUpSwiftExportAction = KotlinProjectSetupCoroutine {
-    val legacySwiftExportExtension = multiplatformExtension.swiftExportInternal
+    val swiftExportExtension = objects.SwiftExportExtension(
+        dependencies,
+        variantImplementationFactoryProvider(),
+    ) { path -> project.project(path) }
 
     multiplatformExtension.addExtension(
         SwiftExportDSLConstants.SWIFT_EXPORT_EXTENSION_NAME,
-        legacySwiftExportExtension
+        swiftExportExtension
     )
-
-    // TODO: Move to a more generic SetUpExportAction.
-    val exportExtension = objects.ExportExtension(swiftExportDependencySelectorFactory())
-    multiplatformExtension.addExtension(EXPORT_EXTENSION_NAME, exportExtension)
 
     val appleTargets = project
         .multiplatformExtension
@@ -46,55 +40,26 @@ internal val SetUpSwiftExportAction = KotlinProjectSetupCoroutine {
 
     if (appleTargets.isEmpty()) return@KotlinProjectSetupCoroutine
 
-    // Runs before isSwiftExportXcodeIntegrationActivated()'s early return: publishing metadata is independent
-    // of the Xcode integration. AfterFinaliseDsl still precedes any afterEvaluate {} a build script registers,
-    // so configuring the DSL from there publishes nothing.
-    val swiftExportConfiguration = exportExtension.swiftExportConfiguration
-    if (swiftExportConfiguration.moduleName.isPresent || swiftExportConfiguration.rootPackage.isPresent) {
-        locateOrRegisterSwiftExportMetadataTaskAndConsumableConfiguration(swiftExportConfiguration)
-    }
-
-    // The targets are awaited above, so the DSL is finalised by now and the activation is order-independent.
-    if (!multiplatformExtension.isSwiftExportXcodeIntegrationActivated()) return@KotlinProjectSetupCoroutine
-
     initSwiftExportClasspathConfigurations()
-    registerSwiftExportPipeline(legacySwiftExportExtension, exportExtension)
-}
-
-/**
- * Whether the Swift Export Xcode integration has to be set up in this project.
- *
- * The `export { swift { } }` DSL activates the integration explicitly with
- * [org.jetbrains.kotlin.gradle.plugin.mpp.export.SwiftExportConfigurationDsl.xcodeIntegration]: an exported module
- * doesn't have to be integrated into Xcode, only the umbrella module does. The legacy `swiftExport { }` DSL has no
- * such distinction and activates the integration by being used at all.
- *
- * Reading this value is only meaningful after the DSL has been finalised, so that the order of the DSL calls
- * doesn't matter.
- */
-internal fun KotlinMultiplatformExtension.isSwiftExportXcodeIntegrationActivated(): Boolean {
-    val exportExtension = findExtension<ExportExtension>(EXPORT_EXTENSION_NAME)
-    if (exportExtension != null && exportExtension.isSwiftExportConfigured) {
-        return exportExtension.swiftExportConfiguration.activatedXcodeIntegration != null
-    }
-
-    if (isSwiftExportRequested) return true
-
-    // TODO(KT-89151): Return false here once the legacy `swiftExport { }` DSL is removed in Kotlin 2.7.
-    //  Un-registering `embedSwiftExportForXcode` now would silently break a project whose Xcode build phase
-    //  already invokes that task without a `swiftExport { }` block. Keep the integration until the DSL is gone.
-    return true
+    registerSwiftExportPipeline(swiftExportExtension)
 }
 
 private fun Project.registerSwiftExportPipeline(
-    legacySwiftExportExtension: SwiftExportExtension,
-    exportExtension: ExportExtension,
+    swiftExportExtension: SwiftExportExtension,
 ) {
     val environment = XcodeEnvironment(project)
 
     multiplatformExtension
         .supportedAppleTargets()
         .configureEach { target ->
-            registerEmbedSwiftExportTask(target, environment, legacySwiftExportExtension, exportExtension)
+            setupSwiftExport(target, environment, swiftExportExtension)
         }
+}
+
+private fun Project.setupSwiftExport(
+    target: KotlinNativeTarget,
+    environment: XcodeEnvironment,
+    swiftExportExtension: SwiftExportExtension,
+) {
+    registerEmbedSwiftExportTask(target, environment, swiftExportExtension)
 }

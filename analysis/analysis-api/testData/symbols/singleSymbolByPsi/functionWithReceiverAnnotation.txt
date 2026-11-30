@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /foo
   contextParameters: []
@@ -23,10 +22,7 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: foo
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: KaReceiverParameterSymbol:
-    anchorPsi: KtTypeReference
     annotations: [
       ReceiverAnnotation()
         psi: KtAnnotationEntry
@@ -46,8 +42,6 @@ KaNamedFunctionSymbol:
     name: <receiver>
     origin: SOURCE
     owningCallableSymbol: KaNamedFunctionSymbol(/foo)
-    psi: KtTypeReference
-    realPsi: KtTypeReference
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: [
@@ -56,7 +50,6 @@ KaNamedFunctionSymbol:
       ]
       typeArguments: []
       type: @R|ReceiverTypeAnnotation|()  kotlin/Int
-    typeParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(functionWithReceiverAnnotation.kt)
     getContainingJvmClassName: FunctionWithReceiverAnnotationKt
@@ -76,5 +69,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: foo

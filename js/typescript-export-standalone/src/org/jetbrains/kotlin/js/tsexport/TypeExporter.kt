@@ -3,12 +3,15 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
-@file:OptIn(KaExperimentalApi::class)
+@file:OptIn(KaContextParameterApi::class, KaExperimentalApi::class)
 
 package org.jetbrains.kotlin.js.tsexport
 
+import org.jetbrains.kotlin.analysis.api.KaContextParameterApi
 import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.KaSession
+import org.jetbrains.kotlin.analysis.api.components.buildSubstitutor
+import org.jetbrains.kotlin.analysis.api.components.isClassType
 import org.jetbrains.kotlin.analysis.api.renderer.render
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.types.*
@@ -39,25 +42,10 @@ internal class TypeExporter(
      */
     private val currentlyProcessedTypes = hashSetOf<KaType>()
 
-    private val anyOrUnknown: ExportedType
-        get() = if (config.useUnknownInsteadAny) Primitive.Unknown else Primitive.Any
-
     context(_: KaSession)
     internal fun exportType(type: KaType, inlineClassesShouldBeUnboxed: Boolean = false): ExportedType {
-        val abbreviation = type.abbreviation
-        val typeToProcess = when (val symbol = abbreviation?.symbol) {
-            is KaTypeAliasSymbol if symbol.isEffectivelyExported(config) -> abbreviation
-            else -> type
-        }
-
-        return exportTypeOrAlias(typeToProcess, inlineClassesShouldBeUnboxed)
-    }
-
-
-    context(_: KaSession)
-    private fun exportTypeOrAlias(type: KaType, inlineClassesShouldBeUnboxed: Boolean): ExportedType {
         if (type is KaDynamicType || type in currentlyProcessedTypes)
-            return anyOrUnknown
+            return Primitive.Any
 
         if (type !is KaClassType && type !is KaTypeParameterType)
             @OptIn(KaExperimentalApi::class)
@@ -78,42 +66,42 @@ internal class TypeExporter(
     internal fun exportSpecializedArrayWithElementType(type: KaType): ExportedType = with(type) {
         when {
             isMarkedNullable -> Array(exportType(type))
-            classId == KaStandardTypeClassIds.BYTE -> Primitive.ByteArray
-            classId == KaStandardTypeClassIds.SHORT -> Primitive.ShortArray
-            classId == KaStandardTypeClassIds.INT -> Primitive.IntArray
-            classId == KaStandardTypeClassIds.FLOAT -> Primitive.FloatArray
-            classId == KaStandardTypeClassIds.DOUBLE -> Primitive.DoubleArray
-            classId == KaStandardTypeClassIds.LONG -> if (config.compileLongAsBigInt) Primitive.LongArray else ErrorType("LongArray")
-            classId == KaStandardTypeClassIds.BOOLEAN -> ErrorType("BooleanArray")
-            classId == KaStandardTypeClassIds.CHAR -> ErrorType("CharArray")
+            isByteType -> Primitive.ByteArray
+            isShortType -> Primitive.ShortArray
+            isIntType -> Primitive.IntArray
+            isFloatType -> Primitive.FloatArray
+            isDoubleType -> Primitive.DoubleArray
+            isLongType -> if (config.compileLongAsBigInt) Primitive.LongArray else ErrorType("LongArray")
+            isBooleanType -> ErrorType("BooleanArray")
+            isCharType -> ErrorType("CharArray")
             else -> Array(exportType(type))
         }
     }
 
     context(_: KaSession)
     private fun exportSimpleNonNullableType(type: KaType, inlineClassesShouldBeUnboxed: Boolean): ExportedType {
-        if (type.classId == KaStandardTypeClassIds.BOOLEAN)
+        if (type.isBooleanType)
             return Primitive.Boolean
-        if (type.classId == KaStandardTypeClassIds.LONG || type.classId == StandardClassIds.ULong)
+        if (type.isLongType || type.isULongType)
             return if (config.compileLongAsBigInt) Primitive.BigInt else ErrorType("Long")
-        if (type.classId in KaStandardTypeClassIds.PRIMITIVES && type.classId != KaStandardTypeClassIds.CHAR)
+        if (type.isPrimitive && !type.isCharType)
             return Primitive.Number
-        if (type.classId == KaStandardTypeClassIds.STRING)
+        if (type.isStringType)
             return Primitive.String
-        if (type.classId == KaStandardTypeClassIds.ANY)
-            return anyOrUnknown
-        if (type.classId == KaStandardTypeClassIds.UNIT)
+        if (type.isAnyType)
+            return Primitive.Any
+        if (type.isUnitType)
             return Primitive.Unit
-        if (type.classId == KaStandardTypeClassIds.NOTHING)
+        if (type.isNothingType)
             return Primitive.Nothing
         type.arrayElementType?.let {
-            return if (type.classId == StandardClassIds.Array) {
+            return if (type.isClassType(StandardClassIds.Array)) {
                 Array(exportType(it))
             } else {
                 exportSpecializedArrayWithElementType(it)
             }
         }
-        if (type.classId == StandardClassIds.Throwable)
+        if (type.isClassType(StandardClassIds.Throwable))
             return Primitive.Throwable
         if (type is KaFunctionType && !type.isKFunctionType && !type.isKSuspendFunctionType) {
             return if (type.isSuspend && !config.exportableSuspendLambdas) {
@@ -121,10 +109,10 @@ internal class TypeExporter(
             } else {
                 Function(
                     parameters = buildList {
-                        type.contextParameterTypes.mapTo(this) {
+                        type.contextReceivers.mapTo(this) {
                             ExportedParameter(
-                                name = null,
-                                type = exportType(it),
+                                name = it.label?.asString(),
+                                type = exportType(it.type),
                             )
                         }
                         type.receiverType?.let {
@@ -192,12 +180,12 @@ internal class TypeExporter(
                 val exportedSupertype = if (isImplicitlyExported && superTypeApproximator != null) {
                     val transitiveExportedTypes = superTypeApproximator.collectSuperTypesTransitiveHierarchyFor(type)
                     if (transitiveExportedTypes.isEmpty()) {
-                        anyOrUnknown
+                        Primitive.Any
                     } else {
                         transitiveExportedTypes.foldMap({ exportType(it) }, ExportedType::IntersectionType)
                     }
                 } else {
-                    anyOrUnknown
+                    Primitive.Any
                 }
 
                 val classType = ClassType(
@@ -208,21 +196,14 @@ internal class TypeExporter(
 
                 when (symbol.classKind) {
                     KaClassKind.OBJECT, KaClassKind.COMPANION_OBJECT -> TypeOf(classType)
-                    KaClassKind.CLASS, KaClassKind.ANNOTATION_CLASS, KaClassKind.ENUM_CLASS, KaClassKind.INTERFACE -> classType
+                    KaClassKind.CLASS, KaClassKind.ENUM_CLASS, KaClassKind.INTERFACE -> classType
+                    KaClassKind.ANNOTATION_CLASS -> ErrorType("Annotation classes are not supported")
                     KaClassKind.ANONYMOUS_OBJECT -> ErrorType("Anonymous objects are not supported")
                 }.withImplicitlyExported(isImplicitlyExported, exportedSupertype)
             }
             is KaTypeAliasSymbol -> {
-                if (isExported) {
-                    ClassType(
-                        name = symbol.getExportedFqName(shouldIncludePackage = config.generateNamespacesForPackages, config),
-                        arguments = exportAllTypeArguments(type),
-                        classId = symbol.classId,
-                    )
-                } else {
-                    // Non-exported aliases (e.g. @JsExport.Ignore, private) keep being expanded to their underlying type.
-                    exportType(type.fullyExpandedType)
-                }
+                // TODO(KT-49795): Don't expand, export as a type alias reference instead.
+                exportType(type.fullyExpandedType)
             }
             is KaAnonymousObjectSymbol -> ErrorType("Anonymous objects are not supported")
         }
@@ -239,6 +220,6 @@ internal class TypeExporter(
     context(_: KaSession)
     fun exportTypeArgument(typeArgument: KaTypeProjection): ExportedType = when (typeArgument) {
         is KaTypeArgumentWithVariance -> exportType(typeArgument.type)
-        is KaStarTypeProjection -> Primitive.Any // We keep `any` as the supertype; otherwise, the code won’t compile when the upper bound is something other than Any.
+        is KaStarTypeProjection -> Primitive.Any
     }
 }

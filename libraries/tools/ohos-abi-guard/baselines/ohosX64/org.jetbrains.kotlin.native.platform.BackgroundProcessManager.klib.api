@@ -1,0 +1,21 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.BackgroundProcessManager>
+final const val platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_INVALID_PARAM // platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_INVALID_PARAM|{}ERR_BACKGROUND_PROCESS_MANAGER_INVALID_PARAM[100]
+    final fun platform.BackgroundTasksKit.BackgroundProcessManager/<get-ERR_BACKGROUND_PROCESS_MANAGER_INVALID_PARAM>(): kotlin/UInt // platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_INVALID_PARAM.<get-ERR_BACKGROUND_PROCESS_MANAGER_INVALID_PARAM>|<get-ERR_BACKGROUND_PROCESS_MANAGER_INVALID_PARAM>(){}[100]
+final const val platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_REMOTE_ERROR // platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_REMOTE_ERROR|{}ERR_BACKGROUND_PROCESS_MANAGER_REMOTE_ERROR[100]
+    final fun platform.BackgroundTasksKit.BackgroundProcessManager/<get-ERR_BACKGROUND_PROCESS_MANAGER_REMOTE_ERROR>(): kotlin/UInt // platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_REMOTE_ERROR.<get-ERR_BACKGROUND_PROCESS_MANAGER_REMOTE_ERROR>|<get-ERR_BACKGROUND_PROCESS_MANAGER_REMOTE_ERROR>(){}[100]
+final const val platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS // platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS|{}ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS[100]
+    final fun platform.BackgroundTasksKit.BackgroundProcessManager/<get-ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS>(): kotlin/UInt // platform.BackgroundTasksKit.BackgroundProcessManager/ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS.<get-ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS>|<get-ERR_BACKGROUND_PROCESS_MANAGER_SUCCESS>(){}[100]
+final const val platform.BackgroundTasksKit.BackgroundProcessManager/PROCESS_BACKGROUND // platform.BackgroundTasksKit.BackgroundProcessManager/PROCESS_BACKGROUND|{}PROCESS_BACKGROUND[100]
+    final fun platform.BackgroundTasksKit.BackgroundProcessManager/<get-PROCESS_BACKGROUND>(): kotlin/UInt // platform.BackgroundTasksKit.BackgroundProcessManager/PROCESS_BACKGROUND.<get-PROCESS_BACKGROUND>|<get-PROCESS_BACKGROUND>(){}[100]
+final const val platform.BackgroundTasksKit.BackgroundProcessManager/PROCESS_INACTIVE // platform.BackgroundTasksKit.BackgroundProcessManager/PROCESS_INACTIVE|{}PROCESS_INACTIVE[100]
+    final fun platform.BackgroundTasksKit.BackgroundProcessManager/<get-PROCESS_INACTIVE>(): kotlin/UInt // platform.BackgroundTasksKit.BackgroundProcessManager/PROCESS_INACTIVE.<get-PROCESS_INACTIVE>|<get-PROCESS_INACTIVE>(){}[100]
+
+final fun platform.BackgroundTasksKit.BackgroundProcessManager/OH_BackgroundProcessManager_ResetProcessPriority(kotlin/Int): kotlin/Int // platform.BackgroundTasksKit.BackgroundProcessManager/OH_BackgroundProcessManager_ResetProcessPriority|OH_BackgroundProcessManager_ResetProcessPriority(kotlin.Int){}[100]
+final fun platform.BackgroundTasksKit.BackgroundProcessManager/OH_BackgroundProcessManager_SetProcessPriority(kotlin/Int, kotlin/UInt): kotlin/Int // platform.BackgroundTasksKit.BackgroundProcessManager/OH_BackgroundProcessManager_SetProcessPriority|OH_BackgroundProcessManager_SetProcessPriority(kotlin.Int;kotlin.UInt){}[100]

@@ -40,6 +40,7 @@ class MppCrossCompilationIT : KGPBaseTest() {
 
     @DisplayName("Cross compilation enabled with dependecy, dependency with cinterops")
     @GradleTest
+    @GradleTestVersions(additionalVersions = [TestVersions.Gradle.G_8_14])
     @OsCondition(supportedOn = [OS.LINUX, OS.WINDOWS], enabledOnCI = [OS.LINUX, OS.WINDOWS])
     fun testCrossCompilationWithCinterops(
         gradleVersion: GradleVersion,
@@ -52,7 +53,7 @@ class MppCrossCompilationIT : KGPBaseTest() {
                 with(project) {
                     applyMultiplatform {
                         macosArm64()
-                        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                        @Suppress("DEPRECATION")
                         macosX64()
                         mingwX64()
                         linuxX64()
@@ -146,7 +147,7 @@ class MppCrossCompilationIT : KGPBaseTest() {
                 val defFile: (String) -> File = { file("src/nativeInterop/cinterop/$it") }
                 applyMultiplatform {
                     macosArm64()
-                    @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                    @Suppress("DEPRECATION")
                     macosX64()
                     mingwX64()
                     linuxX64()

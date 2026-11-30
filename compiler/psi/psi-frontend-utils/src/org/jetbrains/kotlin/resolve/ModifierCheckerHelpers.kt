@@ -35,6 +35,8 @@ enum class Compatibility {
     COMPATIBLE_FOR_CLASSES_ONLY
 }
 
+val compatibilityTypeMap = hashMapOf<Pair<KtKeywordToken, KtKeywordToken>, Compatibility>()
+
 fun compatibility(first: KtKeywordToken, second: KtKeywordToken): Compatibility {
     return if (first == second) {
         Compatibility.REPEATED
@@ -300,10 +302,7 @@ val possibleTargetPredicateMap = mapOf(
         KotlinTarget.TYPEALIAS
     ),
     FUN_KEYWORD to always(KotlinTarget.INTERFACE),
-    VALUE_KEYWORD to or(
-        always(KotlinTarget.CLASS_ONLY),
-        ifSupported(LanguageFeature.FullValueClasses, KotlinTarget.STANDALONE_OBJECT)
-    )
+    VALUE_KEYWORD to always(KotlinTarget.CLASS_ONLY)
 )
 
 // NOTE: deprecated targets must be possible!
@@ -384,7 +383,6 @@ val possibleParentTargetPredicateMap = mapOf(
         KotlinTarget.OBJECT_LITERAL,
         KotlinTarget.ENUM_CLASS,
         KotlinTarget.ENUM_ENTRY,
-        KotlinTarget.INTERFACE,
         KotlinTarget.FILE
     ),
     PRIVATE_KEYWORD to always(
@@ -405,7 +403,7 @@ val possibleParentTargetPredicateMap = mapOf(
             KotlinTarget.ANNOTATION_CLASS,
         ),
         ifSupported(
-            LanguageFeature.CompanionExtensions,
+            LanguageFeature.CompanionBlocksAndExtensions,
             KotlinTarget.FILE,
         )
     ),

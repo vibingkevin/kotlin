@@ -1,6 +1,6 @@
 // Klib ABI Dump
-// Targets: [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, js, linuxArm32Hfp, linuxArm64, linuxX64, macosArm64, macosX64, mingwX64, tvosArm64, tvosSimulatorArm64, tvosX64, wasmJs, wasmWasi, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, watchosX64]
-// Alias: native => [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, linuxArm32Hfp, linuxArm64, linuxX64, macosArm64, macosX64, mingwX64, tvosArm64, tvosSimulatorArm64, tvosX64, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, watchosX64]
+// Targets: [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, js, linuxArm32Hfp, linuxArm64, linuxX64, macosArm64, macosX64, mingwX64, tvosArm64, tvosSimulatorArm64, tvosX64, wasmJs, wasmWasi, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, watchosX64]
+// Alias: native => [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, linuxArm32Hfp, linuxArm64, linuxX64, macosArm64, macosX64, mingwX64, tvosArm64, tvosSimulatorArm64, tvosX64, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, watchosX64]
 // Rendering settings:
 // - Signature version: 2
 // - Show manifest properties: true
@@ -279,7 +279,6 @@ open annotation class kotlin/IntroducedAt : kotlin/Annotation { // kotlin/Introd
 
 open annotation class kotlin/MustUseReturnValues : kotlin/Annotation { // kotlin/MustUseReturnValues|null[0]
     constructor <init>() // kotlin/MustUseReturnValues.<init>|<init>(){}[0]
-}
 
 open annotation class kotlin/OptIn : kotlin/Annotation { // kotlin/OptIn|null[0]
     constructor <init>(kotlin/Array<out kotlin.reflect/KClass<out kotlin/Annotation>>...) // kotlin/OptIn.<init>|<init>(kotlin.Array<out|kotlin.reflect.KClass<out|kotlin.Annotation>>...){}[0]
@@ -868,7 +867,6 @@ abstract interface kotlin.contracts/ContractBuilder { // kotlin.contracts/Contra
     abstract fun (kotlin/Boolean).implies(kotlin.contracts/ReturnsNotNull) // kotlin.contracts/ContractBuilder.implies|implies@kotlin.Boolean(kotlin.contracts.ReturnsNotNull){}[0]
     abstract fun <#A1: kotlin/Any?> (kotlin/Boolean).holdsIn(kotlin/Function<#A1>): kotlin.contracts/HoldsIn // kotlin.contracts/ContractBuilder.holdsIn|holdsIn@kotlin.Boolean(kotlin.Function<0:0>){0§<kotlin.Any?>}[0]
     abstract fun <#A1: kotlin/Any?> callsInPlace(kotlin/Function<#A1>, kotlin.contracts/InvocationKind = ...): kotlin.contracts/CallsInPlace // kotlin.contracts/ContractBuilder.callsInPlace|callsInPlace(kotlin.Function<0:0>;kotlin.contracts.InvocationKind){0§<kotlin.Any?>}[0]
-    abstract fun <#A1: kotlin/Any?> returnsParameter(#A1) // kotlin.contracts/ContractBuilder.returnsParameter|returnsParameter(0:0){0§<kotlin.Any?>}[0]
     abstract fun <#A1: kotlin/Any?> returnsResultOf(kotlin/Function<#A1>) // kotlin.contracts/ContractBuilder.returnsResultOf|returnsResultOf(kotlin.Function<0:0>){0§<kotlin.Any?>}[0]
     abstract fun returns(): kotlin.contracts/Returns // kotlin.contracts/ContractBuilder.returns|returns(){}[0]
     abstract fun returns(kotlin/Any?): kotlin.contracts/Returns // kotlin.contracts/ContractBuilder.returns|returns(kotlin.Any?){}[0]
@@ -6778,7 +6776,6 @@ final fun kotlin.internal/getProgressionLastElement(kotlin/Int, kotlin/Int, kotl
 final fun kotlin.internal/getProgressionLastElement(kotlin/Long, kotlin/Long, kotlin/Long): kotlin/Long // kotlin.internal/getProgressionLastElement|getProgressionLastElement(kotlin.Long;kotlin.Long;kotlin.Long){}[0]
 final fun kotlin.internal/getProgressionLastElement(kotlin/UInt, kotlin/UInt, kotlin/Int): kotlin/UInt // kotlin.internal/getProgressionLastElement|getProgressionLastElement(kotlin.UInt;kotlin.UInt;kotlin.Int){}[0]
 final fun kotlin.internal/getProgressionLastElement(kotlin/ULong, kotlin/ULong, kotlin/Long): kotlin/ULong // kotlin.internal/getProgressionLastElement|getProgressionLastElement(kotlin.ULong;kotlin.ULong;kotlin.Long){}[0]
-final fun kotlin.internal/throwNoWhenBranchMatchedException(kotlin/Any): kotlin/Nothing // kotlin.internal/throwNoWhenBranchMatchedException|throwNoWhenBranchMatchedException(kotlin.Any){}[0]
 final fun kotlin.internal/throwUninitializedPropertyAccessException(kotlin/String): kotlin/Nothing // kotlin.internal/throwUninitializedPropertyAccessException|throwUninitializedPropertyAccessException(kotlin.String){}[0]
 final fun kotlin.internal/throwUnsupportedOperationException(kotlin/String): kotlin/Nothing // kotlin.internal/throwUnsupportedOperationException|throwUnsupportedOperationException(kotlin.String){}[0]
 final fun kotlin.io/print(kotlin/Any?) // kotlin.io/print|print(kotlin.Any?){}[0]
@@ -6873,8 +6870,6 @@ final inline fun (kotlin.time/TimeSource).kotlin.time/measureTime(kotlin/Functio
 final inline fun (kotlin.time/TimeSource.Monotonic).kotlin.time/measureTime(kotlin/Function0<kotlin/Unit>): kotlin.time/Duration // kotlin.time/measureTime|measureTime@kotlin.time.TimeSource.Monotonic(kotlin.Function0<kotlin.Unit>){}[0]
 final inline fun (kotlin/Any?).kotlin/hashCode(): kotlin/Int // kotlin/hashCode|hashCode@kotlin.Any?(){}[0]
 final inline fun (kotlin/Array<*>?).kotlin.collections/isNullOrEmpty(): kotlin/Boolean // kotlin.collections/isNullOrEmpty|isNullOrEmpty@kotlin.Array<*>?(){}[0]
-final inline fun (kotlin/Boolean).kotlin/onFalse(kotlin/Function0<kotlin/Unit>): kotlin/Boolean // kotlin/onFalse|onFalse@kotlin.Boolean(kotlin.Function0<kotlin.Unit>){}[0]
-final inline fun (kotlin/Boolean).kotlin/onTrue(kotlin/Function0<kotlin/Unit>): kotlin/Boolean // kotlin/onTrue|onTrue@kotlin.Boolean(kotlin.Function0<kotlin.Unit>){}[0]
 final inline fun (kotlin/BooleanArray).kotlin.collections/all(kotlin/Function1<kotlin/Boolean, kotlin/Boolean>): kotlin/Boolean // kotlin.collections/all|all@kotlin.BooleanArray(kotlin.Function1<kotlin.Boolean,kotlin.Boolean>){}[0]
 final inline fun (kotlin/BooleanArray).kotlin.collections/any(kotlin/Function1<kotlin/Boolean, kotlin/Boolean>): kotlin/Boolean // kotlin.collections/any|any@kotlin.BooleanArray(kotlin.Function1<kotlin.Boolean,kotlin.Boolean>){}[0]
 final inline fun (kotlin/BooleanArray).kotlin.collections/component1(): kotlin/Boolean // kotlin.collections/component1|component1@kotlin.BooleanArray(){}[0]
@@ -9012,7 +9007,6 @@ final inline fun <#A: kotlin/Any?> kotlin.sequences/sequenceOf(): kotlin.sequenc
 final inline fun <#A: kotlin/Any?> kotlin.time/measureTimedValue(kotlin/Function0<#A>): kotlin.time/TimedValue<#A> // kotlin.time/measureTimedValue|measureTimedValue(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> kotlin/arrayOf(kotlin/Array<out #A>...): kotlin/Array<#A> // kotlin/arrayOf|arrayOf(kotlin.Array<out|0:0>...){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> kotlin/arrayOfNulls(kotlin/Int): kotlin/Array<#A?> // kotlin/arrayOfNulls|arrayOfNulls(kotlin.Int){0§<kotlin.Any?>}[0]
-final inline fun <#A: kotlin/Any?> kotlin/ifOrNull(kotlin/Boolean, kotlin/Function0<#A>): #A? // kotlin/ifOrNull|ifOrNull(kotlin.Boolean;kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> kotlin/run(kotlin/Function0<#A>): #A // kotlin/run|run(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> kotlin/runCatching(kotlin/Function0<#A>): kotlin/Result<#A> // kotlin/runCatching|runCatching(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> kotlin/suspend(noinline kotlin.coroutines/SuspendFunction0<#A>): kotlin.coroutines/SuspendFunction0<#A> // kotlin/suspend|suspend(kotlin.coroutines.SuspendFunction0<0:0>){0§<kotlin.Any?>}[0]
@@ -10042,6 +10036,14 @@ open annotation class kotlin.native.internal/LeakDetectorCandidate : kotlin/Anno
 }
 
 // Targets: [native]
+open annotation class kotlin.native.internal/ReflectionPackageName : kotlin/Annotation { // kotlin.native.internal/ReflectionPackageName|null[0]
+    constructor <init>(kotlin/String) // kotlin.native.internal/ReflectionPackageName.<init>|<init>(kotlin.String){}[0]
+
+    final val name // kotlin.native.internal/ReflectionPackageName.name|{}name[0]
+        final fun <get-name>(): kotlin/String // kotlin.native.internal/ReflectionPackageName.name.<get-name>|<get-name>(){}[0]
+}
+
+// Targets: [native]
 open annotation class kotlin.native.runtime/NativeRuntimeApi : kotlin/Annotation { // kotlin.native.runtime/NativeRuntimeApi|null[0]
     constructor <init>() // kotlin.native.runtime/NativeRuntimeApi.<init>|<init>(){}[0]
 }
@@ -10595,6 +10597,18 @@ abstract interface kotlin.test/Asserter { // kotlin.test/Asserter|null[0]
 // Targets: [native]
 abstract interface kotlin.test/AsserterContributor { // kotlin.test/AsserterContributor|null[0]
     abstract fun contribute(): kotlin.test/Asserter? // kotlin.test/AsserterContributor.contribute|contribute(){}[0]
+}
+
+// Targets: [native]
+abstract interface kotlinx.cinterop/ArkWeakable { // kotlinx.cinterop/ArkWeakable|null[0]
+    abstract fun arkEnv(): kotlin.native.internal/NativePtr // kotlinx.cinterop/ArkWeakable.arkEnv|arkEnv(){}[0]
+    abstract fun arkValue(): kotlin.native.internal/NativePtr // kotlinx.cinterop/ArkWeakable.arkValue|arkValue(){}[0]
+    abstract fun arkWeakableFactory(): kotlinx.cinterop/ArkWeakableFactory // kotlinx.cinterop/ArkWeakable.arkWeakableFactory|arkWeakableFactory(){}[0]
+}
+
+// Targets: [native]
+abstract interface kotlinx.cinterop/ArkWeakableFactory { // kotlinx.cinterop/ArkWeakableFactory|null[0]
+    abstract fun createProxy(kotlin.native.internal/NativePtr, kotlin.native.internal/NativePtr): kotlinx.cinterop/ArkWeakable // kotlinx.cinterop/ArkWeakableFactory.createProxy|createProxy(kotlin.native.internal.NativePtr;kotlin.native.internal.NativePtr){}[0]
 }
 
 // Targets: [native]
@@ -11632,6 +11646,29 @@ final class kotlin.native.runtime/SweepStatistics { // kotlin.native.runtime/Swe
 }
 
 // Targets: [native]
+final class kotlin.native.runtime/ThreadInfo { // kotlin.native.runtime/ThreadInfo|null[0]
+    constructor <init>(kotlin/Long, kotlin/String, kotlin/String, kotlin/String?) // kotlin.native.runtime/ThreadInfo.<init>|<init>(kotlin.Long;kotlin.String;kotlin.String;kotlin.String?){}[0]
+
+    final val domain // kotlin.native.runtime/ThreadInfo.domain|{}domain[0]
+        final fun <get-domain>(): kotlin/String // kotlin.native.runtime/ThreadInfo.domain.<get-domain>|<get-domain>(){}[0]
+    final val name // kotlin.native.runtime/ThreadInfo.name|{}name[0]
+        final fun <get-name>(): kotlin/String? // kotlin.native.runtime/ThreadInfo.name.<get-name>|<get-name>(){}[0]
+    final val osState // kotlin.native.runtime/ThreadInfo.osState|{}osState[0]
+        final fun <get-osState>(): kotlin/String // kotlin.native.runtime/ThreadInfo.osState.<get-osState>|<get-osState>(){}[0]
+    final val tid // kotlin.native.runtime/ThreadInfo.tid|{}tid[0]
+        final fun <get-tid>(): kotlin/Long // kotlin.native.runtime/ThreadInfo.tid.<get-tid>|<get-tid>(){}[0]
+
+    final fun component1(): kotlin/Long // kotlin.native.runtime/ThreadInfo.component1|component1(){}[0]
+    final fun component2(): kotlin/String // kotlin.native.runtime/ThreadInfo.component2|component2(){}[0]
+    final fun component3(): kotlin/String // kotlin.native.runtime/ThreadInfo.component3|component3(){}[0]
+    final fun component4(): kotlin/String? // kotlin.native.runtime/ThreadInfo.component4|component4(){}[0]
+    final fun copy(kotlin/Long = ..., kotlin/String = ..., kotlin/String = ..., kotlin/String? = ...): kotlin.native.runtime/ThreadInfo // kotlin.native.runtime/ThreadInfo.copy|copy(kotlin.Long;kotlin.String;kotlin.String;kotlin.String?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // kotlin.native.runtime/ThreadInfo.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // kotlin.native.runtime/ThreadInfo.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // kotlin.native.runtime/ThreadInfo.toString|toString(){}[0]
+}
+
+// Targets: [native]
 final class kotlin.native/BitSet { // kotlin.native/BitSet|null[0]
     constructor <init>(kotlin/Int = ...) // kotlin.native/BitSet.<init>|<init>(kotlin.Int){}[0]
     constructor <init>(kotlin/Int, kotlin/Function1<kotlin/Int, kotlin/Boolean>) // kotlin.native/BitSet.<init>|<init>(kotlin.Int;kotlin.Function1<kotlin.Int,kotlin.Boolean>){}[0]
@@ -11915,7 +11952,13 @@ final object kotlin.native.runtime/Debugging { // kotlin.native.runtime/Debuggin
         final fun <get-forceCheckedShutdown>(): kotlin/Boolean // kotlin.native.runtime/Debugging.forceCheckedShutdown.<get-forceCheckedShutdown>|<get-forceCheckedShutdown>(){}[0]
         final fun <set-forceCheckedShutdown>(kotlin/Boolean) // kotlin.native.runtime/Debugging.forceCheckedShutdown.<set-forceCheckedShutdown>|<set-forceCheckedShutdown>(kotlin.Boolean){}[0]
 
+    final fun dumpAllThreadStacks(): kotlin/Boolean // kotlin.native.runtime/Debugging.dumpAllThreadStacks|dumpAllThreadStacks(){}[0]
+    final fun dumpAllThreadStacksToFile(kotlin/Int): kotlin/Boolean // kotlin.native.runtime/Debugging.dumpAllThreadStacksToFile|dumpAllThreadStacksToFile(kotlin.Int){}[0]
     final fun dumpMemory(kotlin/Long): kotlin/Boolean // kotlin.native.runtime/Debugging.dumpMemory|dumpMemory(kotlin.Long){}[0]
+    final fun dumpMemoryAsync(kotlin/Long, kotlin/Boolean): kotlin/Boolean // kotlin.native.runtime/Debugging.dumpMemoryAsync|dumpMemoryAsync(kotlin.Long;kotlin.Boolean){}[0]
+    final fun dumpThreadStack(kotlin/Long): kotlin/Boolean // kotlin.native.runtime/Debugging.dumpThreadStack|dumpThreadStack(kotlin.Long){}[0]
+    final fun dumpThreadStackToFile(kotlin/Long, kotlin/Int): kotlin/Boolean // kotlin.native.runtime/Debugging.dumpThreadStackToFile|dumpThreadStackToFile(kotlin.Long;kotlin.Int){}[0]
+    final fun listThreads(): kotlin.collections/List<kotlin.native.runtime/ThreadInfo> // kotlin.native.runtime/Debugging.listThreads|listThreads(){}[0]
 }
 
 // Targets: [native]
@@ -14470,6 +14513,10 @@ final value class kotlin.wasm.unsafe/Pointer { // kotlin.wasm.unsafe/Pointer|nul
 }
 
 // Targets: [wasmJs, wasmWasi]
+final val kotlin.wasm.internal/EmptyContinuation // kotlin.wasm.internal/EmptyContinuation|{}EmptyContinuation[0]
+    final fun <get-EmptyContinuation>(): kotlin.coroutines/Continuation<kotlin/Any?> // kotlin.wasm.internal/EmptyContinuation.<get-EmptyContinuation>|<get-EmptyContinuation>(){}[0]
+
+// Targets: [wasmJs, wasmWasi]
 final var kotlin.wasm.unsafe/currentAllocator // kotlin.wasm.unsafe/currentAllocator|{}currentAllocator[0]
     final fun <get-currentAllocator>(): kotlin.wasm.unsafe/ScopedMemoryAllocator? // kotlin.wasm.unsafe/currentAllocator.<get-currentAllocator>|<get-currentAllocator>(){}[0]
     final fun <set-currentAllocator>(kotlin.wasm.unsafe/ScopedMemoryAllocator?) // kotlin.wasm.unsafe/currentAllocator.<set-currentAllocator>|<set-currentAllocator>(kotlin.wasm.unsafe.ScopedMemoryAllocator?){}[0]
@@ -14487,10 +14534,28 @@ final fun (kotlin/Float.Companion).kotlin/fromBits(kotlin/Int): kotlin/Float // 
 final fun (kotlin/Short).kotlin.text/toString(kotlin/Int): kotlin/String // kotlin.text/toString|toString@kotlin.Short(kotlin.Int){}[0]
 
 // Targets: [wasmJs, wasmWasi]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?, #C: kotlin/Any?> kotlin.wasm.internal/startCoroutineUninterceptedOrReturnIntrinsic2(kotlin.coroutines/SuspendFunction2<#A, #B, #C>, #A, #B, kotlin.coroutines/Continuation<#C>): kotlin/Any? // kotlin.wasm.internal/startCoroutineUninterceptedOrReturnIntrinsic2|startCoroutineUninterceptedOrReturnIntrinsic2(kotlin.coroutines.SuspendFunction2<0:0,0:1,0:2>;0:0;0:1;kotlin.coroutines.Continuation<0:2>){0§<kotlin.Any?>;1§<kotlin.Any?>;2§<kotlin.Any?>}[0]
+
+// Targets: [wasmJs, wasmWasi]
 final fun <#A: kotlin/Any?, #B: kotlin/Any?> (kotlin.coroutines/SuspendFunction1<#A, #B>).kotlin.coroutines.intrinsics/startCoroutineUninterceptedOrReturnImpl(#A, kotlin.coroutines/Continuation<#B>): kotlin/Any? // kotlin.coroutines.intrinsics/startCoroutineUninterceptedOrReturnImpl|startCoroutineUninterceptedOrReturnImpl@kotlin.coroutines.SuspendFunction1<0:0,0:1>(0:0;kotlin.coroutines.Continuation<0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
 
 // Targets: [wasmJs, wasmWasi]
+final fun <#A: kotlin/Any?, #B: kotlin/Any?> kotlin.wasm.internal/startCoroutineUninterceptedOrReturnIntrinsic1(kotlin.coroutines/SuspendFunction1<#A, #B>, #A, kotlin.coroutines/Continuation<#B>): kotlin/Any? // kotlin.wasm.internal/startCoroutineUninterceptedOrReturnIntrinsic1|startCoroutineUninterceptedOrReturnIntrinsic1(kotlin.coroutines.SuspendFunction1<0:0,0:1>;0:0;kotlin.coroutines.Continuation<0:1>){0§<kotlin.Any?>;1§<kotlin.Any?>}[0]
+
+// Targets: [wasmJs, wasmWasi]
 final fun <#A: kotlin/Any?> (kotlin.coroutines/SuspendFunction0<#A>).kotlin.coroutines.intrinsics/startCoroutineUninterceptedOrReturnImpl(kotlin.coroutines/Continuation<#A>): kotlin/Any? // kotlin.coroutines.intrinsics/startCoroutineUninterceptedOrReturnImpl|startCoroutineUninterceptedOrReturnImpl@kotlin.coroutines.SuspendFunction0<0:0>(kotlin.coroutines.Continuation<0:0>){0§<kotlin.Any?>}[0]
+
+// Targets: [wasmJs, wasmWasi]
+final fun <#A: kotlin/Any?> kotlin.coroutines.intrinsics/createSimpleCoroutineFromSuspendFunction(kotlin.coroutines/Continuation<#A>): kotlin.coroutines/CoroutineImpl<kotlin/Any?, kotlin/Any?> // kotlin.coroutines.intrinsics/createSimpleCoroutineFromSuspendFunction|createSimpleCoroutineFromSuspendFunction(kotlin.coroutines.Continuation<0:0>){0§<kotlin.Any?>}[0]
+
+// Targets: [wasmJs, wasmWasi]
+final fun <#A: kotlin/Any?> kotlin.wasm.internal/getContinuation(): kotlin.coroutines/Continuation<#A> // kotlin.wasm.internal/getContinuation|getContinuation(){0§<kotlin.Any?>}[0]
+
+// Targets: [wasmJs, wasmWasi]
+final fun <#A: kotlin/Any?> kotlin.wasm.internal/interceptContinuationIfNeeded(kotlin.coroutines/CoroutineContext, kotlin.coroutines/Continuation<#A>): kotlin.coroutines/Continuation<#A> // kotlin.wasm.internal/interceptContinuationIfNeeded|interceptContinuationIfNeeded(kotlin.coroutines.CoroutineContext;kotlin.coroutines.Continuation<0:0>){0§<kotlin.Any?>}[0]
+
+// Targets: [wasmJs, wasmWasi]
+final fun <#A: kotlin/Any?> kotlin.wasm.internal/startCoroutineUninterceptedOrReturnIntrinsic0(kotlin.coroutines/SuspendFunction0<#A>, kotlin.coroutines/Continuation<#A>): kotlin/Any? // kotlin.wasm.internal/startCoroutineUninterceptedOrReturnIntrinsic0|startCoroutineUninterceptedOrReturnIntrinsic0(kotlin.coroutines.SuspendFunction0<0:0>;kotlin.coroutines.Continuation<0:0>){0§<kotlin.Any?>}[0]
 
 // Targets: [wasmJs, wasmWasi]
 final fun <#A: kotlin/Enum<#A>> kotlin.wasm.internal/enumValueOfIntrinsic(kotlin/String): #A // kotlin.wasm.internal/enumValueOfIntrinsic|enumValueOfIntrinsic(kotlin.String){0§<kotlin.Enum<0:0>>}[0]
@@ -14553,13 +14618,10 @@ final inline fun (kotlin/Long).kotlin/countTrailingZeroBits(): kotlin/Int // kot
 final inline fun <#A: kotlin/Any?> kotlin.wasm.unsafe/withScopedMemoryAllocator(kotlin/Function1<kotlin.wasm.unsafe/MemoryAllocator, #A>): #A // kotlin.wasm.unsafe/withScopedMemoryAllocator|withScopedMemoryAllocator(kotlin.Function1<kotlin.wasm.unsafe.MemoryAllocator,0:0>){0§<kotlin.Any?>}[0]
 
 // Targets: [wasmJs, wasmWasi]
-final suspend fun <#A: kotlin/Any?> kotlin.wasm.internal/suspendCoroutineUninterceptedOrReturnIntrinsic(kotlin/Function1<kotlin.coroutines/Continuation<#A>, kotlin/Any?>): #A // kotlin.wasm.internal/suspendCoroutineUninterceptedOrReturnIntrinsic|suspendCoroutineUninterceptedOrReturnIntrinsic(kotlin.Function1<kotlin.coroutines.Continuation<0:0>,kotlin.Any?>){0§<kotlin.Any?>}[0]
+final suspend fun <#A: kotlin/Any?> kotlin.wasm.internal/returnIfSuspended(kotlin/Any?): #A // kotlin.wasm.internal/returnIfSuspended|returnIfSuspended(kotlin.Any?){0§<kotlin.Any?>}[0]
 
 // Targets: [wasmJs, wasmWasi]
-final suspend fun kotlin.wasm.internal/getCoroutineContextImpl(): kotlin.coroutines/CoroutineContext // kotlin.wasm.internal/getCoroutineContextImpl|getCoroutineContextImpl(){}[0]
-
-// Targets: [wasmJs, wasmWasi]
-final suspend inline fun <#A: kotlin/Any?> kotlin.wasm.internal/suspendCoroutineUninterceptedOrReturn(noinline kotlin/Function1<kotlin.coroutines/Continuation<#A>, kotlin/Any?>): #A // kotlin.wasm.internal/suspendCoroutineUninterceptedOrReturn|suspendCoroutineUninterceptedOrReturn(kotlin.Function1<kotlin.coroutines.Continuation<0:0>,kotlin.Any?>){0§<kotlin.Any?>}[0]
+final suspend inline fun <#A: kotlin/Any?> kotlin.wasm.internal/suspendCoroutineUninterceptedOrReturn(kotlin/Function1<kotlin.coroutines/Continuation<#A>, kotlin/Any?>): #A // kotlin.wasm.internal/suspendCoroutineUninterceptedOrReturn|suspendCoroutineUninterceptedOrReturn(kotlin.Function1<kotlin.coroutines.Continuation<0:0>,kotlin.Any?>){0§<kotlin.Any?>}[0]
 
 // Targets: [wasmJs, wasmWasi]
 final suspend inline fun kotlin.wasm.internal/getCoroutineContext(): kotlin.coroutines/CoroutineContext // kotlin.wasm.internal/getCoroutineContext|getCoroutineContext(){}[0]
@@ -14665,7 +14727,6 @@ abstract interface <#A: out kotlin/Any?> kotlin.js.collections/JsReadonlySet // 
 
 // Targets: [js]
 abstract interface kotlin.js/Console { // kotlin.js/Console|null[0]
-    abstract fun debug(kotlin/Array<out kotlin/Any?>...) // kotlin.js/Console.debug|debug(kotlin.Array<out|kotlin.Any?>...){}[0]
     abstract fun dir(kotlin/Any) // kotlin.js/Console.dir|dir(kotlin.Any){}[0]
     abstract fun error(kotlin/Array<out kotlin/Any?>...) // kotlin.js/Console.error|error(kotlin.Array<out|kotlin.Any?>...){}[0]
     abstract fun info(kotlin/Array<out kotlin/Any?>...) // kotlin.js/Console.info|info(kotlin.Array<out|kotlin.Any?>...){}[0]

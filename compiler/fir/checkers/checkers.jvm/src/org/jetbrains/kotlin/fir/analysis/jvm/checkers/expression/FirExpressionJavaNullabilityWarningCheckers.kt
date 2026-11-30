@@ -55,7 +55,6 @@ object FirQualifiedAccessJavaNullabilityWarningChecker : FirQualifiedAccessExpre
 
         if (expression is FirFunctionCall) {
             expression.resolvedArgumentMapping?.forEach { [argument, parameter] ->
-                if (argument is FirAnonymousFunctionExpression && argument.anonymousFunction.isLambda) return@forEach
                 argument.checkExpressionForEnhancedTypeMismatch(
                     expectedType = substitutor.substituteOrSelf(parameter.returnTypeRef.coneType),
                     FirJvmErrors.TYPE_MISMATCH_BASED_ON_JAVA_ANNOTATIONS
@@ -150,7 +149,7 @@ private fun checkDispatchReceiver(
 
 context(context: CheckerContext)
 private fun ConeKotlinType.canLowerBoundBeNull(): Boolean {
-    return lowerBoundIfFlexible().canBeNull()
+    return lowerBoundIfFlexible().canBeNull(context.session)
 }
 
 /**
@@ -303,22 +302,15 @@ private fun buildSuffix(
             actualType.isEnhancedTypeForWarningDeprecation || expectedType.isEnhancedTypeForWarningDeprecation -> {
                 appendDeprecationWarningSuffix(LanguageFeature.SupportJavaErrorEnhancementOfArgumentsOfWarningLevelEnhanced)
             }
-            else -> {
-                val feature = actualType.featureFromExplicitTypeArgumentMadeFlexibleSynthetically()
-                    ?: expectedType.featureFromExplicitTypeArgumentMadeFlexibleSynthetically()
-                if (feature != null) {
-                    appendDeprecationWarningSuffix(feature)
-                }
+            actualType.isExplicitTypeArgumentMadeFlexibleSynthetically() || expectedType.isExplicitTypeArgumentMadeFlexibleSynthetically() -> {
+                appendDeprecationWarningSuffix(LanguageFeature.DontMakeExplicitNullableJavaTypeArgumentsFlexible)
             }
         }
     }
 }
 
 private fun ConeKotlinType.isExplicitTypeArgumentMadeFlexibleSynthetically(): Boolean =
-    attributes.explicitTypeArgumentIfMadeFlexibleSynthetically != null
-
-private fun ConeKotlinType.featureFromExplicitTypeArgumentMadeFlexibleSynthetically(): LanguageFeature? =
-    attributes.explicitTypeArgumentIfMadeFlexibleSynthetically?.relevantFeature
+    attributes.explicitTypeArgumentIfMadeFlexibleSynthetically?.relevantFeature == LanguageFeature.DontMakeExplicitNullableJavaTypeArgumentsFlexible
 
 context(context: CheckerContext)
 private fun getEnhancedTypesForComparison(
@@ -344,5 +336,8 @@ private fun getEnhancedTypesForComparison(
 
 context(context: CheckerContext)
 private fun enhancedForWarningSubstitutor(): EnhancedForWarningConeSubstitutor {
-    return EnhancedForWarningConeSubstitutor(context.session.typeContext)
+    return EnhancedForWarningConeSubstitutor(
+        context.session.typeContext,
+        useExplicitTypeArgumentIfMadeFlexibleSyntheticallyWithFeature = LanguageFeature.DontMakeExplicitNullableJavaTypeArgumentsFlexible
+    )
 }

@@ -1,0 +1,8 @@
+package = platform.ImageKit.ImageEffect
+headers = multimedia/image_effect/image_effect.h multimedia/image_effect/image_effect_errors.h multimedia/image_effect/image_effect_filter.h
+headerFilter = multimedia/image_effect/**
+depends = Image_NativeModule NativeWindow OH_NativeBuffer
+linkerOpts = -limage_effect
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

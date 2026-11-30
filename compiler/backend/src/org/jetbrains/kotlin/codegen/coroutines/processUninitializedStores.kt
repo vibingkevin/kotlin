@@ -181,7 +181,7 @@ class UninitializedStoresProcessor(private val methodNode: MethodNode) {
         val uninitializedValuesToRemovableUsages = hashMapOf<AbstractInsnNode, MutableSet<AbstractInsnNode>>()
         override fun newOperation(insn: AbstractInsnNode): BasicValue? {
             if (insn.opcode == Opcodes.NEW) {
-                uninitializedValuesToRemovableUsages.computeIfAbsent(insn) { mutableSetOf() }
+                uninitializedValuesToRemovableUsages.getOrPut(insn) { mutableSetOf() }
                 return UninitializedNewValue(insn as TypeInsnNode, insn.desc)
             }
             return super.newOperation(insn)

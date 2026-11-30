@@ -26,7 +26,7 @@ KtFile: fileAnnotationInWrongPlace.kt
     PsiWhiteSpace(' ')
     PsiElement(IDENTIFIER)('prop')
   PsiWhiteSpace('\n\n')
-  FUNCTION
+  FUN
     MODIFIER_LIST
       ANNOTATION
         PsiElement(AT)('@')

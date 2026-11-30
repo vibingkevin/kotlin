@@ -39,7 +39,7 @@ KtFile: basic.kt
     CLASS_BODY
       PsiElement(LBRACE)('{')
       PsiWhiteSpace('\n    ')
-      FUNCTION
+      FUN
         MODIFIER_LIST
           ANNOTATION
             PsiElement(AT)('@')

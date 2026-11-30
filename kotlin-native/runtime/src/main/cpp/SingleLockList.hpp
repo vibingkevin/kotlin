@@ -10,6 +10,7 @@
 #include <iterator>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <type_traits>
 
 #include "concurrent/Mutex.hpp"
@@ -74,6 +75,8 @@ public:
     class Iterable : private MoveOnly {
     public:
         explicit Iterable(SingleLockList* list) noexcept : list_(list), guard_(list->Lock()) {}
+        Iterable(SingleLockList* list, std::unique_lock<Mutex> guard) noexcept :
+            list_(list), guard_(std::move(guard)) {}
 
         Iterator begin() noexcept { return Iterator(list_->root_.get()); }
 
@@ -150,6 +153,14 @@ public:
     // }
     // // At this point `list` is unlocked.
     Iterable LockForIter() noexcept { return Iterable(this); }
+
+    std::optional<Iterable> TryLockForIter() noexcept {
+        std::unique_lock<Mutex> guard(mutex_, std::try_to_lock);
+        if (!guard.owns_lock()) {
+            return std::nullopt;
+        }
+        return std::optional<Iterable>(std::in_place, this, std::move(guard));
+    }
 
     std::unique_lock<Mutex> Lock() noexcept { return std::unique_lock(mutex_); }
 

@@ -1,12 +1,10 @@
 KaKotlinPropertySymbol:
-  anchorPsi: KtClass
   annotations: []
   backingFieldSymbol: null
   callableId: /A.zoo
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtClass
     annotations: []
     callableId: null
     contextParameters: []
@@ -23,10 +21,7 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: OPEN
     origin: DELEGATED
-    psi: KtClass
-    realPsi: null
     receiverParameter: KaReceiverParameterSymbol:
-      anchorPsi: KtTypeReference
       annotations: []
       callableId: null
       contextParameters: []
@@ -43,14 +38,11 @@ KaKotlinPropertySymbol:
       name: <receiver>
       origin: DELEGATED
       owningCallableSymbol: KaKotlinPropertySymbol(/A.zoo)
-      psi: KtTypeReference
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(simple.kt)
       getContainingJvmClassName: A
@@ -61,7 +53,6 @@ KaKotlinPropertySymbol:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -72,7 +63,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: A
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getZoo
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -85,6 +75,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: true
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: true
   isStatic: false
@@ -93,11 +84,7 @@ KaKotlinPropertySymbol:
   modality: OPEN
   name: zoo
   origin: DELEGATED
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: null
   receiverParameter: KaReceiverParameterSymbol:
-    anchorPsi: KtTypeReference
     annotations: []
     callableId: null
     contextParameters: []
@@ -114,14 +101,11 @@ KaKotlinPropertySymbol:
     name: <receiver>
     origin: DELEGATED
     owningCallableSymbol: KaKotlinPropertySymbol(/A.zoo)
-    psi: KtTypeReference
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(simple.kt)
     getContainingJvmClassName: A
@@ -133,7 +117,6 @@ KaKotlinPropertySymbol:
     typeArguments: []
     type: kotlin/Unit
   setter: KaPropertySetterSymbol:
-    anchorPsi: KtClass
     annotations: []
     callableId: null
     contextParameters: []
@@ -151,11 +134,11 @@ KaKotlinPropertySymbol:
     modality: ABSTRACT
     origin: DELEGATED
     parameter: KaValueParameterSymbol:
-      anchorPsi: KtClass
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -173,25 +156,18 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: DELEGATED
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Unit
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(simple.kt)
       getContainingJvmClassName: null
       getContainingModule: KaSourceModule "Sources of main"
       deprecation: null
       importableFqName: null
-    psi: KtClass
-    realPsi: null
     receiverParameter: KaReceiverParameterSymbol:
-      anchorPsi: KtTypeReference
       annotations: []
       callableId: null
       contextParameters: []
@@ -208,14 +184,11 @@ KaKotlinPropertySymbol:
       name: <receiver>
       origin: DELEGATED
       owningCallableSymbol: KaKotlinPropertySymbol(/A.zoo)
-      psi: KtTypeReference
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(simple.kt)
       getContainingJvmClassName: A
@@ -226,14 +199,13 @@ KaKotlinPropertySymbol:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: KtClass
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -251,15 +223,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: DELEGATED
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/Unit
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: KaFileSymbol(simple.kt)
         getContainingJvmClassName: null
@@ -276,7 +244,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: A
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: setZoo
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -288,11 +255,12 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: A
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getZoo
+  javaSetterName: setZoo
   isInline: false
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: /A.foo
   contextParameters: []
@@ -316,8 +284,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: foo
   origin: DELEGATED
-  psi: KtNamedFunction
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -336,18 +302,15 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: KtClass
   annotations: []
   backingFieldSymbol: null
   callableId: /A.foo
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtClass
     annotations: []
     callableId: null
     contextParameters: []
@@ -364,14 +327,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: OPEN
     origin: DELEGATED
-    psi: KtClass
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -382,7 +342,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: A
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getFoo
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -395,6 +354,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: true
   isStatic: false
@@ -403,9 +363,6 @@ KaKotlinPropertySymbol:
   modality: OPEN
   name: foo
   origin: DELEGATED
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -422,11 +379,12 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: A
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getFoo
+  javaSetterName: null
   isInline: false
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: /A.smth
   contextParameters: []
@@ -450,10 +408,7 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: smth
   origin: DELEGATED
-  psi: KtNamedFunction
-  realPsi: null
   receiverParameter: KaReceiverParameterSymbol:
-    anchorPsi: KtTypeReference
     annotations: []
     callableId: null
     contextParameters: []
@@ -470,14 +425,11 @@ KaNamedFunctionSymbol:
     name: <receiver>
     origin: DELEGATED
     owningCallableSymbol: KaNamedFunctionSymbol(/A.smth)
-    psi: KtTypeReference
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(simple.kt)
     getContainingJvmClassName: A
@@ -501,18 +453,15 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: smth
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: KtClass
   annotations: []
   backingFieldSymbol: null
   callableId: /A.bar
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtClass
     annotations: []
     callableId: null
     contextParameters: []
@@ -529,14 +478,11 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: OPEN
     origin: DELEGATED
-    psi: KtClass
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Long
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -547,7 +493,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: A
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getBar
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -560,6 +505,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: true
   isStatic: false
@@ -568,16 +514,12 @@ KaKotlinPropertySymbol:
   modality: OPEN
   name: bar
   origin: DELEGATED
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Long
   setter: KaPropertySetterSymbol:
-    anchorPsi: KtClass
     annotations: []
     callableId: null
     contextParameters: []
@@ -595,11 +537,11 @@ KaKotlinPropertySymbol:
     modality: ABSTRACT
     origin: DELEGATED
     parameter: KaValueParameterSymbol:
-      anchorPsi: KtClass
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -617,36 +559,29 @@ KaKotlinPropertySymbol:
       modality: FINAL
       name: value
       origin: DELEGATED
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(simple.kt)
       getContainingJvmClassName: null
       getContainingModule: KaSourceModule "Sources of main"
       deprecation: null
       importableFqName: null
-    psi: KtClass
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: KtClass
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -664,15 +599,11 @@ KaKotlinPropertySymbol:
         modality: FINAL
         name: value
         origin: DELEGATED
-        primaryConstructorProperty: null
-        psi: null
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/Long
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: KaFileSymbol(simple.kt)
         getContainingJvmClassName: null
@@ -689,7 +620,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: A
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: setBar
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -701,18 +631,18 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: A
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getBar
+  javaSetterName: setBar
   isInline: false
   importableFqName: null
 
 KaKotlinPropertySymbol:
-  anchorPsi: KtClass
   annotations: []
   backingFieldSymbol: null
   callableId: /A.doo
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtClass
     annotations: []
     callableId: null
     contextParameters: []
@@ -729,10 +659,7 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: OPEN
     origin: DELEGATED
-    psi: KtClass
-    realPsi: null
     receiverParameter: KaReceiverParameterSymbol:
-      anchorPsi: KtTypeReference
       annotations: []
       callableId: null
       contextParameters: []
@@ -749,14 +676,11 @@ KaKotlinPropertySymbol:
       name: <receiver>
       origin: DELEGATED
       owningCallableSymbol: KaKotlinPropertySymbol(/A.doo)
-      psi: KtTypeReference
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(simple.kt)
       getContainingJvmClassName: A
@@ -767,7 +691,6 @@ KaKotlinPropertySymbol:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -778,7 +701,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: A
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getDoo
     importableFqName: null
   hasBackingField: false
   hasGetter: true
@@ -791,6 +713,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: true
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: true
   isStatic: false
@@ -799,11 +722,7 @@ KaKotlinPropertySymbol:
   modality: OPEN
   name: doo
   origin: DELEGATED
-  primaryConstructorParameter: null
-  psi: KtProperty
-  realPsi: null
   receiverParameter: KaReceiverParameterSymbol:
-    anchorPsi: KtTypeReference
     annotations: []
     callableId: null
     contextParameters: []
@@ -820,14 +739,11 @@ KaKotlinPropertySymbol:
     name: <receiver>
     origin: DELEGATED
     owningCallableSymbol: KaKotlinPropertySymbol(/A.doo)
-    psi: KtTypeReference
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(simple.kt)
     getContainingJvmClassName: A
@@ -849,5 +765,7 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: A
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getDoo
+  javaSetterName: null
   isInline: false
   importableFqName: null

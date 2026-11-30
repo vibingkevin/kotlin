@@ -5,6 +5,11 @@
 package org.jetbrains.kotlin.backend.konan
 
 import llvm.*
+import org.jetbrains.kotlin.backend.konan.driver.NativeBackendPhaseContext
+import org.jetbrains.kotlin.backend.konan.driver.utilities.createTempFiles
+import org.jetbrains.kotlin.backend.konan.driver.phases.WriteBitcodeFilePhase
+import org.jetbrains.kotlin.backend.konan.driver.phases.WriteBitcodeFileInput
+import org.jetbrains.kotlin.backend.konan.ir.konanLibrary
 import org.jetbrains.kotlin.backend.konan.llvm.*
 import org.jetbrains.kotlin.backend.konan.llvm.objc.patchObjCRuntimeModule
 import org.jetbrains.kotlin.backend.konan.llvm.runtime.RuntimeModule
@@ -14,6 +19,11 @@ import org.jetbrains.kotlin.config.nativeBinaryOptions.CCallMode
 import org.jetbrains.kotlin.config.nativeBinaryOptions.CInterfaceGenerationMode
 import org.jetbrains.kotlin.config.nativeBinaryOptions.GC
 import org.jetbrains.kotlin.config.nativeBinaryOptions.GCSchedulerType
+import org.jetbrains.kotlin.config.nativeBinaryOptions.MemoryManagerMode
+import org.jetbrains.kotlin.config.nativeBinaryOptions.RuntimeEmissionMode
+import org.jetbrains.kotlin.config.nativeBinaryOptions.SanitizerKind
+import org.jetbrains.kotlin.konan.config.nomain
+import org.jetbrains.kotlin.library.uniqueName
 import org.jetbrains.kotlin.konan.file.isBitcode
 import org.jetbrains.kotlin.konan.library.components.bitcode
 import org.jetbrains.kotlin.konan.library.linkerOpts
@@ -25,7 +35,6 @@ import org.jetbrains.kotlin.library.isNativeStdlib
 import org.jetbrains.kotlin.library.metadata.isCInteropLibrary
 import org.jetbrains.kotlin.utils.addToStdlib.ifNotEmpty
 import java.io.File
-import kotlin.io.path.absolutePathString
 import kotlin.io.path.pathString
 
 /**
@@ -56,12 +65,29 @@ internal val CacheDeserializationStrategy?.containsKFunctionImpl: Boolean
     get() = this?.contains(KonanFqNames.internalPackageName, "KFunctionImpl.kt") != false
 
 internal val NativeGenerationState.shouldDefineFunctionClasses: Boolean
-    get() = producedLlvmModuleContainsStdlib && cacheDeserializationStrategy.containsKFunctionImpl
+    get() {
+        val moduleIncludeOnly = context.config.moduleIncludeOnly
+        if (moduleIncludeOnly.isNotEmpty()) {
+            val stdlibName = context.stdlibModule.konanLibrary?.uniqueName
+            if (stdlibName != null) {
+                if (!context.config.isIncludedLibrary(stdlibName)) return false
+            }
+        }
+        return producedLlvmModuleContainsStdlib && cacheDeserializationStrategy.containsKFunctionImpl
+    }
 
 internal val NativeGenerationState.shouldDefineCachedBoxes: Boolean
-    get() = producedLlvmModuleContainsStdlib &&
-            cacheDeserializationStrategy?.contains(KonanFqNames.internalPackageName, "Boxing.kt") != false
-
+    get() {
+        val moduleIncludeOnly = context.config.moduleIncludeOnly
+        if (moduleIncludeOnly.isNotEmpty()) {
+            val stdlibName = context.stdlibModule.konanLibrary?.uniqueName
+            if (stdlibName != null) {
+                if (!context.config.isIncludedLibrary(stdlibName)) return false
+            }
+        }
+        return producedLlvmModuleContainsStdlib &&
+                cacheDeserializationStrategy?.contains(KonanFqNames.internalPackageName, "Boxing.kt") != false
+    }
 internal val CacheDeserializationStrategy?.containsRuntime: Boolean
     get() = this?.contains(KonanFqNames.internalPackageName, "Runtime.kt") != false
 
@@ -83,7 +109,7 @@ internal fun produceCStubs(generationState: NativeGenerationState) {
             generationState.diagnosticReporter,
             generationState.inVerbosePhase
     ).forEach {
-        parseAndLinkBitcodeFile(generationState, generationState.llvm.module, it.absolutePathString())
+        parseAndLinkBitcodeFile(generationState, generationState.llvm.module, it.absolutePath)
     }
 }
 
@@ -129,7 +155,21 @@ private fun collectLlvmModules(generationState: NativeGenerationState, generated
 
     val runtimeBitcodeFiles = buildList<String> {
         if (runtimeModulesConfig.containsDebuggingRuntime) add(RuntimeModule.DEBUG)
-        add(RuntimeModule.RUNTIME)
+        // DFX: DFX_API + mm profiling stubs/API always linked; full SIGPROF data plane is active only when
+        // Kotlin_needDebugInfo (Debug/Profile). Release uses DEBUG_AGENT_NOOP and runtime profiling gate.
+        add(RuntimeModule.DFX_API)
+        // The agent is POSIX-only, so Windows targets build neither the module nor its link
+        // entry: they keep the noop implementation in every configuration.
+        if (runtimeModulesConfig.containsDebuggingRuntime && config.target.family != Family.MINGW) {
+            add(RuntimeModule.DEBUG_AGENT)
+        } else {
+            add(RuntimeModule.DEBUG_AGENT_NOOP)
+        }
+        add(RuntimeModule.MAIN)
+        add(RuntimeModule.MM)
+        add(RuntimeModule.ALLOC_COMMON)
+        add(RuntimeModule.GC_COMMON)
+        add(RuntimeModule.GC_SCHEDULER_COMMON)
 
         if (config.target.family == Family.OSX && config.minidumpLocation != null) {
             add(RuntimeModule.BREAKPAD)
@@ -156,6 +196,7 @@ private fun collectLlvmModules(generationState: NativeGenerationState, generated
             GC.NOOP -> add(RuntimeModule.GC_NOOP)
             GC.PARALLEL_MARK_CONCURRENT_SWEEP -> add(RuntimeModule.GC_PARALLEL_MARK_CONCURRENT_SWEEP)
             GC.CONCURRENT_MARK_AND_SWEEP -> add(RuntimeModule.GC_CONCURRENT_MARK_AND_SWEEP)
+            GC.CONCURRENT_MARK_AND_COPY -> add(RuntimeModule.GC_CONCURRENT_MARK_AND_COPY)
         }
         if (config.target.supportsCoreSymbolication()) {
             add(RuntimeModule.SOURCE_INFO_CORE_SYMBOLICATION)
@@ -167,14 +208,28 @@ private fun collectLlvmModules(generationState: NativeGenerationState, generated
         when (config.allocationMode) {
             AllocationMode.STD -> {
                 add(RuntimeModule.ALLOC_LEGACY)
+                add(RuntimeModule.ALLOC_STD)
             }
             AllocationMode.CUSTOM -> {
                 add(RuntimeModule.ALLOC_CUSTOM)
             }
+            AllocationMode.CRT -> {
+                add(RuntimeModule.CRT)
+                add(RuntimeModule.ALLOC_CRT)
+            }
+        }
+        if (config.memoryManagerMode == MemoryManagerMode.RUNTIME_SWITCH) {
+            // The backup collector and custom allocator are selected above. The CRT module
+            // supplies the second runtime closure; allocator/collector public entry points
+            // are made mode-aware by the runtime dispatcher layer.
+            add(RuntimeModule.CRT)
         }
         when (config.checkStateAtExternalCalls) {
             true -> add(RuntimeModule.EXTERNAL_CALLS_CHECKER_IMPL)
             false -> add(RuntimeModule.EXTERNAL_CALLS_CHECKER_NOOP)
+        }
+        if (config.sanitizer == SanitizerKind.HWADDRESS) {
+            add(RuntimeModule.HWASAN)
         }
         // Bitcode parts of stdlib are considered part of the runtime
         addAll(bitcodePartOfStdlib.map { it.pathString })
@@ -202,16 +257,37 @@ private fun linkAllDependencies(generationState: NativeGenerationState, generate
     val (runtimeModules, additionalModules) = collectLlvmModules(generationState, generatedBitcodeFiles)
     // TODO: Possibly slow, maybe to a separate phase?
     val optimizedRuntimeModules = linkRuntimeModules(generationState, runtimeModules)
+    val finalModules = when (generationState.config.emitRuntimeOpt) {
+        RuntimeEmissionMode.ALL -> {
+            optimizedRuntimeModules + additionalModules
+        }
+        RuntimeEmissionMode.RUNTIME -> {
+            optimizedRuntimeModules
+        }
+        RuntimeEmissionMode.NORUNTIME -> {
+            additionalModules
+        }
+    }
 
     // When the main module `generationState.llvmModule` is very large it is much faster to
     // link all the auxiliary modules together first before linking with the main module.
-    val linkedModules = (optimizedRuntimeModules + additionalModules).reduceOrNull { acc, module ->
+    val linkedModules = finalModules.reduceOrNull { acc, module ->
         val failed = llvmLinkModules2(generationState, acc, module)
         if (failed != 0) {
             error("Failed to link ${module.getName()}")
         }
         return@reduceOrNull acc
     }
+
+    if (generationState.config.emitRuntimeOpt.value == 1 && linkedModules != null) {
+        val runtimeBitcodeFile = java.io.File(generationState.config.runtimeBitcodePath)
+        runtimeBitcodeFile.parentFile?.mkdirs()
+
+        //Instead of writeBitcodeFilePhase
+        insertAliasToEntryPoint(generationState, linkedModules)
+        LLVMWriteBitcodeToFile(linkedModules, runtimeBitcodeFile.canonicalPath)
+    }
+
     linkedModules?.let {
         val failed = llvmLinkModules2(generationState, generationState.llvmModule, it)
         if (failed != 0) {
@@ -220,7 +296,12 @@ private fun linkAllDependencies(generationState: NativeGenerationState, generate
     }
 }
 
-internal fun insertAliasToEntryPoint(module: LLVMModuleRef, entryPointName: String) {
+internal fun insertAliasToEntryPoint(context: NativeBackendPhaseContext, module: LLVMModuleRef) {
+    val config = context.config
+    val nomain = config.configuration.nomain
+    if (config.produce != CompilerOutputKind.PROGRAM || nomain)
+        return
+    val entryPointName = config.entryPointName
     val entryPoint = LLVMGetNamedFunction(module, entryPointName)
             ?: error("Module doesn't contain `$entryPointName`")
     val programAddressSpace = LLVMKotlinGetProgramAddressSpace(module)

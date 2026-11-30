@@ -1,5 +1,4 @@
 KaContextParameterSymbol:
-  anchorPsi: KtParameter
   annotations: []
   callableId: null
   contextParameters: []
@@ -15,14 +14,11 @@ KaContextParameterSymbol:
   modality: FINAL
   name: c
   origin: SOURCE
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: Clazz
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(contextParameterOnErrorPrimaryConstructor.kt)
   getContainingJvmClassName: Clazz

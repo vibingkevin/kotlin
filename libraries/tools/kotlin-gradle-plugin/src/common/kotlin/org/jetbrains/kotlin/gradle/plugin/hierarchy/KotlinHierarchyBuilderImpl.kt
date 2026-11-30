@@ -144,6 +144,8 @@ private class KotlinHierarchyBuilderImpl(
 
     override fun withLinux() = withTargets { it is KotlinNativeTarget && it.konanTarget.family == Family.LINUX }
 
+    override fun withOhos() = withTargets { it is KotlinNativeTarget && it.konanTarget.family == Family.OHOS }
+
     override fun withAndroidNative() = withTargets { it is KotlinNativeTarget && it.konanTarget.family == Family.ANDROID }
 
     // Don't check for instance of [KotlinJsTargetDsl] or [KotlinWasmTargetDsl] because they are implemented by single target [KotlinJsIrTarget]
@@ -197,6 +199,10 @@ private class KotlinHierarchyBuilderImpl(
         it is KotlinNativeTarget && it.konanTarget == KonanTarget.IOS_SIMULATOR_ARM64
     }
 
+    override fun withWatchosArm32() = withTargets {
+        it is KotlinNativeTarget && it.konanTarget == KonanTarget.WATCHOS_ARM32
+    }
+
     override fun withWatchosArm64() = withTargets {
         it is KotlinNativeTarget && it.konanTarget == KonanTarget.WATCHOS_ARM64
     }
@@ -243,6 +249,14 @@ private class KotlinHierarchyBuilderImpl(
 
     override fun withLinuxArm64() = withTargets {
         it is KotlinNativeTarget && it.konanTarget == KonanTarget.LINUX_ARM64
+    }
+
+    override fun withOhosArm64() = withTargets {
+        it is KotlinNativeTarget && it.konanTarget == KonanTarget.OHOS_ARM64
+    }
+
+    override fun withOhosX64() = withTargets { 
+        it is KotlinNativeTarget && it.konanTarget == KonanTarget.OHOS_X64 
     }
 
     override fun toString(): String {

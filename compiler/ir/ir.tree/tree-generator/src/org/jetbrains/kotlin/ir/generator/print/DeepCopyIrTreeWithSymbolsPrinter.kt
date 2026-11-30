@@ -133,7 +133,7 @@ internal class DeepCopyIrTreeWithSymbolsPrinter(
                         copyField(element, field)
                         println(",")
                     }
-                    if (element.isSubclassOf(IrTree.packageFragment)) {
+                    if (element.isSubclassOf(IrTree.file)) {
                         println("module = transformedModule ?: ${element.visitorParameterName}.module,")
                     }
                 }

@@ -4,10 +4,10 @@ import samples.*
 import kotlin.test.*
 import java.util.*
 
+@RunWith(Enclosed::class)
 class Maps {
 
-    @Nested
-    inner class Instantiation {
+    class Instantiation {
 
         @Sample
         fun mapFromPairs() {
@@ -84,8 +84,7 @@ class Maps {
     }
 
 
-    @Nested
-    inner class Usage {
+    class Usage {
 
         @Sample
         fun getOrElse() {
@@ -300,8 +299,7 @@ class Maps {
 
     }
 
-    @Nested
-    inner class Filtering {
+    class Filtering {
 
         @Sample
         fun filterKeys() {
@@ -398,8 +396,7 @@ class Maps {
         }
     }
 
-    @Nested
-    inner class Transformations {
+    class Transformations {
 
         @Sample
         fun mapKeys() {
@@ -469,8 +466,7 @@ class Maps {
         }
     }
 
-    @Nested
-    inner class CoreApi {
+    class CoreApi {
         @Sample
         fun size() {
             assertPrints(emptyMap<Int, Int>().size, "0")

@@ -5,13 +5,15 @@
 
 #include "Cleaner.h"
 
+#include "DisallowSafepointScope.h"
 #include "ExternalRCRef.hpp"
 #include "Memory.h"
 
 using namespace kotlin;
 
 // Defined in RuntimeUtils.kt
-extern "C" void Kotlin_internal_executeAndRelease(mm::RawExternalRCRef* cleanerAction);
+HAS_SAFEPOINT
+extern "C" EXPORT_FOR_CPP_RUNTIME_DECL void Kotlin_internal_executeAndRelease(mm::RawExternalRCRef* cleanerAction);
 
 namespace {
 

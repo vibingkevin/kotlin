@@ -1,6 +1,6 @@
 // RUN_PIPELINE_TILL: FRONTEND
+// SKIP_JAVAC
 // WITH_STDLIB
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
 
 @file:OptIn(ExperimentalStdlibApi::class)
 
@@ -73,11 +73,6 @@ class C {
     var icsetter2: IC
         get() = TODO()
         @JvmExposeBoxed set(value) {}
-
-    companion {
-        @JvmExposeBoxed
-        fun baz(ic: IC) {}
-    }
 }
 
 <!USELESS_JVM_EXPOSE_BOXED!>@JvmExposeBoxed<!>
@@ -120,11 +115,6 @@ class WithIC {
     var icsetter2: IC
         get() = TODO()
         set(value) {}
-
-    companion {
-        @JvmExposeBoxed
-        fun baz(ic: IC) {}
-    }
 }
 
 abstract class Abstract {
@@ -133,11 +123,6 @@ abstract class Abstract {
 
     <!JVM_EXPOSE_BOXED_CANNOT_EXPOSE_OPEN_ABSTRACT!>@JvmExposeBoxed<!>
     abstract fun abstractIC(ic: IC)
-
-    companion {
-        @JvmExposeBoxed
-        fun baz(ic: IC) {}
-    }
 }
 
 <!JVM_EXPOSE_BOXED_CANNOT_EXPOSE_OPEN_ABSTRACT!>@JvmExposeBoxed<!>
@@ -147,11 +132,6 @@ interface Interface {
 
     <!JVM_EXPOSE_BOXED_CANNOT_EXPOSE_OPEN_ABSTRACT!>@JvmExposeBoxed<!>
     fun bar(ic: IC)
-
-    companion {
-        @JvmExposeBoxed
-        fun baz(ic: IC) {}
-    }
 }
 
 class Class: Interface {
@@ -167,37 +147,6 @@ fun withLocal() {
     <!JVM_EXPOSE_BOXED_CANNOT_EXPOSE_LOCALS, USELESS_JVM_EXPOSE_BOXED!>@JvmExposeBoxed<!>
     fun local() {}
 }
-
-<!JVM_EXPOSE_BOXED_CAN_BE_REPLACED_WITH_JVM_NAME!>@JvmExposeBoxed("jvmName")<!>
-fun canBeReplacedWithJvmName() {}
-
-@JvmInline
-value class ICInt(val i: Int) {
-    fun toInt(): Int = i
-}
-
-@get:JvmExposeBoxed val ICInt.extPropValAnnotated: Int
-    get() = this.toInt()
-
-@set:JvmExposeBoxed var ICInt.extPropVarAnnotated: Int
-    get() = this.toInt()
-    set(value) {}
-
-val ICInt.extPropValAnnotatedGetItself: Int
-    @JvmExposeBoxed get() = this.toInt()
-
-var ICInt.extPropVarAnnotatedSetItself: Int
-    get() = this.toInt()
-    @JvmExposeBoxed set(value) {}
-
-context(ic: ICInt)
-val ctxPropValAnnotatedGetItself: Int
-    @JvmExposeBoxed get() = ic.toInt()
-
-context(ic: ICInt)
-var ctxPropVarAnnotatedSetItself: Int
-    get() = ic.toInt()
-    @JvmExposeBoxed set(value) {}
 
 /* GENERATED_FIR_TAGS: annotationUseSiteTargetFile, annotationUseSiteTargetPropertyGetter,
 annotationUseSiteTargetPropertySetter, classDeclaration, classReference, companionObject, funWithExtensionReceiver,

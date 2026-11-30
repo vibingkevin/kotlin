@@ -3,5 +3,5 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=NestedCommentsKt]]
   partSimpleName: "NestedCommentsKt"
   PACKAGE_DIRECTIVE
   IMPORT_LIST
-  FUNCTION[fqName=doo, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=doo]
+  FUN[fqName=doo, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=doo]
     VALUE_PARAMETER_LIST

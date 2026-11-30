@@ -16,7 +16,7 @@ logger.info("Setting java.awt.headless=true, old value was $headlessOldValue")
  */
 fun Project.configureJavaInstrumentation() {
     plugins.withId("org.gradle.java") {
-        val javaInstrumentator = configurations.create("javaInstrumentator")
+        val javaInstrumentator by configurations.creating
         dependencies {
             javaInstrumentator("com.jetbrains.intellij.java:java-compiler-ant-tasks:${project.kotlinBuildProperties.versionsProperty("intellijSdk").get()}")
         }

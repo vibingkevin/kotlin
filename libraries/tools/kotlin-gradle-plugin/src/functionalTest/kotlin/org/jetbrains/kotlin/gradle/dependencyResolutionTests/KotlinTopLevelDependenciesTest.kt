@@ -6,6 +6,7 @@
 package org.jetbrains.kotlin.gradle.dependencyResolutionTests
 
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.*
 import org.jetbrains.kotlin.gradle.dsl.multiplatformExtension
 import org.jetbrains.kotlin.gradle.internal.dsl.KotlinMultiplatformSourceSetConventionsImpl.commonMain
 import org.jetbrains.kotlin.gradle.internal.dsl.KotlinMultiplatformSourceSetConventionsImpl.commonTest
@@ -37,17 +38,17 @@ class KotlinTopLevelDependenciesTest : SourceSetDependenciesResolution() {
             defaultTargets()
             kotlin {
                 dependencies {
-                    api.add("test:api:1.0")
-                    implementation.add("test:implementation:1.0")
-                    compileOnly.add("test:compileOnly:1.0")
-                    runtimeOnly.add("test:runtimeOnly:1.0")
+                    api("test:api:1.0")
+                    implementation("test:implementation:1.0")
+                    compileOnly("test:compileOnly:1.0")
+                    runtimeOnly("test:runtimeOnly:1.0")
 
-                    testImplementation.add("test:test-implementation:1.0")
-                    testCompileOnly.add("test:test-compileOnly:1.0")
-                    testRuntimeOnly.add("test:test-runtimeOnly:1.0")
+                    testImplementation("test:test-implementation:1.0")
+                    testCompileOnly("test:test-compileOnly:1.0")
+                    testRuntimeOnly("test:test-runtimeOnly:1.0")
 
-                    implementation.add(kotlin("gradle-plugin", "2.0.0"))
-                    testImplementation.add(kotlin("test"))
+                    implementation(kotlin("gradle-plugin", "2.0.0"))
+                    testImplementation(kotlin("test"))
                 }
 
                 sourceSets.commonMain.dependencies {
@@ -123,14 +124,14 @@ class KotlinTopLevelDependenciesTest : SourceSetDependenciesResolution() {
             project.defaultTargets()
             project.kotlin {
                 dependencies {
-                    api.add(mockedDependency("top-level-api", "1.0"))
-                    implementation.add(mockedDependency("top-level-implementation", "1.0"))
-                    compileOnly.add(mockedDependency("top-level-compileOnly", "1.0"))
-                    runtimeOnly.add(mockedDependency("top-level-runtimeOnly", "1.0"))
+                    api(mockedDependency("top-level-api", "1.0"))
+                    implementation(mockedDependency("top-level-implementation", "1.0"))
+                    compileOnly(mockedDependency("top-level-compileOnly", "1.0"))
+                    runtimeOnly(mockedDependency("top-level-runtimeOnly", "1.0"))
 
-                    testImplementation.add(mockedDependency("top-level-test-implementation", "1.0"))
-                    testCompileOnly.add(mockedDependency("top-level-test-compileOnly", "1.0"))
-                    testRuntimeOnly.add(mockedDependency("top-level-test-runtimeOnly", "1.0"))
+                    testImplementation(mockedDependency("top-level-test-implementation", "1.0"))
+                    testCompileOnly(mockedDependency("top-level-test-compileOnly", "1.0"))
+                    testRuntimeOnly(mockedDependency("top-level-test-runtimeOnly", "1.0"))
                 }
             }
         }
@@ -188,19 +189,17 @@ class KotlinTopLevelDependenciesTest : SourceSetDependenciesResolution() {
             enableDefaultJsDomApiDependency(false)
         }) {
             project.defaultTargets()
-            project.repositories.maven {
-                it.setUrl(repo)
-            }
+            project.repositories.maven(repo)
             project.kotlin {
                 dependencies {
-                    api.add("test:top-level-api:1.0")
-                    implementation.add("test:top-level-implementation:1.0")
-                    compileOnly.add("test:top-level-compileOnly:1.0")
-                    runtimeOnly.add("test:top-level-runtimeOnly:1.0")
+                    api("test:top-level-api:1.0")
+                    implementation("test:top-level-implementation:1.0")
+                    compileOnly("test:top-level-compileOnly:1.0")
+                    runtimeOnly("test:top-level-runtimeOnly:1.0")
 
-                    testImplementation.add("test:top-level-test-implementation:1.0")
-                    testCompileOnly.add("test:top-level-test-compileOnly:1.0")
-                    testRuntimeOnly.add("test:top-level-test-runtimeOnly:1.0")
+                    testImplementation("test:top-level-test-implementation:1.0")
+                    testCompileOnly("test:top-level-test-compileOnly:1.0")
+                    testRuntimeOnly("test:top-level-test-runtimeOnly:1.0")
                 }
             }
         }.evaluate()
@@ -233,19 +232,19 @@ class KotlinTopLevelDependenciesTest : SourceSetDependenciesResolution() {
         assertEquals<PrettyPrint<Map<String, Set<String>>>>(
             mutableMapOf(
                 "jsCompileClasspath" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-compileOnly:1.0",
                     "test:top-level-implementation:1.0",
                 ),
                 "jsRuntimeClasspath" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-implementation:1.0",
                     "test:top-level-runtimeOnly:1.0",
                 ),
                 "jsTestCompileClasspath" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-compileOnly:1.0",
                     "test:top-level-implementation:1.0",
@@ -253,7 +252,7 @@ class KotlinTopLevelDependenciesTest : SourceSetDependenciesResolution() {
                     "test:top-level-test-implementation:1.0",
                 ),
                 "jsTestRuntimeClasspath" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-implementation:1.0",
                     "test:top-level-runtimeOnly:1.0",
@@ -261,19 +260,19 @@ class KotlinTopLevelDependenciesTest : SourceSetDependenciesResolution() {
                     "test:top-level-test-runtimeOnly:1.0",
                 ),
                 "jvmCompileClasspath" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-compileOnly:1.0",
                     "test:top-level-implementation:1.0",
                 ),
                 "jvmRuntimeClasspath" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-implementation:1.0",
                     "test:top-level-runtimeOnly:1.0",
                 ),
                 "jvmTestCompileClasspath" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-compileOnly:1.0",
                     "test:top-level-implementation:1.0",
@@ -281,7 +280,7 @@ class KotlinTopLevelDependenciesTest : SourceSetDependenciesResolution() {
                     "test:top-level-test-implementation:1.0",
                 ),
                 "jvmTestRuntimeClasspath" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-implementation:1.0",
                     "test:top-level-runtimeOnly:1.0",
@@ -289,13 +288,13 @@ class KotlinTopLevelDependenciesTest : SourceSetDependenciesResolution() {
                     "test:top-level-test-runtimeOnly:1.0",
                 ),
                 "linuxX64CompileKlibraries" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-compileOnly:1.0",
                     "test:top-level-implementation:1.0",
                 ),
                 "linuxX64TestCompileKlibraries" to mutableSetOf(
-                    "root project 'test'",
+                    "root project :",
                     "test:top-level-api:1.0",
                     "test:top-level-implementation:1.0",
                     "test:top-level-test-compileOnly:1.0",

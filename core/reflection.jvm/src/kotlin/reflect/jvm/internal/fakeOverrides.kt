@@ -5,20 +5,16 @@
 
 package kotlin.reflect.jvm.internal
 
-import org.jetbrains.kotlin.descriptors.runtime.structure.safeClassLoader
-import java.lang.reflect.Method
 import java.lang.reflect.Type
 import java.lang.reflect.TypeVariable
-import kotlin.LazyThreadSafetyMode.PUBLICATION
 import kotlin.metadata.ClassKind
 import kotlin.reflect.*
 import kotlin.reflect.full.createType
+import kotlin.reflect.full.createTypeImpl
 import kotlin.reflect.full.isSubtypeOf
-import kotlin.reflect.jvm.internal.types.AbstractKType
-import kotlin.reflect.jvm.internal.types.KTypeSubstitutor
-import kotlin.reflect.jvm.internal.types.ReflectTypeSystemContext
-import kotlin.reflect.jvm.internal.types.areEqualKTypes
+import kotlin.reflect.jvm.internal.types.*
 import kotlin.reflect.jvm.javaField
+import kotlin.reflect.jvm.javaMethod
 
 private object CovariantOverrideComparator : Comparator<ReflectKCallable<*>> {
     override fun compare(a: ReflectKCallable<*>, b: ReflectKCallable<*>): Int {
@@ -61,17 +57,16 @@ internal fun isNonTransitiveMember(kClass: KClassImpl<*>, member: ReflectKCallab
             member.isStaticMethodInInterface(kClass)
 
 /**
- * Builds the "transitive" member map, for a single member [name], used to compute 'KClass.members' for every KClass.
+ * Builds the "transitive" member map used to compute 'KClass.members' for every KClass.
  *
  * User facing 'KClass.members' is not "transitive". This map is "transitive".
  *
  * By "transitive" we mean that the map of every inheritor class/interface is a strict superset
  * of their parent classes' maps.
  */
-internal fun computeFakeOverrideMembersForName(kClass: KClassImpl<*>, name: String): MembersJavaSignatureMap {
-    val declaredMembers = kClass.data.value.getDeclaredMembersByName(name)
+internal fun computeFakeOverrideMembers(kClass: KClassImpl<*>, declaredMembers: Collection<ReflectKCallable<*>>): MembersJavaSignatureMap {
     val javaSignaturesMap: MutableMembersJavaSignatureMap = HashMap()
-    val isKotlin = kClass.isKotlin
+    val isKotlin = kClass.java.isKotlin
     val declaredTransitiveKotlinMembers: MutableMembersKotlinSignatureMap = HashMap()
     if (isKotlin) {
         for (member in declaredMembers) {
@@ -80,14 +75,14 @@ internal fun computeFakeOverrideMembersForName(kClass: KClassImpl<*>, name: Stri
         }
     }
     for (supertype in kClass.supertypes) {
-        val supertypeKClass = supertype.classifier as? KClassImpl<*>
+        val supertypeKClass = supertype.classifier as? KClass<*>
             ?: error(
                 "Non-denotable supertypes are not possible. " +
                         "Supertype '$supertype' appears non-denotable in class '$kClass'"
             )
         val substitutor = KTypeSubstitutor.create(supertype)
-        val supertypeMembers = getSupertypeMembersByName(supertype, supertypeKClass, name) // Recursive call
-        for (notSubstitutedMember in supertypeMembers) {
+        val supertypeMembers = supertypeKClass.fakeOverrideMembers // Recursive call
+        for ((_, notSubstitutedMember) in supertypeMembers) {
             val overriddenStorage = notSubstitutedMember.overriddenStorage
                 .withChainedClassTypeParametersSubstitutor(substitutor)
                 .copy(
@@ -96,29 +91,27 @@ internal fun computeFakeOverrideMembersForName(kClass: KClassImpl<*>, name: Stri
                     originalCallableTypeParameters = notSubstitutedMember.typeParameters,
                     overridden = listOf(notSubstitutedMember),
                 )
-            val newMember = notSubstitutedMember.shallowCopy(kClass, overriddenStorage)
-            val kotlinSignature = newMember.toEquatableCallableSignature(EqualityMode.KotlinSignature)
+            val member = notSubstitutedMember.shallowCopy(kClass, overriddenStorage)
+            val kotlinSignature = member.toEquatableCallableSignature(EqualityMode.KotlinSignature)
             if (declaredTransitiveKotlinMembers.contains(kotlinSignature)) continue
             // Inherited signatures are always compared by the JvmSignatures. Even for kotlin classes.
-            val javaSignature = kotlinSignature.withEqualityMode(EqualityMode.JavaSignature)
-            val existingMember = javaSignaturesMap[javaSignature]
-            javaSignaturesMap[javaSignature] =
-                if (existingMember == null) newMember
-                else minOf(existingMember, newMember, CovariantOverrideComparator).let { result ->
-                    if (existingMember is KFunction<*> && newMember is KFunction<*>)
-                        result.shallowCopy(
-                            result.container,
-                            result.overriddenStorage.copy(
-                                modality = minOf(existingMember, newMember, modalityIntersectionOverrideComparator).modality,
-                                overridden = existingMember.overriddenStorage.overridden + newMember.overriddenStorage.overridden,
-                                forceIsExternal = existingMember.isExternal || newMember.isExternal,
-                                forceIsOperator = existingMember.isOperator || newMember.isOperator,
-                                forceIsInfix = existingMember.isInfix || newMember.isInfix,
-                                forceIsInline = existingMember.isInline || newMember.isInline,
-                            ),
+            javaSignaturesMap.mergeWith(kotlinSignature.withEqualityMode(EqualityMode.JavaSignature), member) { a, b ->
+                val c = minOf(a, b, CovariantOverrideComparator)
+                when (a is KFunction<*> && b is KFunction<*>) {
+                    true -> c.shallowCopy(
+                        c.container,
+                        c.overriddenStorage.copy(
+                            modality = minOf(a, b, modalityIntersectionOverrideComparator).modality,
+                            overridden = a.overriddenStorage.overridden + b.overriddenStorage.overridden,
+                            forceIsExternal = a.isExternal || b.isExternal,
+                            forceIsOperator = a.isOperator || b.isOperator,
+                            forceIsInfix = a.isInfix || b.isInfix,
+                            forceIsInline = a.isInline || b.isInline,
                         )
-                    else result
+                    )
+                    else -> c
                 }
+            }
         }
     }
     for ((kotlinSignature, member) in declaredTransitiveKotlinMembers) {
@@ -149,9 +142,9 @@ internal fun computeOverriddenFunctions(
 ): Collection<ReflectKFunction> {
     val result = mutableListOf<ReflectKFunction>()
     for (supertype in container.supertypes) {
-        val supertypeKClass = supertype.classifier as? KClassImpl<*> ?: continue
+        val supertypeKClass = supertype.classifier as? KClass<*> ?: continue
         val substitutor = KTypeSubstitutor.create(supertype)
-        for (notSubstitutedMember in getSupertypeMembersByName(supertype, supertypeKClass, signature.name)) {
+        for ((_, notSubstitutedMember) in supertypeKClass.fakeOverrideMembers) {
             if (notSubstitutedMember !is ReflectKFunction) continue
             val overriddenStorage = notSubstitutedMember.overriddenStorage
                 .withChainedClassTypeParametersSubstitutor(substitutor)
@@ -170,16 +163,13 @@ internal fun computeOverriddenFunctions(
     return result
 }
 
-private fun getSupertypeMembersByName(supertype: KType, supertypeKClass: KClassImpl<*>, name: String): Collection<ReflectKCallable<*>> {
-    // There are no KClass instances for suspend function types before KT-79225, so we create suspend invoke manually.
-    if (name == "invoke" && (supertype as? AbstractKType)?.isSuspendFunctionType == true) {
-        val functionKmClass = supertypeKClass.kmClass
-            ?: throw KotlinReflectionInternalError("No metadata found for function class '$supertypeKClass'")
-        val invokeKmFunction = createSuspendFunctionInvoke(supertype.arguments.size - 1, functionKmClass)
-        return listOf(createUnboundFunction(invokeKmFunction, supertypeKClass))
-    }
-    return supertypeKClass.getFakeOverrideMembersByName(name).values
-}
+/**
+ * Alternative `MutableMap.merge` implementation that is available on JDK < 8. Reflect has to be able to work in JDK 6
+ *
+ * Related test: `org.jetbrains.kotlin.tools.tests.JdkApiUsageTest`
+ */
+private inline fun <K, V : Any> MutableMap<K, V>.mergeWith(key: K, value: V, remappingFunction: (V, V) -> V): V =
+    (get(key)?.let { remappingFunction(it, value) } ?: value).also { this[key] = it }
 
 private val modalityIntersectionOverrideComparator: Comparator<ReflectKCallable<*>> = compareBy(
     // Deprioritize interfaces, prioritize classes
@@ -199,7 +189,14 @@ internal val ReflectKCallable<*>.isStatic: Boolean
     }
 
 private val ReflectKCallable<*>.isJavaField: Boolean
-    get() = this is KProperty<*> && this.javaField?.declaringClass?.isKotlinClassOrPackage == false
+    get() = this is KProperty<*> && this.javaField?.declaringClass?.isKotlin == false
+
+private val KClass<*>.fakeOverrideMembers: MembersJavaSignatureMap
+    get() = when (this) {
+        is KClassImpl<*> -> data.value.fakeOverrideMembers
+        is MutableCollectionKClass<*> -> readonlyClass.fakeOverrideMembers
+        else -> error("Unknown type ${this::class}")
+    }
 
 internal fun <T : EqualityMode> ReflectKCallable<*>.toEquatableCallableSignature(equalityMode: T): EquatableCallableSignature<T> {
     val parameters = (this as? JavaKNamedFunction)?.originalParameters ?: allParameters
@@ -210,15 +207,10 @@ internal fun <T : EqualityMode> ReflectKCallable<*>.toEquatableCallableSignature
         this is KFunction<*> -> SignatureKind.FUNCTION
         else -> error("Unknown kind for ${this::class}")
     }
-    val isSuspend = (this as? KFunction<*>)?.isSuspend == true
-    val functionJvmSignature = (this as? ReflectKFunction)?.signature
-    val jvmNameIfFunction = functionJvmSignature?.substringBeforeLast('(')
-    val functionJvmDescriptor = functionJvmSignature?.substring(jvmNameIfFunction!!.length)
-    // JVM signature of suspend functions has a continuation parameter, which is absent in `kotlinParameterTypes`, so we drop it to keep
-    // Java and Kotlin parameter lists aligned.
-    val javaParameterTypes = functionJvmDescriptor?.let {
-        container.jClass.safeClassLoader.parseAndLoadDescriptor(it, loadReturnType = false).parameters.dropContinuationIfSuspend(isSuspend)
-    }.orEmpty()
+    val javaMethod = (this as? KFunction<*>)?.javaMethod
+    val javaGenericParameterTypes = javaMethod?.genericParameterTypes.orEmpty().toList()
+    val javaParameterTypes = javaMethod?.parameterTypes.orEmpty().toList()
+    val jvmNameIfFunction = javaMethod?.name
     return EquatableCallableSignature(
         kind,
         name,
@@ -226,41 +218,14 @@ internal fun <T : EqualityMode> ReflectKCallable<*>.toEquatableCallableSignature
         typeParameters,
         kotlinParameterTypes,
         javaParameterTypes,
-        {
-            // Workaround KT-13077: `javaMethod` doesn't work for builtins, so find the method manually, falling back to erased types.
-            val method = when (this) {
-                is JavaKNamedFunction -> jMethod
-                is ReflectKFunction -> findOriginalJavaMethod(jvmNameIfFunction!!, javaParameterTypes)
-                else -> null
-            }
-            method?.genericParameterTypes?.toList()?.dropContinuationIfSuspend(isSuspend) ?: javaParameterTypes
-        },
-        isSuspend,
+        javaGenericParameterTypes,
         isStatic,
         equalityMode,
     )
 }
 
-// Returns the same method as `javaMethod`, unless the latter is a bridge method, in which case, for a fake override, returns the Java
-// method of the original declaration in the class where the member is really declared. For example, for the fake override `invoke` in
-// a Java class implementing `Function1<String, Integer>`, `javaMethod` returns the synthetic bridge `invoke(Object): Object` declared
-// in the Java class, whose generic parameter types are erased, while this property returns `Function1.invoke(P1)` whose generic
-// parameter type is the type variable `P1`.
-private fun ReflectKFunction.findOriginalJavaMethod(name: String, parameterTypes: List<Class<*>>): Method? {
-    val method = container.findMethodBySignature(name, parameterTypes, returnType = null) ?: return null
-    if (!method.isBridge) return method
-    val originalContainer = overriddenStorage.originalContainerIfFakeOverride ?: return method
-    val jvmName = signature.substringBeforeLast('(')
-    return originalContainer.findMethodBySignature(jvmName, signature.substring(jvmName.length)) ?: method
-}
-
-private fun <T> List<T>.dropContinuationIfSuspend(isSuspend: Boolean): List<T> = if (isSuspend) dropLast(1) else this
-
-internal val Class<*>.isKotlinClassOrPackage: Boolean
+internal val Class<*>.isKotlin: Boolean
     get() = getAnnotation(Metadata::class.java) != null
-
-internal val KClassImpl<*>.isKotlin: Boolean
-    get() = kmClass != null
 
 internal fun List<KTypeParameter>.substitutedWith(arguments: List<KTypeParameter>): KTypeSubstitutor? {
     if (size != arguments.size) return null
@@ -291,40 +256,31 @@ internal sealed class EqualityMode {
 }
 
 // Signatures that you can test for equality
-internal class EquatableCallableSignature<T : EqualityMode>(
+internal data class EquatableCallableSignature<T : EqualityMode>(
     val kind: SignatureKind,
     val name: String,
     val jvmNameIfFunction: String?,
     val typeParameters: List<KTypeParameter>,
     val kotlinParameterTypes: List<KType>,
-    val javaErasedParameterTypes: List<Class<*>>,
-    private val computeJavaGenericParameterTypes: () -> List<Type>,
-    val isSuspend: Boolean,
+    val javaParameterTypesIfFunction: List<Class<*>>,
+    val javaGenericParameterTypesIfFunction: List<Type>,
     val isStatic: Boolean,
     val equalityMode: T,
 ) {
-    private val javaGenericParameterTypes: List<Type> by lazy(PUBLICATION) {
-        computeJavaGenericParameterTypes().also {
-            check(it.size == javaErasedParameterTypes.size && javaErasedParameterTypes.size == kotlinParameterTypes.size) {
-                "javaGenericParameterTypes.size (${it.size}), javaErasedParameterTypes.size (${javaErasedParameterTypes.size}) and " +
-                        "kotlinParameterTypes.size (${kotlinParameterTypes.size}) must be equal. " +
-                        "For member: '$name'"
-            }
-        }
-    }
-
-    private val isJavaFunctionSignature: Boolean
-        get() = equalityMode == EqualityMode.JavaSignature && kind == SignatureKind.FUNCTION
-
     init {
         check(
             kind != SignatureKind.FIELD_IN_JAVA_CLASS ||
-                    kotlinParameterTypes.isEmpty() && typeParameters.isEmpty() && javaErasedParameterTypes.isEmpty()
+                    kotlinParameterTypes.isEmpty() && typeParameters.isEmpty() && javaParameterTypesIfFunction.isEmpty()
         ) {
             "Inconsistent combination of EquatableCallableSignature values. kind: ${kind}, " +
                     "kotlinParameterTypes.isEmpty(): ${kotlinParameterTypes.isEmpty()}," +
                     "typeParameters.isEmpty(): ${typeParameters.isEmpty()}, " +
-                    "javaErasedParameterTypes.isEmpty(): ${javaErasedParameterTypes.isEmpty()}." +
+                    "javaParameterTypesIfFunction.isEmpty(): ${javaParameterTypesIfFunction.isEmpty()}." +
+                    "For member: '$name'"
+        }
+        check(javaParameterTypesIfFunction.size == javaGenericParameterTypesIfFunction.size) {
+            "javaParameterTypesIfFunction.size (${javaParameterTypesIfFunction.size}) and " +
+                    "javaGenericParameterTypesIfFunction.size (${javaGenericParameterTypesIfFunction.size}) must be equal. " +
                     "For member: '$name'"
         }
     }
@@ -336,17 +292,29 @@ internal class EquatableCallableSignature<T : EqualityMode>(
             jvmNameIfFunction,
             typeParameters,
             kotlinParameterTypes,
-            javaErasedParameterTypes,
-            computeJavaGenericParameterTypes,
-            isSuspend,
+            javaParameterTypesIfFunction,
+            javaGenericParameterTypesIfFunction,
             isStatic,
             equalityMode
         )
 
-    override fun hashCode(): Int =
-        arrayOf<Any>(kind, kotlinParameterTypes.size, isStatic, if (isJavaFunctionSignature) jvmNameIfFunction ?: "" else name)
-            .contentHashCode()
+    override fun hashCode(): Int = when (equalityMode == EqualityMode.JavaSignature && kind == SignatureKind.FUNCTION) {
+        true -> arrayOf<Any>(kind, kotlinParameterTypes.size, isStatic, jvmNameIfFunction ?: "").contentHashCode()
+        false -> arrayOf<Any>(kind, kotlinParameterTypes.size, isStatic, name).contentHashCode()
+    }
 
+    /**
+     * Generally, [areEqualKTypes] is unsafe to use inside [equals] implementations since [areEqualKTypes] is not transitive.
+     *
+     * But when we compare by Kotlin signatures ([EqualityMode.KotlinSignature]),
+     * on the one-hand side of the comparison there are always declared
+     * Kotlin members, which doesn't allow to observe [equals] non-transitivity
+     * (because Kotlin declared members cannot have flexible parameter types)
+     *
+     * When we compare by Java signatures ([EqualityMode.JavaSignature]),
+     * we [coerceFlexibleTypesAndMutabilityRecursive] the types,
+     * which makes [areEqualKTypes] transitive
+     */
     override fun equals(other: Any?): Boolean {
         if (this === other) return true
         if (other !is EquatableCallableSignature<*>) return false
@@ -354,55 +322,81 @@ internal class EquatableCallableSignature<T : EqualityMode>(
             "Equality modes must be the same for member '$name'. Please recreate signatures on inheritance"
         }
         if (kind != other.kind) return false
-        if (isSuspend != other.isSuspend) return false
         if (isStatic != other.isStatic) return false
         if (kotlinParameterTypes.size != other.kotlinParameterTypes.size) return false
-        return if (isJavaFunctionSignature) equalsByJavaSignature(other) else equalsByKotlinSignature(other)
-    }
+        if (equalityMode == EqualityMode.JavaSignature && kind == SignatureKind.FUNCTION) {
+            if (jvmNameIfFunction != other.jvmNameIfFunction) return false
+            if (javaParameterTypesIfFunction.size != other.javaParameterTypesIfFunction.size) return false
+            check(javaParameterTypesIfFunction.size == kotlinParameterTypes.size) {
+                "javaParameterTypesIfFunction.size (${javaParameterTypesIfFunction.size}) and " +
+                        "kotlinParameterTypes.size (${kotlinParameterTypes.size}) must be equal for member '$name'"
+            }
+            for (i in javaParameterTypesIfFunction.indices) {
+                val javaTypeA = javaGenericParameterTypesIfFunction[i]
+                val javaClassA = javaParameterTypesIfFunction[i]
+                val javaTypeB = other.javaGenericParameterTypesIfFunction[i]
+                val javaClassB = other.javaParameterTypesIfFunction[i]
+                val isATypeParameterFromClass = (javaTypeA as? TypeVariable<*>)?.genericDeclaration is Class<*>
+                val isBTypeParameterFromClass = (javaTypeB as? TypeVariable<*>)?.genericDeclaration is Class<*>
+                if (isATypeParameterFromClass || isBTypeParameterFromClass) {
+                    if (javaClassA.isPrimitive != javaClassB.isPrimitive) return false
 
-    private fun equalsByJavaSignature(other: EquatableCallableSignature<*>): Boolean =
-        jvmNameIfFunction == other.jvmNameIfFunction &&
-                javaErasedParameterTypes.indices.all { i -> areEqualJavaParameterTypes(i, other) }
-
-    private fun areEqualJavaParameterTypes(i: Int, other: EquatableCallableSignature<*>): Boolean =
-        if (javaGenericParameterTypes[i].isClassTypeParameter || other.javaGenericParameterTypes[i].isClassTypeParameter) {
-            javaErasedParameterTypes[i].isPrimitive == other.javaErasedParameterTypes[i].isPrimitive &&
                     // Since we don't have type substitutors for Java types, here we abuse KTypes for this purpose
-                    areEqualKTypes(kotlinParameterTypes[i], other.kotlinParameterTypes[i])
+                    // Make types non-flexible and non-mutable to make 'equals' transitive
+                    val kTypeA =
+                        kotlinParameterTypes[i].coerceFlexibleTypesAndMutabilityRecursive(memberNameForDebug = name)
+                    val kTypeB =
+                        other.kotlinParameterTypes[i].coerceFlexibleTypesAndMutabilityRecursive(memberNameForDebug = other.name)
+                    if (!areEqualKTypes(kTypeA, kTypeB)) return false
+                } else {
+                    if (javaClassA != javaClassB) return false
+                }
+            }
         } else {
-            javaErasedParameterTypes[i] == other.javaErasedParameterTypes[i]
-        }
-
-    private fun equalsByKotlinSignature(other: EquatableCallableSignature<*>): Boolean {
-        if (name != other.name) return false
-        val functionTypeParametersEliminator = typeParameters.substitutedWith(other.typeParameters) ?: return false
-        if (!areEqualTypeParameterBounds(functionTypeParametersEliminator, other)) return false
-        for (i in kotlinParameterTypes.indices) {
-            val a = functionTypeParametersEliminator.substituteTopLevelType(kotlinParameterTypes[i], name)
-            val b = other.kotlinParameterTypes[i]
-            if (!areEqualKTypes(a, b)) return false
-        }
-        return true
-    }
-
-    private fun areEqualTypeParameterBounds(substitutor: KTypeSubstitutor, other: EquatableCallableSignature<*>): Boolean {
-        for (i in typeParameters.indices) {
-            val typeParameterA = typeParameters[i]
-            val typeParameterB = other.typeParameters[i]
-            if (typeParameterA.upperBounds.size != typeParameterB.upperBounds.size) return false
-            val equalUpperBounds = typeParameterA.upperBounds
-                .map { substitutor.substituteTopLevelType(it, name) }
-                .sortedUpperBounds(memberNameForDebug = name)
-                .zip(typeParameterB.upperBounds.sortedUpperBounds(memberNameForDebug = other.name))
-                .all { areEqualKTypes(it.first, it.second) }
-            if (!equalUpperBounds) return false
+            if (name != other.name) return false
+            val functionTypeParametersEliminator = typeParameters.substitutedWith(other.typeParameters) ?: return false
+            for (i in typeParameters.indices) {
+                val typeParameterA = typeParameters[i]
+                val typeParameterB = other.typeParameters[i]
+                if (typeParameterA.upperBounds.size != typeParameterB.upperBounds.size) return false
+                val equalUpperBounds = typeParameterA.upperBounds
+                    .map { functionTypeParametersEliminator.substituteTopLevelType(it, name) }
+                    .sortedUpperBounds(memberNameForDebug = name)
+                    .zip(typeParameterB.upperBounds.sortedUpperBounds(memberNameForDebug = other.name))
+                    .all { areEqualKTypes(it.first, it.second) }
+                if (!equalUpperBounds) return false
+            }
+            for (i in kotlinParameterTypes.indices) {
+                val a = functionTypeParametersEliminator.substituteTopLevelType(kotlinParameterTypes[i], name)
+                val b = other.kotlinParameterTypes[i]
+                if (!areEqualKTypes(a, b)) return false
+            }
         }
         return true
     }
 }
 
-private val Type.isClassTypeParameter: Boolean
-    get() = this is TypeVariable<*> && genericDeclaration is Class<*>
+/**
+ * This util function is used to make [areEqualKTypes] transitive and to get red of mutability in types
+ * (e.g. MutableList becomes List).
+ * Type equality is not transitive in Kotlin because of flexible types
+ * (e.g. `String?` != `String` but (`String?` == `String!` and `String` == `String!`)
+ */
+private fun KType.coerceFlexibleTypesAndMutabilityRecursive(memberNameForDebug: String): KType {
+    val self = this
+    if (with(ReflectTypeSystemContext) { (self as? AbstractKType)?.isError() == true }) return self
+    val classifier = classifier
+        ?: error(
+            "Non-denotable parameter types are not possible. " +
+                    "Some parameter types appear non-denotable for type '$this' (${this::class}) which belongs to member '$memberNameForDebug'"
+        )
+    // Recreating type from classifiers erases mutability (e.g., MutableList becomes List)
+    return classifier.createTypeImpl(
+        arguments.map { it.copy(type = it.type?.coerceFlexibleTypesAndMutabilityRecursive(memberNameForDebug)) },
+        nullable = false,
+        annotations
+    )
+}
 
 /**
  * Those upper bounds are already substituted, so equal lists of upper bounds must also have equal names.

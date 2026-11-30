@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
@@ -14,7 +15,7 @@ dependencies {
     testFixturesImplementation(project(":native:external-projects-test-utils"))
     testFixturesImplementation(project(":kotlin-util-klib-metadata"))
     testFixturesApi(testFixtures(project(":native:native.tests")))
-    testFixturesCompileOnly(project(":repo:test-runtime"))
+    testFixturesCompileOnly(testFederationRuntime)
 }
 
 sourceSets {
@@ -23,5 +24,5 @@ sourceSets {
 }
 
 tasks.named("check") {
-    dependsOn(subprojects.map { "${it.path}:check" })
+    dependsOn(subprojects.map { it.tasks.named("check") })
 }

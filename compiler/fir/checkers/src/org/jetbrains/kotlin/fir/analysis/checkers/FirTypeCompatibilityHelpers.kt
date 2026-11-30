@@ -41,7 +41,7 @@ private val FirClassSymbol<*>.isBuiltin get() = isPrimitiveType() || classId == 
 
 internal val TypeInfo.isNullableEnum get() = isEnumClass && type.isMarkedOrFlexiblyNullable
 
-internal fun TypeInfo.isIdentityLess(session: FirSession): Boolean =
+internal fun TypeInfo.isIdentityLess(session: FirSession) =
     session.identityLessPlatformDeterminer.isIdentityLess(this) || isValueClass
 
 internal val TypeInfo.isNotNullPrimitive get() = isPrimitive && !type.isMarkedOrFlexiblyNullable
@@ -51,9 +51,9 @@ private val FirClassSymbol<*>.isFinalClass get() = isClass && isFinal
 // NB: This is what RULES1 means then it says "class".
 private val FirClassSymbol<*>.isClass get() = !isInterface
 
-internal fun ConeKotlinType.isEnum(session: FirSession): Boolean = toRegularClassSymbol(session)?.isEnumClass == true
+internal fun ConeKotlinType.isEnum(session: FirSession) = toRegularClassSymbol(session)?.isEnumClass == true
 
-internal fun ConeKotlinType.isClass(session: FirSession): Boolean = toRegularClassSymbol(session) != null
+internal fun ConeKotlinType.isClass(session: FirSession) = toRegularClassSymbol(session) != null
 
 fun ConeKotlinType.toTypeInfo(session: FirSession): TypeInfo {
     val bounds = collectUpperBounds(session.typeContext).map { it.replaceArgumentsWithStarProjections() }
@@ -104,20 +104,13 @@ private val FirExpression.mostOriginalTypeIfSmartCast: ConeKotlinType
     }
 
 context(context: CheckerContext)
-internal fun FirExpression.toArgumentInfo(): ArgumentInfo {
-    // Don't report any warnings based on unstable smart casts.
-    val expressionWithStableType = when (this) {
-        is FirSmartCastExpression -> this.takeIf { isStable } ?: originalExpression
-        else -> this
-    }
-
-    return ArgumentInfo(
-        expressionWithStableType,
-        userType = expressionWithStableType.resolvedType.finalApproximationOrSelf(),
-        originalType = expressionWithStableType.mostOriginalTypeIfSmartCast.fullyExpandedType().finalApproximationOrSelf(),
+internal fun FirExpression.toArgumentInfo() =
+    ArgumentInfo(
+        this,
+        userType = resolvedType.finalApproximationOrSelf(),
+        originalType = mostOriginalTypeIfSmartCast.fullyExpandedType().finalApproximationOrSelf(),
         context.session,
     )
-}
 
 private fun ConeKotlinType.getCounterpartRelativelyToPlatform(session: FirSession): ConeKotlinType? =
     toKotlinTypeIfPlatform(session) ?: toPlatformTypeIfKotlin(session)
@@ -154,12 +147,4 @@ internal fun shouldReportAsPerRules1(l: TypeInfo, r: TypeInfo): Boolean {
         bothAreConcrete && bothAreClasses -> areUnrelated(l, r)
         else -> false
     }
-}
-
-context(context: CheckerContext)
-internal fun shouldReportWeakEqualityBoundWarning(
-    l: TypeInfo, r: TypeInfo,
-    lBound: TypeInfo, rBound: TypeInfo,
-): Boolean {
-    return !l.isSubtypeOf(rBound) && !r.isSubtypeOf(lBound)
 }

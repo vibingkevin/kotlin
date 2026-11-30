@@ -454,6 +454,54 @@ interface KotlinMultiplatformSourceSetConventions {
     val NamedDomainObjectContainer<KotlinSourceSet>.mingwTest: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
+     * Static accessor for shared kotlin Source Set between all declared Ohos targets.
+     * Declare at least one of the targets mentioned above to access this source set.
+     * If no targets were declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    ohosArm64()
+     *    ohosX64()
+     *
+     *    sourceSets {
+     *      ohosMain.dependencies {
+     *          // Add ohosMain dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     *
+     * @since 1.9.20
+     */
+    val NamedDomainObjectContainer<KotlinSourceSet>.ohosMain: NamedDomainObjectProvider<KotlinSourceSet>
+
+    /**
+     * Static accessor for shared kotlin Source Set between all declared Ohos targets.
+     * Declare at least one of the targets mentioned above to access this source set.
+     * If no targets were declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    ohosArm64()
+     *    ohosX64()
+     *
+     *    sourceSets {
+     *      ohosTest.dependencies {
+     *          // Add ohosTest dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     *
+     * @since 1.9.20
+     */
+    val NamedDomainObjectContainer<KotlinSourceSet>.ohosTest: NamedDomainObjectProvider<KotlinSourceSet>
+
+    /**
      * Static accessor for shared kotlin Source Set between all declared Android Native targets.
      * Declare at least one of the targets mentioned above to access this source set.
      * If no targets were declared, accessing this source set will cause a runtime error during configuration time.
@@ -770,7 +818,6 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.androidNativeArm32Main: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -794,7 +841,6 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.androidNativeArm32Test: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -818,7 +864,6 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.androidNativeArm64Main: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -842,7 +887,6 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.androidNativeArm64Test: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -866,7 +910,6 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.androidNativeX64Main: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -890,7 +933,6 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.androidNativeX64Test: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -914,7 +956,6 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.androidNativeX86Main: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -938,7 +979,6 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.androidNativeX86Test: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -1286,7 +1326,7 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.macosX64Main: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -1310,7 +1350,7 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.macosX64Test: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -1359,6 +1399,98 @@ interface KotlinMultiplatformSourceSetConventions {
      */
     val NamedDomainObjectContainer<KotlinSourceSet>.mingwX64Test: NamedDomainObjectProvider<KotlinSourceSet>
 
+    /**
+     * Static accessor for the main Kotlin Source Set of ohosArm64 target.
+     * Declare ohosArm64 target to access this source set.
+     * If ohosArm64 target wasn't declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    ohosArm64() // Target is declared, ohosArm64Main source set is created
+     *
+     *    sourceSets {
+     *      ohosArm64Main.dependencies {
+     *          // Add ohosArm64Main dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     *
+     * @since 2.0.20
+     */ 
+    val NamedDomainObjectContainer<KotlinSourceSet>.ohosArm64Main: NamedDomainObjectProvider<KotlinSourceSet>
+    
+    /**
+     * Static accessor for the test Kotlin Source Set of ohosArm64 target.
+     * Declare ohosArm64 target to access this source set.
+     * If ohosArm64 target wasn't declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    ohosArm64() // Target is declared, ohosArm64Test source set is created
+     *
+     *    sourceSets {
+     *      ohosArm64Test.dependencies {
+     *          // Add ohosArm64Test dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     *
+     * @since 2.0.20
+     */
+    val NamedDomainObjectContainer<KotlinSourceSet>.ohosArm64Test: NamedDomainObjectProvider<KotlinSourceSet>
+
+    /**
+     * Static accessor for the main Kotlin Source Set of ohosX64 target.
+     * Declare ohosX64 target to access this source set.
+     * If ohosX64 target wasn't declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    ohosX64() // Target is declared, ohosX64Main source set is created
+     *
+     *    sourceSets {
+     *      ohosX64Main.dependencies {
+     *          // Add ohosX64Main dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     * 
+     * @since 2.0.20
+     */
+    val NamedDomainObjectContainer<KotlinSourceSet>.ohosX64Main: NamedDomainObjectProvider<KotlinSourceSet>
+
+    /**
+     * Static accessor for the test Kotlin Source Set of ohosX64 target.
+     * Declare ohosX64 target to access this source set.
+     * If ohosX64 target wasn't declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    ohosX64() // Target is declared, ohosX64Test source set is created
+     *
+     *    sourceSets {
+     *      ohosX64Test.dependencies {
+     *          // Add ohosX64Test dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     *
+     * @since 2.0.20
+     */
+    val NamedDomainObjectContainer<KotlinSourceSet>.ohosX64Test: NamedDomainObjectProvider<KotlinSourceSet>
+    
     /**
      * Static accessor for the main Kotlin Source Set of tvosArm64 target.
      * Declare tvosArm64 target to access this source set.
@@ -1472,7 +1604,7 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.tvosX64Main: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -1496,8 +1628,54 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.tvosX64Test: NamedDomainObjectProvider<KotlinSourceSet>
+
+    /**
+     * Static accessor for the main Kotlin Source Set of watchosArm32 target.
+     * Declare watchosArm32 target to access this source set.
+     * If watchosArm32 target wasn't declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    watchosArm32() // Target is declared, watchosArm32Main source set is created
+     *
+     *    sourceSets {
+     *      watchosArm32Main.dependencies {
+     *          // Add watchosArm32Main dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     *
+     * @since 2.0.20
+     */
+    val NamedDomainObjectContainer<KotlinSourceSet>.watchosArm32Main: NamedDomainObjectProvider<KotlinSourceSet>
+
+    /**
+     * Static accessor for the test Kotlin Source Set of watchosArm32 target.
+     * Declare watchosArm32 target to access this source set.
+     * If watchosArm32 target wasn't declared, accessing this source set will cause a runtime error during configuration time.
+     *
+     * Sample:
+     *
+     * ```kotlin
+     * kotlin {
+     *    watchosArm32() // Target is declared, watchosArm32Test source set is created
+     *
+     *    sourceSets {
+     *      watchosArm32Test.dependencies {
+     *          // Add watchosArm32Test dependencies here
+     *      }
+     *    }
+     * }
+     * ```
+     *
+     * @since 2.0.20
+     */
+    val NamedDomainObjectContainer<KotlinSourceSet>.watchosArm32Test: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
      * Static accessor for the main Kotlin Source Set of watchosArm64 target.
@@ -1658,7 +1836,7 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.watchosX64Main: NamedDomainObjectProvider<KotlinSourceSet>
 
     /**
@@ -1682,7 +1860,7 @@ interface KotlinMultiplatformSourceSetConventions {
      *
      * @since 2.0.20
      */
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     val NamedDomainObjectContainer<KotlinSourceSet>.watchosX64Test: NamedDomainObjectProvider<KotlinSourceSet>
 
     // endregion
@@ -1830,3 +2008,7 @@ interface KotlinMultiplatformSourceSetConventions {
         configure: LanguageSettingsBuilder.() -> Unit,
     ): Unit = this { languageSettings(configure) }
 }
+
+
+
+

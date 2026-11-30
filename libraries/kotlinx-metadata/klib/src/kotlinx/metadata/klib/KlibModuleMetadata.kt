@@ -6,8 +6,9 @@
 package kotlinx.metadata.klib
 
 import kotlinx.metadata.klib.impl.*
+import kotlinx.metadata.klib.impl.readHeader
+import kotlinx.metadata.klib.impl.writeHeader
 import kotlinx.metadata.klib.impl.KlibMetadataVersionWriteExtension
-import org.jetbrains.kotlin.library.metadata.KlibMetadataProtoBuf
 import kotlin.metadata.internal.common.KmModuleFragment
 import kotlin.metadata.internal.*
 import org.jetbrains.kotlin.library.metadata.parseModuleHeader
@@ -16,46 +17,34 @@ import org.jetbrains.kotlin.metadata.ProtoBuf
 import org.jetbrains.kotlin.metadata.deserialization.MetadataVersion
 import org.jetbrains.kotlin.metadata.deserialization.NameResolverImpl
 import org.jetbrains.kotlin.serialization.ApproximatingStringTable
-import kotlin.metadata.KmAnnotation
-import kotlin.metadata.KmType
 
 /**
- * The strategy that allows customizing the already read Km* entities.
+ * Allows to modify the way fragments of the single package are read by [KlibModuleMetadata.readStrict] and [KlibModuleMetadata.readLenient].
+ * For example, it may be convenient to join fragments into a single one.
  */
 interface KlibModuleFragmentReadStrategy {
-    /**
-     * Allows to modify the way fragments of the single package are read by [KlibModuleMetadata.readStrict] and
-     * [KlibModuleMetadata.readLenient]. For example, it may be convenient to join fragments into a single one.
-     */
-    fun processModuleParts(parts: List<KmModuleFragment>): List<KmModuleFragment> = parts
-
-    /**
-     * Allows post-processing [KmType] after deserializing it.
-     */
-    fun processType(type: KmType) {}
-
-    /**
-     * Allows post-processing [KmAnnotation] after deserializing it.
-     */
-    fun processAnnotation(annotation: KmAnnotation) {}
+    fun processModuleParts(parts: List<KmModuleFragment>): List<KmModuleFragment>
 
     companion object {
-        val DEFAULT = object : KlibModuleFragmentReadStrategy {}
+        val DEFAULT = object : KlibModuleFragmentReadStrategy {
+            override fun processModuleParts(parts: List<KmModuleFragment>) =
+                parts
+        }
     }
 }
 
 /**
- * The strategy that allows customizing Km* entities before writing them.
+ * Allows to modify the way module fragments are written by [KlibModuleMetadata.write].
+ * For example, splitting big fragments into several small one allows to improve IDE performance.
  */
 interface KlibModuleFragmentWriteStrategy {
-    /**
-     * Allows to modify the way module fragments are written by [KlibModuleMetadata.write].
-     * For example, splitting big fragments into several small one allows to improve IDE performance.
-     */
-    fun processPackageParts(parts: List<KmModuleFragment>): List<KmModuleFragment> = parts
+    fun processPackageParts(parts: List<KmModuleFragment>): List<KmModuleFragment>
 
     companion object {
-        val DEFAULT = object : KlibModuleFragmentWriteStrategy {}
+        val DEFAULT = object : KlibModuleFragmentWriteStrategy {
+            override fun processPackageParts(parts: List<KmModuleFragment>): List<KmModuleFragment> =
+                parts
+        }
     }
 }
 
@@ -133,18 +122,13 @@ class KlibModuleMetadata(
         ): KlibModuleMetadata {
             checkMetadataVersionForRead(library.metadataVersion, lenient)
 
-            val moduleHeader = parseModuleHeader(library.moduleHeaderData)
-            val moduleFragments = moduleHeader.packageFragmentNameList.flatMap { packageFqName ->
+            val moduleHeaderProto = parseModuleHeader(library.moduleHeaderData)
+            val moduleHeader = moduleHeaderProto.readHeader()
+            val moduleFragments = moduleHeader.packageFragmentName.flatMap { packageFqName ->
                 library.packageMetadataParts(packageFqName).map { part ->
                     val packageFragment = parsePackageFragment(library.packageMetadata(packageFqName, part))
                     val nameResolver = NameResolverImpl(packageFragment.strings, packageFragment.qualifiedNames)
-                    val readExtensions = if (readStrategy !== KlibModuleFragmentReadStrategy.DEFAULT)
-                        listOf(
-                            KlibTypeReadExtension(readStrategy::processType),
-                            KlibAnnotationReadExtension(readStrategy::processAnnotation)
-                        )
-                    else emptyList()
-                    packageFragment.toKmModuleFragment(nameResolver, readExtensions)
+                    packageFragment.toKmModuleFragment(nameResolver)
                 }.let(readStrategy::processModuleParts)
             }
             return KlibModuleMetadata(
@@ -179,8 +163,11 @@ class KlibModuleMetadata(
             .groupBy(KmModuleFragment::fqNameOrFail)
             .mapValues { writeStrategy.processPackageParts(it.value) }
 
-        val packageFragmentNames: List<String> = groupedFragments.map { it.key }
-        val emptyPackageFragmentNames: List<String> = groupedFragments.filter { it.value.all(KmModuleFragment::isEmpty) }.map { it.key }
+        val header = KlibHeader(
+            name,
+            groupedFragments.map { it.key },
+            groupedFragments.filter { it.value.all(KmModuleFragment::isEmpty) }.map { it.key },
+        )
         val versionExt = KlibMetadataVersionWriteExtension(metadataVersion)
         val groupedProtos = groupedFragments.mapValues { [_, fragments] ->
             fragments.map { mf ->
@@ -189,14 +176,11 @@ class KlibModuleMetadata(
             }
         }
         // This context and string table is only required for module-level annotations.
+        val c = WriteContext(ApproximatingStringTable())
         return SerializedKlibMetadata(
-            KlibMetadataProtoBuf.Header.newBuilder().also { proto ->
-                proto.moduleName = wrapModuleName(name)
-                proto.addAllPackageFragmentName(packageFragmentNames)
-                proto.addAllEmptyPackage(emptyPackageFragmentNames)
-            }.build().toByteArray(),
+            header.writeHeader(c).build().toByteArray(),
             groupedProtos.map { it.value.map(ProtoBuf.PackageFragment::toByteArray) },
-            packageFragmentNames,
+            header.packageFragmentName,
             metadataVersion,
         )
     }
@@ -207,8 +191,3 @@ private fun KmModuleFragment.fqNameOrFail(): String =
 
 private fun KmModuleFragment.isEmpty(): Boolean =
     classes.isEmpty() && (pkg?.let { it.functions.isEmpty() && it.properties.isEmpty() && it.typeAliases.isEmpty() } ?: true)
-
-private fun wrapModuleName(moduleName: String): String =
-    moduleName
-        .let { if (it.startsWith("<")) it else "<$it" }
-        .let { if (it.endsWith(">")) it else "$it>" }

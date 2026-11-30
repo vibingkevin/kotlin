@@ -1,0 +1,8 @@
+package = platform.InputKit.Input
+headers = multimodalinput/oh_axis_type.h multimodalinput/oh_input_manager.h multimodalinput/oh_key_code.h multimodalinput/oh_pointer_style.h
+headerFilter = multimodalinput/**
+linkerOpts = -lohinput
+strictEnums = InputEvent_AxisType
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

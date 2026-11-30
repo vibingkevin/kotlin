@@ -6,7 +6,6 @@
 package org.jetbrains.kotlin.ir.inline.diagnostics
 
 import org.jetbrains.kotlin.config.LanguageFeature
-import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactoryToRendererMap
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticsContainer
 import org.jetbrains.kotlin.diagnostics.rendering.BaseDiagnosticRendererFactory
@@ -22,23 +21,21 @@ import com.intellij.psi.PsiElement
 import org.jetbrains.kotlin.diagnostics.*
 
 object IrInlinerErrors : KtDiagnosticsContainer() {
-    val IR_PRIVATE_TYPE_USED_IN_NON_PRIVATE_INLINE_FUNCTION by
-    deprecationError3<PsiElement, Visibility, IrDeclaration, IrDeclaration>(
+    val IR_PRIVATE_TYPE_USED_IN_NON_PRIVATE_INLINE_FUNCTION by deprecationError2<PsiElement, IrDeclaration, IrDeclaration>(
         LanguageFeature.ForbidExposureOfPrivateTypesInNonPrivateInlineFunctionsInKlibs,
     )
 
     val IR_PRIVATE_TYPE_USED_IN_NON_PRIVATE_INLINE_FUNCTION_CASCADING by
-    deprecationError4<PsiElement, Visibility, IrDeclaration, IrDeclaration, List<IrInlinedFunctionBlock>>(
+    deprecationError3<PsiElement, IrDeclaration, IrDeclaration, List<IrInlinedFunctionBlock>>(
         LanguageFeature.ForbidExposureOfPrivateTypesInNonPrivateInlineFunctionsInKlibs,
     )
 
-    val IR_PRIVATE_CALLABLE_REFERENCED_BY_NON_PRIVATE_INLINE_FUNCTION by
-    deprecationError3<PsiElement, Visibility, IrDeclaration, IrDeclaration>(
+    val IR_PRIVATE_CALLABLE_REFERENCED_BY_NON_PRIVATE_INLINE_FUNCTION by deprecationError2<PsiElement, IrDeclaration, IrDeclaration>(
         LanguageFeature.ForbidExposingLessVisibleTypesInInline,
     )
 
     val IR_PRIVATE_CALLABLE_REFERENCED_BY_NON_PRIVATE_INLINE_FUNCTION_CASCADING by
-    deprecationError4<PsiElement, Visibility, IrDeclaration, IrDeclaration, List<IrInlinedFunctionBlock>>(
+    deprecationError3<PsiElement, IrDeclaration, IrDeclaration, List<IrInlinedFunctionBlock>>(
         LanguageFeature.ForbidExposingLessVisibleTypesInInline,
     )
 
@@ -53,30 +50,26 @@ internal object KtDefaultSerializationErrorMessages : BaseDiagnosticRendererFact
     override val MAP by KtDiagnosticFactoryToRendererMap("KT") { map ->
         map.put(
             IrInlinerErrors.IR_PRIVATE_TYPE_USED_IN_NON_PRIVATE_INLINE_FUNCTION,
-            "Public-API {0} inline {1} accesses a non Public-API {2}.",
-            KtDiagnosticRenderers.VISIBILITY,
+            "Public-API inline {0} accesses a non Public-API {1}.",
             IrDiagnosticRenderers.DECLARATION_KIND,
             IrDiagnosticRenderers.DECLARATION_KIND,
         )
         map.put(
             IrInlinerErrors.IR_PRIVATE_TYPE_USED_IN_NON_PRIVATE_INLINE_FUNCTION_CASCADING,
-            "Public-API {0} inline {1} accesses a non Public-API {2}. This can happen as a result of cascaded inlining of the following functions:\n{3}\n",
-            KtDiagnosticRenderers.VISIBILITY,
+            "Public-API inline {0} accesses a non Public-API {1}. This can happen as a result of cascaded inlining of the following functions:\n{2}\n",
             IrDiagnosticRenderers.DECLARATION_KIND,
             IrDiagnosticRenderers.DECLARATION_KIND_AND_NAME,
             Renderer<List<IrInlinedFunctionBlock>>(::renderCascadingInlining)
         )
         map.put(
             IrInlinerErrors.IR_PRIVATE_CALLABLE_REFERENCED_BY_NON_PRIVATE_INLINE_FUNCTION,
-            "Public-API {0} inline {1} references a non Public-API {2}.",
-            KtDiagnosticRenderers.VISIBILITY,
+            "Public-API inline {0} references a non Public-API {1}.",
             IrDiagnosticRenderers.DECLARATION_KIND,
             IrDiagnosticRenderers.DECLARATION_KIND,
         )
         map.put(
             IrInlinerErrors.IR_PRIVATE_CALLABLE_REFERENCED_BY_NON_PRIVATE_INLINE_FUNCTION_CASCADING,
-            "Public-API {0} inline {1} references a non Public-API {2}. This can happen as a result of cascaded inlining of the following functions:\n{3}\n",
-            KtDiagnosticRenderers.VISIBILITY,
+            "Public-API inline {0} references a non Public-API {1}. This can happen as a result of cascaded inlining of the following functions:\n{2}\n",
             IrDiagnosticRenderers.DECLARATION_KIND,
             IrDiagnosticRenderers.DECLARATION_KIND_AND_NAME,
             Renderer<List<IrInlinedFunctionBlock>>(::renderCascadingInlining)
@@ -87,15 +80,13 @@ internal object KtDefaultSerializationErrorMessages : BaseDiagnosticRendererFact
     private fun renderCascadingInlining(inlinedFunctionBlocks: List<IrInlinedFunctionBlock>) =
         buildString {
             inlinedFunctionBlocks.reversed().forEach { inlinedFunctionBlock ->
-                val renderedFunction = inlinedFunctionBlock.inlinedFunctionSymbol?.owner
-                    ?.dumpKotlinLike(
+                appendLine(
+                    inlinedFunctionBlock.inlinedFunctionSymbol!!.owner.dumpKotlinLike(
                         KotlinLikeDumpOptions(
                             bodyPrintingStrategy = BodyPrintingStrategy.NO_BODIES
                         )
-                    )
-                    ?.trim()
-                    ?: "<unknown>"
-                appendLine(renderedFunction)
+                    ).trim()
+                )
             }
         }
 }

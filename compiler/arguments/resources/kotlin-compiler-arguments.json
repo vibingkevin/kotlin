@@ -1,5 +1,5 @@
 {
-    "schemaVersion": 6,
+    "schemaVersion": 5,
     "releases": [
         {
             "name": "1.0.0",
@@ -402,12 +402,6 @@
             "major": 2,
             "minor": 6,
             "patch": 0
-        },
-        {
-            "name": "2.7.0",
-            "major": 2,
-            "minor": 7,
-            "patch": 0
         }
     ],
     "types": {
@@ -527,7 +521,7 @@
                     "releaseVersionsMetadata": {
                         "introducedVersion": "2.1.0",
                         "stabilizedVersion": "2.2.0",
-                        "deprecatedVersion": "2.5.0",
+                        "deprecatedVersion": null,
                         "removedVersion": null
                     }
                 },
@@ -553,7 +547,7 @@
                     "name": "2.5",
                     "releaseVersionsMetadata": {
                         "introducedVersion": "2.2.20",
-                        "stabilizedVersion": "2.5.0",
+                        "stabilizedVersion": null,
                         "deprecatedVersion": null,
                         "removedVersion": null
                     }
@@ -562,15 +556,6 @@
                     "name": "2.6",
                     "releaseVersionsMetadata": {
                         "introducedVersion": "2.4.20",
-                        "stabilizedVersion": null,
-                        "deprecatedVersion": null,
-                        "removedVersion": null
-                    }
-                },
-                {
-                    "name": "2.7",
-                    "releaseVersionsMetadata": {
-                        "introducedVersion": "2.5.0",
                         "stabilizedVersion": null,
                         "deprecatedVersion": null,
                         "removedVersion": null
@@ -757,15 +742,6 @@
                     "releaseVersionsMetadata": {
                         "introducedVersion": "2.4.0",
                         "stabilizedVersion": "2.4.0",
-                        "deprecatedVersion": null,
-                        "removedVersion": null
-                    }
-                },
-                {
-                    "name": "27",
-                    "releaseVersionsMetadata": {
-                        "introducedVersion": "2.5.0",
-                        "stabilizedVersion": "2.5.0",
                         "deprecatedVersion": null,
                         "removedVersion": null
                     }
@@ -1347,15 +1323,6 @@
                         "deprecatedVersion": null,
                         "removedVersion": null
                     }
-                },
-                {
-                    "name": "27",
-                    "releaseVersionsMetadata": {
-                        "introducedVersion": "2.5.0",
-                        "stabilizedVersion": "2.5.0",
-                        "deprecatedVersion": null,
-                        "removedVersion": null
-                    }
                 }
             ]
         },
@@ -1548,15 +1515,6 @@
                         "deprecatedVersion": null,
                         "removedVersion": null
                     }
-                },
-                {
-                    "name": "allow-all",
-                    "releaseVersionsMetadata": {
-                        "introducedVersion": "2.4.20",
-                        "stabilizedVersion": null,
-                        "deprecatedVersion": null,
-                        "removedVersion": null
-                    }
                 }
             ]
         },
@@ -1577,15 +1535,6 @@
                     "releaseVersionsMetadata": {
                         "introducedVersion": "1.0.0",
                         "stabilizedVersion": "1.0.0",
-                        "deprecatedVersion": null,
-                        "removedVersion": null
-                    }
-                },
-                {
-                    "name": "es2020",
-                    "releaseVersionsMetadata": {
-                        "introducedVersion": "2.5.0",
-                        "stabilizedVersion": null,
                         "deprecatedVersion": null,
                         "removedVersion": null
                     }
@@ -2284,14 +2233,8 @@
                         "shortName": null,
                         "deprecatedName": null,
                         "description": {
-                            "current": "Force the compiler to report errors on all public API declarations and non-local functions without an explicit return type.\nUse the 'warning' level to issue warnings instead of errors.\nThis flag partially enables functionality of `-Xexplicit-api` flag, so please don't use them altogether",
-                            "valueInVersions": [
-                                {
-                                    "minReleaseVersion": "2.0.20",
-                                    "maxReleaseVersion": "2.4.20",
-                                    "value": "Force the compiler to report errors on all public API declarations without an explicit return type.\nUse the 'warning' level to issue warnings instead of errors.\nThis flag partially enables functionality of `-Xexplicit-api` flag, so please don't use them altogether"
-                                }
-                            ]
+                            "current": "Force the compiler to report errors on all public API declarations without an explicit return type.\nUse the 'warning' level to issue warnings instead of errors.\nThis flag partially enables functionality of `-Xexplicit-api` flag, so please don't use them altogether",
+                            "valueInVersions": []
                         },
                         "delimiter": null,
                         "affectsCompilationOutcome": true,
@@ -2601,51 +2544,6 @@
                         "deprecatedMessage": null
                     },
                     {
-                        "name": "Xallow-pre-17-runtime-jdk",
-                        "shortName": null,
-                        "deprecatedName": null,
-                        "description": {
-                            "current": "Temporarily allow running Kotlin compiler with JDK older than JDK 17. This option will not work starting Kotlin 2.5.20-Beta1. See https://jb.gg/kotlin-compiler-jdk-17-migration for more details.",
-                            "valueInVersions": []
-                        },
-                        "delimiter": null,
-                        "affectsCompilationOutcome": true,
-                        "restrictedToCompilerPhase": null,
-                        "valueType": {
-                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                            "isNullable": {
-                                "current": false,
-                                "valueInVersions": []
-                            },
-                            "defaultValue": {
-                                "current": false,
-                                "valueInVersions": []
-                            }
-                        },
-                        "valueDescription": {
-                            "current": null,
-                            "valueInVersions": []
-                        },
-                        "releaseVersionsMetadata": {
-                            "introducedVersion": "2.5.0",
-                            "stabilizedVersion": null,
-                            "deprecatedVersion": null,
-                            "removedVersion": null
-                        },
-                        "argumentType": {
-                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                            "isNullable": {
-                                "current": false,
-                                "valueInVersions": []
-                            },
-                            "defaultValue": {
-                                "current": false,
-                                "valueInVersions": []
-                            }
-                        },
-                        "deprecatedMessage": null
-                    },
-                    {
                         "name": "Xallow-reified-type-in-catch",
                         "shortName": null,
                         "deprecatedName": null,
@@ -2832,51 +2730,6 @@
                         "deprecatedMessage": null
                     },
                     {
-                        "name": "Xcallable-references-to-contextual",
-                        "shortName": null,
-                        "deprecatedName": null,
-                        "description": {
-                            "current": "Enable callable references to contextual declarations.",
-                            "valueInVersions": []
-                        },
-                        "delimiter": null,
-                        "affectsCompilationOutcome": true,
-                        "restrictedToCompilerPhase": null,
-                        "valueType": {
-                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                            "isNullable": {
-                                "current": false,
-                                "valueInVersions": []
-                            },
-                            "defaultValue": {
-                                "current": false,
-                                "valueInVersions": []
-                            }
-                        },
-                        "valueDescription": {
-                            "current": null,
-                            "valueInVersions": []
-                        },
-                        "releaseVersionsMetadata": {
-                            "introducedVersion": "2.5.0",
-                            "stabilizedVersion": null,
-                            "deprecatedVersion": null,
-                            "removedVersion": null
-                        },
-                        "argumentType": {
-                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                            "isNullable": {
-                                "current": false,
-                                "valueInVersions": []
-                            },
-                            "defaultValue": {
-                                "current": false,
-                                "valueInVersions": []
-                            }
-                        },
-                        "deprecatedMessage": null
-                    },
-                    {
                         "name": "Xcheck-phase-conditions",
                         "shortName": null,
                         "deprecatedName": null,
@@ -3006,51 +2859,6 @@
                             },
                             "isNullable": {
                                 "current": true,
-                                "valueInVersions": []
-                            }
-                        },
-                        "deprecatedMessage": null
-                    },
-                    {
-                        "name": "Xcompanion-blocks",
-                        "shortName": null,
-                        "deprecatedName": null,
-                        "description": {
-                            "current": "Enables companion blocks.",
-                            "valueInVersions": []
-                        },
-                        "delimiter": null,
-                        "affectsCompilationOutcome": true,
-                        "restrictedToCompilerPhase": null,
-                        "valueType": {
-                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                            "isNullable": {
-                                "current": false,
-                                "valueInVersions": []
-                            },
-                            "defaultValue": {
-                                "current": false,
-                                "valueInVersions": []
-                            }
-                        },
-                        "valueDescription": {
-                            "current": null,
-                            "valueInVersions": []
-                        },
-                        "releaseVersionsMetadata": {
-                            "introducedVersion": "2.5.0",
-                            "stabilizedVersion": null,
-                            "deprecatedVersion": null,
-                            "removedVersion": null
-                        },
-                        "argumentType": {
-                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                            "isNullable": {
-                                "current": false,
-                                "valueInVersions": []
-                            },
-                            "defaultValue": {
-                                "current": false,
                                 "valueInVersions": []
                             }
                         },
@@ -3311,7 +3119,7 @@
                             "introducedVersion": "1.6.20",
                             "stabilizedVersion": null,
                             "deprecatedVersion": null,
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -3497,7 +3305,7 @@
                             "introducedVersion": "2.1.0",
                             "stabilizedVersion": null,
                             "deprecatedVersion": null,
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -4380,6 +4188,51 @@
                         "deprecatedMessage": null
                     },
                     {
+                        "name": "Xfragment-incremental-classpath",
+                        "shortName": null,
+                        "deprecatedName": null,
+                        "description": {
+                            "current": "Declare common klib incremental dependencies (results from the previous compilation) for the specific fragment.    \nThis argument can be specified for any HMPP module except the platform leaf module: it takes incremental\n  dependencies from the platform specific incremental service.",
+                            "valueInVersions": []
+                        },
+                        "delimiter": "None",
+                        "affectsCompilationOutcome": true,
+                        "restrictedToCompilerPhase": null,
+                        "valueType": {
+                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringArrayType",
+                            "defaultValue": {
+                                "current": null,
+                                "valueInVersions": []
+                            },
+                            "isNullable": {
+                                "current": true,
+                                "valueInVersions": []
+                            }
+                        },
+                        "valueDescription": {
+                            "current": "<fragment name>:<path>",
+                            "valueInVersions": []
+                        },
+                        "releaseVersionsMetadata": {
+                            "introducedVersion": "2.4.20",
+                            "stabilizedVersion": null,
+                            "deprecatedVersion": null,
+                            "removedVersion": null
+                        },
+                        "argumentType": {
+                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringArrayType",
+                            "defaultValue": {
+                                "current": null,
+                                "valueInVersions": []
+                            },
+                            "isNullable": {
+                                "current": true,
+                                "valueInVersions": []
+                            }
+                        },
+                        "deprecatedMessage": null
+                    },
+                    {
                         "name": "Xfragment-refines",
                         "shortName": null,
                         "deprecatedName": null,
@@ -4634,7 +4487,7 @@
                             "introducedVersion": "1.9.0",
                             "stabilizedVersion": null,
                             "deprecatedVersion": null,
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -4679,7 +4532,7 @@
                             "introducedVersion": "1.3.50",
                             "stabilizedVersion": null,
                             "deprecatedVersion": null,
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -4724,7 +4577,7 @@
                             "introducedVersion": "1.1.3",
                             "stabilizedVersion": null,
                             "deprecatedVersion": "2.4.20",
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
@@ -5174,7 +5027,7 @@
                             "introducedVersion": "1.2.20",
                             "stabilizedVersion": null,
                             "deprecatedVersion": null,
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -5219,7 +5072,7 @@
                             "introducedVersion": "1.1.60",
                             "stabilizedVersion": null,
                             "deprecatedVersion": null,
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -5779,14 +5632,8 @@
                         "shortName": null,
                         "deprecatedName": null,
                         "description": {
-                            "current": "Run Kotlin REPL.",
-                            "valueInVersions": [
-                                {
-                                    "minReleaseVersion": "2.2.0",
-                                    "maxReleaseVersion": "2.4.20",
-                                    "value": "Run Kotlin REPL (deprecated)"
-                                }
-                            ]
+                            "current": "Run Kotlin REPL (deprecated)",
+                            "valueInVersions": []
                         },
                         "delimiter": null,
                         "affectsCompilationOutcome": true,
@@ -5809,7 +5656,7 @@
                         "releaseVersionsMetadata": {
                             "introducedVersion": "2.2.0",
                             "stabilizedVersion": null,
-                            "deprecatedVersion": "2.2.0",
+                            "deprecatedVersion": null,
                             "removedVersion": null
                         },
                         "argumentType": {
@@ -5823,7 +5670,7 @@
                                 "valueInVersions": []
                             }
                         },
-                        "deprecatedMessage": "REPL is deprecated."
+                        "deprecatedMessage": null
                     },
                     {
                         "name": "Xreport-all-warnings",
@@ -6190,14 +6037,8 @@
                         "shortName": null,
                         "deprecatedName": null,
                         "description": {
-                            "current": "Suppress error about API version greater than language version.",
-                            "valueInVersions": [
-                                {
-                                    "minReleaseVersion": "2.0.0",
-                                    "maxReleaseVersion": "2.4.20",
-                                    "value": "Suppress error about API version greater than language version.\nWarning: This is temporary solution (see KT-63712) intended to be used only for stdlib build."
-                                }
-                            ]
+                            "current": "Suppress error about API version greater than language version.\nWarning: This is temporary solution (see KT-63712) intended to be used only for stdlib build.",
+                            "valueInVersions": []
                         },
                         "delimiter": null,
                         "affectsCompilationOutcome": true,
@@ -6220,8 +6061,8 @@
                         "releaseVersionsMetadata": {
                             "introducedVersion": "2.0.0",
                             "stabilizedVersion": null,
-                            "deprecatedVersion": "2.0.0",
-                            "removedVersion": "2.5.0"
+                            "deprecatedVersion": null,
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -6234,7 +6075,7 @@
                                 "valueInVersions": []
                             }
                         },
-                        "deprecatedMessage": "This is temporary solution (see KT-63712) intended to be used only for stdlib build."
+                        "deprecatedMessage": null
                     },
                     {
                         "name": "Xsuppress-version-warnings",
@@ -6286,19 +6127,8 @@
                         "shortName": null,
                         "deprecatedName": null,
                         "description": {
-                            "current": "Suppress specified warning module-wide.",
-                            "valueInVersions": [
-                                {
-                                    "minReleaseVersion": "2.2.0",
-                                    "maxReleaseVersion": "2.4.20",
-                                    "value": "Suppress specified warning module-wide. This option is deprecated in favor of \"-Xwarning-level\" flag"
-                                },
-                                {
-                                    "minReleaseVersion": "2.1.0",
-                                    "maxReleaseVersion": "2.1.21",
-                                    "value": "Suppress specified warning module-wide."
-                                }
-                            ]
+                            "current": "Suppress specified warning module-wide. This option is deprecated in favor of \"-Xwarning-level\" flag",
+                            "valueInVersions": []
                         },
                         "delimiter": null,
                         "affectsCompilationOutcome": true,
@@ -6321,8 +6151,8 @@
                         "releaseVersionsMetadata": {
                             "introducedVersion": "2.1.0",
                             "stabilizedVersion": null,
-                            "deprecatedVersion": "2.2.0",
-                            "removedVersion": "2.5.0"
+                            "deprecatedVersion": null,
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.StringListType",
@@ -6335,7 +6165,7 @@
                                 "valueInVersions": []
                             }
                         },
-                        "deprecatedMessage": "Use '-Xwarning-level=<WARNING_NAME>:disabled' instead (and the same for other warnings)."
+                        "deprecatedMessage": null
                     },
                     {
                         "name": "Xunrestricted-builder-inference",
@@ -6367,7 +6197,7 @@
                             "introducedVersion": "1.5.30",
                             "stabilizedVersion": null,
                             "deprecatedVersion": null,
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -6412,7 +6242,7 @@
                             "introducedVersion": "2.1.0",
                             "stabilizedVersion": null,
                             "deprecatedVersion": "2.2.20",
-                            "removedVersion": "2.5.0"
+                            "removedVersion": null
                         },
                         "argumentType": {
                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -6432,14 +6262,8 @@
                         "shortName": null,
                         "deprecatedName": null,
                         "description": {
-                            "current": "Compile using frontend IR internal incremental compilation.",
-                            "valueInVersions": [
-                                {
-                                    "minReleaseVersion": "1.7.0",
-                                    "maxReleaseVersion": "2.4.20",
-                                    "value": "Compile using frontend IR internal incremental compilation.\nWarning: This feature is not yet production-ready."
-                                }
-                            ]
+                            "current": "Compile using frontend IR internal incremental compilation.\nWarning: This feature is not yet production-ready.",
+                            "valueInVersions": []
                         },
                         "delimiter": null,
                         "affectsCompilationOutcome": true,
@@ -6462,7 +6286,7 @@
                         "releaseVersionsMetadata": {
                             "introducedVersion": "1.7.0",
                             "stabilizedVersion": null,
-                            "deprecatedVersion": "2.5.0",
+                            "deprecatedVersion": null,
                             "removedVersion": null
                         },
                         "argumentType": {
@@ -7480,6 +7304,51 @@
                                 "deprecatedMessage": null
                             },
                             {
+                                "name": "Xcommon-fragments-metadata-destination",
+                                "shortName": null,
+                                "deprecatedName": null,
+                                "description": {
+                                    "current": "Specifies the destination for common fragments metadata.\nThis metadata is used solely for incremental compilation and should not be used directly.",
+                                    "valueInVersions": []
+                                },
+                                "delimiter": null,
+                                "affectsCompilationOutcome": true,
+                                "restrictedToCompilerPhase": null,
+                                "valueType": {
+                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.PathType",
+                                    "isNullable": {
+                                        "current": true,
+                                        "valueInVersions": []
+                                    },
+                                    "defaultValue": {
+                                        "current": null,
+                                        "valueInVersions": []
+                                    }
+                                },
+                                "valueDescription": {
+                                    "current": null,
+                                    "valueInVersions": []
+                                },
+                                "releaseVersionsMetadata": {
+                                    "introducedVersion": "2.4.20",
+                                    "stabilizedVersion": null,
+                                    "deprecatedVersion": null,
+                                    "removedVersion": null
+                                },
+                                "argumentType": {
+                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                    "isNullable": {
+                                        "current": true,
+                                        "valueInVersions": []
+                                    },
+                                    "defaultValue": {
+                                        "current": null,
+                                        "valueInVersions": []
+                                    }
+                                },
+                                "deprecatedMessage": null
+                            },
+                            {
                                 "name": "Xcompile-builtins-as-part-of-stdlib",
                                 "shortName": null,
                                 "deprecatedName": null,
@@ -7660,51 +7529,6 @@
                                 "deprecatedMessage": null
                             },
                             {
-                                "name": "Xdirect-java-actualization",
-                                "shortName": null,
-                                "deprecatedName": null,
-                                "description": {
-                                    "current": "Enable experimental direct Java actualization support.",
-                                    "valueInVersions": []
-                                },
-                                "delimiter": null,
-                                "affectsCompilationOutcome": true,
-                                "restrictedToCompilerPhase": null,
-                                "valueType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                    "isNullable": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "valueDescription": {
-                                    "current": null,
-                                    "valueInVersions": []
-                                },
-                                "releaseVersionsMetadata": {
-                                    "introducedVersion": "2.5.0",
-                                    "stabilizedVersion": null,
-                                    "deprecatedVersion": null,
-                                    "removedVersion": null
-                                },
-                                "argumentType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                    "isNullable": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "deprecatedMessage": null
-                            },
-                            {
                                 "name": "Xdisable-standard-script",
                                 "shortName": null,
                                 "deprecatedName": null,
@@ -7824,7 +7648,7 @@
                                     "introducedVersion": "1.6.0",
                                     "stabilizedVersion": null,
                                     "deprecatedVersion": null,
-                                    "removedVersion": "2.5.0"
+                                    "removedVersion": null
                                 },
                                 "argumentType": {
                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -8094,7 +7918,7 @@
                                     "introducedVersion": "1.4.30",
                                     "stabilizedVersion": null,
                                     "deprecatedVersion": null,
-                                    "removedVersion": "2.5.0"
+                                    "removedVersion": null
                                 },
                                 "argumentType": {
                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -8140,51 +7964,6 @@
                                     "stabilizedVersion": null,
                                     "deprecatedVersion": null,
                                     "removedVersion": "2.3.0"
-                                },
-                                "argumentType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                    "isNullable": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "deprecatedMessage": null
-                            },
-                            {
-                                "name": "Xjava-direct",
-                                "shortName": null,
-                                "deprecatedName": null,
-                                "description": {
-                                    "current": "Experimental direct java support.",
-                                    "valueInVersions": []
-                                },
-                                "delimiter": null,
-                                "affectsCompilationOutcome": true,
-                                "restrictedToCompilerPhase": null,
-                                "valueType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                    "isNullable": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "valueDescription": {
-                                    "current": null,
-                                    "valueInVersions": []
-                                },
-                                "releaseVersionsMetadata": {
-                                    "introducedVersion": "2.5.0",
-                                    "stabilizedVersion": null,
-                                    "deprecatedVersion": null,
-                                    "removedVersion": null
                                 },
                                 "argumentType": {
                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -8339,7 +8118,7 @@
                                 "shortName": null,
                                 "deprecatedName": null,
                                 "description": {
-                                    "current": "Compile against the specified JDK API version, similarly to javac's '-release'. This requires JDK 9 or newer.\nThe supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–27.\nThis also sets the value of '-jvm-target' to be equal to the selected JDK version.",
+                                    "current": "Compile against the specified JDK API version, similarly to javac's '-release'. This requires JDK 9 or newer.\nThe supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–26.\nThis also sets the value of '-jvm-target' to be equal to the selected JDK version.",
                                     "valueInVersions": [
                                         {
                                             "minReleaseVersion": "1.0.0",
@@ -8350,11 +8129,6 @@
                                             "minReleaseVersion": "2.3.0",
                                             "maxReleaseVersion": "2.3.20",
                                             "value": "Compile against the specified JDK API version, similarly to javac's '-release'. This requires JDK 9 or newer.\nThe supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–25.\nThis also sets the value of '-jvm-target' to be equal to the selected JDK version."
-                                        },
-                                        {
-                                            "minReleaseVersion": "2.4.0",
-                                            "maxReleaseVersion": "2.4.20",
-                                            "value": "Compile against the specified JDK API version, similarly to javac's '-release'. This requires JDK 9 or newer.\nThe supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–26.\nThis also sets the value of '-jvm-target' to be equal to the selected JDK version."
                                         }
                                     ]
                                 },
@@ -8656,7 +8430,7 @@
                                     "introducedVersion": "1.4.0",
                                     "stabilizedVersion": null,
                                     "deprecatedVersion": null,
-                                    "removedVersion": "2.5.0"
+                                    "removedVersion": null
                                 },
                                 "argumentType": {
                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.SearchPathType",
@@ -8746,7 +8520,7 @@
                                     "introducedVersion": "1.7.0",
                                     "stabilizedVersion": null,
                                     "deprecatedVersion": "2.0.0",
-                                    "removedVersion": "2.5.0"
+                                    "removedVersion": null
                                 },
                                 "argumentType": {
                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -9627,19 +9401,8 @@
                                 "shortName": null,
                                 "deprecatedName": null,
                                 "description": {
-                                    "current": "Suppress warnings about deprecated JVM target versions.",
-                                    "valueInVersions": [
-                                        {
-                                            "minReleaseVersion": "1.7.20",
-                                            "maxReleaseVersion": "2.4.20",
-                                            "value": "Suppress warnings about deprecated JVM target versions.\nThis option has no effect and will be deleted in a future version."
-                                        },
-                                        {
-                                            "minReleaseVersion": "1.5.0",
-                                            "maxReleaseVersion": "1.7.0",
-                                            "value": "Suppress warnings about deprecated JVM target versions."
-                                        }
-                                    ]
+                                    "current": "Suppress warnings about deprecated JVM target versions.\nThis option has no effect and will be deleted in a future version.",
+                                    "valueInVersions": []
                                 },
                                 "delimiter": null,
                                 "affectsCompilationOutcome": true,
@@ -9662,8 +9425,8 @@
                                 "releaseVersionsMetadata": {
                                     "introducedVersion": "1.5.0",
                                     "stabilizedVersion": null,
-                                    "deprecatedVersion": "1.7.20",
-                                    "removedVersion": "2.5.0"
+                                    "deprecatedVersion": null,
+                                    "removedVersion": null
                                 },
                                 "argumentType": {
                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -9753,7 +9516,7 @@
                                     "introducedVersion": "1.5.0",
                                     "stabilizedVersion": null,
                                     "deprecatedVersion": null,
-                                    "removedVersion": "2.5.0"
+                                    "removedVersion": null
                                 },
                                 "argumentType": {
                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -9994,51 +9757,6 @@
                                 "deprecatedMessage": null
                             },
                             {
-                                "name": "Xuse-metadata-on-incremental-classpath",
-                                "shortName": null,
-                                "deprecatedName": null,
-                                "description": {
-                                    "current": "Use fragment metadata found on the compilation classpath to perform incremental compilation.\nThis flag is intended for incremental compilation only and should not be used directly.",
-                                    "valueInVersions": []
-                                },
-                                "delimiter": null,
-                                "affectsCompilationOutcome": true,
-                                "restrictedToCompilerPhase": null,
-                                "valueType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                    "isNullable": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "valueDescription": {
-                                    "current": null,
-                                    "valueInVersions": []
-                                },
-                                "releaseVersionsMetadata": {
-                                    "introducedVersion": "2.5.0",
-                                    "stabilizedVersion": null,
-                                    "deprecatedVersion": null,
-                                    "removedVersion": null
-                                },
-                                "argumentType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                    "isNullable": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "deprecatedMessage": null
-                            },
-                            {
                                 "name": "Xuse-old-class-files-reading",
                                 "shortName": null,
                                 "deprecatedName": null,
@@ -10123,51 +9841,6 @@
                                     },
                                     "defaultValue": {
                                         "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "deprecatedMessage": null
-                            },
-                            {
-                                "name": "Xvalhalla-support",
-                                "shortName": null,
-                                "deprecatedName": null,
-                                "description": {
-                                    "current": "Select which declarations are compiled to behave as experimental Project Valhalla value classes. Use 'none' for a JDK that is not Valhalla-compatible (the default); any other mode requires a Valhalla-compatible JDK.",
-                                    "valueInVersions": []
-                                },
-                                "delimiter": null,
-                                "affectsCompilationOutcome": true,
-                                "restrictedToCompilerPhase": null,
-                                "valueType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
-                                    "isNullable": {
-                                        "current": true,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": null,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "valueDescription": {
-                                    "current": "{none|primitives|primitivesAndFullValueClasses|allValues}",
-                                    "valueInVersions": []
-                                },
-                                "releaseVersionsMetadata": {
-                                    "introducedVersion": "2.5.0",
-                                    "stabilizedVersion": null,
-                                    "deprecatedVersion": null,
-                                    "removedVersion": null
-                                },
-                                "argumentType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.ValhallaSupportModeType",
-                                    "isNullable": {
-                                        "current": true,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": null,
                                         "valueInVersions": []
                                     }
                                 },
@@ -10634,7 +10307,7 @@
                                 "shortName": null,
                                 "deprecatedName": null,
                                 "description": {
-                                    "current": "The target version of the generated JVM bytecode (1.8 and 9–27), with 1.8 as the default.",
+                                    "current": "The target version of the generated JVM bytecode (1.8 and 9–26), with 1.8 as the default.",
                                     "valueInVersions": [
                                         {
                                             "minReleaseVersion": "1.0.0",
@@ -10645,11 +10318,6 @@
                                             "minReleaseVersion": "2.3.0",
                                             "maxReleaseVersion": "2.3.20",
                                             "value": "The target version of the generated JVM bytecode (1.8 and 9–25), with 1.8 as the default."
-                                        },
-                                        {
-                                            "minReleaseVersion": "2.4.0",
-                                            "maxReleaseVersion": "2.4.20",
-                                            "value": "The target version of the generated JVM bytecode (1.8 and 9–26), with 1.8 as the default."
                                         }
                                     ]
                                 },
@@ -10923,51 +10591,6 @@
                         "name": "commonKlibBasedArguments",
                         "arguments": [
                             {
-                                "name": "Xfake-override-validator",
-                                "shortName": null,
-                                "deprecatedName": null,
-                                "description": {
-                                    "current": "Enable the IR fake override validator.",
-                                    "valueInVersions": []
-                                },
-                                "delimiter": null,
-                                "affectsCompilationOutcome": true,
-                                "restrictedToCompilerPhase": null,
-                                "valueType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                    "isNullable": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "valueDescription": {
-                                    "current": null,
-                                    "valueInVersions": []
-                                },
-                                "releaseVersionsMetadata": {
-                                    "introducedVersion": "1.5.20",
-                                    "stabilizedVersion": null,
-                                    "deprecatedVersion": null,
-                                    "removedVersion": "2.5.0"
-                                },
-                                "argumentType": {
-                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                    "isNullable": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    },
-                                    "defaultValue": {
-                                        "current": false,
-                                        "valueInVersions": []
-                                    }
-                                },
-                                "deprecatedMessage": null
-                            },
-                            {
                                 "name": "Xklib-abi-version",
                                 "shortName": null,
                                 "deprecatedName": null,
@@ -11177,7 +10800,7 @@
                                     "introducedVersion": "2.0.20",
                                     "stabilizedVersion": null,
                                     "deprecatedVersion": "2.4.20",
-                                    "removedVersion": "2.5.0"
+                                    "removedVersion": null
                                 },
                                 "argumentType": {
                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -11485,6 +11108,51 @@
                                             },
                                             "defaultValue": {
                                                 "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xfake-override-validator",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "Enable the IR fake override validator.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": null,
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": null,
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "1.4.30",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": false,
                                                 "valueInVersions": []
                                             }
                                         },
@@ -13086,51 +12754,6 @@
                                                 "deprecatedMessage": null
                                             },
                                             {
-                                                "name": "Xwasm-enable-tail-calls",
-                                                "shortName": null,
-                                                "deprecatedName": null,
-                                                "description": {
-                                                    "current": "Emit WebAssembly tail call instructions (return_call / return_call_indirect).",
-                                                    "valueInVersions": []
-                                                },
-                                                "delimiter": null,
-                                                "affectsCompilationOutcome": true,
-                                                "restrictedToCompilerPhase": "BACKEND_COMPILATION",
-                                                "valueType": {
-                                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                    "isNullable": {
-                                                        "current": false,
-                                                        "valueInVersions": []
-                                                    },
-                                                    "defaultValue": {
-                                                        "current": false,
-                                                        "valueInVersions": []
-                                                    }
-                                                },
-                                                "valueDescription": {
-                                                    "current": null,
-                                                    "valueInVersions": []
-                                                },
-                                                "releaseVersionsMetadata": {
-                                                    "introducedVersion": "2.4.20",
-                                                    "stabilizedVersion": null,
-                                                    "deprecatedVersion": null,
-                                                    "removedVersion": null
-                                                },
-                                                "argumentType": {
-                                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                    "isNullable": {
-                                                        "current": false,
-                                                        "valueInVersions": []
-                                                    },
-                                                    "defaultValue": {
-                                                        "current": false,
-                                                        "valueInVersions": []
-                                                    }
-                                                },
-                                                "deprecatedMessage": null
-                                            },
-                                            {
                                                 "name": "Xwasm-generate-closed-world-multimodule",
                                                 "shortName": null,
                                                 "deprecatedName": null,
@@ -13500,7 +13123,7 @@
                                                 },
                                                 "delimiter": null,
                                                 "affectsCompilationOutcome": true,
-                                                "restrictedToCompilerPhase": null,
+                                                "restrictedToCompilerPhase": "KLIB_COMPILATION",
                                                 "valueType": {
                                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
                                                     "isNullable": {
@@ -13705,51 +13328,6 @@
                                             {
                                                 "name": "jsArguments",
                                                 "arguments": [
-                                                    {
-                                                        "name": "Xdts-use-unknown-instead-any",
-                                                        "shortName": null,
-                                                        "deprecatedName": null,
-                                                        "description": {
-                                                            "current": "Export 'dynamic' and 'Any' Kotlin types as 'unknown' TypeScript type (instead of `any`).",
-                                                            "valueInVersions": []
-                                                        },
-                                                        "delimiter": null,
-                                                        "affectsCompilationOutcome": true,
-                                                        "restrictedToCompilerPhase": "BACKEND_COMPILATION",
-                                                        "valueType": {
-                                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                            "isNullable": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            },
-                                                            "defaultValue": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            }
-                                                        },
-                                                        "valueDescription": {
-                                                            "current": null,
-                                                            "valueInVersions": []
-                                                        },
-                                                        "releaseVersionsMetadata": {
-                                                            "introducedVersion": "2.5.0",
-                                                            "stabilizedVersion": null,
-                                                            "deprecatedVersion": null,
-                                                            "removedVersion": null
-                                                        },
-                                                        "argumentType": {
-                                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                            "isNullable": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            },
-                                                            "defaultValue": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            }
-                                                        },
-                                                        "deprecatedMessage": null
-                                                    },
                                                     {
                                                         "name": "Xenable-extension-functions-in-externals",
                                                         "shortName": null,
@@ -14066,51 +13644,6 @@
                                                         "deprecatedMessage": null
                                                     },
                                                     {
-                                                        "name": "Xexport-kdoc",
-                                                        "shortName": null,
-                                                        "deprecatedName": null,
-                                                        "description": {
-                                                            "current": "Export KDoc entries as JSDoc into the TypeScript declaration files.",
-                                                            "valueInVersions": []
-                                                        },
-                                                        "delimiter": null,
-                                                        "affectsCompilationOutcome": true,
-                                                        "restrictedToCompilerPhase": null,
-                                                        "valueType": {
-                                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                            "isNullable": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            },
-                                                            "defaultValue": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            }
-                                                        },
-                                                        "valueDescription": {
-                                                            "current": null,
-                                                            "valueInVersions": []
-                                                        },
-                                                        "releaseVersionsMetadata": {
-                                                            "introducedVersion": "2.5.0",
-                                                            "stabilizedVersion": null,
-                                                            "deprecatedVersion": null,
-                                                            "removedVersion": null
-                                                        },
-                                                        "argumentType": {
-                                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                            "isNullable": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            },
-                                                            "defaultValue": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            }
-                                                        },
-                                                        "deprecatedMessage": null
-                                                    },
-                                                    {
                                                         "name": "Xgenerate-polyfills",
                                                         "shortName": null,
                                                         "deprecatedName": null,
@@ -14150,51 +13683,6 @@
                                                             },
                                                             "defaultValue": {
                                                                 "current": true,
-                                                                "valueInVersions": []
-                                                            }
-                                                        },
-                                                        "deprecatedMessage": null
-                                                    },
-                                                    {
-                                                        "name": "Xinteger-division-check",
-                                                        "shortName": null,
-                                                        "deprecatedName": null,
-                                                        "description": {
-                                                            "current": "Check for division by zero in integer arithmetic and throw ArithmeticException.",
-                                                            "valueInVersions": []
-                                                        },
-                                                        "delimiter": null,
-                                                        "affectsCompilationOutcome": true,
-                                                        "restrictedToCompilerPhase": "BACKEND_COMPILATION",
-                                                        "valueType": {
-                                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                            "isNullable": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            },
-                                                            "defaultValue": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            }
-                                                        },
-                                                        "valueDescription": {
-                                                            "current": null,
-                                                            "valueInVersions": []
-                                                        },
-                                                        "releaseVersionsMetadata": {
-                                                            "introducedVersion": "2.5.0",
-                                                            "stabilizedVersion": null,
-                                                            "deprecatedVersion": null,
-                                                            "removedVersion": null
-                                                        },
-                                                        "argumentType": {
-                                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                            "isNullable": {
-                                                                "current": false,
-                                                                "valueInVersions": []
-                                                            },
-                                                            "defaultValue": {
-                                                                "current": false,
                                                                 "valueInVersions": []
                                                             }
                                                         },
@@ -14859,14 +14347,8 @@
                                                             }
                                                         },
                                                         "valueDescription": {
-                                                            "current": "{ es5, es2015, es2020 }",
-                                                            "valueInVersions": [
-                                                                {
-                                                                    "minReleaseVersion": "1.0.0",
-                                                                    "maxReleaseVersion": "2.4.20",
-                                                                    "value": "{ es5, es2015 }"
-                                                                }
-                                                            ]
+                                                            "current": "{ es5, es2015 }",
+                                                            "valueInVersions": []
                                                         },
                                                         "releaseVersionsMetadata": {
                                                             "introducedVersion": "1.0.0",
@@ -15363,51 +14845,6 @@
                                                 "deprecatedMessage": null
                                             },
                                             {
-                                                "name": "Xwasm-enable-tail-calls",
-                                                "shortName": null,
-                                                "deprecatedName": null,
-                                                "description": {
-                                                    "current": "Emit WebAssembly tail call instructions (return_call / return_call_indirect).",
-                                                    "valueInVersions": []
-                                                },
-                                                "delimiter": null,
-                                                "affectsCompilationOutcome": true,
-                                                "restrictedToCompilerPhase": "BACKEND_COMPILATION",
-                                                "valueType": {
-                                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                    "isNullable": {
-                                                        "current": false,
-                                                        "valueInVersions": []
-                                                    },
-                                                    "defaultValue": {
-                                                        "current": false,
-                                                        "valueInVersions": []
-                                                    }
-                                                },
-                                                "valueDescription": {
-                                                    "current": null,
-                                                    "valueInVersions": []
-                                                },
-                                                "releaseVersionsMetadata": {
-                                                    "introducedVersion": "2.4.20",
-                                                    "stabilizedVersion": null,
-                                                    "deprecatedVersion": null,
-                                                    "removedVersion": null
-                                                },
-                                                "argumentType": {
-                                                    "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
-                                                    "isNullable": {
-                                                        "current": false,
-                                                        "valueInVersions": []
-                                                    },
-                                                    "defaultValue": {
-                                                        "current": false,
-                                                        "valueInVersions": []
-                                                    }
-                                                },
-                                                "deprecatedMessage": null
-                                            },
-                                            {
                                                 "name": "Xwasm-generate-closed-world-multimodule",
                                                 "shortName": null,
                                                 "deprecatedName": null,
@@ -15777,7 +15214,7 @@
                                                 },
                                                 "delimiter": null,
                                                 "affectsCompilationOutcome": true,
-                                                "restrictedToCompilerPhase": null,
+                                                "restrictedToCompilerPhase": "KLIB_COMPILATION",
                                                 "valueType": {
                                                     "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
                                                     "isNullable": {
@@ -16309,19 +15746,8 @@
                                         "shortName": null,
                                         "deprecatedName": null,
                                         "description": {
-                                            "current": "Bundle ID to be set in the Info.plist file of the produced framework.",
-                                            "valueInVersions": [
-                                                {
-                                                    "minReleaseVersion": "1.7.20",
-                                                    "maxReleaseVersion": "2.4.20",
-                                                    "value": "Bundle ID to be set in the Info.plist file of the produced framework. This option is deprecated. Please use '-Xbinary=bundleId=<id>'."
-                                                },
-                                                {
-                                                    "minReleaseVersion": "1.6.20",
-                                                    "maxReleaseVersion": "1.7.0",
-                                                    "value": "Bundle ID to be set in the Info.plist file of the produced framework."
-                                                }
-                                            ]
+                                            "current": "Bundle ID to be set in the Info.plist file of the produced framework. This option is deprecated. Please use '-Xbinary=bundleId=<id>'.",
+                                            "valueInVersions": []
                                         },
                                         "delimiter": null,
                                         "affectsCompilationOutcome": true,
@@ -16344,8 +15770,8 @@
                                         "releaseVersionsMetadata": {
                                             "introducedVersion": "1.6.20",
                                             "stabilizedVersion": null,
-                                            "deprecatedVersion": "1.7.20",
-                                            "removedVersion": "2.5.0"
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
                                         },
                                         "argumentType": {
                                             "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
@@ -16358,7 +15784,7 @@
                                                 "valueInVersions": []
                                             }
                                         },
-                                        "deprecatedMessage": "Use '-Xbinary=bundleId=<id>'."
+                                        "deprecatedMessage": null
                                     },
                                     {
                                         "name": "Xcache-directory",
@@ -16680,14 +16106,8 @@
                                         "shortName": null,
                                         "deprecatedName": null,
                                         "description": {
-                                            "current": "When to destroy the runtime.",
-                                            "valueInVersions": [
-                                                {
-                                                    "minReleaseVersion": "1.5.20",
-                                                    "maxReleaseVersion": "2.4.20",
-                                                    "value": "When to destroy the runtime – 'legacy' and 'on-shutdown' are currently supported. Note that 'legacy' mode is deprecated and will be removed."
-                                                }
-                                            ]
+                                            "current": "When to destroy the runtime – 'legacy' and 'on-shutdown' are currently supported. Note that 'legacy' mode is deprecated and will be removed.",
+                                            "valueInVersions": []
                                         },
                                         "delimiter": null,
                                         "affectsCompilationOutcome": true,
@@ -16711,7 +16131,7 @@
                                             "introducedVersion": "1.5.20",
                                             "stabilizedVersion": null,
                                             "deprecatedVersion": null,
-                                            "removedVersion": "2.5.0"
+                                            "removedVersion": null
                                         },
                                         "argumentType": {
                                             "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
@@ -16997,6 +16417,51 @@
                                             },
                                             "defaultValue": {
                                                 "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xfake-override-validator",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "Enable the IR fake override validator.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": null,
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": null,
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "1.5.20",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": false,
                                                 "valueInVersions": []
                                             }
                                         },
@@ -17318,6 +16783,276 @@
                                             },
                                             "defaultValue": {
                                                 "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xic-remote-namespace",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "Namespace used when addressing Native IC remote cache objects.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": "None",
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": "<name>",
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "2.4.20",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xic-remote-push",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "Allow uploading Native IC remote cache entries.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": null,
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": null,
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "2.4.20",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xic-remote-token-read",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "Authorization header value for Native IC remote cache downloads.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": "None",
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": "<token>",
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "2.4.20",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xic-remote-token-write",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "Authorization header value for Native IC remote cache uploads.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": "None",
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": "<token>",
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "2.4.20",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xic-remote-url",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "Base URL for Native IC remote cache HTTP sync.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": "None",
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": "<url>",
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "2.4.20",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xic-symbol-cache-enabled",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "Enable symbol-based incremental cache invalidation on supported targets. Set to false to use file-based invalidation. Enabled by default.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": null,
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": null,
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "2.4.20",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": false,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": true,
                                                 "valueInVersions": []
                                             }
                                         },
@@ -17678,6 +17413,51 @@
                                             },
                                             "isNullable": {
                                                 "current": true,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "deprecatedMessage": null
+                                    },
+                                    {
+                                        "name": "Xnative-debuginfo-minify",
+                                        "shortName": null,
+                                        "deprecatedName": null,
+                                        "description": {
+                                            "current": "kotlin.native.debuginfo.minify in gradle.properties: defaults to true if unspecified (valid values: true/false). Only effective for ohos targets.",
+                                            "valueInVersions": []
+                                        },
+                                        "delimiter": null,
+                                        "affectsCompilationOutcome": true,
+                                        "restrictedToCompilerPhase": null,
+                                        "valueType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
+                                                "valueInVersions": []
+                                            }
+                                        },
+                                        "valueDescription": {
+                                            "current": null,
+                                            "valueInVersions": []
+                                        },
+                                        "releaseVersionsMetadata": {
+                                            "introducedVersion": "2.2.0",
+                                            "stabilizedVersion": null,
+                                            "deprecatedVersion": null,
+                                            "removedVersion": null
+                                        },
+                                        "argumentType": {
+                                            "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
+                                            "isNullable": {
+                                                "current": true,
+                                                "valueInVersions": []
+                                            },
+                                            "defaultValue": {
+                                                "current": null,
                                                 "valueInVersions": []
                                             }
                                         },
@@ -18073,7 +17853,7 @@
                                             "introducedVersion": "1.5.20",
                                             "stabilizedVersion": null,
                                             "deprecatedVersion": null,
-                                            "removedVersion": "2.5.0"
+                                            "removedVersion": null
                                         },
                                         "argumentType": {
                                             "type": "org.jetbrains.kotlin.arguments.dsl.types.BooleanType",
@@ -18613,7 +18393,7 @@
                                             "introducedVersion": "1.6.0",
                                             "stabilizedVersion": null,
                                             "deprecatedVersion": "2.4.20",
-                                            "removedVersion": "2.5.0"
+                                            "removedVersion": null
                                         },
                                         "argumentType": {
                                             "type": "org.jetbrains.kotlin.arguments.dsl.types.StringType",
@@ -19017,7 +18797,7 @@
                                         "releaseVersionsMetadata": {
                                             "introducedVersion": "1.5.20",
                                             "stabilizedVersion": "1.5.20",
-                                            "deprecatedVersion": "2.5.0",
+                                            "deprecatedVersion": null,
                                             "removedVersion": null
                                         },
                                         "argumentType": {
@@ -19031,7 +18811,7 @@
                                                 "valueInVersions": []
                                             }
                                         },
-                                        "deprecatedMessage": "Use '-generate-test-runner' ('-tr')"
+                                        "deprecatedMessage": null
                                     },
                                     {
                                         "name": "include-binary",

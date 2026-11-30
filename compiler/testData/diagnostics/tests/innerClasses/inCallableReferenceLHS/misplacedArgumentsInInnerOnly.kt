@@ -1,5 +1,6 @@
-// RUN_PIPELINE_TILL: FRONTEND
+// RUN_PIPELINE_TILL: BACKEND
 // ISSUE: KT-82122
+// LATEST_LV_DIFFERENCE
 // RENDER_DIAGNOSTICS_FULL_TEXT
 
 open class X<A> {
@@ -8,15 +9,15 @@ open class X<A> {
         }
     }
 
-    private val ref = Y<!WRONG_NUMBER_OF_TYPE_ARGUMENTS!><Int, Int><!>::foo
+    private val ref = Y<!WRONG_NUMBER_OF_TYPE_ARGUMENTS_WARNING!><Int, Int><!>::foo
 
     class Z {
-        val ref = Y<!WRONG_NUMBER_OF_TYPE_ARGUMENTS!><Int, Int><!>::foo
+        val ref = Y<!WRONG_NUMBER_OF_TYPE_ARGUMENTS_WARNING!><Int, Int><!>::foo
     }
 }
 
 class T : X<String>() {
-    val ref = Y<!WRONG_NUMBER_OF_TYPE_ARGUMENTS!><Int, Int><!>::foo
+    val ref = Y<!WRONG_NUMBER_OF_TYPE_ARGUMENTS_WARNING!><Int, Int><!>::foo
 }
 
 fun <C> foo() {
@@ -26,7 +27,7 @@ fun <C> foo() {
             }
         }
 
-        val ref = Y<!WRONG_NUMBER_OF_TYPE_ARGUMENTS!><Int, Int><!>::foo
+        val ref = Y<!WRONG_NUMBER_OF_TYPE_ARGUMENTS_IN_LOCAL_CLASS_IN_LHS_WARNING!><Int, Int><!>::foo
     }
 }
 

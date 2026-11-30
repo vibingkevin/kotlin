@@ -138,7 +138,7 @@ internal fun KGPBaseTest.jvmProject(
     project.configuration()
 }
 
-internal fun KotlinMultiplatformExtension.androidLibrary(
+private fun KotlinMultiplatformExtension.androidLibrary(
     action: KotlinMultiplatformAndroidLibraryTarget.() -> Unit
 ) {
     (this as ExtensionAware).extensions.findByType(

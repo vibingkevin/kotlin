@@ -305,6 +305,7 @@ internal fun Project.setupNativeCompiler(konanTarget: KonanTarget) {
             nativeProperties.actualNativeHomeDirectory,
             project.provider { nativeProperties.konanDataDir.orNull?.absolutePath },
             konanPropertiesBuildService.map { it.defaultCacheKindForTarget(konanTarget) },
+            nativeProperties.dependenciesUrl.orNull,
         ).generatePlatformLibsIfNeeded()
     }
 }

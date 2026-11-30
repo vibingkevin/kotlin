@@ -1,4 +1,4 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 // DECLARATION_TYPE: org.jetbrains.kotlin.psi.KtNamedFunction
 // MAIN_FILE_NAME: CompanionMethodKt
 

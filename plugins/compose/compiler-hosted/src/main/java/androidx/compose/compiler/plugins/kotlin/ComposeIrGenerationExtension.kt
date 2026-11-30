@@ -19,6 +19,7 @@ package androidx.compose.compiler.plugins.kotlin
 import androidx.compose.compiler.plugins.kotlin.analysis.FqNameMatcher
 import androidx.compose.compiler.plugins.kotlin.analysis.StabilityInferencer
 import androidx.compose.compiler.plugins.kotlin.lower.*
+import androidx.compose.compiler.plugins.kotlin.lower.hiddenfromc.AddHiddenFromCLowering
 import androidx.compose.compiler.plugins.kotlin.lower.hiddenfromobjc.AddHiddenFromObjCLowering
 import com.intellij.openapi.progress.ProgressManager
 import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
@@ -27,6 +28,7 @@ import org.jetbrains.kotlin.descriptors.annotations.KotlinRetention
 import org.jetbrains.kotlin.ir.declarations.IrClass
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
 import org.jetbrains.kotlin.ir.util.getAnnotationRetention
+import org.jetbrains.kotlin.ir.visitors.acceptVoid
 import org.jetbrains.kotlin.platform.isJs
 import org.jetbrains.kotlin.platform.isWasm
 import org.jetbrains.kotlin.platform.jvm.isJvm
@@ -63,13 +65,7 @@ class ComposeIrGenerationExtension(
             stableTypeMatchers,
         )
 
-        ComposableLambdaAnnotator(
-            pluginContext,
-            moduleFragment,
-            metrics,
-            stabilityInferencer,
-            featureFlags,
-        ).lower(moduleFragment)
+        moduleFragment.acceptVoid(ComposableLambdaAnnotator(pluginContext))
 
         if (moduleMetricsFactory != null) {
             metrics = moduleMetricsFactory.invoke(stabilityInferencer, featureFlags)
@@ -82,7 +78,12 @@ class ComposeIrGenerationExtension(
         if (pluginContext.platform.isNative()) {
             AddHiddenFromObjCLowering(
                 pluginContext,
-                moduleFragment,
+                metrics,
+                stabilityInferencer,
+                featureFlags,
+            ).lower(moduleFragment)
+            AddHiddenFromCLowering(
+                pluginContext,
                 metrics,
                 stabilityInferencer,
                 featureFlags,
@@ -91,7 +92,6 @@ class ComposeIrGenerationExtension(
 
         ClassStabilityTransformer(
             pluginContext,
-            moduleFragment,
             metrics,
             stabilityInferencer,
             featureFlags,
@@ -106,7 +106,6 @@ class ComposeIrGenerationExtension(
                 usePerFileEnabledFlag = liveLiteralsV2Enabled,
                 keyVisitor = DurableKeyVisitor(),
                 context = pluginContext,
-                irModule = moduleFragment,
                 metrics = metrics,
                 stabilityInferencer = stabilityInferencer,
                 featureFlags = featureFlags,
@@ -119,7 +118,6 @@ class ComposeIrGenerationExtension(
 
         val functionKeyTransformer = DurableFunctionKeyTransformer(
             pluginContext,
-            moduleFragment,
             metrics,
             stabilityInferencer,
             featureFlags,
@@ -136,10 +134,9 @@ class ComposeIrGenerationExtension(
         // Generate default wrappers for virtual functions
         ComposableDefaultParamLowering(
             pluginContext,
-            moduleFragment,
             metrics,
             stabilityInferencer,
-            featureFlags,
+            featureFlags
         ).lower(moduleFragment)
 
         ProgressManager.checkCanceled()
@@ -150,7 +147,6 @@ class ComposeIrGenerationExtension(
         // ComposerLambdaMemoization so the patched type propagates into `remember<T>` wrappers.
         AdaptedComposableReferenceTypePatcher(
             pluginContext,
-            moduleFragment,
             metrics,
             stabilityInferencer,
             featureFlags,
@@ -161,7 +157,6 @@ class ComposeIrGenerationExtension(
         // Memoize normal lambdas and wrap composable lambdas
         ComposerLambdaMemoization(
             pluginContext,
-            moduleFragment,
             metrics,
             stabilityInferencer,
             featureFlags,
@@ -174,7 +169,6 @@ class ComposeIrGenerationExtension(
         // parameter.
         ComposerParamTransformer(
             pluginContext,
-            moduleFragment,
             stabilityInferencer,
             metrics,
             featureFlags,
@@ -184,10 +178,8 @@ class ComposeIrGenerationExtension(
 
         ComposableTargetAnnotationsTransformer(
             pluginContext,
-            moduleFragment,
             metrics,
             stabilityInferencer,
-            targetRuntimeVersion,
             featureFlags,
         ).lower(moduleFragment)
 
@@ -199,7 +191,6 @@ class ComposeIrGenerationExtension(
 
         ComposableFunctionBodyTransformer(
             pluginContext,
-            moduleFragment,
             metrics,
             stabilityInferencer,
             sourceInformationEnabled,
@@ -213,7 +204,6 @@ class ComposeIrGenerationExtension(
         if (isKlibTarget) {
             KlibAssignableParamTransformer(
                 pluginContext,
-                moduleFragment,
                 metrics,
                 stabilityInferencer,
                 featureFlags,
@@ -223,7 +213,6 @@ class ComposeIrGenerationExtension(
         if (pluginContext.platform.isJs() || pluginContext.platform.isWasm()) {
             WrapJsComposableLambdaLowering(
                 pluginContext,
-                moduleFragment,
                 metrics,
                 stabilityInferencer,
                 featureFlags,

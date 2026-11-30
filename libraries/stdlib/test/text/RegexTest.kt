@@ -335,7 +335,7 @@ class RegexTest {
         val regex = "(\\d)(\\w)".toRegex()
 
         assertNull(regex.matchEntire("1a 2b"))
-        assertNotNull(regex.matchEntire("3c")).let { m ->
+        assertNotNull(regex.matchEntire("3c")) { m ->
             assertEquals("3c", m.value)
             assertEquals(3, m.groups.size)
             assertEquals(listOf("3c", "3", "c"), m.groups.map { it!!.value })
@@ -379,7 +379,7 @@ class RegexTest {
             assertEquals(input.substring(match.range), match.value)
         }
 
-        val _ = matches.zipWithNext { [_, m1], [_, m2] ->
+        matches.zipWithNext { [_, m1], [_, m2] ->
             assertEquals(m2.range, assertNotNull(m1.next()).range)
         }
         assertNull(matches.last().second.next())

@@ -13,6 +13,7 @@ import org.jetbrains.kotlin.konan.test.blackbox.*
 import org.jetbrains.kotlin.konan.test.blackbox.support.ClassLevelProperty
 import org.jetbrains.kotlin.konan.test.blackbox.support.EnforcedHostTarget
 import org.jetbrains.kotlin.konan.test.blackbox.support.EnforcedProperty
+import org.jetbrains.kotlin.konan.test.blackbox.support.KLIB_IR_INLINER
 import org.jetbrains.kotlin.konan.test.blackbox.support.TestKind
 import org.jetbrains.kotlin.konan.test.blackbox.support.group.*
 import org.junit.jupiter.api.Tag
@@ -28,6 +29,15 @@ fun main(args: Array<String>) {
                 suiteTestClassName = "FirNativeCodegenLocalTestGenerated",
                 annotations = listOf(
                     provider<UseExtTestCaseGroupProvider>(),
+                )
+            ) {
+                model()
+            }
+            testClass<AbstractNativeCodegenBoxTest>(
+                suiteTestClassName = "FirNativeCodegenLocalTestWithInlinedFunInKlibGenerated",
+                annotations = listOf(
+                    klibIrInliner(),
+                    provider<UseExtTestCaseGroupProvider>()
                 )
             ) {
                 model()
@@ -62,7 +72,6 @@ fun main(args: Array<String>) {
             testClass<AbstractNativeIncrementalCompilationTest>(
                 suiteTestClassName = "NativeIncrementalCompilationTestGenerated",
                 annotations = listOf(
-                    forceHostTarget(),
                     forceDebugMode()
                 )
             ) {
@@ -83,8 +92,6 @@ fun main(args: Array<String>) {
                 model("framework.macros/macrosDefs", pattern = "^([^_](.+))$", recursive = false)
                 model("builtins/builtinsDefs", pattern = "^([^_](.+))$", recursive = false)
                 model("cCallMode/cCallMode", pattern = "^([^_](.+))$", recursive = false)
-                model("swiftName/swiftNameDefs", pattern = "^([^_](.+))$", recursive = false)
-                model("swiftNameOverride/swiftNameOverrideDefs", pattern = "^([^_](.+))$", recursive = false)
             }
             testClass<AbstractNativeCInteropNoFModulesTest>(
                 suiteTestClassName = "CInteropNoFModulesTestGenerated",
@@ -94,8 +101,6 @@ fun main(args: Array<String>) {
                 model("framework.macros/macrosDefs", pattern = "^([^_](.+))$", recursive = false)
                 model("builtins/builtinsDefs", pattern = "^([^_](.+))$", recursive = false)
                 model("cCallMode/cCallMode", pattern = "^([^_](.+))$", recursive = false)
-                model("swiftName/swiftNameDefs", pattern = "^([^_](.+))$", recursive = false)
-                model("swiftNameOverride/swiftNameOverrideDefs", pattern = "^([^_](.+))$", recursive = false)
             }
             testClass<AbstractNativeCInteropHeaderModeTest>(
                 suiteTestClassName = "CInteropHeaderModeTestGenerated",
@@ -105,7 +110,6 @@ fun main(args: Array<String>) {
                 model("framework.macros/macrosDefs", pattern = "^([^_](.+))$", recursive = false)
                 model("builtins/builtinsDefs", pattern = "^([^_](.+))$", recursive = false)
                 model("cCallMode/cCallMode", pattern = "^([^_](.+))$", recursive = false)
-                model("swiftName/swiftNameDefs", pattern = "^([^_](.+))$", recursive = false)
             }
             testClass<AbstractNativeCInteropKT39120Test>(
                 suiteTestClassName = "CInteropKT39120TestGenerated",
@@ -178,6 +182,22 @@ fun main(args: Array<String>) {
             }
         }
 
+        testGroup(testsRoot, "compiler/testData/debug/stepping") {
+            testClass<AbstractNativeBlackBoxTest>(
+                suiteTestClassName = "NativeSteppingWithInlinedFunInKlibGenerated",
+                annotations = listOf(
+                    debugger(),
+                    stepping(),
+                    provider<UseExtTestCaseGroupProvider>(),
+                    forceDebugMode(),
+                    forceHostTarget(),
+                    klibIrInliner(),
+                )
+            ) {
+                model()
+            }
+        }
+
         testGroup(testsRoot, "compiler/testData/klib/dump-abi/cinterop") {
             testClass<AbstractNativeCInteropLibraryAbiReaderTest>(
                 suiteTestClassName = "FirNativeCInteropLibraryAbiReaderTest",
@@ -193,6 +213,16 @@ fun main(args: Array<String>) {
                 annotations = listOf(
                     *standaloneNoTR(),
                     provider<UseExtTestCaseGroupProvider>(),
+                )
+            ) {
+                model()
+            }
+            testClass<AbstractNativeBlackBoxTest>(
+                suiteTestClassName = "FirNativeStandaloneTestWithInlinedFunInKlibGenerated",
+                annotations = listOf(
+                    *standaloneNoTR(),
+                    provider<UseExtTestCaseGroupProvider>(),
+                    klibIrInliner(),
                 )
             ) {
                 model()
@@ -237,7 +267,71 @@ fun main(args: Array<String>) {
                     provider<UseExtTestCaseGroupProvider>(),
                 )
             ) {
+                model(excludeDirsRecursively = listOf("crt"))
+            }
+        }
+        testGroup(testsRoot, "native/native.tests/testData/gc/crt") {
+            testClass<AbstractNativeBlackBoxTest>(
+                suiteTestClassName = "FirNativeCrtGCTestGenerated",
+                annotations = listOf(
+                    *crtGc(),
+                    provider<UseExtTestCaseGroupProvider>(),
+                )
+            ) {
                 model()
+            }
+        }
+        // CAPI tests (OHOS-only platform kits; see AbstractOhosCAPIBlackBoxTest)
+        testGroup(testsRoot, "native/native.tests/testData/capi") {
+            testClass<AbstractOhosCAPIBlackBoxTest>(
+                suiteTestClassName = "OhosCAPITestGenerated",
+                annotations = listOf(
+                    *capi(),
+                    provider<UseExtTestCaseGroupProvider>(),
+                )
+            ) {
+                model()
+            }
+        }
+        // DFX tests (OHOS crash/OOM/dump black-box coverage)
+        testGroup(testsRoot, "native/native.tests/testData/dfx") {
+            testClass<AbstractNativeBlackBoxTest>(
+                suiteTestClassName = "OhosDFXTestGenerated",
+                annotations = listOf(
+                    *dfx(),
+                    provider<UseExtTestCaseGroupProvider>(),
+                )
+            ) {
+                model()
+            }
+        }
+        // sanitizer corruption / tbi: one suite class per legal (gcType × alloc × sanitizer) combination
+        testGroup(testsRoot, "native/native.tests/testData/sanitizer/corruption") {
+            for (cell in sanitizerMatrixCells()) {
+                testClass<AbstractSanitizerBlackBoxTest>(
+                    suiteTestClassName = "FirSanitizerCorruption${cell.suffix}TestGenerated",
+                    annotations = listOf(
+                        *sanitizerCorruption(),
+                        *cell.enforcedAnnotations(),
+                        provider<UseExtTestCaseGroupProvider>(),
+                    )
+                ) {
+                    model(recursive = false)
+                }
+            }
+        }
+        testGroup(testsRoot, "native/native.tests/testData/sanitizer/tbi") {
+            for (cell in sanitizerMatrixCells()) {
+                testClass<AbstractSanitizerBlackBoxTest>(
+                    suiteTestClassName = "FirSanitizerTbi${cell.suffix}TestGenerated",
+                    annotations = listOf(
+                        *sanitizerTbi(),
+                        *cell.enforcedAnnotations(),
+                        provider<UseExtTestCaseGroupProvider>(),
+                    )
+                ) {
+                    model(recursive = false)
+                }
             }
         }
     }
@@ -304,4 +398,105 @@ private fun cinterfaceMode(mode: String = "V1") = annotation(
 
 private fun gc() = arrayOf(
     annotation(Tag::class.java, "gc"),
+)
+
+private fun crtGc() = arrayOf(
+    annotation(Tag::class.java, "crt-gc"),
+    annotation(
+        EnforcedProperty::class.java,
+        "property" to ClassLevelProperty.TEST_TARGET,
+        "propertyValue" to "ohos_arm64"
+    ),
+)
+
+fun klibIrInliner() = annotation(Tag::class.java, KLIB_IR_INLINER)
+private fun capi() = arrayOf(
+    annotation(Tag::class.java, "capi"),
+    annotation(
+        EnforcedProperty::class.java,
+        "property" to ClassLevelProperty.TEST_KIND,
+        "propertyValue" to "STANDALONE"
+    ),
+)
+private fun dfx() = arrayOf(
+    annotation(Tag::class.java, "dfx"),
+    annotation(
+        EnforcedProperty::class.java,
+        "property" to ClassLevelProperty.TEST_KIND,
+        "propertyValue" to "STANDALONE"
+    ),
+    annotation(
+        EnforcedProperty::class.java,
+        "property" to ClassLevelProperty.TEST_TARGET,
+        "propertyValue" to "ohos_arm64"
+    ),
+)
+
+private fun sanitizerCorruption() = arrayOf(
+    annotation(Tag::class.java, "sanitizer-corruption"),
+    annotation(
+        EnforcedProperty::class.java,
+        "property" to ClassLevelProperty.TEST_KIND,
+        "propertyValue" to "STANDALONE_NO_TR"
+    ),
+    annotation(
+        EnforcedProperty::class.java,
+        "property" to ClassLevelProperty.CACHE_MODE,
+        "propertyValue" to "NO"
+    ),
+)
+
+private fun sanitizerTbi() = arrayOf(
+    annotation(Tag::class.java, "sanitizer-tbi"),
+    annotation(
+        EnforcedProperty::class.java,
+        "property" to ClassLevelProperty.TEST_KIND,
+        "propertyValue" to "STANDALONE_NO_TR"
+    ),
+    annotation(
+        EnforcedProperty::class.java,
+        "property" to ClassLevelProperty.CACHE_MODE,
+        "propertyValue" to "NO"
+    ),
+)
+
+/**
+ * Sanitizer corruption/tbi matrix cells.
+ * CMC must not enforce alloc (STD/CUSTOM conflict with CRT); leave UNSPECIFIED → Konan picks CRT.
+ * CmsCustomPagedFalse* pins CUSTOM + `-Xbinary=pagedAllocator=false`.
+ *
+ * CmsStd* historically used `-Xallocator=std`. In 2.4 that flag emits a strong warning, and
+ * blackbox raises strong warnings to errors — so Std cells never compile. Map them to
+ * [Allocator.NOT_PAGED] (`-Xbinary=pagedAllocator=false`), the compiler-recommended replacement.
+ */
+private data class SanitizerMatrixCell(
+    val suffix: String,
+    val gcType: String,
+    val allocator: String?,
+    val sanitizer: String,
+    val pagedAllocator: String? = null,
+) {
+    fun enforcedAnnotations(): Array<AnnotationModel> = buildList {
+        add(enforced(ClassLevelProperty.GC_TYPE, gcType))
+        if (allocator != null) add(enforced(ClassLevelProperty.ALLOCATOR, allocator))
+        if (pagedAllocator != null) add(enforced(ClassLevelProperty.PAGED_ALLOCATOR, pagedAllocator))
+        add(enforced(ClassLevelProperty.SANITIZER, sanitizer))
+    }.toTypedArray()
+}
+
+private fun enforced(property: ClassLevelProperty, value: String) = annotation(
+    EnforcedProperty::class.java,
+    "property" to property,
+    "propertyValue" to value,
+)
+
+private fun sanitizerMatrixCells() = listOf(
+    SanitizerMatrixCell("CmsStdAddress", "CMS", "NOT_PAGED", "ADDRESS"),
+    SanitizerMatrixCell("CmsStdHwaddress", "CMS", "NOT_PAGED", "HWADDRESS"),
+    SanitizerMatrixCell("CmsCustomAddress", "CMS", "CUSTOM", "ADDRESS"),
+    SanitizerMatrixCell("CmsCustomHwaddress", "CMS", "CUSTOM", "HWADDRESS"),
+    SanitizerMatrixCell("CmsCustomPagedFalseAddress", "CMS", "CUSTOM", "ADDRESS", "FALSE"),
+    SanitizerMatrixCell("CmsCustomPagedFalseHwaddress", "CMS", "CUSTOM", "HWADDRESS", "FALSE"),
+    SanitizerMatrixCell("CmcAddress", "CMC", null, "ADDRESS"),
+    SanitizerMatrixCell("CmcHwaddress", "CMC", null, "HWADDRESS"),
 )

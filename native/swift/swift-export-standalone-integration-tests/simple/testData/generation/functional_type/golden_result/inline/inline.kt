@@ -1,27 +1,22 @@
 @file:kotlin.Suppress("DEPRECATION_ERROR")
 
-import kotlin.native.internal.ImportedBridge
-import kotlinx.cinterop.*
 import kotlin.native.internal.ExportedBridge
-
-@ImportedBridge("inline_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__")
-internal external fun inline_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__(pointerToClosure: kotlin.native.internal.NativePtr): Boolean
+import kotlinx.cinterop.*
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ExportedBridge("__root___bar__TypesOfArguments__U2829202D_U20Swift_Void_U2829202D_U20Swift_Void__")
 public fun __root___bar__TypesOfArguments__U2829202D_U20Swift_Void_U2829202D_U20Swift_Void__(inlined: kotlin.native.internal.NativePtr, notInlined: kotlin.native.internal.NativePtr): Boolean {
     val __inlined = run {
-        val closurePtr = inlined;
-        val closureBox = interpretObjCPointer<kotlin.Any>(closurePtr).also { objc_release(closurePtr) };
+        val kotlinFun = convertBlockPtrToKotlinFunction<()->Boolean>(inlined);
         {
-            val _result = inline_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__(closureBox.objcPtr())
+            val _result = kotlinFun()
             run<Unit> { _result }
         }
     }
     val __notInlined = run {
-        val closurePtr = notInlined;
-        val closureBox = interpretObjCPointer<kotlin.Any>(closurePtr).also { objc_release(closurePtr) };
+        val kotlinFun = convertBlockPtrToKotlinFunction<()->Boolean>(notInlined);
         {
-            val _result = inline_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__(closureBox.objcPtr())
+            val _result = kotlinFun()
             run<Unit> { _result }
         }
     }
@@ -32,10 +27,9 @@ public fun __root___bar__TypesOfArguments__U2829202D_U20Swift_Void_U2829202D_U20
 @ExportedBridge("__root___foo__TypesOfArguments__U2829202D_U20Swift_Void__")
 public fun __root___foo__TypesOfArguments__U2829202D_U20Swift_Void__(inlined: kotlin.native.internal.NativePtr): Boolean {
     val __inlined = run {
-        val closurePtr = inlined;
-        val closureBox = interpretObjCPointer<kotlin.Any>(closurePtr).also { objc_release(closurePtr) };
+        val kotlinFun = convertBlockPtrToKotlinFunction<()->Boolean>(inlined);
         {
-            val _result = inline_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__(closureBox.objcPtr())
+            val _result = kotlinFun()
             run<Unit> { _result }
         }
     }

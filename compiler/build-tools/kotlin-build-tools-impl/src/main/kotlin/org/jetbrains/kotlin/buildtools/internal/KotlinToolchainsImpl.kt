@@ -9,12 +9,11 @@ import org.jetbrains.kotlin.buildtools.api.*
 import org.jetbrains.kotlin.buildtools.api.ProjectId.Companion.RandomProjectUUID
 import org.jetbrains.kotlin.buildtools.api.abi.AbiValidationToolchain
 import org.jetbrains.kotlin.buildtools.api.cri.CriToolchain
-import org.jetbrains.kotlin.buildtools.api.js.JsPlatformToolchain
 import org.jetbrains.kotlin.buildtools.api.jvm.JvmPlatformToolchain
+import org.jetbrains.kotlin.buildtools.api.js.JsPlatformToolchain
 import org.jetbrains.kotlin.buildtools.api.metadata.KotlinMetadataPlatformToolchain
 import org.jetbrains.kotlin.buildtools.api.wasm.WasmPlatformToolchain
 import org.jetbrains.kotlin.buildtools.internal.abi.AbiValidationToolchainImpl
-import org.jetbrains.kotlin.buildtools.internal.classloading.LruClassLoadersCache
 import org.jetbrains.kotlin.buildtools.internal.cri.CriToolchainImpl
 import org.jetbrains.kotlin.buildtools.internal.js.JsPlatformToolchainImpl
 import org.jetbrains.kotlin.buildtools.internal.jvm.JvmPlatformToolchainImpl
@@ -25,24 +24,21 @@ import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
 import java.io.File
 import java.util.concurrent.*
 
-private const val DEFAULT_CLASSLOADERS_CACHE_SIZE = 10
-private const val PROPERTY_CLASSLOADERS_CACHE_SIZE = "kotlin.buildtools.classloaders.cache.size"
-
 internal class KotlinToolchainsImpl() : KotlinToolchains {
+    private val buildIdToSessionFlagFile: MutableMap<ProjectId, File> = ConcurrentHashMap()
     val toolchains: ConcurrentHashMap<Class<*>, KotlinToolchains.Toolchain> = ConcurrentHashMap()
-    val classloadersCache = LruClassLoadersCache(
-        System.getProperty(PROPERTY_CLASSLOADERS_CACHE_SIZE)?.toIntOrNull() ?: DEFAULT_CLASSLOADERS_CACHE_SIZE,
-        this::class.java.classLoader
-    )
 
     override fun <T : KotlinToolchains.Toolchain> getToolchain(type: Class<T>): T {
         @Suppress("UNCHECKED_CAST")
         return toolchains.computeIfAbsent(type) { type ->
             when (type) {
-                JvmPlatformToolchain::class.java -> JvmPlatformToolchainImpl(getCompilerVersion())
-                JsPlatformToolchain::class.java -> JsPlatformToolchainImpl(getCompilerVersion())
-                WasmPlatformToolchain::class.java -> WasmPlatformToolchainImpl(getCompilerVersion())
-                KotlinMetadataPlatformToolchain::class.java -> KotlinMetadataPlatformToolchainImpl(getCompilerVersion())
+                JvmPlatformToolchain::class.java -> JvmPlatformToolchainImpl(getCompilerVersion(), buildIdToSessionFlagFile)
+                JsPlatformToolchain::class.java -> JsPlatformToolchainImpl(getCompilerVersion(), buildIdToSessionFlagFile)
+                WasmPlatformToolchain::class.java -> WasmPlatformToolchainImpl(getCompilerVersion(), buildIdToSessionFlagFile)
+                KotlinMetadataPlatformToolchain::class.java -> KotlinMetadataPlatformToolchainImpl(
+                    getCompilerVersion(),
+                    buildIdToSessionFlagFile
+                )
                 CriToolchain::class.java -> CriToolchainImpl()
                 AbiValidationToolchain::class.java -> AbiValidationToolchainImpl()
                 else -> error("Unsupported platform toolchain type: $type.")
@@ -64,15 +60,14 @@ internal class KotlinToolchainsImpl() : KotlinToolchains {
     override fun getCompilerVersion(): String = KotlinCompilerVersion.VERSION
 
     override fun createBuildSession(): KotlinToolchains.BuildSession {
-        return BuildSessionImpl(this, RandomProjectUUID(), classloadersCache)
+        return BuildSessionImpl(this, RandomProjectUUID(), buildIdToSessionFlagFile)
     }
 
     private class BuildSessionImpl(
-        override val kotlinToolchains: KotlinToolchainsImpl,
+        override val kotlinToolchains: KotlinToolchains,
         override val projectId: ProjectId,
-        val classloadersCache: LruClassLoadersCache,
+        private val buildIdToSessionFlagFile: MutableMap<ProjectId, File>,
     ) : KotlinToolchains.BuildSession {
-        private val sessionIsAliveFlagFile = lazy { createSessionIsAliveFlagFile() }
         private val executorDelegate = lazy {
             Executors.newCachedThreadPool()
         }
@@ -99,16 +94,7 @@ internal class KotlinToolchainsImpl() : KotlinToolchains {
             logger: KotlinLogger?,
         ): R {
             check(operation is BuildOperationImpl<R>) { "Unknown operation type: ${operation::class.qualifiedName}" }
-            val operationBody: Callable<R> = {
-                val classloadersCacheWithLogger =
-                    classloadersCache.takeIf { operation[BuildOperationImpl.ENABLE_CLASSLOADER_CACHE] }?.withLogger(logger)
-                operation.execute(
-                    projectId,
-                    executionPolicy,
-                    logger,
-                    ExecutionContext(sessionIsAliveFlagFile, classloadersCacheWithLogger)
-                )
-            }
+            val operationBody: Callable<R> = { operation.execute(projectId, executionPolicy, logger) }
             return if (executionPolicy is ExecutionPolicy.InProcess) {
                 // For an operation that uses the shared application environment, pin it just before, so that it is kept
                 // alive for reuse by subsequent operations and only disposed when the session ends.
@@ -140,9 +126,8 @@ internal class KotlinToolchainsImpl() : KotlinToolchains {
             if (executorDelegate.isInitialized()) {
                 executor.shutdown()
             }
-            if (sessionIsAliveFlagFile.isInitialized()) {
-                sessionIsAliveFlagFile.value.delete()
-            }
+            val file = buildIdToSessionFlagFile.remove(projectId) ?: return
+            file.delete()
         }
     }
 
@@ -159,8 +144,3 @@ internal sealed interface BtaApiVersion {
     object Before2_4_20 : BtaApiVersion
     class Exact(val version: KotlinToolingVersion) : BtaApiVersion
 }
-
-internal class ExecutionContext(
-    val sessionIsAliveFlagFile: Lazy<File>,
-    val classloadersCache: LruClassLoadersCache?,
-)

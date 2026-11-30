@@ -8,8 +8,6 @@
 package org.jetbrains.kotlin.gradle.js
 
 import org.gradle.api.DefaultTask
-import org.gradle.api.Project
-import org.gradle.api.attributes.Attribute
 import org.gradle.api.file.Directory
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
@@ -23,7 +21,6 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.util.GradleVersion
 import org.jetbrains.kotlin.gradle.DelicateKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
-import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsBrowserTestDsl
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTestsLocation
 import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrTarget
@@ -34,46 +31,18 @@ import org.jetbrains.kotlin.gradle.uklibs.applyMultiplatform
 import org.junit.jupiter.api.condition.OS
 import java.net.URI
 import javax.inject.Inject
-import kotlin.io.path.listDirectoryEntries
-import kotlin.io.path.readText
 import kotlin.io.path.writeText
-import kotlin.test.assertContains
-import kotlin.test.assertTrue
-import kotlin.test.assertEquals
+import kotlin.test.Ignore
 
 @OptIn(ExperimentalJsTestDsl::class)
 @OsCondition(
     supportedOn = [OS.LINUX, OS.MAC, OS.WINDOWS],
-    enabledOnCI = [OS.LINUX, OS.MAC]
-)
+    enabledOnCI = [OS.LINUX, OS.MAC])
 @JsBrowserGradlePluginTests
 class JsBrowserTestsWithPlaywrightIT : KGPBaseTest() {
     override val defaultBuildOptions: BuildOptions
         get() = super.defaultBuildOptions.copy().disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
 
-    @OptIn(DelicateKotlinGradlePluginApi::class)
-    @GradleTest
-    fun `non-existent custom browser executable reports a diagnostic`(gradleVersion: GradleVersion) {
-        project(
-            "empty",
-            gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions,
-        ) {
-            val customBrowserExecutable = projectPath.resolve("missing-chrome-executable").toFile()
-            jsProject {
-                chromium {
-                    it.customBrowserExecutable.set(customBrowserExecutable)
-                }
-            }
-
-            buildAndFail(":jsBrowserTest") {
-                assertHasDiagnostic(
-                    KotlinToolingDiagnostics.NonExistentCustomBrowserExecutable,
-                    withSubstring = "Custom browser executable for runner 'chromium' does not exist at path: $customBrowserExecutable",
-                )
-            }
-        }
-    }
 
     @GradleTest
     fun `verify launchArgs configuration with browser api access`(gradleVersion: GradleVersion) {
@@ -108,10 +77,7 @@ class JsBrowserTestsWithPlaywrightIT : KGPBaseTest() {
         project(
             "empty",
             gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions.copy(
-                configurationCache = ConfigurationCacheValue.DISABLED,
-                isolatedProjects = BuildOptions.IsolatedProjectsMode.DISABLED,
-            )
+            buildOptions = defaultBuildOptions.copy(configurationCache = ConfigurationCacheValue.DISABLED)
         ) {
             addKgpToBuildScriptCompilationClasspath()
             buildScriptInjection {
@@ -263,8 +229,8 @@ class JsBrowserTestsWithPlaywrightIT : KGPBaseTest() {
                             <results>
                               <testsuite name="jsBrowserTest.chromium.FailingTest" tests="2" skipped="0" failures="1" errors="0" timestamp="..." hostname="..." time="...">
                                 <properties />
-                                <testcase name="passing[js, browser, chromium]" classname="jsBrowserTest.chromium.FailingTest" time="..." />
-                                <testcase name="failing[js, browser, chromium]" classname="jsBrowserTest.chromium.FailingTest" time="...">
+                                <testcase name="passing[js, browser]" classname="jsBrowserTest.chromium.FailingTest" time="..." />
+                                <testcase name="failing[js, browser]" classname="jsBrowserTest.chromium.FailingTest" time="...">
                                   <failure message="..." type="AssertionError">...</failure>
                                 </testcase>
                                 <system-out>PASSED marker</system-out>
@@ -280,6 +246,7 @@ class JsBrowserTestsWithPlaywrightIT : KGPBaseTest() {
         }
     }
 
+    @Ignore("KT-86797 Failed JS tests don't report errors in the output")
     @GradleTest
     fun `verify failing test fails the build and is reported for webkit`(gradleVersion: GradleVersion) {
         project(
@@ -331,32 +298,6 @@ class JsBrowserTestsWithPlaywrightIT : KGPBaseTest() {
     }
 
     @GradleTest
-    fun `verify mocha is served from the test bundle instead of over HTTP`(gradleVersion: GradleVersion) {
-        project(
-            "empty",
-            gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions
-        ) {
-            jsProject {
-                chromium()
-            }
-
-            build(":jsBrowserTest") {
-                val bundleDir = projectPath.resolve("build/kotlinJsTest/dist")
-                assertFileExists(bundleDir.resolve("mocha.js"))
-                assertFileExists(bundleDir.resolve("mocha.css"))
-
-                val testHtml = bundleDir.resolve("test.html").readText()
-                assertEquals(
-                    listOf("mocha.css", "mocha.js"),
-                    MOCHA_ASSET_REFERENCE.findAll(testHtml).map { it.groupValues[1] }.toList(),
-                    "test.html must reference the mocha assets served next to it",
-                )
-            }
-        }
-    }
-
-    @GradleTest
     fun `verify each browser runner executes the tests`(gradleVersion: GradleVersion) {
         project(
             "empty",
@@ -376,13 +317,13 @@ class JsBrowserTestsWithPlaywrightIT : KGPBaseTest() {
                             <results>
                               <testsuite name="jsBrowserTest.first.DummyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="..." hostname="..." time="...">
                                 <properties />
-                                <testcase name="dummy[js, browser, first]" classname="jsBrowserTest.first.DummyTest" time="..." />
+                                <testcase name="dummy[js, browser]" classname="jsBrowserTest.first.DummyTest" time="..." />
                                 <system-out>dummy test</system-out>
                                 <system-err />
                               </testsuite>
                               <testsuite name="jsBrowserTest.second.DummyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="..." hostname="..." time="...">
                                 <properties />
-                                <testcase name="dummy[js, browser, second]" classname="jsBrowserTest.second.DummyTest" time="..." />
+                                <testcase name="dummy[js, browser]" classname="jsBrowserTest.second.DummyTest" time="..." />
                                 <system-out>dummy test</system-out>
                                 <system-err />
                               </testsuite>
@@ -391,87 +332,6 @@ class JsBrowserTestsWithPlaywrightIT : KGPBaseTest() {
                     )
                 }
                 assertTestResults(expectedTestReport, "jsBrowserTest")
-            }
-        }
-    }
-
-    @GradleTest
-    fun `verify each browser runner executes the failing tests`(gradleVersion: GradleVersion) {
-        fun testSuitFailed(browserName: String): String =
-            """<testsuite name="jsBrowserTest.$browserName.DummyTest" tests="1" skipped="0" failures="1" errors="0" timestamp="..." hostname="..." time="...">
-                                <properties />
-                                <testcase name="dummy[js, browser, $browserName]" classname="jsBrowserTest.$browserName.DummyTest" time="...">
-                                  <failure message="..." type="AssertionError">...</failure>
-                                </testcase>
-                                <system-out />
-                                <system-err />
-                              </testsuite>"""
-
-        val assertionErrorMessage = "a failure happen"
-
-        fun validateMessageField(message: String): Unit {
-            assertContains(message, "AssertionError: ${assertionErrorMessage}")
-        }
-
-        project(
-            "empty",
-            gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions
-        ) {
-            jsProject(
-                testSource = """
-                    class DummyTest {
-                      @kotlin.test.Test
-                      fun dummy() {
-                        kotlin.test.assertTrue(false, "$assertionErrorMessage")
-                      }
-                    }
-                """.trimIndent(),
-            ) {
-                chromium("first")
-                firefox("second")
-                webkit("third")
-            }
-
-            buildAndFail(":jsBrowserTest") {
-                val expectedTestReport = projectPath.resolve("expected-test-report.xml").apply {
-                    writeText(
-                        """
-                            <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-                            <results>
-                              <testsuite name="jsBrowserTest.first.DummyTest" tests="1" skipped="0" failures="1" errors="0" timestamp="..." hostname="..." time="...">
-                                <properties />
-                                <testcase name="dummy[js, browser, first]" classname="jsBrowserTest.first.DummyTest" time="...">
-                                  <failure message="..." type="AssertionError">...</failure>
-                                </testcase>
-                                <system-out />
-                                <system-err />
-                              </testsuite>
-                              <testsuite name="jsBrowserTest.second.DummyTest" tests="1" skipped="0" failures="1" errors="0" timestamp="..." hostname="..." time="...">
-                                <properties />
-                                <testcase name="dummy[js, browser, second]" classname="jsBrowserTest.second.DummyTest" time="...">
-                                  <failure message="..." type="AssertionError">...</failure>
-                                </testcase>
-                                <system-out />
-                                <system-err />
-                              </testsuite>
-                              <testsuite name="jsBrowserTest.third.DummyTest" tests="1" skipped="0" failures="1" errors="0" timestamp="..." hostname="..." time="...">
-                                <properties />
-                                <testcase name="dummy[js, browser, third]" classname="jsBrowserTest.third.DummyTest" time="...">
-                                  <failure message="..." type="AssertionError">...</failure>
-                                </testcase>
-                                <system-out />
-                                <system-err />
-                              </testsuite>
-                            </results>
-                        """.trimIndent().modifyForGradle(gradleVersion)
-                    )
-                }
-                assertTestResults(
-                    expectedTestReport,
-                    "jsBrowserTest",
-                    attributeValidators = mapOf("message" to ::validateMessageField)
-                )
             }
         }
     }
@@ -526,136 +386,6 @@ class JsBrowserTestsWithPlaywrightIT : KGPBaseTest() {
             }
         }
     }
-
-    @GradleTest
-    fun `verify playwright install browsers executed only once for multiple js targets`(gradleVersion: GradleVersion) {
-        project(
-            "empty",
-            gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions,
-        ) {
-            addKgpToBuildScriptCompilationClasspath()
-            buildScriptInjection {
-                project.applyMultiplatform {
-                    val targetAttr = Attribute.of("test.attribute", String::class.java)
-                    js("first") {
-                        attributes.attribute(targetAttr, "first")
-                        browser {
-                            test.apply {
-                                chromium()
-                            }
-                        }
-                    }
-                    js("second") {
-                        attributes.attribute(targetAttr, "second")
-                        browser {
-                            test.apply {
-                                chromium()
-                                firefox()
-                            }
-                        }
-                    }
-                    sourceSets.commonTest.dependencies {
-                        implementation(kotlin("test"))
-                    }
-                }
-
-                project.projectDir.resolve("src/commonTest/kotlin/DummyTest.kt").apply {
-                    parentFile.mkdirs()
-                    writeText(
-                        """
-                            class DummyTest {
-                              @kotlin.test.Test
-                              fun dummy() {
-                                println("dummy test")
-                              }
-                            }
-                        """.trimIndent()
-                    )
-                }
-            }
-
-            build(":firstBrowserTest", ":secondBrowserTest") {
-                assertTasksExecuted(":kotlinInstallPlaywrightChromium")
-                assertTasksExecuted(":firstBrowserTest", ":secondBrowserTest")
-                //Expected playwright chromium install to be executed exactly once across all JS targets
-                assertOutputContainsExactlyTimes("Task :kotlinInstallPlaywrightChromium", 1)
-                assertOutputContainsExactlyTimes("Task :kotlinInstallPlaywrightFirefox", 1)
-                assertOutputContainsExactlyTimes("dummy test", 3)
-            }
-        }
-    }
-
-    @GradleTest
-    fun `browserDataDir is used as the browser profile directory`(gradleVersion: GradleVersion) {
-        project(
-            "empty",
-            gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions
-        ) {
-            jsProject { project ->
-                chromium {
-                    it.browserDataDir.set(project.layout.buildDirectory.dir("my-chromium-profile"))
-                }
-            }
-
-            val profileDir = projectPath.resolve("build/my-chromium-profile")
-
-            build(":jsBrowserTest") {
-                assertOutputContains("dummy test")
-                assertDirectoryExists(profileDir, "Expected the browser to create the configured browserDataDir at $profileDir")
-                assertTrue(
-                    profileDir.listDirectoryEntries().isNotEmpty(),
-                    "Expected the browser to store its profile data in the configured browserDataDir, but $profileDir is empty"
-                )
-            }
-        }
-    }
-
-    @GradleTest
-    fun `default browser is used`(gradleVersion: GradleVersion) {
-        project(
-            "empty",
-            gradleVersion = gradleVersion,
-            buildOptions = defaultBuildOptions
-        ) {
-            addKgpToBuildScriptCompilationClasspath()
-            buildScriptInjection {
-                project.applyMultiplatform {
-                    js() {
-                        browser {
-                            test.apply {
-                                //no browsers
-                            }
-                        }
-                    }
-                    sourceSets.commonTest.dependencies {
-                        implementation(kotlin("test"))
-                    }
-                }
-
-                project.projectDir.resolve("src/commonTest/kotlin/DummyTest.kt").apply {
-                    parentFile.mkdirs()
-                    writeText(
-                        """
-                            class DummyTest {
-                              @kotlin.test.Test
-                              fun dummy() {
-                                println("dummy test")
-                              }
-                            }
-                        """.trimIndent()
-                    )
-                }
-            }
-
-            build(":jsBrowserTest") {
-                assertTasksAreNotInTaskGraph(":kotlinInstallPlaywrightWebkit", ":kotlinInstallPlaywrightFirefox")
-                //when no runners are configured, default chromium runner should be installed
-                assertTasksExecuted(":kotlinInstallPlaywrightChromium", ":jsBrowserTest")
-            }
-        }
-    }
 }
 
 // expected report for gradle >=9.3
@@ -686,15 +416,14 @@ private fun TestProject.jsProject(
         }
     """.trimIndent(),
     testFileName: String = "DummyTest.kt",
-    testConfigure: KotlinJsBrowserTestDsl.(Project) -> Unit,
+    testConfigure: KotlinJsBrowserTestDsl.() -> Unit,
 ) {
     addKgpToBuildScriptCompilationClasspath()
     buildScriptInjection {
-        val currentProject = project
         project.applyMultiplatform {
             js().browser {
                 test.apply {
-                    testConfigure(currentProject)
+                    testConfigure()
                 }
             }
             sourceSets.commonTest.dependencies {
@@ -728,8 +457,7 @@ private abstract class PostProcessTestsBundle : DefaultTask() {
     abstract val newBundleLocation: DirectoryProperty
 
     @get:Internal
-    val kotlinJsTestsLocation
-        get() = MyLocalFileLocation(
+    val kotlinJsTestsLocation get() = MyLocalFileLocation(
             bundleLocation = newBundleLocation,
             testHtmlFileName = project.provider { "test.html" },
         )
@@ -748,5 +476,3 @@ private abstract class PostProcessTestsBundle : DefaultTask() {
         }
     }
 }
-
-private val MOCHA_ASSET_REFERENCE = Regex("""(?:href|src)="([^"]*mocha\.(?:js|css))"""")

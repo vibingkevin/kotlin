@@ -1,5 +1,5 @@
 KtNameReferenceExpression(88,95): 'MyAlias'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = null

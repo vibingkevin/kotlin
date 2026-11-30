@@ -3,6 +3,7 @@
 
 import kotlin.native.internal.ExportedBridge
 import kotlinx.cinterop.*
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 import org.kotlin.foo.x as org_kotlin_foo_x
 import org.kotlin.foo.y as org_kotlin_foo_y
 
@@ -22,13 +23,6 @@ public fun org_kotlin_foo_Clazz_init_initialize__TypesOfArguments__Swift_UnsafeM
 @ExportedBridge("org_kotlin_foo_constant_get")
 public fun org_kotlin_foo_constant_get(): Int {
     val _result = run { org.kotlin.foo.constant }
-    return _result
-}
-
-@ExportedBridge("org_kotlin_foo_fun_with_keywoards__TypesOfArguments__Swift_Int32__")
-public fun org_kotlin_foo_fun_with_keywoards__TypesOfArguments__Swift_Int32__(repeat: Int): Int {
-    val __repeat = repeat
-    val _result = run { org.kotlin.foo.fun_with_keywoards(__repeat) }
     return _result
 }
 

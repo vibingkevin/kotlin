@@ -24,12 +24,10 @@ import org.gradle.workers.WorkerExecutor
 import org.jetbrains.kotlin.gradle.internal.kapt.classloaders.ClassLoadersCache
 import org.jetbrains.kotlin.gradle.internal.kapt.classloaders.rootOrSelf
 import org.jetbrains.kotlin.gradle.internal.kapt.incremental.KaptIncrementalChanges
-import org.jetbrains.kotlin.gradle.dsl.KaptStubGenerationScheme
 import org.jetbrains.kotlin.gradle.tasks.Kapt
 import org.jetbrains.kotlin.gradle.tasks.toSingleCompilerPluginOptions
 import org.jetbrains.kotlin.gradle.utils.getJdkClassesRoots
 import org.jetbrains.kotlin.gradle.utils.listPropertyWithConvention
-import org.jetbrains.kotlin.gradle.utils.propertyWithConvention
 import org.jetbrains.kotlin.util.capitalizeDecapitalize.toLowerCaseAsciiOnly
 import org.slf4j.LoggerFactory
 import java.io.File
@@ -53,10 +51,6 @@ abstract class KaptWithoutKotlincTask @Inject constructor(
 
     @get:Input
     var mapDiagnosticLocations: Boolean = false
-
-    @get:Input
-    val stubGenerationScheme: Property<KaptStubGenerationScheme> =
-        objectFactory.propertyWithConvention(KaptStubGenerationScheme.JTREE)
 
     @get:Input
     abstract val annotationProcessorFqNames: ListProperty<String>
@@ -155,7 +149,6 @@ abstract class KaptWithoutKotlincTask @Inject constructor(
             javacOptions.get(),
 
             kaptFlagsForWorker,
-            stubGenerationScheme.get().optionValue,
 
             disableClassloaderCacheForProcessors
         )
@@ -284,12 +277,8 @@ abstract class KaptWithoutKotlincTask @Inject constructor(
     private fun checkProcessorCachingSetup() {
         if (includeCompileClasspath.get() && classLoadersCacheSize > 0) {
             logger.warn(
-                "The kapt annotation processor classloaders cache is disabled: it cannot be used together with"
-                        + " annotation processor discovery from the compilation classpath."
-                        + "\n'kapt.classloaders.cache.size=$classLoadersCacheSize' will have no effect until you also set"
-                        + " 'kapt.include.compile.classpath=false'. Both properties have to be set together;"
-                        + " discovery from the compilation classpath is deprecated."
-                        + "\nIf you disable discovery, declare every annotation processor in a 'kapt' configuration."
+                "ClassLoaders cache can't be enabled together with AP discovery in compilation classpath."
+                        + "\nSet 'kapt.include.compile.classpath=false' to disable discovery"
             )
         }
     }
@@ -316,8 +305,6 @@ private class KaptExecution @Inject constructor(
                 }
             }
 
-        private val classLoaderStateLock = Any()
-
         private var classLoadersCache: ClassLoadersCache? = null
 
         private var cachedKaptClassLoader: ClassLoader? = null
@@ -325,44 +312,28 @@ private class KaptExecution @Inject constructor(
 
     private val logger = LoggerFactory.getLogger(KaptExecution::class.java)
 
-    override fun run() {
+    override fun run(): Unit = with(optionsForWorker) {
+        val kaptClasspathUrls = kaptClasspath.map { it.toURI().toURL() }.toTypedArray()
         val rootClassLoader = findRootClassLoader()
-        val kaptClassLoader = getOrCreateKaptClassLoader(rootClassLoader)
-        val classLoadersCacheForExecution = getOrCreateClassLoadersCache(kaptClassLoader)
+
+        val kaptClassLoader = cachedKaptClassLoader ?: run {
+            val classLoaderWithToolsJar = if (toolsJarURLSpec.isNotEmpty() && !javacIsAlreadyHere()) {
+                URLClassLoader(arrayOf(URL(toolsJarURLSpec)), rootClassLoader)
+            } else {
+                rootClassLoader
+            }
+            val result = URLClassLoader(kaptClasspathUrls, classLoaderWithToolsJar)
+            cachedKaptClassLoader = result
+            result
+        }
+
+        if (classLoadersCache == null && classloadersCacheSize > 0) {
+            logger.info("Initializing KAPT classloaders cache with size = $classloadersCacheSize")
+            classLoadersCache = ClassLoadersCache(classloadersCacheSize, kaptClassLoader)
+        }
 
         val kaptMethod = kaptClassLoader.kaptClass("Kapt").declaredMethods.single { it.name == "kapt" }
-        val executionToken = KaptExecutionToken()
-        try {
-            kaptMethod.invoke(null, createKaptOptions(kaptClassLoader, executionToken, classLoadersCacheForExecution))
-        } finally {
-            classLoadersCacheForExecution?.releaseExecutionLocalLoaders(executionToken)
-        }
-    }
-
-    private fun getOrCreateKaptClassLoader(rootClassLoader: ClassLoader): ClassLoader =
-        synchronized(classLoaderStateLock) {
-            cachedKaptClassLoader ?: createKaptClassLoader(rootClassLoader).also {
-                cachedKaptClassLoader = it
-            }
-        }
-
-    private fun getOrCreateClassLoadersCache(kaptClassLoader: ClassLoader): ClassLoadersCache? {
-        if (classloadersCacheSize <= 0) return null
-
-        return synchronized(classLoaderStateLock) {
-            classLoadersCache ?: ClassLoadersCache(classloadersCacheSize, kaptClassLoader).also {
-                logger.info("Initializing KAPT classloaders cache with size = $classloadersCacheSize")
-                classLoadersCache = it
-            }
-        }
-    }
-
-    private fun createKaptClassLoader(rootClassLoader: ClassLoader): ClassLoader {
-        val classLoaderWithToolsJar = if (toolsJarURLSpec.isNotEmpty() && !javacIsAlreadyHere())
-            URLClassLoader(arrayOf(URL(toolsJarURLSpec)), rootClassLoader)
-        else rootClassLoader
-
-        return URLClassLoader(kaptClasspath.map { it.toURI().toURL() }.toTypedArray(), classLoaderWithToolsJar)
+        kaptMethod.invoke(null, createKaptOptions(kaptClassLoader))
     }
 
     private fun javacIsAlreadyHere(): Boolean {
@@ -373,11 +344,7 @@ private class KaptExecution @Inject constructor(
         }
     }
 
-    private fun createKaptOptions(
-        classLoader: ClassLoader,
-        executionToken: KaptExecutionToken,
-        classLoadersCacheForExecution: ClassLoadersCache?,
-    ): Any = with(optionsForWorker) {
+    private fun createKaptOptions(classLoader: ClassLoader): Any = with(optionsForWorker) {
         val flags = classLoader.kaptClass("Kapt").declaredMethods.single { it.name == "kaptFlags" }.invoke(null, flags)
 
         val mode = classLoader.kaptClass("AptMode")
@@ -386,22 +353,11 @@ private class KaptExecution @Inject constructor(
         val detectMemoryLeaksMode = classLoader.kaptClass("DetectMemoryLeaksMode")
             .enumConstants.single { (it as Enum<*>).name == "NONE" }
 
-        val stubGenerationSchemeEnum = classLoader.kaptClass("StubGenerationScheme")
-            .enumConstants.single { (it as Enum<*>).name == stubGenerationScheme.uppercase() }
-
         //in case cache was enabled and then disabled
         //or disabled for some modules
-        val cacheableProcessorClasspath = processingExternalClasspath
-        val cacheableProcessorClasspathSet = cacheableProcessorClasspath.toSet()
         val processingClassLoader =
             if (classloadersCacheSize > 0) {
-                checkNotNull(classLoadersCacheForExecution) {
-                    "KAPT classloaders cache must be initialized when classloaders cache size is positive"
-                }.getForProcessorClasspath(
-                    executionToken = executionToken,
-                    executionLocalProcessorClasspath = processingClasspath - cacheableProcessorClasspathSet,
-                    cacheableProcessorClasspath = cacheableProcessorClasspath,
-                )
+                classLoadersCache!!.getForSplitPaths(processingClasspath - processingExternalClasspath, processingExternalClasspath)
             } else {
                 null
             }
@@ -430,7 +386,6 @@ private class KaptExecution @Inject constructor(
             flags,
             mode,
             detectMemoryLeaksMode,
-            stubGenerationSchemeEnum,
 
             processingClassLoader,
             disableClassloaderCacheForProcessors,
@@ -440,13 +395,6 @@ private class KaptExecution @Inject constructor(
     }
 
     private fun findRootClassLoader(): ClassLoader = KaptExecution::class.java.classLoader.rootOrSelf()
-}
-
-// Distinguishes one KAPT execution from another so execution-local classloaders are released at the
-// correct execution boundary. Otherwise, the daemon can keep the project's own jars open and, on
-// Windows, prevent the project directory from being deleted.
-internal class KaptExecutionToken internal constructor() {
-    internal var closed: Boolean = false
 }
 
 internal data class KaptOptionsForWorker(
@@ -471,7 +419,6 @@ internal data class KaptOptionsForWorker(
     val javacOptions: Map<String, String>,
 
     val flags: Set<String>,
-    val stubGenerationScheme: String,
 
     val disableClassloaderCacheForProcessors: Set<String>
 ) : Serializable

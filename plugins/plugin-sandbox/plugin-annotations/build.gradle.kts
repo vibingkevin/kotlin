@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("multiplatform")
     id("binaryen-configuration")
@@ -20,7 +21,7 @@ kotlin {
         val hostOs = System.getProperty("os.name")
         val isMingwX64 = hostOs.startsWith("Windows")
 
-        @Suppress("DEPRECATION", "DEPRECATION_ERROR")
+        @Suppress("DEPRECATION")
         when {
             hostOs == "Mac OS X" -> macosX64("native")
             hostOs == "Linux" -> linuxX64("native")
@@ -34,7 +35,7 @@ kotlin {
     }
 
     sourceSets {
-        val commonMain = getByName("commonMain") {
+        val commonMain by getting {
             dependencies {
                 implementation(kotlinStdlib())
             }

@@ -19,34 +19,25 @@ public var variable: Swift.Int32 {
         ExportedKotlinPackages.org.kotlin.foo.variable = newValue
     }
 }
-public func fun_with_keywoards(
-    `repeat`: Swift.Int32
-) -> Swift.Int32 {
-    return ExportedKotlinPackages.org.kotlin.foo.fun_with_keywoards(`repeat`: `repeat`)
-}
 public func function(
     arg: Swift.Int32
 ) -> Swift.Int32 {
-    return ExportedKotlinPackages.org.kotlin.foo.function(arg: arg)
+    ExportedKotlinPackages.org.kotlin.foo.function(arg: arg)
+}
+public func getX(
+    _ receiver: Swift.Int32
+) -> Swift.String {
+    ExportedKotlinPackages.org.kotlin.foo.getX(receiver)
 }
 public func renamedParameter(
     _ input: Swift.String
 ) -> Swift.Void {
-    return ExportedKotlinPackages.org.kotlin.foo.renamedParameter(input)
+    ExportedKotlinPackages.org.kotlin.foo.renamedParameter(input)
 }
-extension Swift.Int32 {
-    public var x: Swift.String {
-        get {
-            let receiver = self
-            return ExportedKotlinPackages.org.kotlin.foo.getX(receiver)
-        }
-    }
-}
-extension Swift.String {
-    public func y() -> Swift.Int32 {
-        let receiver = self
-        return ExportedKotlinPackages.org.kotlin.foo.y(receiver)
-    }
+public func y(
+    _ receiver: Swift.String
+) -> Swift.Int32 {
+    ExportedKotlinPackages.org.kotlin.foo.y(receiver)
 }
 extension ExportedKotlinPackages.org.kotlin.foo.bar {
     public typealias Integer = Swift.Int32
@@ -81,11 +72,6 @@ extension ExportedKotlinPackages.org.kotlin.foo {
         set {
             return { org_kotlin_foo_variable_set__TypesOfArguments__Swift_Int32__(newValue); return () }()
         }
-    }
-    public static func fun_with_keywoards(
-        `repeat`: Swift.Int32
-    ) -> Swift.Int32 {
-        return org_kotlin_foo_fun_with_keywoards__TypesOfArguments__Swift_Int32__(`repeat`)
     }
     public static func function(
         arg: Swift.Int32

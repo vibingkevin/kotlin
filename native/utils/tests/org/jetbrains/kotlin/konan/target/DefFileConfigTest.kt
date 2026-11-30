@@ -84,6 +84,7 @@ class DefFileConfigTest {
             "excludeDependentModules" to DefFileConfig::excludeDependentModules,
             "disableDesignatedInitializerChecks" to DefFileConfig::disableDesignatedInitializerChecks,
             "allowIncludingObjCCategoriesFromDefFile" to DefFileConfig::allowIncludingObjCCategoriesFromDefFile,
+            "enableUndefinedApiProtection" to DefFileConfig::enableUndefinedApiProtection,
         ).forEach { (propertyName, readProperty: DefFileConfig.() -> Boolean) ->
             val booleanValues: List<Boolean?> = listOf(null, true, false)
 

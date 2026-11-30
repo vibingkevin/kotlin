@@ -1,3 +1,4 @@
+// DISABLE_NATIVE: target=ohos_arm64
 @file:OptIn(kotlin.experimental.ExperimentalNativeApi::class)
 import kotlin.native.ref.WeakReference
 

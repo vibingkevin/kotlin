@@ -5,11 +5,11 @@
 
 #include "AllocatorImpl.hpp"
 
-#include "alloc/Allocator.hpp"
+#include "Allocator.hpp"
 #include "ExtraObjectDataFactory.hpp"
-#include "gc/GC.hpp"
-#include "gc/MarkAndSweepUtils.hpp"
-#include "mm/ThreadData.hpp"
+#include "GC.hpp"
+#include "MarkAndSweepUtils.hpp"
+#include "ThreadData.hpp"
 
 using namespace kotlin;
 

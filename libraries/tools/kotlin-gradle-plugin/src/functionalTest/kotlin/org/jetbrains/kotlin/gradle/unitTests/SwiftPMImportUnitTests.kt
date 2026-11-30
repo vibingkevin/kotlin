@@ -3,6 +3,8 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
+@file:Suppress("FunctionName")
+
 package org.jetbrains.kotlin.gradle.unitTests
 
 import org.gradle.api.Project
@@ -26,6 +28,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SerializeSwiftPM
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftPMImportExtension
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftPMDependency
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.ValidateLocalSwiftPMDependencies
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SyncPackageResolvedTask
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.transitiveSwiftPMMetadataProvider
 import org.jetbrains.kotlin.gradle.util.*
 import org.jetbrains.kotlin.gradle.utils.lowerCamelCaseName
@@ -491,6 +494,67 @@ class SwiftPMImportUnitTests {
     }
 
     @Test
+    fun `test fetchSyntheticImportProjectPackages depends on syncPackageSwiftLockFileToSyntheticSwiftPMPackage when noSynchronization is set`() {
+        val project = swiftPMImportProject(
+            swiftPMDependencies = { layout ->
+
+                packageResolvedSynchronization = noSynchronization()
+
+                localSwiftPackage(
+                    directory = layout.projectDirectory.dir("my-custom-pkg"),
+                    products = listOf("ManifestPackage"),
+                )
+            }
+        )
+        project.evaluate()
+
+        val fetchTask = project.tasks.findByName(FetchSyntheticImportProjectPackages.TASK_NAME)
+        val syncLockFileToPSyntheticSwiftPMPackageTask =
+            project.tasks.findByName(SyncPackageResolvedTask.SYNC_PERSISTED_PACKAGE_RESOLVED_TO_SYNTHETIC_TASK_NAME)
+
+        assertNotNull(fetchTask, "${FetchSyntheticImportProjectPackages.TASK_NAME} should be registered")
+        assertNotNull(
+            syncLockFileToPSyntheticSwiftPMPackageTask,
+            "${SyncPackageResolvedTask.SYNC_PERSISTED_PACKAGE_RESOLVED_TO_SYNTHETIC_TASK_NAME} should be registered"
+        )
+
+        fetchTask.assertDependsOn(
+            syncLockFileToPSyntheticSwiftPMPackageTask
+        )
+    }
+
+    @Test
+    fun `test syncPackageSwiftLockFileToProjectDirectory depends on fetchSyntheticImportProjectPackages when noSynchronization is set`() {
+        val project = swiftPMImportProject(
+            swiftPMDependencies = { layout ->
+
+                packageResolvedSynchronization = noSynchronization()
+
+                localSwiftPackage(
+                    directory = layout.projectDirectory.dir("my-custom-pkg"),
+                    products = listOf("ManifestPackage"),
+                )
+            }
+        )
+
+        project.evaluate()
+
+        val fetchTask = project.tasks.findByName(FetchSyntheticImportProjectPackages.TASK_NAME)
+        val syncLockFileToProjectDirectoryTask =
+            project.tasks.findByName(SyncPackageResolvedTask.SYNC_SYNTHETIC_PACKAGE_RESOLVED_TO_PERSISTED_TASK_NAME)
+
+        assertNotNull(fetchTask, "${FetchSyntheticImportProjectPackages.TASK_NAME} should be registered")
+        assertNotNull(
+            syncLockFileToProjectDirectoryTask,
+            "${SyncPackageResolvedTask.SYNC_SYNTHETIC_PACKAGE_RESOLVED_TO_PERSISTED_TASK_NAME} should be registered"
+        )
+
+        syncLockFileToProjectDirectoryTask.assertDependsOn(
+            fetchTask
+        )
+    }
+
+    @Test
     fun `ios cinterop depends on ios def task but not macos def task`() {
         val project = swiftPMImportProject(
             preApplyCode = {
@@ -926,8 +990,8 @@ class SwiftPMImportUnitTests {
         )
 
         assertEquals(
-            iphoneSimulatorFingerprintTask.syntheticPackageFingerprintFile.get().asFile,
-            iphoneSimulatorDumpTask.syntheticPackageFingerprint.fingerprintFile.get().asFile,
+            iphoneSimulatorFingerprintTask.syntheticPackageFingerprint.get().asFile,
+            iphoneSimulatorDumpTask.syntheticPackageFingerprint.get().asFile,
             "Fingerprint hash and dump task for iphonesimulator should match"
         )
     }
@@ -952,7 +1016,7 @@ class SwiftPMImportUnitTests {
         assertIs<GenerateSyntheticLinkageImportProject>(syntheticPackageGenerationTask)
 
         assertFalse(
-            syntheticPackageGenerationTask.syntheticPackageFingerprint.fingerprintFile.isPresent,
+            syntheticPackageGenerationTask.syntheticPackageFingerprint.isPresent,
             message = "Synthetic package fingerprint should not be set for synthetic package generation when noSynchronization is set"
         )
 
@@ -963,7 +1027,7 @@ class SwiftPMImportUnitTests {
         assertIs<FetchSyntheticImportProjectPackages>(fetchSyntheticPackageTask)
 
         assertFalse(
-            fetchSyntheticPackageTask.syntheticPackageFingerprint.fingerprintFile.isPresent,
+            fetchSyntheticPackageTask.syntheticPackageFingerprint.isPresent,
             message = "Synthetic package fingerprint should not be set for fetch task when noSynchronization is set"
         )
 
@@ -977,12 +1041,12 @@ class SwiftPMImportUnitTests {
         assertIs<DumpXcodeBuildArgs>(dumpXcodebuildTask)
 
         assertFalse(
-            dumpXcodebuildTask.syntheticPackageFingerprint.fingerprintFile.isPresent,
+            dumpXcodebuildTask.syntheticPackageFingerprint.isPresent,
             message = "Synthetic package fingerprint should not be set for dump task when noSynchronization is set"
         )
 
         assertFalse(
-            dumpXcodebuildTask.xcodebuildFingerprint.fingerprintFile.isPresent,
+            dumpXcodebuildTask.xcodebuildFingerprint.isPresent,
             message = "Xcodebuild fingerprint should not be set for dump task when noSynchronization is set"
         )
     }
@@ -1075,32 +1139,32 @@ class SwiftPMImportUnitTests {
         assertIs<ConvertSyntheticSwiftPMImportProjectIntoDefFile>(leftProjectConvertTask)
 
         assertEquals(
-            leftProjectSyntheticPackageFingerprint.syntheticPackageFingerprintFile.get().asFile,
-            leftProjectSyntheticPackageGenerate.syntheticPackageFingerprint.fingerprintFile.get().asFile,
+            leftProjectSyntheticPackageFingerprint.syntheticPackageFingerprint.get().asFile,
+            leftProjectSyntheticPackageGenerate.syntheticPackageFingerprint.get().asFile,
             "Generate synthetic package tasks should use the same synthetic package fingerprint as the fingerprint task in the same project"
         )
 
         assertEquals(
-            leftProjectSyntheticPackageGenerate.syntheticPackageFingerprint.fingerprintFile.get().asFile,
-            leftProjectFetchTask.syntheticPackageFingerprint.fingerprintFile.get().asFile,
+            leftProjectSyntheticPackageGenerate.syntheticPackageFingerprint.get().asFile,
+            leftProjectFetchTask.syntheticPackageFingerprint.get().asFile,
             "Fetch task should use the same synthetic package fingerprint as the generate task in the same project"
         )
 
         assertEquals(
-            leftProjectXcodebuildFingerprint.syntheticPackageFingerprint.fingerprintFile.get().asFile,
-            leftProjectFetchTask.syntheticPackageFingerprint.fingerprintFile.get().asFile,
+            leftProjectXcodebuildFingerprint.syntheticPackageFingerprint.get().asFile,
+            leftProjectFetchTask.syntheticPackageFingerprint.get().asFile,
             "Xcodebuild fingerprint task should use the same synthetic package fingerprint as the fetch task in the same project"
         )
 
         assertEquals(
-            leftProjectXcodeDumpTask.xcodebuildFingerprint.fingerprintFile.get().asFile,
-            leftProjectXcodebuildFingerprint.xcodebuildFingerprintFile.get().asFile,
+            leftProjectXcodeDumpTask.xcodebuildFingerprint.get().asFile,
+            leftProjectXcodebuildFingerprint.xcodebuildFingerprint.get().asFile,
             "Dump task should use the same xcodebuild fingerprint as the fingerprint task in the same project"
         )
 
         assertEquals(
-            leftProjectConvertTask.xcodebuildFingerprint.fingerprintFile.get().asFile,
-            leftProjectXcodeDumpTask.xcodebuildFingerprint.fingerprintFile.get().asFile,
+            leftProjectConvertTask.xcodebuildFingerprint.get().asFile,
+            leftProjectXcodeDumpTask.xcodebuildFingerprint.get().asFile,
             "Convert task should use the same xcodebuild fingerprint as the dump task in the same project"
         )
 

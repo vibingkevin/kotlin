@@ -299,7 +299,7 @@ private class JsIrAstSerializer {
                 writeByte(StatementIds.TRY)
                 writeBlock(x.tryBlock)
                 writeCollection(x.catches) { c ->
-                    writeDeclarable(c.parameter.declarable)
+                    writeAssignable(c.parameter.assignable)
                     writeBlock(c.body)
                 }
                 ifNotNull(x.finallyBlock) { writeBlock(it) }
@@ -457,7 +457,7 @@ private class JsIrAstSerializer {
             override fun visitObjectLiteral(x: JsObjectLiteral) {
                 writeByte(ExpressionIds.OBJECT_LITERAL)
                 writeCollection(x.propertyInitializers) {
-                    when (it!!) {
+                    when (it) {
                         is JsPropertyInitializer.KeyValue -> {
                             writeInt(PropertyInitializerKinds.KEY_VALUE)
                             writeExpression(it.labelExpr)
@@ -589,25 +589,13 @@ private class JsIrAstSerializer {
                 writeExpression(spread.expression)
             }
 
-            override fun visitSimpleAssignment(x: JsAssignmentOperation.Simple) {
-                writeByte(ExpressionIds.SIMPLE_ASSIGNMENT)
-                writeExpression(x.target)
-                writeExpression(x.value)
+            override fun visitNamedAssignable(assignable: JsAssignable.Named) {
+                writeByte(AssignableIds.NAMED)
+                writeInt(internalizeName(assignable.name))
             }
 
-            override fun visitDestructuringAssignment(x: JsAssignmentOperation.Destructuring) {
-                writeByte(ExpressionIds.DESTRUCTURING_ASSIGNMENT)
-                writeDeclarable(x.pattern)
-                writeExpression(x.value)
-            }
-
-            override fun visitNamedDeclarable(declarable: JsDeclarable.Named) {
-                writeByte(DeclarableIds.NAMED)
-                writeInt(internalizeName(declarable.name))
-            }
-
-            override fun visitArrayPatternDeclarable(pattern: JsDeclarable.ArrayPattern) {
-                writeByte(DeclarableIds.ARRAY_PATTERN)
+            override fun visitArrayPatternAssignable(pattern: JsAssignable.ArrayPattern) {
+                writeByte(AssignableIds.ARRAY_PATTERN)
                 writeCollection(pattern.elements) {
                     when (it) {
                         is JsBindingArrayItem.Element -> {
@@ -620,8 +608,8 @@ private class JsIrAstSerializer {
                 }
             }
 
-            override fun visitObjectPatternDeclarable(pattern: JsDeclarable.ObjectPattern) {
-                writeByte(DeclarableIds.OBJECT_PATTERN)
+            override fun visitObjectPatternAssignable(pattern: JsAssignable.ObjectPattern) {
+                writeByte(AssignableIds.OBJECT_PATTERN)
                 writeCollection(pattern.properties) {
                     ifNotNull(it.propertyName) { name ->
                         writeExpression(name)
@@ -652,8 +640,8 @@ private class JsIrAstSerializer {
         ifNotNull(x.bindingVarVariant) {
             writeInt(it.ordinal)
         }
-        ifNotNull(x.bindingDeclarable) {
-            writeDeclarable(it)
+        ifNotNull(x.bindingAssignable) {
+            writeAssignable(it)
         }
         ifNotNull(x.bindingExpression) { writeExpression(it) }
         writeExpression(x.iterableExpression)
@@ -675,7 +663,7 @@ private class JsIrAstSerializer {
     }
 
     private fun DataWriter.writeParameter(parameter: JsParameter) {
-        writeDeclarable(parameter.declarable)
+        writeAssignable(parameter.assignable)
         ifNotNull(parameter.defaultValue) {
             writeExpression(it)
         }
@@ -697,22 +685,22 @@ private class JsIrAstSerializer {
         writeBoolean(vars.isMultiline)
         writeCollection(vars.vars) { varDecl ->
             withLocation(varDecl) {
-                writeDeclarable(varDecl.declarable)
+                writeAssignable(varDecl.assignable)
                 ifNotNull(varDecl.initExpression) { writeExpression(it) }
             }
         }
         ifNotNull(vars.exportedPackage) { writeInt(internalizeString(it)) }
     }
 
-    private fun DataWriter.writeDeclarable(declarable: JsDeclarable) {
-        when (declarable) {
-            is JsDeclarable.Named -> {
-                writeByte(DeclarableIds.NAMED)
-                writeInt(internalizeName(declarable.name))
+    private fun DataWriter.writeAssignable(assignable: JsAssignable) {
+        when (assignable) {
+            is JsAssignable.Named -> {
+                writeByte(AssignableIds.NAMED)
+                writeInt(internalizeName(assignable.name))
             }
-            is JsDeclarable.ArrayPattern -> {
-                writeByte(DeclarableIds.ARRAY_PATTERN)
-                writeCollection(declarable.elements) {
+            is JsAssignable.ArrayPattern -> {
+                writeByte(AssignableIds.ARRAY_PATTERN)
+                writeCollection(assignable.elements) {
                     when (it) {
                         is JsBindingArrayItem.Element -> {
                             writeByte(ArrayPatternItemKinds.ELEMENT)
@@ -723,9 +711,9 @@ private class JsIrAstSerializer {
                     }
                 }
             }
-            is JsDeclarable.ObjectPattern -> {
-                writeByte(DeclarableIds.OBJECT_PATTERN)
-                writeCollection(declarable.properties) {
+            is JsAssignable.ObjectPattern -> {
+                writeByte(AssignableIds.OBJECT_PATTERN)
+                writeCollection(assignable.properties) {
                     ifNotNull(it.propertyName) { name ->
                         writeExpression(name)
                     }
@@ -736,7 +724,7 @@ private class JsIrAstSerializer {
     }
 
     private fun DataWriter.writeBindingElement(bindingElement: JsBindingElement) {
-        writeDeclarable(bindingElement.target)
+        writeAssignable(bindingElement.target)
         ifNotNull(bindingElement.defaultValue) { writeExpression(it) }
         writeBoolean(bindingElement.isSpread)
     }

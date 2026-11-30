@@ -15,7 +15,7 @@ kotlin {
     targets.filterIsInstance<KotlinNativeTarget>().forEach {
         it.compilations.getByName("main") {
             cinterops {
-                val classes = create("classes") {
+                val classes by creating {
                     headers("$projectDir/src/nativeInterop/cinterop/complexNumbers.h")
                     extraOpts("-Xccall-mode", "indirect") // Required for -Xcompile-source
                     extraOpts("-Xcompile-source", "$projectDir/src/nativeInterop/cinterop/complexNumbers.m")

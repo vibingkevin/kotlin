@@ -23,13 +23,13 @@ import org.jetbrains.kotlin.ir.expressions.impl.*
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.symbols.IrConstructorSymbol
 import org.jetbrains.kotlin.ir.symbols.IrFunctionSymbol
-import org.jetbrains.kotlin.ir.symbols.IrValueParameterSymbol
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.platform.jvm.isJvm
 import org.jetbrains.kotlin.util.OperatorNameConventions
+import org.jetbrains.kotlin.utils.memoryOptimizedMap
 import org.jetbrains.kotlinx.serialization.compiler.extensions.SerializationPluginContext
 import org.jetbrains.kotlinx.serialization.compiler.resolve.CallingConventions
 import org.jetbrains.kotlinx.serialization.compiler.resolve.SerialEntityNames
@@ -62,7 +62,7 @@ open class SerializerIrGenerator(
 
     protected val generatedSerialDescPropertyDescriptor = getProperty(
         SerialEntityNames.SERIAL_DESC_FIELD
-    ) { true }?.takeIf { it.isFromPlugin() }
+    ) { true }?.takeIf { it.isFromPlugin(compilerContext.afterK2) }
 
     protected val irAnySerialDescProperty = getProperty(
         SerialEntityNames.SERIAL_DESC_FIELD,
@@ -296,7 +296,7 @@ open class SerializerIrGenerator(
             })
             +irInvoke(writeSelfFunction.symbol, args, typeArgs)
         } else {
-            val propertyByParamReplacer: (IrValueParameterSymbol) -> IrExpression? =
+            val propertyByParamReplacer: (ValueParameterDescriptor) -> IrExpression? =
                 createPropertyByParamReplacer(serializableIrClass, serializableProperties, objectToSerialize)
 
             val thisSymbol = serializableIrClass.thisReceiver!!.symbol
@@ -531,8 +531,8 @@ open class SerializerIrGenerator(
             val ctorDeclaration = serializableIrClass.primaryConstructorOrFail
             val ctor: IrConstructorSymbol = ctorDeclaration.symbol
 
-            val variableByParamReplacer: (IrValueParameterSymbol) -> IrExpression? = { vpd ->
-                val propertyDescriptor = serializableIrClass.properties.find { it.name == vpd.owner.name }
+            val variableByParamReplacer: (ValueParameterDescriptor) -> IrExpression? = { vpd ->
+                val propertyDescriptor = serializableIrClass.properties.find { it.name == vpd.name }
                 if (propertyDescriptor != null) {
                     val serializable = serialPropertiesMap[propertyDescriptor]
                     (serializable ?: transientsPropertiesMap[propertyDescriptor])?.get()
@@ -615,16 +615,17 @@ open class SerializerIrGenerator(
         val prop = generatedSerialDescPropertyDescriptor?.let { generateSerializableClassProperty(it); true } ?: false
         if (prop)
             generateSerialDesc()
-        val save = irClass.findPluginGeneratedMethod(SAVE)?.let { generateSave(it); true } ?: false
-        val load = irClass.findPluginGeneratedMethod(LOAD)?.let { generateLoad(it); true } ?: false
-        irClass.findPluginGeneratedMethod(SerialEntityNames.CHILD_SERIALIZERS_GETTER.identifier)
+        val withFir = compilerContext.afterK2
+        val save = irClass.findPluginGeneratedMethod(SAVE, withFir)?.let { generateSave(it); true } ?: false
+        val load = irClass.findPluginGeneratedMethod(LOAD, withFir)?.let { generateLoad(it); true } ?: false
+        irClass.findPluginGeneratedMethod(SerialEntityNames.CHILD_SERIALIZERS_GETTER.identifier, withFir)
             ?.let { generateChildSerializersGetter(it) }
-        irClass.findPluginGeneratedMethod(SerialEntityNames.TYPE_PARAMS_SERIALIZERS_GETTER.identifier)
+        irClass.findPluginGeneratedMethod(SerialEntityNames.TYPE_PARAMS_SERIALIZERS_GETTER.identifier, withFir)
             ?.let { generateTypeParamsSerializersGetter(it) }
         if (!prop && (save || load))
             generateSerialDesc()
         if (serializableIrClass.typeParameters.isNotEmpty()) {
-            findSerializerConstructorForTypeArgumentsSerializers(irClass)?.takeIf { it.owner.isFromPlugin() }?.let {
+            findSerializerConstructorForTypeArgumentsSerializers(irClass)?.takeIf { it.owner.isFromPlugin(withFir) }?.let {
                 generateGenericFieldsAndConstructor(it.owner)
             }
         }
@@ -640,6 +641,9 @@ open class SerializerIrGenerator(
             context: SerializationPluginContext,
         ) {
             val serializableDesc = getSerializableClassDescriptorBySerializer(irClass) ?: return
+            if (irClass.isFromPlugin(context.afterK2)) {
+                irClass.copyTypeParameterBoundsFrom(serializableDesc)
+            }
             val generator = when {
                 serializableDesc.isEnumWithLegacyGeneratedSerializer() -> SerializerForEnumsGenerator(irClass, context)
                 serializableDesc.isInlineClass(treatCompatibleFullValueClassesAsInline = !context.platform.isJvm()) ->
@@ -647,12 +651,25 @@ open class SerializerIrGenerator(
                 else -> SerializerIrGenerator(irClass, context)
             }
             generator.generate()
-            if (irClass.isFromPlugin()) {
+            if (irClass.isFromPlugin(context.afterK2)) {
                 // replace origin only for plugin generated serializers
                 irClass.origin = SERIALIZATION_PLUGIN_ORIGIN
             }
             irClass.addDefaultConstructorBodyIfAbsent(context)
             irClass.patchDeclarationParents(irClass.parent)
+        }
+
+        /**
+         * The frontend can't copy the bounds when it generates the serializer class, because they are not
+         * resolved yet at that point. Wasm erases type parameters to their bounds, so without them it emits
+         * an invalid call to the serializable class's constructor (KT-89275).
+         */
+        private fun IrClass.copyTypeParameterBoundsFrom(serializableIrClass: IrClass) {
+            for ([typeParameter, serializableTypeParameter] in typeParameters.zip(serializableIrClass.typeParameters)) {
+                typeParameter.superTypes = serializableTypeParameter.superTypes.memoryOptimizedMap {
+                    it.remapTypeParameters(serializableIrClass, this)
+                }
+            }
         }
     }
 }

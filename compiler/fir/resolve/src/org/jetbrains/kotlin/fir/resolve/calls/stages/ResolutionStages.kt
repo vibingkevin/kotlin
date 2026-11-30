@@ -35,7 +35,7 @@ import org.jetbrains.kotlin.fir.scopes.FirUnstableSmartcastTypeScope
 import org.jetbrains.kotlin.fir.scopes.ProcessorAction
 import org.jetbrains.kotlin.fir.scopes.impl.typeAliasConstructorInfo
 import org.jetbrains.kotlin.fir.scopes.processOverriddenFunctions
-import org.jetbrains.kotlin.fir.types.ConeTypeParameterLookupTag
+import org.jetbrains.kotlin.fir.symbols.ConeTypeParameterLookupTag
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.SyntheticCallableId.ACCEPT_SPECIFIC_TYPE
 import org.jetbrains.kotlin.fir.symbols.impl.*
@@ -54,8 +54,8 @@ import org.jetbrains.kotlin.types.AbstractTypeChecker
 import org.jetbrains.kotlin.types.TypeApproximatorConfiguration
 import org.jetbrains.kotlin.types.model.TypeVariableTypeConstructorMarker
 import org.jetbrains.kotlin.types.model.typeConstructor
-import org.jetbrains.kotlin.util.OnlyForDefaultLanguageFeatureDisabled
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
+import org.jetbrains.kotlin.utils.addToStdlib.unreachableBranch
 
 abstract class ResolutionStage {
     context(sink: CheckerSink, context: ResolutionContext)
@@ -91,12 +91,7 @@ object CheckExtensionReceiver : ResolutionStage() {
 
         val preparedReceiver = prepareImplicitArgument(candidate.givenExtensionReceiver, expectedType, context.session)
 
-        resolveExtensionReceiver(
-            preparedReceiver,
-            candidate,
-            expectedType
-                .let { candidate.getExpectedTypeWithNumericClassConversion(context.session, preparedReceiver.atom.expression, preparedReceiver.type, it) ?: it }
-        )
+        resolveExtensionReceiver(preparedReceiver, candidate, expectedType)
     }
 
     context(sink: CheckerSink, context: ResolutionContext)
@@ -210,7 +205,7 @@ object CheckDispatchReceiver : ResolutionStage() {
 
         if (smartcastedReceiver != null &&
             !smartcastedReceiver.isStable &&
-            (isCandidateFromUnstableSmartcast || (isReceiverNullable && !smartcastedReceiver.smartcastType.coneType.canBeNull()))
+            (isCandidateFromUnstableSmartcast || (isReceiverNullable && !smartcastedReceiver.smartcastType.coneType.canBeNull(candidate.callInfo.session)))
         ) {
             val dispatchReceiverType = (candidate.symbol as? FirCallableSymbol<*>)?.dispatchReceiverType?.let {
                 context.session.typeApproximator.approximateToSuperType(
@@ -631,6 +626,7 @@ private object CheckDslScopeViolation {
             is ConeTypeParameterType -> originalType.lookupTag.typeParameterSymbol.resolvedBounds.forEach {
                 collectDslMarkerAnnotations(it.coneType)
             }
+            is ConeLookupTagBasedType -> unreachableBranch(originalType)
             is ConeIntegerConstantOperatorType, is ConeIntegerLiteralConstantType,
             is ConeStubTypeForTypeVariableInSubtyping, is ConeTypeVariableType,
                 -> return
@@ -824,9 +820,6 @@ internal fun Candidate.shouldHaveLowPriorityDueToSAM(bodyResolveComponents: Body
     }
 }
 
-internal fun Candidate.shouldHaveLowPriorityDueToNumericClassConversion(): Boolean =
-    usesNumericClassConversion
-
 private fun Candidate.isJavaApplicableCandidate(): Boolean {
     val symbol = symbol as? FirFunctionSymbol ?: return false
     if (symbol.isJavaOrEnhancement) return true
@@ -867,8 +860,8 @@ internal object EagerResolveOfCallableReferences : ResolutionStage() {
                     if (AbstractTypeChecker.RUN_SLOW_ASSERTIONS) check(atom in candidate.postponedAtoms)
 
                     sink.yieldDiagnostic(UnsuccessfulCallableReferenceArgument)
-                } else @OptIn(OnlyForDefaultLanguageFeatureDisabled::class) when (applicability) {
-                    CandidateApplicability.RESOLVED_NEED_PRESERVE_COMPATIBILITY /* DisableCompatibilityModeForNewInference, PrioritizedEnumEntries */ ->
+                } else when (applicability) {
+                    CandidateApplicability.RESOLVED_NEED_PRESERVE_COMPATIBILITY ->
                         sink.reportDiagnostic(LowerPriorityToPreserveCompatibilityDiagnostic)
                     else -> {
                     }
@@ -987,6 +980,9 @@ internal object CheckIncompatibleTypeVariableUpperBounds : ResolutionStage() {
                         emptyIntersectionTypeInfo.casingTypes.toList() as List<ConeKotlinType>,
                         variableWithConstraints.typeVariable.asCone(),
                         emptyIntersectionTypeInfo.kind,
+                        isError = context.session.languageVersionSettings.supportsFeature(
+                            LanguageFeature.ForbidInferringTypeVariablesIntoEmptyIntersection
+                        )
                     )
                 )
             }
@@ -1206,7 +1202,7 @@ internal object CheckLambdaAgainstTypeVariableContradiction : ResolutionStage() 
 
     context(context: ResolutionContext)
     private fun ConeLambdaWithTypeVariableAsExpectedTypeAtom.hasFunctionTypeConstraint(csBuilder: NewConstraintSystemImpl): Boolean {
-        val typeConstructor = expectedType.typeConstructor(c = context.typeContext)
+        val typeConstructor = expectedType.typeConstructor(context.typeContext)
         val variableWithConstraints = csBuilder.currentStorage().notFixedTypeVariables[typeConstructor] ?: return false
         return variableWithConstraints.constraints.any { it.type.asCone().isSomeFunctionType(context.session) }
     }

@@ -11,21 +11,23 @@ description = "Kotlin Serialization Compiler Plugin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("d8-configuration")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
-val jsonJsIrRuntimeForTests = configurations.create("jsonJsIrRuntimeForTests") {
+val jsonJsIrRuntimeForTests: Configuration by configurations.creating {
     attributes {
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
         attribute(KotlinJsCompilerAttribute.jsCompilerAttribute, KotlinJsCompilerAttribute.ir)
     }
 }
 
-val coreJsIrRuntimeForTests = configurations.create("coreJsIrRuntimeForTests") {
+val coreJsIrRuntimeForTests: Configuration by configurations.creating {
     attributes {
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
         attribute(KotlinJsCompilerAttribute.jsCompilerAttribute, KotlinJsCompilerAttribute.ir)
@@ -35,7 +37,7 @@ val coreJsIrRuntimeForTests = configurations.create("coreJsIrRuntimeForTests") {
 // WARNING: Native target is host-dependent. Re-running the same build on another host OS may give a different result.
 val nativeTargetName = HostManager.host.name
 
-val coreNativeRuntimeForTests = configurations.create("coreNativeRuntimeForTests") {
+val coreNativeRuntimeForTests by configurations.creating {
     attributes {
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.native)
         // WARNING: Native target is host-dependent. Re-running the same build on another host OS may give a different result.
@@ -45,7 +47,7 @@ val coreNativeRuntimeForTests = configurations.create("coreNativeRuntimeForTests
     }
 }
 
-val jsonNativeRuntimeForTests = configurations.create("jsonNativeRuntimeForTests") {
+val jsonNativeRuntimeForTests by configurations.creating {
     attributes {
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.native)
         // WARNING: Native target is host-dependent. Re-running the same build on another host OS may give a different result.
@@ -55,7 +57,7 @@ val jsonNativeRuntimeForTests = configurations.create("jsonNativeRuntimeForTests
     }
 }
 
-val serializationPluginForTests = configurations.create("serializationPluginForTests")
+val serializationPluginForTests by configurations.creating
 
 fun DependencyHandlerScope.implicitKotlinApiDependency(notation: String) {
     implicitDependencies(notation) {
@@ -88,13 +90,13 @@ dependencies {
     testFixturesApi(project(":kotlinx-serialization-compiler-plugin.backend"))
     testFixturesApi(project(":kotlinx-serialization-compiler-plugin.cli"))
 
-    testFixturesApi("org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0")
-    testFixturesApi("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+    testFixturesApi("org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.0")
+    testFixturesApi("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.0")
 
-    coreJsIrRuntimeForTests("org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0") { isTransitive = false }
-    jsonJsIrRuntimeForTests("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0") { isTransitive = false }
-    coreNativeRuntimeForTests("org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0") { isTransitive = false }
-    jsonNativeRuntimeForTests("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0") { isTransitive = false }
+    coreJsIrRuntimeForTests("org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3") { isTransitive = false }
+    jsonJsIrRuntimeForTests("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3") { isTransitive = false }
+    coreNativeRuntimeForTests("org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3") { isTransitive = false }
+    jsonNativeRuntimeForTests("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3") { isTransitive = false }
     serializationPluginForTests(project(":kotlinx-serialization-compiler-plugin"))
 
     testRuntimeOnly(intellijCore())
@@ -111,8 +113,8 @@ dependencies {
         "iossimulatorarm64",
         "mingwx64"
     ).forEach {
-        implicitKotlinApiDependency("org.jetbrains.kotlinx:kotlinx-serialization-core-$it:1.9.0")
-        implicitKotlinApiDependency("org.jetbrains.kotlinx:kotlinx-serialization-json-$it:1.9.0")
+        implicitKotlinApiDependency("org.jetbrains.kotlinx:kotlinx-serialization-core-$it:1.7.3")
+        implicitKotlinApiDependency("org.jetbrains.kotlinx:kotlinx-serialization-json-$it:1.7.3")
     }
 }
 
@@ -146,7 +148,7 @@ sourcesJar()
 javadocJar()
 testsJar()
 
-val distCompat = configurations.create("distCompat") {
+val distCompat by configurations.creating {
     isCanBeResolved = false
     isCanBeConsumed = true
 }
@@ -167,10 +169,8 @@ artifacts {
 
 projectTests {
     testTask(
+        jUnitMode = JUnitMode.JUnit5,
         javaLauncher = JdkMajorVersion.JDK_1_8,
-        maxHeapSize = testMaxHeapSizeLarge,
-        // Use Parallel GC because this test runs on JDK 8.
-        garbageCollector = GarbageCollector.Parallel,
         defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_11_0)
     ) {
         useJUnitPlatform {

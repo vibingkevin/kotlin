@@ -17,15 +17,14 @@
 package org.jetbrains.kotlin.codegen;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import org.jetbrains.kotlin.ir.declarations.IrClass;
+import org.jetbrains.kotlin.resolve.jvm.diagnostics.JvmDeclarationOrigin;
 
 public interface ClassBuilderFactory {
     @NotNull
     ClassBuilderMode getClassBuilderMode();
 
     @NotNull
-    ClassBuilder newClassBuilder(@Nullable IrClass origin);
+    ClassBuilder newClassBuilder(@NotNull JvmDeclarationOrigin origin);
 
     String asText(ClassBuilder builder);
 

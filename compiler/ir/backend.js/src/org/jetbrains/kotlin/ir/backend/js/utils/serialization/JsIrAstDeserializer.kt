@@ -219,7 +219,7 @@ private class JsIrAstDeserializer(private val source: ByteArray) {
                         FOR_IN -> {
                             JsForIn(
                                 ifTrue { jsVarVariants[readInt()] },
-                                ifTrue { readDeclarable() as JsDeclarable.Named },
+                                ifTrue { readAssignable() as JsAssignable.Named },
                                 ifTrue { readExpression() },
                                 readExpression(),
                                 readStatement()
@@ -228,7 +228,7 @@ private class JsIrAstDeserializer(private val source: ByteArray) {
                         FOR_OF -> {
                             JsForOf(
                                 ifTrue { jsVarVariants[readInt()] },
-                                ifTrue { readDeclarable() },
+                                ifTrue { readAssignable() },
                                 ifTrue { readExpression() },
                                 readExpression(),
                                 readStatement()
@@ -238,7 +238,7 @@ private class JsIrAstDeserializer(private val source: ByteArray) {
                             JsTry(
                                 readBlock(),
                                 readList {
-                                    JsCatch(readDeclarable()).apply {
+                                    JsCatch(readAssignable()).apply {
                                         body = readBlock()
                                     }
                                 },
@@ -446,12 +446,6 @@ private class JsIrAstDeserializer(private val source: ByteArray) {
                         SPREAD -> {
                             JsSpread(readExpression())
                         }
-                        SIMPLE_ASSIGNMENT -> {
-                            JsAssignmentOperation.Simple(readExpression() as JsAssignableExpression, readExpression())
-                        }
-                        DESTRUCTURING_ASSIGNMENT -> {
-                            JsAssignmentOperation.Destructuring(readDeclarable(), readExpression())
-                        }
                         else -> error("Unknown expression id: $id")
                     }
                 }
@@ -483,7 +477,7 @@ private class JsIrAstDeserializer(private val source: ByteArray) {
     }
 
     private fun readParameter(): JsParameter {
-        return JsParameter(readDeclarable(), ifTrue { readExpression() }, readBoolean()).apply {
+        return JsParameter(readAssignable(), ifTrue { readExpression() }, readBoolean()).apply {
             hasDefaultValue = readBoolean()
         }
     }
@@ -505,20 +499,20 @@ private class JsIrAstDeserializer(private val source: ByteArray) {
         return JsVars(variant, readBoolean()).apply {
             readRepeated {
                 vars += withLocation {
-                    JsVars.JsVar(readDeclarable(), ifTrue { readExpression() })
+                    JsVars.JsVar(readAssignable(), ifTrue { readExpression() })
                 }
             }
             ifTrue { exportedPackage = stringTable[readInt()] }
         }
     }
 
-    private fun readDeclarable(): JsDeclarable {
+    private fun readAssignable(): JsAssignable {
         return when (val id = readByte().toInt()) {
-            DeclarableIds.NAMED -> {
-                JsDeclarable.Named(nameTable[readInt()])
+            AssignableIds.NAMED -> {
+                JsAssignable.Named(nameTable[readInt()])
             }
-            DeclarableIds.ARRAY_PATTERN -> {
-                JsDeclarable.ArrayPattern(readList {
+            AssignableIds.ARRAY_PATTERN -> {
+                JsAssignable.ArrayPattern(readList {
                     when (val id = readByte().toInt()) {
                         ArrayPatternItemKinds.ELEMENT -> JsBindingArrayItem.Element(readBindingElement())
                         ArrayPatternItemKinds.HOLE -> JsBindingArrayItem.Hole()
@@ -526,8 +520,8 @@ private class JsIrAstDeserializer(private val source: ByteArray) {
                     }
                 })
             }
-            DeclarableIds.OBJECT_PATTERN -> {
-                JsDeclarable.ObjectPattern(readList {
+            AssignableIds.OBJECT_PATTERN -> {
+                JsAssignable.ObjectPattern(readList {
                     JsBindingProperty(ifTrue { readExpression() }, readBindingElement())
                 })
             }
@@ -537,7 +531,7 @@ private class JsIrAstDeserializer(private val source: ByteArray) {
 
     private fun readBindingElement(): JsBindingElement {
         return JsBindingElement(
-            readDeclarable(),
+            readAssignable(),
             ifTrue { readExpression() },
             readBoolean()
         )

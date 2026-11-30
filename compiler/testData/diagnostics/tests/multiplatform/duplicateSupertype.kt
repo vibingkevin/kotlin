@@ -13,7 +13,7 @@ interface A {
 
 expect interface B
 
-class <!CONFLICTING_INHERITED_JVM_DECLARATIONS!>C<!> : A, <!SUPERTYPE_APPEARS_TWICE!>B<!> {}
+<!CONFLICTING_INHERITED_JVM_DECLARATIONS!>class C : A, <!SUPERTYPE_APPEARS_TWICE!>B<!> {}<!>
 
 // MODULE: jvm()()(common)
 

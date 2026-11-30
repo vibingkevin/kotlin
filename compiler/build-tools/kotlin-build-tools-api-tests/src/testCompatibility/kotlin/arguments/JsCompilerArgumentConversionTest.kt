@@ -5,20 +5,14 @@
 
 package org.jetbrains.kotlin.buildtools.tests.arguments
 
-import org.jetbrains.kotlin.buildtools.api.BaseCompilationOperation
 import org.jetbrains.kotlin.buildtools.tests.CompilerExecutionStrategyConfiguration
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.js.AllJsCompilerArgumentsWithBtaVersionsTest
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.js.InvalidRawValueJsCompilerArgumentsBtaV2StrategyAgnosticTest
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.js.JsArgumentConfiguration
-import org.jetbrains.kotlin.buildtools.tests.arguments.model.js.JsArgumentOperationKind.KLIB
-import org.jetbrains.kotlin.buildtools.tests.arguments.model.js.JsArgumentOperationKind.LINKING
 import org.jetbrains.kotlin.buildtools.tests.arguments.model.js.NullableJsCompilerArgumentsWithBtaVersionsTest
-import org.jetbrains.kotlin.buildtools.tests.arguments.util.assumeArgumentAvailable
 import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest
 import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertLogContainsPatterns
-import org.jetbrains.kotlin.buildtools.tests.compilation.model.LinkableModule
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.LogLevel
-import org.jetbrains.kotlin.buildtools.tests.compilation.model.Module
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.jsProject
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assumptions.assumeTrue
@@ -83,7 +77,7 @@ internal class JsCompilerArgumentConversionTest : BaseCompilationTest() {
         assumeArgumentSupported()
         for (value in argumentRawValues) {
             val arguments = buildArguments {
-                applyCommandLineArguments(expectedArgumentStringsFor(value))
+                applyArgumentStrings(expectedArgumentStringsFor(value))
             }
 
             assertEquals(value, getValueString(getArgument(arguments)))
@@ -95,7 +89,7 @@ internal class JsCompilerArgumentConversionTest : BaseCompilationTest() {
     fun <T> JsArgumentConfiguration<T>.testNoRawArgumentStrings() {
         assumeArgumentSupported()
         val arguments = buildArguments {
-            applyCommandLineArguments(listOf())
+            applyArgumentStrings(listOf())
         }
 
         assertEquals(
@@ -111,11 +105,13 @@ internal class JsCompilerArgumentConversionTest : BaseCompilationTest() {
 
         jsProject(strategyConfig) {
             val module = module("js-ic-basic-lib")
-            when (argumentConfig.operationKind) {
-                KLIB -> argumentConfig.testInvalidRawArgumentKlibCompilationFails(module)
-                LINKING -> {
-                    module.compile()
-                    argumentConfig.testInvalidRawArgumentLinkingFails(module)
+            module.compile()
+            for (invalidValue in argumentConfig.invalidRawValues) {
+                module.link(compilationConfigAction = {
+                    it.compilerArguments.applyArgumentStrings(argumentConfig.expectedArgumentStringsFor(invalidValue))
+                }) {
+                    expectFail()
+                    assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
                 }
             }
         }
@@ -137,32 +133,9 @@ internal class JsCompilerArgumentConversionTest : BaseCompilationTest() {
 
     private fun JsArgumentConfiguration<*>.assumeArgumentSupported() {
         assumeTrue(isPlatformSupported(), "Test requires selected platform BTA support")
-        assumeArgumentAvailable()
-    }
-
-    private fun <B : BaseCompilationOperation.Builder> JsArgumentConfiguration<*>.testInvalidRawArgumentKlibCompilationFails(
-        module: Module<*, B, *>,
-    ) {
-        for (invalidValue in invalidRawValues) {
-            module.compile(compilationConfigAction = {
-                it.compilerArguments.applyCommandLineArguments(expectedArgumentStringsFor(invalidValue))
-            }) {
-                expectFail()
-                assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
-            }
-        }
-    }
-
-    private fun <B : BaseCompilationOperation.Builder> JsArgumentConfiguration<*>.testInvalidRawArgumentLinkingFails(
-        module: LinkableModule<*, B>,
-    ) {
-        for (invalidValue in invalidRawValues) {
-            module.link(compilationConfigAction = {
-                it.compilerArguments.applyCommandLineArguments(expectedArgumentStringsFor(invalidValue))
-            }) {
-                expectFail()
-                assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
-            }
-        }
+        assumeTrue(
+            kotlinToolchain.getCompilerVersion() >= availableSinceVersion.toString(),
+            "Test requires compiler version >= $availableSinceVersion"
+        )
     }
 }

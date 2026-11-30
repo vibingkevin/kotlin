@@ -1,1 +1,0 @@
-fun commonProduceInt(): Int = produceInt()

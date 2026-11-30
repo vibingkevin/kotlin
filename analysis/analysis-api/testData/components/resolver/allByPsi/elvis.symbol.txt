@@ -26,19 +26,19 @@ KtParameter(40,51): 'other: Any?'
   null
 
 KtTypeReference(47,51): 'Any?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any
     ]
 
 KtNullableType(47,51): 'Any?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any
     ]
 
 KtUserType(47,50): 'Any'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any
     ]
@@ -46,20 +46,19 @@ KtUserType(47,50): 'Any'
 KtNameReferenceExpression(47,50): 'Any'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any
     ]
 
 KtTypeReference(54,61): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
 
 KtUserType(54,61): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -67,8 +66,7 @@ KtUserType(54,61): 'Boolean'
 KtNameReferenceExpression(54,61): 'Boolean'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -77,7 +75,7 @@ KtBlockExpression(62,113): '{'
   null
 
 KtReturnExpression(72,107): 'return other?.equals(this) ?: false'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.equals(<dispatch receiver>: MyClass, other: kotlin.Any?): kotlin.Boolean
     ]
@@ -86,7 +84,7 @@ KtBinaryExpression(79,107): 'other?.equals(this) ?: false'
   null
 
 KtSafeQualifiedExpression(79,98): 'other?.equals(this)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any.equals(<dispatch receiver>: kotlin.Any, other: kotlin.Any?): kotlin.Boolean
     ]
@@ -94,14 +92,13 @@ KtSafeQualifiedExpression(79,98): 'other?.equals(this)'
 KtNameReferenceExpression(79,84): 'other'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       other: kotlin.Any?
     ]
 
 KtCallExpression(86,98): 'equals(this)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any.equals(<dispatch receiver>: kotlin.Any, other: kotlin.Any?): kotlin.Boolean
     ]
@@ -109,8 +106,7 @@ KtCallExpression(86,98): 'equals(this)'
 KtNameReferenceExpression(86,92): 'equals'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Any.equals(<dispatch receiver>: kotlin.Any, other: kotlin.Any?): kotlin.Boolean
     ]
@@ -122,7 +118,7 @@ KtValueArgument(93,97): 'this'
   null
 
 KtThisExpression(93,97): 'this'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -130,8 +126,7 @@ KtThisExpression(93,97): 'this'
 KtNameReferenceExpression(93,97): 'this'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -139,7 +134,6 @@ KtNameReferenceExpression(93,97): 'this'
 KtOperationReferenceExpression(99,101): '?:'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtConstantExpression(102,107): 'false'
@@ -155,19 +149,19 @@ KtParameter(127,138): 'm: MyClass?'
   null
 
 KtTypeReference(130,138): 'MyClass?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtNullableType(130,138): 'MyClass?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtUserType(130,137): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -175,8 +169,7 @@ KtUserType(130,137): 'MyClass'
 KtNameReferenceExpression(130,137): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -185,19 +178,19 @@ KtParameter(140,152): 'm2: MyClass?'
   null
 
 KtTypeReference(144,152): 'MyClass?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtNullableType(144,152): 'MyClass?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtUserType(144,151): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -205,8 +198,7 @@ KtUserType(144,151): 'MyClass'
 KtNameReferenceExpression(144,151): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -226,8 +218,7 @@ KtBinaryExpression(168,175): 'm ?: m2'
 KtNameReferenceExpression(168,169): 'm'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       m: MyClass?
     ]
@@ -235,14 +226,12 @@ KtNameReferenceExpression(168,169): 'm'
 KtOperationReferenceExpression(170,172): '?:'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtNameReferenceExpression(173,175): 'm2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       m2: MyClass?
     ]
@@ -250,7 +239,6 @@ KtNameReferenceExpression(173,175): 'm2'
 KtOperationReferenceExpression(176,178): '?:'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtConstantExpression(179,183): 'null'
@@ -262,8 +250,7 @@ KtBinaryExpression(188,195): 'f ?: m2'
 KtNameReferenceExpression(188,189): 'f'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val f: MyClass?
     ]
@@ -271,14 +258,12 @@ KtNameReferenceExpression(188,189): 'f'
 KtOperationReferenceExpression(190,192): '?:'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtNameReferenceExpression(193,195): 'm2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       m2: MyClass?
     ]
@@ -289,8 +274,7 @@ KtBinaryExpression(200,207): 'm2 ?: m'
 KtNameReferenceExpression(200,202): 'm2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       m2: MyClass?
     ]
@@ -298,14 +282,12 @@ KtNameReferenceExpression(200,202): 'm2'
 KtOperationReferenceExpression(203,205): '?:'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtNameReferenceExpression(206,207): 'm'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       m: MyClass?
     ]

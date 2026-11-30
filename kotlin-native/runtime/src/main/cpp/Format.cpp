@@ -25,9 +25,19 @@ std_support::span<char> kotlin::VFormatToSpan(std_support::span<char> buffer, co
         buffer.front() = '\0';
         return buffer;
     }
+    bool truncated = false;
+    return VFormatToSpan(buffer, format, args, truncated);
+}
+
+std_support::span<char> kotlin::VFormatToSpan(
+    std_support::span<char> buffer, const char* format, std::va_list args, bool& truncated) noexcept
+{
     int written = std::vsnprintf(buffer.data(), buffer.size(), format, args);
+    truncated = written >= 0 && static_cast<size_t>(written) >= buffer.size();
     // Consider this a failure, nothing has been written. TODO: Should this be an exception/RuntimeAssert?
-    if (written < 0) return buffer;
+    if (written < 0 || buffer.empty()) {
+        return buffer;
+    }
     // If `written` is larger than the buffer size, just pretend we filled the entire buffer (ignoring the trailing \0).
     size_t writtenSize = std::min(static_cast<size_t>(written), buffer.size() - 1);
     return buffer.subspan(writtenSize);

@@ -9,9 +9,9 @@ import samples.*
 import kotlin.math.*
 import kotlin.test.*
 
+@RunWith(Enclosed::class)
 class MathSamples {
-    @Nested
-    inner class Doubles {
+    class Doubles {
         @Sample
         fun floor() {
             assertPrints(floor(3.14159), "3.0")
@@ -605,8 +605,7 @@ class MathSamples {
         }
     }
 
-    @Nested
-    inner class Floats {
+    class Floats {
         @Sample
         fun floor() {
             assertPrints(floor(3.14159f), "3.0")
@@ -1201,8 +1200,7 @@ class MathSamples {
         }
     }
 
-    @Nested
-    inner class Longs {
+    class Longs {
         @Sample
         fun abs() {
             assertPrints(abs(42L), "42")
@@ -1243,8 +1241,7 @@ class MathSamples {
         }
     }
 
-    @Nested
-    inner class Ints {
+    class Ints {
         @Sample
         fun abs() {
             assertPrints(abs(42), "42")

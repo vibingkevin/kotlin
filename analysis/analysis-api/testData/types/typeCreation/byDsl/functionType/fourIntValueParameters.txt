@@ -3,7 +3,8 @@ KaFunctionType:
   abbreviation: null
   annotations: []
   classId: kotlin/Function4
-  contextParameterTypes: []
+  contextReceivers: []
+  hasContextReceivers: false
   hasReceiver: false
   isReflectType: false
   isSuspend: false

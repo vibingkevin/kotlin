@@ -131,7 +131,7 @@ KtBlockExpression(196,442): '{'
   null
 
 KtBinaryExpression(206,220): 'this.baz = baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -154,7 +154,7 @@ KtBinaryExpression(206,220): 'this.baz = baz'
       typeArgumentsMapping = {}
 
 KtDotQualifiedExpression(206,214): 'this.baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -183,7 +183,7 @@ KtNameReferenceExpression(206,210): 'this'
   null
 
 KtNameReferenceExpression(211,214): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -206,7 +206,7 @@ KtNameReferenceExpression(211,214): 'baz'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(215,216): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -229,13 +229,12 @@ KtOperationReferenceExpression(215,216): '='
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(217,220): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -252,14 +251,11 @@ KtNameReferenceExpression(217,220): 'baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Base
@@ -276,13 +272,12 @@ KtNameReferenceExpression(217,220): 'baz'
       typeArgumentsMapping = {}
 
 KtBinaryExpression(229,238): 'baz = baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -299,14 +294,11 @@ KtBinaryExpression(229,238): 'baz = baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Base
@@ -324,13 +316,12 @@ KtBinaryExpression(229,238): 'baz = baz'
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(229,232): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -347,14 +338,11 @@ KtNameReferenceExpression(229,232): 'baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Base
@@ -372,13 +360,12 @@ KtNameReferenceExpression(229,232): 'baz'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(233,234): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -395,14 +382,11 @@ KtOperationReferenceExpression(233,234): '='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Base
@@ -420,13 +404,12 @@ KtOperationReferenceExpression(233,234): '='
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(235,238): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -443,14 +426,11 @@ KtNameReferenceExpression(235,238): 'baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Base
@@ -467,14 +447,13 @@ KtNameReferenceExpression(235,238): 'baz'
       typeArgumentsMapping = {}
 
 KtCallExpression(247,252): 'baz()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -491,14 +470,11 @@ KtCallExpression(247,252): 'baz()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Base
@@ -514,14 +490,13 @@ KtCallExpression(247,252): 'baz()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(247,250): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -538,14 +513,11 @@ KtNameReferenceExpression(247,250): 'baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Base
@@ -597,7 +569,7 @@ KtBlockExpression(308,437): '{'
   null
 
 KtBinaryExpression(322,336): 'this.baz = baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -620,7 +592,7 @@ KtBinaryExpression(322,336): 'this.baz = baz'
       typeArgumentsMapping = {}
 
 KtDotQualifiedExpression(322,330): 'this.baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -649,7 +621,7 @@ KtNameReferenceExpression(322,326): 'this'
   null
 
 KtNameReferenceExpression(327,330): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -672,7 +644,7 @@ KtNameReferenceExpression(327,330): 'baz'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(331,332): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -695,13 +667,12 @@ KtOperationReferenceExpression(331,332): '='
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(333,336): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -718,14 +689,11 @@ KtNameReferenceExpression(333,336): 'baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -742,13 +710,12 @@ KtNameReferenceExpression(333,336): 'baz'
       typeArgumentsMapping = {}
 
 KtBinaryExpression(349,358): 'baz = baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -765,14 +732,11 @@ KtBinaryExpression(349,358): 'baz = baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -790,13 +754,12 @@ KtBinaryExpression(349,358): 'baz = baz'
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(349,352): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -813,14 +776,11 @@ KtNameReferenceExpression(349,352): 'baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -838,13 +798,12 @@ KtNameReferenceExpression(349,352): 'baz'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(353,354): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -861,14 +820,11 @@ KtOperationReferenceExpression(353,354): '='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -886,13 +842,12 @@ KtOperationReferenceExpression(353,354): '='
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(355,358): 'baz'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -909,14 +864,11 @@ KtNameReferenceExpression(355,358): 'baz'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -933,7 +885,7 @@ KtNameReferenceExpression(355,358): 'baz'
       typeArgumentsMapping = {}
 
 KtBinaryExpression(372,386): 'this.foo = foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -956,7 +908,7 @@ KtBinaryExpression(372,386): 'this.foo = foo'
       typeArgumentsMapping = {}
 
 KtDotQualifiedExpression(372,380): 'this.foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -985,7 +937,7 @@ KtNameReferenceExpression(372,376): 'this'
   null
 
 KtNameReferenceExpression(377,380): 'foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -1008,7 +960,7 @@ KtNameReferenceExpression(377,380): 'foo'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(381,382): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
@@ -1031,13 +983,12 @@ KtOperationReferenceExpression(381,382): '='
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(383,386): 'foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -1054,14 +1005,11 @@ KtNameReferenceExpression(383,386): 'foo'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -1078,13 +1026,12 @@ KtNameReferenceExpression(383,386): 'foo'
       typeArgumentsMapping = {}
 
 KtBinaryExpression(399,408): 'foo = foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -1101,14 +1048,11 @@ KtBinaryExpression(399,408): 'foo = foo'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -1126,13 +1070,12 @@ KtBinaryExpression(399,408): 'foo = foo'
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(399,402): 'foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -1149,14 +1092,11 @@ KtNameReferenceExpression(399,402): 'foo'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -1174,13 +1114,12 @@ KtNameReferenceExpression(399,402): 'foo'
       typeArgumentsMapping = {}
 
 KtOperationReferenceExpression(403,404): '='
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -1197,14 +1136,11 @@ KtOperationReferenceExpression(403,404): '='
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -1222,13 +1158,12 @@ KtOperationReferenceExpression(403,404): '='
       typeArgumentsMapping = {}
 
 KtNameReferenceExpression(405,408): 'foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -1245,14 +1180,11 @@ KtNameReferenceExpression(405,408): 'foo'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -1269,14 +1201,13 @@ KtNameReferenceExpression(405,408): 'foo'
       typeArgumentsMapping = {}
 
 KtCallExpression(422,427): 'foo()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -1293,14 +1224,11 @@ KtCallExpression(422,427): 'foo()'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test
@@ -1316,14 +1244,13 @@ KtCallExpression(422,427): 'foo()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(422,425): 'foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -1340,14 +1267,11 @@ KtNameReferenceExpression(422,425): 'foo'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/test)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: kotlin/Any
-            typeParameters: []
             visibility: PUBLIC
           type = kotlin.Any
         type = Test

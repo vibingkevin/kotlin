@@ -1,10 +1,8 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: one/foo
   contextParameters: [
     KaContextParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
@@ -20,14 +18,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: a
       origin: LIBRARY
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: one.LibraryKt
@@ -35,7 +30,6 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaContextParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
@@ -51,14 +45,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: b
       origin: LIBRARY
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: one.LibraryKt
@@ -99,8 +90,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: foo
   origin: LIBRARY
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -115,5 +104,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "Library library"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: one.foo

@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalVersionOverloading::class)
+
 data class C(
     val a: Int = 1,
     @IntroducedAt("1") val b: String = "B",

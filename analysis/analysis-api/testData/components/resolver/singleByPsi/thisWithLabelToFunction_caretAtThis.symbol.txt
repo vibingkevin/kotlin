@@ -1,11 +1,9 @@
 KtNameReferenceExpression(43,47): 'this'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       KaReceiverParameterSymbol:
-        anchorPsi: KtTypeReference
         annotations: []
         callableId: null
         contextParameters: []
@@ -22,13 +20,10 @@ KtNameReferenceExpression(43,47): 'this'
         name: <receiver>
         origin: SOURCE
         owningCallableSymbol: KaNamedFunctionSymbol(/Foo.foo)
-        psi: KtTypeReference
-        realPsi: KtTypeReference
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/String
-        typeParameters: []
         visibility: PUBLIC
     ]

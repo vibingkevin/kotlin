@@ -5,9 +5,9 @@
 
 import org.jetbrains.kotlin.buildtools.api.ExperimentalBuildToolsApi
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 buildscript {
-    @Suppress("DEPRECATION")
     val rootBuildDirectory by extra(project.file("../.."))
     apply(from = rootBuildDirectory.resolve("kotlin-native/gradle/loadRootProperties.gradle"))
 
@@ -17,14 +17,16 @@ buildscript {
 }
 
 plugins {
-    id("org.jetbrains.kotlin.jvm")
+    id("org.jetbrains.kotlin.jvm") apply false
     `kotlin-dsl`
 }
 
 dependencies {
     api(gradleApi())
 
-    implementation("org.jetbrains.kotlin:kotlin-reflect:$embeddedKotlinVersion") { isTransitive = false }
+    val coreDepsVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation.get()
+    api("org.jetbrains.kotlin:kotlin-stdlib:${coreDepsVersion}")
+    implementation("org.jetbrains.kotlin:kotlin-reflect:${coreDepsVersion}") { isTransitive = false }
     implementation(kotlinBuildHelpers())
     implementation("org.jetbrains.kotlin:kotlin-native-utils:${project.bootstrapKotlinVersion}")
 
@@ -36,6 +38,21 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-util-klib:${project.bootstrapKotlinVersion}")
 }
 
+val compileKotlin: KotlinCompile by tasks
+
+compileKotlin.apply {
+    compilerOptions {
+        optIn.add("kotlin.ExperimentalStdlibApi")
+        freeCompilerArgs.addAll(
+            listOf(
+                "-Xskip-prerelease-check",
+                "-Xsuppress-version-warnings",
+                "-Xallow-unstable-dependencies"
+            )
+        )
+    }
+}
+
 kotlin {
     sourceSets {
         main {
@@ -43,20 +60,8 @@ kotlin {
         }
     }
     @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
-    compilerVersion = embeddedKotlinVersion
-    coreLibrariesVersion = embeddedKotlinVersion
+    compilerVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation
     jvmToolchain(17)
-
-    compilerOptions {
-        optIn.add("kotlin.ExperimentalStdlibApi")
-        freeCompilerArgs.addAll(
-                listOf(
-                        "-Xskip-prerelease-check",
-                        "-Xsuppress-version-warnings",
-                        "-Xallow-unstable-dependencies"
-                )
-        )
-    }
 }
 
 gradlePlugin {
@@ -96,15 +101,10 @@ gradlePlugin {
     }
 }
 
-listOf(
-        org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main",
-        "compilePluginsBlocksPluginClasspathElements",
-).forEach { confName ->
-    project.configurations.named(confName) {
-        resolutionStrategy {
-            eachDependency {
-                if (this.requested.group == "org.jetbrains.kotlin") useVersion(embeddedKotlinVersion)
-            }
+project.configurations.named(org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main") {
+    resolutionStrategy {
+        eachDependency {
+            if (this.requested.group == "org.jetbrains.kotlin") useVersion(libs.versions.kotlin.`for`.gradle.plugins.compilation.get())
         }
     }
 }

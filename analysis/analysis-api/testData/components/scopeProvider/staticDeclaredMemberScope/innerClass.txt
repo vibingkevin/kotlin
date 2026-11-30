@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: test/B.ClassInB
   classKind: CLASS
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: ClassInB
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -33,7 +30,6 @@ KaNamedClassSymbol:
   importableFqName: test.B.ClassInB
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: test/B.InnerClassInB
   classKind: CLASS
@@ -50,8 +46,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: InnerClassInB
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []

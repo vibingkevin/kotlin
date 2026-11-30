@@ -31,6 +31,7 @@ enum class StringListMetrics(
                 "ios_arm64",
                 "ios_simulator_arm64",
                 "ios_x64",
+                "watchos_arm32",
                 "watchos_arm64",
                 "watchos_x64",
                 "watchos_simulator_arm64",
@@ -50,25 +51,9 @@ enum class StringListMetrics(
     ),
 
     JS_COMPILER_MODE(CONCAT, AllowedListAnonymizer(listOf("ir", "legacy", "both", "UNKNOWN"))),
+    JS_GENERATE_EXECUTABLE_DEFAULT(CONCAT, AllowedListAnonymizer(listOf("true", "false"))),
     JS_TARGET_MODE(CONCAT, AllowedListAnonymizer(listOf("both", "browser", "nodejs", "none"))),
     JS_BINARY_TYPE(CONCAT, AllowedListAnonymizer(listOf("both", "library", "executable", "none"))),
-
-    // browser types configured in the Kotlin/JS browser test DSL
-    JS_TEST_BROWSER_TYPE(CONCAT, AllowedListAnonymizer(listOf("chromium", "firefox", "webkit"))),
-
-    // options of the Kotlin/JS browser test DSL which values differ from the default ones
-    JS_TEST_BROWSER_CHANGED_OPTION(
-        CONCAT,
-        AllowedListAnonymizer(
-            listOf(
-                "testsLocation",
-                "headless",
-                "launchArgs",
-                "launchEnvironmentVariables",
-                "customBrowserExecutable"
-            )
-        )
-    ),
 
     WASM_COMPILER_MODE(
         CONCAT,
@@ -84,12 +69,13 @@ enum class StringListMetrics(
 
     // Compiler parameters
     JVM_DEFAULTS(CONCAT, AllowedListAnonymizer(listOf("enable", "no-compatibility", "disable"))),
+    USE_OLD_BACKEND(CONCAT, AllowedListAnonymizer(listOf("true", "false"))),
     USE_FIR(CONCAT, AllowedListAnonymizer(listOf("true", "false"))),
     KOTLIN_COMPILER_EXECUTION_POLICY(CONCAT, AllowedListAnonymizer(listOf("in-process", "daemon"))),
     JS_PROPERTY_LAZY_INITIALIZATION(CONCAT, AllowedListAnonymizer(listOf("true", "false")));
 
 
     companion object {
-        const val VERSION = 5
+        const val VERSION = 2
     }
 }

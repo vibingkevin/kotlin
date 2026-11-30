@@ -34,7 +34,7 @@ enum class KotlinVersion(val version: String) {
     /***/
     @Deprecated("Will be removed soon") KOTLIN_2_1("2.1"),
     /***/
-    @Deprecated("Will be removed soon") KOTLIN_2_2("2.2"),
+    KOTLIN_2_2("2.2"),
     /***/
     KOTLIN_2_3("2.3"),
     /***/
@@ -43,8 +43,6 @@ enum class KotlinVersion(val version: String) {
     KOTLIN_2_5("2.5"),
     /***/
     KOTLIN_2_6("2.6"),
-    /***/
-    KOTLIN_2_7("2.7"),
     ;
 
     /***/
@@ -60,6 +58,6 @@ enum class KotlinVersion(val version: String) {
 
         /***/
         @JvmStatic
-        val DEFAULT = KOTLIN_2_5
+        val DEFAULT = KOTLIN_2_4
     }
 }

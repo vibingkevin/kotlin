@@ -66,7 +66,9 @@ class ConfigurationDslTest {
         val script = "@file:MyTestAnnotation1\nann1+ann12".toScriptSource()
 
         val compiledScript = runBlocking {
-            val compiler = JvmScriptCompiler()
+            val compiler =
+                if (isRunningTestOnK2) JvmScriptCompiler()
+                else JvmScriptCompiler.createLegacy()
             compiler.invoke(script, baseConfig).valueOrThrow()
         }
         val finalConfig = compiledScript.compilationConfiguration
@@ -129,7 +131,9 @@ class ConfigurationDslTest {
         val script = "val x = 1".toScriptSource()
 
         val evalRes = runBlocking {
-            val compiler = JvmScriptCompiler()
+            val compiler =
+                if (isRunningTestOnK2) JvmScriptCompiler()
+                else JvmScriptCompiler.createLegacy()
             compiler.invoke(script, ScriptCompilationConfiguration()).onSuccess {
                 BasicJvmScriptEvaluator().invoke(it, ScriptEvaluationConfiguration())
             }.valueOrThrow()

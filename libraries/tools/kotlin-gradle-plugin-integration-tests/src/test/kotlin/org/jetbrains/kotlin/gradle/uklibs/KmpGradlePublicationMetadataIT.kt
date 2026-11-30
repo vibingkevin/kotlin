@@ -27,8 +27,6 @@ class KmpGradlePublicationMetadataIT : KGPBaseTest() {
         ignoreUnknownKeys = true
     }
 
-    override val defaultBuildOptions: BuildOptions = super.defaultBuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
-
     // FIXME: Test standard publication with Android - KT-76700
 
     @GradleTest
@@ -145,7 +143,7 @@ class KmpGradlePublicationMetadataIT : KGPBaseTest() {
                     publishLibraryVariants("debug", "release")
                 }
             }
-        }.publish(deriveBuildOptions = { buildOptions.suppressAgpWarningIsProperty(gradleVersion) })
+        }.publish()
         assertEquals(
             GradleMetadata(
                 variants = rootVariantsSharedByAllPublications
@@ -183,7 +181,7 @@ class KmpGradlePublicationMetadataIT : KGPBaseTest() {
             configuration()
             project.applyMultiplatform {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 linuxArm64()
                 linuxX64()

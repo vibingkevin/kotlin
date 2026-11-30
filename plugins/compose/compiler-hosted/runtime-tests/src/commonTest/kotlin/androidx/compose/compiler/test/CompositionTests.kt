@@ -25,16 +25,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.setMain
-import org.jetbrains.kotlin.testFederation.MustRunAlways
-import org.junit.jupiter.api.BeforeAll
+import org.jetbrains.kotlin.testFederation.SmokeTest
+import org.junit.BeforeClass
+import org.junit.experimental.categories.Category
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-@MustRunAlways
+@Category(SmokeTest::class)
 class CompositionTests {
     companion object {
         @OptIn(ExperimentalCoroutinesApi::class)
-        @BeforeAll
+        @BeforeClass
         @JvmStatic
         fun setupMainDispatcher() {
             Dispatchers.setMain(StandardTestDispatcher())
@@ -599,25 +600,6 @@ class CompositionTests {
                 )
             }
         }
-    }
-
-    /**
-     * This is a regression test against a bug that caused groups to be generated incorrectly
-     * whenever a `when` expression had a result that was computed by another `when` expression, and
-     * the inner `when` expression had a `@Composable` call in one of its conditions.
-     * For more details, see https://issuetracker.google.com/issues/546101628.
-     */
-    @Test
-    fun testComposableCallInWhenConditionNestedInWhenResult() = compositionTest {
-        val eligible = mutableStateOf(true)
-
-        compose {
-            val enabled = eligible.value && (getCondition() || false)
-            val one = remember { 1 }
-        }
-
-        eligible.value = false
-        advance()
     }
 }
 

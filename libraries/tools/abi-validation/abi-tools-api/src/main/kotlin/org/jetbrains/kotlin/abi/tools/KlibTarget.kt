@@ -114,6 +114,7 @@ internal val konanTargetNameMapping = mapOf(
     "ios_arm64" to "iosArm64",
     "ios_x64" to "iosX64",
     "ios_simulator_arm64" to "iosSimulatorArm64",
+    "watchos_arm32" to "watchosArm32",
     "watchos_arm64" to "watchosArm64",
     "watchos_x64" to "watchosX64",
     "watchos_simulator_arm64" to "watchosSimulatorArm64",
@@ -131,5 +132,7 @@ internal val konanTargetNameMapping = mapOf(
     "linux_arm32_hfp" to "linuxArm32Hfp",
     "mingw_x86" to "mingwX86",
     "wasm-wasi" to "wasmWasi",
-    "wasm-js" to "wasmJs"
+    "wasm-js" to "wasmJs",
+    "ohos_arm64" to "ohosArm64",
+    "ohos_x64" to "ohosX64"
 )

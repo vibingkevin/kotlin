@@ -12,6 +12,7 @@ sealed class ReadByteBufferProvider {
     private var lastPosition: Int = 0
     private var isUsingBuffer = false
 
+    @Synchronized
     fun <T> use(block: (ByteBuffer) -> T): T {
         require(!isUsingBuffer) { "use {} cannot be called recursively." }
         try {

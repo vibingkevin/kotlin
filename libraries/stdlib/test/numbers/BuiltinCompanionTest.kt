@@ -12,7 +12,7 @@ class BuiltinCompanionTest {
     @Test
     fun intTest() {
         val i = Int
-        val _ = i.MAX_VALUE
+        i.MAX_VALUE
 
         assertSame(Int, i)
     }
@@ -20,7 +20,7 @@ class BuiltinCompanionTest {
     @Test
     fun doubleTest() {
         val d = Double
-        val _ = d.NaN
+        d.NaN
 
         assertSame(Double, d)
     }
@@ -28,7 +28,7 @@ class BuiltinCompanionTest {
     @Test
     fun floatTest() {
         val f = Float
-        val _ = f.NEGATIVE_INFINITY
+        f.NEGATIVE_INFINITY
 
         assertSame(Float, f)
     }
@@ -36,7 +36,7 @@ class BuiltinCompanionTest {
     @Test
     fun longTest() {
         val l = Long
-        val _ = l.MAX_VALUE
+        l.MAX_VALUE
 
         assertSame(Long, l)
     }
@@ -44,7 +44,7 @@ class BuiltinCompanionTest {
     @Test
     fun shortTest() {
         val s = Short
-        val _ = s.MIN_VALUE
+        s.MIN_VALUE
 
         assertSame(Short, s)
     }
@@ -52,7 +52,7 @@ class BuiltinCompanionTest {
     @Test
     fun byteTest() {
         val b = Byte
-        val _ = b.MAX_VALUE
+        b.MAX_VALUE
 
         assertSame(Byte, b)
     }
@@ -60,7 +60,7 @@ class BuiltinCompanionTest {
     @Test
     fun charTest() {
         val ch = Char
-        val _ = ch.MIN_SURROGATE
+        ch.MIN_SURROGATE
 
         assertSame(Char, ch)
     }

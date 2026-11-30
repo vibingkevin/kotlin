@@ -12,16 +12,16 @@ import com.intellij.psi.AbstractFileViewProvider
 import com.intellij.psi.impl.PsiManagerEx
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.testFramework.TestDataFile
-import org.jetbrains.kotlin.TestWithDisposable
 import org.jetbrains.kotlin.analysis.api.KaSession
+import org.jetbrains.kotlin.analysis.api.analyze
+import org.jetbrains.kotlin.analysis.api.analyzeCopy
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaDanglingFileResolutionMode
-import org.jetbrains.kotlin.analysis.api.session.analyze
-import org.jetbrains.kotlin.analysis.api.session.analyzeCopy
 import org.jetbrains.kotlin.analysis.api.standalone.base.projectStructure.AnalysisApiServiceRegistrar
 import org.jetbrains.kotlin.analysis.test.data.manager.ManagedTest
 import org.jetbrains.kotlin.analysis.test.data.manager.ManagedTestAssertions
 import org.jetbrains.kotlin.analysis.test.data.manager.TestVariantChain
 import org.jetbrains.kotlin.analysis.test.framework.AnalysisApiTestDirectives
+import org.jetbrains.kotlin.TestWithDisposable
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.ktTestModuleStructure
 import org.jetbrains.kotlin.analysis.test.framework.services.*
@@ -50,7 +50,7 @@ import org.jetbrains.kotlin.test.model.TestModule
 import org.jetbrains.kotlin.test.runners.AbstractKotlinCompilerTest
 import org.jetbrains.kotlin.test.services.*
 import org.jetbrains.kotlin.test.services.impl.TemporaryDirectoryManagerImpl
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInAnalysisApi
+import org.jetbrains.kotlin.testFederation.AffectedByAnalysisApi
 import org.jetbrains.kotlin.types.AbstractTypeChecker
 import org.jetbrains.kotlin.utils.addToStdlib.ifNotEmpty
 import org.jetbrains.kotlin.utils.bind
@@ -78,7 +78,7 @@ import kotlin.io.path.nameWithoutExtension
  * @see doTestByMainModuleAndOptionalMainFile
  * @see doTest
  */
-@MustRunOnChangesInAnalysisApi
+@AffectedByAnalysisApi
 abstract class AbstractAnalysisApiBasedTest : TestWithDisposable(), ManagedTest {
     abstract val configurator: AnalysisApiTestConfigurator
 
@@ -605,7 +605,7 @@ abstract class AbstractAnalysisApiBasedTest : TestWithDisposable(), ManagedTest 
     protected fun <E : KtElement, R> copyAwareAnalyzeForTest(
         contextElement: E,
         danglingFileResolutionMode: KaDanglingFileResolutionMode = KaDanglingFileResolutionMode.IGNORE_SELF,
-        action: context(KaSession) (E) -> R,
+        action: KaSession.(E) -> R,
     ): R {
         return if (configurator.analyseInDependentSession) {
             val originalContainingFile = contextElement.containingKtFile
@@ -616,7 +616,6 @@ abstract class AbstractAnalysisApiBasedTest : TestWithDisposable(), ManagedTest 
                     "The copied file should have the same original file as the original file" +
                             " (original file: '$originalContainingFile', copied file: '$fileCopy')."
                 }
-
                 action(getDependentElementFromFile(contextElement, fileCopy))
             }
         } else {
@@ -645,7 +644,7 @@ abstract class AbstractAnalysisApiBasedTest : TestWithDisposable(), ManagedTest 
      *
      * If the test supports dependent analysis, [copyAwareAnalyzeForTest] should be used instead.
      */
-    protected fun <R> analyzeForTest(contextElement: KtElement, action: context(KaSession) () -> R): R {
+    protected fun <R> analyzeForTest(contextElement: KtElement, action: KaSession.() -> R): R {
         check(!configurator.analyseInDependentSession) {
             "The `analyzeForTest` function should not be used in tests which support dependent analysis mode." +
                     " Use `copyAwareAnalyzeForTest` instead."

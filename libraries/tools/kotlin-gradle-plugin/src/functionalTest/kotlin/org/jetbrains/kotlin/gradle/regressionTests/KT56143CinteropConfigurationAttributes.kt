@@ -3,6 +3,8 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
+@file:Suppress("FunctionName")
+
 package org.jetbrains.kotlin.gradle.regressionTests
 
 import org.gradle.api.Project
@@ -146,7 +148,9 @@ class KT56143CinteropConfigurationAttributes {
                     "Expected no non-packed variant on $cinteropApiElements"
                 )
             } else {
-                assertNotNull(nonPackedVariant, "Expected non-packed variant on $cinteropApiElements")
+                assertNotNull(nonPackedVariant) {
+                    "Expected non-packed variant on $cinteropApiElements"
+                }
                 checkConfigurationAttributes(nonPackedVariant, true, true)
             }
 

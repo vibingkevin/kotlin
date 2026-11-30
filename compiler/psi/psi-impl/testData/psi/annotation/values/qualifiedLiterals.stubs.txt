@@ -15,15 +15,6 @@ Negative.kt:
                 REFERENCE_EXPRESSION[referencedName=Simple]
           VALUE_ARGUMENT_LIST
             VALUE_ARGUMENT[isSpread=false]
-              PREFIX_EXPRESSION
-                OPERATION_REFERENCE[operationToken=MINUS, referencedName=-]
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    DOT_QUALIFIED_EXPRESSION
-                      REFERENCE_EXPRESSION[referencedName=test]
-                      REFERENCE_EXPRESSION[referencedName=Simple]
-                    REFERENCE_EXPRESSION[referencedName=Companion]
-                  REFERENCE_EXPRESSION[referencedName=CONST1]
 
 
 Negative2.kt:
@@ -43,19 +34,6 @@ Negative2.kt:
                 REFERENCE_EXPRESSION[referencedName=Simple]
           VALUE_ARGUMENT_LIST
             VALUE_ARGUMENT[isSpread=false]
-              PREFIX_EXPRESSION
-                OPERATION_REFERENCE[operationToken=MINUS, referencedName=-]
-                PREFIX_EXPRESSION
-                  OPERATION_REFERENCE[operationToken=MINUS, referencedName=-]
-                  PREFIX_EXPRESSION
-                    OPERATION_REFERENCE[operationToken=MINUS, referencedName=-]
-                    DOT_QUALIFIED_EXPRESSION
-                      DOT_QUALIFIED_EXPRESSION
-                        DOT_QUALIFIED_EXPRESSION
-                          REFERENCE_EXPRESSION[referencedName=test]
-                          REFERENCE_EXPRESSION[referencedName=Simple]
-                        REFERENCE_EXPRESSION[referencedName=Companion]
-                      REFERENCE_EXPRESSION[referencedName=CONST1]
 
 
 Positive.kt:
@@ -75,18 +53,6 @@ Positive.kt:
                 REFERENCE_EXPRESSION[referencedName=Simple]
           VALUE_ARGUMENT_LIST
             VALUE_ARGUMENT[isSpread=false]
-              PREFIX_EXPRESSION
-                OPERATION_REFERENCE[operationToken=MINUS, referencedName=-]
-                PARENTHESIZED
-                  PREFIX_EXPRESSION
-                    OPERATION_REFERENCE[operationToken=MINUS, referencedName=-]
-                    DOT_QUALIFIED_EXPRESSION
-                      DOT_QUALIFIED_EXPRESSION
-                        DOT_QUALIFIED_EXPRESSION
-                          REFERENCE_EXPRESSION[referencedName=test]
-                          REFERENCE_EXPRESSION[referencedName=Simple]
-                        REFERENCE_EXPRESSION[referencedName=Companion]
-                      REFERENCE_EXPRESSION[referencedName=CONST1]
 
 
 Qualified.kt:
@@ -134,10 +100,8 @@ Simple.kt:
           CLASS_BODY
             PROPERTY[fqName=test.Simple.Companion.CONST1, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=false, isExtension=false, isTopLevel=false, isVar=false, name=CONST1]
               MODIFIER_LIST[const]
-              INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=1]
             PROPERTY[fqName=test.Simple.Companion.CONST2, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=false, isExtension=false, isTopLevel=false, isVar=false, name=CONST2]
               MODIFIER_LIST[const]
-              INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=2]
 
 
 Sum.kt:
@@ -157,15 +121,3 @@ Sum.kt:
                 REFERENCE_EXPRESSION[referencedName=Simple]
           VALUE_ARGUMENT_LIST
             VALUE_ARGUMENT[isSpread=false]
-              BINARY_EXPRESSION
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    DOT_QUALIFIED_EXPRESSION
-                      REFERENCE_EXPRESSION[referencedName=test]
-                      REFERENCE_EXPRESSION[referencedName=Simple]
-                    REFERENCE_EXPRESSION[referencedName=Companion]
-                  REFERENCE_EXPRESSION[referencedName=CONST1]
-                OPERATION_REFERENCE[operationToken=PLUS, referencedName=+]
-                DOT_QUALIFIED_EXPRESSION
-                  REFERENCE_EXPRESSION[referencedName=Simple]
-                  REFERENCE_EXPRESSION[referencedName=CONST2]

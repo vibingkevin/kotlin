@@ -97,12 +97,6 @@ public class LLNativeDiagnosticsTestGenerated extends AbstractLLNativeDiagnostic
   }
 
   @Test
-  @TestMetadata("friendModuleAccessToInternalVolatileVal.kt")
-  public void testFriendModuleAccessToInternalVolatileVal() {
-    run("friendModuleAccessToInternalVolatileVal.kt");
-  }
-
-  @Test
   @TestMetadata("identifiers.kt")
   public void testIdentifiers() {
     run("identifiers.kt");
@@ -112,12 +106,6 @@ public class LLNativeDiagnosticsTestGenerated extends AbstractLLNativeDiagnostic
   @TestMetadata("identityHashCodeOnValueClass.kt")
   public void testIdentityHashCodeOnValueClass() {
     run("identityHashCodeOnValueClass.kt");
-  }
-
-  @Test
-  @TestMetadata("interfaceCompanionBlockProperty.kt")
-  public void testInterfaceCompanionBlockProperty() {
-    run("interfaceCompanionBlockProperty.kt");
   }
 
   @Test

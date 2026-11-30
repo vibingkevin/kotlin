@@ -147,18 +147,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
   }
 
   @Test
-  @TestMetadata("functionWithEscapedJvmName.kt")
-  public void testFunctionWithEscapedJvmName() {
-    run("functionWithEscapedJvmName.kt");
-  }
-
-  @Test
-  @TestMetadata("functionWithEscapedName.kt")
-  public void testFunctionWithEscapedName() {
-    run("functionWithEscapedName.kt");
-  }
-
-  @Test
   @TestMetadata("functionWithNestedDefinitelyNotNullType.kt")
   public void testFunctionWithNestedDefinitelyNotNullType() {
     run("functionWithNestedDefinitelyNotNullType.kt");
@@ -228,12 +216,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
   @TestMetadata("innerTypeAlias.kt")
   public void testInnerTypeAlias() {
     run("innerTypeAlias.kt");
-  }
-
-  @Test
-  @TestMetadata("internalFunctionWithEscapedName.kt")
-  public void testInternalFunctionWithEscapedName() {
-    run("internalFunctionWithEscapedName.kt");
   }
 
   @Test
@@ -333,39 +315,9 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
   }
 
   @Test
-  @TestMetadata("parameterWithImplicitDefaultValueInActualConstructor.kt")
-  public void testParameterWithImplicitDefaultValueInActualConstructor() {
-    run("parameterWithImplicitDefaultValueInActualConstructor.kt");
-  }
-
-  @Test
-  @TestMetadata("parameterWithImplicitDefaultValueInActualSecondaryConstructor.kt")
-  public void testParameterWithImplicitDefaultValueInActualSecondaryConstructor() {
-    run("parameterWithImplicitDefaultValueInActualSecondaryConstructor.kt");
-  }
-
-  @Test
-  @TestMetadata("parameterWithImplicitDefaultValueInExpectSuperclass.kt")
-  public void testParameterWithImplicitDefaultValueInExpectSuperclass() {
-    run("parameterWithImplicitDefaultValueInExpectSuperclass.kt");
-  }
-
-  @Test
   @TestMetadata("parameterWithImplicitDefaultValueInOverride.kt")
   public void testParameterWithImplicitDefaultValueInOverride() {
     run("parameterWithImplicitDefaultValueInOverride.kt");
-  }
-
-  @Test
-  @TestMetadata("parameterWithImplicitDefaultValueInOverrideAndActual.kt")
-  public void testParameterWithImplicitDefaultValueInOverrideAndActual() {
-    run("parameterWithImplicitDefaultValueInOverrideAndActual.kt");
-  }
-
-  @Test
-  @TestMetadata("parameterWithImplicitDefaultValueInTransitiveOverride.kt")
-  public void testParameterWithImplicitDefaultValueInTransitiveOverride() {
-    run("parameterWithImplicitDefaultValueInTransitiveOverride.kt");
   }
 
   @Test
@@ -405,18 +357,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
   }
 
   @Test
-  @TestMetadata("propertyWithDotName.kt")
-  public void testPropertyWithDotName() {
-    run("propertyWithDotName.kt");
-  }
-
-  @Test
-  @TestMetadata("propertyWithEscapedName.kt")
-  public void testPropertyWithEscapedName() {
-    run("propertyWithEscapedName.kt");
-  }
-
-  @Test
   @TestMetadata("propertyWithInlineGetterAndSetter.kt")
   public void testPropertyWithInlineGetterAndSetter() {
     run("propertyWithInlineGetterAndSetter.kt");
@@ -429,27 +369,9 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
   }
 
   @Test
-  @TestMetadata("propertyWithIsPrefixedName.kt")
-  public void testPropertyWithIsPrefixedName() {
-    run("propertyWithIsPrefixedName.kt");
-  }
-
-  @Test
-  @TestMetadata("propertyWithJvmNameOnAccessors.kt")
-  public void testPropertyWithJvmNameOnAccessors() {
-    run("propertyWithJvmNameOnAccessors.kt");
-  }
-
-  @Test
   @TestMetadata("propertyWithReceiverAnnotation.kt")
   public void testPropertyWithReceiverAnnotation() {
     run("propertyWithReceiverAnnotation.kt");
-  }
-
-  @Test
-  @TestMetadata("propertyWithoutName.kt")
-  public void testPropertyWithoutName() {
-    run("propertyWithoutName.kt");
   }
 
   @Test
@@ -554,18 +476,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
     run("valueClass.kt");
   }
 
-  @Test
-  @TestMetadata("valueClassUnderlyingProperty.kt")
-  public void testValueClassUnderlyingProperty() {
-    run("valueClassUnderlyingProperty.kt");
-  }
-
-  @Test
-  @TestMetadata("valueClassUnderlyingPropertyWithValueClassType.kt")
-  public void testValueClassUnderlyingPropertyWithValueClassType() {
-    run("valueClassUnderlyingPropertyWithValueClassType.kt");
-  }
-
   @Nested
   @TestMetadata("analysis/analysis-api/testData/symbols/singleSymbolByPsi/annotations")
   @TestDataPath("$PROJECT_ROOT")
@@ -577,96 +487,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
     @Test
     public void testAllFilesPresentInAnnotations() {
       KtTestUtil.assertAllTestsPresentByMetadataWithExcluded(this.getClass(), new File("analysis/analysis-api/testData/symbols/singleSymbolByPsi/annotations"), Pattern.compile("^(.+)\\.(kt)$"), null, true, "withTestCompilerPluginEnabled");
-    }
-
-    @Test
-    @TestMetadata("annotatedAnonymousFunWithParenthesesAndMultipleAnnotations.kt")
-    public void testAnnotatedAnonymousFunWithParenthesesAndMultipleAnnotations() {
-      run("annotatedAnonymousFunWithParenthesesAndMultipleAnnotations.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedAnonymousFunction.kt")
-    public void testAnnotatedAnonymousFunction() {
-      run("annotatedAnonymousFunction.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedAnonymousFunctionWithLabel.kt")
-    public void testAnnotatedAnonymousFunctionWithLabel() {
-      run("annotatedAnonymousFunctionWithLabel.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedAnonymousObject.kt")
-    public void testAnnotatedAnonymousObject() {
-      run("annotatedAnonymousObject.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedAnonymousObjectWithParentheses.kt")
-    public void testAnnotatedAnonymousObjectWithParentheses() {
-      run("annotatedAnonymousObjectWithParentheses.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLabeledLambda.kt")
-    public void testAnnotatedLabeledLambda() {
-      run("annotatedLabeledLambda.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLabeledLambdaWithParentheses.kt")
-    public void testAnnotatedLabeledLambdaWithParentheses() {
-      run("annotatedLabeledLambdaWithParentheses.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLambda.kt")
-    public void testAnnotatedLambda() {
-      run("annotatedLambda.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLambdaWithParentheses1.kt")
-    public void testAnnotatedLambdaWithParentheses1() {
-      run("annotatedLambdaWithParentheses1.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLambdaWithParentheses2.kt")
-    public void testAnnotatedLambdaWithParentheses2() {
-      run("annotatedLambdaWithParentheses2.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLambdaWithParenthesesAndMultipleAnnotations.kt")
-    public void testAnnotatedLambdaWithParenthesesAndMultipleAnnotations() {
-      run("annotatedLambdaWithParenthesesAndMultipleAnnotations.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLocalClassWithLabel.kt")
-    public void testAnnotatedLocalClassWithLabel() {
-      run("annotatedLocalClassWithLabel.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLocalFunctionWithLabel.kt")
-    public void testAnnotatedLocalFunctionWithLabel() {
-      run("annotatedLocalFunctionWithLabel.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLocalTypealiasWithLabel.kt")
-    public void testAnnotatedLocalTypealiasWithLabel() {
-      run("annotatedLocalTypealiasWithLabel.kt");
-    }
-
-    @Test
-    @TestMetadata("annotatedLocalValWithLabel.kt")
-    public void testAnnotatedLocalValWithLabel() {
-      run("annotatedLocalValWithLabel.kt");
     }
 
     @Test
@@ -724,45 +544,9 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
     }
 
     @Test
-    @TestMetadata("genericAnnotation.kt")
-    public void testGenericAnnotation() {
-      run("genericAnnotation.kt");
-    }
-
-    @Test
-    @TestMetadata("illegalAnnotationClass.kt")
-    public void testIllegalAnnotationClass() {
-      run("illegalAnnotationClass.kt");
-    }
-
-    @Test
     @TestMetadata("jvmName.kt")
     public void testJvmName() {
       run("jvmName.kt");
-    }
-
-    @Test
-    @TestMetadata("malformedAnnotatedFunctionLiteral.kt")
-    public void testMalformedAnnotatedFunctionLiteral() {
-      run("malformedAnnotatedFunctionLiteral.kt");
-    }
-
-    @Test
-    @TestMetadata("malformedFunctionLiteralWithMultipleAnnotations.kt")
-    public void testMalformedFunctionLiteralWithMultipleAnnotations() {
-      run("malformedFunctionLiteralWithMultipleAnnotations.kt");
-    }
-
-    @Test
-    @TestMetadata("typeParameterAsAnnotation.kt")
-    public void testTypeParameterAsAnnotation() {
-      run("typeParameterAsAnnotation.kt");
-    }
-
-    @Test
-    @TestMetadata("unresolvedAnnotation.kt")
-    public void testUnresolvedAnnotation() {
-      run("unresolvedAnnotation.kt");
     }
 
     @Test
@@ -1173,12 +957,6 @@ public class FirIdeNormalAnalysisSourceLikeModuleCommonSingleSymbolByPsiTestGene
     @TestMetadata("returnsNullContract.kt")
     public void testReturnsNullContract() {
       run("returnsNullContract.kt");
-    }
-
-    @Test
-    @TestMetadata("returnsParameterContract.kt")
-    public void testReturnsParameterContract() {
-      run("returnsParameterContract.kt");
     }
 
     @Test

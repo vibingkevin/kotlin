@@ -9,8 +9,6 @@ import org.gradle.api.artifacts.Configuration
 import org.gradle.api.artifacts.ModuleDependency
 import org.gradle.api.artifacts.PublishArtifact
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
-import org.gradle.api.attributes.Category
-import org.gradle.api.attributes.DocsType
 import org.gradle.api.attributes.Usage
 import org.gradle.api.component.AdhocComponentWithVariants
 import org.gradle.api.file.ArchiveOperations
@@ -26,10 +24,7 @@ import org.gradle.api.publish.tasks.GenerateModuleMetadata
 import org.gradle.api.tasks.TaskProvider
 import org.gradle.api.tasks.javadoc.Javadoc
 import org.gradle.internal.component.external.model.TestFixturesSupport
-import org.gradle.api.artifacts.result.ResolvedArtifactResult
-import org.gradle.jvm.JvmLibrary
 import org.gradle.jvm.tasks.Jar
-import org.gradle.language.base.artifact.SourcesArtifact
 import org.gradle.kotlin.dsl.*
 import org.gradle.kotlin.dsl.support.serviceOf
 import plugins.KotlinBuildPublishingPlugin
@@ -61,13 +56,13 @@ fun Project.testsJar(body: Jar.() -> Unit = {}): TaskProvider<Jar> {
  */
 fun Project.testsJarToBeUsedAlongWithFixtures() {
     // Define a test jar task.
-    val testsJar = tasks.register("testsJar", Jar::class) {
+    val testsJar by tasks.registering(Jar::class) {
         archiveClassifier.set("tests")
         from(sourceSets["test"].output)
     }
 
     // Create a consumable, non-resolvable configuration with a unique capability.
-    val testsJarConfig = configurations.create("testsJarConfig") {
+    val testsJarConfig by configurations.creating {
         isCanBeConsumed = true
         isCanBeResolved = false
         attributes {
@@ -247,55 +242,6 @@ fun Jar.addEmbeddedSources(configurationName: String = "embedded") {
     }
 }
 
-/**
- * Adds the published sources of all projects resolved through the [configuration] to this (sources) [Jar].
- * Unlike [addEmbeddedSources], this uses the published `sourcesElements` JAR – this approach is generally more correct as it
- * transparently supports source processing and fat-JARs.
- */
-fun Jar.addEmbeddedProjectSourcesJars(configuration: Configuration) {
-    val archiveOperations = project.serviceOf<ArchiveOperations>()
-    val objectFactory = project.objects
-    val sourcesJars = configuration.incoming.artifactView {
-        withVariantReselection()
-        isLenient = true
-        attributes {
-            attribute(Category.CATEGORY_ATTRIBUTE, objectFactory.named(Category::class.java, Category.DOCUMENTATION))
-            attribute(DocsType.DOCS_TYPE_ATTRIBUTE, objectFactory.named(DocsType::class.java, DocsType.SOURCES))
-        }
-    }.files
-
-    // Build the producing `sourcesElements` tasks (e.g. the modules' fat sources jars) before packing them:
-    // `zipTree` below only carries a file path, not its producer task, so without this the reselected jars
-    // may not exist yet (fails with "Cannot expand ZIP ... as it does not exist").
-    dependsOn(sourcesJars)
-    from({ sourcesJars.map { archiveOperations.zipTree(it) } })
-}
-
-/**
- * Adds the resolved `-sources.jar` artifacts of every component resolved through [configuration] to this
- * (sources) jar. Unlike [addEmbeddedSources], which embeds the sources of included *projects*, this embeds
- * the sources of external Maven *libraries*.
- */
-fun Jar.addEmbeddedLibrarySources(configuration: Configuration) {
-    val archiveOperations = project.serviceOf<ArchiveOperations>()
-    val dependencyHandler = project.dependencies
-    val allLibrarySources by lazy {
-        val moduleComponentIds = configuration.incoming.resolutionResult.allComponents.map { it.id }
-
-        // Resolve Maven artifacts directly as for non-Gradle artifacts, metadata isn't available
-        dependencyHandler.createArtifactResolutionQuery()
-            .forComponents(moduleComponentIds)
-            .withArtifacts(JvmLibrary::class.java, SourcesArtifact::class.java)
-            .execute()
-            .resolvedComponents
-            .flatMap { it.getArtifacts(SourcesArtifact::class.java) }
-            .filterIsInstance<ResolvedArtifactResult>()
-            .map { archiveOperations.zipTree(it.file) }
-    }
-
-    from({ allLibrarySources })
-}
-
 @JvmOverloads
 fun Project.javadocJar(body: Jar.() -> Unit = {}): TaskProvider<Jar> {
     configure<JavaPluginExtension> {
@@ -352,6 +298,19 @@ fun Project.standardPublicJars() {
 fun Project.publish(moduleMetadata: Boolean = false, sbom: Boolean = true, configure: MavenPublication.() -> Unit = { }) {
     apply<KotlinBuildPublishingPlugin>()
 
+    tasks.register("writePublishedMark") {
+        dependsOn(tasks.named("publish"))
+        val publishedMarkFile = layout.buildDirectory.file("published.txt")
+        outputs.file(publishedMarkFile)
+        doLast {
+            publishedMarkFile.get().asFile.writeText("")
+        }
+    }
+    val publishedMark = configurations.consumable("publishedMark")
+    artifacts {
+        add(publishedMark.name, tasks.named("writePublishedMark"))
+    }
+
     if (!moduleMetadata) {
         tasks.withType<GenerateModuleMetadata> {
             enabled = false
@@ -376,7 +335,7 @@ fun Project.analysisApiPublishingLatch(block: () -> Unit) {
 }
 
 private fun Project.specialPublishingLatch(latchPropertyName: String, block: () -> Unit) {
-    val shouldActivate = project.kotlinBuildProperties.booleanProperty(latchPropertyName).getOrElse(false)
+    val shouldActivate = rootProject.findProperty(latchPropertyName)?.toString()?.toBoolean() == true
     if (shouldActivate) {
         block()
     }
@@ -461,7 +420,7 @@ fun Project.publishProjectJars(
 ) {
     apply<JavaPlugin>()
 
-    val fatJarContents = configurations.create("fatJarContents")
+    val fatJarContents by configurations.creating
 
     dependencies {
         for (projectName in projects) {
@@ -475,7 +434,7 @@ fun Project.publishProjectJars(
 
     publish()
 
-    val jar = tasks.getByName<Jar>("jar")
+    val jar: Jar by tasks
 
     jar.apply {
         dependsOn(fatJarContents)
@@ -488,9 +447,16 @@ fun Project.publishProjectJars(
     }
 
     sourcesJar {
+        for (projectPath in projects) {
+            val projectTasks = project(projectPath).tasks
+            if (projectTasks.names.any { it == "compileKotlin" }) {
+                // this is needed in order to declare explicit dependency on code generation tasks
+                dependsOn(projectTasks.named("compileKotlin").map { it.dependsOn })
+            }
+        }
         from {
             projects.map {
-                project(it).commonMainKotlinSourceSet()?.kotlin ?: project(it).mainSourceSet.allSource
+                project(it).mainSourceSet.allSource
             }
         }
     }
@@ -506,7 +472,7 @@ private fun Project.publishTestJar(
 ) {
     apply<JavaPlugin>()
 
-    val fatJarContents = configurations.create("fatJarContents")
+    val fatJarContents by configurations.creating
 
     dependencies {
         for (projectName in projects) {
@@ -524,7 +490,7 @@ private fun Project.publishTestJar(
 
     publish(sbom = false)
 
-    val jar = tasks.getByName<Jar>("jar")
+    val jar: Jar by tasks
 
     jar.apply {
         dependsOn(fatJarContents)

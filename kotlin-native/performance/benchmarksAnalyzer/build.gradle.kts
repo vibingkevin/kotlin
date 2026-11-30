@@ -6,7 +6,7 @@ plugins {
     kotlin("multiplatform")
 }
 
-val benchmarksAnalyzerExecutable = configurations.create("benchmarksAnalyzerExecutable") {
+val benchmarksAnalyzerExecutable by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
     attributes {
@@ -37,7 +37,7 @@ kotlin {
         commonMain {
             dependencies {
                 implementation(kotlin("stdlib"))
-                implementation("org.jetbrains.kotlinx:kotlinx-cli:0.3.6")
+                implementation("org.jetbrains.kotlinx:kotlinx-cli:0.3.5")
                 implementation(project(":benchmarksReports"))
             }
         }

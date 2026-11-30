@@ -1,9 +1,9 @@
 KaValueParameterSymbol:
-  anchorPsi: KtParameter
   annotations: []
   callableId: null
   contextParameters: []
   contextReceivers: []
+  generatedPrimaryConstructorProperty: null
   hasDeclaredDefaultValue: false
   hasDefaultValue: false
   isActual: false
@@ -21,14 +21,10 @@ KaValueParameterSymbol:
   modality: FINAL
   name: parameter
   origin: SOURCE
-  primaryConstructorProperty: null
-  psi: KtParameter
-  realPsi: KtParameter
   receiverParameter: null
   returnType: KaErrorType:
     annotations: []
     type: ERROR_TYPE
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: KaFileSymbol(valKeywordOnVarargFunctionValueParameter.kt)
   getContainingJvmClassName: ValKeywordOnVarargFunctionValueParameterKt

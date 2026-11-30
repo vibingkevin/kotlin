@@ -41,8 +41,9 @@ typedef KFloat __attribute__ ((__vector_size__ (16)))   KVector4f;
 
 typedef const void* KConstNativePtr;
 
-typedef ObjHeader* KRef;
-typedef const ObjHeader* KConstRef;
+typedef ObjHeader AS1* KRef;
+typedef const ObjHeader AS1* KConstRef;
+typedef uintptr_t HandleSlot;
 
 #ifdef __cplusplus
 extern "C" {
@@ -50,6 +51,7 @@ extern "C" {
 
 extern const TypeInfo* theAnyTypeInfo;
 extern const TypeInfo* theArrayTypeInfo;
+extern const TypeInfo* theArkWeakableTypeInfo;
 extern const TypeInfo* theBooleanArrayTypeInfo;
 extern const TypeInfo* theByteArrayTypeInfo;
 extern const TypeInfo* theCharArrayTypeInfo;

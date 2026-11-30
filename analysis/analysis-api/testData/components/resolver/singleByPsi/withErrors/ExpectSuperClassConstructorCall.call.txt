@@ -1,5 +1,5 @@
 KtNameReferenceExpression(149,152): 'Foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []

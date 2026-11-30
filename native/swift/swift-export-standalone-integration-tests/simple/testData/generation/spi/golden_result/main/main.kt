@@ -4,12 +4,13 @@
 @file:kotlin.native.internal.objc.BindClassToObjCName(MyOptInClass::class, "4main12MyOptInClassC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(MySubClass::class, "4main10MySubClassC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(MySubInterface::class, "4main14MySubInterfaceC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(MyInterface::class, "_main_MyInterface")
+@file:kotlin.native.internal.objc.BindClassToObjCName(MyInterface::class, "_MyInterface")
 
 import kotlin.native.internal.objc.BindReverseBridgeToMethod
 import kotlin.native.internal.ImportedBridge
 import kotlinx.cinterop.*
 import kotlin.native.internal.ExportedBridge
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ImportedBridge("MyInterface_bar__reverse_swift")
 internal external fun MyInterface_bar__reverse_swift(self: kotlin.native.internal.NativePtr): Boolean
@@ -19,17 +20,6 @@ public fun MyInterface_bar__reverse(self: MyInterface): Unit {
     val __self = kotlin.native.internal.ref.createRetainedExternalRCRef(self)
     val _result = MyInterface_bar__reverse_swift(__self)
     return run<Unit> { _result }
-}
-
-@ImportedBridge("MyInterface_bazFun__TypesOfArgumentsE__lib_ExperimentalLibClass____reverse_swift")
-internal external fun MyInterface_bazFun__TypesOfArgumentsE__lib_ExperimentalLibClass____reverse_swift(self: kotlin.native.internal.NativePtr, `receiver`: kotlin.native.internal.NativePtr): Boolean
-
-@BindReverseBridgeToMethod(MyInterface::class, "bazFun")
-public fun MyInterface_bazFun__TypesOfArgumentsE__lib_ExperimentalLibClass____reverse(self: MyInterface, `receiver`: ExperimentalLibClass): Boolean {
-    val __self = kotlin.native.internal.ref.createRetainedExternalRCRef(self)
-    val __receiver = kotlin.native.internal.ref.createRetainedExternalRCRef(`receiver`)
-    val _result = MyInterface_bazFun__TypesOfArgumentsE__lib_ExperimentalLibClass____reverse_swift(__self, __receiver)
-    return _result
 }
 
 @ImportedBridge("MyInterface_foo_get__reverse_swift")
@@ -50,16 +40,6 @@ public fun MyInterface_foo_set__TypesOfArguments__Swift_String____reverse(self: 
     val __self = kotlin.native.internal.ref.createRetainedExternalRCRef(self)
     val __newValue = newValue.objcPtr()
     val _result = MyInterface_foo_set__TypesOfArguments__Swift_String____reverse_swift(__self, __newValue)
-    return run<Unit> { _result }
-}
-
-@ImportedBridge("MyInterface_optInFunWithDefault__reverse_swift")
-internal external fun MyInterface_optInFunWithDefault__reverse_swift(self: kotlin.native.internal.NativePtr): Boolean
-
-@BindReverseBridgeToMethod(MyInterface::class, "optInFunWithDefault")
-public fun MyInterface_optInFunWithDefault__reverse(self: MyInterface): Unit {
-    val __self = kotlin.native.internal.ref.createRetainedExternalRCRef(self)
-    val _result = MyInterface_optInFunWithDefault__reverse_swift(__self)
     return run<Unit> { _result }
 }
 
@@ -93,15 +73,6 @@ public fun MyInterface_optInProp_set__TypesOfArguments__Swift_String____reverse(
     val _result = MyInterface_optInProp_set__TypesOfArguments__Swift_String____reverse_swift(__self, __newValue)
     return run<Unit> { _result }
 }
-
-@ImportedBridge("main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer_anyU20lib_InternalLibInterface__")
-internal external fun main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer_anyU20lib_InternalLibInterface__(pointerToClosure: kotlin.native.internal.NativePtr, _1: kotlin.native.internal.NativePtr): Boolean
-
-@ImportedBridge("main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer_main_MyOptInClass__")
-internal external fun main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer_main_MyOptInClass__(pointerToClosure: kotlin.native.internal.NativePtr, _1: kotlin.native.internal.NativePtr): Boolean
-
-@ImportedBridge("main_internal_functional_type_callee_mainU2EMyOptInClass__TypesOfArguments__Swift_UnsafeMutableRawPointer__")
-internal external fun main_internal_functional_type_callee_mainU2EMyOptInClass__TypesOfArguments__Swift_UnsafeMutableRawPointer__(pointerToClosure: kotlin.native.internal.NativePtr): kotlin.native.internal.NativePtr
 
 @ExportedBridge("MyImplementation_bar")
 @OptIn(InternalLibApi::class)
@@ -185,34 +156,6 @@ public fun MyInterface_bar(self: kotlin.native.internal.NativePtr): Boolean {
     return run { _result; true }
 }
 
-@ExportedBridge("MyInterface_bazFun__TypesOfArgumentsE__lib_ExperimentalLibClass__")
-@OptIn(ExperimentalLibApi::class)
-public fun MyInterface_bazFun__TypesOfArgumentsE__lib_ExperimentalLibClass__(self: kotlin.native.internal.NativePtr, `receiver`: kotlin.native.internal.NativePtr): Boolean {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as MyInterface
-    val __receiver = kotlin.native.internal.ref.dereferenceExternalRCRef(`receiver`) as ExperimentalLibClass
-    val _result = run { __self.run { __receiver.bazFun() } }
-    return _result
-}
-
-@ExportedBridge("MyInterface_bazProp_get__TypesOfArgumentsE__lib_ExperimentalLibClass__")
-@OptIn(ExperimentalLibApi::class)
-public fun MyInterface_bazProp_get__TypesOfArgumentsE__lib_ExperimentalLibClass__(self: kotlin.native.internal.NativePtr, `receiver`: kotlin.native.internal.NativePtr): Boolean {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as MyInterface
-    val __receiver = kotlin.native.internal.ref.dereferenceExternalRCRef(`receiver`) as ExperimentalLibClass
-    val _result = run { __self.run { __receiver.bazProp } }
-    return _result
-}
-
-@ExportedBridge("MyInterface_bazProp_set__TypesOfArgumentsE__lib_ExperimentalLibClass_Swift_Bool__")
-@OptIn(ExperimentalLibApi::class)
-public fun MyInterface_bazProp_set__TypesOfArgumentsE__lib_ExperimentalLibClass_Swift_Bool__(self: kotlin.native.internal.NativePtr, `receiver`: kotlin.native.internal.NativePtr, value: Boolean): Boolean {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as MyInterface
-    val __receiver = kotlin.native.internal.ref.dereferenceExternalRCRef(`receiver`) as ExperimentalLibClass
-    val __value = value
-    val _result = run { __self.run { __receiver.bazProp = __value } }
-    return run { _result; true }
-}
-
 @ExportedBridge("MyInterface_foo_get")
 public fun MyInterface_foo_get(self: kotlin.native.internal.NativePtr): kotlin.native.internal.NativePtr {
     val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as MyInterface
@@ -233,22 +176,6 @@ public fun MyInterface_foo_set__TypesOfArguments__Swift_String__(self: kotlin.na
 public fun MyInterface_optInFun(self: kotlin.native.internal.NativePtr): Boolean {
     val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as MyInterface
     val _result = run { __self.optInFun() }
-    return run { _result; true }
-}
-
-@ExportedBridge("MyInterface_optInFunWithDefault")
-@OptIn(MyOptInApi::class)
-public fun MyInterface_optInFunWithDefault(self: kotlin.native.internal.NativePtr): Boolean {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as MyInterface
-    val _result = run { __self.optInFunWithDefault() }
-    return run { _result; true }
-}
-
-@ExportedBridge("MyInterface_optInFunWithDefault_direct", nonVirtualTargetMethod = "optInFunWithDefault")
-@OptIn(MyOptInApi::class)
-public fun MyInterface_optInFunWithDefault_direct(self: kotlin.native.internal.NativePtr): Boolean {
-    val __self = kotlin.native.internal.ref.dereferenceExternalRCRef(self) as MyInterface
-    val _result = run { __self.optInFunWithDefault() }
     return run { _result; true }
 }
 
@@ -333,10 +260,9 @@ public fun __root___MySubInterface_init_initialize__TypesOfArguments__Swift_Unsa
 @OptIn(MyOptInApi::class)
 public fun __root___callbackFunction__TypesOfArguments__U2829202D_U20main_MyOptInClass__(action: kotlin.native.internal.NativePtr): Boolean {
     val __action = run {
-        val closurePtr = action;
-        val closureBox = interpretObjCPointer<kotlin.Any>(closurePtr).also { objc_release(closurePtr) };
+        val kotlinFun = convertBlockPtrToKotlinFunction<()->kotlin.native.internal.NativePtr>(action);
         {
-            val _result = main_internal_functional_type_callee_mainU2EMyOptInClass__TypesOfArguments__Swift_UnsafeMutableRawPointer__(closureBox.objcPtr())
+            val _result = kotlinFun()
             kotlin.native.internal.ref.dereferenceExternalRCRef(_result) as MyOptInClass
         }
     }
@@ -355,11 +281,10 @@ public fun __root___functionalTypePropertyA_get(): kotlin.native.internal.Native
 @OptIn(MyOptInApi::class)
 public fun __root___functionalTypePropertyA_set__TypesOfArguments__U28main_MyOptInClassU29202D_U20Swift_Void__(newValue: kotlin.native.internal.NativePtr): Boolean {
     val __newValue = run {
-        val closurePtr = newValue;
-        val closureBox = interpretObjCPointer<kotlin.Any>(closurePtr).also { objc_release(closurePtr) };
+        val kotlinFun = convertBlockPtrToKotlinFunction<(kotlin.native.internal.NativePtr)->Boolean>(newValue);
         { arg0: MyOptInClass ->
             val _arg0 = kotlin.native.internal.ref.createRetainedExternalRCRef(arg0)
-            val _result = main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer_main_MyOptInClass__(closureBox.objcPtr(), _arg0)
+            val _result = kotlinFun(_arg0)
             run<Unit> { _result }
         }
     }
@@ -378,11 +303,10 @@ public fun __root___functionalTypePropertyB_get(): kotlin.native.internal.Native
 @OptIn(InternalLibApi::class)
 public fun __root___functionalTypePropertyB_set__TypesOfArguments__U28anyU20lib_InternalLibInterfaceU29202D_U20Swift_Void__(newValue: kotlin.native.internal.NativePtr): Boolean {
     val __newValue = run {
-        val closurePtr = newValue;
-        val closureBox = interpretObjCPointer<kotlin.Any>(closurePtr).also { objc_release(closurePtr) };
+        val kotlinFun = convertBlockPtrToKotlinFunction<(kotlin.native.internal.NativePtr)->Boolean>(newValue);
         { arg0: InternalLibInterface ->
             val _arg0 = kotlin.native.internal.ref.createRetainedExternalRCRef(arg0)
-            val _result = main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer_anyU20lib_InternalLibInterface__(closureBox.objcPtr(), _arg0)
+            val _result = kotlinFun(_arg0)
             run<Unit> { _result }
         }
     }

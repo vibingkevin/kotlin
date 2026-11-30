@@ -47,7 +47,7 @@ val ObjCExportStub.psiOrNull
 abstract class ObjCTopLevel : ObjCExportStub
 
 
-class ObjCNSClosedEnum(
+class ObjCNSEnum(
     override val name: String,
     val swiftName: String,
     override val origin: ObjCExportStubOrigin?,

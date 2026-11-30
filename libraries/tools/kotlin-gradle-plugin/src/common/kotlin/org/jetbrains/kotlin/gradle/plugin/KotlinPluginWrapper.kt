@@ -111,9 +111,10 @@ abstract class DefaultKotlinBasePlugin : KotlinBasePlugin {
             addGradlePluginMetadataAttributes(project)
         }
 
-        KotlinGradleBuildServices.registerIfAbsentAndStart(project)
-
-        KotlinPluginLoadedInMultipleProjectsDetectorService.detect(project)
+        val kotlinGradleBuildServices = KotlinGradleBuildServices.registerIfAbsent(project).get()
+        if (!project.isProjectIsolationEnabled) {
+            kotlinGradleBuildServices.detectKotlinPluginLoadedInMultipleProjects(project, pluginVersion)
+        }
 
         KotlinNativeBundleBuildService.registerIfAbsent(project)
 

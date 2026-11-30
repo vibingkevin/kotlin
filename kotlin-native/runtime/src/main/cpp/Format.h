@@ -60,6 +60,10 @@ std_support::span<char> FormatToSpan(std_support::span<char> buffer, const char*
 // Format vsnprintf-style message into a `buffer` and return the unused portion of a buffer.
 std_support::span<char> VFormatToSpan(std_support::span<char> buffer, const char* format, std::va_list args) noexcept;
 
+// Also reports whether successful formatting required more space than the buffer can hold.
+std_support::span<char> VFormatToSpan(
+    std_support::span<char> buffer, const char* format, std::va_list args, bool& truncated) noexcept;
+
 } // namespace kotlin
 
 #endif // RUNTIME_FORMAT_H

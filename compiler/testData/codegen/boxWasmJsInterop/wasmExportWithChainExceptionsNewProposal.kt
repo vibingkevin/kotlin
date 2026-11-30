@@ -26,7 +26,7 @@ try {
         throw Error("Expected Error");
     }
 
-    if (e.name !== "kotlin.RuntimeException") {
+    if (e.name !== "RuntimeException") {
         throw Error("Wrong e.name");
     }
     if (e.message !== "Outer wrapper") {
@@ -43,7 +43,7 @@ try {
             "Expected cause to be Error"
         );
     }
-    if (c.name !== "kotlin.IllegalStateException") {
+    if (c.name !== "IllegalStateException") {
         throw Error("Wrong cause.name");
     }
     if (c.message !== "Inner cause") {

@@ -52,6 +52,13 @@ internal class AbiAnnotationListImpl(private val annotations: List<AbiAnnotation
 @ExperimentalLibraryAbiReader
 internal data class AbiAnnotationImpl(override val qualifiedName: AbiQualifiedName) : AbiAnnotation
 
+/** C interop annotations whose arguments encode native binary layout. */
+@ExperimentalLibraryAbiReader
+internal data class AbiNativeLayoutAnnotationImpl(
+    override val qualifiedName: AbiQualifiedName,
+    val arguments: Map<String, Long>,
+) : AbiAnnotation
+
 @ExperimentalLibraryAbiReader
 internal class AbiTopLevelDeclarationsImpl(
     override val declarations: List<AbiDeclaration>
@@ -105,17 +112,14 @@ internal class AbiConstructorImpl(
     override val signatures: AbiSignatures,
     annotations: AbiAnnotationListImpl,
     isInline: Boolean,
-    override val valueParameters: List<AbiValueParameter>,
-    declarationOrigin: AbiDeclarationOrigin,
+    override val valueParameters: List<AbiValueParameter>
 ) : AbiFunction, AbiAnnotatedEntity by annotations {
-    private val flags = IS_INLINE.toFlags(isInline) or
-            DECLARATION_ORIGIN.toFlags(declarationOrigin)
+    private val flags = IS_INLINE.toFlags(isInline)
 
     override val modality get() = AbiModality.FINAL // No need to render modality for constructors.
     override val isConstructor get() = true
     override val isInline get() = IS_INLINE.get(flags)
     override val isSuspend get() = false
-    override val declarationOrigin get() = DECLARATION_ORIGIN.get(flags)
 
     @Suppress("OVERRIDE_DEPRECATION")
     override val hasExtensionReceiverParameter get() = false
@@ -128,7 +132,6 @@ internal class AbiConstructorImpl(
 
     companion object {
         private val IS_INLINE = FlagField.booleanFirst()
-        private val DECLARATION_ORIGIN = FlagFieldEx.after<AbiDeclarationOrigin>(IS_INLINE)
     }
 }
 
@@ -143,19 +146,16 @@ internal class AbiFunctionImpl(
     override val companionExtensionsClass: AbiClassifierReference.ClassReference?,
     override val typeParameters: List<AbiTypeParameter>,
     override val valueParameters: List<AbiValueParameter>,
-    override val returnType: AbiType?,
-    declarationOrigin: AbiDeclarationOrigin,
+    override val returnType: AbiType?
 ) : AbiFunction, AbiAnnotatedEntity by annotations {
     private val flags = IS_INLINE.toFlags(isInline) or
             IS_SUSPEND.toFlags(isSuspend) or
-            MODALITY.toFlags(modality) or
-            DECLARATION_ORIGIN.toFlags(declarationOrigin)
+            MODALITY.toFlags(modality)
 
     override val modality get() = MODALITY.get(flags)
     override val isConstructor get() = false
     override val isInline get() = IS_INLINE.get(flags)
     override val isSuspend get() = IS_SUSPEND.get(flags)
-    override val declarationOrigin get() = DECLARATION_ORIGIN.get(flags)
 
     @Deprecated("Use annotatedWith instead.", replaceWith = ReplaceWith("annotatedWith"), level = DeprecationLevel.WARNING)
 
@@ -172,7 +172,6 @@ internal class AbiFunctionImpl(
         private val IS_INLINE = FlagField.booleanFirst()
         private val IS_SUSPEND = FlagField.booleanAfter(IS_INLINE)
         private val MODALITY = FlagFieldEx.after<AbiModality>(IS_SUSPEND)
-        private val DECLARATION_ORIGIN = FlagFieldEx.after<AbiDeclarationOrigin>(MODALITY)
     }
 }
 

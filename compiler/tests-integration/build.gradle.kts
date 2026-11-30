@@ -4,15 +4,17 @@ import org.jetbrains.kotlin.testFederation.smokeTestConfig
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-coverage-convention")
+    id("project-tests-convention")
+    //id("test-inputs-check")
 }
 
 val otherCompilerModules = CompilerModules.compilerModules.filter { it != path }
 
-val antLauncherJar = configurations.create("antLauncherJar")
+val antLauncherJar by configurations.creating
 
 dependencies {
 
@@ -21,13 +23,15 @@ dependencies {
     testFixturesApi(kotlinStdlib())
 
     testFixturesApi(kotlinTest())
-    testCompileOnly(kotlinTest("junit5"))
+    testCompileOnly(kotlinTest("junit"))
 
+    testFixturesApi(libs.junit4)
     testFixturesApi(platform(libs.junit.bom))
     testFixturesApi(libs.junit.jupiter.api)
     testFixturesApi(libs.junit.platform.launcher)
 
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.vintage.engine)
 
     testFixturesApi(testFixtures(project(":compiler:tests-common")))
     testFixturesApi(testFixtures(project(":compiler:tests-common-new")))
@@ -37,6 +41,8 @@ dependencies {
     testFixturesApi(testFixtures(project(":generators:test-generator")))
     testFixturesApi(project(":compiler:ir.tree")) // used for deepCopyWithSymbols call that is removed by proguard from the compiler TODO: make it more straightforward
     testFixturesApi(project(":kotlin-scripting-compiler"))
+    testFixturesImplementation(project(":compiler:cli-jvm:javac-integration"))
+    testImplementation(project(":compiler:cli-jvm:javac-integration"))
 
     otherCompilerModules.forEach {
         testCompileOnly(project(it))
@@ -46,8 +52,6 @@ dependencies {
     testImplementation(project(":kotlinx-metadata-klib"))
     testFixturesCompileOnly(toolsJarApi())
     testRuntimeOnly(toolsJar())
-
-    testImplementation(commonDependency("com.google.code.gson:gson"))
 
     antLauncherJar(commonDependency("org.apache.ant", "ant"))
     antLauncherJar(toolsJar())
@@ -87,10 +91,8 @@ projectTests {
             JdkMajorVersion.JDK_17_0,
             JdkMajorVersion.JDK_21_0
         ),
-        javaLauncher = JdkMajorVersion.JDK_1_8,
-        maxHeapSize = testMaxHeapSizeLarge,
-        // Use Parallel GC because this test runs on JDK 8.
-        garbageCollector = GarbageCollector.Parallel,
+        jUnitMode = JUnitMode.JUnit5,
+        javaLauncher = JdkMajorVersion.JDK_1_8
     ) {
         dependsOn(":dist")
         dependsOn(":kotlin-stdlib:compileKotlinWasmJs")
@@ -105,6 +107,17 @@ projectTests {
                 classpath.from(testSourceSet.output.classesDirs)
             }
         )
+        /*testInputsCheck {
+            extraPermissions.addAll(
+                "permission java.io.FilePermission \"\$JDK_1_8, \$JDK_1_8\", \"read\";",
+                "permission java.io.FilePermission \"abacaba\", \"read\";",
+                "permission java.io.FilePermission \"/non-existing-path\", \"read\";",
+                "permission java.io.FilePermission \"not/existing/path\", \"read\";",
+                "permission java.io.FilePermission \"non-existing-path.jar\", \"read\";",
+                "permission java.io.FilePermission \"path/to/nonexistent.kts\", \"read\";",
+                "permission java.util.PropertyPermission \"kotlin.language.settings\", \"write\";",
+            )
+        }*/
         addClasspathProperty(antLauncherJar, "kotlin.ant.classpath")
         systemProperty("kotlin.ant.launcher.class", "org.apache.tools.ant.Main")
 

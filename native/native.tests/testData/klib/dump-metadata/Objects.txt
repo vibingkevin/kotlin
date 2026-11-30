@@ -1,5 +1,5 @@
 library {
-  // module name: <main>
+  // module name: <Objects.kt>
 
   library fragment {
     // package name: <root>

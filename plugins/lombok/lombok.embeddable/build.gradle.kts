@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("org.jetbrains.kotlin.jvm")
 }
@@ -11,13 +12,7 @@ dependencies {
 publish {
     artifactId = artifactId.replace(".", "-")
 }
-runtimeJar(
-    rewriteDefaultJarDepsToShadedCompiler(
-        /* Referencing classifiers by FQN which shall not be relocated (KT-88353) */
-        skipRelocatingStringConstants = true
-    )
-)
-
+runtimeJar(rewriteDefaultJarDepsToShadedCompiler())
 sourcesJarWithSourcesFromEmbedded(
     project(":kotlin-lombok-compiler-plugin").tasks.named<Jar>("sourcesJar")
 )

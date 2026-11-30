@@ -5,17 +5,15 @@
 
 package org.jetbrains.kotlin.backend.common.actualizer
 
-import org.jetbrains.kotlin.analyzer.ModuleInfo
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.ir.IrDiagnosticReporter
 import org.jetbrains.kotlin.ir.IrElement
-import org.jetbrains.kotlin.ir.atPotentiallyNonSource
+import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.expressions.IrAnnotation
+import org.jetbrains.kotlin.ir.expressions.IrConstructorCall
 import org.jetbrains.kotlin.ir.symbols.IrSymbol
-import org.jetbrains.kotlin.ir.util.hasAnnotation
-import org.jetbrains.kotlin.ir.util.moduleFragment
-import org.jetbrains.kotlin.ir.util.render
+import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.name.StandardClassIds
 import org.jetbrains.kotlin.resolve.multiplatform.ExpectActualAnnotationsIncompatibilityType
 import org.jetbrains.kotlin.resolve.multiplatform.ExpectActualIncompatibility
@@ -84,26 +82,21 @@ internal fun IrDiagnosticReporter.reportMissingActual(expectSymbol: IrSymbol) {
     reportMissingActual(expectSymbol.owner as IrDeclaration)
 }
 
+@OptIn(ObsoleteDescriptorBasedAPI::class)
 internal fun IrDiagnosticReporter.reportMissingActual(irDeclaration: IrDeclaration) {
-    atPotentiallyNonSource(irDeclaration).report(
+    at(irDeclaration).report(
         IrActualizationErrors.NO_ACTUAL_FOR_EXPECT,
-        irDeclaration.symbol,
-        irDeclaration.moduleFragment.toModuleInfoForDiagnostic()
+        (irDeclaration as? IrDeclarationWithName)?.name?.asString().orEmpty(),
+        irDeclaration.module
     )
 }
 
+@OptIn(ObsoleteDescriptorBasedAPI::class)
 internal fun IrDiagnosticReporter.reportAmbiguousActuals(expectSymbol: IrDeclaration) {
-    atPotentiallyNonSource(expectSymbol).report(
+    at(expectSymbol).report(
         IrActualizationErrors.AMBIGUOUS_ACTUALS,
-        expectSymbol.symbol,
-        expectSymbol.moduleFragment.toModuleInfoForDiagnostic()
-    )
-}
-
-private fun IrModuleFragment.toModuleInfoForDiagnostic(): ModuleInfoForDiagnostic {
-    return ModuleInfoForDiagnostic(
-        name = descriptor.getCapability(ModuleInfo.Capability)?.displayedName ?: name.asString(),
-        platform = descriptor.platform,
+        (expectSymbol as? IrDeclarationWithName)?.name?.asString().orEmpty(),
+        expectSymbol.module
     )
 }
 
@@ -113,10 +106,11 @@ internal fun IrDiagnosticReporter.reportExpectActualIrIncompatibility(
     incompatibility: ExpectActualIncompatibility<*>,
 ) {
     val expectDeclaration = expectSymbol.owner as IrDeclaration
-    atPotentiallyNonSource(expectDeclaration).report(
+    val actualDeclaration = actualSymbol.owner as IrDeclaration
+    at(expectDeclaration).report(
         IrActualizationErrors.EXPECT_ACTUAL_IR_INCOMPATIBILITY,
-        expectSymbol,
-        actualSymbol,
+        expectDeclaration.getNameWithAssert().asString(),
+        actualDeclaration.getNameWithAssert().asString(),
         incompatibility
     )
 }
@@ -127,10 +121,11 @@ internal fun IrDiagnosticReporter.reportExpectActualIrMismatch(
     incompatibility: ExpectActualMatchingCompatibility.Mismatch,
 ) {
     val expectDeclaration = expectSymbol.owner as IrDeclaration
-    atPotentiallyNonSource(expectDeclaration).report(
+    val actualDeclaration = actualSymbol.owner as IrDeclaration
+    at(expectDeclaration).report(
         IrActualizationErrors.EXPECT_ACTUAL_IR_MISMATCH,
-        expectSymbol,
-        actualSymbol,
+        expectDeclaration.getNameWithAssert().asString(),
+        actualDeclaration.getNameWithAssert().asString(),
         incompatibility
     )
 }
@@ -141,7 +136,7 @@ internal fun IrDiagnosticReporter.reportActualAnnotationsNotMatchExpect(
     incompatibilityType: ExpectActualAnnotationsIncompatibilityType<IrAnnotation>,
     reportOn: IrSymbol,
 ) {
-    atPotentiallyNonSource(reportOn.owner as IrDeclaration).report(
+    at(reportOn.owner as IrDeclaration).report(
         IrActualizationErrors.ACTUAL_ANNOTATIONS_NOT_MATCH_EXPECT,
         expectSymbol,
         actualSymbol,
@@ -150,14 +145,14 @@ internal fun IrDiagnosticReporter.reportActualAnnotationsNotMatchExpect(
 }
 
 internal fun IrDiagnosticReporter.reportJavaDirectActualWithoutExpect(actual: IrDeclaration, reportOn: IrSymbol) {
-    atPotentiallyNonSource(reportOn.owner as IrDeclaration).report(
+    at(reportOn.owner as IrDeclaration).report(
         IrActualizationErrors.JAVA_DIRECT_ACTUAL_WITHOUT_EXPECT,
         actual.symbol
     )
 }
 
 internal fun IrDiagnosticReporter.reportKotlinActualAnnotationMissing(actual: IrDeclaration, reportOn: IrSymbol) {
-    atPotentiallyNonSource(reportOn.owner as IrDeclaration).report(
+    at(reportOn.owner as IrDeclaration).report(
         IrActualizationErrors.KOTLIN_ACTUAL_ANNOTATION_MISSING,
         actual.symbol
     )
@@ -167,7 +162,7 @@ internal fun IrDiagnosticReporter.reportJavaDirectActualizationDefaultParameters
     actualFunction: IrFunction,
     reportOn: IrSymbol,
 ) {
-    atPotentiallyNonSource(reportOn.owner as IrDeclaration).report(
+    at(reportOn.owner as IrDeclaration).report(
         IrActualizationErrors.JAVA_DIRECT_ACTUALIZATION_DEFAULT_PARAMETERS_IN_ACTUAL_FUNCTION,
         actualFunction.symbol
     )
@@ -177,7 +172,7 @@ internal fun IrDiagnosticReporter.reportJavaDirectActualizationDefaultParameters
     expectFunction: IrFunction,
     reportOn: IrSymbol,
 ) {
-    atPotentiallyNonSource(reportOn.owner as IrDeclaration).report(
+    at(reportOn.owner as IrDeclaration).report(
         IrActualizationErrors.JAVA_DIRECT_ACTUALIZATION_DEFAULT_PARAMETERS_IN_EXPECT_FUNCTION,
         expectFunction.symbol
     )
@@ -188,7 +183,7 @@ internal fun IrDiagnosticReporter.reportActualAnnotationConflictingDefaultArgume
     file: IrFile,
     actualParam: IrValueParameter,
 ) {
-    atPotentiallyNonSource(reportOn, file).report(
+    at(reportOn, file).report(
         IrActualizationErrors.ACTUAL_ANNOTATION_CONFLICTING_DEFAULT_ARGUMENT_VALUE,
         actualParam,
     )

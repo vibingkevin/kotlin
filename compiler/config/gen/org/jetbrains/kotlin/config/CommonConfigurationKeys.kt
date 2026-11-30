@@ -13,7 +13,6 @@ package org.jetbrains.kotlin.config
  */
 
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
-import org.jetbrains.kotlin.components.ClassLoadersCache
 import org.jetbrains.kotlin.config.phaser.PhaseConfig
 import org.jetbrains.kotlin.incremental.components.EnumWhenTracker
 import org.jetbrains.kotlin.incremental.components.ExpectActualTracker
@@ -95,6 +94,9 @@ object CommonConfigurationKeys {
     val ALLOW_ANY_SCRIPTS_IN_SOURCE_ROOTS = CompilerConfigurationKey.create<Boolean>("ALLOW_ANY_SCRIPTS_IN_SOURCE_ROOTS")
 
     @JvmField
+    val IGNORE_CONST_OPTIMIZATION_ERRORS = CompilerConfigurationKey.create<Boolean>("IGNORE_CONST_OPTIMIZATION_ERRORS")
+
+    @JvmField
     @MessageCollectorAccess
     val MESSAGE_COLLECTOR_KEY = CompilerConfigurationKey.create<MessageCollector>("MESSAGE_COLLECTOR_KEY")
 
@@ -133,10 +135,6 @@ object CommonConfigurationKeys {
 
     @JvmField
     val TARGET_PLATFORM = CompilerConfigurationKey.create<TargetPlatform>("TARGET_PLATFORM")
-
-    // Cache for classloaders to be used by compiler plugins (e.g. Kapt)
-    @JvmField
-    val CLASSLOADERS_CACHE = CompilerConfigurationKey.create<ClassLoadersCache>("CLASSLOADERS_CACHE")
 
 }
 
@@ -228,6 +226,10 @@ var CompilerConfiguration.allowAnyScriptsInSourceRoots: Boolean
     get() = getBoolean(CommonConfigurationKeys.ALLOW_ANY_SCRIPTS_IN_SOURCE_ROOTS)
     set(value) { put(CommonConfigurationKeys.ALLOW_ANY_SCRIPTS_IN_SOURCE_ROOTS, value) }
 
+var CompilerConfiguration.ignoreConstOptimizationErrors: Boolean
+    get() = getBoolean(CommonConfigurationKeys.IGNORE_CONST_OPTIMIZATION_ERRORS)
+    set(value) { put(CommonConfigurationKeys.IGNORE_CONST_OPTIMIZATION_ERRORS, value) }
+
 @MessageCollectorAccess
 var CompilerConfiguration.messageCollector: MessageCollector
     get() = get(CommonConfigurationKeys.MESSAGE_COLLECTOR_KEY, MessageCollector.NONE)
@@ -272,8 +274,4 @@ var CompilerConfiguration.detailedPerf: Boolean
 var CompilerConfiguration.targetPlatform: TargetPlatform?
     get() = get(CommonConfigurationKeys.TARGET_PLATFORM)
     set(value) { put(CommonConfigurationKeys.TARGET_PLATFORM, requireNotNull(value) { "nullable values are not allowed" }) }
-
-var CompilerConfiguration.classloadersCache: ClassLoadersCache?
-    get() = get(CommonConfigurationKeys.CLASSLOADERS_CACHE)
-    set(value) { putIfNotNull(CommonConfigurationKeys.CLASSLOADERS_CACHE, value) }
 

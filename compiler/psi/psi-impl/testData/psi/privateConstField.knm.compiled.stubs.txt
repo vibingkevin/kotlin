@@ -4,7 +4,7 @@ FILE[kind=File[packageFqName=test]]
   IMPORT_LIST
   CLASS[classId=test/A, fqName=test.A, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=A, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
-      ANNOTATION_ENTRY[hasValueArguments=true, shortName=Retention]
+      ANNOTATION_ENTRY[hasValueArguments=false, shortName=Retention]
         valueArguments: [ value -> AnnotationRetention.RUNTIME ]
         CONSTRUCTOR_CALLEE
           TYPE_REFERENCE
@@ -14,18 +14,6 @@ FILE[kind=File[packageFqName=test]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=annotation]
               REFERENCE_EXPRESSION[referencedName=Retention]
-                isClassRef: true
-        VALUE_ARGUMENT_LIST
-          VALUE_ARGUMENT[isSpread=false]
-            VALUE_ARGUMENT_NAME
-              REFERENCE_EXPRESSION[referencedName=value]
-            DOT_QUALIFIED_EXPRESSION
-              DOT_QUALIFIED_EXPRESSION
-                DOT_QUALIFIED_EXPRESSION
-                  REFERENCE_EXPRESSION[referencedName=kotlin]
-                  REFERENCE_EXPRESSION[referencedName=annotation]
-                REFERENCE_EXPRESSION[referencedName=AnnotationRetention]
-              REFERENCE_EXPRESSION[referencedName=RUNTIME]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=A]
       MODIFIER_LIST[public]
       VALUE_PARAMETER_LIST
@@ -36,7 +24,6 @@ FILE[kind=File[packageFqName=test]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
   CLASS[classId=test/PrivateConstField, fqName=test.PrivateConstField, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=PrivateConstField, superNames=[]]
     MODIFIER_LIST[public final]
@@ -55,8 +42,7 @@ FILE[kind=File[packageFqName=test]]
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=Int]
-                  isClassRef: true
-            INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=10]
+            REFERENCE_EXPRESSION[referencedName=COMPILED_CODE]
           PROPERTY[fqName=test.PrivateConstField.Companion.CONST_WITH_ANNOTATION, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=CONST_WITH_ANNOTATION]
             constantInitializer: 10
             MODIFIER_LIST[public const]
@@ -68,14 +54,12 @@ FILE[kind=File[packageFqName=test]]
                       USER_TYPE
                         REFERENCE_EXPRESSION[referencedName=test]
                       REFERENCE_EXPRESSION[referencedName=A]
-                        isClassRef: true
             TYPE_REFERENCE
               USER_TYPE
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=Int]
-                  isClassRef: true
-            INTEGER_CONSTANT[kind=INTEGER_CONSTANT, value=10]
+            REFERENCE_EXPRESSION[referencedName=COMPILED_CODE]
           PROPERTY[fqName=test.PrivateConstField.Companion.field, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=field]
             MODIFIER_LIST[public final]
             TYPE_REFERENCE
@@ -83,7 +67,6 @@ FILE[kind=File[packageFqName=test]]
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=Int]
-                  isClassRef: true
           PROPERTY[fqName=test.PrivateConstField.Companion.fieldWithAnnotation, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=fieldWithAnnotation]
             MODIFIER_LIST[public final]
               ANNOTATION_ENTRY[hasValueArguments=false, shortName=A]
@@ -94,10 +77,8 @@ FILE[kind=File[packageFqName=test]]
                       USER_TYPE
                         REFERENCE_EXPRESSION[referencedName=test]
                       REFERENCE_EXPRESSION[referencedName=A]
-                        isClassRef: true
             TYPE_REFERENCE
               USER_TYPE
                 USER_TYPE
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=Int]
-                  isClassRef: true

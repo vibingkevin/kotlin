@@ -56,20 +56,18 @@ object FirExplicitApiDeclarationChecker : FirDeclarationSyntaxChecker<FirDeclara
         if (explicitApiState == null && explicitReturnTypesState == null) return
         // Enum entries do not have visibilities
         if (element is FirEnumEntry) return
+        if (!element.effectiveVisibility.publicApi && element.publishedApiEffectiveVisibility == null) return
+
         val containerEffectiveVisibility = when (val lastContainingDeclaration = context.containingDeclarations.lastOrNull()) {
             is FirClassSymbol<*> -> lastContainingDeclaration.effectiveVisibility
             is FirCallableSymbol<*> -> lastContainingDeclaration.effectiveVisibility
             else -> null
         }
-
-        val shouldReportExplicitApi = (element.effectiveVisibility.publicApi || element.publishedApiEffectiveVisibility != null)
-                && containerEffectiveVisibility?.publicApi != false
-        val shouldReportNonLocalFunction = explicitReturnTypesState != null && element is FirNamedFunction && !element.isLocal
-        if (!shouldReportExplicitApi && !shouldReportNonLocalFunction) {
+        if (containerEffectiveVisibility?.publicApi == false) {
             return
         }
 
-        if (explicitApiState != null && shouldReportExplicitApi) {
+        if (explicitApiState != null) {
             checkVisibilityModifier(explicitApiState, element, source)
         }
 

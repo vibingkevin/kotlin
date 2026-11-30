@@ -20,21 +20,21 @@ import org.jetbrains.kotlin.ir.IrDiagnosticReporter
 import org.jetbrains.kotlin.ir.KtDiagnosticReporterWithImplicitIrBasedContext
 import org.jetbrains.kotlin.konan.config.konanManifestAddend
 import org.jetbrains.kotlin.konan.config.konanTarget
+import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.util.PerformanceManager
 import java.util.Properties
 import kotlin.io.path.Path
-import kotlin.io.path.name
 
-class NativeFirstStageCompilationConfig private constructor(
+class NativeFirstStageCompilationConfig(
     override val configuration: CompilerConfiguration,
     override val target: KonanTarget,
-    override val loadedKlibs: LoadedNativeKlibs,
+    val loadedKlibs: LoadedNativeKlibs,
 ) : NativeCompilationConfig {
 
     override val moduleId: String
-        get() = configuration.moduleName ?: Path(outputPath).name
+        get() = configuration.moduleName ?: File(outputPath).name
 
     override val manifestProperties: Properties?
         get() = configuration.konanManifestAddend?.let {
@@ -43,24 +43,6 @@ class NativeFirstStageCompilationConfig private constructor(
 
     fun withConfiguration(newConfiguration: CompilerConfiguration): NativeFirstStageCompilationConfig {
         return NativeFirstStageCompilationConfig(newConfiguration, target, loadedKlibs)
-    }
-
-    companion object {
-        operator fun invoke(configuration: CompilerConfiguration): NativeFirstStageCompilationConfig {
-            val targetName = configuration.konanTarget
-            val target = if (targetName != null) {
-                KonanTarget.predefinedTargets[targetName]
-                    ?: error("Unknown target: $targetName")
-            } else {
-                HostManager.host
-            }
-
-            return NativeFirstStageCompilationConfig(
-                configuration = configuration,
-                target = target,
-                loadedKlibs = loadNativeKlibs(configuration, target),
-            )
-        }
     }
 }
 
@@ -86,4 +68,20 @@ class NativeFirstStagePhaseContext(
     fun withConfiguration(newConfiguration: CompilerConfiguration): NativeFirstStagePhaseContext {
         return NativeFirstStagePhaseContext(config.withConfiguration(newConfiguration))
     }
+}
+
+internal fun createFirstStageCompilationConfig(configuration: CompilerConfiguration): NativeFirstStageCompilationConfig {
+    val targetName = configuration.konanTarget
+    val target = if (targetName != null) {
+        KonanTarget.predefinedTargets[targetName]
+            ?: error("Unknown target: $targetName")
+    } else {
+        HostManager.host
+    }
+
+    return NativeFirstStageCompilationConfig(
+        configuration = configuration,
+        target = target,
+        loadedKlibs = loadNativeKlibs(configuration, target),
+    )
 }

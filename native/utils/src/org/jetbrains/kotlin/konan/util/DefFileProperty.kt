@@ -49,8 +49,8 @@ sealed interface DefFileProperty<T> {
         ExcludeDependentModules("excludeDependentModules"),
         DisableDesignatedInitializerChecks("disableDesignatedInitializerChecks"),
         AllowIncludingObjCCategoriesFromDefFile("allowIncludingObjCCategoriesFromDefFile"),
-        SkipNonImportableModules("skipNonImportableModules"),
-        ApiNotesSwiftName("apiNotesSwiftName");
+        EnableUndefinedApiProtection("enableUndefinedApiProtection"),
+        SkipNonImportableModules("skipNonImportableModules");
 
         override fun parse(rawValue: String?): Boolean = rawValue.toBoolean()
     }
@@ -61,4 +61,3 @@ sealed interface DefFileProperty<T> {
         }
     }
 }
-

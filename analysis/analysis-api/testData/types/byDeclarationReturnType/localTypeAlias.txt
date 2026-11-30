@@ -13,7 +13,6 @@ KaUsualClassType:
             annotations: []
             name: T
             symbol: KaTypeParameterSymbol:
-              anchorPsi: KtTypeParameter
               annotations: []
               isActual: false
               isExpect: false
@@ -23,8 +22,6 @@ KaUsualClassType:
               modality: FINAL
               name: T
               origin: SOURCE
-              psi: KtTypeParameter
-              realPsi: KtTypeParameter
               upperBounds: []
               variance: INVARIANT
               visibility: LOCAL
@@ -54,7 +51,6 @@ KaUsualClassType:
           annotations: []
           name: T
           symbol: KaTypeParameterSymbol:
-            anchorPsi: KtTypeParameter
             annotations: []
             isActual: false
             isExpect: false
@@ -64,8 +60,6 @@ KaUsualClassType:
             modality: FINAL
             name: T
             origin: SOURCE
-            psi: KtTypeParameter
-            realPsi: KtTypeParameter
             upperBounds: []
             variance: INVARIANT
             visibility: LOCAL
@@ -81,7 +75,6 @@ KaUsualClassType:
       annotations: []
       name: T
       symbol: KaTypeParameterSymbol:
-        anchorPsi: KtTypeParameter
         annotations: []
         isActual: false
         isExpect: false
@@ -91,8 +84,6 @@ KaUsualClassType:
         modality: FINAL
         name: T
         origin: SOURCE
-        psi: KtTypeParameter
-        realPsi: KtTypeParameter
         upperBounds: []
         variance: INVARIANT
         visibility: LOCAL

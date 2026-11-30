@@ -83,10 +83,10 @@ inline fun callsInPlaceUnknownContract(block: () -> Unit) {
     block()
 }
 
+@RunWith(Enclosed::class)
 class Contracts {
 
-    @Nested
-    inner class Initialization {
+    class Initialization {
 
         @Sample
         @kotlin.contracts.ExperimentalContracts
@@ -135,8 +135,7 @@ class Contracts {
         }
     }
 
-    @Nested
-    inner class Smartcasts {
+    class Smartcasts {
         @Sample
         @kotlin.contracts.ExperimentalContracts
         fun continueWithNotNull() {

@@ -44,13 +44,13 @@ KtParameter(159,163): 't: T'
   null
 
 KtTypeReference(162,163): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(162,163): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -58,20 +58,19 @@ KtUserType(162,163): 'T'
 KtNameReferenceExpression(162,163): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtTypeReference(166,173): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
 
 KtUserType(166,173): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -79,8 +78,7 @@ KtUserType(166,173): 'Boolean'
 KtNameReferenceExpression(166,173): 'Boolean'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -104,7 +102,7 @@ KtParameter(201,236): 'g: suspend Controller<S>.() -> Unit'
   null
 
 KtTypeReference(204,236): 'suspend Controller<S>.() -> Unit'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/coroutines/SuspendFunction1
     ]
@@ -113,7 +111,7 @@ KtDeclarationModifierList(204,211): 'suspend'
   null
 
 KtFunctionType(212,236): 'Controller<S>.() -> Unit'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/coroutines/SuspendFunction1
     ]
@@ -122,13 +120,13 @@ KtFunctionTypeReceiver(212,225): 'Controller<S>'
   null
 
 KtTypeReference(212,225): 'Controller<S>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller
     ]
 
 KtUserType(212,225): 'Controller<S>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller
     ]
@@ -136,8 +134,7 @@ KtUserType(212,225): 'Controller<S>'
 KtNameReferenceExpression(212,222): 'Controller'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller
     ]
@@ -149,13 +146,13 @@ KtTypeProjection(223,224): 'S'
   null
 
 KtTypeReference(223,224): 'S'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       S
     ]
 
 KtUserType(223,224): 'S'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       S
     ]
@@ -163,8 +160,7 @@ KtUserType(223,224): 'S'
 KtNameReferenceExpression(223,224): 'S'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       S
     ]
@@ -173,13 +169,13 @@ KtParameterList(226,228): '()'
   null
 
 KtTypeReference(232,236): 'Unit'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Unit
     ]
 
 KtUserType(232,236): 'Unit'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Unit
     ]
@@ -187,20 +183,19 @@ KtUserType(232,236): 'Unit'
 KtNameReferenceExpression(232,236): 'Unit'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Unit
     ]
 
 KtTypeReference(239,240): 'S'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       S
     ]
 
 KtUserType(239,240): 'S'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       S
     ]
@@ -208,14 +203,13 @@ KtUserType(239,240): 'S'
 KtNameReferenceExpression(239,240): 'S'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       S
     ]
 
 KtCallExpression(243,249): 'TODO()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -223,8 +217,7 @@ KtCallExpression(243,249): 'TODO()'
 KtNameReferenceExpression(243,247): 'TODO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -242,13 +235,13 @@ KtParameter(259,268): 'm: MyEnum'
   null
 
 KtTypeReference(262,268): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(262,268): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -256,8 +249,7 @@ KtUserType(262,268): 'MyEnum'
 KtNameReferenceExpression(262,268): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -266,7 +258,7 @@ KtBlockExpression(270,478): '{'
   null
 
 KtCallExpression(276,326): 'generate {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /generate(g: suspend Controller<S>.() -> kotlin.Unit): S
     ]
@@ -274,8 +266,7 @@ KtCallExpression(276,326): 'generate {'
 KtNameReferenceExpression(276,284): 'generate'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /generate(g: suspend Controller<S>.() -> kotlin.Unit): S
     ]
@@ -293,7 +284,7 @@ KtBlockExpression(295,320): 'yield(m)'
   null
 
 KtCallExpression(295,303): 'yield(m)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -301,8 +292,7 @@ KtCallExpression(295,303): 'yield(m)'
 KtNameReferenceExpression(295,300): 'yield'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -316,14 +306,13 @@ KtValueArgument(301,302): 'm'
 KtNameReferenceExpression(301,302): 'm'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       m: MyEnum
     ]
 
 KtCallExpression(312,320): 'yield(X)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -331,8 +320,7 @@ KtCallExpression(312,320): 'yield(X)'
 KtNameReferenceExpression(312,317): 'yield'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -346,14 +334,13 @@ KtValueArgument(318,319): 'X'
 KtNameReferenceExpression(318,319): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
 
 KtCallExpression(332,382): 'generate {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /generate(g: suspend Controller<S>.() -> kotlin.Unit): S
     ]
@@ -361,8 +348,7 @@ KtCallExpression(332,382): 'generate {'
 KtNameReferenceExpression(332,340): 'generate'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /generate(g: suspend Controller<S>.() -> kotlin.Unit): S
     ]
@@ -380,7 +366,7 @@ KtBlockExpression(351,376): 'yield(X)'
   null
 
 KtCallExpression(351,359): 'yield(X)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -388,8 +374,7 @@ KtCallExpression(351,359): 'yield(X)'
 KtNameReferenceExpression(351,356): 'yield'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -403,14 +388,13 @@ KtValueArgument(357,358): 'X'
 KtNameReferenceExpression(357,358): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
 
 KtCallExpression(368,376): 'yield(m)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -418,8 +402,7 @@ KtCallExpression(368,376): 'yield(m)'
 KtNameReferenceExpression(368,373): 'yield'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -433,8 +416,7 @@ KtValueArgument(374,375): 'm'
 KtNameReferenceExpression(374,375): 'm'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       m: MyEnum
     ]
@@ -443,13 +425,13 @@ KtProperty(388,437): 'val x: MyEnum = generate {'
   null
 
 KtTypeReference(395,401): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtUserType(395,401): 'MyEnum'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
@@ -457,14 +439,13 @@ KtUserType(395,401): 'MyEnum'
 KtNameReferenceExpression(395,401): 'MyEnum'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum
     ]
 
 KtCallExpression(404,437): 'generate {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /generate(g: suspend Controller<S>.() -> kotlin.Unit): S
     ]
@@ -472,8 +453,7 @@ KtCallExpression(404,437): 'generate {'
 KtNameReferenceExpression(404,412): 'generate'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /generate(g: suspend Controller<S>.() -> kotlin.Unit): S
     ]
@@ -491,7 +471,7 @@ KtBlockExpression(423,431): 'yield(X)'
   null
 
 KtCallExpression(423,431): 'yield(X)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -499,8 +479,7 @@ KtCallExpression(423,431): 'yield(X)'
 KtNameReferenceExpression(423,428): 'yield'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -514,14 +493,13 @@ KtValueArgument(429,430): 'X'
 KtNameReferenceExpression(429,430): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyEnum.X
     ]
 
 KtCallExpression(443,476): 'generate {'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /generate(g: suspend Controller<S>.() -> kotlin.Unit): S
     ]
@@ -530,8 +508,7 @@ KtCallExpression(443,476): 'generate {'
 KtNameReferenceExpression(443,451): 'generate'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /generate(g: suspend Controller<S>.() -> kotlin.Unit): S
     ]
@@ -550,7 +527,7 @@ KtBlockExpression(462,470): 'yield(X)'
   null
 
 KtCallExpression(462,470): 'yield(X)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -558,8 +535,7 @@ KtCallExpression(462,470): 'yield(X)'
 KtNameReferenceExpression(462,467): 'yield'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Controller.yield(<dispatch receiver>: Controller<T>, t: T): kotlin.Boolean
     ]
@@ -573,7 +549,6 @@ KtValueArgument(468,469): 'X'
 KtNameReferenceExpression(468,469): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'X'.>

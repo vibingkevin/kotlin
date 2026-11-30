@@ -2,7 +2,6 @@ depends = AVFAudio AVFoundation AVRouting AudioToolbox CFCGTypes CFNetwork CoreA
 language = Objective-C
 package = platform.AVKit
 modules = AVKit
-apiNotesSwiftName = true
 
 compilerOpts = -framework AVKit
 linkerOpts = -framework AVKit

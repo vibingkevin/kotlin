@@ -1,12 +1,14 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
-val dataframeRuntimeClasspath = configurations.create("dataframeRuntimeClasspath")
+val dataframeRuntimeClasspath by configurations.creating
 
 dependencies {
     embedded(project(":kotlin-dataframe-compiler-plugin.common")) { isTransitive = false }
@@ -46,7 +48,7 @@ projectTests {
     withTestJar()
     withMockJdkAnnotationsJar()
 
-    testTask(defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_17_0, JdkMajorVersion.JDK_1_8)) {
+    testTask(jUnitMode = JUnitMode.JUnit5, defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_17_0, JdkMajorVersion.JDK_1_8)) {
         addClasspathProperty(dataframeRuntimeClasspath, "kotlin.dataframe.plugin.test.classpath")
     }
 

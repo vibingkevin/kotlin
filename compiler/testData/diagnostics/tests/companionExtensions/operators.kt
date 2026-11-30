@@ -1,6 +1,6 @@
 // LATEST_LV_DIFFERENCE
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +CompanionBlocks +CompanionExtensions +CollectionLiterals
+// LANGUAGE: +CompanionBlocksAndExtensions +CollectionLiterals
 // WITH_STDLIB
 // RENDER_DIAGNOSTIC_ARGUMENTS
 

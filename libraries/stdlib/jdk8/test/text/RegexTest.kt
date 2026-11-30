@@ -16,7 +16,7 @@
 
 package kotlin.text.test
 
-import kotlin.test.Test
+import org.junit.Test
 import kotlin.test.*
 
 class RegexTest {

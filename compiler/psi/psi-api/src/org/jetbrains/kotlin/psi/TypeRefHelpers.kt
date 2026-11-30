@@ -24,10 +24,6 @@ import org.jetbrains.kotlin.psi.*
 import org.jetbrains.kotlin.psi.psiUtil.siblings
 import org.jetbrains.kotlin.utils.addToStdlib.firstIsInstanceOrNull
 
-/**
- * Returns the type reference written after the `:` of the given callable [declaration] (its explicit return type or property type), or
- * `null` if the type is not written explicitly.
- */
 fun getTypeReference(declaration: KtCallableDeclaration): KtTypeReference? {
     return declaration.firstChild!!.siblings(forward = true)
         .dropWhile { it.node!!.elementType != KtTokens.COLON }
@@ -35,8 +31,8 @@ fun getTypeReference(declaration: KtCallableDeclaration): KtTypeReference? {
 }
 
 @Deprecated(
-    message = "Use declaration.setCallableTypeReference(addAfter, typeRef) instead",
-    replaceWith = ReplaceWith(
+    "Use declaration.setCallableTypeReference(addAfter, typeRef) instead",
+    ReplaceWith(
         "declaration.setCallableTypeReference(addAfter, typeRef)",
         "org.jetbrains.kotlin.idea.base.psi.setCallableTypeReference",
     ),
@@ -46,8 +42,8 @@ fun setTypeReference(declaration: KtCallableDeclaration, addAfter: PsiElement?, 
 }
 
 @Deprecated(
-    message = "Use setCallableReceiverTypeReference(typeRef) instead",
-    replaceWith = ReplaceWith(
+    "Use setCallableReceiverTypeReference(typeRef) instead",
+    ReplaceWith(
         "this.setCallableReceiverTypeReference(typeRef)",
         "org.jetbrains.kotlin.idea.base.psi.setCallableReceiverTypeReference",
     ),
@@ -56,8 +52,8 @@ fun KtCallableDeclaration.setReceiverTypeReference(typeRef: KtTypeReference?) =
     KtPsiMutationService.getInstance().setCallableReceiverTypeReference(this, typeRef)
 
 @Deprecated(
-    message = "Use setFunctionTypeReceiverTypeReference(typeRef) instead",
-    replaceWith = ReplaceWith(
+    "Use setFunctionTypeReceiverTypeReference(typeRef) instead",
+    ReplaceWith(
         "this.setFunctionTypeReceiverTypeReference(typeRef)",
         "org.jetbrains.kotlin.idea.base.psi.setFunctionTypeReceiverTypeReference",
     ),

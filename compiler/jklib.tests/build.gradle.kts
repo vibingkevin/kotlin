@@ -1,10 +1,10 @@
-import TestCompilePaths.KOTLIN_JKLIB_STDLIB_PATH
-
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
     id("java-test-fixtures")
 }
 
@@ -41,10 +41,11 @@ projectTests {
     withThirdPartyJsr305()
 
     testTask(
+        jUnitMode = JUnitMode.JUnit5,
         defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_1_8, JdkMajorVersion.JDK_11_0, JdkMajorVersion.JDK_17_0)
     ) {
         val klibProvider = objects.newInstance<SystemPropertyClasspathProvider>().apply {
-            property.set(KOTLIN_JKLIB_STDLIB_PATH)
+            property.set("kotlin.stdlib.jklib.for.test")
             classpath.from(stdlibJvmIr.elements.map { it.filter { it.asFile.name.endsWith(".klib") } })
         }
         jvmArgumentProviders.add(klibProvider)
@@ -53,7 +54,7 @@ projectTests {
     testGenerator("org.jetbrains.kotlin.generators.tests.GenerateJklibTestsKt", generateTestsInBuildDirectory = true)
 }
 
-val stdlibJvmIr = configurations.create("stdlibJvmIr") {
+val stdlibJvmIr by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
 }

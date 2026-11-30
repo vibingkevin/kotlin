@@ -25,13 +25,13 @@ import org.jetbrains.kotlin.name.Name
 @FirBuilderDsl
 class FirComponentCallBuilder : FirCallBuilder, FirAnnotationContainerBuilder, FirExpressionBuilder {
     override var coneTypeOrNull: ConeKotlinType? = null
-    override val annotations: MutableList<FirAnnotation> = []
-    val contextArguments: MutableList<FirExpression> = []
-    val typeArguments: MutableList<FirTypeProjection> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
+    val contextArguments: MutableList<FirExpression> = mutableListOf()
+    val typeArguments: MutableList<FirTypeProjection> = mutableListOf()
     var dispatchReceiver: FirExpression? = null
     var extensionReceiver: FirExpression? = null
     override var source: KtSourceElement? = null
-    val nonFatalDiagnostics: MutableList<ConeDiagnostic> = []
+    val nonFatalDiagnostics: MutableList<ConeDiagnostic> = mutableListOf()
     override var argumentList: FirArgumentList = FirEmptyArgumentList
     lateinit var explicitReceiver: FirExpression
     var componentIndex: Int by kotlin.properties.Delegates.notNull<Int>()

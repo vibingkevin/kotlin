@@ -6,14 +6,15 @@
 package org.jetbrains.kotlin.fir.symbols
 
 import org.jetbrains.kotlin.fir.symbols.impl.FirTypeParameterSymbol
-import org.jetbrains.kotlin.fir.types.ConeTypeParameterLookupTag
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.types.model.TypeParameterMarker
 
-data class ConeTypeParameterLookupTagImpl(
+data class ConeTypeParameterLookupTag(
     val typeParameterSymbol: FirTypeParameterSymbol
-) : ConeTypeParameterLookupTag(), TypeParameterMarker {
+) : ConeClassifierLookupTagWithFixedSymbol(), TypeParameterMarker {
     override val name: Name get() = typeParameterSymbol.name
+    override val symbol: FirTypeParameterSymbol
+        get() = typeParameterSymbol
 }
 
 /**

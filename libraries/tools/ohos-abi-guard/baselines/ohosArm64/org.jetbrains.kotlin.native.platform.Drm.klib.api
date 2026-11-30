@@ -1,0 +1,347 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Drm>
+final class platform.DRMKit.Drm/DRM_KeysInfo : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_KeysInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_KeysInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val keyId // platform.DRMKit.Drm/DRM_KeysInfo.keyId|{}keyId[100]
+        final fun <get-keyId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DRMKit.Drm/DRM_KeysInfo.keyId.<get-keyId>|<get-keyId>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+    final val statusValue // platform.DRMKit.Drm/DRM_KeysInfo.statusValue|{}statusValue[100]
+        final fun <get-statusValue>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_KeysInfo.statusValue.<get-statusValue>|<get-statusValue>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=1028) */
+
+    final var keysInfoCount // platform.DRMKit.Drm/DRM_KeysInfo.keysInfoCount|{}keysInfoCount[100]
+        final fun <get-keysInfoCount>(): kotlin/UInt // platform.DRMKit.Drm/DRM_KeysInfo.keysInfoCount.<get-keysInfoCount>|<get-keysInfoCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-keysInfoCount>(kotlin/UInt) // platform.DRMKit.Drm/DRM_KeysInfo.keysInfoCount.<set-keysInfoCount>|<set-keysInfoCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_KeysInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=9220) */
+}
+
+final class platform.DRMKit.Drm/DRM_MediaKeyRequest : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_MediaKeyRequest|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_MediaKeyRequest.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val data // platform.DRMKit.Drm/DRM_MediaKeyRequest.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DRMKit.Drm/DRM_MediaKeyRequest.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+    final val defaultUrl // platform.DRMKit.Drm/DRM_MediaKeyRequest.defaultUrl|{}defaultUrl[100]
+        final fun <get-defaultUrl>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_MediaKeyRequest.defaultUrl.<get-defaultUrl>|<get-defaultUrl>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8200) */
+
+    final var dataLen // platform.DRMKit.Drm/DRM_MediaKeyRequest.dataLen|{}dataLen[100]
+        final fun <get-dataLen>(): kotlin/Int // platform.DRMKit.Drm/DRM_MediaKeyRequest.dataLen.<get-dataLen>|<get-dataLen>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-dataLen>(kotlin/Int) // platform.DRMKit.Drm/DRM_MediaKeyRequest.dataLen.<set-dataLen>|<set-dataLen>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var type // platform.DRMKit.Drm/DRM_MediaKeyRequest.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.DRMKit.Drm/DRM_MediaKeyRequest.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UInt) // platform.DRMKit.Drm/DRM_MediaKeyRequest.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_MediaKeyRequest.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=10248) */
+}
+
+final class platform.DRMKit.Drm/DRM_MediaKeyRequestInfo : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val initData // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.initData|{}initData[100]
+        final fun <get-initData>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.initData.<get-initData>|<get-initData>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+    final val mimeType // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.mimeType|{}mimeType[100]
+        final fun <get-mimeType>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.mimeType.<get-mimeType>|<get-mimeType>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=2056) */
+    final val optionData // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.optionData|{}optionData[100]
+        final fun <get-optionData>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.optionData.<get-optionData>|<get-optionData>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=3148) */
+    final val optionName // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.optionName|{}optionName[100]
+        final fun <get-optionName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.optionName.<get-optionName>|<get-optionName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=2124) */
+
+    final var initDataLen // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.initDataLen|{}initDataLen[100]
+        final fun <get-initDataLen>(): kotlin/Int // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.initDataLen.<get-initDataLen>|<get-initDataLen>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-initDataLen>(kotlin/Int) // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.initDataLen.<set-initDataLen>|<set-initDataLen>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var optionsCount // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.optionsCount|{}optionsCount[100]
+        final fun <get-optionsCount>(): kotlin/UInt // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.optionsCount.<get-optionsCount>|<get-optionsCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=2120) */
+        final fun <set-optionsCount>(kotlin/UInt) // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.optionsCount.<set-optionsCount>|<set-optionsCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=2120) */
+    final var type // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UInt) // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_MediaKeyRequestInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=5196) */
+}
+
+final class platform.DRMKit.Drm/DRM_MediaKeyStatus : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_MediaKeyStatus|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_MediaKeyStatus.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val statusName // platform.DRMKit.Drm/DRM_MediaKeyStatus.statusName|{}statusName[100]
+        final fun <get-statusName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_MediaKeyStatus.statusName.<get-statusName>|<get-statusName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+    final val statusValue // platform.DRMKit.Drm/DRM_MediaKeyStatus.statusValue|{}statusValue[100]
+        final fun <get-statusValue>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_MediaKeyStatus.statusValue.<get-statusValue>|<get-statusValue>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4100) */
+
+    final var statusCount // platform.DRMKit.Drm/DRM_MediaKeyStatus.statusCount|{}statusCount[100]
+        final fun <get-statusCount>(): kotlin/UInt // platform.DRMKit.Drm/DRM_MediaKeyStatus.statusCount.<get-statusCount>|<get-statusCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-statusCount>(kotlin/UInt) // platform.DRMKit.Drm/DRM_MediaKeyStatus.statusCount.<set-statusCount>|<set-statusCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_MediaKeyStatus.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20484) */
+}
+
+final class platform.DRMKit.Drm/DRM_MediaKeySystemDescription : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_MediaKeySystemDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_MediaKeySystemDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val name // platform.DRMKit.Drm/DRM_MediaKeySystemDescription.name|{}name[100]
+        final fun <get-name>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_MediaKeySystemDescription.name.<get-name>|<get-name>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+    final val uuid // platform.DRMKit.Drm/DRM_MediaKeySystemDescription.uuid|{}uuid[100]
+        final fun <get-uuid>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DRMKit.Drm/DRM_MediaKeySystemDescription.uuid.<get-uuid>|<get-uuid>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=128) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_MediaKeySystemDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=144) */
+}
+
+final class platform.DRMKit.Drm/DRM_MediaKeySystemInfo : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_MediaKeySystemInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_MediaKeySystemInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val psshInfo // platform.DRMKit.Drm/DRM_MediaKeySystemInfo.psshInfo|{}psshInfo[100]
+        final fun <get-psshInfo>(): kotlinx.cinterop/CPointer<platform.DRMKit.Drm/DRM_PsshInfo> // platform.DRMKit.Drm/DRM_MediaKeySystemInfo.psshInfo.<get-psshInfo>|<get-psshInfo>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var psshCount // platform.DRMKit.Drm/DRM_MediaKeySystemInfo.psshCount|{}psshCount[100]
+        final fun <get-psshCount>(): kotlin/UInt // platform.DRMKit.Drm/DRM_MediaKeySystemInfo.psshCount.<get-psshCount>|<get-psshCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-psshCount>(kotlin/UInt) // platform.DRMKit.Drm/DRM_MediaKeySystemInfo.psshCount.<set-psshCount>|<set-psshCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_MediaKeySystemInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16548) */
+}
+
+final class platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ids // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.ids|{}ids[100]
+        final fun <get-ids>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.ids.<get-ids>|<get-ids>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=2052) */
+    final val idsLen // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.idsLen|{}idsLen[100]
+        final fun <get-idsLen>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/IntVarOf<kotlin/Int>> // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.idsLen.<get-idsLen>|<get-idsLen>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var idsCount // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.idsCount|{}idsCount[100]
+        final fun <get-idsCount>(): kotlin/UInt // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.idsCount.<get-idsCount>|<get-idsCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-idsCount>(kotlin/UInt) // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.idsCount.<set-idsCount>|<set-idsCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=34820) */
+}
+
+final class platform.DRMKit.Drm/DRM_PsshInfo : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_PsshInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_PsshInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val data // platform.DRMKit.Drm/DRM_PsshInfo.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DRMKit.Drm/DRM_PsshInfo.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=20) */
+    final val uuid // platform.DRMKit.Drm/DRM_PsshInfo.uuid|{}uuid[100]
+        final fun <get-uuid>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DRMKit.Drm/DRM_PsshInfo.uuid.<get-uuid>|<get-uuid>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var dataLen // platform.DRMKit.Drm/DRM_PsshInfo.dataLen|{}dataLen[100]
+        final fun <get-dataLen>(): kotlin/Int // platform.DRMKit.Drm/DRM_PsshInfo.dataLen.<get-dataLen>|<get-dataLen>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-dataLen>(kotlin/Int) // platform.DRMKit.Drm/DRM_PsshInfo.dataLen.<set-dataLen>|<set-dataLen>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_PsshInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=2068) */
+}
+
+final class platform.DRMKit.Drm/DRM_Statistics : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/DRM_Statistics|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/DRM_Statistics.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val statisticsDescription // platform.DRMKit.Drm/DRM_Statistics.statisticsDescription|{}statisticsDescription[100]
+        final fun <get-statisticsDescription>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_Statistics.statisticsDescription.<get-statisticsDescription>|<get-statisticsDescription>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=644) */
+    final val statisticsName // platform.DRMKit.Drm/DRM_Statistics.statisticsName|{}statisticsName[100]
+        final fun <get-statisticsName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DRMKit.Drm/DRM_Statistics.statisticsName.<get-statisticsName>|<get-statisticsName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var statisticsCount // platform.DRMKit.Drm/DRM_Statistics.statisticsCount|{}statisticsCount[100]
+        final fun <get-statisticsCount>(): kotlin/UInt // platform.DRMKit.Drm/DRM_Statistics.statisticsCount.<get-statisticsCount>|<get-statisticsCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-statisticsCount>(kotlin/UInt) // platform.DRMKit.Drm/DRM_Statistics.statisticsCount.<set-statisticsCount>|<set-statisticsCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/DRM_Statistics.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=3204) */
+}
+
+final class platform.DRMKit.Drm/MediaKeySession_Callback : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/MediaKeySession_Callback|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/MediaKeySession_Callback.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var eventCallback // platform.DRMKit.Drm/MediaKeySession_Callback.eventCallback|{}eventCallback[100]
+        final fun <get-eventCallback>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt>>>? // platform.DRMKit.Drm/MediaKeySession_Callback.eventCallback.<get-eventCallback>|<get-eventCallback>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-eventCallback>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt>>>?) // platform.DRMKit.Drm/MediaKeySession_Callback.eventCallback.<set-eventCallback>|<set-eventCallback>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlin.UInt,kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?,kotlin.Int,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keyChangeCallback // platform.DRMKit.Drm/MediaKeySession_Callback.keyChangeCallback|{}keyChangeCallback[100]
+        final fun <get-keyChangeCallback>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.DRMKit.Drm/DRM_KeysInfo>?, kotlin/Boolean, kotlin/UInt>>>? // platform.DRMKit.Drm/MediaKeySession_Callback.keyChangeCallback.<get-keyChangeCallback>|<get-keyChangeCallback>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-keyChangeCallback>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.DRMKit.Drm/DRM_KeysInfo>?, kotlin/Boolean, kotlin/UInt>>>?) // platform.DRMKit.Drm/MediaKeySession_Callback.keyChangeCallback.<set-keyChangeCallback>|<set-keyChangeCallback>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.DRMKit.Drm.DRM_KeysInfo>?,kotlin.Boolean,kotlin.UInt>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/MediaKeySession_Callback.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.DRMKit.Drm/OH_MediaKeySession_Callback : kotlinx.cinterop/CStructVar { // platform.DRMKit.Drm/OH_MediaKeySession_Callback|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DRMKit.Drm/OH_MediaKeySession_Callback.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var eventCallback // platform.DRMKit.Drm/OH_MediaKeySession_Callback.eventCallback|{}eventCallback[100]
+        final fun <get-eventCallback>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function5<kotlinx.cinterop/CPointer<cnames.structs/MediaKeySession>?, kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt>>>? // platform.DRMKit.Drm/OH_MediaKeySession_Callback.eventCallback.<get-eventCallback>|<get-eventCallback>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-eventCallback>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function5<kotlinx.cinterop/CPointer<cnames.structs/MediaKeySession>?, kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt>>>?) // platform.DRMKit.Drm/OH_MediaKeySession_Callback.eventCallback.<set-eventCallback>|<set-eventCallback>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function5<kotlinx.cinterop.CPointer<cnames.structs.MediaKeySession>?,kotlin.UInt,kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?,kotlin.Int,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keyChangeCallback // platform.DRMKit.Drm/OH_MediaKeySession_Callback.keyChangeCallback|{}keyChangeCallback[100]
+        final fun <get-keyChangeCallback>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CPointer<platform.DRMKit.Drm/DRM_KeysInfo>?, kotlin/Boolean, kotlin/UInt>>>? // platform.DRMKit.Drm/OH_MediaKeySession_Callback.keyChangeCallback.<get-keyChangeCallback>|<get-keyChangeCallback>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-keyChangeCallback>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CPointer<platform.DRMKit.Drm/DRM_KeysInfo>?, kotlin/Boolean, kotlin/UInt>>>?) // platform.DRMKit.Drm/OH_MediaKeySession_Callback.keyChangeCallback.<set-keyChangeCallback>|<set-keyChangeCallback>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<cnames.structs.MediaKeySession>?,kotlinx.cinterop.CPointer<platform.DRMKit.Drm.DRM_KeysInfo>?,kotlin.Boolean,kotlin.UInt>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DRMKit.Drm/OH_MediaKeySession_Callback.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final const val platform.DRMKit.Drm/CERT_STATUS_EXPIRED // platform.DRMKit.Drm/CERT_STATUS_EXPIRED|{}CERT_STATUS_EXPIRED[100]
+    final fun platform.DRMKit.Drm/<get-CERT_STATUS_EXPIRED>(): kotlin/UInt // platform.DRMKit.Drm/CERT_STATUS_EXPIRED.<get-CERT_STATUS_EXPIRED>|<get-CERT_STATUS_EXPIRED>(){}[100]
+final const val platform.DRMKit.Drm/CERT_STATUS_INVALID // platform.DRMKit.Drm/CERT_STATUS_INVALID|{}CERT_STATUS_INVALID[100]
+    final fun platform.DRMKit.Drm/<get-CERT_STATUS_INVALID>(): kotlin/UInt // platform.DRMKit.Drm/CERT_STATUS_INVALID.<get-CERT_STATUS_INVALID>|<get-CERT_STATUS_INVALID>(){}[100]
+final const val platform.DRMKit.Drm/CERT_STATUS_NOT_PROVISIONED // platform.DRMKit.Drm/CERT_STATUS_NOT_PROVISIONED|{}CERT_STATUS_NOT_PROVISIONED[100]
+    final fun platform.DRMKit.Drm/<get-CERT_STATUS_NOT_PROVISIONED>(): kotlin/UInt // platform.DRMKit.Drm/CERT_STATUS_NOT_PROVISIONED.<get-CERT_STATUS_NOT_PROVISIONED>|<get-CERT_STATUS_NOT_PROVISIONED>(){}[100]
+final const val platform.DRMKit.Drm/CERT_STATUS_PROVISIONED // platform.DRMKit.Drm/CERT_STATUS_PROVISIONED|{}CERT_STATUS_PROVISIONED[100]
+    final fun platform.DRMKit.Drm/<get-CERT_STATUS_PROVISIONED>(): kotlin/UInt // platform.DRMKit.Drm/CERT_STATUS_PROVISIONED.<get-CERT_STATUS_PROVISIONED>|<get-CERT_STATUS_PROVISIONED>(){}[100]
+final const val platform.DRMKit.Drm/CERT_STATUS_UNAVAILABLE // platform.DRMKit.Drm/CERT_STATUS_UNAVAILABLE|{}CERT_STATUS_UNAVAILABLE[100]
+    final fun platform.DRMKit.Drm/<get-CERT_STATUS_UNAVAILABLE>(): kotlin/UInt // platform.DRMKit.Drm/CERT_STATUS_UNAVAILABLE.<get-CERT_STATUS_UNAVAILABLE>|<get-CERT_STATUS_UNAVAILABLE>(){}[100]
+final const val platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO|{}CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO[100]
+    final fun platform.DRMKit.Drm/<get-CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO>(): kotlin/UInt // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO.<get-CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO>|<get-CONTENT_PROTECTION_LEVEL_ENHANCED_HW_CRYPTO>(){}[100]
+final const val platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_HW_CRYPTO // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_HW_CRYPTO|{}CONTENT_PROTECTION_LEVEL_HW_CRYPTO[100]
+    final fun platform.DRMKit.Drm/<get-CONTENT_PROTECTION_LEVEL_HW_CRYPTO>(): kotlin/UInt // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_HW_CRYPTO.<get-CONTENT_PROTECTION_LEVEL_HW_CRYPTO>|<get-CONTENT_PROTECTION_LEVEL_HW_CRYPTO>(){}[100]
+final const val platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_MAX // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_MAX|{}CONTENT_PROTECTION_LEVEL_MAX[100]
+    final fun platform.DRMKit.Drm/<get-CONTENT_PROTECTION_LEVEL_MAX>(): kotlin/UInt // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_MAX.<get-CONTENT_PROTECTION_LEVEL_MAX>|<get-CONTENT_PROTECTION_LEVEL_MAX>(){}[100]
+final const val platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_SW_CRYPTO // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_SW_CRYPTO|{}CONTENT_PROTECTION_LEVEL_SW_CRYPTO[100]
+    final fun platform.DRMKit.Drm/<get-CONTENT_PROTECTION_LEVEL_SW_CRYPTO>(): kotlin/UInt // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_SW_CRYPTO.<get-CONTENT_PROTECTION_LEVEL_SW_CRYPTO>|<get-CONTENT_PROTECTION_LEVEL_SW_CRYPTO>(){}[100]
+final const val platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_UNKNOWN // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_UNKNOWN|{}CONTENT_PROTECTION_LEVEL_UNKNOWN[100]
+    final fun platform.DRMKit.Drm/<get-CONTENT_PROTECTION_LEVEL_UNKNOWN>(): kotlin/UInt // platform.DRMKit.Drm/CONTENT_PROTECTION_LEVEL_UNKNOWN.<get-CONTENT_PROTECTION_LEVEL_UNKNOWN>|<get-CONTENT_PROTECTION_LEVEL_UNKNOWN>(){}[100]
+final const val platform.DRMKit.Drm/DRM_CAPI_ERR_BASE // platform.DRMKit.Drm/DRM_CAPI_ERR_BASE|{}DRM_CAPI_ERR_BASE[100]
+    final fun platform.DRMKit.Drm/<get-DRM_CAPI_ERR_BASE>(): kotlin/UInt // platform.DRMKit.Drm/DRM_CAPI_ERR_BASE.<get-DRM_CAPI_ERR_BASE>|<get-DRM_CAPI_ERR_BASE>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_EXTEND_START // platform.DRMKit.Drm/DRM_ERR_EXTEND_START|{}DRM_ERR_EXTEND_START[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_EXTEND_START>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_EXTEND_START.<get-DRM_ERR_EXTEND_START>|<get-DRM_ERR_EXTEND_START>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_INVALID_STATE // platform.DRMKit.Drm/DRM_ERR_INVALID_STATE|{}DRM_ERR_INVALID_STATE[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_INVALID_STATE>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_INVALID_STATE.<get-DRM_ERR_INVALID_STATE>|<get-DRM_ERR_INVALID_STATE>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_INVALID_VAL // platform.DRMKit.Drm/DRM_ERR_INVALID_VAL|{}DRM_ERR_INVALID_VAL[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_INVALID_VAL>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_INVALID_VAL.<get-DRM_ERR_INVALID_VAL>|<get-DRM_ERR_INVALID_VAL>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_IO // platform.DRMKit.Drm/DRM_ERR_IO|{}DRM_ERR_IO[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_IO>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_IO.<get-DRM_ERR_IO>|<get-DRM_ERR_IO>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_MAX_SESSION_NUM_REACHED // platform.DRMKit.Drm/DRM_ERR_MAX_SESSION_NUM_REACHED|{}DRM_ERR_MAX_SESSION_NUM_REACHED[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_MAX_SESSION_NUM_REACHED>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_MAX_SESSION_NUM_REACHED.<get-DRM_ERR_MAX_SESSION_NUM_REACHED>|<get-DRM_ERR_MAX_SESSION_NUM_REACHED>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_MAX_SYSTEM_NUM_REACHED // platform.DRMKit.Drm/DRM_ERR_MAX_SYSTEM_NUM_REACHED|{}DRM_ERR_MAX_SYSTEM_NUM_REACHED[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_MAX_SYSTEM_NUM_REACHED>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_MAX_SYSTEM_NUM_REACHED.<get-DRM_ERR_MAX_SYSTEM_NUM_REACHED>|<get-DRM_ERR_MAX_SYSTEM_NUM_REACHED>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_NO_MEMORY // platform.DRMKit.Drm/DRM_ERR_NO_MEMORY|{}DRM_ERR_NO_MEMORY[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_NO_MEMORY>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_NO_MEMORY.<get-DRM_ERR_NO_MEMORY>|<get-DRM_ERR_NO_MEMORY>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_OK // platform.DRMKit.Drm/DRM_ERR_OK|{}DRM_ERR_OK[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_OK>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_OK.<get-DRM_ERR_OK>|<get-DRM_ERR_OK>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_OPERATION_NOT_PERMITTED // platform.DRMKit.Drm/DRM_ERR_OPERATION_NOT_PERMITTED|{}DRM_ERR_OPERATION_NOT_PERMITTED[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_OPERATION_NOT_PERMITTED>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_OPERATION_NOT_PERMITTED.<get-DRM_ERR_OPERATION_NOT_PERMITTED>|<get-DRM_ERR_OPERATION_NOT_PERMITTED>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_SERVICE_DIED // platform.DRMKit.Drm/DRM_ERR_SERVICE_DIED|{}DRM_ERR_SERVICE_DIED[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_SERVICE_DIED>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_SERVICE_DIED.<get-DRM_ERR_SERVICE_DIED>|<get-DRM_ERR_SERVICE_DIED>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_TIMEOUT // platform.DRMKit.Drm/DRM_ERR_TIMEOUT|{}DRM_ERR_TIMEOUT[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_TIMEOUT>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_TIMEOUT.<get-DRM_ERR_TIMEOUT>|<get-DRM_ERR_TIMEOUT>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_UNKNOWN // platform.DRMKit.Drm/DRM_ERR_UNKNOWN|{}DRM_ERR_UNKNOWN[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_UNKNOWN>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_UNKNOWN.<get-DRM_ERR_UNKNOWN>|<get-DRM_ERR_UNKNOWN>(){}[100]
+final const val platform.DRMKit.Drm/DRM_ERR_UNSUPPORTED // platform.DRMKit.Drm/DRM_ERR_UNSUPPORTED|{}DRM_ERR_UNSUPPORTED[100]
+    final fun platform.DRMKit.Drm/<get-DRM_ERR_UNSUPPORTED>(): kotlin/UInt // platform.DRMKit.Drm/DRM_ERR_UNSUPPORTED.<get-DRM_ERR_UNSUPPORTED>|<get-DRM_ERR_UNSUPPORTED>(){}[100]
+final const val platform.DRMKit.Drm/DRM_UUID_LEN // platform.DRMKit.Drm/DRM_UUID_LEN|{}DRM_UUID_LEN[100]
+    final fun platform.DRMKit.Drm/<get-DRM_UUID_LEN>(): kotlin/Int // platform.DRMKit.Drm/DRM_UUID_LEN.<get-DRM_UUID_LEN>|<get-DRM_UUID_LEN>(){}[100]
+final const val platform.DRMKit.Drm/EVENT_DRM_BASE // platform.DRMKit.Drm/EVENT_DRM_BASE|{}EVENT_DRM_BASE[100]
+    final fun platform.DRMKit.Drm/<get-EVENT_DRM_BASE>(): kotlin/UInt // platform.DRMKit.Drm/EVENT_DRM_BASE.<get-EVENT_DRM_BASE>|<get-EVENT_DRM_BASE>(){}[100]
+final const val platform.DRMKit.Drm/EVENT_EXPIRATION_UPDATE // platform.DRMKit.Drm/EVENT_EXPIRATION_UPDATE|{}EVENT_EXPIRATION_UPDATE[100]
+    final fun platform.DRMKit.Drm/<get-EVENT_EXPIRATION_UPDATE>(): kotlin/UInt // platform.DRMKit.Drm/EVENT_EXPIRATION_UPDATE.<get-EVENT_EXPIRATION_UPDATE>|<get-EVENT_EXPIRATION_UPDATE>(){}[100]
+final const val platform.DRMKit.Drm/EVENT_KEY_EXPIRED // platform.DRMKit.Drm/EVENT_KEY_EXPIRED|{}EVENT_KEY_EXPIRED[100]
+    final fun platform.DRMKit.Drm/<get-EVENT_KEY_EXPIRED>(): kotlin/UInt // platform.DRMKit.Drm/EVENT_KEY_EXPIRED.<get-EVENT_KEY_EXPIRED>|<get-EVENT_KEY_EXPIRED>(){}[100]
+final const val platform.DRMKit.Drm/EVENT_KEY_REQUIRED // platform.DRMKit.Drm/EVENT_KEY_REQUIRED|{}EVENT_KEY_REQUIRED[100]
+    final fun platform.DRMKit.Drm/<get-EVENT_KEY_REQUIRED>(): kotlin/UInt // platform.DRMKit.Drm/EVENT_KEY_REQUIRED.<get-EVENT_KEY_REQUIRED>|<get-EVENT_KEY_REQUIRED>(){}[100]
+final const val platform.DRMKit.Drm/EVENT_PROVISION_REQUIRED // platform.DRMKit.Drm/EVENT_PROVISION_REQUIRED|{}EVENT_PROVISION_REQUIRED[100]
+    final fun platform.DRMKit.Drm/<get-EVENT_PROVISION_REQUIRED>(): kotlin/UInt // platform.DRMKit.Drm/EVENT_PROVISION_REQUIRED.<get-EVENT_PROVISION_REQUIRED>|<get-EVENT_PROVISION_REQUIRED>(){}[100]
+final const val platform.DRMKit.Drm/EVENT_VENDOR_DEFINED // platform.DRMKit.Drm/EVENT_VENDOR_DEFINED|{}EVENT_VENDOR_DEFINED[100]
+    final fun platform.DRMKit.Drm/<get-EVENT_VENDOR_DEFINED>(): kotlin/UInt // platform.DRMKit.Drm/EVENT_VENDOR_DEFINED.<get-EVENT_VENDOR_DEFINED>|<get-EVENT_VENDOR_DEFINED>(){}[100]
+final const val platform.DRMKit.Drm/MAX_DEFAULT_URL_LEN // platform.DRMKit.Drm/MAX_DEFAULT_URL_LEN|{}MAX_DEFAULT_URL_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_DEFAULT_URL_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_DEFAULT_URL_LEN.<get-MAX_DEFAULT_URL_LEN>|<get-MAX_DEFAULT_URL_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_INIT_DATA_LEN // platform.DRMKit.Drm/MAX_INIT_DATA_LEN|{}MAX_INIT_DATA_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_INIT_DATA_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_INIT_DATA_LEN.<get-MAX_INIT_DATA_LEN>|<get-MAX_INIT_DATA_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_KEY_ID_LEN // platform.DRMKit.Drm/MAX_KEY_ID_LEN|{}MAX_KEY_ID_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_KEY_ID_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_KEY_ID_LEN.<get-MAX_KEY_ID_LEN>|<get-MAX_KEY_ID_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_KEY_INFO_COUNT // platform.DRMKit.Drm/MAX_KEY_INFO_COUNT|{}MAX_KEY_INFO_COUNT[100]
+    final fun platform.DRMKit.Drm/<get-MAX_KEY_INFO_COUNT>(): kotlin/Int // platform.DRMKit.Drm/MAX_KEY_INFO_COUNT.<get-MAX_KEY_INFO_COUNT>|<get-MAX_KEY_INFO_COUNT>(){}[100]
+final const val platform.DRMKit.Drm/MAX_KEY_STATUS_VALUE_LEN // platform.DRMKit.Drm/MAX_KEY_STATUS_VALUE_LEN|{}MAX_KEY_STATUS_VALUE_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_KEY_STATUS_VALUE_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_KEY_STATUS_VALUE_LEN.<get-MAX_KEY_STATUS_VALUE_LEN>|<get-MAX_KEY_STATUS_VALUE_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_DATA_LEN // platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_DATA_LEN|{}MAX_MEDIA_KEY_REQUEST_DATA_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_REQUEST_DATA_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_DATA_LEN.<get-MAX_MEDIA_KEY_REQUEST_DATA_LEN>|<get-MAX_MEDIA_KEY_REQUEST_DATA_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_COUNT // platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_COUNT|{}MAX_MEDIA_KEY_REQUEST_OPTION_COUNT[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_REQUEST_OPTION_COUNT>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_COUNT.<get-MAX_MEDIA_KEY_REQUEST_OPTION_COUNT>|<get-MAX_MEDIA_KEY_REQUEST_OPTION_COUNT>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN // platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN|{}MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN.<get-MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN>|<get-MAX_MEDIA_KEY_REQUEST_OPTION_DATA_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN // platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN|{}MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN.<get-MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN>|<get-MAX_MEDIA_KEY_REQUEST_OPTION_NAME_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_COUNT // platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_COUNT|{}MAX_MEDIA_KEY_STATUS_COUNT[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_STATUS_COUNT>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_COUNT.<get-MAX_MEDIA_KEY_STATUS_COUNT>|<get-MAX_MEDIA_KEY_STATUS_COUNT>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_NAME_LEN // platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_NAME_LEN|{}MAX_MEDIA_KEY_STATUS_NAME_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_STATUS_NAME_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_NAME_LEN.<get-MAX_MEDIA_KEY_STATUS_NAME_LEN>|<get-MAX_MEDIA_KEY_STATUS_NAME_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_VALUE_LEN // platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_VALUE_LEN|{}MAX_MEDIA_KEY_STATUS_VALUE_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_STATUS_VALUE_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_STATUS_VALUE_LEN.<get-MAX_MEDIA_KEY_STATUS_VALUE_LEN>|<get-MAX_MEDIA_KEY_STATUS_VALUE_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_SYSTEM_NAME_LEN // platform.DRMKit.Drm/MAX_MEDIA_KEY_SYSTEM_NAME_LEN|{}MAX_MEDIA_KEY_SYSTEM_NAME_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_SYSTEM_NAME_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_SYSTEM_NAME_LEN.<get-MAX_MEDIA_KEY_SYSTEM_NAME_LEN>|<get-MAX_MEDIA_KEY_SYSTEM_NAME_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MEDIA_KEY_SYSTEM_NUM // platform.DRMKit.Drm/MAX_MEDIA_KEY_SYSTEM_NUM|{}MAX_MEDIA_KEY_SYSTEM_NUM[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MEDIA_KEY_SYSTEM_NUM>(): kotlin/Int // platform.DRMKit.Drm/MAX_MEDIA_KEY_SYSTEM_NUM.<get-MAX_MEDIA_KEY_SYSTEM_NUM>|<get-MAX_MEDIA_KEY_SYSTEM_NUM>(){}[100]
+final const val platform.DRMKit.Drm/MAX_MIMETYPE_LEN // platform.DRMKit.Drm/MAX_MIMETYPE_LEN|{}MAX_MIMETYPE_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_MIMETYPE_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_MIMETYPE_LEN.<get-MAX_MIMETYPE_LEN>|<get-MAX_MIMETYPE_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_OFFLINE_MEDIA_KEY_ID_COUNT // platform.DRMKit.Drm/MAX_OFFLINE_MEDIA_KEY_ID_COUNT|{}MAX_OFFLINE_MEDIA_KEY_ID_COUNT[100]
+    final fun platform.DRMKit.Drm/<get-MAX_OFFLINE_MEDIA_KEY_ID_COUNT>(): kotlin/Int // platform.DRMKit.Drm/MAX_OFFLINE_MEDIA_KEY_ID_COUNT.<get-MAX_OFFLINE_MEDIA_KEY_ID_COUNT>|<get-MAX_OFFLINE_MEDIA_KEY_ID_COUNT>(){}[100]
+final const val platform.DRMKit.Drm/MAX_OFFLINE_MEDIA_KEY_ID_LEN // platform.DRMKit.Drm/MAX_OFFLINE_MEDIA_KEY_ID_LEN|{}MAX_OFFLINE_MEDIA_KEY_ID_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_OFFLINE_MEDIA_KEY_ID_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_OFFLINE_MEDIA_KEY_ID_LEN.<get-MAX_OFFLINE_MEDIA_KEY_ID_LEN>|<get-MAX_OFFLINE_MEDIA_KEY_ID_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_PSSH_DATA_LEN // platform.DRMKit.Drm/MAX_PSSH_DATA_LEN|{}MAX_PSSH_DATA_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_PSSH_DATA_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_PSSH_DATA_LEN.<get-MAX_PSSH_DATA_LEN>|<get-MAX_PSSH_DATA_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_PSSH_INFO_COUNT // platform.DRMKit.Drm/MAX_PSSH_INFO_COUNT|{}MAX_PSSH_INFO_COUNT[100]
+    final fun platform.DRMKit.Drm/<get-MAX_PSSH_INFO_COUNT>(): kotlin/Int // platform.DRMKit.Drm/MAX_PSSH_INFO_COUNT.<get-MAX_PSSH_INFO_COUNT>|<get-MAX_PSSH_INFO_COUNT>(){}[100]
+final const val platform.DRMKit.Drm/MAX_STATISTICS_BUFFER_LEN // platform.DRMKit.Drm/MAX_STATISTICS_BUFFER_LEN|{}MAX_STATISTICS_BUFFER_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_STATISTICS_BUFFER_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_STATISTICS_BUFFER_LEN.<get-MAX_STATISTICS_BUFFER_LEN>|<get-MAX_STATISTICS_BUFFER_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MAX_STATISTICS_COUNT // platform.DRMKit.Drm/MAX_STATISTICS_COUNT|{}MAX_STATISTICS_COUNT[100]
+    final fun platform.DRMKit.Drm/<get-MAX_STATISTICS_COUNT>(): kotlin/Int // platform.DRMKit.Drm/MAX_STATISTICS_COUNT.<get-MAX_STATISTICS_COUNT>|<get-MAX_STATISTICS_COUNT>(){}[100]
+final const val platform.DRMKit.Drm/MAX_STATISTICS_NAME_LEN // platform.DRMKit.Drm/MAX_STATISTICS_NAME_LEN|{}MAX_STATISTICS_NAME_LEN[100]
+    final fun platform.DRMKit.Drm/<get-MAX_STATISTICS_NAME_LEN>(): kotlin/Int // platform.DRMKit.Drm/MAX_STATISTICS_NAME_LEN.<get-MAX_STATISTICS_NAME_LEN>|<get-MAX_STATISTICS_NAME_LEN>(){}[100]
+final const val platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_INITIAL // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_INITIAL|{}MEDIA_KEY_REQUEST_TYPE_INITIAL[100]
+    final fun platform.DRMKit.Drm/<get-MEDIA_KEY_REQUEST_TYPE_INITIAL>(): kotlin/UInt // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_INITIAL.<get-MEDIA_KEY_REQUEST_TYPE_INITIAL>|<get-MEDIA_KEY_REQUEST_TYPE_INITIAL>(){}[100]
+final const val platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_NONE // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_NONE|{}MEDIA_KEY_REQUEST_TYPE_NONE[100]
+    final fun platform.DRMKit.Drm/<get-MEDIA_KEY_REQUEST_TYPE_NONE>(): kotlin/UInt // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_NONE.<get-MEDIA_KEY_REQUEST_TYPE_NONE>|<get-MEDIA_KEY_REQUEST_TYPE_NONE>(){}[100]
+final const val platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_RELEASE // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_RELEASE|{}MEDIA_KEY_REQUEST_TYPE_RELEASE[100]
+    final fun platform.DRMKit.Drm/<get-MEDIA_KEY_REQUEST_TYPE_RELEASE>(): kotlin/UInt // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_RELEASE.<get-MEDIA_KEY_REQUEST_TYPE_RELEASE>|<get-MEDIA_KEY_REQUEST_TYPE_RELEASE>(){}[100]
+final const val platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_RENEWAL // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_RENEWAL|{}MEDIA_KEY_REQUEST_TYPE_RENEWAL[100]
+    final fun platform.DRMKit.Drm/<get-MEDIA_KEY_REQUEST_TYPE_RENEWAL>(): kotlin/UInt // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_RENEWAL.<get-MEDIA_KEY_REQUEST_TYPE_RENEWAL>|<get-MEDIA_KEY_REQUEST_TYPE_RENEWAL>(){}[100]
+final const val platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_UNKNOWN // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_UNKNOWN|{}MEDIA_KEY_REQUEST_TYPE_UNKNOWN[100]
+    final fun platform.DRMKit.Drm/<get-MEDIA_KEY_REQUEST_TYPE_UNKNOWN>(): kotlin/UInt // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_UNKNOWN.<get-MEDIA_KEY_REQUEST_TYPE_UNKNOWN>|<get-MEDIA_KEY_REQUEST_TYPE_UNKNOWN>(){}[100]
+final const val platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_UPDATE // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_UPDATE|{}MEDIA_KEY_REQUEST_TYPE_UPDATE[100]
+    final fun platform.DRMKit.Drm/<get-MEDIA_KEY_REQUEST_TYPE_UPDATE>(): kotlin/UInt // platform.DRMKit.Drm/MEDIA_KEY_REQUEST_TYPE_UPDATE.<get-MEDIA_KEY_REQUEST_TYPE_UPDATE>|<get-MEDIA_KEY_REQUEST_TYPE_UPDATE>(){}[100]
+final const val platform.DRMKit.Drm/MEDIA_KEY_TYPE_OFFLINE // platform.DRMKit.Drm/MEDIA_KEY_TYPE_OFFLINE|{}MEDIA_KEY_TYPE_OFFLINE[100]
+    final fun platform.DRMKit.Drm/<get-MEDIA_KEY_TYPE_OFFLINE>(): kotlin/UInt // platform.DRMKit.Drm/MEDIA_KEY_TYPE_OFFLINE.<get-MEDIA_KEY_TYPE_OFFLINE>|<get-MEDIA_KEY_TYPE_OFFLINE>(){}[100]
+final const val platform.DRMKit.Drm/MEDIA_KEY_TYPE_ONLINE // platform.DRMKit.Drm/MEDIA_KEY_TYPE_ONLINE|{}MEDIA_KEY_TYPE_ONLINE[100]
+    final fun platform.DRMKit.Drm/<get-MEDIA_KEY_TYPE_ONLINE>(): kotlin/UInt // platform.DRMKit.Drm/MEDIA_KEY_TYPE_ONLINE.<get-MEDIA_KEY_TYPE_ONLINE>|<get-MEDIA_KEY_TYPE_ONLINE>(){}[100]
+final const val platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_INACTIVE // platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_INACTIVE|{}OFFLINE_MEDIA_KEY_STATUS_INACTIVE[100]
+    final fun platform.DRMKit.Drm/<get-OFFLINE_MEDIA_KEY_STATUS_INACTIVE>(): kotlin/UInt // platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_INACTIVE.<get-OFFLINE_MEDIA_KEY_STATUS_INACTIVE>|<get-OFFLINE_MEDIA_KEY_STATUS_INACTIVE>(){}[100]
+final const val platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_UNKNOWN // platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_UNKNOWN|{}OFFLINE_MEDIA_KEY_STATUS_UNKNOWN[100]
+    final fun platform.DRMKit.Drm/<get-OFFLINE_MEDIA_KEY_STATUS_UNKNOWN>(): kotlin/UInt // platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_UNKNOWN.<get-OFFLINE_MEDIA_KEY_STATUS_UNKNOWN>|<get-OFFLINE_MEDIA_KEY_STATUS_UNKNOWN>(){}[100]
+final const val platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_USABLE // platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_USABLE|{}OFFLINE_MEDIA_KEY_STATUS_USABLE[100]
+    final fun platform.DRMKit.Drm/<get-OFFLINE_MEDIA_KEY_STATUS_USABLE>(): kotlin/UInt // platform.DRMKit.Drm/OFFLINE_MEDIA_KEY_STATUS_USABLE.<get-OFFLINE_MEDIA_KEY_STATUS_USABLE>|<get-OFFLINE_MEDIA_KEY_STATUS_USABLE>(){}[100]
+
+final fun platform.DRMKit.Drm/OH_MediaKeySession_CheckMediaKeyStatus(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<platform.DRMKit.Drm/DRM_MediaKeyStatus>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_CheckMediaKeyStatus|OH_MediaKeySession_CheckMediaKeyStatus(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<platform.DRMKit.Drm.DRM_MediaKeyStatus>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_ClearMediaKeys(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_ClearMediaKeys|OH_MediaKeySession_ClearMediaKeys(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_Destroy|OH_MediaKeySession_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_GenerateMediaKeyRequest(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<platform.DRMKit.Drm/DRM_MediaKeyRequestInfo>?, kotlinx.cinterop/CValuesRef<platform.DRMKit.Drm/DRM_MediaKeyRequest>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_GenerateMediaKeyRequest|OH_MediaKeySession_GenerateMediaKeyRequest(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<platform.DRMKit.Drm.DRM_MediaKeyRequestInfo>?;kotlinx.cinterop.CValuesRef<platform.DRMKit.Drm.DRM_MediaKeyRequest>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_GenerateOfflineReleaseRequest(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_GenerateOfflineReleaseRequest|OH_MediaKeySession_GenerateOfflineReleaseRequest(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_GetContentProtectionLevel(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_GetContentProtectionLevel|OH_MediaKeySession_GetContentProtectionLevel(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_ProcessMediaKeyResponse(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_ProcessMediaKeyResponse|OH_MediaKeySession_ProcessMediaKeyResponse(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_ProcessOfflineReleaseResponse(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_ProcessOfflineReleaseResponse|OH_MediaKeySession_ProcessOfflineReleaseResponse(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_RequireSecureDecoderModule(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_RequireSecureDecoderModule|OH_MediaKeySession_RequireSecureDecoderModule(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_RequireSecureDecoderModule(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_RequireSecureDecoderModule|OH_MediaKeySession_RequireSecureDecoderModule(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_RestoreOfflineMediaKeys(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_RestoreOfflineMediaKeys|OH_MediaKeySession_RestoreOfflineMediaKeys(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_SetCallback(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<platform.DRMKit.Drm/OH_MediaKeySession_Callback>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_SetCallback|OH_MediaKeySession_SetCallback(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<platform.DRMKit.Drm.OH_MediaKeySession_Callback>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySession_SetMediaKeySessionCallback(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySession>?, kotlinx.cinterop/CValuesRef<platform.DRMKit.Drm/MediaKeySession_Callback>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySession_SetMediaKeySessionCallback|OH_MediaKeySession_SetMediaKeySessionCallback(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySession>?;kotlinx.cinterop.CValuesRef<platform.DRMKit.Drm.MediaKeySession_Callback>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_ClearOfflineMediaKeys(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_ClearOfflineMediaKeys|OH_MediaKeySystem_ClearOfflineMediaKeys(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_Create(kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/MediaKeySystem>>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_Create|OH_MediaKeySystem_Create(kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.MediaKeySystem>>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_Create(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/MediaKeySystem>>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_Create|OH_MediaKeySystem_Create(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.MediaKeySystem>>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_CreateMediaKeySession(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/MediaKeySession>>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_CreateMediaKeySession|OH_MediaKeySystem_CreateMediaKeySession(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.MediaKeySession>>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_Destroy|OH_MediaKeySystem_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GenerateKeySystemRequest(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GenerateKeySystemRequest|OH_MediaKeySystem_GenerateKeySystemRequest(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetCertificateStatus(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetCertificateStatus|OH_MediaKeySystem_GetCertificateStatus(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetConfigurationByteArray(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetConfigurationByteArray|OH_MediaKeySystem_GetConfigurationByteArray(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetConfigurationByteArray(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetConfigurationByteArray|OH_MediaKeySystem_GetConfigurationByteArray(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetConfigurationString(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetConfigurationString|OH_MediaKeySystem_GetConfigurationString(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetConfigurationString(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetConfigurationString|OH_MediaKeySystem_GetConfigurationString(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetMaxContentProtectionLevel(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetMaxContentProtectionLevel|OH_MediaKeySystem_GetMaxContentProtectionLevel(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetMediaKeySystems(kotlinx.cinterop/CValuesRef<platform.DRMKit.Drm/DRM_MediaKeySystemDescription>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetMediaKeySystems|OH_MediaKeySystem_GetMediaKeySystems(kotlinx.cinterop.CValuesRef<platform.DRMKit.Drm.DRM_MediaKeySystemDescription>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetOfflineMediaKeyIds(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<platform.DRMKit.Drm/DRM_OfflineMediakeyIdArray>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetOfflineMediaKeyIds|OH_MediaKeySystem_GetOfflineMediaKeyIds(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<platform.DRMKit.Drm.DRM_OfflineMediakeyIdArray>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetOfflineMediaKeyStatus(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetOfflineMediaKeyStatus|OH_MediaKeySystem_GetOfflineMediaKeyStatus(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_GetStatistics(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<platform.DRMKit.Drm/DRM_Statistics>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_GetStatistics|OH_MediaKeySystem_GetStatistics(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<platform.DRMKit.Drm.DRM_Statistics>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported(kotlin/String?): kotlin/Boolean // platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported|OH_MediaKeySystem_IsSupported(kotlin.String?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Boolean // platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported|OH_MediaKeySystem_IsSupported(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported2(kotlin/String?, kotlin/String?): kotlin/Boolean // platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported2|OH_MediaKeySystem_IsSupported2(kotlin.String?;kotlin.String?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported2(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Boolean // platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported2|OH_MediaKeySystem_IsSupported2(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported3(kotlin/String?, kotlin/String?, kotlin/UInt): kotlin/Boolean // platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported3|OH_MediaKeySystem_IsSupported3(kotlin.String?;kotlin.String?;kotlin.UInt){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported3(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt): kotlin/Boolean // platform.DRMKit.Drm/OH_MediaKeySystem_IsSupported3|OH_MediaKeySystem_IsSupported3(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.UInt){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_ProcessKeySystemResponse(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_ProcessKeySystemResponse|OH_MediaKeySystem_ProcessKeySystemResponse(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_SetCallback(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function5<kotlinx.cinterop/CPointer<cnames.structs/MediaKeySystem>?, kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt>>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_SetCallback|OH_MediaKeySystem_SetCallback(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function5<kotlinx.cinterop.CPointer<cnames.structs.MediaKeySystem>?,kotlin.UInt,kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?,kotlin.Int,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt>>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_SetConfigurationByteArray(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_SetConfigurationByteArray|OH_MediaKeySystem_SetConfigurationByteArray(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_SetConfigurationByteArray(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_SetConfigurationByteArray|OH_MediaKeySystem_SetConfigurationByteArray(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.Int){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_SetConfigurationString(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlin/String?, kotlin/String?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_SetConfigurationString|OH_MediaKeySystem_SetConfigurationString(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlin.String?;kotlin.String?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_SetConfigurationString(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_SetConfigurationString|OH_MediaKeySystem_SetConfigurationString(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.DRMKit.Drm/OH_MediaKeySystem_SetMediaKeySystemCallback(kotlinx.cinterop/CValuesRef<cnames.structs/MediaKeySystem>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt>>>?): kotlin/UInt // platform.DRMKit.Drm/OH_MediaKeySystem_SetMediaKeySystemCallback|OH_MediaKeySystem_SetMediaKeySystemCallback(kotlinx.cinterop.CValuesRef<cnames.structs.MediaKeySystem>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlin.UInt,kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?,kotlin.Int,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt>>>?){}[100]

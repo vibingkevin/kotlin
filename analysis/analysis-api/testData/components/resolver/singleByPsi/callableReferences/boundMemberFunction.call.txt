@@ -1,5 +1,5 @@
 KtCallableReferenceExpression(72,80): 'obj::foo'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = KaExplicitReceiverValue:

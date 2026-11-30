@@ -3,11 +3,12 @@ import org.jetbrains.kotlin.testFederation.smokeTestConfig
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
 
-val testArtifacts = configurations.create("testArtifacts")
+val testArtifacts by configurations.creating
 
 dependencies {
     api(libs.kotlinx.bcv)
@@ -19,12 +20,7 @@ dependencies {
         runtimeOnly(kotlin("compiler-embeddable", bootstrapKotlinVersion))
     }
 
-    testImplementation(kotlinTest("junit5"))
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter.api)
-    testImplementation(kotlinStdlib())
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
+    testImplementation(kotlinTest("junit"))
 
     testArtifacts(project(":kotlin-stdlib"))
     testArtifacts(project(":kotlin-stdlib-jdk7"))
@@ -40,8 +36,7 @@ sourceSets {
     }
 }
 
-val test = tasks.named("test", Test::class) {
-    useJUnitPlatform()
+val test by tasks.existing(Test::class) {
     dependsOn(testArtifacts)
     dependsOn(":kotlin-stdlib:assemble")
     if (kotlinBuildProperties.isKotlinNativeEnabled.get()) {

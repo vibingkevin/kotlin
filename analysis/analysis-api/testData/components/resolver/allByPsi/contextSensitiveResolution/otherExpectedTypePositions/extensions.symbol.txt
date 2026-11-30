@@ -26,19 +26,19 @@ KtProperty(125,177): 'val MyClass.Companion.bar: MyClass get() = MyClass()'
   null
 
 KtTypeReference(129,146): 'MyClass.Companion'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.Companion
     ]
 
 KtUserType(129,146): 'MyClass.Companion'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.Companion
     ]
 
 KtUserType(129,136): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -46,8 +46,7 @@ KtUserType(129,136): 'MyClass'
 KtNameReferenceExpression(129,136): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -55,20 +54,19 @@ KtNameReferenceExpression(129,136): 'MyClass'
 KtNameReferenceExpression(137,146): 'Companion'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.Companion
     ]
 
 KtTypeReference(152,159): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtUserType(152,159): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -76,8 +74,7 @@ KtUserType(152,159): 'MyClass'
 KtNameReferenceExpression(152,159): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -89,7 +86,7 @@ KtParameterList(163,165): '()'
   null
 
 KtCallExpression(168,177): 'MyClass()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): MyClass
     ]
@@ -97,8 +94,7 @@ KtCallExpression(168,177): 'MyClass()'
 KtNameReferenceExpression(168,175): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -116,13 +112,13 @@ KtParameter(195,205): 'a: MyClass'
   null
 
 KtTypeReference(198,205): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtUserType(198,205): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -130,8 +126,7 @@ KtUserType(198,205): 'MyClass'
 KtNameReferenceExpression(198,205): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -149,7 +144,7 @@ KtBlockExpression(222,259): '{'
   null
 
 KtCallExpression(228,244): 'foo(MyClass.bar)'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /foo(a: MyClass): kotlin.Unit
     ]
@@ -158,8 +153,7 @@ KtCallExpression(228,244): 'foo(MyClass.bar)'
 KtNameReferenceExpression(228,231): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /foo(a: MyClass): kotlin.Unit
     ]
@@ -172,17 +166,16 @@ KtValueArgument(232,243): 'MyClass.bar'
   null
 
 KtDotQualifiedExpression(232,243): 'MyClass.bar'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       val bar: MyClass2
     ]
-    diagnostic = ERROR<UNRESOLVED_REFERENCE_WRONG_RECEIVER: Candidate 'val MyClass2.Companion.bar: MyClass2' is inapplicable because of a receiver type mismatch. Actual receiver type is 'MyClass.Companion'.>
+    diagnostic = ERROR<UNRESOLVED_REFERENCE_WRONG_RECEIVER: Candidate 'val MyClass2.Companion.bar: MyClass2' is inapplicable because of a receiver type mismatch.>
 
 KtNameReferenceExpression(232,239): 'MyClass'
   isImplicitReferenceToCompanion: true
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.Companion
     ]
@@ -190,15 +183,14 @@ KtNameReferenceExpression(232,239): 'MyClass'
 KtNameReferenceExpression(240,243): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       val bar: MyClass2
     ]
-    diagnostic = ERROR<UNRESOLVED_REFERENCE_WRONG_RECEIVER: Candidate 'val MyClass2.Companion.bar: MyClass2' is inapplicable because of a receiver type mismatch. Actual receiver type is 'MyClass.Companion'.>
+    diagnostic = ERROR<UNRESOLVED_REFERENCE_WRONG_RECEIVER: Candidate 'val MyClass2.Companion.bar: MyClass2' is inapplicable because of a receiver type mismatch.>
 
 KtCallExpression(249,257): 'foo(bar)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo(a: MyClass): kotlin.Unit
     ]
@@ -206,8 +198,7 @@ KtCallExpression(249,257): 'foo(bar)'
 KtNameReferenceExpression(249,252): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo(a: MyClass): kotlin.Unit
     ]
@@ -221,8 +212,7 @@ KtValueArgument(253,256): 'bar'
 KtNameReferenceExpression(253,256): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'bar'.>
 
@@ -242,19 +232,19 @@ KtProperty(302,357): 'val MyClass2.Companion.bar: MyClass2 get() = MyClass2()'
   null
 
 KtTypeReference(306,324): 'MyClass2.Companion'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2.Companion
     ]
 
 KtUserType(306,324): 'MyClass2.Companion'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2.Companion
     ]
 
 KtUserType(306,314): 'MyClass2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
@@ -262,8 +252,7 @@ KtUserType(306,314): 'MyClass2'
 KtNameReferenceExpression(306,314): 'MyClass2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
@@ -271,20 +260,19 @@ KtNameReferenceExpression(306,314): 'MyClass2'
 KtNameReferenceExpression(315,324): 'Companion'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2.Companion
     ]
 
 KtTypeReference(330,338): 'MyClass2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
 
 KtUserType(330,338): 'MyClass2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
@@ -292,8 +280,7 @@ KtUserType(330,338): 'MyClass2'
 KtNameReferenceExpression(330,338): 'MyClass2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
@@ -305,7 +292,7 @@ KtParameterList(342,344): '()'
   null
 
 KtCallExpression(347,357): 'MyClass2()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): MyClass2
     ]
@@ -313,8 +300,7 @@ KtCallExpression(347,357): 'MyClass2()'
 KtNameReferenceExpression(347,355): 'MyClass2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
@@ -332,13 +318,13 @@ KtParameter(368,379): 'a: MyClass2'
   null
 
 KtTypeReference(371,379): 'MyClass2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
 
 KtUserType(371,379): 'MyClass2'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
@@ -346,8 +332,7 @@ KtUserType(371,379): 'MyClass2'
 KtNameReferenceExpression(371,379): 'MyClass2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2
     ]
@@ -365,7 +350,7 @@ KtBlockExpression(397,437): '{'
   null
 
 KtCallExpression(403,421): 'foo2(MyClass2.bar)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo2(a: MyClass2): kotlin.Unit
     ]
@@ -373,8 +358,7 @@ KtCallExpression(403,421): 'foo2(MyClass2.bar)'
 KtNameReferenceExpression(403,407): 'foo2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo2(a: MyClass2): kotlin.Unit
     ]
@@ -386,7 +370,7 @@ KtValueArgument(408,420): 'MyClass2.bar'
   null
 
 KtDotQualifiedExpression(408,420): 'MyClass2.bar'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val bar: MyClass2
     ]
@@ -394,8 +378,7 @@ KtDotQualifiedExpression(408,420): 'MyClass2.bar'
 KtNameReferenceExpression(408,416): 'MyClass2'
   isImplicitReferenceToCompanion: true
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass2.Companion
     ]
@@ -403,14 +386,13 @@ KtNameReferenceExpression(408,416): 'MyClass2'
 KtNameReferenceExpression(417,420): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val bar: MyClass2
     ]
 
 KtCallExpression(426,435): 'foo2(bar)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo2(a: MyClass2): kotlin.Unit
     ]
@@ -418,8 +400,7 @@ KtCallExpression(426,435): 'foo2(bar)'
 KtNameReferenceExpression(426,430): 'foo2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo2(a: MyClass2): kotlin.Unit
     ]
@@ -433,8 +414,7 @@ KtValueArgument(431,434): 'bar'
 KtNameReferenceExpression(431,434): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val bar: MyClass2
     ]

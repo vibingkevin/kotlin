@@ -2,7 +2,6 @@ depends = CFCGTypes CFNetwork CoreFoundation CoreFoundationBase Foundation Secur
 language = Objective-C
 package = platform.WatchConnectivity
 modules = WatchConnectivity
-apiNotesSwiftName = true
 
 compilerOpts = -framework WatchConnectivity
 linkerOpts = -framework WatchConnectivity

@@ -18,14 +18,13 @@ import org.jetbrains.kotlin.ir.symbols.*
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.name.Name
-import org.jetbrains.kotlin.util.OperatorNameConventions
 import org.jetbrains.kotlinx.atomicfu.compiler.backend.AtomicArray
 import org.jetbrains.kotlinx.atomicfu.compiler.backend.AtomicHandlerType
 import org.jetbrains.kotlinx.atomicfu.compiler.backend.VolatilePropertyReference
 import org.jetbrains.kotlinx.atomicfu.compiler.backend.atomicfuRender
 import org.jetbrains.kotlinx.atomicfu.compiler.backend.common.AbstractAtomicfuTransformer.Companion.VOLATILE
-import org.jetbrains.kotlinx.atomicfu.compiler.backend.hasStaticBackingField
 import org.jetbrains.kotlinx.atomicfu.compiler.diagnostic.AtomicfuErrorMessages.CONSTRAINTS_MESSAGE
+import java.util.concurrent.atomic.AtomicInteger
 
 abstract class AbstractAtomicfuIrBuilder(
     protected val irBuiltIns: IrBuiltIns,
@@ -62,20 +61,11 @@ abstract class AbstractAtomicfuIrBuilder(
      *                                                 }
      *                                             }
      */
-    abstract fun irCallFunction(
+    abstract fun irCallFunction (
         symbol: IrSimpleFunctionSymbol,
         arguments: List<IrExpression?>,
         valueType: IrType
     ): IrCall
-
-    protected fun irUnaryMinus(value: IrExpression?): IrExpression? {
-        if (value == null) return null
-        val klass = value.type.getClass() ?: error("No class found for type ${value.type}: ${value.dump()}")
-        val unaryMinus = klass.functions.single {
-            it.name == OperatorNameConventions.UNARY_MINUS && it.hasShape(dispatchReceiver = true)
-        }.symbol
-        return irCallFunction(unaryMinus, listOf(value), value.type)
-    }
 
     protected fun invokeFunctionOnAtomicHandlerClass(
         getAtomicHandler: IrExpression,
@@ -88,17 +78,11 @@ abstract class AbstractAtomicfuIrBuilder(
         val functionSymbol = when (functionName) {
             "get", "<get-value>", "getValue" -> atomicHandlerClassSymbol.getSimpleFunction("get")
             "set", "<set-value>", "setValue", "lazySet" -> atomicHandlerClassSymbol.getSimpleFunction("set")
-            "plusAssign", "minusAssign" -> atomicHandlerClassSymbol.getSimpleFunction("getAndAdd")
             else -> atomicHandlerClassSymbol.getSimpleFunction(functionName)
         } ?: error("No $functionName function found in ${atomicHandlerClassSymbol.owner.render()}")
-        val modifiedArgs = if (functionName == "minusAssign") {
-            valueArguments.dropLast(1) + irUnaryMinus(valueArguments.last())
-        } else {
-            valueArguments
-        }
         return irCallFunction(
             functionSymbol,
-            listOf(getAtomicHandler) + modifiedArgs,
+            listOf(getAtomicHandler) + valueArguments,
             valueType
         )
     }
@@ -121,18 +105,18 @@ abstract class AbstractAtomicfuIrBuilder(
     protected fun irVolatileField(
         name: String,
         valueType: IrType,
-        originalField: IrField,
+        annotations: List<IrAnnotation>,
         parentContainer: IrDeclarationContainer,
     ): IrField {
         return context.irFactory.buildField {
             this.name = Name.identifier(name + VOLATILE)
             this.type = valueType
             isFinal = false
-            isStatic = parentContainer is IrFile || originalField.isStatic
+            isStatic = parentContainer is IrFile
             visibility = DescriptorVisibilities.PRIVATE
             origin = AbstractAtomicSymbols.ATOMICFU_GENERATED_FIELD
         }.apply {
-            this.annotations = originalField.annotations + atomicfuSymbols.volatileAnnotation
+            this.annotations = annotations + atomicfuSymbols.volatileAnnotation
             this.parent = parentContainer
         }
     }
@@ -147,7 +131,7 @@ abstract class AbstractAtomicfuIrBuilder(
         return buildAndInitializeNewField(atomicfuField, parentContainer) { atomicFactoryCall: IrExpression? ->
             val valueType = atomicfuSymbols.atomicToPrimitiveType(atomicfuField.type as IrSimpleType)
             val initValue = atomicFactoryCall?.getAtomicFactoryValueArgument()
-            buildVolatileFieldOfType(atomicfuProperty.name.asString(), valueType, atomicfuField, initValue, parentContainer)
+            buildVolatileFieldOfType(atomicfuProperty.name.asString(), valueType, atomicfuField.annotations, initValue, parentContainer)
         }
     }
 
@@ -161,7 +145,7 @@ abstract class AbstractAtomicfuIrBuilder(
     abstract fun buildVolatileFieldOfType(
         name: String,
         valueType: IrType,
-        originalField: IrField,
+        annotations: List<IrAnnotation>,
         initExpr: IrExpression?,
         parentContainer: IrDeclarationContainer,
     ): IrField
@@ -172,7 +156,7 @@ abstract class AbstractAtomicfuIrBuilder(
             volatileField,
             atomicfuProperty.visibility,
             isVar = true,
-            isStatic = atomicfuProperty.hasStaticBackingField,
+            isStatic = false,
             parentContainer
         )
         return VolatilePropertyReference(volatileProperty)
@@ -192,7 +176,7 @@ abstract class AbstractAtomicfuIrBuilder(
             atomicArrayField,
             atomicfuProperty.visibility,
             isVar = false,
-            isStatic = parentContainer is IrFile || atomicfuProperty.hasStaticBackingField,
+            isStatic = parentContainer is IrFile,
             parentContainer
         )
         return AtomicArray(atomicArrayProperty)
@@ -331,7 +315,7 @@ abstract class AbstractAtomicfuIrBuilder(
 
     fun irPropertyReference(property: IrProperty, classReceiver: IrExpression?): IrPropertyReferenceImpl {
         val backingField = requireNotNull(property.backingField) { "Backing field of the property $property should not be null" }
-        val isInstanceProperty = property.parentClassOrNull != null && !backingField.isStatic
+        val isInstanceProperty = property.parentClassOrNull != null
         val receiversCount = if (isInstanceProperty && classReceiver == null) 1 else 0
         val kPropertyClass = irBuiltIns.getKPropertyClass(property.isVar, receiversCount).owner
         val substitutionMap = mutableMapOf<IrTypeParameterSymbol, IrType>()
@@ -343,10 +327,7 @@ abstract class AbstractAtomicfuIrBuilder(
             type = kPropertyClass.defaultType.substitute(substitutionMap),
             symbol = property.symbol,
             typeArgumentsCount = 0,
-            // Referring a field may violate visibility checks,
-            // but at the same time the field is not needed anywhere down the pipeline,
-            // so we can use value null here. See KT-85180.
-            field = null,
+            field = backingField.symbol,
             getter = property.getter?.symbol,
             setter = property.setter?.symbol
         ).apply {

@@ -13,23 +13,20 @@ import org.jetbrains.kotlin.backend.common.reportLoadingProblemsIfAny
 import org.jetbrains.kotlin.backend.common.serialization.DescriptorByIdSignatureFinderImpl
 import org.jetbrains.kotlin.backend.common.serialization.DeserializationStrategy
 import org.jetbrains.kotlin.backend.common.serialization.signature.IdSignatureDescriptor
+import org.jetbrains.kotlin.backend.jvm.JvmGeneratorExtensionsImpl
 import org.jetbrains.kotlin.backend.jvm.JvmIrTypeSystemContext
 import org.jetbrains.kotlin.backend.jvm.overrides.IrJavaIncompatibilityRulesOverridabilityCondition
-import org.jetbrains.kotlin.ir.backend.jklib.JKlibFieldShadowingOverridabilityCondition
 import org.jetbrains.kotlin.builtins.jvm.JvmBuiltInClassDescriptorFactory
 import org.jetbrains.kotlin.builtins.jvm.JvmBuiltIns
 import org.jetbrains.kotlin.builtins.jvm.JvmBuiltInsPackageFragmentProvider
-import org.jetbrains.kotlin.cli.jklib.config.klibPaths
 import org.jetbrains.kotlin.cli.jvm.compiler.AllJavaSourcesInProjectScope
 import org.jetbrains.kotlin.cli.jvm.compiler.NoScopeRecordCliBindingTrace
 import org.jetbrains.kotlin.cli.jvm.compiler.VfsBasedProjectEnvironment
 import org.jetbrains.kotlin.cli.jvm.compiler.toAbstractProjectFileSearchScope
 import org.jetbrains.kotlin.cli.pipeline.CheckCompilationErrors
 import org.jetbrains.kotlin.cli.pipeline.PipelinePhase
+import org.jetbrains.kotlin.config.*
 import org.jetbrains.kotlin.config.CommonConfigurationKeys.MODULE_NAME
-import org.jetbrains.kotlin.config.CompilerConfiguration
-import org.jetbrains.kotlin.config.languageVersionSettings
-import org.jetbrains.kotlin.config.zipFileSystemAccessor
 import org.jetbrains.kotlin.container.get
 import org.jetbrains.kotlin.context.ContextForNewModule
 import org.jetbrains.kotlin.context.ProjectContext
@@ -91,7 +88,7 @@ object JKlibIrCompilationPhase :
 
         val projectEnvironment = input.projectEnvironment
 
-        val klibFiles = configuration.klibPaths + klib.absolutePathString()
+        val klibFiles = configuration.getList(JVMConfigurationKeys.KLIB_PATHS) + klib.absolutePathString()
         val projectContext = ProjectContext(projectEnvironment.project, "TopDownAnalyzer for JKlib")
         val storageManager = projectContext.storageManager
         val builtIns = JvmBuiltIns(projectContext.storageManager, JvmBuiltIns.Kind.FROM_DEPENDENCIES)
@@ -124,10 +121,7 @@ object JKlibIrCompilationPhase :
             symbolTable = symbolTable,
             descriptorMangler = mangler,
             typeSystemContextFactory = ::JvmIrTypeSystemContext,
-            externalOverridabilityConditions = listOf(
-                IrJavaIncompatibilityRulesOverridabilityCondition(),
-                JKlibFieldShadowingOverridabilityCondition,
-            ),
+            externalOverridabilityConditions = listOf(IrJavaIncompatibilityRulesOverridabilityCondition()),
         )
 
         // Deserialize modules
@@ -146,10 +140,11 @@ object JKlibIrCompilationPhase :
             }
         }
 
-        linker.createAndRegisterModuleDeserializer(
+        linker.deserializeIrModuleHeader(
             jarDepsModuleDescriptor,
             null,
             { DeserializationStrategy.ALL },
+            jarDepsModuleDescriptor.name.asString(),
         )
 
         @OptIn(InternalSymbolFinderAPI::class) 
@@ -174,8 +169,13 @@ object JKlibIrCompilationPhase :
             symbolTable,
             irBuiltIns,
             linker = linker,
+            messageCollector = 
+            @OptIn(MessageCollectorAccess::class) /* deprecated in IrPluginContext */ 
+            configuration.messageCollector,
+            
         )
 
+        linker.init(null)
         ExternalDependenciesGenerator(symbolTable, listOf(linker)).generateUnboundSymbolsAsDependencies()
         linker.postProcess(irBuiltIns, inOrAfterLinkageStep = true)
 

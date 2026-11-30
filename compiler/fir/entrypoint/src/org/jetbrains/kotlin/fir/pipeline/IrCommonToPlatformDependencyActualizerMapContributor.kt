@@ -13,7 +13,7 @@ import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
 import org.jetbrains.kotlin.fir.declarations.fullyExpandedClass
 import org.jetbrains.kotlin.fir.moduleData
 import org.jetbrains.kotlin.fir.resolve.providers.impl.FirCachingCompositeSymbolProvider
-import org.jetbrains.kotlin.fir.resolve.providers.impl.FirCommonDeclarationsMappingCollectingSymbolProvider
+import org.jetbrains.kotlin.fir.resolve.providers.impl.FirCommonDeclarationsMappingSymbolProvider
 import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
 import org.jetbrains.kotlin.fir.session.NativeForwardDeclarationsSymbolProvider
 import org.jetbrains.kotlin.fir.session.structuredProviders
@@ -28,8 +28,8 @@ import org.jetbrains.kotlin.utils.addToStdlib.shouldNotBeCalled
 
 class IrCommonToPlatformDependencyActualizerMapContributor private constructor(
     private val platformSession: FirSession,
-    private val platformMappingProviders: List<FirCommonDeclarationsMappingCollectingSymbolProvider>,
-    private val commonMappingProviders: List<FirCommonDeclarationsMappingCollectingSymbolProvider>,
+    private val platformMappingProvider: FirCommonDeclarationsMappingSymbolProvider,
+    private val commonMappingProviders: List<FirCommonDeclarationsMappingSymbolProvider>,
     private val componentsPerSession: Map<FirSession, Fir2IrComponents>,
 ) : IrActualizerMapContributor() {
     companion object {
@@ -37,13 +37,13 @@ class IrCommonToPlatformDependencyActualizerMapContributor private constructor(
             platformSession: FirSession,
             componentsPerSession: Map<FirSession, Fir2IrComponents>,
         ): IrCommonToPlatformDependencyActualizerMapContributor? {
-            val mappingProviders = mutableListOf<FirCommonDeclarationsMappingCollectingSymbolProvider>()
+            val mappingProviders = mutableListOf<FirCommonDeclarationsMappingSymbolProvider>()
 
             fun process(session: FirSession) {
-                val mappingProvidersOfSession = (session.symbolProvider as FirCachingCompositeSymbolProvider)
+                val mappingProvidersOfSesssion = (session.symbolProvider as FirCachingCompositeSymbolProvider)
                     .providers
-                    .filterIsInstance<FirCommonDeclarationsMappingCollectingSymbolProvider>()
-                mappingProviders.addAll(mappingProvidersOfSession)
+                    .filterIsInstance<FirCommonDeclarationsMappingSymbolProvider>()
+                mappingProviders.addAll(mappingProvidersOfSesssion)
                 for (dependency in session.moduleData.dependsOnDependencies) {
                     process(dependency.session)
                 }
@@ -52,9 +52,10 @@ class IrCommonToPlatformDependencyActualizerMapContributor private constructor(
 
             val [platformMappingProviders, commonMappingProviders] = mappingProviders.partition { it.session == platformSession }
             if (platformMappingProviders.isEmpty()) return null
+            val platformMappingProvider = platformMappingProviders.single()
             return IrCommonToPlatformDependencyActualizerMapContributor(
                 platformSession,
-                platformMappingProviders,
+                platformMappingProvider,
                 commonMappingProviders,
                 componentsPerSession
             )
@@ -109,10 +110,10 @@ class IrCommonToPlatformDependencyActualizerMapContributor private constructor(
 
         fun handleCloneable() {
             val classId = StandardClassIds.Cloneable
-            val fromPlatform = platformMappingProviders.firstNotNullOfOrNull { it.platformSymbolProvider.getClassLikeSymbolByClassId(classId) } ?: return
-            val fromCommon = platformMappingProviders.firstNotNullOfOrNull { it.commonSymbolProvider.getClassLikeSymbolByClassId(classId) }
+            val fromPlatform = platformMappingProvider.platformSymbolProvider.getClassLikeSymbolByClassId(classId) ?: return
+            val fromCommon = platformMappingProvider.commonSymbolProvider.getClassLikeSymbolByClassId(classId)
             if (fromCommon != null) return
-            val fromShared = platformSession.structuredProviders.sharedProvider.getClassLikeSymbolByClassId(classId) ?: return
+            val fromShared = platformMappingProvider.session.structuredProviders.sharedProvider.getClassLikeSymbolByClassId(classId) ?: return
             processPairOfClasses(fromShared, fromPlatform)
         }
 
@@ -122,13 +123,6 @@ class IrCommonToPlatformDependencyActualizerMapContributor private constructor(
                 val commonFirClassSymbol = pair.platformClass ?: pair.commonClass ?: continue
                 val platformFirClassSymbol = platformSession.symbolProvider.getClassLikeSymbolByClassId(commonFirClassSymbol.classId)!!
                 processPairOfClasses(commonFirClassSymbol, platformFirClassSymbol)
-            }
-        }
-
-        for (platformMappingProvider in platformMappingProviders) {
-            for ((commonClass, platformClass) in platformMappingProvider.classMapping.values.toList()) {
-                if (commonClass == null || platformClass == null) continue
-                processPairOfClasses(commonClass, platformClass)
             }
         }
 
@@ -144,26 +138,24 @@ class IrCommonToPlatformDependencyActualizerMapContributor private constructor(
     @OptIn(UnsafeDuringIrConstructionAPI::class)
     private val topLevelCallablesMap by lazy {
         buildMap {
-            for (platformMappingProvider in platformMappingProviders) {
-                for ([commonFirSymbol, platformFirSymbol] in platformMappingProvider.commonCallableToPlatformCallableMap) {
-                    val commonIrSymbol = commonFirSymbol.toIrSymbol()
-                    val platformIrSymbol = platformFirSymbol.toIrSymbol()
-                    put(commonIrSymbol, platformIrSymbol)
+            for ([commonFirSymbol, platformFirSymbol] in platformMappingProvider.commonCallableToPlatformCallableMap) {
+                val commonIrSymbol = commonFirSymbol.toIrSymbol()
+                val platformIrSymbol = platformFirSymbol.toIrSymbol()
+                put(commonIrSymbol, platformIrSymbol)
 
-                    if (commonIrSymbol is IrPropertySymbol && platformIrSymbol is IrPropertySymbol) {
-                        val commonIrGetterSymbol = commonIrSymbol.owner.getter?.symbol
-                        val platformIrGetterSymbol = platformIrSymbol.owner.getter?.symbol
+                if (commonIrSymbol is IrPropertySymbol && platformIrSymbol is IrPropertySymbol) {
+                    val commonIrGetterSymbol = commonIrSymbol.owner.getter?.symbol
+                    val platformIrGetterSymbol = platformIrSymbol.owner.getter?.symbol
 
-                        if (commonIrGetterSymbol != null && platformIrGetterSymbol != null) {
-                            put(commonIrGetterSymbol, platformIrGetterSymbol)
-                        }
+                    if (commonIrGetterSymbol != null && platformIrGetterSymbol != null) {
+                        put(commonIrGetterSymbol, platformIrGetterSymbol)
+                    }
 
-                        val commonIrSetterSymbol = commonIrSymbol.owner.setter?.symbol
-                        val platformIrSetterSymbol = platformIrSymbol.owner.setter?.symbol
+                    val commonIrSetterSymbol = commonIrSymbol.owner.setter?.symbol
+                    val platformIrSetterSymbol = platformIrSymbol.owner.setter?.symbol
 
-                        if (commonIrSetterSymbol != null && platformIrSetterSymbol != null) {
-                            put(commonIrSetterSymbol, platformIrSetterSymbol)
-                        }
+                    if (commonIrSetterSymbol != null && platformIrSetterSymbol != null) {
+                        put(commonIrSetterSymbol, platformIrSetterSymbol)
                     }
                 }
             }
@@ -177,7 +169,7 @@ class IrCommonToPlatformDependencyActualizerMapContributor private constructor(
 
     override fun actualizeClass(classId: ClassId): IrClassSymbol? {
         val symbol = platformSession.symbolProvider.getClassLikeSymbolByClassId(classId) ?: return null
-        val fullyExpandedClass = symbol.fullyExpandedClass(platformSession) ?: return null
+        val fullyExpandedClass = symbol.fullyExpandedClass(platformMappingProvider.session) ?: return null
         if (fullyExpandedClass.moduleData !in dependencyToSourceSession) return null
         return fullyExpandedClass.toIrSymbol() as? IrClassSymbol
     }

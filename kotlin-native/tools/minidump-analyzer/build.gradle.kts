@@ -4,6 +4,7 @@ import org.jetbrains.kotlin.tools.ToolExecutionTask
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("native")
 }
@@ -86,7 +87,7 @@ val sourcesToBuildExecutable = listOf(
         "src/third_party/libdisasm/x86_operand_list.c",
 )
 
-val breakpadRoot = configurations.create("breakpadRoot") {
+val breakpadRoot by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
     attributes {
@@ -141,7 +142,7 @@ native {
     }
 }
 
-val nativeExecutable = configurations.create("nativeExecutable") {
+val nativeExecutable by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
     attributes {

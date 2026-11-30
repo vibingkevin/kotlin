@@ -115,12 +115,6 @@ public class SerializationFirLightTreeBlackBoxTestGenerated extends AbstractSeri
     }
 
     @Test
-    @TestMetadata("encodeDefaultArrayContentEquals.kt")
-    public void testEncodeDefaultArrayContentEquals() {
-      run("encodeDefaultArrayContentEquals.kt");
-    }
-
-    @Test
     @TestMetadata("enumsAreCached.kt")
     public void testEnumsAreCached() {
       run("enumsAreCached.kt");
@@ -181,15 +175,15 @@ public class SerializationFirLightTreeBlackBoxTestGenerated extends AbstractSeri
     }
 
     @Test
-    @TestMetadata("generics.kt")
-    public void testGenerics() {
-      run("generics.kt");
+    @TestMetadata("genericWithClassUpperBoundMultiModule.kt")
+    public void testGenericWithClassUpperBoundMultiModule() {
+      run("genericWithClassUpperBoundMultiModule.kt");
     }
 
     @Test
-    @TestMetadata("genericsExtended.kt")
-    public void testGenericsExtended() {
-      run("genericsExtended.kt");
+    @TestMetadata("generics.kt")
+    public void testGenerics() {
+      run("generics.kt");
     }
 
     @Test
@@ -516,6 +510,12 @@ public class SerializationFirLightTreeBlackBoxTestGenerated extends AbstractSeri
     @TestMetadata("externalSerializers.kt")
     public void testExternalSerializers() {
       run("externalSerializers.kt");
+    }
+
+    @Test
+    @TestMetadata("genericWithClassUpperBound.kt")
+    public void testGenericWithClassUpperBound() {
+      run("genericWithClassUpperBound.kt");
     }
 
     @Test

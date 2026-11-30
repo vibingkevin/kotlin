@@ -81,7 +81,7 @@ class FileVisitorBuilderTest : AbstractPathTest() {
     @Test
     fun overrideInAlreadyBuilt() {
         val builder: FileVisitorBuilder
-        val _ = fileVisitor { builder = this }
+        fileVisitor { builder = this }
         assertFailsWith<IllegalStateException> {
             builder.onVisitFile { _, _ -> FileVisitResult.CONTINUE }
         }

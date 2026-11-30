@@ -5,49 +5,49 @@
 
 package org.jetbrains.kotlin.wasm.ir
 
-import org.jetbrains.kotlin.testFederation.MustRunAlways
-import org.junit.jupiter.api.Disabled
-import org.junit.jupiter.api.Test
+import org.jetbrains.kotlin.testFederation.SmokeTest
+import org.junit.Ignore
+import org.junit.Test
 
 class BinaryCodecTest {
-    @MustRunAlways
+    @SmokeTest
     @Test
     fun core() {
         runSpecTests("core", wasmTestSuitePath, emptyList())
     }
 
     @Test
-    @Disabled
+    @Ignore
     fun `bulk-memory-operations`() =
         testProposal("bulk-memory-operations")
 
     @Test
-    @Disabled
+    @Ignore
     fun `exception-handling`() =
         testProposal("exception-handling")
 
     @Test
-    @Disabled
+    @Ignore
     fun `function-references`() =
         testProposal("function-references")
 
     @Test
-    @Disabled
+    @Ignore
     fun `reference-types`() =
         testProposal("reference-types", ignoreFiles = listOf("ref_func.wast"))
 
     @Test
-    @Disabled
+    @Ignore
     fun simd() =
         testProposal("simd")
 
     @Test
-    @Disabled
+    @Ignore
     fun `tail-call`() =
         testProposal("tail-call")
 
     @Test
-    @Disabled
+    @Ignore
     fun threads() =
         testProposal("threads")
 }

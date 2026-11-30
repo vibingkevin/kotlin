@@ -14,6 +14,7 @@ import org.jetbrains.kotlin.backend.jvm.localClassType
 import org.jetbrains.kotlin.backend.jvm.mapping.IrCallableMethod
 import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.codegen.*
+import org.jetbrains.kotlin.codegen.AsmUtil.genThrow
 import org.jetbrains.kotlin.codegen.AsmUtil.isPrimitive
 import org.jetbrains.kotlin.codegen.coroutines.withInstructionAdapter
 import org.jetbrains.kotlin.codegen.inline.*
@@ -21,6 +22,7 @@ import org.jetbrains.kotlin.codegen.state.GenerationState
 import org.jetbrains.kotlin.codegen.state.KotlinTypeMapperBase
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.expressions.*
+import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.isUnit
 import org.jetbrains.kotlin.ir.util.dump
 import org.jetbrains.kotlin.ir.util.getPackageFragment
@@ -46,9 +48,6 @@ class IrInlineCodegen(
     private val sourceCompiler: SourceCompilerForInline,
     private val reifiedTypeInliner: ReifiedTypeInliner,
     private val markInlinedSuspensionPointAsUnitReturning: Boolean,
-    // Whether this is the call to the underlying function in a `$default` stub, which
-    // could not be handled because the two disagree on the JVM parameter layout. See KT-89206.
-    private val isDefaultStubCallToImplementation: Boolean,
 ) : IrInlineCallGenerator {
 
     private val inlineArgumentsInPlace = canInlineArgumentsInPlace()
@@ -88,6 +87,11 @@ class IrInlineCodegen(
                 e, sourceCompiler.callElement as? PsiElement
             )
         }
+    }
+
+    override fun genCycleStub(text: String, codegen: ExpressionCodegen) {
+        leaveTemps()
+        genThrow(codegen.visitor, "java/lang/UnsupportedOperationException", "Call is part of inline cycle: $text")
     }
 
     override fun beforeCallStart() {
@@ -163,12 +167,10 @@ class IrInlineCodegen(
                     //         .let {}
                     //   * Inline parameters.
                     //   * Continuation argument.
-                    //   * An unchanged `$default` stub parameter whose slot already has a local variable table entry.
                     val argValue = if (
                         (irValueParameter.parent as IrDeclaration).isInlineOnly() && irValueParameter.kind != IrParameterKind.ExtensionReceiver ||
                         irValueParameter.isInlineParameter() ||
-                        irValueParameter.origin == JvmLoweredDeclarationOrigin.CONTINUATION_CLASS ||
-                        isDefaultStubCallToImplementation
+                        irValueParameter.origin == JvmLoweredDeclarationOrigin.CONTINUATION_CLASS
                     ) {
                         codegen.genOrGetLocal(argumentExpression, parameterType, irValueParameter.type, blockInfo, eraseType = true)
                     } else {
@@ -339,7 +341,6 @@ class IrInlineCodegen(
             maskStartIndex,
             maskStartIndex + maskValues.size,
             skipLineNumbers = codegen.isNoLineNumberScope,
-            skipParameterLocalVariables = isDefaultStubCallToImplementation,
         ) //with captured
 
         val remapper = LocalVarRemapper(parameters, initialFrameSize)
@@ -434,7 +435,7 @@ class IrInlineCodegen(
         processor.substituteLocalVarTable(intoNode)
     }
 
-    override fun leaveTemps() {
+    private fun leaveTemps() {
         invocationParamBuilder.listAllParams().asReversed().forEach { param ->
             if (!param.isSkippedOrRemapped || CapturedParamInfo.isSynthetic(param)) {
                 codegen.frameMap.leaveTemp(param.type)

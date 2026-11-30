@@ -16,7 +16,7 @@ kotlin {
                 api(project(":benchmarksReports"))
 
                 implementation(kotlin("stdlib"))
-                implementation("org.jetbrains.kotlinx:kotlinx-cli:0.3.6")
+                implementation("org.jetbrains.kotlinx:kotlinx-cli:0.3.5")
             }
             kotlin.srcDir("src/main/kotlin")
         }
@@ -26,7 +26,7 @@ kotlin {
         mingwMain {
             kotlin.srcDir("src/main/kotlin-native/mingw")
         }
-        val posixMain = create("posixMain") {
+        val posixMain by creating {
             dependsOn(nativeMain.get())
             kotlin.srcDir("src/main/kotlin-native/posix")
         }

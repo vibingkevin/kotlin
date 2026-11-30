@@ -27,7 +27,6 @@
 # runtime classpath expected by the compiler to ProGuard is also challenging, as well as redundant, in that we need only a small portion
 # of its functionality and everything else would be stripped anyway. Hence, here we suppress warnings coming from such code in hope it
 # is not actually needed at runtime.
--dontwarn org.jetbrains.kotlin.analysis.decompiler.**
 -dontwarn org.jetbrains.kotlin.psi.**
 -dontwarn org.jetbrains.kotlin.kdoc.psi.**
 -dontwarn org.jetbrains.kotlin.type.MapPsiToAsmDesc
@@ -40,3 +39,16 @@
 -dontwarn org.jetbrains.kotlin.com.google.common.hash.**
 -dontwarn org.jetbrains.kotlin.org.apache.log4j.**
 -dontwarn org.jetbrains.kotlin.cli.**
+
+# Optional annotations on coroutine implementation classes; not executable dependencies.
+-dontwarn org.jetbrains.kotlin.org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
+-dontwarn android.annotation.SuppressLint
+
+# KLIB metadata discovers these implementations through META-INF/services.
+-keep class org.jetbrains.kotlin.library.abi.impl.CInteropLibraryAbiReader { public *; }
+-keep class org.jetbrains.kotlin.library.abi.impl.kotlinx.metadata.klib.impl.KlibMetadataExtensions { public *; }
+-keep class org.jetbrains.kotlin.library.abi.impl.metadata.internal.common.BuiltInMetadataExtensions { public *; }
+# DefaultBuiltIns loads its implementation through ServiceLoader for metadata-to-IR conversion.
+-keep class org.jetbrains.kotlin.serialization.deserialization.builtins.BuiltInsLoaderImpl { public *; }
+# DefaultBuiltIns also initializes the overridability conditions registered by compiler fragments.
+-keep class * implements org.jetbrains.kotlin.resolve.ExternalOverridabilityCondition { public *; }

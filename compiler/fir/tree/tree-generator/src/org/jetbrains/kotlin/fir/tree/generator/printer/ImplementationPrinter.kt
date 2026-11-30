@@ -18,8 +18,7 @@ import org.jetbrains.kotlin.generators.util.printBlock
 import org.jetbrains.kotlin.utils.withIndent
 
 private class ImplementationFieldPrinter(printer: ImportCollectingPrinter) : AbstractFieldPrinter<Field>(printer) {
-    override fun forceMutable(field: Field): Boolean =
-        field.isMutable && (field !is ListField || field.isMutableOrEmptyList || field.isAssignableList)
+    override fun forceMutable(field: Field): Boolean = field.isMutable && (field !is ListField || field.isMutableOrEmptyList)
 
     override fun actualTypeOfField(field: Field) = field.getMutableType()
 
@@ -63,10 +62,7 @@ internal class ImplementationPrinter(
                 is SimpleField ->
                     println("$name = ${name}${call()}transform(transformer, data)")
 
-                is ListField -> if (isAssignableList) {
-                    addImport(transformSingleImport)
-                    println("$name = ${name}.map { it.transformSingle(transformer, data) }")
-                } else {
+                is ListField -> {
                     addImport(transformInPlaceImport)
                     println("${name}.transformInplace(transformer, data)")
                 }
@@ -319,7 +315,7 @@ internal class ImplementationPrinter(
                     when {
                         field.implementationDefaultStrategy!!.withGetter -> {}
 
-                        field is ListField && !field.isMutableOrEmptyList && !field.isAssignableList -> {
+                        field is ListField && !field.isMutableOrEmptyList -> {
                             println("if (${field.name} === $newValue) return")
                             println("${field.name}.clear()")
                             println("${field.name}.addAll($newValue)")
@@ -330,7 +326,7 @@ internal class ImplementationPrinter(
                                 println("require($newValue != null)")
                             }
                             print("${field.name} = $newValue")
-                            if (field is ListField && field.isMutableOrEmptyList && !field.isAssignableList) {
+                            if (field is ListField && field.isMutableOrEmptyList) {
                                 addImport(toMutableOrEmptyImport)
                                 print(".toMutableOrEmpty()")
                             }

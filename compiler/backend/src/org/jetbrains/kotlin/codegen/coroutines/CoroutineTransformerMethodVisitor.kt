@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.codegen.optimization.fixStack.FixStackMethodTransfor
 import org.jetbrains.kotlin.codegen.state.JvmBackendConfig
 import org.jetbrains.kotlin.load.java.JvmAbi
 import org.jetbrains.kotlin.resolve.jvm.AsmTypes
+import org.jetbrains.kotlin.resolve.jvm.diagnostics.JvmDeclarationOrigin
 import org.jetbrains.kotlin.utils.addToStdlib.popLast
 import org.jetbrains.kotlin.utils.sure
 import org.jetbrains.org.objectweb.asm.Label
@@ -82,7 +83,6 @@ class CoroutineTransformerMethodVisitor(
     private var dataIndex = if (isForNamedFunction) -1 else 1
 
     private var generatedCodeMarkers: GeneratedCodeMarkers? = null
-    private var shouldHoistThrowOnFailure: Boolean = false
 
     override fun performTransformations(methodNode: MethodNode) {
         if (config.enhancedCoroutinesDebugging) {
@@ -142,8 +142,6 @@ class CoroutineTransformerMethodVisitor(
         for (suspensionPoint in suspensionPoints) {
             splitTryCatchBlocksContainingSuspensionPoint(methodNode, suspensionPoint)
         }
-
-        shouldHoistThrowOnFailure = !isForNamedFunction && suspensionPoints.none { it.hasEnclosingTryCatch }
 
         // Actual max stack might be increased during the previous phases
         methodNode.updateMaxStack()
@@ -331,11 +329,6 @@ class CoroutineTransformerMethodVisitor(
                     // Allow debugger to stop on enter into suspend function
                     LineNumberNode(lineNumber, tableSwitchLabel),
                     VarInsnNode(Opcodes.ASTORE, suspendMarkerVarIndex),
-                    *withInstructionAdapter {
-                        if (shouldHoistThrowOnFailure) {
-                            generateResumeWithExceptionCheck(dataIndex)
-                        }
-                    }.toArray(),
                     VarInsnNode(Opcodes.ALOAD, continuationIndex),
                     *withInstructionAdapter { getLabel() }.toArray(),
                     TableSwitchInsnNode(
@@ -348,11 +341,9 @@ class CoroutineTransformerMethodVisitor(
                 )
             )
 
-            if (!shouldHoistThrowOnFailure) {
-                insert(firstStateLabel, withInstructionAdapter {
-                    generateResumeWithExceptionCheck(dataIndex)
-                })
-            }
+            insert(firstStateLabel, withInstructionAdapter {
+                generateResumeWithExceptionCheck(dataIndex)
+            })
 
             // Insert throw of an IllegalStateException if the resumption point is unknown. This code does not correspond to
             // anything in the input code. We give it the entry line number instead of letting it inherit the line number
@@ -899,7 +890,8 @@ class CoroutineTransformerMethodVisitor(
             val [type, maxIndex] = entry
             for (index in (initialVarsCountByType[type]?.plus(1) ?: 0)..maxIndex) {
                 classBuilderForCoroutineState.newField(
-                    null, AsmUtil.NO_FLAG_PACKAGE_PRIVATE, type.fieldNameForVar(index), type.descriptor, null, null,
+                    JvmDeclarationOrigin.NO_ORIGIN, AsmUtil.NO_FLAG_PACKAGE_PRIVATE,
+                    type.fieldNameForVar(index), type.descriptor, null, null
                 )
             }
         }
@@ -1372,9 +1364,7 @@ class CoroutineTransformerMethodVisitor(
 
             insert(possibleTryCatchBlockStart, withInstructionAdapter {
                 nop()
-                if (!shouldHoistThrowOnFailure) {
-                    generateResumeWithExceptionCheck(dataIndex)
-                }
+                generateResumeWithExceptionCheck(dataIndex)
 
                 // Load continuation argument just like suspending function returns it
                 load(dataIndex, AsmTypes.OBJECT_TYPE)
@@ -1475,7 +1465,6 @@ class CoroutineTransformerMethodVisitor(
                     instructions.indexOf(it.start) < beginIndex && beginIndex < instructions.indexOf(it.end)
 
                 if (isContainingSuspensionPoint) {
-                    suspensionPoint.hasEnclosingTryCatch = true
                     assert(instructions.indexOf(it.start) < endIndex && endIndex < instructions.indexOf(it.end)) {
                         "Try catch block ${instructions.indexOf(it.start)}:${instructions.indexOf(it.end)} containing marker before " +
                                 "suspension point $beginIndex should also contain the marker after suspension point $endIndex"
@@ -1619,7 +1608,6 @@ internal class SuspensionPoint(
     // INVOKESTATIC InlineMarker.mark()
     val suspensionCallEnd: AbstractInsnNode
 ) {
-    var hasEnclosingTryCatch: Boolean = false
     lateinit var tryCatchBlocksContinuationLabel: LabelNode
 
     val stateLabel = LabelNode().linkWithLabel()

@@ -1,0 +1,3 @@
+# ServiceLoader entry: without it the compiler never discovers the registrar and remember()/Job
+# instrumentation silently does not run.
+org.jetbrains.kotlin.dfx.leakcanary.kcp.LeakCanaryCompilerPluginRegistrar

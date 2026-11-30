@@ -7,8 +7,7 @@ KtPackageDirective(27,39): 'package main'
 KtNameReferenceExpression(35,39): 'main'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       main
     ]
@@ -23,25 +22,25 @@ KtParameterList(50,52): '()'
   null
 
 KtTypeReference(54,66): 'test.Top.Foo'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top.Foo
     ]
 
 KtUserType(54,66): 'test.Top.Foo'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top.Foo
     ]
 
 KtUserType(54,62): 'test.Top'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top
     ]
 
 KtUserType(54,58): 'test'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test
     ]
@@ -49,8 +48,7 @@ KtUserType(54,58): 'test'
 KtNameReferenceExpression(54,58): 'test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test
     ]
@@ -58,8 +56,7 @@ KtNameReferenceExpression(54,58): 'test'
 KtNameReferenceExpression(59,62): 'Top'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top
     ]
@@ -67,8 +64,7 @@ KtNameReferenceExpression(59,62): 'Top'
 KtNameReferenceExpression(63,66): 'Foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top.Foo
     ]
@@ -77,13 +73,13 @@ KtBlockExpression(67,307): '{'
   null
 
 KtReturnExpression(282,305): 'return test.Top.Foo.BAR'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       main/usage(): test.Top.Foo
     ]
 
 KtDotQualifiedExpression(289,305): 'test.Top.Foo.BAR'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top.Foo.BAR
     ]
@@ -97,8 +93,7 @@ KtDotQualifiedExpression(289,297): 'test.Top'
 KtNameReferenceExpression(289,293): 'test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test
     ]
@@ -106,8 +101,7 @@ KtNameReferenceExpression(289,293): 'test'
 KtNameReferenceExpression(294,297): 'Top'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top
     ]
@@ -115,8 +109,7 @@ KtNameReferenceExpression(294,297): 'Top'
 KtNameReferenceExpression(298,301): 'Foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top.Foo
     ]
@@ -124,8 +117,7 @@ KtNameReferenceExpression(298,301): 'Foo'
 KtNameReferenceExpression(302,305): 'BAR'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: QualifierCanBeRemoved
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/Top.Foo.BAR
     ]

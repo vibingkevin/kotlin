@@ -7,8 +7,7 @@ KtPackageDirective(0,11): 'package bar'
 KtNameReferenceExpression(8,11): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       bar
     ]
@@ -29,13 +28,13 @@ KtTypeParameter(50,65): 'T : MyInterface'
   null
 
 KtTypeReference(54,65): 'MyInterface'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       bar/MyInterface
     ]
 
 KtUserType(54,65): 'MyInterface'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       bar/MyInterface
     ]
@@ -43,8 +42,7 @@ KtUserType(54,65): 'MyInterface'
 KtNameReferenceExpression(54,65): 'MyInterface'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       bar/MyInterface
     ]
@@ -62,21 +60,21 @@ KtSuperTypeList(92,93): 'T'
   null
 
 KtSuperTypeEntry(92,93): 'T'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       T
     ]
     diagnostic = ERROR<SUPERTYPE_NOT_A_CLASS_OR_INTERFACE: Supertype is not a class or interface.>
 
 KtTypeReference(92,93): 'T'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       T
     ]
     diagnostic = ERROR<SUPERTYPE_NOT_A_CLASS_OR_INTERFACE: Supertype is not a class or interface.>
 
 KtUserType(92,93): 'T'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       T
     ]
@@ -85,8 +83,7 @@ KtUserType(92,93): 'T'
 KtNameReferenceExpression(92,93): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       T
     ]

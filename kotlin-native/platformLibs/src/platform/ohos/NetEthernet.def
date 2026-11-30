@@ -1,0 +1,7 @@
+package = platform.NetworkKit.NetEthernet
+headers = network/netmanager_ext/net_ethernet.h network/netmanager_ext/net_ethernet_type.h
+headerFilter = network/netmanager_ext/**
+linkerOpts = -lnet_ethernet
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

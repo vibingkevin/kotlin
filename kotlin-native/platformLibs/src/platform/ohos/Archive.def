@@ -1,0 +1,7 @@
+package = platform.CoreFileKit.Archive
+headers = filemanagement/archive/oh_archive.h filemanagement/archive/oh_archive_errcode.h
+headerFilter = filemanagement/archive/**
+linkerOpts = -loharchive
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

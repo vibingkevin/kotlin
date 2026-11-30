@@ -9,6 +9,7 @@ description = "Kotlin Compiler"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     // HACK: java plugin makes idea import dependencies on this project as source (with empty sources however),
     // this prevents reindexing of kotlin-compiler.jar after build on every change in compiler modules
@@ -18,63 +19,63 @@ plugins {
 }
 
 
-val fatJarContents = configurations.create("fatJarContents") {
+val fatJarContents by configurations.creating {
     isCanBeResolved = true
     isCanBeConsumed = false
     attributes {
         attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
     }
 }
-val fatJarContentsStripMetadata = configurations.create("fatJarContentsStripMetadata")
-val fatJarContentsStripServices = configurations.create("fatJarContentsStripServices")
-val fatJarContentsStripVersions = configurations.create("fatJarContentsStripVersions")
+val fatJarContentsStripMetadata by configurations.creating
+val fatJarContentsStripServices by configurations.creating
+val fatJarContentsStripVersions by configurations.creating
 
-val compilerVersion = configurations.create("compilerVersion")
+val compilerVersion by configurations.creating
 
-val builtinsMetadata = configurations.create("builtinsMetadata")
+val builtinsMetadata by configurations.creating
 
-val api = configurations.api.get()
-val proguardLibraries = configurations.create("proguardLibraries") {
+val api by configurations
+val proguardLibraries by configurations.creating {
     extendsFrom(api)
 }
 
 // Libraries to copy to the lib directory
-val libraries = configurations.create("libraries") {
+val libraries by configurations.creating {
     exclude("org.jetbrains.kotlin", "kotlin-stdlib-common")
 }
 
-val librariesStripVersion = configurations.create("librariesStripVersion")
+val librariesStripVersion by configurations.creating
 
 // for sbom only
-val librariesKotlinTest = configurations.create("librariesKotlinTest")
+val librariesKotlinTest by configurations.creating
 
 // Compiler plugins should be copied without `kotlin-` prefix
-val compilerPlugins = configurations.create("compilerPlugins") {
+val compilerPlugins by configurations.creating {
     exclude("org.jetbrains.kotlin", "kotlin-stdlib-common")
 
     isCanBeConsumed = false
     isCanBeResolved = true
 }
-val compilerPluginsCompat = configurations.create("compilerPluginsCompat") {
+val compilerPluginsCompat by configurations.creating {
     exclude("org.jetbrains.kotlin", "kotlin-stdlib-common")
 
     isCanBeConsumed = false
     isCanBeResolved = true
 }
 
-val sources = configurations.create("sources") {
+val sources by configurations.creating {
     exclude("org.jetbrains.kotlin", "kotlin-stdlib-common")
     isTransitive = false
 }
 
 // contents of dist/maven directory
-val distMavenContents = configurations.create("distMavenContents") {
+val distMavenContents by configurations.creating {
     isTransitive = false
 }
 // contents of dist/common directory
-val distCommonContents = configurations.create("distCommonContents")
-val distStdlibMinimalForTests = configurations.create("distStdlibMinimalForTests")
-val buildNumber = configurations.create("buildNumber")
+val distCommonContents by configurations.creating
+val distStdlibMinimalForTests by configurations.creating
+val buildNumber by configurations.creating
 
 val compilerBaseName = name
 
@@ -202,7 +203,6 @@ dependencies {
     fatJarContents(commonDependency("com.google.code.findbugs", "jsr305"))
     fatJarContents(libs.vavr)
     fatJarContents(commonDependency("org.jetbrains.kotlinx:kotlinx-collections-immutable-jvm")) { isTransitive = false }
-    fatJarContents(project(":kotlin-tooling-core")) { isTransitive = false }
 
     fatJarContents(intellijCore())
     fatJarContents(commonDependency("org.jetbrains.intellij.deps.jna:jna")) { isTransitive = false }
@@ -212,7 +212,6 @@ dependencies {
     fatJarContents(libs.intellij.asm) { isTransitive = false }
     fatJarContents(libs.guava) { isTransitive = false }
     fatJarContents(libs.guava.failureaccess) { isTransitive = false }
-    fatJarContents(libs.opentelemetry.api) { isTransitive = false }
     //Gson is needed for kotlin-build-statistics. Build statistics could be enabled for JPS and Gradle builds. Gson will come from inteliij or KGP.
     proguardLibraries(commonDependency("com.google.code.gson:gson")) { isTransitive = false }
 
@@ -258,7 +257,7 @@ val distSbomTask = configureSbom(
     )
 )
 
-val packCompiler = tasks.register<Jar>("packCompiler") {
+val packCompiler by task<Jar> {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
     archiveClassifier.set("before-proguard")
@@ -300,7 +299,7 @@ val packCompiler = tasks.register<Jar>("packCompiler") {
     }
 }
 
-val proguard = tasks.register<CacheableProguardTask>("proguard") {
+val proguard by task<CacheableProguardTask> {
     dependsOn(packCompiler)
 
     javaLauncher.set(project.getToolchainLauncherFor(JdkMajorVersion.JDK_1_8))
@@ -318,7 +317,6 @@ val proguard = tasks.register<CacheableProguardTask>("proguard") {
             !org/mozilla/javascript/xml/impl/xmlbeans/**,
             !net/sf/cglib/**,
             !META-INF/maven**,
-            !META-INF/versions/**,
             **.class,**.properties,**.kt,**.kotlin_*,**.jnilib,**.so,**.dll,**.txt,**.caps,
             custom-formatters.js,
             META-INF/services/**,META-INF/native/**,META-INF/extensions/**,META-INF/MANIFEST.MF,
@@ -355,7 +353,7 @@ val proguard = tasks.register<CacheableProguardTask>("proguard") {
 }
 
 val pack: TaskProvider<out DefaultTask> = if (kotlinBuildProperties.proguard) proguard else packCompiler
-val distDir = rootProject.extra["distDir"] as String
+val distDir: String by rootProject.extra
 
 val jar = runtimeJar {
     dependsOn(pack)
@@ -369,21 +367,14 @@ val jar = runtimeJar {
         compilerVersion.map(::zipTree)
     }
 
-    // ProGuard does not preserve the META-INF/versions/9 multi-release layout, it rewrites classes to paths derived from their FQ name.
-    // To fix it, we exclude VarHandleWrapperImpl.class from injars (see above) and add it here to the correct location manually.
-    from(packCompiler.map { zipTree(it.archiveFile.get().asFile) }) {
-        include("META-INF/versions/9/com/intellij/concurrency/VarHandleWrapperImpl.class")
-    }
-
     manifest.attributes["Class-Path"] = compilerManifestClassPath
     manifest.attributes["Main-Class"] = "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler"
-    manifest.attributes["Multi-Release"] = "true"
 }
 
 sourcesJar {
     from {
         CompilerModules.compilerModules.map {
-            project(it).run { commonMainKotlinSourceSet()?.kotlin ?: mainSourceSet.allSource }
+            project(it).mainSourceSet.allSource
         }
     }
 

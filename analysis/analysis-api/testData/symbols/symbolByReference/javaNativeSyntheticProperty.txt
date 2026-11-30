@@ -1,12 +1,10 @@
 KaSyntheticJavaPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: null
   callableId: /JavaClass.count
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: PsiMethodImpl
     annotations: []
     callableId: /JavaClass.getCount
     contextParameters: []
@@ -23,14 +21,11 @@ KaSyntheticJavaPropertySymbol:
     location: PROPERTY
     modality: OPEN
     origin: JAVA_SYNTHETIC_PROPERTY
-    psi: PsiMethodImpl
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -41,7 +36,6 @@ KaSyntheticJavaPropertySymbol:
     getContainingJvmClassName: JavaClass
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getCount
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -53,6 +47,7 @@ KaSyntheticJavaPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: true
+  isFromPrimaryConstructor: false
   isOverride: false
   isStatic: false
   isVal: false
@@ -62,15 +57,12 @@ KaSyntheticJavaPropertySymbol:
   modality: OPEN
   name: count
   origin: JAVA_SYNTHETIC_PROPERTY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
   setter: KaPropertySetterSymbol:
-    anchorPsi: PsiMethodImpl
     annotations: []
     callableId: /JavaClass.setCount
     contextParameters: []
@@ -88,11 +80,11 @@ KaSyntheticJavaPropertySymbol:
     modality: OPEN
     origin: JAVA_SYNTHETIC_PROPERTY
     parameter: KaValueParameterSymbol:
-      anchorPsi: PsiParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -110,36 +102,29 @@ KaSyntheticJavaPropertySymbol:
       modality: FINAL
       name: x
       origin: JAVA_SOURCE
-      primaryConstructorProperty: null
-      psi: PsiParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: JavaClass
       getContainingModule: KaSourceModule "Sources of main"
       deprecation: null
       importableFqName: null
-    psi: PsiMethodImpl
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: PsiParameterImpl
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -157,15 +142,11 @@ KaSyntheticJavaPropertySymbol:
         modality: FINAL
         name: x
         origin: JAVA_SOURCE
-        primaryConstructorProperty: null
-        psi: PsiParameterImpl
-        realPsi: null
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/Int
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: null
         getContainingJvmClassName: JavaClass
@@ -182,7 +163,6 @@ KaSyntheticJavaPropertySymbol:
     getContainingJvmClassName: JavaClass
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: setCount
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -194,4 +174,6 @@ KaSyntheticJavaPropertySymbol:
   getContainingJvmClassName: JavaClass
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getCount
+  javaSetterName: setCount
   importableFqName: null

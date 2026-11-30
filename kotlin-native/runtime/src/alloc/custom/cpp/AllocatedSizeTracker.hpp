@@ -6,6 +6,11 @@
 #pragma once
 
 #include <atomic>
+#include <cstdint>
+#include <ctime>
+#include <string>
+
+#include "OomEventReporter.hpp"
 
 namespace kotlin::alloc {
 
@@ -25,7 +30,19 @@ struct AllocatedSizeTracker {
         std::size_t recordDifference(std::ptrdiff_t diffBytes) noexcept;
         void recordDifferenceAndNotifyScheduler(std::ptrdiff_t diffBytes) noexcept;
     private:
+        bool ShouldDumpAndMark(std::size_t nowAllocated) noexcept;
+        std::tm* ResolveLocalTimeOrFallback(std::time_t now, std::tm& tmBuf) noexcept;
+        void BuildDumpMetadata(
+                const std::tm* localTime, const std::string& dumpDir, std::string& finalDumpPath,
+                std::string& timestampStr) noexcept;
+        bool DumpMemoryToFile(const std::string& finalDumpPath) noexcept;
+        void MaybeDumpAndReportOom(std::size_t nowAllocated) noexcept;
+        void NotifyScheduler(std::size_t nowAllocated) noexcept;
         std::atomic<std::ptrdiff_t> allocatedBytes_ = 0;
+        std::size_t oomThreshold_ = kOomEventThresholdBytes;
+        std::atomic<bool> hasDumped_{false};
+        // 0 = no cooldown. Failed dumps retry after a short delay, not on every overflow.
+        std::atomic<std::int64_t> nextOomDumpNs_{0};
     };
 };
 

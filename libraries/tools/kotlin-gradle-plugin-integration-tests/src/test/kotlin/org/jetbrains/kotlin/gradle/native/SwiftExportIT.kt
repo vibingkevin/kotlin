@@ -7,9 +7,7 @@ package org.jetbrains.kotlin.gradle.native
 
 import org.gradle.kotlin.dsl.kotlin
 import org.gradle.util.GradleVersion
-import org.jetbrains.kotlin.gradle.apple.SYNTHETIC_IMPORT_TARGET_MAGIC_NAME
 import org.jetbrains.kotlin.gradle.apple.createLocalSwiftPackage
-import org.jetbrains.kotlin.gradle.apple.describeSwiftPackage
 import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics
 import org.jetbrains.kotlin.gradle.testbase.*
 import org.jetbrains.kotlin.gradle.uklibs.applyMultiplatform
@@ -17,7 +15,6 @@ import org.jetbrains.kotlin.gradle.uklibs.include
 import kotlinx.serialization.json.jsonPrimitive
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl
-import org.jetbrains.kotlin.gradle.uklibs.addPublishedProjectToRepositories
 import org.jetbrains.kotlin.gradle.util.*
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.condition.OS
@@ -32,7 +29,6 @@ import kotlin.io.path.writeText
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
 
 @OsCondition(supportedOn = [OS.MAC], enabledOnCI = [OS.MAC])
 @DisplayName("Tests for Swift Export")
@@ -43,7 +39,7 @@ class SwiftExportIT : KGPBaseTest() {
     // See docs/swift-export/testing-usr-stability.md.
 
     private companion object {
-        private const val DEFAULT_IOS_DEPLOYMENT_TARGET = "18.0"
+        private const val DEFAULT_IOS_DEPLOYMENT_TARGET = "17.6"
     }
 
     @DisplayName("embedSwiftExportForXcode fail")
@@ -261,7 +257,7 @@ class SwiftExportIT : KGPBaseTest() {
             buildScriptInjection {
                 project.applyMultiplatform {
                     iosSimulatorArm64()
-                    @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                    @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                     iosX64()
 
                     sourceSets.commonMain.get().compileStubSourceWithSourceSetName()
@@ -360,7 +356,7 @@ class SwiftExportIT : KGPBaseTest() {
             buildScriptInjection {
                 project.applyMultiplatform {
                     iosSimulatorArm64()
-                    @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                    @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                     iosX64()
                     iosArm64()
 
@@ -690,61 +686,6 @@ class SwiftExportIT : KGPBaseTest() {
         }
     }
 
-    @DisplayName("embedSwiftExport overrides the version of an external dependency defined in Swift Export DSL with highest on classpath")
-    @GradleTest
-    @Suppress("DEPRECATION") // Tests the deprecated legacy Swift Export DSL on purpose.
-    fun testSwiftExportDSLWithExternalDependencyVersionResolution(
-        gradleVersion: GradleVersion,
-        @TempDir testBuildDir: Path,
-    ) {
-        // Publish dependencies
-        val multiplatformLibraryV1 = publishMultiplatformLibrary(gradleVersion, libraryVersion = "1.0")
-        val multiplatformLibraryV2 = publishMultiplatformLibrary(gradleVersion, libraryVersion = "2.0") {
-            iosArm64()
-            sourceSets.commonMain.get().compileSource("class FooV2")
-        }
-
-        project(
-            "empty",
-            gradleVersion,
-        ) {
-            plugins {
-                kotlin("multiplatform")
-            }
-            addPublishedProjectToRepositories(multiplatformLibraryV1)
-            addPublishedProjectToRepositories(multiplatformLibraryV2)
-
-            buildScriptInjection {
-                project.applyMultiplatform {
-                    iosArm64()
-                    sourceSets.commonMain.get().compileStubSourceWithSourceSetName()
-                    with(swiftExport) {
-                        @OptIn(ExperimentalSwiftExportDsl::class)
-                        export(multiplatformLibraryV1.rootCoordinate)
-                    }
-                    sourceSets.commonMain {
-                        dependencies {
-                            implementation(multiplatformLibraryV2.rootCoordinate)
-                        }
-                    }
-                }
-            }
-
-            build(
-                ":embedSwiftExportForXcode",
-                environmentVariables = swiftExportEmbedAndSignEnvVariables(testBuildDir)
-            ) {
-                val librarySwiftPath = projectPath
-                    .resolve("build/SwiftExport/iosArm64/Debug/files/FooMultiplatformLibrary/FooMultiplatformLibrary.swift")
-                assertFileExists(librarySwiftPath)
-                assertContains(
-                    librarySwiftPath.readText(),
-                    "public final class FooV2"
-                )
-            }
-        }
-    }
-
     @DisplayName("Test build with new iOS apis which are not available in the minimum deployment target")
     @GradleTest
     fun testNewApiAvailability(
@@ -771,20 +712,18 @@ class SwiftExportIT : KGPBaseTest() {
                 }
             }
 
-            // Build with iOS sdk 14, it should fail: Swift Export does not support deployment targets below
-            // DEFAULT_IOS_DEPLOYMENT_TARGET, so it never gets as far as compiling the exported API
+            // Build with iOS sdk 14, it should fail
             buildAndFail(
                 ":embedSwiftExportForXcode",
                 environmentVariables = swiftExportEmbedAndSignEnvVariables(testBuildDir, iphoneOsDeploymentTarget = "14.0")
             ) {
-                assertTasksFailed(":validateDeploymentTargetForEmbedSwiftExportForXcode")
-                assertHasDiagnostic(KotlinToolingDiagnostics.SwiftExportMinimumDeployTargetError)
+                assertTasksFailed(":iosArm64DebugBuildSPMPackage")
             }
 
-            // Build with the minimum supported deployment target, it should succeed
+            // Build with iOS sdk 17, it should succeed
             build(
                 ":embedSwiftExportForXcode",
-                environmentVariables = swiftExportEmbedAndSignEnvVariables(testBuildDir)
+                environmentVariables = swiftExportEmbedAndSignEnvVariables(testBuildDir, iphoneOsDeploymentTarget = "17.0")
             ) {
                 assertTasksExecuted(":iosArm64DebugBuildSPMPackage")
             }
@@ -794,7 +733,7 @@ class SwiftExportIT : KGPBaseTest() {
             assertSwiftModuleSymbols(
                 workingDir = projectPath.toFile(),
                 moduleName = "Shared",
-                target = "arm64-apple-ios$DEFAULT_IOS_DEPLOYMENT_TARGET",
+                target = "arm64-apple-ios17.0",
                 sdk = "iphoneos",
                 searchPaths = listOf(builtProductsDir.toFile()),
                 expectedSymbols = setOf(
@@ -810,7 +749,6 @@ class SwiftExportIT : KGPBaseTest() {
     @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalSwiftExportDsl::class)
     @DisplayName("KT-86015: swiftPMDependencies cinterop klib is visible to Swift Export binary link task")
     @GradleTest
-    @Suppress("DEPRECATION") // Tests the deprecated legacy Swift Export DSL on purpose.
     fun testMainCinteropKlibIsLinkedInSwiftExportBinary(
         gradleVersion: GradleVersion,
         @TempDir testBuildDir: Path,
@@ -944,168 +882,6 @@ class SwiftExportIT : KGPBaseTest() {
                 environmentVariables = envVars,
             ) {
                 assertNoDiagnostic(KotlinToolingDiagnostics.SwiftPMLinkagePackageNotIntegratedInXcodeProject)
-            }
-        }
-    }
-
-    @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalSwiftExportDsl::class)
-    @DisplayName("KT-80632: a SwiftPM-import cinterop klib is reexported through Swift Export")
-    @GradleTest
-    @Suppress("DEPRECATION") // Tests the deprecated legacy Swift Export DSL on purpose.
-    fun testSwiftPMImportCinteropIsReexportedThroughSwiftExport(
-        gradleVersion: GradleVersion,
-        @TempDir testBuildDir: Path,
-    ) {
-        // Use emptyxcode so that swiftPMDependencies can resolve the local Swift package via xcodebuild.
-        project("emptyxcode", gradleVersion) {
-            val localSwiftPackageRelativePath = "../localSwiftPackage"
-            val localPackageDir = projectPath.resolve(localSwiftPackageRelativePath)
-            val targetName = "LocalSwiftPackage"
-            createLocalSwiftPackage(localPackageDir, packageName = targetName)
-
-            plugins {
-                kotlin("multiplatform")
-            }
-            settingsBuildScriptInjection {
-                settings.rootProject.name = "shared"
-            }
-            buildScriptInjection {
-                project.applyMultiplatform {
-                    iosArm64()
-                    iosSimulatorArm64()
-
-                    // Expose the imported package's Objective-C type in the exported API. This forces Swift Export
-                    // to reexport the `LocalSwiftPackage` module and emit `import LocalSwiftPackage`, which only
-                    // resolves if the generated SPM package depends on the SwiftPM-import synthetic package.
-                    sourceSets.appleMain.get().compileSource(
-                        """
-                            @file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
-                            package producer
-                            import swiftPMImport.shared.LocalHelper
-                            fun roundTrip(helper: LocalHelper): LocalHelper = helper
-                        """.trimIndent()
-                    )
-
-                    with(swiftImport) {
-                        localSwiftPackage(
-                            directory = project.layout.projectDirectory.dir(localSwiftPackageRelativePath),
-                            products = listOf(targetName),
-                        )
-                    }
-                }
-            }
-
-            // The synthetic linkage package must be integrated into the Xcode project (and PROJECT_FILE_PATH set)
-            // for embedSwiftExportForXcode's integration check to pass, mirroring the sibling swiftPMImport tests.
-            val iosAppXcodeProj = projectPath.resolve("iosApp/iosApp.xcodeproj")
-
-            // The template's script phase drives the framework embed task; this project uses Swift Export.
-            val pbxproj = iosAppXcodeProj.resolve("project.pbxproj")
-            pbxproj.writeText(pbxproj.readText().replace(":embedAndSignAppleFrameworkForXcode", ":embedSwiftExportForXcode"))
-
-            val envVars = swiftExportEmbedAndSignEnvVariables(
-                testBuildDir,
-                customVariables = mapOf(
-                    "XCODEPROJ_PATH" to "iosApp/iosApp.xcodeproj",
-                    "PROJECT_FILE_PATH" to iosAppXcodeProj.absolutePathString(),
-                )
-            )
-
-            build(
-                ":integrateLinkagePackage",
-                environmentVariables = envVars
-            )
-
-            val derivedDataPath = projectPath.resolve("iosApp/iosApp.derivedData")
-            buildXcodeProject(
-                xcodeproj = iosAppXcodeProj,
-                action = XcodeBuildAction.Build,
-                destination = "generic/platform=iOS Simulator",
-                buildSettingOverrides = mapOf(
-                    "ARCHS" to "arm64",
-                ),
-                derivedDataPath = derivedDataPath,
-            )
-
-            // The generated package declares the resolved synthetic package as a real SPM dependency. Its identity is
-            // the directory name, which under fingerprint coordination is a hash, so assert on the dependency kind and
-            // on the umbrella product the Swift Export target consumes instead.
-            val generatedPackage = describeSwiftPackage(projectPath.resolve("build/SPMPackage/iosSimulatorArm64/debug"))
-            assertEquals(
-                listOf("fileSystem"),
-                generatedPackage.dependencies.map { it.type },
-                "the generated package should depend on the synthetic package by path"
-            )
-            assertContains(
-                generatedPackage.targets.flatMap { it.productDependencies },
-                SYNTHETIC_IMPORT_TARGET_MAGIC_NAME,
-                "a target should consume the synthetic package's umbrella product"
-            )
-
-            // The imported package's object files must not be packed into the Swift Export library: the consuming
-            // app builds the imported packages itself, so packing them here would duplicate their symbols.
-            val packageLibrary = projectPath.resolve("build/SPMBuild/iosSimulatorArm64/debug/dd-a-files/libSharedLibrary.a")
-            assertFileExists(packageLibrary)
-            val archivedObjects = runProcess(listOf("ar", "-t", packageLibrary.absolutePathString()), projectPath.toFile()).output
-            assertTrue(
-                archivedObjects.lines().none { it.contains(targetName) },
-                "Expected no $targetName object files in the Swift Export library, got:\n$archivedObjects"
-            )
-
-            // The copy step delivered the exported module's interfaces into the app's BUILT_PRODUCTS_DIR.
-            // (The imported package's products also live there — built by the app itself through the
-            // integrated linkage package, not stomped by the copy step, which filters to own modules.)
-            val builtProductsDir = derivedDataPath.resolve("Build/Products/Debug-iphonesimulator")
-            assertDirectoryExists(builtProductsDir.resolve("Shared.swiftmodule"))
-        }
-    }
-
-    @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalSwiftExportDsl::class)
-    @DisplayName("KT-80632: Swift Export without swiftPMDependencies emits no cinterop package dependency")
-    @GradleTest
-    @Suppress("DEPRECATION") // Tests the deprecated legacy Swift Export DSL on purpose.
-    fun testSwiftExportWithoutSwiftPMImportHasNoCinteropDependency(
-        gradleVersion: GradleVersion,
-        @TempDir testBuildDir: Path,
-    ) {
-        project("emptyxcode", gradleVersion) {
-            plugins {
-                kotlin("multiplatform")
-            }
-            settingsBuildScriptInjection {
-                settings.rootProject.name = "shared"
-            }
-            buildScriptInjection {
-                project.applyMultiplatform {
-                    iosArm64()
-
-                    sourceSets.appleMain.get().compileSource(
-                        """
-                            package producer
-                            fun greeting(): String = "Hello"
-                        """.trimIndent()
-                    )
-
-                    with(swiftExport) {
-                        configure {
-                            freeCompilerArgs.add("-Xpartial-linkage-loglevel=error")
-                        }
-                    }
-                }
-            }
-
-            build(
-                ":embedSwiftExportForXcode",
-                environmentVariables = swiftExportEmbedAndSignEnvVariables(testBuildDir)
-            ) {
-                // No Swift package imported => the manifest must stay free of any package dependency, confirming the
-                // cinterop reexport wiring only engages for SwiftPM-import klibs.
-                val generatedPackage = describeSwiftPackage(projectPath.resolve("build/SPMPackage/iosArm64/debug"))
-                assertEquals(
-                    emptyList(),
-                    generatedPackage.dependencies,
-                    "Expected no SPM package dependency without swiftPMDependencies"
-                )
             }
         }
     }

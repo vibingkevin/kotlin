@@ -175,17 +175,15 @@
           "linkType": "primary"
         }
       ],
-      "9": [
+      "11": [
         {
-          "specVersion": "0.1-152",
-          "casesNumber": 0,
-          "description": "When",
-          "path": "compiler/testData/diagnostics/tests/when/When.kt",
+          "specVersion": "0.1-201",
+          "casesNumber": 2,
+          "description": "\u0027When\u0027 with bound value and non-expressions in \u0027when condition\u0027.",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/expressions/when-expression/p-6/neg/11.1.kt",
           "unexpectedBehaviour": false,
-          "linkType": "primary"
-        }
-      ],
-      "10": [
+          "linkType": "main"
+        },
         {
           "specVersion": "0.1-152",
           "casesNumber": 0,
@@ -203,7 +201,17 @@
           "linkType": "primary"
         }
       ],
-      "11": [
+      "9": [
+        {
+          "specVersion": "0.1-152",
+          "casesNumber": 0,
+          "description": "When",
+          "path": "compiler/testData/diagnostics/tests/when/When.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "primary"
+        }
+      ],
+      "10": [
         {
           "specVersion": "0.1-152",
           "casesNumber": 0,

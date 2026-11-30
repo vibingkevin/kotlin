@@ -1,0 +1,63 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.HiLog>
+final class platform.PerformanceAnalysisKit.HiLog/__va_list_tag : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiLog/__va_list_tag|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var fp_offset // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.fp_offset|{}fp_offset[100]
+        final fun <get-fp_offset>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.fp_offset.<get-fp_offset>|<get-fp_offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-fp_offset>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.fp_offset.<set-fp_offset>|<set-fp_offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var gp_offset // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.gp_offset|{}gp_offset[100]
+        final fun <get-gp_offset>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.gp_offset.<get-gp_offset>|<get-gp_offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-gp_offset>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.gp_offset.<set-gp_offset>|<set-gp_offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var overflow_arg_area // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.overflow_arg_area|{}overflow_arg_area[100]
+        final fun <get-overflow_arg_area>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.overflow_arg_area.<get-overflow_arg_area>|<get-overflow_arg_area>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-overflow_arg_area>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.overflow_arg_area.<set-overflow_arg_area>|<set-overflow_arg_area>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var reg_save_area // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.reg_save_area|{}reg_save_area[100]
+        final fun <get-reg_save_area>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.reg_save_area.<get-reg_save_area>|<get-reg_save_area>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-reg_save_area>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.reg_save_area.<set-reg_save_area>|<set-reg_save_area>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiLog/__va_list_tag.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final const val platform.PerformanceAnalysisKit.HiLog/LOG_APP // platform.PerformanceAnalysisKit.HiLog/LOG_APP|{}LOG_APP[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-LOG_APP>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/LOG_APP.<get-LOG_APP>|<get-LOG_APP>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/LOG_DEBUG // platform.PerformanceAnalysisKit.HiLog/LOG_DEBUG|{}LOG_DEBUG[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-LOG_DEBUG>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/LOG_DEBUG.<get-LOG_DEBUG>|<get-LOG_DEBUG>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/LOG_DOMAIN // platform.PerformanceAnalysisKit.HiLog/LOG_DOMAIN|{}LOG_DOMAIN[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-LOG_DOMAIN>(): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/LOG_DOMAIN.<get-LOG_DOMAIN>|<get-LOG_DOMAIN>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/LOG_ERROR // platform.PerformanceAnalysisKit.HiLog/LOG_ERROR|{}LOG_ERROR[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-LOG_ERROR>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/LOG_ERROR.<get-LOG_ERROR>|<get-LOG_ERROR>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/LOG_FATAL // platform.PerformanceAnalysisKit.HiLog/LOG_FATAL|{}LOG_FATAL[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-LOG_FATAL>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/LOG_FATAL.<get-LOG_FATAL>|<get-LOG_FATAL>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/LOG_INFO // platform.PerformanceAnalysisKit.HiLog/LOG_INFO|{}LOG_INFO[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-LOG_INFO>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/LOG_INFO.<get-LOG_INFO>|<get-LOG_INFO>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/LOG_TAG // platform.PerformanceAnalysisKit.HiLog/LOG_TAG|{}LOG_TAG[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-LOG_TAG>(): kotlin/Long // platform.PerformanceAnalysisKit.HiLog/LOG_TAG.<get-LOG_TAG>|<get-LOG_TAG>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/LOG_WARN // platform.PerformanceAnalysisKit.HiLog/LOG_WARN|{}LOG_WARN[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-LOG_WARN>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/LOG_WARN.<get-LOG_WARN>|<get-LOG_WARN>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/PREFER_CLOSE_LOG // platform.PerformanceAnalysisKit.HiLog/PREFER_CLOSE_LOG|{}PREFER_CLOSE_LOG[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-PREFER_CLOSE_LOG>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/PREFER_CLOSE_LOG.<get-PREFER_CLOSE_LOG>|<get-PREFER_CLOSE_LOG>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/PREFER_OPEN_LOG // platform.PerformanceAnalysisKit.HiLog/PREFER_OPEN_LOG|{}PREFER_OPEN_LOG[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-PREFER_OPEN_LOG>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/PREFER_OPEN_LOG.<get-PREFER_OPEN_LOG>|<get-PREFER_OPEN_LOG>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiLog/UNSET_LOGLEVEL // platform.PerformanceAnalysisKit.HiLog/UNSET_LOGLEVEL|{}UNSET_LOGLEVEL[100]
+    final fun platform.PerformanceAnalysisKit.HiLog/<get-UNSET_LOGLEVEL>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiLog/UNSET_LOGLEVEL.<get-UNSET_LOGLEVEL>|<get-UNSET_LOGLEVEL>(){}[100]
+
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_IsLoggable(kotlin/UInt, kotlin/String?, kotlin/UInt): kotlin/Boolean // platform.PerformanceAnalysisKit.HiLog/OH_LOG_IsLoggable|OH_LOG_IsLoggable(kotlin.UInt;kotlin.String?;kotlin.UInt){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_IsLoggable(kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt): kotlin/Boolean // platform.PerformanceAnalysisKit.HiLog/OH_LOG_IsLoggable|OH_LOG_IsLoggable(kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.UInt){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_Print(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlin/String?, kotlin/String?, kotlin/Array<kotlin/Any?>...): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/OH_LOG_Print|OH_LOG_Print(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlin.String?;kotlin.String?;kotlin.Array<kotlin.Any?>...){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_Print(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Array<kotlin/Any?>...): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/OH_LOG_Print|OH_LOG_Print(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Array<kotlin.Any?>...){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_PrintMsg(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlin/String?, kotlin/String?): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/OH_LOG_PrintMsg|OH_LOG_PrintMsg(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlin.String?;kotlin.String?){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_PrintMsg(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/OH_LOG_PrintMsg|OH_LOG_PrintMsg(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_PrintMsgByLen(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlin/String?, kotlin/ULong, kotlin/String?, kotlin/ULong): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/OH_LOG_PrintMsgByLen|OH_LOG_PrintMsgByLen(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlin.String?;kotlin.ULong;kotlin.String?;kotlin.ULong){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_PrintMsgByLen(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/OH_LOG_PrintMsgByLen|OH_LOG_PrintMsgByLen(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.ULong){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_SetCallback(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function5<kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Unit>>>?) // platform.PerformanceAnalysisKit.HiLog/OH_LOG_SetCallback|OH_LOG_SetCallback(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function5<kotlin.UInt,kotlin.UInt,kotlin.UInt,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.Unit>>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_SetLogLevel(kotlin/UInt, kotlin/UInt) // platform.PerformanceAnalysisKit.HiLog/OH_LOG_SetLogLevel|OH_LOG_SetLogLevel(kotlin.UInt;kotlin.UInt){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_SetMinLogLevel(kotlin/UInt) // platform.PerformanceAnalysisKit.HiLog/OH_LOG_SetMinLogLevel|OH_LOG_SetMinLogLevel(kotlin.UInt){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_VPrint(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlin/String?, kotlin/String?, kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiLog/__va_list_tag>?): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/OH_LOG_VPrint|OH_LOG_VPrint(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlin.String?;kotlin.String?;kotlinx.cinterop.CPointer<platform.PerformanceAnalysisKit.HiLog.__va_list_tag>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiLog/OH_LOG_VPrint(kotlin/UInt, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiLog/__va_list_tag>?): kotlin/Int // platform.PerformanceAnalysisKit.HiLog/OH_LOG_VPrint|OH_LOG_VPrint(kotlin.UInt;kotlin.UInt;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CPointer<platform.PerformanceAnalysisKit.HiLog.__va_list_tag>?){}[100]

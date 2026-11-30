@@ -71,8 +71,8 @@ class DefFile(val file: File?, val config: DefFileConfig, val manifestAddendProp
         val objcClassesIncludingCategories: List<String> by ObjcClassesIncludingCategories
         val allowIncludingObjCCategoriesFromDefFile: Boolean by AllowIncludingObjCCategoriesFromDefFile
         val userSetupHint: String? by UserSetupHint
+        val enableUndefinedApiProtection: Boolean by EnableUndefinedApiProtection
         val skipNonImportableModules by SkipNonImportableModules
-        val apiNotesSwiftName by ApiNotesSwiftName
 
     }
 }

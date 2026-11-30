@@ -16,53 +16,31 @@
 
 package org.jetbrains.kotlin.cli
 
+import com.intellij.openapi.util.SystemInfo
+import com.intellij.openapi.util.text.StringUtil
+import kotlinx.metadata.klib.KlibMetadataVersion
+import kotlinx.metadata.klib.KlibModuleMetadata
 import org.jetbrains.kotlin.cli.common.ExitCode
 import org.jetbrains.kotlin.cli.common.arguments.*
 import org.jetbrains.kotlin.cli.jvm.K2JVMCompiler
-import org.jetbrains.kotlin.cli.metadata.KotlinMetadataCompiler
 import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime
 import org.jetbrains.kotlin.config.LanguageVersion
+import org.jetbrains.kotlin.library.components.metadata
+import org.jetbrains.kotlin.library.loader.KlibLoader
 import org.jetbrains.kotlin.test.CompilerTestUtil
 import org.jetbrains.kotlin.test.KotlinTestUtils
 import org.jetbrains.kotlin.test.TestCaseWithTmpdir
 import org.jetbrains.kotlin.test.testFramework.KtUsefulTestCase.assertExists
 import org.jetbrains.kotlin.test.util.KtTestUtil
 import org.jetbrains.kotlin.utils.PathUtil
-import com.intellij.openapi.util.SystemInfo
-import org.junit.jupiter.api.Assumptions.assumeFalse
-import org.junit.jupiter.api.Assertions.assertFalse
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Disabled
+import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertNotNull
 import java.io.File
-import java.nio.file.Files
-import kotlin.collections.mapOf
+import java.util.concurrent.TimeUnit
+import kotlin.metadata.isExpect
 
 class LauncherScriptTest : TestCaseWithTmpdir() {
-    private fun runProcess(
-        executableName: String,
-        vararg args: String,
-        checkStdout: (String) -> Unit,
-        checkStderr: (String) -> Unit,
-        expectedExitCode: Int,
-        workDirectory: File? = null,
-        environment: Map<String, String> = mapOf("JAVA_HOME" to KtTestUtil.getJdk8Home().absolutePath),
-        launcherFile: File? = null,
-    ) {
-        CliProcessUtils.runProcess(
-            executableName,
-            *args,
-            checkStdout = checkStdout,
-            checkStderr = checkStderr,
-            expectedExitCode = expectedExitCode,
-            workDirectory = workDirectory,
-            environment = environment,
-            testDataDirectory = testDataDirectory,
-            tmpdir = tmpdir,
-            launcherFile = launcherFile,
-        )
-    }
-
     private fun runProcess(
         executableName: String,
         vararg args: String,
@@ -71,20 +49,56 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         expectedExitCode: Int = 0,
         workDirectory: File? = null,
         environment: Map<String, String> = mapOf("JAVA_HOME" to KtTestUtil.getJdk8Home().absolutePath),
-        launcherFile: File? = null,
     ) {
-        CliProcessUtils.runProcess(
-            executableName,
-            *args,
-            expectedStdout = expectedStdout,
-            expectedStderr = expectedStderr,
-            expectedExitCode = expectedExitCode,
-            workDirectory = workDirectory,
-            environment = environment,
-            testDataDirectory = testDataDirectory,
-            tmpdir = tmpdir,
-            launcherFile = launcherFile,
+        val executableFileName = if (SystemInfo.isWindows) "$executableName.bat" else executableName
+        val launcherFile = File(PathUtil.kotlinPathsForDistDirectory.homePath, "bin/$executableFileName")
+        assertTrue(launcherFile.exists()) { "Launcher script not found, run dist task: ${launcherFile.absolutePath}" }
+
+        // For some reason, IntelliJ's ExecUtil screws quotes up on windows.
+        // So, use ProcessBuilder instead.
+        val pb = ProcessBuilder(
+            launcherFile.absolutePath,
+            // In cmd, `=` is delimiter, so we need to surround parameter with quotes.
+            *quoteIfNeeded(args)
         )
+        pb.environment().putAll(environment)
+        pb.directory(workDirectory)
+        val process = pb.start()
+        val stdout =
+            AbstractCliTest.getNormalizedCompilerOutput(
+                StringUtil.convertLineSeparators(process.inputStream.bufferedReader().use { it.readText() }),
+                null, testDataDirectory, tmpdir.absolutePath
+            )
+        val stderr =
+            AbstractCliTest.getNormalizedCompilerOutput(
+                StringUtil.convertLineSeparators(process.errorStream.bufferedReader().use { it.readText() }),
+                null, testDataDirectory, tmpdir.absolutePath
+            ).replace("Picked up [_A-Z]+:.*\n".toRegex(), "")
+                .replace("The system cannot find the file specified", "No such file or directory") // win -> unix
+        process.waitFor(10, TimeUnit.SECONDS)
+        val exitCode = process.exitValue()
+        try {
+            assertEquals(expectedStdout.trim(), stdout.trim())
+            assertEquals(expectedStderr.trim(), stderr.trim())
+            assertEquals(expectedExitCode, exitCode)
+        } catch (e: Throwable) {
+            System.err.println("exit code $exitCode")
+            System.err.println("=== STDOUT ===")
+            System.err.println(stdout)
+            System.err.println("=== STDERR ===")
+            System.err.println(stderr)
+            throw e
+        } finally {
+            process.destroy()
+        }
+    }
+
+    private fun quoteIfNeeded(args: Array<out String>): Array<String> {
+        @Suppress("UNCHECKED_CAST")
+        return if (SystemInfo.isWindows) args.map {
+            if (it.contains('=') || it.contains(" ") || it.contains(";") || it.contains(",")) "\"$it\"" else it
+        }.toTypedArray()
+        else args as Array<String>
     }
 
     private val testDataDirectory: String
@@ -92,11 +106,6 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
 
     private fun kotlincInProcess(vararg args: String) {
         val [output, exitCode] = AbstractCliTest.executeCompilerGrabOutput(K2JVMCompiler(), args.toList())
-        if (exitCode != ExitCode.OK) error("Failed to compile: ${args.joinToString(" ")}\nOutput:\n$output")
-    }
-
-    private fun metadataCompilerInProcess(vararg args: String) {
-        val [output, exitCode] = AbstractCliTest.executeCompilerGrabOutput(KotlinMetadataCompiler(), args.toList())
         if (exitCode != ExitCode.OK) error("Failed to compile: ${args.joinToString(" ")}\nOutput:\n$output")
     }
 
@@ -119,6 +128,16 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
     }
 
     @Test
+    fun testKotlincJvmScriptWithClassPathFromSysProp() {
+        runProcess(
+            "kotlinc-jvm",
+            "-script",
+            "$testDataDirectory/classPathPropTest.kts",
+            expectedStdout = "kotlin-compiler.jar\n"
+        )
+    }
+
+    @Test
     fun testKotlinJvmContextClassLoader() {
         val kotlinTestJar = File(PathUtil.kotlinPathsForDistDirectory.homePath, "lib/kotlin-test.jar")
         assertTrue(kotlinTestJar.exists()) { "kotlin-main-kts.jar not found, run dist task: ${kotlinTestJar.absolutePath}" }
@@ -129,7 +148,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         )
 
         runProcess(
-            "kotlinr",
+            "kotlin",
             K2JVMCompilerArguments::classpath.cliArgument, listOf(tmpdir.path, kotlinTestJar.path).joinToString(File.pathSeparator),
             "ContextClassLoaderTester",
             expectedStdout = "${kotlinTestJar.name}\n"
@@ -154,25 +173,37 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
     }
 
     @Test
-    fun testKotlincWasmSimple() {
+    fun testKotlincWasmJsSimple() = testKotlincWasmSimple(target = "wasm-js")
+
+    @Test
+    fun testKotlincWasmWasiSimple() = testKotlincWasmSimple(target = "wasm-wasi")
+
+    private fun testKotlincWasmSimple(target: String) {
+        val stdlib = when (target) {
+            "wasm-wasi" -> PathUtil.kotlinPathsForCompiler.wasmWasiStdLibKlibPath.absolutePath
+            "wasm-js" -> PathUtil.kotlinPathsForCompiler.wasmJsStdLibKlibPath.absolutePath
+            else -> throw IllegalArgumentException("Illegal target specification: $target")
+        }
         runProcess(
             "kotlinc-wasm",
             "$testDataDirectory/emptyMain.kt",
             KotlinWasmCompilerArguments::suppressWarnings.cliArgument,
-            KotlinWasmCompilerArguments::libraries.cliArgument(PathUtil.kotlinPathsForCompiler.wasmJsStdLibKlibPath.absolutePath),
+            KotlinWasmCompilerArguments::libraries.cliArgument(stdlib),
             KotlinWasmCompilerArguments::nopack.cliArgument,
             KotlinWasmCompilerArguments::outputDir.cliArgument(tmpdir.path),
             KotlinWasmCompilerArguments::moduleName.cliArgument("out"),
+            KotlinWasmCompilerArguments::wasmTarget.cliArgument(target),
             environment = mapOf("JAVA_HOME" to KtTestUtil.getJdk8Home().absolutePath)
         )
     }
+
 
     @Test
     fun testKotlinNoReflect() {
         kotlincInProcess("$testDataDirectory/reflectionUsage.kt", K2JVMCompilerArguments::destination.cliArgument, tmpdir.path)
 
         runProcess(
-            "kotlinr",
+            "kotlin",
             K2JVMCompilerArguments::classpath.cliArgument, tmpdir.path,
             K2JVMCompilerArguments::noReflect.cliArgument,
             "ReflectionUsageKt",
@@ -184,16 +215,77 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
     fun testDoNotAppendCurrentDirToNonEmptyClasspath() {
         kotlincInProcess("$testDataDirectory/helloWorld.kt", K2JVMCompilerArguments::destination.cliArgument, tmpdir.path)
 
-        runProcess("kotlinr", "test.HelloWorldKt", expectedStdout = "Hello!\n", workDirectory = tmpdir)
+        runProcess("kotlin", "test.HelloWorldKt", expectedStdout = "Hello!\n", workDirectory = tmpdir)
 
         val emptyDir = KotlinTestUtils.tmpDirForTest(testInfo)
         runProcess(
-            "kotlinr",
+            "kotlin",
             K2JVMCompilerArguments::classpath.cliArgument, emptyDir.path,
             "test.HelloWorldKt",
             expectedStderr = "error: could not find or load main class test.HelloWorldKt\n",
             expectedExitCode = 1,
             workDirectory = tmpdir
+        )
+    }
+
+    @Test
+    fun testRunnerExpression() {
+        runProcess(
+            "kotlin",
+            "-e",
+            "val x = 2; (args + listOf(2,1).map { (it * x).toString() }).joinToString()",
+            "--",
+            "a",
+            "b",
+            expectedStdout = "a, b, 4, 2\n"
+        )
+    }
+
+    @Test
+    fun testRunnerExpressionK2() {
+        runProcess(
+            "kotlin",
+            CommonCompilerArguments::languageVersion.cliArgument, LanguageVersion.FIRST_NON_DEPRECATED.versionString, "-e",
+            "println(args.joinToString())",
+            "-a",
+            "b",
+            expectedStdout = "-a, b\n",
+        )
+    }
+
+    @Test
+    fun testCommandlineProcessing() {
+        runProcess(
+            "kotlin",
+            "-e",
+            "println(args.joinToString())",
+            "-a",
+            "b",
+            expectedStdout = "-a, b\n"
+        )
+        runProcess(
+            "kotlin",
+            "-e",
+            "println(args.joinToString())",
+            "--",
+            "-e",
+            "b",
+            expectedStdout = "-e, b\n"
+        )
+        runProcess(
+            "kotlin",
+            "$testDataDirectory/printargs.kts",
+            "-a",
+            "b",
+            expectedStdout = "-a, b\n"
+        )
+        runProcess(
+            "kotlin",
+            "$testDataDirectory/printargs.kts",
+            "--",
+            "-a",
+            "b",
+            expectedStdout = "-a, b\n"
         )
     }
 
@@ -206,7 +298,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
             tmpdir.path
         )
 
-        runProcess("kotlinr", "LegacyAssertDisabledKt", "-J-da:kotlin._Assertions", workDirectory = tmpdir)
+        runProcess("kotlin", "LegacyAssertDisabledKt", "-J-da:kotlin._Assertions", workDirectory = tmpdir)
 
         kotlincInProcess(
             "$testDataDirectory/legacyAssertEnabled.kt",
@@ -215,7 +307,33 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
             tmpdir.path
         )
 
-        runProcess("kotlinr", "LegacyAssertEnabledKt", "-J-ea:kotlin._Assertions", workDirectory = tmpdir)
+        runProcess("kotlin", "LegacyAssertEnabledKt", "-J-ea:kotlin._Assertions", workDirectory = tmpdir)
+    }
+
+    @Test
+    fun testScriptWithXArguments() {
+        runProcess(
+            "kotlin", K2JVMCompilerArguments::noInline.cliArgument, "$testDataDirectory/noInline.kts",
+            expectedExitCode = 3,
+            expectedStderr = """java.lang.IllegalAccessError: tried to access method kotlin.io.ConsoleKt.println(Ljava/lang/Object;)V from class NoInline
+	at NoInline.<init>(noInline.kts:1)
+"""
+        )
+        runProcess("kotlin", "$testDataDirectory/noInline.kts", expectedStdout = "OK\n")
+    }
+
+    @Test
+    fun testNoStdLib() {
+        runProcess("kotlin", "-e", "println(42)", expectedStdout = "42\n")
+        runProcess(
+            "kotlin", "-no-stdlib", "-e", "println(42)",
+            expectedExitCode = 1,
+            expectedStderr = """
+                script.kts:1:1: error: unresolved reference 'println'.
+                println(42)
+                ^
+                """.trimIndent()
+        )
     }
 
     @Test
@@ -223,8 +341,66 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         kotlincInProcess("$testDataDirectory/property.kt", K2JVMCompilerArguments::destination.cliArgument, tmpdir.path)
 
         runProcess(
-            "kotlinr", "PropertyKt", "-Dresult=OK",
+            "kotlin", "PropertyKt", "-Dresult=OK",
             workDirectory = tmpdir, expectedStdout = "OK\n"
+        )
+    }
+
+    @Test
+    fun testHowToRunExpression() {
+        runProcess(
+            "kotlin", "-howtorun", "jar", "-e", "println(args.joinToString())", "-a", "b",
+            expectedExitCode = 1, expectedStderr = "error: expression evaluation is not compatible with -howtorun argument jar\n"
+        )
+        runProcess(
+            "kotlin", "-howtorun", "script", "-e", "println(args.joinToString())", "-a", "b",
+            expectedStdout = "-a, b\n"
+        )
+    }
+
+    @Test
+    fun testHowToRunScript() {
+        runProcess(
+            "kotlin", "-howtorun", "classfile", "$testDataDirectory/printargs.kts", "--", "-a", "b",
+            expectedExitCode = 1, expectedStderr = "error: could not find or load main class \$TESTDATA_DIR\$/printargs.kts\n"
+        )
+        runProcess(
+            "kotlin", "-howtorun", "script", "$testDataDirectory/printargs.kts", "--", "-a", "b",
+            expectedStdout = "-a, b\n"
+        )
+    }
+
+    @Test
+    fun testHowToRunCustomScript() {
+        runProcess(
+            "kotlin", "$testDataDirectory/noInline.myscript",
+            expectedExitCode = 1, expectedStderr = "error: could not find or load main class \$TESTDATA_DIR\$/noInline.myscript\n"
+        )
+        runProcess(
+            "kotlin", "-howtorun", "script", "$testDataDirectory/noInline.myscript",
+            expectedExitCode = 1,
+            expectedStderr = "error: unrecognized script type: noInline.myscript; Specify path to the script file as the first argument\n"
+        )
+        runProcess(
+            "kotlin",
+            K2JVMCompilerArguments::allowAnyScriptsInSourceRoots.cliArgument,
+            "-howtorun",
+            ".kts",
+            "$testDataDirectory/noInline.myscript",
+            expectedExitCode = 1,
+            expectedStderr = """compiler/tests-integration/testData/launcher/noInline.myscript:1:7: error: unresolved reference 'CompilerOptions'.
+@file:CompilerOptions("-Xno-inline")
+      ^
+"""
+        )
+        runProcess(
+            "kotlin", "-howtorun", ".main.kts",
+            "-P", "plugin:kotlin.scripting:disable-script-compilation-cache=true",
+            "$testDataDirectory/noInline.myscript",
+            expectedExitCode = 3,
+            expectedStderr = """java.lang.IllegalAccessError: tried to access method kotlin.io.ConsoleKt.println(Ljava/lang/Object;)V from class NoInline
+	at NoInline.<init>(noInline.myscript:3)
+"""
         )
     }
 
@@ -233,11 +409,11 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         kotlincInProcess("$testDataDirectory/helloWorld.kt", K2JVMCompilerArguments::destination.cliArgument, tmpdir.path)
 
         runProcess(
-            "kotlinr", "-howtorun", "jar", "test.HelloWorldKt", workDirectory = tmpdir,
+            "kotlin", "-howtorun", "jar", "test.HelloWorldKt", workDirectory = tmpdir,
             expectedExitCode = 1,
             expectedStderr = "error: could not read manifest from test.HelloWorldKt: test.HelloWorldKt (No such file or directory)\n"
         )
-        runProcess("kotlinr", "-howtorun", "classfile", "test.HelloWorldKt", expectedStdout = "Hello!\n", workDirectory = tmpdir)
+        runProcess("kotlin", "-howtorun", "classfile", "test.HelloWorldKt", expectedStdout = "Hello!\n", workDirectory = tmpdir)
     }
 
     @Test
@@ -249,7 +425,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         )
 
         runProcess(
-            "kotlinr", "-e", "listOf('O'.toString() + 'K')",
+            "kotlin", "-e", "listOf('O'.toString() + 'K')",
             expectedStdout = "[OK]\n", environment = jdk17,
         )
     }
@@ -273,7 +449,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         assertExists(File("${testDir.path}/DefaultPackageKt.class"))
 
         runProcess(
-            "kotlinr", "test.DefaultPackageKt", workDirectory = tmpdir, expectedExitCode = 1,
+            "kotlin", "test.DefaultPackageKt", workDirectory = tmpdir, expectedExitCode = 1,
             expectedStderr = """
             error: could not find or load main class test.DefaultPackageKt
             Caused by: java.lang.NoClassDefFoundError: test/DefaultPackageKt (wrong name: DefaultPackageKt)
@@ -290,7 +466,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         assertExists(File("${testDir.path}/HelloWorldKt.class"))
 
         runProcess(
-            "kotlinr", "HelloWorldKt", workDirectory = testDir, expectedExitCode = 1,
+            "kotlin", "HelloWorldKt", workDirectory = testDir, expectedExitCode = 1,
             expectedStderr = """
             error: could not find or load main class HelloWorldKt
             Caused by: java.lang.NoClassDefFoundError: HelloWorldKt (wrong name: test/HelloWorldKt)
@@ -311,7 +487,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         assertExists(File("${testDir.path}/DefaultPackageKt.class"))
 
         runProcess(
-            "kotlinr", "test/DefaultPackageKt.class", workDirectory = tmpdir, expectedExitCode = 1,
+            "kotlin", "test/DefaultPackageKt.class", workDirectory = tmpdir, expectedExitCode = 1,
             expectedStderr = """
             error: could not find or load main class test.DefaultPackageKt
             Caused by: java.lang.NoClassDefFoundError: test/DefaultPackageKt (wrong name: DefaultPackageKt)
@@ -319,10 +495,10 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         """.trimIndent()
         )
 
-        runProcess("kotlinr", "DefaultPackageKt.class", expectedStdout = "ok", workDirectory = testDir)
-        runProcess("kotlinr", "./sub/../DefaultPackageKt.class", expectedStdout = "ok", workDirectory = testDir)
+        runProcess("kotlin", "DefaultPackageKt.class", expectedStdout = "ok", workDirectory = testDir)
+        runProcess("kotlin", "./sub/../DefaultPackageKt.class", expectedStdout = "ok", workDirectory = testDir)
         runProcess(
-            "kotlinr", "../DefaultPackageKt.class", expectedExitCode = 1,
+            "kotlin", "../DefaultPackageKt.class", expectedExitCode = 1,
             expectedStderr = "error: could not find or load main class ../DefaultPackageKt.class\n",
             workDirectory = subDir
         )
@@ -339,15 +515,15 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         kotlincInProcess("$testDataDirectory/helloWorld.kt", K2JVMCompilerArguments::destination.cliArgument, tmpdir.path)
         assertExists(File("${testDir.path}/HelloWorldKt.class"))
 
-        runProcess("kotlinr", "test/HelloWorldKt.class", expectedStdout = "Hello!\n", workDirectory = tmpdir)
+        runProcess("kotlin", "test/HelloWorldKt.class", expectedStdout = "Hello!\n", workDirectory = tmpdir)
         runProcess(
-            "kotlinr", "test.HelloWorldKt.class", expectedExitCode = 1,
+            "kotlin", "test.HelloWorldKt.class", expectedExitCode = 1,
             expectedStderr = "error: could not find or load main class test.HelloWorldKt.class\n",
             workDirectory = tmpdir
         )
-        runProcess("kotlinr", "test/sub/../../test/HelloWorldKt.class", expectedStdout = "Hello!\n", workDirectory = tmpdir)
+        runProcess("kotlin", "test/sub/../../test/HelloWorldKt.class", expectedStdout = "Hello!\n", workDirectory = tmpdir)
         runProcess(
-            "kotlinr", "./HelloWorldKt.class", workDirectory = testDir, expectedExitCode = 1,
+            "kotlin", "./HelloWorldKt.class", workDirectory = testDir, expectedExitCode = 1,
             expectedStderr = """
             error: could not find or load main class HelloWorldKt
             Caused by: java.lang.NoClassDefFoundError: HelloWorldKt (wrong name: test/HelloWorldKt)
@@ -355,7 +531,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         """.trimIndent()
         )
         runProcess(
-            "kotlinr", "HelloWorldKt.class", workDirectory = testDir, expectedExitCode = 1,
+            "kotlin", "HelloWorldKt.class", workDirectory = testDir, expectedExitCode = 1,
             expectedStderr = """
             error: could not find or load main class HelloWorldKt
             Caused by: java.lang.NoClassDefFoundError: HelloWorldKt (wrong name: test/HelloWorldKt)
@@ -363,7 +539,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         """.trimIndent()
         )
         runProcess(
-            "kotlinr", "../HelloWorldKt.class", expectedExitCode = 1,
+            "kotlin", "../HelloWorldKt.class", expectedExitCode = 1,
             expectedStderr = "error: could not find or load main class ../HelloWorldKt.class\n",
             workDirectory = subDir
         )
@@ -377,7 +553,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
             environment = jdk11,
         )
         runProcess(
-            "kotlinr", K2JVMCompilerArguments::classpath.cliArgument, tmpdir.path, "test.JdkModuleUsageKt",
+            "kotlin", K2JVMCompilerArguments::classpath.cliArgument, tmpdir.path, "test.JdkModuleUsageKt",
             expectedStdout = "interface java.sql.Driver\n",
             environment = jdk11,
         )
@@ -392,7 +568,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
             environment = jdk11,
         )
         runProcess(
-            "kotlinr", output.path,
+            "kotlin", output.path,
             expectedStdout = "interface java.sql.Driver\n",
             environment = jdk11,
         )
@@ -427,30 +603,6 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
             expectedExitCode = 0,
             expectedStdout = "",
             expectedStderr = ""
-        )
-    }
-
-    @Test
-    fun testPre17RuntimeJdk() {
-        runProcess(
-            "kotlinc",
-            "$testDataDirectory/helloWorld.kt",
-            K2JVMCompilerArguments::destination.cliArgument, tmpdir.path,
-            environment = mapOf("JAVA_HOME" to KtTestUtil.getJdk11Home().absolutePath),
-            expectedStderr = "",
-            expectedExitCode = 0,
-        )
-    }
-
-    @Test
-    fun testPre17RuntimeJdkTemporarilyPreserved() {
-        runProcess(
-            "kotlinc",
-            "-Xallow-pre-17-runtime-jdk", "$testDataDirectory/helloWorld.kt",
-            K2JVMCompilerArguments::destination.cliArgument, tmpdir.path,
-            environment = mapOf("JAVA_HOME" to KtTestUtil.getJdk11Home().absolutePath),
-            expectedStderr = "",
-            expectedExitCode = 0,
         )
     }
 
@@ -490,22 +642,10 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
     fun testKotlinSimple() {
         runProcess("kotlinc", "$testDataDirectory/helloWorld.kt", "-d", tmpdir.path)
         runProcess(
-            "kotlinr",
-            "-cp", tmpdir.path,
-            "test.HelloWorldKt",
-            expectedStdout = "Hello!\n"
-        )
-    }
-
-    @Test
-    fun testKotlinExecutableIsdeprecated() {
-        runProcess("kotlinc", "$testDataDirectory/helloWorld.kt", "-d", tmpdir.path)
-        runProcess(
             "kotlin",
             "-cp", tmpdir.path,
             "test.HelloWorldKt",
-            expectedStdout = "Hello!\n",
-            expectedStderr = "warning: the 'kotlin' executable is deprecated; use 'kotlinr' instead to avoid ambiguity with the Kotlin toolchain's 'kotlin' command.\n"
+            expectedStdout = "Hello!\n"
         )
     }
 
@@ -514,7 +654,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
         val jarFile = File(tmpdir, "out.jar").path
         runProcess("kotlinc", "$testDataDirectory/helloWorld.kt", "-d", jarFile)
         runProcess(
-            "kotlinr",
+            "kotlin",
             "-cp", jarFile,
             "test.HelloWorldKt",
             expectedStdout = "Hello!\n"
@@ -525,7 +665,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
     fun testPassSystemProperties() {
         runProcess("kotlinc", "$testDataDirectory/systemProperties.kt", "-d", tmpdir.path)
         runProcess(
-            "kotlinr",
+            "kotlin",
             "-cp", tmpdir.path,
             "-Dfoo.name=foo.value",
             "-J-Dbar.name=bar.value",
@@ -538,7 +678,7 @@ class LauncherScriptTest : TestCaseWithTmpdir() {
     fun testSanitizedStackTrace() {
         runProcess("kotlinc", "$testDataDirectory/throwException.kt", "-d", tmpdir.path)
         runProcess(
-            "kotlinr",
+            "kotlin",
             "-cp", tmpdir.path,
             "test.ThrowExceptionKt",
             expectedExitCode = 1,
@@ -589,150 +729,113 @@ Caused by: java.lang.AssertionError: assert
     }
 
     @Test
-    fun testStackOverflowWithBigLimit() {
-        val code = buildString {
-            appendLine("class Foo() {")
-            append("    val i = ")
-            val pluses = (1..700).joinToString(separator = " + ") { "1" }
-            appendLine(pluses)
-            appendLine("}")
-        }
-        val file = tmpdir.resolve("test.kt").also { it.writeText(code) }
-        runProcess(
-            "kotlinc", "-J-Xss1m", file.absolutePath,
-            expectedExitCode = 2,
-            checkStdout = { stdOut -> assertTrue(stdOut.isBlank()) },
-            checkStderr = { stdErr ->
-                assertFalse(stdErr.contains("java.lang.NoClassDefFoundError"))
-                assertTrue(stdErr.contains("java.lang.StackOverflowError"))
-            },
-        )
+    fun testCommonFragmentsMetadataDestination() {
+        val metadataDir = compileSimpleCommonPlatformProject()
+
+        val library = KlibLoader { libraryPaths(metadataDir.resolve("common").absolutePath) }.load().librariesStdlibFirst.single()
+        val klibMetadata = library.metadata
+        val module = KlibModuleMetadata.readStrict(object : KlibModuleMetadata.MetadataLibraryProvider {
+            override val moduleHeaderData: ByteArray = klibMetadata.moduleHeaderData
+            override val metadataVersion: KlibMetadataVersion =
+                KlibMetadataVersion(library.versions.metadataVersion!!.toArray())
+
+            override fun packageMetadataParts(fqName: String): Set<String> =
+                klibMetadata.getPackageFragmentNames(fqName)
+
+            override fun packageMetadata(fqName: String, partName: String): ByteArray =
+                klibMetadata.getPackageFragment(fqName, partName)
+        })
+
+        val someClass = module.fragments.flatMap { it.classes }.singleOrNull { it.name == "Some" }
+        assertNotNull(someClass) { "Class 'Some' must be present in the common-fragments metadata" }
+        requireNotNull(someClass)
+        assertTrue(someClass.isExpect) { "Class 'Some' must be marked as expect" }
+        assertTrue(someClass.functions.any { it.name == "foo" })
+        assertFalse(someClass.functions.any { it.name == "bar" })
     }
 
-    /**
-     * A classpath entry containing a space must reach the compiler as a plain path, not percent-encoded.
-     *
-     * The runner keeps the classpath as a list of [java.net.URL]s, so a space becomes `%20`; if that encoding is not undone
-     * before the classpath is passed to the compiler, every affected entry is reported as a non-existent location.
+    /*
+     * Ideally, the JVM KMP IC should be tested using IC test infrastructure, but
+     * until the BTA part is implemented, this test is the best effort of testing
+     * the compiler behavior
      */
     @Test
-    fun testClasspathEntryWithSpaces() {
-        val dirWithSpaces = tmpdir.resolve("dir with spaces")
-        kotlincInProcess(
-            "$testDataDirectory/helloWorld.kt",
-            K2JVMCompilerArguments::destination.cliArgument, dirWithSpaces.path
-        )
-
-        // `-e` goes through the compiler, unlike running a main class, which loads the classpath URLs directly.
-        runProcess(
-            "kotlinr",
-            K2JVMCompilerArguments::classpath.cliArgument, dirWithSpaces.path,
-            "-e", "test.main()",
-            expectedStdout = "Hello!\n",
-        )
-    }
-
-    /**
-     * `findKotlinHome` in the launcher script resolves symlinks by hand, and must not break if the path of the symlink
-     * itself contains a space.
-     */
-    @Test
-    fun testLauncherSymlinkedIntoDirectoryWithSpaces() {
-        assumeFalse(SystemInfo.isWindows, "The launcher is a bash script")
-
-        val symlink = tmpdir.resolve("dir with spaces").apply { mkdirs() }.resolve("kotlinc")
-        Files.createSymbolicLink(
-            symlink.toPath(),
-            File(PathUtil.kotlinPathsForDistDirectory.homePath, "bin/kotlinc").absoluteFile.toPath()
-        )
-
-        runProcess(
-            "kotlinc", "$testDataDirectory/helloWorld.kt",
-            K2JVMCompilerArguments::destination.cliArgument, tmpdir.path,
-            launcherFile = symlink,
-        )
-    }
-
-    @Test
-    fun testSeparateCompilationWithMismatchedDependencies() {
-        val libCommonSource = tmpdir.resolve("libCommon.kt").apply {
+    fun testDummyFragmentIncrementalClasspathTest() {
+        val metadataDir = compileSimpleCommonPlatformProject()
+        val newCommonKt = tmpdir.resolve("new-common.kt").apply {
             writeText(
                 """
-                    expect class Some {
-                        fun foo(x: Any)
+                    fun test(x: Some) {
+                        x.foo() // should be visible
+                        x.bar() // should not be visible
+                        baz() // should be visible
                     }
                 """.trimIndent()
             )
         }
-        val libCommonKlib = tmpdir.resolve("libCommon.klib")
-        metadataCompilerInProcess(
-            libCommonSource.path,
-            CommonCompilerArguments::multiPlatform.cliArgument,
-            K2MetadataCompilerArguments::classpath.cliArgument, ForTestCompileRuntime.stdlibCommonForTests().path,
-            K2MetadataCompilerArguments::destination.cliArgument, libCommonKlib.path,
-        )
+        val newClassesDir = tmpdir.resolve("new-classes")
+        runProcess(
+            "kotlinc-jvm",
+            newCommonKt.absolutePath,
+            K2JVMCompilerArguments::destination.cliArgument, newClassesDir.absolutePath,
+            K2JVMCompilerArguments::multiPlatform.cliArgument,
+            K2JVMCompilerArguments::expectActualClasses.cliArgument,
+            K2JVMCompilerArguments::incrementalCompilation.cliArgument,
+            K2JVMCompilerArguments::fragments.cliArgument("common,platform"),
+            K2JVMCompilerArguments::fragmentSources.cliArgument("common:${newCommonKt.absolutePath}"),
+            K2JVMCompilerArguments::fragmentRefines.cliArgument("platform:common"),
+            K2JVMCompilerArguments::fragmentIncrementalClasspath.cliArgument("common:${metadataDir.resolve("common").absolutePath}"),
 
-        val libCommonForPlatformSource = tmpdir.resolve("libCommonForPlatform.kt").apply {
+            expectedExitCode = 1,
+            expectedStderr = $$"""
+                $TMP_DIR$/new-common.kt:3:7: error: unresolved reference 'bar' on receiver of type 'Some'.
+                    x.bar() // should not be visible
+                      ^^^
+            """.trimIndent()
+        )
+    }
+
+    /**
+     * @return metadata output directory
+     */
+    private fun compileSimpleCommonPlatformProject(): File {
+        val commonKt = tmpdir.resolve("common.kt").apply {
             writeText(
                 """
                     expect class Some {
-                        fun foo(x: String)
+                        fun foo()
                     }
+                    
+                    internal fun baz() {}
                 """.trimIndent()
             )
         }
-        val libPlatformSource = tmpdir.resolve("libPlatform.kt").apply {
+        val platformKt = tmpdir.resolve("platform.kt").apply {
             writeText(
                 """
                     actual class Some {
-                        actual fun foo(x: String) {}
-                    }
-                """.trimIndent()
-            )
-        }
-        val libPlatformJar = tmpdir.resolve("libPlatform.jar")
-        kotlincInProcess(
-            libCommonForPlatformSource.path,
-            libPlatformSource.path,
-            CommonCompilerArguments::multiPlatform.cliArgument,
-            CommonCompilerArguments::commonSources.cliArgument(libCommonForPlatformSource.path),
-            K2JVMCompilerArguments::destination.cliArgument, libPlatformJar.path,
-        )
-
-        val commonSource = tmpdir.resolve("common.kt").apply {
-            writeText(
-                """
-                    fun test(s: Some) {
-                        s.foo("hello")
+                        actual fun foo() {}
+                        fun bar() {}
                     }
                 """.trimIndent()
             )
         }
 
-        val [output, exitCode] = AbstractCliTest.executeCompilerGrabOutput(
-            K2JVMCompiler(),
-            listOf(
-                commonSource.path,
-                CommonCompilerArguments::multiPlatform.cliArgument,
-                CommonCompilerArguments::separateKmpCompilationScheme.cliArgument,
-                CommonCompilerArguments::fragments.cliArgument("common"),
-                CommonCompilerArguments::fragments.cliArgument("platform"),
-                CommonCompilerArguments::fragmentSources.cliArgument("common:${commonSource.path}"),
-                CommonCompilerArguments::fragmentRefines.cliArgument("platform:common"),
-                CommonCompilerArguments::fragmentDependencies.cliArgument("common:${libCommonKlib.path}"),
-                CommonCompilerArguments::fragmentDependencies.cliArgument("common:${ForTestCompileRuntime.stdlibCommonForTests().path}"),
-                K2JVMCompilerArguments::classpath.cliArgument, libPlatformJar.path,
-                K2JVMCompilerArguments::destination.cliArgument, File(tmpdir, "out").path,
-            )
+        val classesDir = tmpdir.resolve("classes")
+        val metadataDir = tmpdir.resolve("common-metadata")
+
+        runProcess(
+            "kotlinc-jvm",
+            commonKt.absolutePath,
+            platformKt.absolutePath,
+            K2JVMCompilerArguments::destination.cliArgument, classesDir.absolutePath,
+            K2JVMCompilerArguments::multiPlatform.cliArgument,
+            K2JVMCompilerArguments::expectActualClasses.cliArgument,
+            K2JVMCompilerArguments::fragments.cliArgument("common,platform"),
+            K2JVMCompilerArguments::fragmentSources.cliArgument("common:${commonKt.absolutePath},platform:${platformKt.absolutePath}"),
+            K2JVMCompilerArguments::fragmentRefines.cliArgument("platform:common"),
+            K2JVMCompilerArguments::commonFragmentsMetadataDestination.cliArgument(metadataDir.absolutePath),
         )
-
-        assertTrue(exitCode != ExitCode.OK) {
-            "Expected compilation to fail due to mismatched common/platform dependencies, but it succeeded.\nOutput:\n$output"
-        }
-
-        val exceptionMessage = "exception: java.lang.IllegalStateException: Actualization of common dependencies failed on"
-        assertFalse(exceptionMessage in output) { "Output:\n$output" }
-        val errorMessage = "error: the 'expect' declaration 'Some.foo' doesn't match the 'actual' declaration 'Some.foo' because parameter types are different."
-        assertTrue(errorMessage in output) { "Output:\n$output" }
+        return metadataDir
     }
 }

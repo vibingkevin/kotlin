@@ -6,6 +6,7 @@ import kotlin.sequences.forEach
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("org.jetbrains.kotlinx.binary-compatibility-validator")
@@ -26,6 +27,15 @@ runtimeJarWithRelocation {
         // avoid recursive relocation
         exclude("org.jetbrains.kotlin.abi.tools.**")
     }
+    // C interop metadata reading brings compiler, IntelliJ, and coroutine implementation classes.
+    relocate("com.intellij", "org.jetbrains.kotlin.abi.tools.com.intellij")
+    relocate("org.intellij", "org.jetbrains.kotlin.abi.tools.org.intellij")
+    relocate("org.jetbrains.org", "org.jetbrains.kotlin.abi.tools.org.jetbrains.org")
+    relocate("kotlinx", "org.jetbrains.kotlin.abi.tools.kotlinx") {
+        // Metadata package names describe the original library, not relocated implementation classes.
+        skipStringConstants = true
+    }
+    relocate("_COROUTINE", "org.jetbrains.kotlin.abi.tools.kotlinx._COROUTINE")
     relocate("javax", "org.jetbrains.kotlin.abi.tools.javax")
     relocate("kotlin.script", "org.jetbrains.kotlin.abi.tools.kotlin.script")
     relocate("kotlin.metadata", "org.jetbrains.kotlin.abi.tools.kotlin.metadata")
@@ -36,7 +46,10 @@ runtimeJarWithRelocation {
 
     exclude("kotlinManifest.properties", "META-INF/compiler.version", "**/module-info.class")
 
-    // also relocate SPI files and its content
+    // Include duplicate service descriptors so the transformer sees both JVM and KLIB providers.
+    filesMatching("META-INF/services/**") {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
     mergeServiceFiles()
 }
 
@@ -84,6 +97,7 @@ tasks.named<org.gradle.jvm.tasks.Jar>("sourcesJar") {
 apiValidation {
     ignoredPackages.add("org.jetbrains.kotlin.abi.tools.com")
     ignoredPackages.add("org.jetbrains.kotlin.abi.tools.kotlin")
+    ignoredPackages.add("org.jetbrains.kotlin.abi.tools.kotlinx")
     ignoredPackages.add("org.jetbrains.kotlin.abi.tools.org")
     ignoredPackages.add("org.jetbrains.kotlin.abi.tools.javax")
 }

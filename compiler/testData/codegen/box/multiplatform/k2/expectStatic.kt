@@ -1,4 +1,4 @@
-// LANGUAGE: +MultiPlatformProjects +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +MultiPlatformProjects, +CompanionBlocksAndExtensions
 
 // MODULE: common
 // FILE: common.kt

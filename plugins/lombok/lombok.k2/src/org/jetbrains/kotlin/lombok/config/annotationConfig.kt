@@ -5,6 +5,8 @@
 
 package org.jetbrains.kotlin.lombok.config
 
+import org.jetbrains.kotlin.descriptors.Visibilities
+import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.fir.FirAnnotationContainer
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess
@@ -16,9 +18,6 @@ import org.jetbrains.kotlin.fir.expressions.FirAnnotation
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.ACCESS
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.BUILDER_CLASS_NAME
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.BUILDER_CLASS_NAME_CONFIG
-import org.jetbrains.kotlin.lombok.config.LombokConfigNames.BUILDER_FLAG_USAGE_CONFIG
-import org.jetbrains.kotlin.lombok.config.LombokConfigNames.SUPER_BUILDER_FLAG_USAGE_CONFIG
-import org.jetbrains.kotlin.lombok.config.LombokConfigNames.SINGULAR_AUTO_CONFIG
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.BUILDER_METHOD_NAME
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.BUILD_METHOD_NAME
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.CHAIN
@@ -57,14 +56,9 @@ import org.jetbrains.kotlin.lombok.config.LombokConfigNames.TOPIC
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.TO_BUILDER
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.VALUE
 import org.jetbrains.kotlin.lombok.LombokNames
-import org.jetbrains.kotlin.lombok.config.ConeLombokAnnotations.ConeLombokAnnotation
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.EQUALS_AND_HASH_CODE_CALL_SUPER_CONFIG
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.EQUALS_AND_HASH_CODE_DO_NOT_USE_GETTERS_CONFIG
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.EQUALS_AND_HASH_CODE_FLAG_USAGE_CONFIG
-import org.jetbrains.kotlin.lombok.config.LombokConfigNames.ANY_CONSTRUCTOR_FLAG_USAGE_CONFIG
-import org.jetbrains.kotlin.lombok.config.LombokConfigNames.NO_ARGS_CONSTRUCTOR_FLAG_USAGE_CONFIG
-import org.jetbrains.kotlin.lombok.config.LombokConfigNames.ALL_ARGS_CONSTRUCTOR_FLAG_USAGE_CONFIG
-import org.jetbrains.kotlin.lombok.config.LombokConfigNames.REQUIRED_ARGS_CONSTRUCTOR_FLAG_USAGE_CONFIG
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.EQUALS_AND_HASH_CODE_ONLY_EXPLICITLY_INCLUDED_CONFIG
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.OF
 import org.jetbrains.kotlin.lombok.config.LombokConfigNames.TO_STRING_DO_NOT_USE_GETTERS_CONFIG
@@ -80,7 +74,7 @@ import org.jetbrains.kotlin.utils.addToStdlib.runIf
  * keeping processors' code unaware about configuration origin.
  */
 
-abstract class ConeAnnotationCompanion<T : ConeLombokAnnotation>(val name: ClassId) {
+abstract class ConeAnnotationCompanion<T>(val name: ClassId) {
     abstract fun extract(annotation: FirAnnotation, session: FirSession): T
 
     fun getOrNull(annotated: FirAnnotationContainer, session: FirSession): T? {
@@ -93,14 +87,9 @@ fun parseFlagUsage(config: LombokConfig, key: String): FlagUsageValue? {
         ?.let { str -> FlagUsageValue.entries.find { it.name.equals(str, ignoreCase = true) } }
 }
 
-/**
- * The `lombok.<feature>.callSuper` mode configured under [configKey], falling back to [default] when the key is
- * absent or holds something unrecognizable, exactly as Lombok falls back. The default differs per feature: `warn`
- * for `@EqualsAndHashCode`, whose supercall decides whether two instances compare equal at all, and `skip` for
- * `@ToString`, whose supercall only adds text (KT-88653).
- */
-fun parseCallSuperMode(config: LombokConfig, configKey: String, default: CallSuperMode): CallSuperMode {
-    return CallSuperMode.entries.find { it.name.equals(config.getString(configKey), ignoreCase = true) } ?: default
+fun parseCallSuperMode(config: LombokConfig, configKey: String): CallSuperMode {
+    return CallSuperMode.entries.find { it.name.equals(config.getString(configKey), ignoreCase = true) }
+        ?: CallSuperMode.Skip
 }
 
 class GlobalConfig(
@@ -109,9 +98,6 @@ class GlobalConfig(
     val accessorsPrefix: List<String>,
     val getterNoIsPrefix: Boolean,
     val builderClassName: String,
-    val builderFlagUsage: FlagUsageValue?,
-    val superBuilderFlagUsage: FlagUsageValue?,
-    val singularAuto: Boolean,
     val logFieldName: String,
     val logFieldIsStatic: Boolean,
     val logFlagUsage: FlagUsageValue?,
@@ -132,10 +118,6 @@ class GlobalConfig(
     val equalsAndHashCodeOnlyExplicitlyIncluded: Boolean,
     val equalsAndHashCodeFlagUsage: FlagUsageValue?,
     val equalsAndHashCodeDoNotUseGetters: Boolean,
-    val anyConstructorFlagUsage: FlagUsageValue?,
-    val noArgsConstructorFlagUsage: FlagUsageValue?,
-    val allArgsConstructorFlagUsage: FlagUsageValue?,
-    val requiredArgsConstructorFlagUsage: FlagUsageValue?,
 ) {
     companion object {
         fun extract(config: LombokConfig): GlobalConfig {
@@ -145,9 +127,6 @@ class GlobalConfig(
                 accessorsPrefix = config.getMultiString(ACCESSORS_PREFIX_CONFIG) ?: emptyList(),
                 getterNoIsPrefix = config.getBoolean(GETTER_NO_IS_PREFIX_CONFIG) ?: false,
                 builderClassName = config.getString(BUILDER_CLASS_NAME_CONFIG) ?: "*Builder",
-                builderFlagUsage = parseFlagUsage(config, BUILDER_FLAG_USAGE_CONFIG),
-                superBuilderFlagUsage = parseFlagUsage(config, SUPER_BUILDER_FLAG_USAGE_CONFIG),
-                singularAuto = config.getBoolean(SINGULAR_AUTO_CONFIG) ?: true,
                 logFieldName = config.getString(LOG_FIELD_NAME_CONFIG) ?: "log",
                 logFieldIsStatic = config.getBoolean(LOG_FIELD_IS_STATIC_CONFIG) ?: true,
                 logFlagUsage = parseFlagUsage(config, LOG_FLAG_USAGE_CONFIG),
@@ -160,14 +139,13 @@ class GlobalConfig(
                 log4j2LogFlagUsage = parseFlagUsage(config, LOG4J2_LOG_FLAG_USAGE_CONFIG),
                 xslf4jLogFlagUsage = parseFlagUsage(config, XSLF4J_LOG_FLAG_USAGE_CONFIG),
                 toStringIncludeFieldNames = config.getBoolean(TO_STRING_INCLUDE_FIELD_NAMES_CONFIG) ?: true,
-                toStringCallSuper = parseCallSuperMode(config, TO_STRING_CALL_SUPER_CONFIG, CallSuperMode.Skip),
+                toStringCallSuper = parseCallSuperMode(config, TO_STRING_CALL_SUPER_CONFIG),
                 toStringOnlyExplicitlyIncluded = config.getBoolean(TO_STRING_ONLY_EXPLICITLY_INCLUDED_CONFIG) ?: false,
                 toStringFlagUsage = parseFlagUsage(config, TO_STRING_FLAG_USAGE_CONFIG),
                 toStringDoNotUseGetters = config.getBoolean(TO_STRING_DO_NOT_USE_GETTERS_CONFIG) ?: false,
                 equalsAndHashCodeCallSuper = parseCallSuperMode(
                     config,
-                    EQUALS_AND_HASH_CODE_CALL_SUPER_CONFIG,
-                    CallSuperMode.Warn,
+                    EQUALS_AND_HASH_CODE_CALL_SUPER_CONFIG
                 ),
                 equalsAndHashCodeOnlyExplicitlyIncluded = config.getBoolean(EQUALS_AND_HASH_CODE_ONLY_EXPLICITLY_INCLUDED_CONFIG) ?: false,
                 equalsAndHashCodeFlagUsage = parseFlagUsage(
@@ -175,10 +153,6 @@ class GlobalConfig(
                     EQUALS_AND_HASH_CODE_FLAG_USAGE_CONFIG
                 ),
                 equalsAndHashCodeDoNotUseGetters = config.getBoolean(EQUALS_AND_HASH_CODE_DO_NOT_USE_GETTERS_CONFIG) ?: false,
-                anyConstructorFlagUsage = parseFlagUsage(config, ANY_CONSTRUCTOR_FLAG_USAGE_CONFIG),
-                noArgsConstructorFlagUsage = parseFlagUsage(config, NO_ARGS_CONSTRUCTOR_FLAG_USAGE_CONFIG),
-                allArgsConstructorFlagUsage = parseFlagUsage(config, ALL_ARGS_CONSTRUCTOR_FLAG_USAGE_CONFIG),
-                requiredArgsConstructorFlagUsage = parseFlagUsage(config, REQUIRED_ARGS_CONSTRUCTOR_FLAG_USAGE_CONFIG),
             )
         }
     }
@@ -205,42 +179,42 @@ object ConeLombokAnnotations {
         }
     }
 
-    sealed class AbstractAccessor(val accessLevel: AccessLevel, annotation: FirAnnotation) : ConeLombokAnnotation(annotation)
+    sealed class AbstractAccessor(val visibility: Visibility?, annotation: FirAnnotation) : ConeLombokAnnotation(annotation)
 
-    class Getter(accessLevel: AccessLevel, annotation: FirAnnotation) : AbstractAccessor(accessLevel, annotation) {
+    class Getter(visibility: Visibility? = Visibilities.Public, annotation: FirAnnotation) : AbstractAccessor(visibility, annotation) {
         companion object : ConeAnnotationCompanion<Getter>(LombokNames.GETTER_ID) {
             override fun extract(annotation: FirAnnotation, session: FirSession): Getter = Getter(
-                accessLevel = annotation.getAccessLevel(VALUE),
+                visibility = annotation.getVisibility(VALUE),
                 annotation = annotation,
             )
         }
     }
 
-    class Setter(accessLevel: AccessLevel, annotation: FirAnnotation) : AbstractAccessor(accessLevel, annotation) {
+    class Setter(visibility: Visibility? = Visibilities.Public, annotation: FirAnnotation) : AbstractAccessor(visibility, annotation) {
         companion object : ConeAnnotationCompanion<Setter>(LombokNames.SETTER_ID) {
             override fun extract(annotation: FirAnnotation, session: FirSession): Setter = Setter(
-                accessLevel = annotation.getAccessLevel(VALUE),
+                visibility = annotation.getVisibility(VALUE),
                 annotation = annotation,
             )
         }
     }
 
-    class With(val accessLevel: AccessLevel, annotation: FirAnnotation) : ConeLombokAnnotation(annotation) {
+    class With(val visibility: Visibility?, annotation: FirAnnotation) : ConeLombokAnnotation(annotation) {
         companion object : ConeAnnotationCompanion<With>(LombokNames.WITH_ID) {
             override fun extract(annotation: FirAnnotation, session: FirSession): With = With(
-                accessLevel = annotation.getAccessLevel(VALUE),
+                visibility = annotation.getVisibility(VALUE),
                 annotation = annotation,
             )
         }
     }
 
     interface ConstructorAnnotation {
-        val accessLevel: AccessLevel
+        val visibility: Visibility?
         val staticName: String?
     }
 
     class NoArgsConstructor(
-        override val accessLevel: AccessLevel,
+        override val visibility: Visibility?,
         override val staticName: String?,
         val force: Boolean,
         annotation: FirAnnotation,
@@ -248,7 +222,7 @@ object ConeLombokAnnotations {
         companion object : ConeAnnotationCompanion<NoArgsConstructor>(LombokNames.NO_ARGS_CONSTRUCTOR_ID) {
             override fun extract(annotation: FirAnnotation, session: FirSession): NoArgsConstructor {
                 return NoArgsConstructor(
-                    accessLevel = annotation.getAccessLevel(ACCESS),
+                    visibility = annotation.getVisibility(ACCESS),
                     staticName = annotation.getNonBlankStringArgument(STATIC_NAME),
                     force = annotation.getBooleanArgument(FORCE) ?: false,
                     annotation = annotation,
@@ -258,14 +232,14 @@ object ConeLombokAnnotations {
     }
 
     class AllArgsConstructor(
-        override val accessLevel: AccessLevel,
+        override val visibility: Visibility? = Visibilities.Public,
         override val staticName: String? = null,
         annotation: FirAnnotation,
     ) : ConstructorAnnotation, ConeLombokAnnotation(annotation) {
         companion object : ConeAnnotationCompanion<AllArgsConstructor>(LombokNames.ALL_ARGS_CONSTRUCTOR_ID) {
             override fun extract(annotation: FirAnnotation, session: FirSession): AllArgsConstructor {
                 return AllArgsConstructor(
-                    accessLevel = annotation.getAccessLevel(ACCESS),
+                    visibility = annotation.getVisibility(ACCESS),
                     staticName = annotation.getNonBlankStringArgument(STATIC_NAME),
                     annotation = annotation,
                 )
@@ -274,14 +248,14 @@ object ConeLombokAnnotations {
     }
 
     class RequiredArgsConstructor(
-        override val accessLevel: AccessLevel,
+        override val visibility: Visibility? = Visibilities.Public,
         override val staticName: String? = null,
         annotation: FirAnnotation,
     ) : ConstructorAnnotation, ConeLombokAnnotation(annotation) {
         companion object : ConeAnnotationCompanion<RequiredArgsConstructor>(LombokNames.REQUIRED_ARGS_CONSTRUCTOR_ID) {
             override fun extract(annotation: FirAnnotation, session: FirSession): RequiredArgsConstructor {
                 return RequiredArgsConstructor(
-                    accessLevel = annotation.getAccessLevel(ACCESS),
+                    visibility = annotation.getVisibility(ACCESS),
                     staticName = annotation.getNonBlankStringArgument(STATIC_NAME),
                     annotation = annotation,
                 )
@@ -290,11 +264,10 @@ object ConeLombokAnnotations {
     }
 
     class Data(val staticConstructor: String?, annotation: FirAnnotation) : ConeLombokAnnotation(annotation) {
-        fun asSetter(): Setter = Setter(accessLevel = AccessLevel.PUBLIC, annotation = annotation)
-        fun asGetter(): Getter = Getter(accessLevel = AccessLevel.PUBLIC, annotation = annotation)
+        fun asSetter(): Setter = Setter(annotation = annotation)
+        fun asGetter(): Getter = Getter(annotation = annotation)
 
         fun asRequiredArgsConstructor(): RequiredArgsConstructor = RequiredArgsConstructor(
-            accessLevel = AccessLevel.PUBLIC,
             staticName = staticConstructor,
             annotation = annotation,
         )
@@ -309,10 +282,9 @@ object ConeLombokAnnotations {
     }
 
     class Value(val staticConstructor: String?, annotation: FirAnnotation) : ConeLombokAnnotation(annotation) {
-        fun asGetter(): Getter = Getter(accessLevel = AccessLevel.PUBLIC, annotation = annotation)
+        fun asGetter(): Getter = Getter(annotation = annotation)
 
         fun asAllArgsConstructor(): AllArgsConstructor = AllArgsConstructor(
-            accessLevel = AccessLevel.PUBLIC,
             staticName = staticConstructor,
             annotation = annotation,
         )
@@ -330,7 +302,7 @@ object ConeLombokAnnotations {
         val buildMethodName: String,
         val builderMethodName: String,
         val requiresToBuilder: Boolean,
-        val accessLevel: AccessLevel,
+        val visibility: Visibility?,
         val setterPrefix: String?,
         val hasSpecifiedBuilderClassName: Boolean,
         annotation: FirAnnotation,
@@ -349,17 +321,6 @@ object ConeLombokAnnotations {
             protected fun getSetterPrefix(annotation: FirAnnotation): String? =
                 annotation.getStringArgument(SETTER_PREFIX)
         }
-
-        /**
-         * Mirrors Lombok behavior (https://projectlombok.org/features/Builder#small-print):
-         *
-         * > If setting the access level to `PROTECTED`, all methods generated inside the builder class are actually generated as `public`;
-         * the meaning of the `protected` keyword is different inside the inner class, and the precise behavior that `PROTECTED` would indicate
-         * (access by any source in the same package is allowed, as well as any subclasses *from the outer class, marked with `@Builder`* is not possible,
-         * and marking the inner members `public` is as close as we can get.
-         */
-        val builderFunctionsAccessLevel: AccessLevel
-            get() = if (accessLevel == AccessLevel.PROTECTED) AccessLevel.PUBLIC else accessLevel
     }
 
     class Builder(
@@ -367,7 +328,7 @@ object ConeLombokAnnotations {
         buildMethodName: String,
         builderMethodName: String,
         requiresToBuilder: Boolean,
-        accessLevel: AccessLevel,
+        visibility: Visibility?,
         setterPrefix: String?,
         hasSpecifiedBuilderClassName: Boolean,
         annotation: FirAnnotation,
@@ -376,7 +337,7 @@ object ConeLombokAnnotations {
         buildMethodName,
         builderMethodName,
         requiresToBuilder,
-        accessLevel,
+        visibility,
         setterPrefix,
         hasSpecifiedBuilderClassName,
         annotation,
@@ -389,7 +350,7 @@ object ConeLombokAnnotations {
                     buildMethodName = getBuildMethodName(annotation),
                     builderMethodName = getBuilderMethodName(annotation),
                     requiresToBuilder = getRequiresToBuilder(annotation),
-                    accessLevel = annotation.getAccessLevel(ACCESS),
+                    visibility = annotation.getVisibility(ACCESS),
                     setterPrefix = getSetterPrefix(annotation),
                     hasSpecifiedBuilderClassName = specifiedBuilderClassName != null,
                     annotation = annotation,
@@ -411,7 +372,7 @@ object ConeLombokAnnotations {
         buildMethodName,
         builderMethodName,
         requiresToBuilder,
-        AccessLevel.PUBLIC,
+        Visibilities.Public,
         setterPrefix,
         hasSpecifiedBuilderClassName,
         annotation,
@@ -458,7 +419,7 @@ object ConeLombokAnnotations {
             val DEFAULT_GET_METHOD_NAME = Name.identifier("getLogger")
         }
 
-        val accessLevel: AccessLevel = annotation.getAccessLevel(ACCESS, defaultAccessLevel = AccessLevel.PRIVATE)
+        val visibility: Visibility? = annotation.getVisibility(ACCESS, defaultAccessLevel = AccessLevel.PRIVATE)
         val topic: String = runIf(initializeTopic) { annotation.getStringArgument(TOPIC) } ?: ""
     }
 
@@ -573,15 +534,12 @@ object ConeLombokAnnotations {
         val callSuper: CallSuperMode?
     }
 
-    /**
-     * Drop `doNotUseGetters`, `exclude`, `of` arguments but report diagnostics on them.
-     *   * `doNotUseGetters` isn't relevant in Kotlin;
-     *   * `exclude`, `of` will soon be marked as deprecated in Lombok, so don't support them beforehand.
-     */
     class ToString(
         val includeFieldNames: Boolean?,
         override val callSuper: CallSuperMode?,
+        val doNotUseGetters: Boolean?,
         val onlyExplicitlyIncluded: Boolean?,
+        val excludeFields: Set<String>,
         annotation: FirAnnotation,
     ) : ConeLombokAnnotation(annotation), CallSuper {
         companion object : ConeAnnotationCompanion<ToString>(LombokNames.TO_STRING_ID) {
@@ -589,28 +547,35 @@ object ConeLombokAnnotations {
                 return ToString(
                     includeFieldNames = annotation.getBooleanArgument(INCLUDE_FIELD_NAMES),
                     callSuper = annotation.getBooleanArgument(CALL_SUPER)?.let { if (it) CallSuperMode.Call else CallSuperMode.Skip },
+                    doNotUseGetters = annotation.getBooleanArgument(DO_NOT_USE_GETTERS),
                     onlyExplicitlyIncluded = annotation.getBooleanArgument(ONLY_EXPLICITLY_INCLUDED),
+                    excludeFields = annotation.getStringArrayArgument(EXCLUDE)?.toSet() ?: emptySet(),
                     annotation = annotation,
                 )
             }
         }
     }
 
-    /**
-     * Drop `doNotUseGetters`, `exclude`, `of` arguments but report diagnostics on them.
-     *   * `doNotUseGetters` isn't relevant in Kotlin;
-     *   * `exclude`, `of` will soon be marked as deprecated in Lombok, so don't support them beforehand.
-     */
     class EqualsAndHashCode(
         override val callSuper: CallSuperMode?,
+        val doNotUseGetters: Boolean?,
         val onlyExplicitlyIncluded: Boolean?,
+        val excludeFields: Set<String>,
+        /**
+         * `null` means the `of` argument was not specified at all (i.e. include-all behaviour).
+         * A non-null value (even an empty set) restricts the inclusion of those exact field names.
+         */
+        val ofFields: Set<String>?,
         annotation: FirAnnotation,
     ) : ConeLombokAnnotation(annotation), CallSuper {
         companion object : ConeAnnotationCompanion<EqualsAndHashCode>(LombokNames.EQUALS_AND_HASH_CODE_ID) {
             override fun extract(annotation: FirAnnotation, session: FirSession): EqualsAndHashCode {
                 return EqualsAndHashCode(
                     callSuper = annotation.getBooleanArgument(CALL_SUPER)?.let { if (it) CallSuperMode.Call else CallSuperMode.Skip },
+                    doNotUseGetters = annotation.getBooleanArgument(DO_NOT_USE_GETTERS),
                     onlyExplicitlyIncluded = annotation.getBooleanArgument(ONLY_EXPLICITLY_INCLUDED),
+                    excludeFields = annotation.getStringArrayArgument(EXCLUDE)?.toSet() ?: emptySet(),
+                    ofFields = annotation.getStringArrayArgument(OF)?.toSet(),
                     annotation = annotation,
                 )
             }

@@ -13,7 +13,6 @@ import org.jetbrains.kotlin.kapt.KAPT_OPTIONS
 import org.jetbrains.kotlin.kapt.base.AptMode
 import org.jetbrains.kotlin.kapt.base.DetectMemoryLeaksMode
 import org.jetbrains.kotlin.kapt.base.KaptFlag
-import org.jetbrains.kotlin.kapt.base.StubGenerationScheme
 import org.jetbrains.kotlin.test.directives.CodegenTestDirectives
 import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
 import org.jetbrains.kotlin.test.model.FrontendKinds
@@ -42,7 +41,7 @@ class KaptEnvironmentConfigurator(
         testServices.kaptOptionsProvider.registerKaptOptions(module) {
             val temporaryDirectoryManager = testServices.temporaryDirectoryManager
             projectBaseDir = temporaryDirectoryManager.rootDir
-            compileClasspath.addAll(PathUtil.getJdkClassesRootsFromCurrentJre() + PathUtil.kotlinPathsForDistDirectory.stdlibPath)
+            compileClasspath.addAll(PathUtil.getJdkClassesRootsFromCurrentJre() + PathUtil.kotlinPathsForIdeaPlugin.stdlibPath)
 
             sourcesOutputDir = temporaryDirectoryManager.getOrCreateTempDirectory(KAPT_RUNNER_DIRECTORY_NAME)
             classesOutputDir = sourcesOutputDir
@@ -58,10 +57,6 @@ class KaptEnvironmentConfigurator(
                 if (directive in module.directives) {
                     flags.add(KaptFlag.valueOf(directive.name))
                 }
-            }
-            module.directives[KaptTestDirectives.STUB_GENERATION_SCHEME].lastOrNull()?.let { value ->
-                stubGenerationScheme = StubGenerationScheme.entries.firstOrNull { it.stringValue == value }
-                    ?: error("Unknown stub generation scheme: $value")
             }
 
             processingOptions.putAll(processorOptions)
@@ -79,6 +74,7 @@ class KaptEnvironmentConfigurator(
 
         val runtimeLibrary = PathUtil.getResourcePathForClass(KaptIgnored::class.java)
         configuration.addJvmClasspathRoot(runtimeLibrary)
+        configuration.put(JVMConfigurationKeys.DO_NOT_CLEAR_BINDING_CONTEXT, true)
 
         configuration.put(JVMConfigurationKeys.SKIP_BODIES, true)
         if (testServices.defaultsProvider.frontendKind == FrontendKinds.FIR) {

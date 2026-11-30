@@ -1,5 +1,5 @@
 // one.C
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 package one
 
 class C(val value: Int) {

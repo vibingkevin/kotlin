@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.SessionAndScopeSessionHolder
 import org.jetbrains.kotlin.fir.SessionHolder
 import org.jetbrains.kotlin.fir.declarations.utils.isInlineOrValue
+import org.jetbrains.kotlin.fir.declarations.utils.isSealed
 import org.jetbrains.kotlin.fir.resolve.*
 import org.jetbrains.kotlin.fir.scopes.*
 import org.jetbrains.kotlin.fir.scopes.impl.declaredMemberScope
@@ -17,10 +18,13 @@ import org.jetbrains.kotlin.fir.scopes.impl.importedFromObjectOrStaticData
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.types.ConeClassLikeType
+import org.jetbrains.kotlin.fir.types.coneType
 import org.jetbrains.kotlin.fir.types.coneTypeSafe
 import org.jetbrains.kotlin.fir.types.functionTypeKind
 import org.jetbrains.kotlin.fir.types.isMarkedNullable
+import org.jetbrains.kotlin.fir.types.isNullableAny
 import org.jetbrains.kotlin.fir.unwrapSubstitutionOverrides
+import org.jetbrains.kotlin.util.OperatorNameConventions
 import org.jetbrains.kotlin.util.PrivateForInline
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.contract
@@ -205,14 +209,24 @@ fun FirClassSymbol<*>.collectEnumEntries(session: FirSession): List<FirEnumEntry
 }
 
 context(holder: SessionHolder)
-fun FirEnumEntrySymbol.getEnumSiblings(): Set<FirEnumEntrySymbol>? = resolvedReturnType
+fun FirEnumEntrySymbol.getComplementarySymbols(): List<FirEnumEntrySymbol>? = resolvedReturnType
     .toRegularClassSymbol()
     ?.collectEnumEntries(holder.session)
-    ?.filterTo(mutableSetOf()) { it != this }
+    ?.filter { it != this }
 
 context(holder: SessionHolder)
-fun FirRegularClassSymbol.getSealedSiblings(): Set<FirClassSymbol<*>> =
-    holder.session.sealedSiblingsCalculator.collectSealedSiblingsFor(this)
+fun FirRegularClassSymbol.getComplementarySymbols(): List<FirRegularClassSymbol>? {
+    val superTypes = getSuperTypes(holder.session)
+        .mapNotNullTo(mutableSetOf()) { it.toRegularClassSymbol() }
+
+    return superTypes.flatMap { superType ->
+        if (!superType.isSealed) return@flatMap emptyList()
+
+        superType.fir.getSealedClassInheritors(holder.session)
+            .mapNotNull { it.toSymbol() as? FirRegularClassSymbol }
+            .filter { it != this@getComplementarySymbols && it !in superTypes }
+    }
+}
 
 /**
  * Returns the FirClassLikeDeclaration that the
@@ -296,6 +310,15 @@ private fun FirFunction.containsDefaultValue(index: Int): Boolean = valueParamet
  */
 fun FirFunction.itOrExpectHasDefaultParameterValue(index: Int): Boolean =
     containsDefaultValue(index) || symbol.getSingleMatchedExpectForActualOrNull()?.fir?.containsDefaultValue(index) == true
+
+fun FirNamedFunctionSymbol.isEquals(session: FirSession): Boolean {
+    if (name != OperatorNameConventions.EQUALS) return false
+    if (valueParameterSymbols.size != 1) return false
+    if (contextParameterSymbols.isNotEmpty()) return false
+    if (receiverParameterSymbol != null) return false
+    val parameter = valueParameterSymbols.first()
+    return parameter.resolvedReturnTypeRef.coneType.fullyExpandedType(session).isNullableAny
+}
 
 /**
  * An intersection override is trivial if one of the overridden symbols subsumes all others.
@@ -392,8 +415,8 @@ fun Collection<MemberWithBaseScope<FirCallableSymbol<*>>>.nonSubsumed(): List<Me
     return filter { (val member, val _ = baseScope) -> member.unwrapSubstitutionOverrides<FirCallableSymbol<*>>() !in baseMembers }
 }
 
-fun FirValueParameterSymbol.isInlinable(session: FirSession): Boolean {
+fun FirValueParameter.isInlinable(session: FirSession): Boolean {
     if (isNoinline) return false
-    val fullyExpandedType = resolvedReturnType.fullyExpandedType(session)
+    val fullyExpandedType = returnTypeRef.coneType.fullyExpandedType(session)
     return !fullyExpandedType.isMarkedNullable && fullyExpandedType.functionTypeKind(session)?.isInlineable == true
 }

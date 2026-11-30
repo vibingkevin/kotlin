@@ -7,6 +7,10 @@ package org.jetbrains.kotlin.konan.test.blackbox
 
 import com.intellij.testFramework.TestDataFile
 import org.jetbrains.kotlin.codegen.*
+import org.jetbrains.kotlin.config.nativeBinaryOptions.GC
+import org.jetbrains.kotlin.konan.monolithicCacheDirectoryName
+import org.jetbrains.kotlin.konan.perFileCacheDirectoryName
+import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.test.blackbox.support.TestCompilerArgs
 import org.jetbrains.kotlin.konan.test.blackbox.support.TestDirectives
 import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.CInteropCompilation
@@ -17,6 +21,7 @@ import org.jetbrains.kotlin.konan.test.blackbox.support.group.UsePartialLinkage
 import org.jetbrains.kotlin.konan.test.blackbox.support.group.isDisabledNative
 import org.jetbrains.kotlin.konan.test.blackbox.support.group.isIgnoredTarget
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.CacheMode
+import org.jetbrains.kotlin.konan.test.blackbox.support.settings.GCType
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.KotlinNativeTargets
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.OptimizationMode
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.ThreadStateChecker
@@ -33,6 +38,14 @@ import java.io.File
 import java.security.MessageDigest
 import kotlin.io.path.Path
 
+/**
+ * Per-file IC blackbox tests (generated as [NativeIncrementalCompilationTestGenerated]).
+ *
+ * Target is selected like other native tests via
+ * `-Pkotlin.internal.native.test.target=...` (default: host).
+ * For [Family.OHOS], final link uses `-produce dynamic` (same shape as KMP
+ * `linkDebugSharedOhos*`); IC checks only per-file cache dirs (no device run).
+ */
 @Tag("caches")
 @UsePartialLinkage(UsePartialLinkage.Mode.ERROR)
 abstract class AbstractNativeIncrementalCompilationTest : AbstractNativeSimpleTest() {
@@ -42,6 +55,18 @@ abstract class AbstractNativeIncrementalCompilationTest : AbstractNativeSimpleTe
         Assumptions.assumeFalse(testRunSettings.get<CacheMode>() == CacheMode.WithoutCache)
         Assumptions.assumeFalse(testRunSettings.get<ThreadStateChecker>() == ThreadStateChecker.ENABLED)
     }
+
+    @BeforeEach
+    fun assumeNotMingwTarget() {
+        // Per-file caches are sensitive to how the path is computed on Windows *targets*.
+        // Cross-compiling to ohos on a Windows host is allowed (testTarget is OHOS, not MINGW).
+        // TODO: KT-74972.
+        Assumptions.assumeFalse(testRunSettings.get<KotlinNativeTargets>().testTarget.family == Family.MINGW)
+    }
+
+    /** OHOS: `-produce dynamic`; other targets: `-produce program`. */
+    private fun produceDynamicLibrary(): Boolean =
+        testRunSettings.get<KotlinNativeTargets>().testTarget.family == Family.OHOS
 
     protected fun runTest(@TestDataFile testDir: String) {
         val testDataDir = getAbsoluteFile(testDir)
@@ -105,7 +130,7 @@ abstract class AbstractNativeIncrementalCompilationTest : AbstractNativeSimpleTe
             compileLibraries(step)
 
             val dumpBuiltCachesToPath = icCacheDir.resolve("__ic_build_output_${step.id}.txt")
-            val executable = compileMainExecutable(step.id, dumpBuiltCachesToPath)
+            val mainLink = compileMainExecutable(step.id, dumpBuiltCachesToPath)
 
             val buildOutputEntries = if (dumpBuiltCachesToPath.exists())
                 dumpBuiltCachesToPath.useLines { lines -> lines.filter(String::isNotBlank).toSet() }
@@ -116,7 +141,8 @@ abstract class AbstractNativeIncrementalCompilationTest : AbstractNativeSimpleTe
             verifyCacheExpectations(step.id, previousSnapshot, currentSnapshot, buildOutputEntries)
             previousSnapshot = currentSnapshot
 
-            runExecutableAndVerify(executable.testCase, executable.testExecutable)
+            // OHOS dynamic link is compile-only (no device / test runner), matching KMP shared link.
+            mainLink.testExecutable?.let { runExecutableAndVerify(mainLink.testCase, it) }
         }
 
         private fun applyModifications(step: ProjectInfo.ProjectBuildStep) {
@@ -165,12 +191,12 @@ abstract class AbstractNativeIncrementalCompilationTest : AbstractNativeSimpleTe
 
         // Compile test, NOT respecting possible `mode=TWO_STAGE_MULTI_MODULE`: don't add intermediate LibraryCompilation(kt->klib).
         // KT-66014: Extract this test from usual Native test run, and run it in scope of new test module
-        private fun compileMainExecutable(stepId: Int, dumpBuiltCachesToPath: File): CompiledExecutable {
+        private fun compileMainExecutable(stepId: Int, dumpBuiltCachesToPath: File): CompiledMainLink {
             val mainModule = testStructure.modules.getValue(MAIN_MODULE_NAME)
             val mainStep = mainModule.getStep(stepId) ?: fail("Main module has no module-info entry")
             listOf(externalLibsDir, autoCacheDir, icCacheDir).forEach { it.mkdirs() }
-            return compileToExecutableInOneStage(
-                mainModule.sourceDir,
+            return compileMainWithIc(
+                sourcesDir = mainModule.sourceDir,
                 tryPassSystemCacheDirectory = false,
                 freeCompilerArgs = TestCompilerArgs(
                     listOf(
@@ -183,6 +209,7 @@ abstract class AbstractNativeIncrementalCompilationTest : AbstractNativeSimpleTe
                     ) + mainStep.cliArguments
                 ),
                 dependencies = mainStep.dependencies.toCompilationDependencies(),
+                produceDynamic = produceDynamicLibrary(),
             )
         }
 
@@ -309,16 +336,18 @@ abstract class AbstractNativeIncrementalCompilationTest : AbstractNativeSimpleTe
             testRunSettings.get<OptimizationMode>() == OptimizationMode.DEBUG,
             testRunSettings.get<OptimizationMode>() == OptimizationMode.OPT,
             checkStateAtExternalCalls = testRunSettings.get<ThreadStateChecker>() == ThreadStateChecker.ENABLED,
+            gcShortcut = testRunSettings.get<GCType>().gc?.shortcut ?: GC.CONCURRENT_MARK_AND_SWEEP.shortcut,
         )
 
     private fun archivePath(cacheDir: File): String =
         Path(cacheDir.absolutePath, "bin", "lib${cacheDir.name}.a").toString()
 
     private fun monolithicLibraryCache(libName: String): File =
-        icCacheDir.resolve(cacheFlavor).resolve("$libName-cache")
+        icCacheDir.resolve(cacheFlavor).resolve(monolithicCacheDirectoryName(libName))
 
     private fun libraryFileCache(libName: String, libFileRelativePath: String, fqName: String): File {
-        val libCacheDir = icCacheDir.resolve(cacheFlavor).resolve("$libName-per-file-cache")
+        // Must match CachedLibraries / CachePathSanitize (`group:artifact` → `group@artifact`).
+        val libCacheDir = icCacheDir.resolve(cacheFlavor).resolve(perFileCacheDirectoryName(libName))
         val absoluteSourcePath = buildDir.resolve(libName).resolve(libFileRelativePath).absolutePath
         val fileId = cacheFileId(fqName, absoluteSourcePath)
         return libCacheDir.resolve(fileId)

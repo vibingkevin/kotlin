@@ -8,7 +8,6 @@ public final class KlibMetadataProtoBuf {
   public static void registerAllExtensions(
       org.jetbrains.kotlin.protobuf.ExtensionRegistryLite registry) {
     registry.add(org.jetbrains.kotlin.library.metadata.KlibMetadataProtoBuf.packageFqName);
-    registry.add(org.jetbrains.kotlin.library.metadata.KlibMetadataProtoBuf.typeAliasFile);
     registry.add(org.jetbrains.kotlin.library.metadata.KlibMetadataProtoBuf.classAnnotation);
     registry.add(org.jetbrains.kotlin.library.metadata.KlibMetadataProtoBuf.classFile);
     registry.add(org.jetbrains.kotlin.library.metadata.KlibMetadataProtoBuf.classKdoc);
@@ -59,7 +58,6 @@ public final class KlibMetadataProtoBuf {
      *
      * <pre>
      *Possible values are listed in KlibMetadataHeaderFlags class.
-     *Flags are also stored in the manifest.
      * </pre>
      */
     boolean hasFlags();
@@ -68,7 +66,6 @@ public final class KlibMetadataProtoBuf {
      *
      * <pre>
      *Possible values are listed in KlibMetadataHeaderFlags class.
-     *Flags are also stored in the manifest.
      * </pre>
      */
     int getFlags();
@@ -279,7 +276,6 @@ public final class KlibMetadataProtoBuf {
      *
      * <pre>
      *Possible values are listed in KlibMetadataHeaderFlags class.
-     *Flags are also stored in the manifest.
      * </pre>
      */
     public boolean hasFlags() {
@@ -290,7 +286,6 @@ public final class KlibMetadataProtoBuf {
      *
      * <pre>
      *Possible values are listed in KlibMetadataHeaderFlags class.
-     *Flags are also stored in the manifest.
      * </pre>
      */
     public int getFlags() {
@@ -716,7 +711,6 @@ public final class KlibMetadataProtoBuf {
        *
        * <pre>
        *Possible values are listed in KlibMetadataHeaderFlags class.
-       *Flags are also stored in the manifest.
        * </pre>
        */
       public boolean hasFlags() {
@@ -727,7 +721,6 @@ public final class KlibMetadataProtoBuf {
        *
        * <pre>
        *Possible values are listed in KlibMetadataHeaderFlags class.
-       *Flags are also stored in the manifest.
        * </pre>
        */
       public int getFlags() {
@@ -738,7 +731,6 @@ public final class KlibMetadataProtoBuf {
        *
        * <pre>
        *Possible values are listed in KlibMetadataHeaderFlags class.
-       *Flags are also stored in the manifest.
        * </pre>
        */
       public Builder setFlags(int value) {
@@ -752,7 +744,6 @@ public final class KlibMetadataProtoBuf {
        *
        * <pre>
        *Possible values are listed in KlibMetadataHeaderFlags class.
-       *Flags are also stored in the manifest.
        * </pre>
        */
       public Builder clearFlags() {
@@ -973,22 +964,6 @@ public final class KlibMetadataProtoBuf {
         null,
         null,
         171,
-        org.jetbrains.kotlin.protobuf.WireFormat.FieldType.INT32,
-        java.lang.Integer.class);
-  public static final int TYPE_ALIAS_FILE_FIELD_NUMBER = 170;
-  /**
-   * <code>extend .org.jetbrains.kotlin.metadata.TypeAlias { ... }</code>
-   */
-  public static final
-    org.jetbrains.kotlin.protobuf.GeneratedMessageLite.GeneratedExtension<
-      org.jetbrains.kotlin.metadata.ProtoBuf.TypeAlias,
-      java.lang.Integer> typeAliasFile = org.jetbrains.kotlin.protobuf.GeneratedMessageLite
-          .newSingularGeneratedExtension(
-        org.jetbrains.kotlin.metadata.ProtoBuf.TypeAlias.getDefaultInstance(),
-        0,
-        null,
-        null,
-        170,
         org.jetbrains.kotlin.protobuf.WireFormat.FieldType.INT32,
         java.lang.Integer.class);
   public static final int CLASS_ANNOTATION_FIELD_NUMBER = 170;

@@ -1,6 +1,6 @@
 // TARGET_BACKEND: JVM
 // WITH_REFLECT
-// LANGUAGE: +CompanionBlocks
+// LANGUAGE: +CompanionBlocksAndExtensions
 package test
 
 import kotlin.test.assertEquals

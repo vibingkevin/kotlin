@@ -21,12 +21,19 @@ import org.jetbrains.kotlin.konan.target.CompilerOutputKind
 import org.jetbrains.kotlin.konan.target.KonanTarget
 
 object NativeConfigurationKeys {
+    // Bundle ID to be set in Info.plist of a produced framework.
+    @JvmField
+    val BUNDLE_ID = CompilerConfigurationKey.create<String>("BUNDLE_ID")
+
     // Check dependencies and download the missing ones.
     @JvmField
     val CHECK_DEPENDENCIES = CompilerConfigurationKey.create<Boolean>("CHECK_DEPENDENCIES")
 
     @JvmField
     val DEBUG = CompilerConfigurationKey.create<Boolean>("DEBUG")
+
+    @JvmField
+    val FAKE_OVERRIDE_VALIDATOR = CompilerConfigurationKey.create<Boolean>("FAKE_OVERRIDE_VALIDATOR")
 
     @JvmField
     val EMIT_LAZY_OBJC_HEADER_FILE = CompilerConfigurationKey.create<String>("EMIT_LAZY_OBJC_HEADER_FILE")
@@ -63,6 +70,30 @@ object NativeConfigurationKeys {
     // Path to the directory where to put incremental build caches.
     @JvmField
     val INCREMENTAL_CACHE_DIR = CompilerConfigurationKey.create<String>("INCREMENTAL_CACHE_DIR")
+
+    // Base URL for Native IC remote cache HTTP sync.
+    @JvmField
+    val IC_REMOTE_URL = CompilerConfigurationKey.create<String>("IC_REMOTE_URL")
+
+    // Namespace used when addressing Native IC remote cache objects.
+    @JvmField
+    val IC_REMOTE_NAMESPACE = CompilerConfigurationKey.create<String>("IC_REMOTE_NAMESPACE")
+
+    // Allow uploading Native IC remote cache entries.
+    @JvmField
+    val IC_REMOTE_PUSH = CompilerConfigurationKey.create<Boolean>("IC_REMOTE_PUSH")
+
+    // Authorization header value for Native IC remote cache downloads.
+    @JvmField
+    val IC_REMOTE_TOKEN_READ = CompilerConfigurationKey.create<String>("IC_REMOTE_TOKEN_READ")
+
+    // Authorization header value for Native IC remote cache uploads.
+    @JvmField
+    val IC_REMOTE_TOKEN_WRITE = CompilerConfigurationKey.create<String>("IC_REMOTE_TOKEN_WRITE")
+
+    // Enable symbol-based incremental cache invalidation.
+    @JvmField
+    val IC_SYMBOL_CACHE_ENABLED = CompilerConfigurationKey.create<Boolean>("IC_SYMBOL_CACHE_ENABLED")
 
     // Path to a file where the list of all cache archives produced by this build should be written.
     @JvmField
@@ -156,6 +187,9 @@ object NativeConfigurationKeys {
     val ALLOCATION_MODE = CompilerConfigurationKey.create<AllocationMode>("ALLOCATION_MODE")
 
     @JvmField
+    val RUNTIME_SWITCH_MEMORY_MANAGER = CompilerConfigurationKey.create<Boolean>("RUNTIME_SWITCH_MEMORY_MANAGER")
+
+    @JvmField
     val KONAN_PRINT_BITCODE = CompilerConfigurationKey.create<Boolean>("KONAN_PRINT_BITCODE")
 
     @JvmField
@@ -166,6 +200,9 @@ object NativeConfigurationKeys {
 
     @JvmField
     val KONAN_PRODUCED_ARTIFACT_KIND = CompilerConfigurationKey.create<CompilerOutputKind>("KONAN_PRODUCED_ARTIFACT_KIND")
+
+    @JvmField
+    val KONAN_PURGE_USER_LIBS = CompilerConfigurationKey.create<Boolean>("KONAN_PURGE_USER_LIBS")
 
     @JvmField
     val RUNTIME_FILE = CompilerConfigurationKey.create<String>("RUNTIME_FILE")
@@ -272,7 +309,15 @@ object NativeConfigurationKeys {
     @JvmField
     val LLVM_LTO_PASSES = CompilerConfigurationKey.create<String>("LLVM_LTO_PASSES")
 
+    // native debuginfo minify option
+    @JvmField
+    val NATIVE_DEBUGINFO_MINIFY = CompilerConfigurationKey.create<Boolean>("NATIVE_DEBUGINFO_MINIFY")
+
 }
+
+var CompilerConfiguration.bundleId: String?
+    get() = get(NativeConfigurationKeys.BUNDLE_ID)
+    set(value) { put(NativeConfigurationKeys.BUNDLE_ID, requireNotNull(value) { "nullable values are not allowed" }) }
 
 var CompilerConfiguration.checkDependencies: Boolean
     get() = getBoolean(NativeConfigurationKeys.CHECK_DEPENDENCIES)
@@ -281,6 +326,10 @@ var CompilerConfiguration.checkDependencies: Boolean
 var CompilerConfiguration.debug: Boolean
     get() = getBoolean(NativeConfigurationKeys.DEBUG)
     set(value) { put(NativeConfigurationKeys.DEBUG, value) }
+
+var CompilerConfiguration.fakeOverrideValidator: Boolean
+    get() = getBoolean(NativeConfigurationKeys.FAKE_OVERRIDE_VALIDATOR)
+    set(value) { put(NativeConfigurationKeys.FAKE_OVERRIDE_VALIDATOR, value) }
 
 var CompilerConfiguration.emitLazyObjcHeaderFile: String?
     get() = get(NativeConfigurationKeys.EMIT_LAZY_OBJC_HEADER_FILE)
@@ -321,6 +370,30 @@ var CompilerConfiguration.autoCacheDir: String?
 var CompilerConfiguration.incrementalCacheDir: String?
     get() = get(NativeConfigurationKeys.INCREMENTAL_CACHE_DIR)
     set(value) { put(NativeConfigurationKeys.INCREMENTAL_CACHE_DIR, requireNotNull(value) { "nullable values are not allowed" }) }
+
+var CompilerConfiguration.icRemoteUrl: String?
+    get() = get(NativeConfigurationKeys.IC_REMOTE_URL)
+    set(value) { put(NativeConfigurationKeys.IC_REMOTE_URL, requireNotNull(value) { "nullable values are not allowed" }) }
+
+var CompilerConfiguration.icRemoteNamespace: String?
+    get() = get(NativeConfigurationKeys.IC_REMOTE_NAMESPACE)
+    set(value) { put(NativeConfigurationKeys.IC_REMOTE_NAMESPACE, requireNotNull(value) { "nullable values are not allowed" }) }
+
+var CompilerConfiguration.icRemotePush: Boolean
+    get() = getBoolean(NativeConfigurationKeys.IC_REMOTE_PUSH)
+    set(value) { put(NativeConfigurationKeys.IC_REMOTE_PUSH, value) }
+
+var CompilerConfiguration.icRemoteTokenRead: String?
+    get() = get(NativeConfigurationKeys.IC_REMOTE_TOKEN_READ)
+    set(value) { put(NativeConfigurationKeys.IC_REMOTE_TOKEN_READ, requireNotNull(value) { "nullable values are not allowed" }) }
+
+var CompilerConfiguration.icRemoteTokenWrite: String?
+    get() = get(NativeConfigurationKeys.IC_REMOTE_TOKEN_WRITE)
+    set(value) { put(NativeConfigurationKeys.IC_REMOTE_TOKEN_WRITE, requireNotNull(value) { "nullable values are not allowed" }) }
+
+var CompilerConfiguration.icSymbolCacheEnabled: Boolean
+    get() = getBoolean(NativeConfigurationKeys.IC_SYMBOL_CACHE_ENABLED)
+    set(value) { put(NativeConfigurationKeys.IC_SYMBOL_CACHE_ENABLED, value) }
 
 var CompilerConfiguration.dumpBuiltCachesTo: String?
     get() = get(NativeConfigurationKeys.DUMP_BUILT_CACHES_TO)
@@ -430,6 +503,10 @@ var CompilerConfiguration.allocationMode: AllocationMode?
     get() = get(NativeConfigurationKeys.ALLOCATION_MODE)
     set(value) { put(NativeConfigurationKeys.ALLOCATION_MODE, requireNotNull(value) { "nullable values are not allowed" }) }
 
+var CompilerConfiguration.runtimeSwitchMemoryManager: Boolean
+    get() = getBoolean(NativeConfigurationKeys.RUNTIME_SWITCH_MEMORY_MANAGER)
+    set(value) { put(NativeConfigurationKeys.RUNTIME_SWITCH_MEMORY_MANAGER, value) }
+
 var CompilerConfiguration.konanPrintBitcode: Boolean
     get() = getBoolean(NativeConfigurationKeys.KONAN_PRINT_BITCODE)
     set(value) { put(NativeConfigurationKeys.KONAN_PRINT_BITCODE, value) }
@@ -445,6 +522,10 @@ var CompilerConfiguration.konanPrintFiles: Boolean
 var CompilerConfiguration.konanProducedArtifactKind: CompilerOutputKind?
     get() = get(NativeConfigurationKeys.KONAN_PRODUCED_ARTIFACT_KIND)
     set(value) { put(NativeConfigurationKeys.KONAN_PRODUCED_ARTIFACT_KIND, requireNotNull(value) { "nullable values are not allowed" }) }
+
+var CompilerConfiguration.konanPurgeUserLibs: Boolean
+    get() = getBoolean(NativeConfigurationKeys.KONAN_PURGE_USER_LIBS)
+    set(value) { put(NativeConfigurationKeys.KONAN_PURGE_USER_LIBS, value) }
 
 var CompilerConfiguration.runtimeFile: String?
     get() = get(NativeConfigurationKeys.RUNTIME_FILE)
@@ -561,4 +642,8 @@ var CompilerConfiguration.llvmModulePasses: String?
 var CompilerConfiguration.llvmLtoPasses: String?
     get() = get(NativeConfigurationKeys.LLVM_LTO_PASSES)
     set(value) { put(NativeConfigurationKeys.LLVM_LTO_PASSES, requireNotNull(value) { "nullable values are not allowed" }) }
+
+var CompilerConfiguration.nativeDebuginfoMinify: Boolean
+    get() = getBoolean(NativeConfigurationKeys.NATIVE_DEBUGINFO_MINIFY)
+    set(value) { put(NativeConfigurationKeys.NATIVE_DEBUGINFO_MINIFY, value) }
 

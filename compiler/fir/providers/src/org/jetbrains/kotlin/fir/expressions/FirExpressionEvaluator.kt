@@ -5,7 +5,6 @@
 
 package org.jetbrains.kotlin.fir.expressions
 
-import org.jetbrains.kotlin.AbstractKtSourceElement
 import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.contracts.description.LogicOperationKind
@@ -18,7 +17,7 @@ import org.jetbrains.kotlin.fir.declarations.FirFile
 import org.jetbrains.kotlin.fir.declarations.FirProperty
 import org.jetbrains.kotlin.fir.declarations.FirValueParameter
 import org.jetbrains.kotlin.fir.declarations.FirVariable
-import org.jetbrains.kotlin.fir.declarations.isArrayOfFunction
+import org.jetbrains.kotlin.fir.declarations.hasAnnotation
 import org.jetbrains.kotlin.fir.declarations.utils.evaluatedInitializer
 import org.jetbrains.kotlin.fir.declarations.utils.isConst
 import org.jetbrains.kotlin.fir.declarations.utils.isStatic
@@ -43,7 +42,6 @@ import org.jetbrains.kotlin.resolve.constants.evaluate.evalBinaryOp
 import org.jetbrains.kotlin.resolve.constants.evaluate.evalUnaryOp
 import org.jetbrains.kotlin.types.ConstantValueKind
 import org.jetbrains.kotlin.util.OperatorNameConventions
-import org.jetbrains.kotlin.utils.exceptions.rethrowIntellijPlatformExceptionIfNeeded
 
 @RequiresOptIn(
     "Internal FirExpressionEvaluator API. Should be avoided because it can be changed or dropped anytime. " +
@@ -176,8 +174,7 @@ object FirExpressionEvaluator {
 
         // Convert literal expression to the variable's type
         val expectedType = variable?.returnTypeRef?.coneType ?: return evaluated
-        val resultWithAdjustedType = expression.value.adjustTypeAndConvertToResult(expression, expectedType)
-        return resultWithAdjustedType as? Evaluated ?: evaluated
+        return expression.value?.adjustTypeAndConvertToLiteral(expression, expectedType)?.wrap() ?: evaluated
     }
 
     private inline fun <T> FirCallableSymbol<*>.visit(block: () -> T): T {
@@ -202,10 +199,10 @@ object FirExpressionEvaluator {
         private val calledOnCheckerStage: Boolean = false,
     ) : FirVisitor<FirEvaluatorResult, Nothing?>() {
         private inline fun <reified T : FirElement> evaluateOr(element: FirElement?, action: (NotEvaluated) -> Nothing): T {
-            val result = element?.accept(this, null) ?: NotConst(element?.source)
+            val result = element?.accept(this, null) ?: NotConst
             when {
                 result is NotEvaluated -> action(result)
-                (result as Evaluated).result !is T -> action(NotConst(element?.source))
+                (result as Evaluated).result !is T -> action(NotConst)
                 else -> return result.result as T
             }
         }
@@ -244,25 +241,24 @@ object FirExpressionEvaluator {
         }
 
         override fun visitElement(element: FirElement, data: Nothing?): FirEvaluatorResult {
-            return NotConst(element.source)
+            return NotConst
         }
 
         override fun visitErrorExpression(errorExpression: FirErrorExpression, data: Nothing?): FirEvaluatorResult {
             // Error expression already signalizes about some problem, and later we will report some diagnostic.
             // Depending on the context, we can count this as valid or as error expression.
             // So we delegate the final decision to the caller.
-            return ResolutionError(errorExpression.source)
+            return ResolutionError
         }
 
         override fun visitLiteralExpression(literalExpression: FirLiteralExpression, data: Nothing?): FirEvaluatorResult {
-            // Copy the literal to cast the value to the correct type
-            return literalExpression.copy(literalExpression).wrap()
+            return literalExpression.wrap()
         }
 
         override fun visitThisReceiverExpression(thisReceiverExpression: FirThisReceiverExpression, data: Nothing?): FirEvaluatorResult {
             val classSymbol = thisReceiverExpression.calleeReference.boundSymbol as? FirClassSymbol
             if (classSymbol?.classKind == ClassKind.OBJECT) return thisReceiverExpression.wrap()
-            return NotConst(thisReceiverExpression.source)
+            return NotConst
         }
 
         override fun visitQualifiedAccessExpression(
@@ -293,24 +289,20 @@ object FirExpressionEvaluator {
             return errorResolvedQualifier.wrap()
         }
 
-        override fun visitWhenExpression(whenExpression: FirWhenExpression, data: Nothing?): FirEvaluatorResult {
-            return ControlFlowNotSupportedError(whenExpression.source)
-        }
-
         override fun visitGetClassCall(getClassCall: FirGetClassCall, data: Nothing?): FirEvaluatorResult {
             var coneType = getClassCall.argument.getExpandedType(session)
 
             if (coneType is ConeErrorType)
-                return NotConst(getClassCall.source)
+                return NotConst
 
             while (coneType.classId == StandardClassIds.Array)
                 coneType = (coneType.lowerBoundIfFlexible().typeArguments.first() as? ConeKotlinTypeProjection)?.type ?: break
 
             val argument = getClassCall.argument
             return when {
-                coneType is ConeTypeParameterType -> KClassLiteralOfTypeParameterError(getClassCall.source)
+                coneType is ConeTypeParameterType -> KClassLiteralOfTypeParameterError
                 argument is FirResolvedQualifier || argument is FirClassReferenceExpression -> getClassCall.wrap()
-                else -> NotKClassLiteral(getClassCall.source)
+                else -> NotKClassLiteral
             }
         }
 
@@ -373,10 +365,10 @@ object FirExpressionEvaluator {
             // Null symbol means some error occurred.
             // We use the same logic as in `visitErrorExpression`.
             // Better to report "UNRESOLVED_REFERENCE" later than some "NOT_CONST" diagnostic right now.
-                ?: return ResolutionError(propertyAccessExpression.source)
+                ?: return ResolutionError
 
             if (propertySymbol.wasVisited()) {
-                return RecursionInInitializer(propertyAccessExpression.source)
+                return RecursionInInitializer
             }
 
             fun evaluateWithSourceCopy(initializer: FirExpression?): FirEvaluatorResult = propertySymbol.visit {
@@ -384,10 +376,7 @@ object FirExpressionEvaluator {
                 if (initializer is FirLiteralExpression) {
                     initializer.copy(propertyAccessExpression).wrap()
                 } else {
-                    val evaluatedResult = evaluateOr<FirLiteralExpression>(initializer) {
-                        // Additional copy is required to set a proper source if the result is an error
-                        return it.copy(propertyAccessExpression)
-                    }
+                    val evaluatedResult = evaluateOr<FirLiteralExpression>(initializer) { return it }
                     evaluatedResult.copy(propertyAccessExpression).wrap()
                 }
             }
@@ -403,9 +392,8 @@ object FirExpressionEvaluator {
                         isConstWithoutInitializer -> when {
                             propertySymbol.callableId?.isStringLength == true || propertySymbol.callableId?.isCharCode == true -> {
                                 val unaryArg = evaluateOr<FirExpression>(propertyAccessExpression.explicitReceiver) { return it }
-                                val argType = propertySymbol.receiverType(session) ?: return NotConst(propertyAccessExpression.source)
-                                evaluateUnary(unaryArg, argType, propertySymbol.callableId!!, propertyAccessExpression.source)
-                                    .adjustTypeAndConvertToResult(propertyAccessExpression)
+                                evaluateUnary(unaryArg, propertySymbol.callableId!!)
+                                    .adjustTypeAndConvertToLiteral(propertyAccessExpression)
                             }
 
                             // The `name` property will be evaluated only for `Enum` and `KCallable` objects.
@@ -415,19 +403,19 @@ object FirExpressionEvaluator {
                                 when (result) {
                                     is FirPropertyAccessExpression -> {
                                         val name = result.calleeReference.name.asString()
-                                        name.toConstExpression(ConstantValueKind.String, propertyAccessExpression).wrap()
+                                        name.adjustTypeAndConvertToLiteral(propertyAccessExpression)
                                     }
                                     is FirResolvedCallableReference -> {
                                         val name = when (result.resolvedSymbol) {
                                             is FirConstructorSymbol -> SpecialNames.INIT.asString()
                                             else -> result.name.asString()
                                         }
-                                        name.toConstExpression(ConstantValueKind.String, propertyAccessExpression).wrap()
+                                        name.adjustTypeAndConvertToLiteral(propertyAccessExpression)
                                     }
-                                    else -> NotConst(propertyAccessExpression.source)
+                                    else -> NotConst
                                 }
                             }
-                            else -> NotConst(propertyAccessExpression.source)
+                            else -> NotConst
                         }
                         propertySymbol.isConst -> {
                             // Return only Evaluated value. For errors, we want to do it again to make it more precise.
@@ -437,122 +425,93 @@ object FirExpressionEvaluator {
                                 ?.let { return it }
                             evaluateWithSourceCopy(propertySymbol.resolvedInitializer)
                         }
-                        else -> NotConst(propertyAccessExpression.source)
+                        else -> NotConst
                     }
                 }
                 is FirFieldSymbol -> {
                     if (!propertySymbol.isStatic || propertySymbol.modality != Modality.FINAL || !propertySymbol.hasConstantInitializer) {
-                        return NotConst(propertyAccessExpression.source)
+                        return NotConst
                     }
                     evaluateWithSourceCopy(propertySymbol.resolvedInitializer).apply {
                         session.inlineConstTracker.report(propertySymbol.fir, firFile, this)
                     }
                 }
                 is FirEnumEntrySymbol -> propertyAccessExpression.wrap()
-                else -> NotConst(propertyAccessExpression.source)
+                else -> NotConst
             }
         }
 
         private fun validate(propertySymbol: FirPropertySymbol, propertyAccessExpression: FirPropertyAccessExpression): NotEvaluated? {
             // Check for the resolved type. In case of cyclic resolution error, we will get an exception from `getReferencedClassSymbol`.
-            if (propertySymbol.fir.returnTypeRef !is FirResolvedTypeRef) return NotConst(propertyAccessExpression.source)
+            if (propertySymbol.fir.returnTypeRef !is FirResolvedTypeRef) return NotConst
 
             val classKindOfParent = (propertySymbol.getReferencedClassSymbol(session) as? FirRegularClassSymbol)?.classKind
-            if (classKindOfParent == ClassKind.ENUM_CLASS) return EnumNotConst(propertyAccessExpression.source)
+            if (classKindOfParent == ClassKind.ENUM_CLASS) return EnumNotConst
 
             val isConstWithoutInitializer = propertySymbol.isCompileTimeBuiltinProperty(session)
 
             return when {
-                propertySymbol is FirLocalPropertySymbol -> NotConstValInConstExpression(propertyAccessExpression.source)
-                propertyAccessExpression.getExpandedType(session).classId == StandardClassIds.KClass -> NotKClassLiteral(propertyAccessExpression.source)
+                propertySymbol is FirLocalPropertySymbol -> NotConst
+                propertyAccessExpression.getExpandedType(session).classId == StandardClassIds.KClass -> NotKClassLiteral
                 isConstWithoutInitializer -> when {
                     propertySymbol.callableId?.isStringLength == true || propertySymbol.callableId?.isCharCode == true -> null
                     propertySymbol.callableId?.callableName == StandardNames.NAME -> null
-                    else -> NotConst(propertyAccessExpression.source)
+                    else -> NotConst
                 }
                 propertySymbol.isConst -> {
                     // even if called on CONSTANT_EVALUATION, it's safe to call resolvedInitializer, as intializers of const vals
                     // are resolved at previous IMPLICIT_TYPES_BODY_RESOLVE phase
-                    if (propertySymbol.resolvedInitializer == null) return ResolutionError(propertyAccessExpression.source)
+                    if (propertySymbol.resolvedInitializer == null) return ResolutionError
 
                     val receivers = listOf(propertyAccessExpression.dispatchReceiver, propertyAccessExpression.extensionReceiver)
-                    if (receivers.count { it != null } == 2) return NotConst(propertyAccessExpression.source)
+                    if (receivers.count { it != null } == 2) return NotConst
 
                     // We are not interested in the result, but we must check the receivers anyway
                     receivers.filterNotNull().forEach { receiver -> evaluateOr<FirElement>(receiver) { return it } }
 
                     null
                 }
-                !calledOnCheckerStage -> NotConst(propertyAccessExpression.source)
+                !calledOnCheckerStage -> NotConst
                 // if it called at checkers stage it's safe to call resolvedInitializer
                 // even if it will trigger BODY_RESOLVE phase, we don't violate phase contracts
                 propertySymbol.resolvedInitializer is FirLiteralExpression -> when {
-                    propertySymbol.isVal -> NotConstValInConstExpression(propertyAccessExpression.source)
-                    else -> NotConst(propertyAccessExpression.source)
+                    propertySymbol.isVal -> NotConstValInConstExpression
+                    else -> NotConst
                 }
-                propertySymbol.resolvedInitializer is FirGetClassCall -> NotKClassLiteral(propertyAccessExpression.source)
-                else -> NotConst(propertyAccessExpression.source)
+                propertySymbol.resolvedInitializer is FirGetClassCall -> NotKClassLiteral
+                else -> NotConst
             }
         }
 
         override fun visitFunctionCall(functionCall: FirFunctionCall, data: Nothing?): FirEvaluatorResult {
             val calleeReference = functionCall.calleeReference
-            if (calleeReference !is FirResolvedNamedReference) return NotConst(functionCall.source)
-            if (functionCall.getExpandedType(session).classId == StandardClassIds.KClass) return NotKClassLiteral(functionCall.source)
+            if (calleeReference !is FirResolvedNamedReference) return NotConst
+            if (functionCall.getExpandedType(session).classId == StandardClassIds.KClass) return NotKClassLiteral
 
             return when (val symbol = calleeReference.resolvedSymbol) {
                 is FirNamedFunctionSymbol -> visitNamedFunction(functionCall, symbol)
                 is FirConstructorSymbol -> visitConstructorCall(functionCall)
-                else -> NotConst(functionCall.source)
+                else -> NotConst
             }
-        }
-
-        /**
-         * When [LanguageFeature.CollectionLiteralsBasedAnnotationResolution] is used,
-         * it is a task of constant evaluator to transform `arrayOf` family to collection literals.
-         */
-        private fun visitArrayOfCall(functionCall: FirFunctionCall): FirEvaluatorResult {
-            withSession(session) {
-                if (useArrayLiteralResolution()) return NotConst(functionCall.source)
-            }
-
-            // vararg argument needs to be flattened
-            val flatArguments = functionCall.arguments.flatMap { (it as? FirVarargArgumentsExpression)?.arguments ?: [] }
-            return buildCollectionLiteral {
-                source = functionCall.source
-                coneTypeOrNull = functionCall.resolvedType
-                annotations.addAll(functionCall.annotations)
-                argumentList = buildArgumentList {
-                    arguments.addAll(evaluateVarargOr(flatArguments) { return it })
-                }
-            }.wrap()
         }
 
         private fun visitNamedFunction(functionCall: FirFunctionCall, symbol: FirNamedFunctionSymbol): FirEvaluatorResult {
-            if (symbol.isArrayOfFunction()) return visitArrayOfCall(functionCall)
-            if (!functionCall.isCompileTimeBuiltinCall(session)) return NotConst(functionCall.source)
+            if (!functionCall.isCompileTimeBuiltinCall(session)) return NotConst
 
             val receivers = listOfNotNull(functionCall.dispatchReceiver, functionCall.extensionReceiver)
             val evaluatedArgs = receivers.plus(functionCall.arguments).map {
-                if (!it.hasAllowedCompileTimeType(session)) return NotConst(it.source)
+                if (!it.hasAllowedCompileTimeType(session)) return NotConst
                 evaluateOr<FirLiteralExpression>(it) { return it }
             }
 
             return when (evaluatedArgs.size) {
-                1 -> {
-                    val argType = symbol.receiverType(session)
-                        ?: symbol.firstValueParameterType(session)
-                        ?: return NotConst(functionCall.source)
-                    evaluateUnary(evaluatedArgs[0], argType, symbol.callableId, functionCall.source)
-                        .adjustTypeAndConvertToResult(functionCall)
-                }
-                2 -> {
-                    val leftType = symbol.receiverType(session) ?: return NotConst(functionCall.source)
-                    val rightType = symbol.firstValueParameterType(session) ?: return NotConst(functionCall.source)
-                    evaluateBinary(evaluatedArgs[0], leftType, symbol.callableId, evaluatedArgs[1], rightType, functionCall.source)
-                        .adjustTypeAndConvertToResult(functionCall)
-                }
-                else -> NotConst(functionCall.source)
+                1 -> evaluateUnary(evaluatedArgs.first(), symbol.callableId)
+                    ?.adjustTypeAndConvertToLiteral(functionCall)
+                    ?: NotConst
+                2 -> evaluateBinary(evaluatedArgs.first(), symbol.callableId, evaluatedArgs.get(1))
+                    ?.adjustTypeAndConvertToLiteral(functionCall)
+                    ?: NotConst
+                else -> NotConst
             }
         }
 
@@ -575,9 +534,9 @@ object FirExpressionEvaluator {
                 }
                 type.isUnsignedType -> {
                     val argument = (evaluateOr<FirLiteralExpression>(constructorCall.argument) { return it }).value
-                    return argument.adjustTypeAndConvertToResult(constructorCall)
+                    return argument.adjustTypeAndConvertToLiteral(constructorCall)
                 }
-                else -> return NotConst(constructorCall.source)
+                else -> return NotConst
             }
         }
 
@@ -590,55 +549,54 @@ object FirExpressionEvaluator {
 
         override fun visitComparisonExpression(comparisonExpression: FirComparisonExpression, data: Nothing?): FirEvaluatorResult {
             val evaluated = evaluateOr<FirLiteralExpression>(comparisonExpression.compareToCall) { return it }
-            val intResult = evaluated.value as? Int ?: return NotConst(comparisonExpression.source)
+            val intResult = evaluated.value as? Int ?: return NotConst
             val compareToResult = when (comparisonExpression.operation) {
                 FirOperation.LT -> intResult < 0
                 FirOperation.LT_EQ -> intResult <= 0
                 FirOperation.GT -> intResult > 0
                 FirOperation.GT_EQ -> intResult >= 0
-                else -> return NotConst(comparisonExpression.source)
+                else -> NotConst
             }
-            return compareToResult.toConstExpression(ConstantValueKind.Boolean, comparisonExpression).wrap()
+            return compareToResult.adjustTypeAndConvertToLiteral(comparisonExpression)
         }
 
         override fun visitEqualityOperatorCall(equalityOperatorCall: FirEqualityOperatorCall, data: Nothing?): FirEvaluatorResult {
             if (equalityOperatorCall.operation == FirOperation.IDENTITY || equalityOperatorCall.operation == FirOperation.NOT_IDENTITY) {
-                return NotConst(equalityOperatorCall.source)
+                return NotConst
             }
 
             val evaluatedArgs = equalityOperatorCall.arguments.map {
                 if (!it.hasAllowedCompileTimeType(session) || (!session.intrinsicConstEvaluationEnabled && it.getExpandedType(session).isUnsignedType)) {
-                    return NotConst(it.source)
+                    return NotConst
                 }
                 evaluateOr<FirLiteralExpression>(it) { return it }
             }
-            if (evaluatedArgs.size != 2) return NotConst(equalityOperatorCall.source)
+            if (evaluatedArgs.size != 2) return NotConst
             val opr1 = evaluatedArgs[0]
             val opr2 = evaluatedArgs[1]
 
+            val opr1Value = opr1.kind.convertToGivenKind(opr1.value)
+            val opr2Value = opr2.kind.convertToGivenKind(opr2.value)
+
             val result = when (equalityOperatorCall.operation) {
-                FirOperation.EQ -> opr1.value == opr2.value
-                FirOperation.NOT_EQ -> opr1.value != opr2.value
-                else -> return NotConst(equalityOperatorCall.source)
+                FirOperation.EQ -> opr1Value == opr2Value
+                FirOperation.NOT_EQ -> opr1Value != opr2Value
+                else -> NotConst
             }
 
             return result.toConstExpression(ConstantValueKind.Boolean, equalityOperatorCall).wrap()
         }
 
         override fun visitBooleanOperatorExpression(booleanOperatorExpression: FirBooleanOperatorExpression, data: Nothing?): FirEvaluatorResult {
-            if (!booleanOperatorExpression.leftOperand.resolvedType.isBoolean) {
-                return NotConst(booleanOperatorExpression.leftOperand.source)
-            }
-
-            if (!booleanOperatorExpression.rightOperand.resolvedType.isBoolean) {
-                return NotConst(booleanOperatorExpression.rightOperand.source)
+            if (!booleanOperatorExpression.leftOperand.resolvedType.isBoolean || !booleanOperatorExpression.rightOperand.resolvedType.isBoolean) {
+                return NotConst
             }
 
             val left = evaluateOr<FirLiteralExpression>(booleanOperatorExpression.leftOperand) { return it }
             val right = evaluateOr<FirLiteralExpression>(booleanOperatorExpression.rightOperand) { return it }
 
-            val leftBoolean = left.value as? Boolean ?: return NotConst(left.source)
-            val rightBoolean = right.value as? Boolean ?: return NotConst(right.source)
+            val leftBoolean = left.value as? Boolean ?: return NotConst
+            val rightBoolean = right.value as? Boolean ?: return NotConst
             val result = when (booleanOperatorExpression.kind) {
                 LogicOperationKind.AND -> leftBoolean && rightBoolean
                 LogicOperationKind.OR -> leftBoolean || rightBoolean
@@ -650,20 +608,22 @@ object FirExpressionEvaluator {
         override fun visitStringConcatenationCall(stringConcatenationCall: FirStringConcatenationCall, data: Nothing?): FirEvaluatorResult {
             val strings = stringConcatenationCall.arguments.map {
                 // `null` is allowed
-                if (!it.isNullLiteral && !it.hasAllowedCompileTimeType(session)) return NotConst(it.source)
+                if (!it.isNullLiteral && !it.hasAllowedCompileTimeType(session)) return NotConst
                 evaluateOr<FirLiteralExpression>(it) { return it }
             }
-            val result = strings.joinToString(separator = "") { it.value.toString() }
+            val result = strings.joinToString(separator = "") {
+                it.kind.convertToGivenKind(it.value).toString()
+            }
             return result.toConstExpression(ConstantValueKind.String, stringConcatenationCall).wrap()
         }
 
         override fun visitTypeOperatorCall(typeOperatorCall: FirTypeOperatorCall, data: Nothing?): FirEvaluatorResult {
-            if (typeOperatorCall.operation != FirOperation.AS) return NotConst(typeOperatorCall.source)
+            if (typeOperatorCall.operation != FirOperation.AS) return NotConst
             val result = evaluateOr<FirLiteralExpression>(typeOperatorCall.argument) { return it }
             if (result.resolvedType.isSubtypeOf(typeOperatorCall.resolvedType, session)) {
                 return result.wrap()
             }
-            return NotConst(typeOperatorCall.source)
+            return NotConst
         }
 
         override fun visitEnumEntryDeserializedAccessExpression(
@@ -714,16 +674,14 @@ private val compileTimeExtensionFunctions = listOf("floorDiv", "mod", "code").ma
 private val FirSession.intrinsicConstEvaluationEnabled: Boolean
     get() = languageVersionSettings.supportsFeature(LanguageFeature.IntrinsicConstEvaluation)
 
+private fun FirBasedSymbol<*>.isIntrinsicConst(session: FirSession): Boolean {
+    return this.hasAnnotation(StandardClassIds.Annotations.IntrinsicConstEvaluation, session)
+}
+
 private fun ConeKotlinType.toCompileTimeType(): CompileTimeType? {
     if (this.classId == StandardClassIds.Any) return CompileTimeType.ANY
     return this.classId?.toConstantValueKind()?.toCompileTimeType()
 }
-
-private fun FirCallableSymbol<*>.receiverType(session: FirSession): ConeKotlinType? =
-    (dispatchReceiverType ?: resolvedReceiverType)?.fullyExpandedType(session)
-
-private fun FirFunctionSymbol<*>.firstValueParameterType(session: FirSession): ConeKotlinType? =
-    valueParameterSymbols.firstOrNull()?.resolvedReturnType?.fullyExpandedType(session)
 
 private fun FirExpression.hasAllowedCompileTimeType(session: FirSession): Boolean {
     // See visitErrorExpression for details. Here we count the type as valid and take a decision later.
@@ -734,7 +692,7 @@ private fun FirExpression.hasAllowedCompileTimeType(session: FirSession): Boolea
     return expType.classId in StandardClassIds.constantAllowedTypes && !expType.isMarkedNullable
 }
 
-private fun FirExpression.getExpandedType(session: FirSession): ConeKotlinType = resolvedType.fullyExpandedType(session)
+private fun FirExpression.getExpandedType(session: FirSession) = resolvedType.fullyExpandedType(session)
 
 private fun FirFunctionCall.isCompileTimeBuiltinCall(session: FirSession): Boolean {
     val calleeReference = this.calleeReference
@@ -747,14 +705,16 @@ private fun FirFunctionCall.isCompileTimeBuiltinCall(session: FirSession): Boole
     val receiverClassId = this.dispatchReceiver?.getExpandedType(session)?.classId
 
     if (symbol is FirFunctionSymbol<*> && session.intrinsicConstEvaluationEnabled) {
-        val receiverType = symbol.receiverType(session)
-        val firstArgType = symbol.firstValueParameterType(session)
+        val receiverType = symbol.dispatchReceiverType?.fullyExpandedType(session)?.toCompileTimeType()
+            ?: symbol.resolvedReceiverType?.fullyExpandedType(session)?.toCompileTimeType()
+        val firstArgType = symbol.valueParameterSymbols.firstOrNull()?.resolvedReturnType?.fullyExpandedType(session)?.toCompileTimeType()
 
-        return canEvalOp(
+        val inBuiltinMap = canEvalOp(
             callableId = symbol.callableId,
-            typeA = receiverType?.toCompileTimeType(),
-            typeB = firstArgType?.toCompileTimeType()
+            typeA = receiverType,
+            typeB = firstArgType
         )
+        return inBuiltinMap
     }
 
     if (!symbol.fromKotlinPackage()) return false
@@ -827,92 +787,81 @@ fun ConstantValueKind.toCompileTimeType(): CompileTimeType {
 }
 
 // Unary operators
-private fun evaluateUnary(
-    arg: FirExpression,
-    argType: ConeKotlinType,
-    callableId: CallableId,
-    source: AbstractKtSourceElement?
-): Any? {
+private fun evaluateUnary(arg: FirExpression, callableId: CallableId): Any? {
     if (arg !is FirLiteralExpression || arg.value == null) return null
 
-    val compileTimeType = argType.toCompileTimeType() ?: return null
-    val opr = argType.toConstantValueKind()?.convertToGivenKind(arg.value) ?: arg.value as Any
-    return try {
-        evalUnaryOp(
-            callableId.callableName.asString(),
-            compileTimeType,
-            opr
-        )
-    } catch (e: Exception) {
-        rethrowIntellijPlatformExceptionIfNeeded(e)
-        NotConst(source)
-    }
+    val opr = arg.kind.convertToGivenKind(arg.value) ?: return null
+    return evalUnaryOp(
+        callableId.callableName.asString(),
+        arg.kind.toCompileTimeType(),
+        opr
+    )
 }
 
 // Binary operators
 private fun evaluateBinary(
     arg1: FirExpression,
-    leftType: ConeKotlinType,
     callableId: CallableId,
     arg2: FirExpression,
-    rightType: ConeKotlinType,
-    source: AbstractKtSourceElement?
 ): Any? {
     if (arg1 !is FirLiteralExpression || arg1.value == null) return null
     if (arg2 !is FirLiteralExpression || arg2.value == null) return null
+    // NB: some utils accept very general types, and due to the way operation map works, we should up-cast rhs type.
+    val rightType = when {
+        callableId.isEquals -> CompileTimeType.ANY
+        callableId.isStringPlus -> CompileTimeType.ANY
+        else -> arg2.kind.toCompileTimeType()
+    }
 
-    val leftCompileTimeType = leftType.toCompileTimeType() ?: return null
-    val rightCompileTimeType = rightType.toCompileTimeType() ?: return null
+    val leftType = arg1.kind.toCompileTimeType()
 
-    val opr1 = leftType.toConstantValueKind()?.convertToGivenKind(arg1.value) ?: arg1.value as Any
-    val opr2 = rightType.toConstantValueKind()?.convertToGivenKind(arg2.value) ?: arg2.value as Any
+    val opr1 = arg1.kind.convertToGivenKind(arg1.value) ?: return null
+    val opr2 = arg2.kind.convertToGivenKind(arg2.value) ?: return null
 
     val functionName = callableId.callableName.asString()
 
     // Check for division by zero
-    if (callableId.isDivisionOperation) {
-        if (!leftCompileTimeType.isFloatingPoint() && !rightCompileTimeType.isFloatingPoint() && (arg2.value as? Number)?.toLong() == 0L) {
+    if (functionName == "div" || functionName == "rem") {
+        if (!leftType.isFloatingPoint() && !rightType.isFloatingPoint() && (opr2 as? Number)?.toInt() == 0) {
             // If expression is division by zero, then return the original expression as a result. We will handle on later steps.
-            return DivisionByZero(source)
+            return DivisionByZero
         }
     }
 
     // Check for trimMargin invalid argument
-    if (functionName == "trimMargin" && (arg2.value as? String)?.isBlank() == true) {
-        return TrimMarginBlankPrefix(source)
+    if (functionName == "trimMargin" && (opr2 as? String)?.isBlank() == true) {
+        return TrimMarginBlankPrefix
     }
 
-    return try {
-        evalBinaryOp(
-            functionName,
-            leftCompileTimeType,
-            opr1,
-            rightCompileTimeType,
-            opr2
-        )
-    } catch (e: Exception) {
-        rethrowIntellijPlatformExceptionIfNeeded(e)
-        NotConst(source)
-    }
+    return evalBinaryOp(
+        functionName,
+        arg1.kind.toCompileTimeType(),
+        opr1,
+        rightType,
+        opr2
+    )
 }
 
-private fun Any?.adjustTypeAndConvertToResult(original: FirExpression, expectedType: ConeKotlinType = original.resolvedType): FirEvaluatorResult {
-    if (this == null) return NotConst(original.source)
+private fun Any?.adjustTypeAndConvertToLiteral(original: FirExpression): FirEvaluatorResult {
+    if (this == null) return NotConst
     if (this is FirEvaluatorResult) return this
-    val expectedKind = expectedType.toConstantValueKind() ?: return NotConst(original.source)
-    val typeAdjustedValue = expectedKind.convertToGivenKind(this) ?: return NotConst(original.source)
-    return typeAdjustedValue.toConstExpression(expectedKind, original).wrap()
+    return adjustTypeAndConvertToLiteral(original, original.resolvedType)?.wrap() ?: NotConst
 }
 
-private val divisions = setOf(
-    OperatorNameConventions.DIV, OperatorNameConventions.REM, Name.identifier("mod"), Name.identifier("floorDiv")
-)
-
-val CallableId.isDivisionOperation: Boolean
-    get() = packageName == StandardNames.BUILT_INS_PACKAGE_FQ_NAME && callableName in divisions
+private fun Any.adjustTypeAndConvertToLiteral(original: FirExpression, expectedType: ConeKotlinType): FirLiteralExpression? {
+    val expectedKind = expectedType.toConstantValueKind() ?: return null
+    val typeAdjustedValue = expectedKind.convertToGivenKind(this) ?: return null
+    return typeAdjustedValue.toConstExpression(expectedKind, original)
+}
 
 private val CallableId.isStringLength: Boolean
     get() = classId == StandardClassIds.String && callableName.identifierOrNullIfSpecial == "length"
+
+private val CallableId.isEquals: Boolean
+    get() = callableName == OperatorNameConventions.EQUALS
+
+private val CallableId.isStringPlus: Boolean
+    get() = classId == StandardClassIds.String && callableName == OperatorNameConventions.PLUS
 
 private val CallableId.isCharCode: Boolean
     get() = packageName == StandardClassIds.BASE_KOTLIN_PACKAGE && classId == null && callableName.identifierOrNullIfSpecial == "code"
@@ -987,9 +936,6 @@ private fun ConstantValueKind.convertToGivenKind(value: Any?): Any? {
             if (value is ULong) value
             else (value as? Number)?.toLong()?.toULong()
         }
-        ConstantValueKind.IntegerLiteral -> {
-            (value as? Number)?.toLong()
-        }
         ConstantValueKind.UnsignedIntegerLiteral -> {
             when (value) {
                 is UInt -> value.toULong()
@@ -1001,66 +947,43 @@ private fun ConstantValueKind.convertToGivenKind(value: Any?): Any? {
     }
 }
 
-/**
- * Whether a literal of this kind may hold [value].
- *
- * [convertToGivenKind] cannot be used directly for this check, as its `null` result is ambiguous:
- * it stands both for a value which is impossible to convert and for the `null` value itself.
- * `null` belongs to [ConstantValueKind.Null] alone.
- */
-private fun ConstantValueKind.canHold(value: Any?): Boolean {
-    if (value == null) {
-        return this == ConstantValueKind.Null
-    }
-
-    return convertToGivenKind(value) != null
-}
-
-private fun CompileTimeType.isFloatingPoint(): Boolean = this == CompileTimeType.FLOAT || this == CompileTimeType.DOUBLE
+private fun CompileTimeType.isFloatingPoint() = this == CompileTimeType.FLOAT || this == CompileTimeType.DOUBLE
 
 private fun Any?.toConstExpression(
     kind: ConstantValueKind,
     originalExpression: FirExpression,
 ): FirLiteralExpression {
+    // Later stages of the compiler expect signed values
+    val value = when (this) {
+        is UByte -> this.toByte()
+        is UShort -> this.toShort()
+        is UInt -> this.toInt()
+        is ULong -> this.toLong()
+        else -> this
+    }
+
     return buildLiteralExpression(
         originalExpression.source,
         kind,
-        kind.convertToGivenKind(this),
+        value,
         originalExpression.annotations.takeIf { it.isNotEmpty() }?.toMutableList(),
         setType = false,
     ).apply { replaceConeTypeOrNull(originalExpression.resolvedType) }
 }
 
 private fun FirLiteralExpression.copy(originalExpression: FirExpression): FirLiteralExpression {
-    // In erroneous code the type of the original expression may contradict the value, as in
-    // `const val c: Char = 65`, where every access to `c` is of type `Char`, while the value of
-    // the initializer is an `Int`, or in `const val s: String? = null`, where the value is `null`.
-    // The kind of the literal itself is used for such values to keep the resulting `kind` and
-    // `value` consistent.
-    val kind = originalExpression.resolvedType.toConstantValueKind()
-        ?.takeIf { it.canHold(value) }
-        ?: this.kind
-
-    return this.value.toConstExpression(kind, originalExpression)
+    return this.value.toConstExpression(this.kind, originalExpression)
 }
 
 private fun FirEvaluatorResult.copy(originalExpression: FirExpression): FirEvaluatorResult {
-    return when (this) {
-        is Evaluated -> {
-            val unwrappedLiteralResult = result as? FirLiteralExpression ?: return this
-            unwrappedLiteralResult.copy(originalExpression).wrap()
-        }
-        is NotConst -> NotConst(originalExpression.source)
-        is ResolutionError -> ResolutionError(originalExpression.source)
-        is EnumNotConst -> EnumNotConst(originalExpression.source)
-        is NotKClassLiteral -> NotKClassLiteral(originalExpression.source)
-        is NotConstValInConstExpression -> NotConstValInConstExpression(originalExpression.source)
-        is KClassLiteralOfTypeParameterError -> KClassLiteralOfTypeParameterError(originalExpression.source)
-        is ControlFlowNotSupportedError -> ControlFlowNotSupportedError(originalExpression.source)
-        is DivisionByZero, is RecursionInInitializer, is TrimMarginBlankPrefix -> this
+    if (this !is Evaluated) {
+        return this
     }
+
+    val unwrappedLiteralResult = result as? FirLiteralExpression ?: return this
+    return unwrappedLiteralResult.copy(originalExpression).wrap()
 }
 
 private fun FirElement?.wrap(): FirEvaluatorResult {
-    return if (this != null) Evaluated(this) else NotConst(null)
+    return if (this != null) Evaluated(this) else NotConst
 }

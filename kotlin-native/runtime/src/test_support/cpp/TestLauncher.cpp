@@ -12,12 +12,42 @@ extern "C" void Kotlin_TestSupport_AssertClearGlobalState();
 
 namespace {
 
-class GlobalStateChecker : public testing::EmptyTestEventListener {
+class GlobalStateChecker : public testing::Environment {
 public:
-    void OnTestSuiteEnd(const testing::TestSuite&) override { Kotlin_TestSupport_AssertClearGlobalState(); }
+    void TearDown() override { Kotlin_TestSupport_AssertClearGlobalState(); }
 };
 
 } // namespace
+
+#if KONAN_OHOS
+namespace {
+
+thread_local int arkTSApiVersion = 0;
+thread_local void* (*arkTSApiResolver)(const char*) = nullptr;
+
+} // namespace
+
+// Only OHOS main_test links with --wrap. The other test binaries share this
+// launcher, so the __real_* references must be optional there.
+extern "C" int __real_OH_GetSdkApiVersion() __attribute__((weak));
+extern "C" void* __real_dlsym(void* handle, const char* name) __attribute__((weak));
+
+void setArkTSApiOverrideForTests(int apiVersion, void* (*resolver)(const char*)) {
+    arkTSApiVersion = apiVersion;
+    arkTSApiResolver = resolver;
+}
+
+extern "C" int __wrap_OH_GetSdkApiVersion() {
+    return arkTSApiResolver ? arkTSApiVersion : __real_OH_GetSdkApiVersion();
+}
+
+extern "C" void* __wrap_dlsym(void* handle, const char* name) {
+    if (arkTSApiResolver) {
+        if (auto* symbol = arkTSApiResolver(name)) return symbol;
+    }
+    return __real_dlsym(handle, name);
+}
+#endif // KONAN_OHOS
 
 int main(int argc, char** argv) {
     testing::InitGoogleMock(&argc, argv);
@@ -27,7 +57,7 @@ int main(int argc, char** argv) {
     testing::FLAGS_gtest_death_test_style="threadsafe";
 
     // Googletest takes ownership of the registered environment object.
-    testing::UnitTest::GetInstance()->listeners().Append(new GlobalStateChecker());
+    testing::AddGlobalTestEnvironment(new GlobalStateChecker());
 
     kotlin::initializeGlobalRuntimeIfNeeded();
 

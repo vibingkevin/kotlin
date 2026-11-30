@@ -10,7 +10,7 @@
 
 #include "Memory.h"
 #include "Utils.hpp"
-#include "gc/GCStatistics.hpp"
+#include "GCStatistics.hpp"
 
 namespace kotlin::gc {
 

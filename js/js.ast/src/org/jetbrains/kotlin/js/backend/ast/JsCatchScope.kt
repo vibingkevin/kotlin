@@ -9,9 +9,9 @@ package org.jetbrains.kotlin.js.backend.ast
  */
 class JsCatchScope(
     parent: JsScope,
-    private val declarable: JsDeclarable
+    private val assignable: JsAssignable
 ) : JsDeclarationScope(parent, "Catch scope", true) {
-    private val names get() = declarable.names
+    private val names get() = assignable.names
 
     override fun declareName(identifier: String): JsName {
         // Declare into parent scope!
@@ -23,7 +23,7 @@ class JsCatchScope(
     }
 
     fun copy(): JsCatchScope {
-        return JsCatchScope(parent, declarable)
+        return JsCatchScope(parent, assignable)
     }
 
     override fun findOwnName(ident: String): JsName? {

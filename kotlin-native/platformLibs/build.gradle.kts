@@ -15,9 +15,14 @@ import org.jetbrains.kotlin.platformLibs.*
 import org.jetbrains.kotlin.platformManager
 import org.jetbrains.kotlin.utils.capitalized
 import org.jetbrains.kotlin.utils.reproducibilityCompilerFlags
+import org.jetbrains.kotlin.utils.reproducibilityRootsMap
+import java.util.Properties
+import java.io.FileInputStream
+import java.io.File
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("base")
     id("platform-manager")
@@ -34,6 +39,22 @@ private fun cacheTaskName(target: String, name: String, withOptimizations: Boole
     append(defFileToLibName(target, name))
     append("Cache")
     if (withOptimizations) append("Opt")
+}
+
+// Recursively collect all transitive dependencies
+private fun collectAllDependencies(defName: String, target: KonanTarget, visited: MutableSet<String> = mutableSetOf()): Set<String> {
+    if (defName in visited) return emptySet()
+    visited.add(defName)
+
+    val defFile = target.defFiles().find { it.name == defName } ?: return emptySet()
+    val allDeps = mutableSetOf<String>()
+
+    defFile.config.depends.forEach { depName ->
+        allDeps.add(depName)
+        allDeps.addAll(collectAllDependencies(depName, target, visited))
+    }
+
+    return allDeps
 }
 
 private abstract class CompilePlatformLibsSemaphore : BuildService<BuildServiceParameters.None>
@@ -54,13 +75,17 @@ private val cachePlatformLibsSemaphore = gradle.sharedServices.registerIfAbsent(
 // endregion
 
 if (HostManager.host == KonanTarget.MACOS_ARM64) {
-    project.jvmToolchains {
-        jdkVersion = JdkMajorVersion.JDK_17_0
-    }
+    project.configureJvmToolchain(JdkMajorVersion.JDK_17_0)
 }
 
 val cacheableTargetNames = platformManager.hostPlatform.cacheableTargets
-val nativeDependenciesExtension = project.extensions.getByType<NativeDependenciesExtension>()
+
+val konanPropertiesFile = File(projectDir.parentFile, "konan/konan.properties")
+val konanProperties = Properties().apply {
+    if (konanPropertiesFile.exists()) {
+        FileInputStream(konanPropertiesFile).use { load(it) }
+    }
+}
 
 val updateDefFileDependenciesTask = tasks.register("updateDefFileDependencies")
 val updateDefFileTasksPerFamily = if (HostManager.hostIsMac) {
@@ -101,20 +126,24 @@ enabledTargets(platformManager).forEach { target ->
                     layout.buildDirectory.dir("konan/libs/$targetName/${fileNamePrefix}${df.name}")
             )
             df.file?.let { this.defFile.set(it) }
-            df.config.depends.forEach { defName ->
-                // Set explicit dependencies on other platform libs that should be built prior to the current one.
-                // `this.klibFiles` is transformed to a set of `-library ...` arguments later in `KonanInteropTask`.
-                this.klibFiles.from(tasks.named(interopTaskName(defFileToLibName(targetName, defName), targetName)))
+            // Collect all transitive dependencies
+            collectAllDependencies(df.name, target).forEach { defName ->
+                val depTask = tasks.named(interopTaskName(defFileToLibName(targetName, defName), targetName))
+                this.klibFiles.from(depTask)
+                dependsOn(depTask)  
+                dependsOn(tasks.named<Sync>(defFileToLibName(targetName, defName)))
             }
 
+            val nativeDependenciesExtension = project.extensions.getByType<NativeDependenciesExtension>()
             val reproducibilityCompilerFlags = reproducibilityCompilerFlags(project, nativeDependenciesExtension).flatMap {
                 listOf("-compiler-option", it)
             }.toTypedArray()
 
             this.extraOpts.addAll(
+                    "-Xpurge-user-libs",
                     "-Xshort-module-name", df.name,
                     "-Xdisable-experimental-annotation",
-                    "-no-default-libs", // We shall not try to (implicitly) load platform libs while they are being built to avoid seeing some "middle" state.
+                    "-no-default-libs",
                     "-Xccall-mode", "indirect", // Default is `-Xccall-mode both`, but platform libs use `indirect` for now. See KT-82062.
                     *reproducibilityCompilerFlags,
             )
@@ -125,8 +154,17 @@ enabledTargets(platformManager).forEach { target ->
                 this.extraOpts.addAll("-compiler-option", "-fmodules-cache-path=$fmodulesCache")
             }
 
-            dependsOn(nativeDependenciesExtension.targetDependency(target))
+            if (target.family == Family.OHOS) {
+                val konanDataDir = (System.getenv("KONAN_DATA_DIR")?.let {
+                    File(it.replace("~", System.getProperty("user.home")))
+                } ?: File(System.getProperty("user.home"), ".konan")).absoluteFile
 
+                val sysrootName = konanProperties.getProperty("additionalTargetSysRoot.ohos")
+                if (sysrootName != null) {
+                    val includePath = File(File(konanDataDir, "dependencies").resolve(sysrootName), "usr/include").invariantSeparatorsPath
+                    this.extraOpts.addAll("-compiler-option", "-I$includePath")
+                }
+            }
             usesService(compilePlatformLibsSemaphore)
         }
 
@@ -148,7 +186,8 @@ enabledTargets(platformManager).forEach { target ->
         installTasks.add(klibInstallTask)
 
         if (target.name in cacheableTargetNames) {
-            for (withOptimizations in listOf(false, true)) {
+            val optVariants = if (target.family == Family.OHOS) listOf(false) else listOf(false, true)
+            for (withOptimizations in optVariants) {
                 val cacheTask = tasks.register(cacheTaskName(targetName, df.name, withOptimizations), KonanCacheTask::class.java) {
                     val dist = nativeDistribution
 
@@ -170,7 +209,6 @@ enabledTargets(platformManager).forEach { target ->
                     this.withOptimizations.set(withOptimizations)
                     this.cacheDirectory.set(dist.map { it.cachesRoot(targetName, withOptimizations) })
                     this.cacheName.set(artifactName)
-                    dependsOn(nativeDependenciesExtension.targetDependency(target))
 
                     usesService(cachePlatformLibsSemaphore)
                 }
@@ -193,15 +231,15 @@ enabledTargets(platformManager).forEach { target ->
     }
 }
 
-val hostInstall = tasks.register("hostInstall") {
+val hostInstall by tasks.registering {
     dependsOn("${PlatformInfo.hostName}Install")
 }
 
-val hostCache = tasks.register("hostCache") {
+val hostCache by tasks.registering {
     dependsOn("${PlatformInfo.hostName}Cache")
 }
 
-val cache = tasks.register("cache") {
+val cache by tasks.registering {
     dependsOn(tasks.withType(KonanCacheTask::class.java))
 
     group = BasePlugin.BUILD_GROUP

@@ -1,6 +1,6 @@
 <caret_1>:
   KDocName(652,662): 'funWarning'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /funWarning(): kotlin.Unit
       ]
@@ -11,14 +11,14 @@
 
 <caret_3>:
   KDocName(683,691): 'funError'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /funError(): kotlin.Unit
       ]
 
 <caret_4>:
   KDocName(697,709): 'ClassWarning'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /ClassWarning
       ]
@@ -29,14 +29,14 @@
 
 <caret_6>:
   KDocName(732,742): 'ClassError'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /ClassError
       ]
 
 <caret_7>:
   KDocName(748,759): 'propWarning'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val propWarning: kotlin.Int
       ]
@@ -47,7 +47,7 @@
 
 <caret_9>:
   KDocName(781,790): 'propError'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         val propError: kotlin.Int
       ]

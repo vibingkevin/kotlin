@@ -44,8 +44,7 @@ internal enum class JvmExposeBoxedMode {
  * @see JvmExposeBoxedMode
  * @see hasJvmExposeBoxedAnnotation
  */
-context(_: KaSession)
-internal fun jvmExposeBoxedMode(callableSymbol: KaCallableSymbol): JvmExposeBoxedMode {
+internal fun KaSession.jvmExposeBoxedMode(callableSymbol: KaCallableSymbol): JvmExposeBoxedMode {
     if (callableSymbol.hasJvmExposeBoxedAnnotation()) {
         return JvmExposeBoxedMode.EXPLICIT
     }
@@ -70,8 +69,8 @@ internal class MethodGenerationResult(val isRegularMethodRequired: Boolean, val 
 }
 
 /**
- * Whether [symbol] is effectively private: either it is inaccessible outside its own declaration (e.g., it is `private`, or it is an
- * anonymous object like the body of an enum entry), or it is a member (transitively) of such a class.
+ * Whether [symbol] is effectively private: either it is `private` itself, or it is a member
+ * (transitively) of a `private` class.
  *
  * Mirrors `org.jetbrains.kotlin.ir.overrides.isEffectivelyPrivate` used by the JVM backend so that
  * light classes do not autogenerate `@JvmExposeBoxed` boxed variants for declarations that cannot be
@@ -79,12 +78,7 @@ internal class MethodGenerationResult(val isRegularMethodRequired: Boolean, val 
  */
 context(_: KaSession)
 internal fun isEffectivelyPrivate(symbol: KaDeclarationSymbol): Boolean {
-    val isAccessible = when (symbol.visibility) {
-        KaSymbolVisibility.PUBLIC, KaSymbolVisibility.PROTECTED, KaSymbolVisibility.INTERNAL -> true
-        else -> false
-    }
-    if (!isAccessible) return true
-
+    if (symbol.visibility == KaSymbolVisibility.PRIVATE) return true
     val containingClass = symbol.containingDeclaration as? KaClassSymbol ?: return false
     return isEffectivelyPrivate(containingClass)
 }
@@ -110,40 +104,46 @@ internal fun methodGeneration(
     isOverridable: Boolean,
     isEffectivelyPrivate: Boolean,
 ): MethodGenerationResult {
-    // Explicit mode -> a boxed method is requested (even if it is a JVM name clash)
-    val isBoxedAccessorRequestedExplicitly = exposeBoxedMode == JvmExposeBoxedMode.EXPLICIT &&
-            !isEffectivelyPrivate &&
-            (hasValueClassInParameterType || hasValueClassInReturnType || isAffectedByValueClass)
+    var isBoxedAccessorRequired = false
+    var isRegularAccessorRequired = false
 
-    val isRegularAccessorRequired = if (isAffectedByValueClass) {
-        // JvmName -> unmangled method can be generated
-        hasJvmNameAnnotation
-    } else {
-        // Unmangled name -> regular method is needed
-        true
+    // Explicit mode -> a boxed method is requested (even if it is a JVM name clash)
+    if (exposeBoxedMode == JvmExposeBoxedMode.EXPLICIT &&
+        !isEffectivelyPrivate &&
+        (hasValueClassInParameterType || hasValueClassInReturnType || isAffectedByValueClass)
+    ) {
+        isBoxedAccessorRequired = true
     }
 
-    val isBoxedAccessorRequired = when {
-        // The check already performed by the explicit mode
-        isBoxedAccessorRequestedExplicitly -> true
+    if (isAffectedByValueClass) {
+        // JvmName -> unmangled method can be generated
+        isRegularAccessorRequired = hasJvmNameAnnotation
 
-        // Private declarations are inaccessible from Java -> no boxed methods can be auto-generated
-        isEffectivelyPrivate -> false
+        isBoxedAccessorRequired = when {
+            // The check already performed by the explicit mode
+            isBoxedAccessorRequired -> true
 
-        // No implicit feature -> no boxed methods can be auto-generated
-        exposeBoxedMode != JvmExposeBoxedMode.IMPLICIT -> false
+            // Private declarations are inaccessible from Java -> no boxed methods can be auto-generated
+            isEffectivelyPrivate -> false
 
-        // Suspend function -> no boxed methods can be auto-generated
-        isSuspend -> false
+            // No implicit feature -> no boxed methods can be auto-generated
+            exposeBoxedMode != JvmExposeBoxedMode.IMPLICIT -> false
 
-        // In interface or in open class -> no boxed methods can be auto-generated. @JvmName problem
-        isOverridable -> false
+            // Suspend function -> no boxed methods can be auto-generated
+            isSuspend -> false
 
-        // No JvmName -> the default method has a mangled name, so the boxed method can be generated
-        isAffectedByValueClass && !hasJvmNameAnnotation -> true
+            // In interface or in open class -> no boxed methods can be auto-generated. @JvmName problem
+            isOverridable -> false
 
-        // At least one parameter has a value class -> the boxed method won't lead to a JVM name clash
-        else -> hasValueClassInParameterType
+            // No JvmName -> the default method has a mangled name, so the boxed method can be generated
+            !hasJvmNameAnnotation -> true
+
+            // At least one parameter has a value class -> the boxed method won't lead to a JVM name clash
+            else -> hasValueClassInParameterType
+        }
+    } else {
+        // Unmangled name -> regular method is needed
+        isRegularAccessorRequired = true
     }
 
     return MethodGenerationResult(
@@ -152,23 +152,5 @@ internal fun methodGeneration(
     )
 }
 
-/**
- * Whether the declaration can be overridden.
- *
- * Mirrors `org.jetbrains.kotlin.ir.util.isOverridable` used by the JVM backend: a member of a class which cannot be
- * inherited is not overridable even if the member's own modality is [KaSymbolModality.OPEN].
- */
-context(_: KaSession)
-internal fun KaDeclarationSymbol.isOverridable(): Boolean {
-    val containingClass = when (this) {
-        is KaPropertyAccessorSymbol -> containingDeclaration?.containingDeclaration
-        else -> containingDeclaration
-    } as? KaClassSymbol ?: return false
-
-    return visibility != KaSymbolVisibility.PRIVATE &&
-            modality != KaSymbolModality.FINAL &&
-            !containingClass.isEffectivelyFinal
-}
-
-private val KaClassSymbol.isEffectivelyFinal: Boolean
-    get() = modality == KaSymbolModality.FINAL && classKind != KaClassKind.ENUM_CLASS
+internal fun KaDeclarationSymbol.isOverridable(): Boolean =
+    visibility != KaSymbolVisibility.PRIVATE && modality != KaSymbolModality.FINAL

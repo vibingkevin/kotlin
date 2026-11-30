@@ -417,7 +417,8 @@ class GenerateNativeArrays(writer: PrintWriter, primitiveArrays: Boolean) : Gene
             method {
                 expectActual = ExpectActualModifier.Unspecified
                 signature {
-                    annotations += """GCUnsafeCall("Kotlin_${arrayClassName}_getArrayLength")"""
+                    val callAnnotation = if (kind == null) "GCUnsafeCall" else "GCSafeCall"
+                    annotations += """${callAnnotation}("Kotlin_${arrayClassName}_getArrayLength")"""
                     annotations += """Escapes.Nothing"""
                     methodName = "getArrayLength"
                     visibility = MethodVisibility.PRIVATE
@@ -460,7 +461,8 @@ class GenerateNativeArrays(writer: PrintWriter, primitiveArrays: Boolean) : Gene
         }
 
         override fun MethodBuilder.modifyGetOperator() {
-            annotations += """GCUnsafeCall("Kotlin_${arrayClassName}_get")"""
+            val callAnnotation = if (kind == null) "GCUnsafeCall" else "GCSafeCall"
+            annotations += """${callAnnotation}("Kotlin_${arrayClassName}_get")"""
             if (kind == null) {
                 annotations += """PointsTo(0x000, 0x000, 0x002) // ret -> this.intestines"""
             } else {

@@ -1,0 +1,303 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.zlib>
+final class platform.zlib/gzFile_s : kotlinx.cinterop/CStructVar { // platform.zlib/gzFile_s|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.zlib/gzFile_s.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var have // platform.zlib/gzFile_s.have|{}have[100]
+        final fun <get-have>(): kotlin/UInt // platform.zlib/gzFile_s.have.<get-have>|<get-have>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-have>(kotlin/UInt) // platform.zlib/gzFile_s.have.<set-have>|<set-have>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var next // platform.zlib/gzFile_s.next|{}next[100]
+        final fun <get-next>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.zlib/gzFile_s.next.<get-next>|<get-next>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-next>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.zlib/gzFile_s.next.<set-next>|<set-next>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var pos // platform.zlib/gzFile_s.pos|{}pos[100]
+        final fun <get-pos>(): kotlin/Long // platform.zlib/gzFile_s.pos.<get-pos>|<get-pos>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-pos>(kotlin/Long) // platform.zlib/gzFile_s.pos.<set-pos>|<set-pos>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.zlib/gzFile_s.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.zlib/gz_header_s : kotlinx.cinterop/CStructVar { // platform.zlib/gz_header_s|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.zlib/gz_header_s.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var comm_max // platform.zlib/gz_header_s.comm_max|{}comm_max[100]
+        final fun <get-comm_max>(): kotlin/UInt // platform.zlib/gz_header_s.comm_max.<get-comm_max>|<get-comm_max>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-comm_max>(kotlin/UInt) // platform.zlib/gz_header_s.comm_max.<set-comm_max>|<set-comm_max>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var comment // platform.zlib/gz_header_s.comment|{}comment[100]
+        final fun <get-comment>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.zlib/gz_header_s.comment.<get-comment>|<get-comment>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-comment>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.zlib/gz_header_s.comment.<set-comment>|<set-comment>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var done // platform.zlib/gz_header_s.done|{}done[100]
+        final fun <get-done>(): kotlin/Int // platform.zlib/gz_header_s.done.<get-done>|<get-done>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-done>(kotlin/Int) // platform.zlib/gz_header_s.done.<set-done>|<set-done>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var extra // platform.zlib/gz_header_s.extra|{}extra[100]
+        final fun <get-extra>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.zlib/gz_header_s.extra.<get-extra>|<get-extra>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-extra>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.zlib/gz_header_s.extra.<set-extra>|<set-extra>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var extra_len // platform.zlib/gz_header_s.extra_len|{}extra_len[100]
+        final fun <get-extra_len>(): kotlin/UInt // platform.zlib/gz_header_s.extra_len.<get-extra_len>|<get-extra_len>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-extra_len>(kotlin/UInt) // platform.zlib/gz_header_s.extra_len.<set-extra_len>|<set-extra_len>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var extra_max // platform.zlib/gz_header_s.extra_max|{}extra_max[100]
+        final fun <get-extra_max>(): kotlin/UInt // platform.zlib/gz_header_s.extra_max.<get-extra_max>|<get-extra_max>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+        final fun <set-extra_max>(kotlin/UInt) // platform.zlib/gz_header_s.extra_max.<set-extra_max>|<set-extra_max>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+    final var hcrc // platform.zlib/gz_header_s.hcrc|{}hcrc[100]
+        final fun <get-hcrc>(): kotlin/Int // platform.zlib/gz_header_s.hcrc.<get-hcrc>|<get-hcrc>(){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+        final fun <set-hcrc>(kotlin/Int) // platform.zlib/gz_header_s.hcrc.<set-hcrc>|<set-hcrc>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+    final var name // platform.zlib/gz_header_s.name|{}name[100]
+        final fun <get-name>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.zlib/gz_header_s.name.<get-name>|<get-name>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-name>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.zlib/gz_header_s.name.<set-name>|<set-name>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var name_max // platform.zlib/gz_header_s.name_max|{}name_max[100]
+        final fun <get-name_max>(): kotlin/UInt // platform.zlib/gz_header_s.name_max.<get-name_max>|<get-name_max>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-name_max>(kotlin/UInt) // platform.zlib/gz_header_s.name_max.<set-name_max>|<set-name_max>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var os // platform.zlib/gz_header_s.os|{}os[100]
+        final fun <get-os>(): kotlin/Int // platform.zlib/gz_header_s.os.<get-os>|<get-os>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-os>(kotlin/Int) // platform.zlib/gz_header_s.os.<set-os>|<set-os>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var text // platform.zlib/gz_header_s.text|{}text[100]
+        final fun <get-text>(): kotlin/Int // platform.zlib/gz_header_s.text.<get-text>|<get-text>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-text>(kotlin/Int) // platform.zlib/gz_header_s.text.<set-text>|<set-text>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var time // platform.zlib/gz_header_s.time|{}time[100]
+        final fun <get-time>(): kotlin/ULong // platform.zlib/gz_header_s.time.<get-time>|<get-time>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-time>(kotlin/ULong) // platform.zlib/gz_header_s.time.<set-time>|<set-time>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var xflags // platform.zlib/gz_header_s.xflags|{}xflags[100]
+        final fun <get-xflags>(): kotlin/Int // platform.zlib/gz_header_s.xflags.<get-xflags>|<get-xflags>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-xflags>(kotlin/Int) // platform.zlib/gz_header_s.xflags.<set-xflags>|<set-xflags>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.zlib/gz_header_s.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=80) */
+}
+
+final class platform.zlib/z_stream_s : kotlinx.cinterop/CStructVar { // platform.zlib/z_stream_s|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.zlib/z_stream_s.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var adler // platform.zlib/z_stream_s.adler|{}adler[100]
+        final fun <get-adler>(): kotlin/ULong // platform.zlib/z_stream_s.adler.<get-adler>|<get-adler>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+        final fun <set-adler>(kotlin/ULong) // platform.zlib/z_stream_s.adler.<set-adler>|<set-adler>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+    final var avail_in // platform.zlib/z_stream_s.avail_in|{}avail_in[100]
+        final fun <get-avail_in>(): kotlin/UInt // platform.zlib/z_stream_s.avail_in.<get-avail_in>|<get-avail_in>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-avail_in>(kotlin/UInt) // platform.zlib/z_stream_s.avail_in.<set-avail_in>|<set-avail_in>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var avail_out // platform.zlib/z_stream_s.avail_out|{}avail_out[100]
+        final fun <get-avail_out>(): kotlin/UInt // platform.zlib/z_stream_s.avail_out.<get-avail_out>|<get-avail_out>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-avail_out>(kotlin/UInt) // platform.zlib/z_stream_s.avail_out.<set-avail_out>|<set-avail_out>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var data_type // platform.zlib/z_stream_s.data_type|{}data_type[100]
+        final fun <get-data_type>(): kotlin/Int // platform.zlib/z_stream_s.data_type.<get-data_type>|<get-data_type>(){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+        final fun <set-data_type>(kotlin/Int) // platform.zlib/z_stream_s.data_type.<set-data_type>|<set-data_type>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+    final var msg // platform.zlib/z_stream_s.msg|{}msg[100]
+        final fun <get-msg>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.zlib/z_stream_s.msg.<get-msg>|<get-msg>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-msg>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.zlib/z_stream_s.msg.<set-msg>|<set-msg>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var next_in // platform.zlib/z_stream_s.next_in|{}next_in[100]
+        final fun <get-next_in>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.zlib/z_stream_s.next_in.<get-next_in>|<get-next_in>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-next_in>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.zlib/z_stream_s.next_in.<set-next_in>|<set-next_in>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var next_out // platform.zlib/z_stream_s.next_out|{}next_out[100]
+        final fun <get-next_out>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.zlib/z_stream_s.next_out.<get-next_out>|<get-next_out>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-next_out>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.zlib/z_stream_s.next_out.<set-next_out>|<set-next_out>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var opaque // platform.zlib/z_stream_s.opaque|{}opaque[100]
+        final fun <get-opaque>(): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.zlib/z_stream_s.opaque.<get-opaque>|<get-opaque>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-opaque>(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?) // platform.zlib/z_stream_s.opaque.<set-opaque>|<set-opaque>(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var reserved // platform.zlib/z_stream_s.reserved|{}reserved[100]
+        final fun <get-reserved>(): kotlin/ULong // platform.zlib/z_stream_s.reserved.<get-reserved>|<get-reserved>(){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+        final fun <set-reserved>(kotlin/ULong) // platform.zlib/z_stream_s.reserved.<set-reserved>|<set-reserved>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+    final var state // platform.zlib/z_stream_s.state|{}state[100]
+        final fun <get-state>(): kotlinx.cinterop/CPointer<cnames.structs/internal_state>? // platform.zlib/z_stream_s.state.<get-state>|<get-state>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-state>(kotlinx.cinterop/CPointer<cnames.structs/internal_state>?) // platform.zlib/z_stream_s.state.<set-state>|<set-state>(kotlinx.cinterop.CPointer<cnames.structs.internal_state>?){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var total_in // platform.zlib/z_stream_s.total_in|{}total_in[100]
+        final fun <get-total_in>(): kotlin/ULong // platform.zlib/z_stream_s.total_in.<get-total_in>|<get-total_in>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-total_in>(kotlin/ULong) // platform.zlib/z_stream_s.total_in.<set-total_in>|<set-total_in>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var total_out // platform.zlib/z_stream_s.total_out|{}total_out[100]
+        final fun <get-total_out>(): kotlin/ULong // platform.zlib/z_stream_s.total_out.<get-total_out>|<get-total_out>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-total_out>(kotlin/ULong) // platform.zlib/z_stream_s.total_out.<set-total_out>|<set-total_out>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var zalloc // platform.zlib/z_stream_s.zalloc|{}zalloc[100]
+        final fun <get-zalloc>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>? // platform.zlib/z_stream_s.zalloc.<get-zalloc>|<get-zalloc>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-zalloc>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt, kotlin/UInt, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>?) // platform.zlib/z_stream_s.zalloc.<set-zalloc>|<set-zalloc>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.UInt,kotlin.UInt,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var zfree // platform.zlib/z_stream_s.zfree|{}zfree[100]
+        final fun <get-zfree>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>? // platform.zlib/z_stream_s.zfree.<get-zfree>|<get-zfree>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-zfree>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?) // platform.zlib/z_stream_s.zfree.<set-zfree>|<set-zfree>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.zlib/z_stream_s.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=112) */
+}
+
+final const val platform.zlib/ZLIB_VERNUM // platform.zlib/ZLIB_VERNUM|{}ZLIB_VERNUM[100]
+    final fun platform.zlib/<get-ZLIB_VERNUM>(): kotlin/Int // platform.zlib/ZLIB_VERNUM.<get-ZLIB_VERNUM>|<get-ZLIB_VERNUM>(){}[100]
+final const val platform.zlib/ZLIB_VERSION // platform.zlib/ZLIB_VERSION|{}ZLIB_VERSION[100]
+    final fun platform.zlib/<get-ZLIB_VERSION>(): kotlin/String // platform.zlib/ZLIB_VERSION.<get-ZLIB_VERSION>|<get-ZLIB_VERSION>(){}[100]
+final const val platform.zlib/ZLIB_VER_MAJOR // platform.zlib/ZLIB_VER_MAJOR|{}ZLIB_VER_MAJOR[100]
+    final fun platform.zlib/<get-ZLIB_VER_MAJOR>(): kotlin/Int // platform.zlib/ZLIB_VER_MAJOR.<get-ZLIB_VER_MAJOR>|<get-ZLIB_VER_MAJOR>(){}[100]
+final const val platform.zlib/ZLIB_VER_MINOR // platform.zlib/ZLIB_VER_MINOR|{}ZLIB_VER_MINOR[100]
+    final fun platform.zlib/<get-ZLIB_VER_MINOR>(): kotlin/Int // platform.zlib/ZLIB_VER_MINOR.<get-ZLIB_VER_MINOR>|<get-ZLIB_VER_MINOR>(){}[100]
+final const val platform.zlib/ZLIB_VER_REVISION // platform.zlib/ZLIB_VER_REVISION|{}ZLIB_VER_REVISION[100]
+    final fun platform.zlib/<get-ZLIB_VER_REVISION>(): kotlin/Int // platform.zlib/ZLIB_VER_REVISION.<get-ZLIB_VER_REVISION>|<get-ZLIB_VER_REVISION>(){}[100]
+final const val platform.zlib/ZLIB_VER_SUBREVISION // platform.zlib/ZLIB_VER_SUBREVISION|{}ZLIB_VER_SUBREVISION[100]
+    final fun platform.zlib/<get-ZLIB_VER_SUBREVISION>(): kotlin/Int // platform.zlib/ZLIB_VER_SUBREVISION.<get-ZLIB_VER_SUBREVISION>|<get-ZLIB_VER_SUBREVISION>(){}[100]
+final const val platform.zlib/Z_ASCII // platform.zlib/Z_ASCII|{}Z_ASCII[100]
+    final fun platform.zlib/<get-Z_ASCII>(): kotlin/Int // platform.zlib/Z_ASCII.<get-Z_ASCII>|<get-Z_ASCII>(){}[100]
+final const val platform.zlib/Z_BEST_COMPRESSION // platform.zlib/Z_BEST_COMPRESSION|{}Z_BEST_COMPRESSION[100]
+    final fun platform.zlib/<get-Z_BEST_COMPRESSION>(): kotlin/Int // platform.zlib/Z_BEST_COMPRESSION.<get-Z_BEST_COMPRESSION>|<get-Z_BEST_COMPRESSION>(){}[100]
+final const val platform.zlib/Z_BEST_SPEED // platform.zlib/Z_BEST_SPEED|{}Z_BEST_SPEED[100]
+    final fun platform.zlib/<get-Z_BEST_SPEED>(): kotlin/Int // platform.zlib/Z_BEST_SPEED.<get-Z_BEST_SPEED>|<get-Z_BEST_SPEED>(){}[100]
+final const val platform.zlib/Z_BINARY // platform.zlib/Z_BINARY|{}Z_BINARY[100]
+    final fun platform.zlib/<get-Z_BINARY>(): kotlin/Int // platform.zlib/Z_BINARY.<get-Z_BINARY>|<get-Z_BINARY>(){}[100]
+final const val platform.zlib/Z_BLOCK // platform.zlib/Z_BLOCK|{}Z_BLOCK[100]
+    final fun platform.zlib/<get-Z_BLOCK>(): kotlin/Int // platform.zlib/Z_BLOCK.<get-Z_BLOCK>|<get-Z_BLOCK>(){}[100]
+final const val platform.zlib/Z_BUF_ERROR // platform.zlib/Z_BUF_ERROR|{}Z_BUF_ERROR[100]
+    final fun platform.zlib/<get-Z_BUF_ERROR>(): kotlin/Int // platform.zlib/Z_BUF_ERROR.<get-Z_BUF_ERROR>|<get-Z_BUF_ERROR>(){}[100]
+final const val platform.zlib/Z_DATA_ERROR // platform.zlib/Z_DATA_ERROR|{}Z_DATA_ERROR[100]
+    final fun platform.zlib/<get-Z_DATA_ERROR>(): kotlin/Int // platform.zlib/Z_DATA_ERROR.<get-Z_DATA_ERROR>|<get-Z_DATA_ERROR>(){}[100]
+final const val platform.zlib/Z_DEFAULT_COMPRESSION // platform.zlib/Z_DEFAULT_COMPRESSION|{}Z_DEFAULT_COMPRESSION[100]
+    final fun platform.zlib/<get-Z_DEFAULT_COMPRESSION>(): kotlin/Int // platform.zlib/Z_DEFAULT_COMPRESSION.<get-Z_DEFAULT_COMPRESSION>|<get-Z_DEFAULT_COMPRESSION>(){}[100]
+final const val platform.zlib/Z_DEFAULT_STRATEGY // platform.zlib/Z_DEFAULT_STRATEGY|{}Z_DEFAULT_STRATEGY[100]
+    final fun platform.zlib/<get-Z_DEFAULT_STRATEGY>(): kotlin/Int // platform.zlib/Z_DEFAULT_STRATEGY.<get-Z_DEFAULT_STRATEGY>|<get-Z_DEFAULT_STRATEGY>(){}[100]
+final const val platform.zlib/Z_DEFLATED // platform.zlib/Z_DEFLATED|{}Z_DEFLATED[100]
+    final fun platform.zlib/<get-Z_DEFLATED>(): kotlin/Int // platform.zlib/Z_DEFLATED.<get-Z_DEFLATED>|<get-Z_DEFLATED>(){}[100]
+final const val platform.zlib/Z_ERRNO // platform.zlib/Z_ERRNO|{}Z_ERRNO[100]
+    final fun platform.zlib/<get-Z_ERRNO>(): kotlin/Int // platform.zlib/Z_ERRNO.<get-Z_ERRNO>|<get-Z_ERRNO>(){}[100]
+final const val platform.zlib/Z_FILTERED // platform.zlib/Z_FILTERED|{}Z_FILTERED[100]
+    final fun platform.zlib/<get-Z_FILTERED>(): kotlin/Int // platform.zlib/Z_FILTERED.<get-Z_FILTERED>|<get-Z_FILTERED>(){}[100]
+final const val platform.zlib/Z_FINISH // platform.zlib/Z_FINISH|{}Z_FINISH[100]
+    final fun platform.zlib/<get-Z_FINISH>(): kotlin/Int // platform.zlib/Z_FINISH.<get-Z_FINISH>|<get-Z_FINISH>(){}[100]
+final const val platform.zlib/Z_FIXED // platform.zlib/Z_FIXED|{}Z_FIXED[100]
+    final fun platform.zlib/<get-Z_FIXED>(): kotlin/Int // platform.zlib/Z_FIXED.<get-Z_FIXED>|<get-Z_FIXED>(){}[100]
+final const val platform.zlib/Z_FULL_FLUSH // platform.zlib/Z_FULL_FLUSH|{}Z_FULL_FLUSH[100]
+    final fun platform.zlib/<get-Z_FULL_FLUSH>(): kotlin/Int // platform.zlib/Z_FULL_FLUSH.<get-Z_FULL_FLUSH>|<get-Z_FULL_FLUSH>(){}[100]
+final const val platform.zlib/Z_HUFFMAN_ONLY // platform.zlib/Z_HUFFMAN_ONLY|{}Z_HUFFMAN_ONLY[100]
+    final fun platform.zlib/<get-Z_HUFFMAN_ONLY>(): kotlin/Int // platform.zlib/Z_HUFFMAN_ONLY.<get-Z_HUFFMAN_ONLY>|<get-Z_HUFFMAN_ONLY>(){}[100]
+final const val platform.zlib/Z_MEM_ERROR // platform.zlib/Z_MEM_ERROR|{}Z_MEM_ERROR[100]
+    final fun platform.zlib/<get-Z_MEM_ERROR>(): kotlin/Int // platform.zlib/Z_MEM_ERROR.<get-Z_MEM_ERROR>|<get-Z_MEM_ERROR>(){}[100]
+final const val platform.zlib/Z_NEED_DICT // platform.zlib/Z_NEED_DICT|{}Z_NEED_DICT[100]
+    final fun platform.zlib/<get-Z_NEED_DICT>(): kotlin/Int // platform.zlib/Z_NEED_DICT.<get-Z_NEED_DICT>|<get-Z_NEED_DICT>(){}[100]
+final const val platform.zlib/Z_NO_COMPRESSION // platform.zlib/Z_NO_COMPRESSION|{}Z_NO_COMPRESSION[100]
+    final fun platform.zlib/<get-Z_NO_COMPRESSION>(): kotlin/Int // platform.zlib/Z_NO_COMPRESSION.<get-Z_NO_COMPRESSION>|<get-Z_NO_COMPRESSION>(){}[100]
+final const val platform.zlib/Z_NO_FLUSH // platform.zlib/Z_NO_FLUSH|{}Z_NO_FLUSH[100]
+    final fun platform.zlib/<get-Z_NO_FLUSH>(): kotlin/Int // platform.zlib/Z_NO_FLUSH.<get-Z_NO_FLUSH>|<get-Z_NO_FLUSH>(){}[100]
+final const val platform.zlib/Z_NULL // platform.zlib/Z_NULL|{}Z_NULL[100]
+    final fun platform.zlib/<get-Z_NULL>(): kotlin/Int // platform.zlib/Z_NULL.<get-Z_NULL>|<get-Z_NULL>(){}[100]
+final const val platform.zlib/Z_OK // platform.zlib/Z_OK|{}Z_OK[100]
+    final fun platform.zlib/<get-Z_OK>(): kotlin/Int // platform.zlib/Z_OK.<get-Z_OK>|<get-Z_OK>(){}[100]
+final const val platform.zlib/Z_PARTIAL_FLUSH // platform.zlib/Z_PARTIAL_FLUSH|{}Z_PARTIAL_FLUSH[100]
+    final fun platform.zlib/<get-Z_PARTIAL_FLUSH>(): kotlin/Int // platform.zlib/Z_PARTIAL_FLUSH.<get-Z_PARTIAL_FLUSH>|<get-Z_PARTIAL_FLUSH>(){}[100]
+final const val platform.zlib/Z_RLE // platform.zlib/Z_RLE|{}Z_RLE[100]
+    final fun platform.zlib/<get-Z_RLE>(): kotlin/Int // platform.zlib/Z_RLE.<get-Z_RLE>|<get-Z_RLE>(){}[100]
+final const val platform.zlib/Z_STREAM_END // platform.zlib/Z_STREAM_END|{}Z_STREAM_END[100]
+    final fun platform.zlib/<get-Z_STREAM_END>(): kotlin/Int // platform.zlib/Z_STREAM_END.<get-Z_STREAM_END>|<get-Z_STREAM_END>(){}[100]
+final const val platform.zlib/Z_STREAM_ERROR // platform.zlib/Z_STREAM_ERROR|{}Z_STREAM_ERROR[100]
+    final fun platform.zlib/<get-Z_STREAM_ERROR>(): kotlin/Int // platform.zlib/Z_STREAM_ERROR.<get-Z_STREAM_ERROR>|<get-Z_STREAM_ERROR>(){}[100]
+final const val platform.zlib/Z_SYNC_FLUSH // platform.zlib/Z_SYNC_FLUSH|{}Z_SYNC_FLUSH[100]
+    final fun platform.zlib/<get-Z_SYNC_FLUSH>(): kotlin/Int // platform.zlib/Z_SYNC_FLUSH.<get-Z_SYNC_FLUSH>|<get-Z_SYNC_FLUSH>(){}[100]
+final const val platform.zlib/Z_TEXT // platform.zlib/Z_TEXT|{}Z_TEXT[100]
+    final fun platform.zlib/<get-Z_TEXT>(): kotlin/Int // platform.zlib/Z_TEXT.<get-Z_TEXT>|<get-Z_TEXT>(){}[100]
+final const val platform.zlib/Z_TREES // platform.zlib/Z_TREES|{}Z_TREES[100]
+    final fun platform.zlib/<get-Z_TREES>(): kotlin/Int // platform.zlib/Z_TREES.<get-Z_TREES>|<get-Z_TREES>(){}[100]
+final const val platform.zlib/Z_UNKNOWN // platform.zlib/Z_UNKNOWN|{}Z_UNKNOWN[100]
+    final fun platform.zlib/<get-Z_UNKNOWN>(): kotlin/Int // platform.zlib/Z_UNKNOWN.<get-Z_UNKNOWN>|<get-Z_UNKNOWN>(){}[100]
+final const val platform.zlib/Z_VERSION_ERROR // platform.zlib/Z_VERSION_ERROR|{}Z_VERSION_ERROR[100]
+    final fun platform.zlib/<get-Z_VERSION_ERROR>(): kotlin/Int // platform.zlib/Z_VERSION_ERROR.<get-Z_VERSION_ERROR>|<get-Z_VERSION_ERROR>(){}[100]
+
+final val platform.zlib/deflateInit // platform.zlib/deflateInit|{}deflateInit[100]
+    final fun platform.zlib/<get-deflateInit>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int>>>? // platform.zlib/deflateInit.<get-deflateInit>|<get-deflateInit>(){}[100]
+final val platform.zlib/deflateInit2 // platform.zlib/deflateInit2|{}deflateInit2[100]
+    final fun platform.zlib/<get-deflateInit2>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function6<kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int>>>? // platform.zlib/deflateInit2.<get-deflateInit2>|<get-deflateInit2>(){}[100]
+final val platform.zlib/inflateBackInit // platform.zlib/inflateBackInit|{}inflateBackInit[100]
+    final fun platform.zlib/<get-inflateBackInit>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/Int>>>? // platform.zlib/inflateBackInit.<get-inflateBackInit>|<get-inflateBackInit>(){}[100]
+final val platform.zlib/inflateInit // platform.zlib/inflateInit|{}inflateInit[100]
+    final fun platform.zlib/<get-inflateInit>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int>>>? // platform.zlib/inflateInit.<get-inflateInit>|<get-inflateInit>(){}[100]
+final val platform.zlib/inflateInit2 // platform.zlib/inflateInit2|{}inflateInit2[100]
+    final fun platform.zlib/<get-inflateInit2>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int>>>? // platform.zlib/inflateInit2.<get-inflateInit2>|<get-inflateInit2>(){}[100]
+final val platform.zlib/zlib_version // platform.zlib/zlib_version|{}zlib_version[100]
+    final fun platform.zlib/<get-zlib_version>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.zlib/zlib_version.<get-zlib_version>|<get-zlib_version>(){}[100]
+
+final fun platform.zlib/adler32(kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt): kotlin/ULong // platform.zlib/adler32|adler32(kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UInt){}[100]
+final fun platform.zlib/adler32_combine(kotlin/ULong, kotlin/ULong, kotlin/Long): kotlin/ULong // platform.zlib/adler32_combine|adler32_combine(kotlin.ULong;kotlin.ULong;kotlin.Long){}[100]
+final fun platform.zlib/adler32_z(kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/ULong): kotlin/ULong // platform.zlib/adler32_z|adler32_z(kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.ULong){}[100]
+final fun platform.zlib/compress(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/ULong): kotlin/Int // platform.zlib/compress|compress(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.ULong){}[100]
+final fun platform.zlib/compress2(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/ULong, kotlin/Int): kotlin/Int // platform.zlib/compress2|compress2(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.ULong;kotlin.Int){}[100]
+final fun platform.zlib/compressBound(kotlin/ULong): kotlin/ULong // platform.zlib/compressBound|compressBound(kotlin.ULong){}[100]
+final fun platform.zlib/crc32(kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt): kotlin/ULong // platform.zlib/crc32|crc32(kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UInt){}[100]
+final fun platform.zlib/crc32_combine(kotlin/ULong, kotlin/ULong, kotlin/Long): kotlin/ULong // platform.zlib/crc32_combine|crc32_combine(kotlin.ULong;kotlin.ULong;kotlin.Long){}[100]
+final fun platform.zlib/crc32_combine_gen(kotlin/Long): kotlin/ULong // platform.zlib/crc32_combine_gen|crc32_combine_gen(kotlin.Long){}[100]
+final fun platform.zlib/crc32_combine_op(kotlin/ULong, kotlin/ULong, kotlin/ULong): kotlin/ULong // platform.zlib/crc32_combine_op|crc32_combine_op(kotlin.ULong;kotlin.ULong;kotlin.ULong){}[100]
+final fun platform.zlib/crc32_z(kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/ULong): kotlin/ULong // platform.zlib/crc32_z|crc32_z(kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.ULong){}[100]
+final fun platform.zlib/deflate(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int): kotlin/Int // platform.zlib/deflate|deflate(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int){}[100]
+final fun platform.zlib/deflateBound(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/ULong): kotlin/ULong // platform.zlib/deflateBound|deflateBound(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.ULong){}[100]
+final fun platform.zlib/deflateCopy(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/deflateCopy|deflateCopy(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/deflateEnd(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/deflateEnd|deflateEnd(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/deflateGetDictionary(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.zlib/deflateGetDictionary|deflateGetDictionary(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.zlib/deflateInit(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int): kotlin/Int // platform.zlib/deflateInit|deflateInit(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int){}[100]
+final fun platform.zlib/deflateInit2(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int): kotlin/Int // platform.zlib/deflateInit2|deflateInit2(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[100]
+final fun platform.zlib/deflateInit2_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/String?, kotlin/Int): kotlin/Int // platform.zlib/deflateInit2_|deflateInit2_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.String?;kotlin.Int){}[100]
+final fun platform.zlib/deflateInit2_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlin/Int // platform.zlib/deflateInit2_|deflateInit2_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.zlib/deflateInit_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/String?, kotlin/Int): kotlin/Int // platform.zlib/deflateInit_|deflateInit_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.String?;kotlin.Int){}[100]
+final fun platform.zlib/deflateInit_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlin/Int // platform.zlib/deflateInit_|deflateInit_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.zlib/deflateParams(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int): kotlin/Int // platform.zlib/deflateParams|deflateParams(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.Int){}[100]
+final fun platform.zlib/deflatePending(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.zlib/deflatePending|deflatePending(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.zlib/deflatePrime(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int): kotlin/Int // platform.zlib/deflatePrime|deflatePrime(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.Int){}[100]
+final fun platform.zlib/deflateReset(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/deflateReset|deflateReset(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/deflateResetKeep(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/deflateResetKeep|deflateResetKeep(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/deflateSetDictionary(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt): kotlin/Int // platform.zlib/deflateSetDictionary|deflateSetDictionary(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UInt){}[100]
+final fun platform.zlib/deflateSetHeader(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CPointer<platform.zlib/gz_header_s>?): kotlin/Int // platform.zlib/deflateSetHeader|deflateSetHeader(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CPointer<platform.zlib.gz_header_s>?){}[100]
+final fun platform.zlib/deflateTune(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Int): kotlin/Int // platform.zlib/deflateTune|deflateTune(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Int){}[100]
+final fun platform.zlib/get_crc_table(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.zlib/get_crc_table|get_crc_table(){}[100]
+final fun platform.zlib/gzbuffer(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlin/UInt): kotlin/Int // platform.zlib/gzbuffer|gzbuffer(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlin.UInt){}[100]
+final fun platform.zlib/gzclearerr(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?) // platform.zlib/gzclearerr|gzclearerr(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzclose(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzclose|gzclose(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzclose_r(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzclose_r|gzclose_r(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzclose_w(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzclose_w|gzclose_w(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzdirect(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzdirect|gzdirect(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzdopen(kotlin/Int, kotlin/String?): kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>? // platform.zlib/gzdopen|gzdopen(kotlin.Int;kotlin.String?){}[100]
+final fun platform.zlib/gzdopen(kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>? // platform.zlib/gzdopen|gzdopen(kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.zlib/gzeof(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzeof|gzeof(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzerror(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.zlib/gzerror|gzerror(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.zlib/gzflush(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlin/Int): kotlin/Int // platform.zlib/gzflush|gzflush(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlin.Int){}[100]
+final fun platform.zlib/gzfread(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlin/ULong, kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/ULong // platform.zlib/gzfread|gzfread(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlin.ULong;kotlin.ULong;kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzfwrite(kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlin/ULong, kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/ULong // platform.zlib/gzfwrite|gzfwrite(kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlin.ULong;kotlin.ULong;kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzgetc(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzgetc|gzgetc(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzgetc_(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzgetc_|gzgetc_(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzgets(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.zlib/gzgets|gzgets(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.zlib/gzoffset(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Long // platform.zlib/gzoffset|gzoffset(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzopen(kotlin/String?, kotlin/String?): kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>? // platform.zlib/gzopen|gzopen(kotlin.String?;kotlin.String?){}[100]
+final fun platform.zlib/gzopen(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>? // platform.zlib/gzopen|gzopen(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.zlib/gzprintf(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlin/String?, kotlin/Array<kotlin/Any?>...): kotlin/Int // platform.zlib/gzprintf|gzprintf(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlin.String?;kotlin.Array<kotlin.Any?>...){}[100]
+final fun platform.zlib/gzprintf(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Array<kotlin/Any?>...): kotlin/Int // platform.zlib/gzprintf|gzprintf(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Array<kotlin.Any?>...){}[100]
+final fun platform.zlib/gzputc(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlin/Int): kotlin/Int // platform.zlib/gzputc|gzputc(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlin.Int){}[100]
+final fun platform.zlib/gzputs(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlin/String?): kotlin/Int // platform.zlib/gzputs|gzputs(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlin.String?){}[100]
+final fun platform.zlib/gzputs(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Int // platform.zlib/gzputs|gzputs(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.zlib/gzread(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt): kotlin/Int // platform.zlib/gzread|gzread(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlin.UInt){}[100]
+final fun platform.zlib/gzrewind(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzrewind|gzrewind(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzseek(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlin/Long, kotlin/Int): kotlin/Long // platform.zlib/gzseek|gzseek(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlin.Long;kotlin.Int){}[100]
+final fun platform.zlib/gzsetparams(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlin/Int, kotlin/Int): kotlin/Int // platform.zlib/gzsetparams|gzsetparams(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlin.Int;kotlin.Int){}[100]
+final fun platform.zlib/gztell(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Long // platform.zlib/gztell|gztell(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzungetc(kotlin/Int, kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?): kotlin/Int // platform.zlib/gzungetc|gzungetc(kotlin.Int;kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?){}[100]
+final fun platform.zlib/gzvprintf(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlin/String?, kotlinx.cinterop/CValue<platform.posix/__va_list>): kotlin/Int // platform.zlib/gzvprintf|gzvprintf(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlin.String?;kotlinx.cinterop.CValue<platform.posix.__va_list>){}[100]
+final fun platform.zlib/gzvprintf(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValue<platform.posix/__va_list>): kotlin/Int // platform.zlib/gzvprintf|gzvprintf(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValue<platform.posix.__va_list>){}[100]
+final fun platform.zlib/gzwrite(kotlinx.cinterop/CPointer<platform.zlib/gzFile_s>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt): kotlin/Int // platform.zlib/gzwrite|gzwrite(kotlinx.cinterop.CPointer<platform.zlib.gzFile_s>?;kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?;kotlin.UInt){}[100]
+final fun platform.zlib/inflate(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int): kotlin/Int // platform.zlib/inflate|inflate(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int){}[100]
+final fun platform.zlib/inflateBack(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>>>?, kotlin/UInt>>>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt, kotlin/Int>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.zlib/inflateBack|inflateBack(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>>>?,kotlin.UInt>>>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?,kotlin.UInt,kotlin.Int>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.zlib/inflateBackEnd(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/inflateBackEnd|inflateBackEnd(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateBackInit(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?): kotlin/Int // platform.zlib/inflateBackInit|inflateBackInit(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100]
+final fun platform.zlib/inflateBackInit_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/String?, kotlin/Int): kotlin/Int // platform.zlib/inflateBackInit_|inflateBackInit_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.String?;kotlin.Int){}[100]
+final fun platform.zlib/inflateBackInit_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlin/Int // platform.zlib/inflateBackInit_|inflateBackInit_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.zlib/inflateCodesUsed(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/ULong // platform.zlib/inflateCodesUsed|inflateCodesUsed(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateCopy(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/inflateCopy|inflateCopy(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateEnd(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/inflateEnd|inflateEnd(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateGetDictionary(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.zlib/inflateGetDictionary|inflateGetDictionary(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.zlib/inflateGetHeader(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CPointer<platform.zlib/gz_header_s>?): kotlin/Int // platform.zlib/inflateGetHeader|inflateGetHeader(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CPointer<platform.zlib.gz_header_s>?){}[100]
+final fun platform.zlib/inflateInit(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/inflateInit|inflateInit(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateInit2(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int): kotlin/Int // platform.zlib/inflateInit2|inflateInit2(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int){}[100]
+final fun platform.zlib/inflateInit2_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/String?, kotlin/Int): kotlin/Int // platform.zlib/inflateInit2_|inflateInit2_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.String?;kotlin.Int){}[100]
+final fun platform.zlib/inflateInit2_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlin/Int // platform.zlib/inflateInit2_|inflateInit2_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.zlib/inflateInit_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/String?, kotlin/Int): kotlin/Int // platform.zlib/inflateInit_|inflateInit_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.String?;kotlin.Int){}[100]
+final fun platform.zlib/inflateInit_(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int): kotlin/Int // platform.zlib/inflateInit_|inflateInit_(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int){}[100]
+final fun platform.zlib/inflateMark(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Long // platform.zlib/inflateMark|inflateMark(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflatePrime(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int, kotlin/Int): kotlin/Int // platform.zlib/inflatePrime|inflatePrime(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int;kotlin.Int){}[100]
+final fun platform.zlib/inflateReset(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/inflateReset|inflateReset(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateReset2(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int): kotlin/Int // platform.zlib/inflateReset2|inflateReset2(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int){}[100]
+final fun platform.zlib/inflateResetKeep(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/inflateResetKeep|inflateResetKeep(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateSetDictionary(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt): kotlin/Int // platform.zlib/inflateSetDictionary|inflateSetDictionary(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UInt){}[100]
+final fun platform.zlib/inflateSync(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/inflateSync|inflateSync(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateSyncPoint(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?): kotlin/Int // platform.zlib/inflateSyncPoint|inflateSyncPoint(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?){}[100]
+final fun platform.zlib/inflateUndermine(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int): kotlin/Int // platform.zlib/inflateUndermine|inflateUndermine(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int){}[100]
+final fun platform.zlib/inflateValidate(kotlinx.cinterop/CPointer<platform.zlib/z_stream_s>?, kotlin/Int): kotlin/Int // platform.zlib/inflateValidate|inflateValidate(kotlinx.cinterop.CPointer<platform.zlib.z_stream_s>?;kotlin.Int){}[100]
+final fun platform.zlib/uncompress(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/ULong): kotlin/Int // platform.zlib/uncompress|uncompress(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.ULong){}[100]
+final fun platform.zlib/uncompress2(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/Int // platform.zlib/uncompress2|uncompress2(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.zlib/zError(kotlin/Int): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.zlib/zError|zError(kotlin.Int){}[100]
+final fun platform.zlib/zlibCompileFlags(): kotlin/ULong // platform.zlib/zlibCompileFlags|zlibCompileFlags(){}[100]
+final fun platform.zlib/zlibVersion(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.zlib/zlibVersion|zlibVersion(){}[100]

@@ -1,29 +1,29 @@
 KtFile: 'companionExtensionOperatorInvokeAmbiguity.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   null
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtClass(65,139): 'class C {'
+KtClass(57,131): 'class C {'
   null
 
-KtClassBody(73,139): '{'
+KtClassBody(65,131): '{'
   null
 
-KtSecondaryConstructor(79,92): 'constructor()'
+KtSecondaryConstructor(71,84): 'constructor()'
   null
 
-KtParameterList(90,92): '()'
+KtParameterList(82,84): '()'
   null
 
-KtConstructorDelegationCall(92,92): ''
-  KaSimpleCallResolutionSuccess:
+KtConstructorDelegationCall(84,84): ''
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -40,8 +40,8 @@ KtConstructorDelegationCall(92,92): ''
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtConstructorDelegationReferenceExpression(92,92): ''
-  KaSimpleCallResolutionSuccess:
+KtConstructorDelegationReferenceExpression(84,84): ''
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -58,14 +58,14 @@ KtConstructorDelegationReferenceExpression(92,92): ''
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtSecondaryConstructor(97,110): 'constructor()'
+KtSecondaryConstructor(89,102): 'constructor()'
   null
 
-KtParameterList(108,110): '()'
+KtParameterList(100,102): '()'
   null
 
-KtConstructorDelegationCall(110,110): ''
-  KaSimpleCallResolutionSuccess:
+KtConstructorDelegationCall(102,102): ''
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -82,8 +82,8 @@ KtConstructorDelegationCall(110,110): ''
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtConstructorDelegationReferenceExpression(110,110): ''
-  KaSimpleCallResolutionSuccess:
+KtConstructorDelegationReferenceExpression(102,102): ''
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -100,26 +100,26 @@ KtConstructorDelegationReferenceExpression(110,110): ''
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtSecondaryConstructor(115,137): 'constructor(s: String)'
+KtSecondaryConstructor(107,129): 'constructor(s: String)'
   null
 
-KtParameterList(126,137): '(s: String)'
+KtParameterList(118,129): '(s: String)'
   null
 
-KtParameter(127,136): 's: String'
+KtParameter(119,128): 's: String'
   null
 
-KtTypeReference(130,136): 'String'
+KtTypeReference(122,128): 'String'
   null
 
-KtUserType(130,136): 'String'
+KtUserType(122,128): 'String'
   null
 
-KtNameReferenceExpression(130,136): 'String'
+KtNameReferenceExpression(122,128): 'String'
   null
 
-KtConstructorDelegationCall(137,137): ''
-  KaSimpleCallResolutionSuccess:
+KtConstructorDelegationCall(129,129): ''
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -136,8 +136,8 @@ KtConstructorDelegationCall(137,137): ''
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtConstructorDelegationReferenceExpression(137,137): ''
-  KaSimpleCallResolutionSuccess:
+KtConstructorDelegationReferenceExpression(129,129): ''
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -154,92 +154,92 @@ KtConstructorDelegationReferenceExpression(137,137): ''
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNamedFunction(141,177): 'companion operator fun C.invoke() {}'
+KtNamedFunction(133,169): 'companion operator fun C.invoke() {}'
   null
 
-KtDeclarationModifierList(141,159): 'companion operator'
+KtDeclarationModifierList(133,151): 'companion operator'
   null
 
-KtTypeReference(164,165): 'C'
+KtTypeReference(156,157): 'C'
   null
 
-KtUserType(164,165): 'C'
+KtUserType(156,157): 'C'
   null
 
-KtNameReferenceExpression(164,165): 'C'
+KtNameReferenceExpression(156,157): 'C'
   null
 
-KtParameterList(172,174): '()'
+KtParameterList(164,166): '()'
   null
 
-KtBlockExpression(175,177): '{}'
+KtBlockExpression(167,169): '{}'
   null
 
-KtNamedFunction(178,214): 'companion operator fun C.invoke() {}'
+KtNamedFunction(170,206): 'companion operator fun C.invoke() {}'
   null
 
-KtDeclarationModifierList(178,196): 'companion operator'
+KtDeclarationModifierList(170,188): 'companion operator'
   null
 
-KtTypeReference(201,202): 'C'
+KtTypeReference(193,194): 'C'
   null
 
-KtUserType(201,202): 'C'
+KtUserType(193,194): 'C'
   null
 
-KtNameReferenceExpression(201,202): 'C'
+KtNameReferenceExpression(193,194): 'C'
   null
 
-KtParameterList(209,211): '()'
+KtParameterList(201,203): '()'
   null
 
-KtBlockExpression(212,214): '{}'
+KtBlockExpression(204,206): '{}'
   null
 
-KtNamedFunction(215,265): 'companion operator fun C.invoke(withParam: Int) {}'
+KtNamedFunction(207,257): 'companion operator fun C.invoke(withParam: Int) {}'
   null
 
-KtDeclarationModifierList(215,233): 'companion operator'
+KtDeclarationModifierList(207,225): 'companion operator'
   null
 
-KtTypeReference(238,239): 'C'
+KtTypeReference(230,231): 'C'
   null
 
-KtUserType(238,239): 'C'
+KtUserType(230,231): 'C'
   null
 
-KtNameReferenceExpression(238,239): 'C'
+KtNameReferenceExpression(230,231): 'C'
   null
 
-KtParameterList(246,262): '(withParam: Int)'
+KtParameterList(238,254): '(withParam: Int)'
   null
 
-KtParameter(247,261): 'withParam: Int'
+KtParameter(239,253): 'withParam: Int'
   null
 
-KtTypeReference(258,261): 'Int'
+KtTypeReference(250,253): 'Int'
   null
 
-KtUserType(258,261): 'Int'
+KtUserType(250,253): 'Int'
   null
 
-KtNameReferenceExpression(258,261): 'Int'
+KtNameReferenceExpression(250,253): 'Int'
   null
 
-KtBlockExpression(263,265): '{}'
+KtBlockExpression(255,257): '{}'
   null
 
-KtNamedFunction(267,305): 'fun usage() {'
+KtNamedFunction(259,297): 'fun usage() {'
   null
 
-KtParameterList(276,278): '()'
+KtParameterList(268,270): '()'
   null
 
-KtBlockExpression(279,305): '{'
+KtBlockExpression(271,297): '{'
   null
 
-KtCallExpression(285,288): 'C()'
-  KaSimpleCallResolutionError:
+KtCallExpression(277,280): 'C()'
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -273,48 +273,93 @@ KtCallExpression(285,288): 'C()'
     diagnostic = ERROR<OVERLOAD_RESOLUTION_AMBIGUITY: Overload resolution ambiguity between candidates:
     constructor(): C
     constructor(): C>
+
+KtNameReferenceExpression(277,278): 'C'
+  KaCallResolutionError:
+    candidateCalls = [
+      KaSimpleFunctionCall:
+        contextArgumentMapping = {}
+        contextArguments = []
+        dispatchReceiver = null
+        extensionReceiver = null
+        signature = KaFunctionSignature:
+          receiverType = null
+          returnType = test.C
+          symbol = <constructor>(): test.C
+          valueParameters = []
+          contextParameters = []
+          callableId = null
+        typeArgumentsMapping = {}
+        valueArgumentMapping = {},
+      KaSimpleFunctionCall:
+        contextArgumentMapping = {}
+        contextArguments = []
+        dispatchReceiver = null
+        extensionReceiver = null
+        signature = KaFunctionSignature:
+          receiverType = null
+          returnType = test.C
+          symbol = <constructor>(): test.C
+          valueParameters = []
+          contextParameters = []
+          callableId = null
+        typeArgumentsMapping = {}
+        valueArgumentMapping = {}
+    ]
+    diagnostic = ERROR<OVERLOAD_RESOLUTION_AMBIGUITY: Overload resolution ambiguity between candidates:
+    constructor(): C
+    constructor(): C>
+
+KtValueArgumentList(278,280): '()'
+  null
+
+KtDotQualifiedExpression(285,295): 'C.invoke()'
+  KaCallResolutionError:
+    candidateCalls = [
+      KaSimpleFunctionCall:
+        contextArgumentMapping = {}
+        contextArguments = []
+        dispatchReceiver = null
+        extensionReceiver = KaExplicitReceiverValue:
+          expression = C
+          isSafeNavigation = false
+          type = kotlin.Unit
+        signature = KaFunctionSignature:
+          receiverType = test.C
+          returnType = kotlin.Unit
+          symbol = test/invoke(<extension receiver>: test.C): kotlin.Unit
+          valueParameters = []
+          contextParameters = []
+          callableId = test/invoke
+        typeArgumentsMapping = {}
+        valueArgumentMapping = {},
+      KaSimpleFunctionCall:
+        contextArgumentMapping = {}
+        contextArguments = []
+        dispatchReceiver = null
+        extensionReceiver = KaExplicitReceiverValue:
+          expression = C
+          isSafeNavigation = false
+          type = kotlin.Unit
+        signature = KaFunctionSignature:
+          receiverType = test.C
+          returnType = kotlin.Unit
+          symbol = test/invoke(<extension receiver>: test.C): kotlin.Unit
+          valueParameters = []
+          contextParameters = []
+          callableId = test/invoke
+        typeArgumentsMapping = {}
+        valueArgumentMapping = {}
+    ]
+    diagnostic = ERROR<OVERLOAD_RESOLUTION_AMBIGUITY: Overload resolution ambiguity between candidates:
+    companion fun C.invoke(): Unit
+    companion fun C.invoke(): Unit>
 
 KtNameReferenceExpression(285,286): 'C'
-  KaSimpleCallResolutionError:
-    candidateCalls = [
-      KaSimpleFunctionCall:
-        contextArgumentMapping = {}
-        contextArguments = []
-        dispatchReceiver = null
-        extensionReceiver = null
-        signature = KaFunctionSignature:
-          receiverType = null
-          returnType = test.C
-          symbol = <constructor>(): test.C
-          valueParameters = []
-          contextParameters = []
-          callableId = null
-        typeArgumentsMapping = {}
-        valueArgumentMapping = {},
-      KaSimpleFunctionCall:
-        contextArgumentMapping = {}
-        contextArguments = []
-        dispatchReceiver = null
-        extensionReceiver = null
-        signature = KaFunctionSignature:
-          receiverType = null
-          returnType = test.C
-          symbol = <constructor>(): test.C
-          valueParameters = []
-          contextParameters = []
-          callableId = null
-        typeArgumentsMapping = {}
-        valueArgumentMapping = {}
-    ]
-    diagnostic = ERROR<OVERLOAD_RESOLUTION_AMBIGUITY: Overload resolution ambiguity between candidates:
-    constructor(): C
-    constructor(): C>
-
-KtValueArgumentList(286,288): '()'
   null
 
-KtDotQualifiedExpression(293,303): 'C.invoke()'
-  KaSimpleCallResolutionError:
+KtCallExpression(287,295): 'invoke()'
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -355,11 +400,8 @@ KtDotQualifiedExpression(293,303): 'C.invoke()'
     companion fun C.invoke(): Unit
     companion fun C.invoke(): Unit>
 
-KtNameReferenceExpression(293,294): 'C'
-  null
-
-KtCallExpression(295,303): 'invoke()'
-  KaSimpleCallResolutionError:
+KtNameReferenceExpression(287,293): 'invoke'
+  KaCallResolutionError:
     candidateCalls = [
       KaSimpleFunctionCall:
         contextArgumentMapping = {}
@@ -400,47 +442,5 @@ KtCallExpression(295,303): 'invoke()'
     companion fun C.invoke(): Unit
     companion fun C.invoke(): Unit>
 
-KtNameReferenceExpression(295,301): 'invoke'
-  KaSimpleCallResolutionError:
-    candidateCalls = [
-      KaSimpleFunctionCall:
-        contextArgumentMapping = {}
-        contextArguments = []
-        dispatchReceiver = null
-        extensionReceiver = KaExplicitReceiverValue:
-          expression = C
-          isSafeNavigation = false
-          type = kotlin.Unit
-        signature = KaFunctionSignature:
-          receiverType = test.C
-          returnType = kotlin.Unit
-          symbol = test/invoke(<extension receiver>: test.C): kotlin.Unit
-          valueParameters = []
-          contextParameters = []
-          callableId = test/invoke
-        typeArgumentsMapping = {}
-        valueArgumentMapping = {},
-      KaSimpleFunctionCall:
-        contextArgumentMapping = {}
-        contextArguments = []
-        dispatchReceiver = null
-        extensionReceiver = KaExplicitReceiverValue:
-          expression = C
-          isSafeNavigation = false
-          type = kotlin.Unit
-        signature = KaFunctionSignature:
-          receiverType = test.C
-          returnType = kotlin.Unit
-          symbol = test/invoke(<extension receiver>: test.C): kotlin.Unit
-          valueParameters = []
-          contextParameters = []
-          callableId = test/invoke
-        typeArgumentsMapping = {}
-        valueArgumentMapping = {}
-    ]
-    diagnostic = ERROR<OVERLOAD_RESOLUTION_AMBIGUITY: Overload resolution ambiguity between candidates:
-    companion fun C.invoke(): Unit
-    companion fun C.invoke(): Unit>
-
-KtValueArgumentList(301,303): '()'
+KtValueArgumentList(293,295): '()'
   null

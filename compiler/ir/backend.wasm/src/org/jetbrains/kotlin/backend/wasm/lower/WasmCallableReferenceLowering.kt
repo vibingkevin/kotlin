@@ -10,7 +10,6 @@ import org.jetbrains.kotlin.backend.common.FileLoweringPass
 import org.jetbrains.kotlin.backend.common.linkage.partial.reflectionTargetLinkageError
 import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
 import org.jetbrains.kotlin.backend.common.lower.VariableRemapper
-import org.jetbrains.kotlin.backend.common.lower.addBoundValueAtOverride
 import org.jetbrains.kotlin.backend.common.lower.createIrBuilder
 import org.jetbrains.kotlin.backend.common.lower.declarationsAtFunctionReferenceLowering
 import org.jetbrains.kotlin.backend.wasm.WasmBackendContext
@@ -23,6 +22,8 @@ import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
 import org.jetbrains.kotlin.ir.backend.js.JsStatementOrigins
 import org.jetbrains.kotlin.ir.backend.js.lower.getArity
 import org.jetbrains.kotlin.ir.backend.js.lower.getFlags
+import org.jetbrains.kotlin.ir.backend.js.utils.getInlineClassUnderlyingType
+import org.jetbrains.kotlin.ir.backend.js.utils.isInlineClass
 import org.jetbrains.kotlin.ir.builders.IrBuilderWithScope
 import org.jetbrains.kotlin.ir.builders.declarations.addFunction
 import org.jetbrains.kotlin.ir.builders.irBlockBody
@@ -41,6 +42,7 @@ import org.jetbrains.kotlin.ir.types.IrType
 import org.jetbrains.kotlin.ir.types.classOrFail
 import org.jetbrains.kotlin.ir.types.defaultType
 import org.jetbrains.kotlin.ir.types.getClass
+import org.jetbrains.kotlin.ir.util.isNullable
 import org.jetbrains.kotlin.ir.util.SYNTHETIC_OFFSET
 import org.jetbrains.kotlin.ir.util.createDispatchReceiverParameterWithClassParent
 import org.jetbrains.kotlin.ir.util.primaryConstructor
@@ -239,7 +241,7 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
                     makeValueParameter("flags", context.irBuiltIns.intType),
                     makeValueParameter("arity", context.irBuiltIns.intType),
                     makeValueParameter("id", context.irBuiltIns.stringType),
-                    makeValueParameter("boundValueCount", context.irBuiltIns.intType),
+                    makeValueParameter("receiver", context.irBuiltIns.anyNType),
                     makeValueParameter("name", context.irBuiltIns.stringType),
                 )
             }
@@ -252,6 +254,7 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
     private fun IrBuilderWithScope.getExtraConstructorArgument(
         parameter: IrValueParameter,
         reference: IrRichFunctionReference,
+        receiverTemp: IrVariable?,
     ): IrExpression {
         val linkerError = reference.getLinkageErrorIfAny(backendContext)
         val reflectionTargetSymbol = reference.reflectionTargetSymbol
@@ -275,8 +278,13 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
                     "id" -> {
                         reference.getId(backendContext).toIrConst(context.irBuiltIns.stringType)
                     }
-                    "boundValueCount" -> {
-                        reference.boundValues.size.toIrConst(context.irBuiltIns.intType)
+                    "receiver" -> {
+                        // Use the temporary variable if provided, otherwise null
+                        if (receiverTemp != null) {
+                            irGet(receiverTemp)
+                        } else {
+                            irNull()
+                        }
                     }
                     "name" -> {
                         name.toIrConst(context.irBuiltIns.stringType)
@@ -288,8 +296,29 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
         }
     }
 
-    private fun IrType.eraseIfReferenceType(): IrType =
-        eraseIfReferenceType(backendContext.irBuiltIns.anyNType)
+    private fun IrType.eraseIfReferenceType(): IrType {
+        if (this.isPrimitiveType() || this.isUnsignedType()) return this
+        // Nullable types are boxed in Wasm, so they must be treated as reference types to avoid
+        // merging with the non-nullable variant. This applies particularly for the case of value
+        // classes which get inlined later.
+        if (this.isNullable()) return backendContext.irBuiltIns.anyNType
+        if (this.classifierOrNull is IrTypeParameterSymbol) {
+            // At the Wasm level, type parameters are passed as their upper bound, so erase them now
+            // to merge properly.
+            val typeParam = (this.classifierOrNull as IrTypeParameterSymbol).owner
+            return (typeParam.superTypes.firstOrNull() ?: backendContext.irBuiltIns.anyNType).eraseIfReferenceType()
+        }
+        val clazz = this.getClass() ?: return backendContext.irBuiltIns.anyNType
+        if (clazz.isInlineClass) {
+            val underlyingErased = getInlineClassUnderlyingType(clazz).eraseIfReferenceType()
+            return if (underlyingErased.isPrimitiveType() || underlyingErased.isUnsignedType()) {
+                this
+            } else {
+                backendContext.irBuiltIns.anyNType
+            }
+        }
+        return backendContext.irBuiltIns.anyNType
+    }
 
     override fun lower(irFile: IrFile) {
         // Clear the per-file cache for each new file
@@ -359,6 +388,28 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
                 shouldNotBeCalled()
             }
         }, null)
+    }
+
+    private fun IrType.toTypeSignatureCode(): String = when {
+        this.isInt() -> "I"
+        this.isLong() -> "J"
+        this.isFloat() -> "F"
+        this.isDouble() -> "D"
+        this.isBoolean() -> "Z"
+        this.isChar() -> "C"
+        this.isByte() -> "B"
+        this.isShort() -> "S"
+        this.isUInt() -> "UI"
+        this.isULong() -> "UJ"
+        this.isUByte() -> "UB"
+        this.isUShort() -> "US"
+        this.getClass()?.isInlineClass == true -> {
+            // Only reached for value classes that ultimately wrap a primitive (reference-wrapping
+            // value classes are erased to anyNType by eraseIfReferenceType, so they land in "A").
+            // Use the FQN to avoid clashes between same-named classes in different packages.
+            "V${this.classOrNull?.owner?.fqNameWhenAvailable?.asString()?.replace('.', '_') ?: this.classOrNull?.owner?.name?.asString() ?: "0"}"
+        }
+        else -> "A" // anyNType (reference type)
     }
 
     // This key must faithfully reflect the class type as both this lowering and the linker use this
@@ -514,10 +565,6 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
             postprocessInvoke(this, functionReference.secondFunctionInterface)
         }
 
-        if (fields.isNotEmpty()) {
-            context.addBoundValueAtOverride(functionReferenceClass, fields, GENERATED_MEMBER_IN_CALLABLE_REFERENCE)
-        }
-
         val superInterfaceClass = superInterfaceType.classOrFail.owner
 
         functionReferenceClass.addFakeOverrides(
@@ -535,22 +582,62 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
         constructor: IrConstructor,
         irBuilder: DeclarationIrBuilder,
         bridgedFunction: IrSimpleFunction,
-    ): IrExpression =
-        irBuilder.irCallConstructor(constructor.symbol, emptyList()).apply {
-            origin = JsStatementOrigins.CALLABLE_REFERENCE_CREATE
-            arguments[0] = IrRawFunctionReferenceImpl(
-                startOffset = reference.startOffset,
-                endOffset = reference.endOffset,
-                type = reference.type,
-                symbol = bridgedFunction.symbol,
-            )
-            for ((index, value) in reference.boundValues.withIndex()) {
-                arguments[index + 1] = value
+    ): IrExpression {
+        val boundReceiverIndex = if (reference.reflectionTargetSymbol != null) {
+            val boundReceiverParameters = reference.invokeFunction.parameters.filter {
+                // This is a total hack, but by the time we get to IR,
+                // apparently coerced to unit function references already
+                // have introduced receiver parameters (as `receiver', and
+                // not as `<this>' like everywhere else. This makes things
+                // fairly brittle.
+                val name = it.name.asString()
+                name == "<this>" || name == "receiver"
             }
-            for (index in (reference.boundValues.size + 1) until arguments.size) {
-                arguments[index] = irBuilder.getExtraConstructorArgument(constructor.parameters[index], reference)
-            }
+            require(boundReceiverParameters.size <= 1) { "Code generation for references with more than one bound receiver is not supported yet" }
+            if (boundReceiverParameters.isEmpty())
+                null
+            else
+                reference.invokeFunction.parameters.indexOf(boundReceiverParameters.first())
+        } else {
+            null
         }
+
+        fun DeclarationIrBuilder.buildConstructorCall(receiverTemp: IrVariable?) =
+            irCallConstructor(constructor.symbol, emptyList()).apply {
+                origin = JsStatementOrigins.CALLABLE_REFERENCE_CREATE
+                arguments[0] = IrRawFunctionReferenceImpl(
+                    startOffset = reference.startOffset,
+                    endOffset = reference.endOffset,
+                    type = reference.type,
+                    symbol = bridgedFunction.symbol,
+                )
+                for ((index, value) in reference.boundValues.withIndex()) {
+                    arguments[index + 1] = if (receiverTemp != null && index == boundReceiverIndex) {
+                        irGet(receiverTemp)
+                    } else {
+                        value
+                    }
+                }
+                for (index in (reference.boundValues.size + 1) until arguments.size) {
+                    arguments[index] = getExtraConstructorArgument(
+                        constructor.parameters[index],
+                        reference,
+                        receiverTemp
+                    )
+                }
+            }
+
+        return if (boundReceiverIndex != null) {
+            // Create a temporary for the receiver to avoid duplicate IR nodes
+            irBuilder.irBlock {
+                val receiverTemp = irTemporary(reference.boundValues[boundReceiverIndex], nameHint = "receiver")
+                +irBuilder.buildConstructorCall(receiverTemp)
+            }
+        } else {
+            // No receiver reuse needed, use simple constructor call
+            irBuilder.buildConstructorCall(null)
+        }
+    }
 
     private fun IrBuilderWithScope.irUnit() =
         IrGetObjectValueImpl(UNDEFINED_OFFSET, UNDEFINED_OFFSET, context.irBuiltIns.unitType, context.irBuiltIns.unitClass)
@@ -625,7 +712,7 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
                     for (i in functionReference.boundValues.size until invokeFunction.parameters.size) {
                         val invokeParameter = invokeFunction.parameters[i]
                         val erasedParameter = this@apply.parameters[i]
-                        put(invokeParameter, irTemporary(irGet(erasedParameter).implicitCastTo(invokeParameter.type)))
+                        put(invokeParameter, irTemporary(irAs(irGet(erasedParameter), invokeParameter.type)))
                     }
                     for (i in functionReference.boundValues.indices) {
                         val invokeParameter = invokeFunction.parameters[i]
@@ -740,7 +827,7 @@ class WasmCallableReferenceLowering(val backendContext: WasmBackendContext) : Fi
                     arguments[0] = getConstructorArg("flags")
                     arguments[1] = getConstructorArg("arity")
                     arguments[2] = getConstructorArg("id")
-                    arguments[3] = getConstructorArg("boundValueCount")
+                    arguments[3] = getConstructorArg("receiver")
                     arguments[4] = getConstructorArg("name")
                 }
             }

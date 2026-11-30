@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.FASTKit.FAST
+headers = FASTKit/fast_ads_concurrent_hashmap.h FASTKit/fast_ads_segment_map.h FASTKit/fast_collections_hashmap.h FASTKit/fast_common_def.h FASTKit/fast_dsp_common.h FASTKit/fast_dsp_transform.h FASTKit/fast_solver_polynomial.h FASTKit/fast_solver_rect_partition.h FASTKit/fast_utils_algorithm.h FASTKit/scheduling_optimization.h
+headerFilter = FASTKit/**
+linkerOpts = -lfast_ads -lfast_collections -lfast_dsp -lfast_solver -lfast_utils -lscheduling_optimization.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

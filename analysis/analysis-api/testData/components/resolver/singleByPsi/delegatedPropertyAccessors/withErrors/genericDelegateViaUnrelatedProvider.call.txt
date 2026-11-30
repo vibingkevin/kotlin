@@ -1,9 +1,9 @@
 KtPropertyDelegate(502,538): 'by ProvideDelegateHolder("provided")'
   KaDelegatedPropertyCallResolutionAttempt:
     provideDelegateCallAttempt = null
-    valueGetterCallAttempt = KaSimpleCallResolutionError:
+    valueGetterCallAttempt = KaCallResolutionError:
       candidateCalls = []
       diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'getValue' on receiver of type 'ProvideDelegateHolder'.>
-    valueSetterCallAttempt = KaSimpleCallResolutionError:
+    valueSetterCallAttempt = KaCallResolutionError:
       candidateCalls = []
       diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'setValue' on receiver of type 'ProvideDelegateHolder'.>

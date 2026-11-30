@@ -20,9 +20,10 @@ import org.jetbrains.kotlin.js.backend.ast.*
 import org.jetbrains.kotlin.js.backend.ast.metadata.synthetic
 import org.jetbrains.kotlin.js.translate.utils.JsAstUtils
 
-internal class EmptyStatementElimination(private val root: JsStatement) : FunctionPostProcessorStep() {
+internal class EmptyStatementElimination(private val root: JsStatement) {
+    private var hasChanges = false
 
-    override fun apply() {
+    fun apply(): Boolean {
         object : JsVisitorWithContextImpl() {
             override fun visit(x: JsFunction, ctx: JsContext<*>) = false
 
@@ -99,5 +100,6 @@ internal class EmptyStatementElimination(private val root: JsStatement) : Functi
 
             private fun isEmpty(statement: JsStatement) = statement is JsBlock && statement.isEmpty || statement is JsEmpty
         }.accept(root)
+        return hasChanges
     }
 }

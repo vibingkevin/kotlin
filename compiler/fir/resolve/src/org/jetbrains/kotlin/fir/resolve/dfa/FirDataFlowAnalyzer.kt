@@ -15,7 +15,6 @@ import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.contracts.description.*
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.impl.FirDefaultPropertyAccessor
-import org.jetbrains.kotlin.fir.declarations.utils.equalityBoundType
 import org.jetbrains.kotlin.fir.declarations.utils.isReplSnippetDeclaration
 import org.jetbrains.kotlin.fir.declarations.utils.lambdaArgumentParent
 import org.jetbrains.kotlin.fir.expressions.*
@@ -30,31 +29,28 @@ import org.jetbrains.kotlin.fir.resolve.substitution.substitutorByMap
 import org.jetbrains.kotlin.fir.resolve.transformers.body.resolve.FirAbstractBodyResolveTransformer
 import org.jetbrains.kotlin.fir.resolve.transformers.unwrapAtoms
 import org.jetbrains.kotlin.fir.scopes.impl.toConeType
-import org.jetbrains.kotlin.fir.declarations.utils.equalityBoundTypeOfParameter
-import org.jetbrains.kotlin.fir.diagnostics.ConeSmartcastToTypeVariable
-import org.jetbrains.kotlin.fir.resolve.transformers.appendNonFatalDiagnostics
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirEnumEntrySymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirTypeParameterSymbol
-import org.jetbrains.kotlin.fir.symbols.impl.FirValueParameterSymbol
 import org.jetbrains.kotlin.fir.types.*
 import org.jetbrains.kotlin.name.StandardClassIds
 import org.jetbrains.kotlin.types.ConstantValueKind
 import org.jetbrains.kotlin.types.SmartcastStability
-import org.jetbrains.kotlin.util.ArrayLiteralResolution
 
 class DataFlowAnalyzerContext private constructor(
     private val session: FirSession,
     graphBuilder: ControlFlowGraphBuilder,
     variableAssignmentAnalyzer: FirLocalVariableAssignmentAnalyzer,
+    variableStorage: VariableStorage,
     private var assignmentCounter: Int
 ) {
     constructor(session: FirSession) : this(
         session,
         graphBuilder = ControlFlowGraphBuilder(),
         variableAssignmentAnalyzer = FirLocalVariableAssignmentAnalyzer(),
+        variableStorage = VariableStorage(session),
         assignmentCounter = 0
     )
 
@@ -72,6 +68,7 @@ class DataFlowAnalyzerContext private constructor(
             session,
             graphBuilder = graphBuilder.createSnapshot(copier),
             variableAssignmentAnalyzer = variableAssignmentAnalyzer.createSnapshot(firMapper),
+            variableStorage = variableStorage.createSnapshot(),
             assignmentCounter = assignmentCounter
         )
 
@@ -92,6 +89,7 @@ class DataFlowAnalyzerContext private constructor(
 
         graphBuilder = source.graphBuilder
         variableAssignmentAnalyzer = source.variableAssignmentAnalyzer
+        variableStorage = source.variableStorage
         assignmentCounter = source.assignmentCounter
     }
 
@@ -103,6 +101,7 @@ class DataFlowAnalyzerContext private constructor(
     fun reset() {
         graphBuilder.reset()
         variableAssignmentAnalyzer.reset()
+        variableStorage = VariableStorage(session)
     }
 
     @CfgInternals
@@ -114,6 +113,9 @@ class DataFlowAnalyzerContext private constructor(
 
     @CfgInternals
     var variableAssignmentAnalyzer: FirLocalVariableAssignmentAnalyzer = variableAssignmentAnalyzer
+        private set
+
+    internal var variableStorage: VariableStorage = variableStorage
         private set
 
     fun newAssignmentIndex(): Int {
@@ -224,6 +226,9 @@ abstract class FirDataFlowAnalyzer(
 
                 override val logicSystem: LogicSystem =
                     object : LogicSystem(components.session.typeContext) {
+                        override val variableStorage: VariableStorage
+                            get() = dataFlowAnalyzerContext.variableStorage
+
                         override fun ConeKotlinType.isAcceptableForSmartcast(): Boolean {
                             if (this.isNullableNothing) return false
                             return when (this) {
@@ -247,6 +252,7 @@ abstract class FirDataFlowAnalyzer(
                                 is ConeCapturedType -> constructor.supertypes?.all { it.isAcceptableForSmartcast() } == true
                                 is ConeIntegerLiteralType -> true
 
+                                is ConeLookupTagBasedType,
                                 is ConeStubType,
                                 is ConeTypeVariableType,
                                     -> false
@@ -264,6 +270,7 @@ abstract class FirDataFlowAnalyzer(
     protected abstract fun implicitUpdated(info: TypeStatement)
 
     private val graphBuilder get() = context.graphBuilder
+    private val variableStorage get() = context.variableStorage
 
     private val any = components.session.builtinTypes.anyType.coneType
     private val nullableNothing = components.session.builtinTypes.nullableNothingType.coneType
@@ -295,13 +302,13 @@ abstract class FirDataFlowAnalyzer(
         val typeStatement = augmentTypeStatement(variable, extractTypeStatementFrom(flow, variable))?.takeIf { it.isNotEmpty }
             ?: run {
                 // Can have an unstable alias to a stable variable, so don't resolve aliases here.
-                variable = flow.getKnownVariableWithoutUnwrappingAlias(expression) ?: return null
+                variable = flow.getVariableWithoutUnwrappingAlias(expression, createReal = false) ?: return null
                 augmentTypeStatement(variable, extractTypeStatementFrom(flow, variable))?.takeIf { it.isNotEmpty }
             }
         return buildSmartCastStatement(flow, variable, typeStatement)
     }
 
-    open fun extractTypeStatementFrom(flow: Flow, variable: DataFlowVariable): TypeStatement? = flow.getTypeStatementWithOneWayData(variable)
+    open fun extractTypeStatementFrom(flow: Flow, variable: DataFlowVariable): TypeStatement? = flow.getTypeStatement(variable)
 
     fun buildSmartCastStatement(
         flow: Flow,
@@ -341,7 +348,7 @@ abstract class FirDataFlowAnalyzer(
     }
 
     private fun inferLowerTypesFromSymbol(symbol: FirEnumEntrySymbol): Set<DfaType>? =
-        with(components) { symbol.getEnumSiblings() }
+        with(components) { symbol.getComplementarySymbols() }
             ?.takeIf { it.isNotEmpty() }
             ?.mapTo(mutableSetOf(), DfaType::Symbol)
 
@@ -429,30 +436,14 @@ abstract class FirDataFlowAnalyzer(
         context.variableAssignmentAnalyzer.enterClass(klass)
     }
 
-    fun exitClass(): CfgExitClassResult? {
+    fun exitClass(): ControlFlowGraph? {
         context.variableAssignmentAnalyzer.exitClass()
-        val result = graphBuilder.exitClass()
-        val staticGraph = result?.staticGraph
-        val memberGraph = result?.memberGraph
-
-        staticGraph?.enterNode?.mergeIncomingFlow()
-        staticGraph?.exitNode?.mergeIncomingFlow()
-        memberGraph?.exitNode?.mergeIncomingFlow()
-
-        if (memberGraph == null || !memberGraph.exitNode.isUnion) {
+        val [node, graph] = graphBuilder.exitClass()
+        if (node != null) {
+            node.mergeIncomingFlow()
+        } else {
             resetSmartCastPosition() // to state before class initialization
         }
-        return result
-    }
-
-    fun enterEnumEntry(klass: FirEnumEntry) {
-        val node = graphBuilder.enterEnumEntry(klass)
-        node.mergeIncomingFlow()
-    }
-
-    fun exitEnumEntry(): ControlFlowGraph {
-        val [node, graph] = graphBuilder.exitEnumEntry()
-        node.mergeIncomingFlow()
         return graph
     }
 
@@ -481,7 +472,7 @@ abstract class FirDataFlowAnalyzer(
             for ([realVariable, exactTypes] in smartCasts) {
                 flow.addTypeStatement(
                     PersistentTypeStatement(
-                        flow.remember(realVariable),
+                        variableStorage.remember(realVariable),
                         upperTypes = exactTypes.toPersistentSet(),
                         lowerTypes = persistentSetOf(),
                     )
@@ -569,9 +560,9 @@ abstract class FirDataFlowAnalyzer(
 
     private fun addTypeOperatorStatements(flow: MutableFlow, typeOperatorCall: FirTypeOperatorCall) {
         val type = typeOperatorCall.conversionTypeRef.coneType
-        val operandVariable = flow.rememberVariableIfUsedOrReal(typeOperatorCall.argument) ?: return
-        val siblings = typeOperatorCall.conversionTypeRef.coneType
-            .toRegularClassSymbol()?.getSealedSiblings()?.takeIf { it.isNotEmpty() }
+        val operandVariable = flow.getVariableIfUsedOrReal(typeOperatorCall.argument) ?: return
+        val complementarySymbols = typeOperatorCall.conversionTypeRef.coneType
+                .toRegularClassSymbol()?.getComplementarySymbols()?.takeIf { it.isNotEmpty() }
         when (val operation = typeOperatorCall.operation) {
             FirOperation.IS, FirOperation.NOT_IS -> {
                 val isType = operation == FirOperation.IS
@@ -586,11 +577,11 @@ abstract class FirDataFlowAnalyzer(
                             flow.addImplication((expressionVariable eq isType) implies (operandVariable typeEq type))
                             flow.addImplication((expressionVariable eq !isType) implies (operandVariable typeNotEq type))
 
-                            if (siblings != null) {
-                                flow.addImplication((expressionVariable eq isType) implies (operandVariable valueNotEq siblings))
+                            if (complementarySymbols != null) {
+                                flow.addImplication((expressionVariable eq isType) implies (operandVariable valueNotEq complementarySymbols))
                             }
                         }
-                        if (!type.canBeNull()) {
+                        if (!type.canBeNull(components.session)) {
                             // x is (T & Any) => x != null
                             flow.addImplication((expressionVariable eq isType) implies (operandVariable notEq null))
                         } else if (type.isMarkedNullable) {
@@ -605,11 +596,11 @@ abstract class FirDataFlowAnalyzer(
                 if (operandVariable.isReal()) {
                     flow.addTypeStatement(operandVariable typeEq type)
 
-                    if (siblings != null) {
-                        flow.addTypeStatement(operandVariable valueNotEq siblings)
+                    if (complementarySymbols != null) {
+                        flow.addTypeStatement(operandVariable valueNotEq complementarySymbols)
                     }
                 }
-                if (!type.canBeNull()) {
+                if (!type.canBeNull(components.session)) {
                     flow.commitOperationStatement(operandVariable notEq null)
                 } else {
                     val expressionVariable = SyntheticVariable(typeOperatorCall)
@@ -624,8 +615,8 @@ abstract class FirDataFlowAnalyzer(
                 if (operandVariable.isReal()) {
                     flow.addImplication((expressionVariable notEq null) implies (operandVariable typeEq type))
 
-                    if (siblings != null) {
-                        flow.addImplication((expressionVariable notEq null) implies (operandVariable valueNotEq siblings))
+                    if (complementarySymbols != null) {
+                        flow.addImplication((expressionVariable notEq null) implies (operandVariable valueNotEq complementarySymbols))
                     }
                 }
             }
@@ -702,7 +693,7 @@ abstract class FirDataFlowAnalyzer(
             return processEqNull(flow, expression, operand, isEq)
         }
 
-        val operandVariable = flow.rememberVariableIfUsedOrReal(operand) ?: return
+        val operandVariable = flow.getVariableIfUsedOrReal(operand) ?: return
         val expressionVariable = SyntheticVariable(expression)
 
         if (const.kind == ConstantValueKind.Boolean && operand.resolvedType.isBooleanOrNullableBoolean) {
@@ -733,7 +724,7 @@ abstract class FirDataFlowAnalyzer(
         isEq: Boolean,
         lhsExitFlow: PersistentFlow? = null,
     ) {
-        val operandVariable = flow.rememberVariableIfUsedOrReal(operand) ?: return
+        val operandVariable = flow.getVariableIfUsedOrReal(operand) ?: return
         if (operandVariable is RealVariable && lhsExitFlow != null &&
             !logicSystem.isSameValueIn(lhsExitFlow, flow, operandVariable)
         ) return
@@ -751,93 +742,41 @@ abstract class FirDataFlowAnalyzer(
         rightOperand: FirExpression,
         operation: FirOperation,
     ) {
+        val isEq = operation.isEq()
+        val leftOperandType = leftOperand.resolvedType
+        val rightOperandType = rightOperand.resolvedType
+        val leftIsNullable = leftOperandType.isMarkedNullable
+        val rightIsNullable = rightOperandType.isMarkedNullable
+
+        if (leftIsNullable && rightIsNullable) {
+            // The logic system is not complex enough to express a second level of implications this creates:
+            // if either `== null` then this creates the same implications as a constant null comparison,
+            // otherwise the same as if the corresponding `...IsNullable` is false.
+            return
+        }
+
         // Only consider the LHS variable if it has not been reassigned in the RHS.
-        val leftOperandVariable = flow.rememberVariableIfUsedOrReal(leftOperand)
+        val leftOperandVariable = flow.getVariableIfUsedOrReal(leftOperand)
             .takeIf { isSameValueIn(lhsExitFlow, leftOperand, flow) }
-        val rightOperandVariable = flow.rememberVariableIfUsedOrReal(rightOperand)
+        val rightOperandVariable = flow.getVariableIfUsedOrReal(rightOperand)
         if (leftOperandVariable == null && rightOperandVariable == null) return
         val expressionVariable = SyntheticVariable(expression)
 
-        val context = ProcessEqContext(
-            flow, leftOperand, rightOperand, leftOperandVariable, rightOperandVariable, expressionVariable, operation,
-        )
-
-        context.processEqNotNullContracts()
-        context.processEqContractsBasedOnPrimitiveEquals()
-        context.processEqContractBasedOnEqualityBound()
-        context.processEqContractsForExhaustiveness()
-    }
-
-    /**
-     * - LHS can't be null => RHS != null
-     * - RHS can't be null => LHS != null
-     *
-     * Applies for both `===` and `==`.
-     */
-    private fun ProcessEqContext.processEqNotNullContracts() {
-        fun ConeKotlinType.canBeNullConsideringLegacy(): Boolean {
-            return when {
-                isMarkedNullable -> true
-                !canBeNull() -> false
-                this is ConeFlexibleType && !lowerBound.canBeNull() ->
-                    LanguageFeature.ProhibitNotNullSmartCastsBasedOnFlexibleComponentsInEqualities.isEnabled()
-                else -> LanguageFeature.ProhibitIllegalNotNullSmartCastsInEqualities.isEnabled()
-            }
-        }
-
-        val leftIsNullable = leftOperand.resolvedType.canBeNullConsideringLegacy()
-        val rightIsNullable = rightOperand.resolvedType.canBeNullConsideringLegacy()
-
-        // The logic system is not complex enough for second level implications when both are nullable:
-        // if either `== null` then this creates the same implications as a constant null comparison,
-        // otherwise the same as if the corresponding `...IsNullable` is false.
-        if (leftIsNullable xor rightIsNullable) {
+        if (leftIsNullable || rightIsNullable) {
+            // `a == b:Any` => `a != null`; the inverse is not true - we don't know when `a` *is* `null`
             val nullableOperand = if (leftIsNullable) leftOperandVariable else rightOperandVariable
             if (nullableOperand != null) {
                 flow.addImplication((expressionVariable eq isEq) implies (nullableOperand notEq null))
             }
         }
-    }
 
-    /**
-     * When equality is known to be primitive (identity-like):
-     *  - RHS is typeOf(LHS)
-     *  - LHS it typeOf(RHS)
-     *
-     * Equality is primitive if it is identity (`===`) or `equals` implementation is known to come from:
-     *  - `Any` (final classes that don't override `equals`)
-     *  - `String`
-     *  - `Enum` (enum classes)
-     */
-    private fun ProcessEqContext.processEqContractsBasedOnPrimitiveEquals() {
-        // TODO: this check should not be here (KT-87406)
-        if (leftOperand.resolvedType.isMarkedNullable && rightOperand.resolvedType.isMarkedNullable) return
+        if (leftOperandVariable !is RealVariable && rightOperandVariable !is RealVariable) return
 
-        fun check(aOperand: FirExpression, aOperandVariable: DataFlowVariable?, bOperandType: ConeKotlinType) {
-            if (aOperandVariable !is RealVariable || equalsContract != EqualsOverrideContract.SAFE_FOR_SMART_CAST) return
-
-            if (!bOperandType.contains { it is ConeTypeVariableType }) {
-                flow.addImplication((expressionVariable eq isEq) implies (aOperandVariable typeEq bOperandType))
-                return
-            }
-
-            when (val correspondingQualifiedAccess = aOperand.unwrapSmartcastExpression()) {
-                is FirQualifiedAccessExpression -> correspondingQualifiedAccess.appendNonFatalDiagnostics(ConeSmartcastToTypeVariable)
-                is FirResolvedQualifier -> correspondingQualifiedAccess.appendNonFatalDiagnostics(ConeSmartcastToTypeVariable)
-                else -> error("Unexpected smartcast expression: ${correspondingQualifiedAccess::class.simpleName}")
-            }
+        val equalsContract = when {
+            operation != FirOperation.EQ && operation != FirOperation.NOT_EQ -> EqualsOverrideContract.SAFE_FOR_SMART_CAST
+            else -> computeEqualsOverrideContract(leftOperandType, components.session, components.scopeSession, trustExpectClasses = false)
         }
 
-        check(leftOperand, leftOperandVariable, rightOperand.resolvedType)
-        check(rightOperand, rightOperandVariable, leftOperand.resolvedType)
-    }
-
-    /**
-     * Suppose one of the operands is enum entry / object access. Then
-     *  - if `==` / `===`, the other operand is not any of the "complementary" entries / classes
-     *  - if `!=` / `!==`, the other operand is not this enum entry / object
-     */
-    private fun ProcessEqContext.processEqContractsForExhaustiveness() {
         fun FirBasedSymbol<*>.isSingleton(): Boolean = this is FirEnumEntrySymbol
                 // If the object has a problematic `equals()`, it will be reported during `when` exhaustiveness analysis.
                 || this is FirRegularClassSymbol && classKind.isObject
@@ -845,65 +784,31 @@ abstract class FirDataFlowAnalyzer(
         fun addEqualityImplications(variable: DataFlowVariable?, otherOperand: FirExpression) {
             if (variable !is RealVariable) return
 
+            if (equalsContract == EqualsOverrideContract.SAFE_FOR_SMART_CAST) {
+                flow.addImplication((expressionVariable eq isEq) implies (variable typeEq otherOperand.resolvedType))
+            }
+
             val symbol = when (val other = otherOperand.unwrapSmartcastExpression()) {
                 is FirPropertyAccessExpression -> other.calleeReference.toResolvedBaseSymbol()?.takeIf { it.isSingleton() }
-                is FirResolvedQualifier -> other.accessedObjectSymbol?.takeIf { it.isSingleton() }
+                is FirResolvedQualifier -> other.qualifierSymbol?.takeIf { it.isSingleton() }
                 else -> null
             }
-            if (symbol == null) return
-            flow.addImplication((expressionVariable eq !isEq) implies (variable valueNotEq symbol))
-            val siblings = when (symbol) {
-                is FirEnumEntrySymbol -> context(components) { symbol.getEnumSiblings() }
-                is FirRegularClassSymbol if symbol.classKind.isObject -> context(components) { symbol.getSealedSiblings() }
+            if (symbol != null) {
+                flow.addImplication((expressionVariable eq !isEq) implies (variable valueNotEq symbol))
+            }
+            val complementarySymbols = when (symbol) {
+                is FirEnumEntrySymbol -> with(components) { symbol.getComplementarySymbols() }
+                is FirRegularClassSymbol if symbol.classKind.isObject -> with(components) { symbol.getComplementarySymbols() }
                 else -> null
             }
-            if (!siblings.isNullOrEmpty()) {
-                flow.addImplication((expressionVariable eq isEq) implies (variable valueNotEq siblings))
+            if (complementarySymbols != null && complementarySymbols.isNotEmpty()) {
+                flow.addImplication((expressionVariable eq isEq) implies (variable valueNotEq complementarySymbols))
             }
         }
 
         addEqualityImplications(leftOperandVariable, rightOperand)
         addEqualityImplications(rightOperandVariable, leftOperand)
     }
-
-    private fun ProcessEqContext.processEqContractBasedOnEqualityBound() {
-        if (LanguageFeature.StrictEquals.isDisabled()) return
-        if (rightOperandVariable !is RealVariable) return
-        val boundForRhs = leftOperand.resolvedType.calculateEqualityBoundType(holder = components)
-        if (boundForRhs != null) {
-            flow.addImplication((expressionVariable eq isEq) implies (rightOperandVariable typeEq boundForRhs))
-        }
-    }
-
-    private fun processDirectEqualsCall(flow: MutableFlow, expression: FirFunctionCall, callee: FirNamedFunction) {
-        callee.equalityBoundTypeOfParameter?.let { boundType ->
-            val argument = expression.arguments.singleOrNull() ?: return
-            val argumentVariable = flow.rememberVariableIfUsedOrReal(argument)
-            if (argumentVariable !is RealVariable) return
-            val expressionVariable = SyntheticVariable(expression)
-            flow.addImplication((expressionVariable eq true) implies (argumentVariable typeEq boundType))
-        }
-    }
-
-    private inner class ProcessEqContext(
-        val flow: MutableFlow,
-        val leftOperand: FirExpression,
-        val rightOperand: FirExpression,
-        val leftOperandVariable: DataFlowVariable?,
-        val rightOperandVariable: DataFlowVariable?,
-        val expressionVariable: SyntheticVariable,
-        val operation: FirOperation,
-    ) {
-        val equalsContract by lazy(LazyThreadSafetyMode.NONE) {
-            when {
-                operation != FirOperation.EQ && operation != FirOperation.NOT_EQ -> EqualsOverrideContract.SAFE_FOR_SMART_CAST
-                else -> components.equalsOverrideContractCalculator.computeFor(leftOperand.resolvedType)
-            }
-        }
-    }
-
-    private val ProcessEqContext.isEq: Boolean
-        get() = operation.isEq()
 
     // ----------------------------------- Jump -----------------------------------
 
@@ -927,7 +832,7 @@ abstract class FirDataFlowAnalyzer(
         exitNode.mergeIncomingFlow { _, flow ->
             @OptIn(UnresolvedExpressionTypeAccess::class) // Lambdas can have unresolved type here, similar to KT-61837
             if (checkNotNullCall.argument.coneTypeOrNull is ConeDynamicType) return@mergeIncomingFlow
-            val argumentVariable = flow.rememberVariableIfUsedOrReal(checkNotNullCall.argument) ?: return@mergeIncomingFlow
+            val argumentVariable = flow.getVariableIfUsedOrReal(checkNotNullCall.argument) ?: return@mergeIncomingFlow
             flow.commitOperationStatement(argumentVariable notEq null)
         }
     }
@@ -942,11 +847,11 @@ abstract class FirDataFlowAnalyzer(
         graphBuilder.enterWhenBranchCondition(whenBranch).mergeWhenBranchEntryFlow()
     }
 
-    private fun CFGNode<*>.mergeWhenBranchEntryFlow(): Unit = mergeIncomingFlow { _, flow ->
+    private fun CFGNode<*>.mergeWhenBranchEntryFlow() = mergeIncomingFlow { _, flow ->
         val previousConditionExitNode = previousNodes.singleOrNull() as? WhenBranchConditionExitNode ?: return@mergeIncomingFlow
         val previousCondition = previousConditionExitNode.fir.condition
         if (!previousCondition.resolvedType.isBoolean) return@mergeIncomingFlow
-        val previousConditionVariable = flow.getKnownVariableIfUsed(previousCondition) ?: return@mergeIncomingFlow
+        val previousConditionVariable = flow.getVariableIfUsed(previousCondition) ?: return@mergeIncomingFlow
         flow.commitOperationStatement(previousConditionVariable eq false)
     }
 
@@ -956,7 +861,7 @@ abstract class FirDataFlowAnalyzer(
         resultEnterNode.mergeIncomingFlow { _, flow ->
             // If the condition is invalid, don't generate smart casts to Any or Boolean.
             if (whenBranch.condition.resolvedType.isBoolean) {
-                val conditionVariable = flow.getKnownVariableIfUsed(whenBranch.condition) ?: return@mergeIncomingFlow
+                val conditionVariable = flow.getVariableIfUsed(whenBranch.condition) ?: return@mergeIncomingFlow
                 flow.commitOperationStatement(conditionVariable eq true)
             }
         }
@@ -992,7 +897,7 @@ abstract class FirDataFlowAnalyzer(
         loopConditionExitNode.mergeIncomingFlow()
         loopBlockEnterNode.mergeIncomingFlow { _, flow ->
             if (loop.condition.resolvedType.isBoolean) {
-                val conditionVariable = flow.getKnownVariableIfUsed(loop.condition) ?: return@mergeIncomingFlow
+                val conditionVariable = flow.getVariableIfUsed(loop.condition) ?: return@mergeIncomingFlow
                 flow.commitOperationStatement(conditionVariable eq true)
             }
         }
@@ -1023,7 +928,7 @@ abstract class FirDataFlowAnalyzer(
         val loopEnterAndContinueFlows = conditionEnterNode.previousLiveNodes.map { it.getFlow(path) }
         val conditionExitAndBreakFlows = node.previousLiveNodes.map { it.getFlow(path) }
         reassigned.forEach { symbol ->
-            val variable = flow.getLocal(symbol, create = false) ?: return@forEach
+            val variable = getLocal(symbol, create = false) ?: return@forEach
             // The statement about `variable` in `conditionEnterFlow` should be empty, so to obtain the new statement
             // we can simply add the now-known input to whatever was inferred from nothing so long as the value is the same.
             val toAdd = logicSystem.or(loopEnterAndContinueFlows.map { it.getTypeStatement(variable) ?: return@forEach })
@@ -1043,14 +948,14 @@ abstract class FirDataFlowAnalyzer(
     private fun processLoopExit(flow: MutableFlow, node: LoopExitNode, conditionExitNode: LoopConditionExitNode) {
         if (conditionExitNode.isDead || node.previousNodes.count { !it.isDead } > 1) return
         if (conditionExitNode.fir.resolvedType.isBoolean) {
-            val variable = flow.getKnownVariableIfUsed(conditionExitNode.fir) ?: return
+            val variable = flow.getVariableIfUsed(conditionExitNode.fir) ?: return
             flow.commitOperationStatement(variable eq false)
         }
     }
 
     private fun enterRepeatableStatement(flow: MutableFlow, reassigned: Set<FirPropertySymbol>) {
         for (symbol in reassigned) {
-            val variable = flow.getLocal(symbol, create = false) ?: continue
+            val variable = getLocal(symbol, create = false) ?: continue
             logicSystem.recordNewAssignment(flow, variable, context.newAssignmentIndex())
         }
     }
@@ -1121,7 +1026,6 @@ abstract class FirDataFlowAnalyzer(
         graphBuilder.exitQualifiedAccessExpression(qualifiedAccessExpression).mergeIncomingFlow { _, flow ->
             processConditionalContract(flow, qualifiedAccessExpression, callArgsExit = null)
             processBackingFieldAccess(flow, qualifiedAccessExpression)
-            processEqualsParameterAccess(flow, qualifiedAccessExpression)
         }
     }
 
@@ -1131,7 +1035,7 @@ abstract class FirDataFlowAnalyzer(
 
     fun enterSafeCallAfterNullCheck(safeCall: FirSafeCallExpression) {
         graphBuilder.enterSafeCall(safeCall).mergeIncomingFlow { _, flow ->
-            val receiverVariable = flow.rememberVariableIfUsedOrReal(safeCall.receiver) ?: return@mergeIncomingFlow
+            val receiverVariable = flow.getVariableIfUsedOrReal(safeCall.receiver) ?: return@mergeIncomingFlow
             flow.commitOperationStatement(receiverVariable notEq null)
         }
     }
@@ -1145,12 +1049,12 @@ abstract class FirDataFlowAnalyzer(
             if (node.previousNodes.size < 2) return@mergeIncomingFlow
             // Otherwise if the result is non-null, then `b` executed, which implies `a` is not null
             // and every statement from `b` holds.
-            val expressionVariable = flow.rememberVariable(safeCall) ?: return@mergeIncomingFlow
+            val expressionVariable = flow.getOrCreateVariable(safeCall) ?: return@mergeIncomingFlow
             val previousFlow = node.lastPreviousNode.getFlow(path)
 
             flow.addAllConditionally(expressionVariable notEq null, previousFlow)
 
-            /**
+            /*
              * If we have some implication about rhs of safe call in the previous flow, then we can expand them to the whole
              *   safe call variable
              *
@@ -1171,6 +1075,10 @@ abstract class FirDataFlowAnalyzer(
              * Note that we don't pass implication with 'subj.foo() == Null' in the condition because there are two different ways
              *   why `a?.foo()` may be `null` -- it's either `a` is `null` or `subj.foo()` is `null`, and we can't differentiate between
              *   them
+             *
+             * Also, an implementation note: in the following lines we use `expressionVariable` made on safe call expression when looking
+             *   for implications from previous flow in the subject, because VariableStorage doesn't differ between the whole safe call
+             *   and synthetically generated selector, see [variableStorage.get] implementation
              */
             previousFlow.getImplications(expressionVariable)?.forEach {
                 if (it.condition.operation != Operation.EqNull) {
@@ -1319,14 +1227,6 @@ abstract class FirDataFlowAnalyzer(
             return exitBooleanNot(flow, qualifiedAccess as FirFunctionCall)
         }
 
-        if (qualifiedAccess is FirFunctionCall &&
-            callee is FirNamedFunction &&
-            callee.isEquals(session) &&
-            LanguageFeature.StrictEquals.isEnabled()
-        ) {
-            processDirectEqualsCall(flow, qualifiedAccess, callee)
-        }
-
         val originalFunction = callee.originalIfFakeOverride()
         val contractDescription = (originalFunction?.symbol ?: callee.symbol).resolvedContractDescription ?: return
 
@@ -1365,13 +1265,13 @@ abstract class FirDataFlowAnalyzer(
 
         val argumentVariablesForConditionalEffects = Array(arguments.size) { i ->
             arguments[i]?.let { argument ->
-                flow.rememberVariableIfUsedOrReal(argument)
+                flow.getVariableIfUsedOrReal(argument)
                     // Only apply contract information to argument if it has not been reassigned in a lambda.
                     .takeIf { callArgsExit == null || isSameValueIn(callArgsExit, argument, flow) }
             }
         }
         val allArgumentVariables = Array(arguments.size) { i ->
-            arguments[i]?.let { argument -> flow.rememberVariable(argument) }
+            arguments[i]?.let { argument -> flow.getOrCreateVariable(argument) }
         }
 
         val substitutor = getSubstitutor(callee, qualifiedAccess, originalFunction)
@@ -1384,7 +1284,7 @@ abstract class FirDataFlowAnalyzer(
             if (operation == null) {
                 flow.addAllStatements(statements)
             } else if (qualifiedAccess is FirExpression) {
-                val functionCallVariable = flow.rememberVariable(qualifiedAccess)
+                val functionCallVariable = flow.getOrCreateVariable(qualifiedAccess)
                 if (functionCallVariable != null) {
                     flow.addAllConditionally(OperationStatement(functionCallVariable, operation), statements)
                 }
@@ -1432,20 +1332,11 @@ abstract class FirDataFlowAnalyzer(
 
     private fun processBackingFieldAccess(flow: MutableFlow, qualifiedAccess: FirQualifiedAccessExpression) {
         val callee = qualifiedAccess.calleeReference as? FirPropertyWithExplicitBackingFieldResolvedNamedReference ?: return
-        val fieldSymbol = callee.tryAccessExplicitFieldSymbol(components.context.publicApiInlineFunction?.symbol, session) ?: return
+        val fieldSymbol = callee.tryAccessExplicitFieldSymbol(components.context.publicApiInlineFunction, session) ?: return
         if (isPrivateToThisInvisibleAccess(qualifiedAccess, session, fieldSymbol)) return
-        val variable = flow.rememberVariable(qualifiedAccess) ?: return
+        val variable = flow.getOrCreateVariable(qualifiedAccess) ?: return
         val returnType = components.returnTypeCalculator.tryCalculateReturnType(fieldSymbol).coneType
         flow.addTypeStatement(variable typeEq returnType)
-    }
-
-    private fun processEqualsParameterAccess(flow: MutableFlow, qualifiedAccess: FirQualifiedAccessExpression) {
-        if (LanguageFeature.StrictEquals.isDisabled()) return
-        val callee = qualifiedAccess.calleeReference as? FirResolvedNamedReference ?: return
-        val symbol = callee.resolvedSymbol as? FirValueParameterSymbol ?: return
-        val boundType = symbol.equalityBoundType ?: return
-        val variable = flow.rememberVariable(qualifiedAccess) ?: return
-        flow.addTypeStatement(variable typeEq boundType)
     }
 
     private fun getSubstitutor(
@@ -1483,12 +1374,10 @@ abstract class FirDataFlowAnalyzer(
         graphBuilder.enterVariableDeclaration(variable).mergeIncomingFlow()
     }
 
-    fun exitLocalVariableDeclaration(property: FirProperty, hadExplicitType: Boolean) {
-        graphBuilder.exitVariableDeclaration(property).mergeIncomingFlow { _, flow ->
-            // Create and remember local variable even if it isn't initialized yet.
-            val variable = flow.getLocal(property.symbol, create = true) ?: return@mergeIncomingFlow
-            val initializer = property.initializer ?: return@mergeIncomingFlow
-            exitVariableInitialization(flow, initializer, property, variable, hadExplicitType, isAssignment = false)
+    fun exitLocalVariableDeclaration(variable: FirProperty, hadExplicitType: Boolean) {
+        graphBuilder.exitVariableDeclaration(variable).mergeIncomingFlow { _, flow ->
+            val initializer = variable.initializer ?: return@mergeIncomingFlow
+            exitVariableInitialization(flow, initializer, variable, assignmentLhs = null, hadExplicitType)
         }
     }
 
@@ -1501,14 +1390,10 @@ abstract class FirDataFlowAnalyzer(
         graphBuilder.exitVariableAssignment(assignment).mergeIncomingFlow { _, flow ->
             property ?: return@mergeIncomingFlow
             if (property.isEffectivelyLocal || property.isVal) {
-                val variable = flow.rememberVariableWithoutUnwrappingAlias(assignment.lValue)
-                if (variable is RealVariable) {
-                    logicSystem.recordNewAssignment(flow, variable, context.newAssignmentIndex())
-                    exitVariableInitialization(flow, assignment.rValue, property, variable, hasExplicitType = false, isAssignment = true)
-                }
+                exitVariableInitialization(flow, assignment.rValue, property, assignment.lValue, hasExplicitType = false)
             } else {
-                val variable = flow.getKnownVariableWithoutUnwrappingAlias(assignment.lValue)
-                if (variable is RealVariable) {
+                val variable = flow.getRealVariableWithoutUnwrappingAlias(assignment.lValue)
+                if (variable != null) {
                     logicSystem.recordNewAssignment(flow, variable, context.newAssignmentIndex())
                 }
             }
@@ -1520,28 +1405,35 @@ abstract class FirDataFlowAnalyzer(
         flow: MutableFlow,
         initializer: FirExpression,
         property: FirProperty,
-        propertyVariable: RealVariable,
+        assignmentLhs: FirExpression?,
         hasExplicitType: Boolean,
-        isAssignment: Boolean,
     ) {
+        val propertyVariable = if (assignmentLhs != null) {
+            flow.getVariableWithoutUnwrappingAlias(assignmentLhs, createReal = true) as? RealVariable ?: return
+        } else {
+            getLocal(property.symbol, create = true) ?: return
+        }
+        val isAssignment = assignmentLhs != null
+        if (isAssignment) {
+            logicSystem.recordNewAssignment(flow, propertyVariable, context.newAssignmentIndex())
+        }
         var needToAddInitializerStatement = isAssignment
 
         val stability = propertyVariable.getStability(flow, components.session)
         if (stability == SmartcastStability.STABLE_VALUE || stability == SmartcastStability.CAPTURED_VARIABLE) {
-            val initializerVariable = flow.rememberVariableIfUsedOrReal(initializer)
+            val initializerVariable = flow.getVariableIfUsedOrReal(initializer)
             if (!hasExplicitType && initializerVariable is RealVariable &&
-                initializerVariable.getStability(flow, targetTypes = null) == SmartcastStability.STABLE_VALUE
+                // It's impossible to reference implicit when subjects.
+                // With explicit local variables, we want to give the user an option to
+                // choose whether they want to access the variable with smartcasts
+                // or the original expression without them.
+                (property.isImplicitWhenSubjectVariable ||
+                        initializerVariable.getStability(flow, targetTypes = null) == SmartcastStability.STABLE_VALUE)
             ) {
                 // val a = ...
                 // val b = a
                 // if (b != null) { /* a != null */ }
                 logicSystem.addLocalVariableAlias(flow, propertyVariable, initializerVariable)
-            } else if (property.isImplicitWhenSubjectVariable && initializerVariable is RealVariable) {
-                // `when (unstableProperty) { is A -> { /* unstableProperty is A */ } }`
-                // When that happens, we want to report `unstableProperty.functionOnA()` as
-                // `SMARTCAST_IMPOSSIBLE`, rather than `UNRESOLVED_REFERENCE`.
-                logicSystem.addOneWayAlias(flow, propertyVariable, initializerVariable)
-                logicSystem.copyImplicationsForOneWayAlias(flow, propertyVariable, initializerVariable)
             } else if (initializerVariable != null && (!property.isEffectivelyLocal || !property.isVar)) {
                 // Case 1:
                 //   val b = x is String // initializer is synthetic, condition is boolean
@@ -1587,7 +1479,7 @@ abstract class FirDataFlowAnalyzer(
         val [leftExitNode, rightEnterNode] = graphBuilder.exitLeftBooleanOperatorExpressionArgument(booleanOperatorExpression)
         leftExitNode.mergeIncomingFlow()
         rightEnterNode.mergeIncomingFlow { _, flow ->
-            val leftOperandVariable = flow.getKnownVariableIfUsed(booleanOperatorExpression.leftOperand) ?: return@mergeIncomingFlow
+            val leftOperandVariable = flow.getVariableIfUsed(booleanOperatorExpression.leftOperand) ?: return@mergeIncomingFlow
             val saturatingValue = booleanOperatorExpression.kind != LogicOperationKind.AND
             flow.commitOperationStatement(leftOperandVariable eq !saturatingValue)
         }
@@ -1597,7 +1489,7 @@ abstract class FirDataFlowAnalyzer(
         graphBuilder.exitBooleanOperatorExpression(booleanOperatorExpression).mergeBooleanLogicOperatorFlow()
     }
 
-    private fun BooleanOperatorExitNode.mergeBooleanLogicOperatorFlow(): Unit = mergeIncomingFlow { path, flow ->
+    private fun BooleanOperatorExitNode.mergeBooleanLogicOperatorFlow() = mergeIncomingFlow { path, flow ->
         val inferMoreImplications =
             LanguageFeature.InferMoreImplicationsFromBooleanExpressions.isEnabled()
 
@@ -1609,8 +1501,8 @@ abstract class FirDataFlowAnalyzer(
         // Not checking this variable for reassignments is safe because the only statement we will approve on it is
         // `leftVariable eq saturatingValue`, which implies that the right side, along with any assignments in it,
         // did not execute at all due to short-circuiting.
-        val leftVariable = flowFromLeft.takeIf { fir.leftOperand.resolvedType.isBoolean }?.getKnownVariableIfUsed(fir.leftOperand)
-        val rightVariable = flowFromRight.takeIf { fir.rightOperand.resolvedType.isBoolean }?.getKnownVariableIfUsed(fir.rightOperand)
+        val leftVariable = flowFromLeft.takeIf { fir.leftOperand.resolvedType.isBoolean }?.getVariableIfUsed(fir.leftOperand)
+        val rightVariable = flowFromRight.takeIf { fir.rightOperand.resolvedType.isBoolean }?.getVariableIfUsed(fir.rightOperand)
 
         when {
             // If RHS cannot terminate, then LHS *has* to be saturating, otherwise the entire expression won't terminate.
@@ -1673,7 +1565,7 @@ abstract class FirDataFlowAnalyzer(
     private fun exitBooleanNot(flow: MutableFlow, expression: FirFunctionCall) {
         // Processing case with a candidate might be necessary for PCLA, because even top-level calls might be not fully completed
         val argument = expression.candidate()?.dispatchReceiverExpression() ?: expression.dispatchReceiver!!
-        val argumentVariable = flow.getKnownVariableIfUsed(argument) ?: return
+        val argumentVariable = flow.getVariableIfUsed(argument) ?: return
         val expressionVariable = SyntheticVariable(expression)
         // Alternatively: (expression == true => argument == false) && (expression == false => argument == true)
         // Which implementation is faster and/or consumes less memory is an open question.
@@ -1689,19 +1581,20 @@ abstract class FirDataFlowAnalyzer(
 
     // ----------------------------------- Annotations -----------------------------------
 
-    @ArrayLiteralResolution
+    // `enterAnnotationCall` / `exitAnnotationCall` should be used only in combination with
+    // `enterCallArguments` / `exitCallArguments`. Otherwise, use `enterAnnotation` / `exitAnnotation`.
+
     fun enterAnnotation() {
         graphBuilder.enterFakeExpression().mergeIncomingFlow()
     }
 
-    @ArrayLiteralResolution
     fun exitAnnotation() {
         graphBuilder.exitFakeExpression()
         resetSmartCastPosition() // rollback to position before annotation
     }
 
     fun enterAnnotationCall() {
-        graphBuilder.enterFakeExpression().mergeIncomingFlow()
+        enterAnnotation()
     }
 
     // See also `exitFunctionCall`
@@ -1714,8 +1607,7 @@ abstract class FirDataFlowAnalyzer(
         lambdaExitNodes.forEach { it.mergeIncomingFlow() }
         node.mergeIncomingFlow()
 
-        graphBuilder.exitFakeExpression()
-        resetSmartCastPosition() // rollback to position before annotation
+        exitAnnotation()
     }
 
     // ----------------------------------- Init block -----------------------------------
@@ -1752,11 +1644,11 @@ abstract class FirDataFlowAnalyzer(
         val [lhsExitNode, lhsIsNotNullNode, rhsEnterNode] = graphBuilder.exitElvisLhs(elvisExpression)
         lhsExitNode.mergeIncomingFlow()
         lhsIsNotNullNode.mergeIncomingFlow { _, flow ->
-            val lhs = flow.rememberVariableIfUsedOrReal(elvisExpression.lhs) ?: return@mergeIncomingFlow
+            val lhs = flow.getVariableIfUsedOrReal(elvisExpression.lhs) ?: return@mergeIncomingFlow
             flow.commitOperationStatement(lhs notEq null)
         }
         rhsEnterNode.mergeIncomingFlow { _, flow ->
-            val lhs = flow.rememberVariableIfUsedOrReal(elvisExpression.lhs) ?: return@mergeIncomingFlow
+            val lhs = flow.getVariableIfUsedOrReal(elvisExpression.lhs) ?: return@mergeIncomingFlow
             flow.commitOperationStatement(lhs eq null)
         }
     }
@@ -1774,7 +1666,7 @@ abstract class FirDataFlowAnalyzer(
             // If (x ?: null) != null then x != null
             @OptIn(UnresolvedExpressionTypeAccess::class) // Lambdas can have unresolved type here, see KT-61837
             if (elvisExpression.rhs.coneTypeOrNull?.isNullableNothing == true) {
-                val lhsVariable = flow.rememberVariableIfUsedOrReal(elvisExpression.lhs)
+                val lhsVariable = flow.getVariableIfUsedOrReal(elvisExpression.lhs)
                 if (lhsVariable != null) {
                     flow.addImplication((elvisVariable notEq null) implies (lhsVariable notEq null))
                 }
@@ -1783,7 +1675,7 @@ abstract class FirDataFlowAnalyzer(
             // If (null ?: x) != null then x != null
             @OptIn(UnresolvedExpressionTypeAccess::class) // Lambdas can have unresolved type here, see KT-61837
             if (elvisExpression.lhs.coneTypeOrNull?.isNullableNothing == true) {
-                val rhsVariable = flow.rememberVariableIfUsedOrReal(elvisExpression.rhs)
+                val rhsVariable = flow.getVariableIfUsedOrReal(elvisExpression.rhs)
                 if (rhsVariable != null) {
                     flow.addImplication((elvisVariable notEq null) implies (rhsVariable notEq null))
                 }
@@ -1975,8 +1867,8 @@ abstract class FirDataFlowAnalyzer(
     }
 
     private fun isSameValueIn(other: PersistentFlow, fir: FirExpression, original: MutableFlow): Boolean {
-        val variable = other.getKnownVariableWithoutUnwrappingAlias(fir)
-        return variable !is RealVariable || logicSystem.isSameValueIn(other, original, variable)
+        val variable = other.getRealVariableWithoutUnwrappingAlias(fir)
+        return variable == null || logicSystem.isSameValueIn(other, original, variable)
     }
 
     private fun MutableFlow.addImplication(statement: Implication) {
@@ -2018,39 +1910,36 @@ abstract class FirDataFlowAnalyzer(
         addAllStatements(logicSystem.approveOperationStatement(this, statement, removeApprovedOrImpossible = true))
     }
 
-    fun Flow.getKnownVariableWithoutUnwrappingAlias(fir: FirExpression): DataFlowVariable? {
-        return getVariableIfKnown(fir, unwrapAliasInReceivers = { unwrapVariableIfStable(it) })
-    }
+    private fun Flow.getVariable(fir: FirExpression, createReal: Boolean): DataFlowVariable? =
+        variableStorage.get(fir, createReal, unwrapAlias = { unwrapVariableIfStable(it) })
 
-    private fun MutableFlow.rememberVariableWithoutUnwrappingAlias(fir: FirExpression): DataFlowVariable? {
-        return remember(fir, unwrapAliasInReceivers = { unwrapVariableIfStable(it) })
-    }
+    fun Flow.getVariableWithoutUnwrappingAlias(fir: FirExpression, createReal: Boolean): DataFlowVariable? =
+        variableStorage.get(fir, createReal, unwrapAlias = { it }, unwrapAliasInReceivers = { unwrapVariableIfStable(it) })
 
     // Use this when making non-type statements, such as `variable eq true`.
     // Returns null if the statement would be useless (the variable has not been used in any implications).
-    private fun Flow.getKnownVariableIfUsed(fir: FirExpression): DataFlowVariable? {
-        return getVariableIfKnown(fir, unwrapAlias = { unwrapVariableIfStable(it) })
-            ?.takeIf { !getImplications(it).isNullOrEmpty() }
-    }
+    private fun Flow.getVariableIfUsed(fir: FirExpression): DataFlowVariable? =
+        getVariable(fir, createReal = false)?.takeIf { !getImplications(it).isNullOrEmpty() }
 
     // Use this when making type statements, such as `variable typeEq ...` or `variable notEq null`.
     // Returns null if the statement would be useless (the variable is synthetic and has not been used in any implications).
-    private fun MutableFlow.rememberVariableIfUsedOrReal(fir: FirExpression): DataFlowVariable? {
-        return rememberVariable(fir)
-            ?.takeIf { it.isReal() || !getImplications(it).isNullOrEmpty() }
-    }
+    private fun Flow.getVariableIfUsedOrReal(fir: FirExpression): DataFlowVariable? =
+        getVariable(fir, createReal = true)?.takeIf { it.isReal() || !getImplications(it).isNullOrEmpty() }
 
     // Use this for variables on the left side of an implication if `fir` could be a variable access. Most statements
     // that create implications are not variable accesses, in which case `SyntheticVariable` can be created directly.
     // Returns null only if the variable is an unstable alias, and so cannot be used at all.
-    private fun MutableFlow.rememberVariable(fir: FirExpression): DataFlowVariable? {
-        return remember(fir, unwrapAlias = { unwrapVariableIfStable(it) })
-    }
+    private fun Flow.getOrCreateVariable(fir: FirExpression): DataFlowVariable? =
+        getVariable(fir, createReal = true)
 
     fun getOrCreateVariable(fir: FirExpression): DataFlowVariable? {
-        val flow = currentSmartCastPosition
-        return flow?.getVariable(fir, unwrapAlias = { flow.unwrapVariableIfStable(it) })
+        return currentSmartCastPosition?.getOrCreateVariable(fir)
     }
+
+    // Use this for calling `getTypeStatement` or accessing reassignment information.
+    // Returns null if it's already known that no statements about the variable were made ever.
+    private fun Flow.getRealVariableWithoutUnwrappingAlias(fir: FirExpression): RealVariable? =
+        getVariableWithoutUnwrappingAlias(fir, createReal = false) as? RealVariable
 
     private fun Flow.unwrapVariableIfStable(variable: RealVariable): RealVariable? {
         val unwrappedVariable = unwrapVariable(variable)
@@ -2064,13 +1953,18 @@ abstract class FirDataFlowAnalyzer(
         return unwrappedVariable
     }
 
-    private fun MutableFlow.getLocal(symbol: FirPropertySymbol, create: Boolean): RealVariable? {
+    private fun getLocal(symbol: FirPropertySymbol, create: Boolean): RealVariable? {
         // In the REPL, "local" variables are actually REPL-snippet class-level properties.
         // These properties will have a dispatcher receiver, so they need to be created with a dispatch variable.
         val dispatchReceiver = symbol.dispatchReceiverType?.let { type ->
-            RealVariable.implicit(type.toSymbol() ?: return null, type)
-            val prototype = RealVariable.implicit(type.toSymbol() ?: return null, type)
-            val actual = if (create) prototype else getVariableIfKnown(prototype)
+            val prototype = RealVariable(
+                symbol = type.toSymbol() ?: return null,
+                isImplicit = true,
+                dispatchReceiver = null,
+                extensionReceiver = null,
+                originalType = type,
+            )
+            val actual = if (create) prototype else variableStorage.getKnown(prototype)
             actual ?: return null
         }
 
@@ -2081,6 +1975,6 @@ abstract class FirDataFlowAnalyzer(
             extensionReceiver = null,
             originalType = components.returnTypeCalculator.tryCalculateReturnType(symbol).coneType
         )
-        return if (create) remember(prototype) else getVariableIfKnown(prototype)
+        return if (create) variableStorage.remember(prototype) else variableStorage.getKnown(prototype)
     }
 }

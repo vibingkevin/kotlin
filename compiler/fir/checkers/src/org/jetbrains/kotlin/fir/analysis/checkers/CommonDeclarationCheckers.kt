@@ -20,7 +20,7 @@ object CommonDeclarationCheckers : DeclarationCheckers() {
     override val basicDeclarationCheckers: Set<FirBasicDeclarationChecker> = setOf(
         FirModifierChecker,
         FirConflictsDeclarationChecker.Regular,
-        FirConflictsDeclarationChecker.ForExpect,
+        FirConflictsDeclarationChecker.ForExpectClass,
         FirTypeConstraintsChecker,
         FirReservedUnderscoreDeclarationChecker,
         FirExposedVisibilityDeclarationChecker,
@@ -32,6 +32,7 @@ object CommonDeclarationCheckers : DeclarationCheckers() {
         FirExplicitApiDeclarationChecker,
         FirAnnotationChecker,
         FirPublishedApiChecker,
+        FirContextReceiversDeprecatedDeclarationChecker,
         FirOptInMarkedDeclarationChecker,
         FirExpectConsistencyChecker,
         FirOptionalExpectationDeclarationChecker,
@@ -114,8 +115,6 @@ object CommonDeclarationCheckers : DeclarationCheckers() {
         FirNotImplementedOverrideChecker,
         FirNotImplementedOverrideSimpleEnumEntryChecker.Regular,
         FirNotImplementedOverrideSimpleEnumEntryChecker.ForExpectClass,
-        FirEqualityBoundOverrideChecker.Regular,
-        FirEqualityBoundOverrideChecker.ForExpect,
         FirThrowableSubclassChecker,
         FirOpenMemberChecker,
         FirClassVarianceChecker,
@@ -226,7 +225,7 @@ object CommonDeclarationCheckers : DeclarationCheckers() {
         FirValueParameterDefaultValueTypeMismatchChecker,
         FirMissingDependencyClassForParameterChecker,
         FirDestructuringParameterChecker,
-        FirExplicitEqualityBoundAnnotationChecker,
+        FirEqualityBoundAnnotationApplicabilityChecker,
     )
 
     override val enumEntryCheckers: Set<FirEnumEntryChecker> = setOf(

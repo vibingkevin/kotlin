@@ -5,9 +5,14 @@
 
 package org.jetbrains.kotlin.sir.providers.impl
 
+import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.KaNonPublicApi
 import org.jetbrains.kotlin.analysis.api.KaSession
-import org.jetbrains.kotlin.analysis.api.symbols.*
+import org.jetbrains.kotlin.analysis.api.components.containingModule
+import org.jetbrains.kotlin.analysis.api.symbols.KaClassKind
+import org.jetbrains.kotlin.analysis.api.symbols.KaClassLikeSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaClassSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaTypeAliasSymbol
 import org.jetbrains.kotlin.analysis.api.types.*
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.StandardClassIds
@@ -74,8 +79,8 @@ public class SirTypeProviderImpl(
             when (kaType) {
                 is KaUsualClassType -> {
                     when {
-                        kaType.classId == KaStandardTypeClassIds.NOTHING -> SirNominalType(SirSwiftModule.never)
-                        kaType.classId == KaStandardTypeClassIds.ANY -> ctx.anyRepresentativeType()
+                        kaType.isNothingType -> SirNominalType(SirSwiftModule.never)
+                        kaType.isAnyType -> ctx.anyRepresentativeType()
 
                         else -> {
                             if (sirSession.isClassIdSupported(kaType.classId)) {
@@ -90,9 +95,7 @@ public class SirTypeProviderImpl(
                                 if (elementArg is KaTypeArgumentWithVariance) {
                                     val elementType = elementArg.type
                                     val translatedElement = when {
-                                        elementType.classId == KaStandardTypeClassIds.UNIT ->
-                                            ctx.anyRepresentativeType().optionalIfNeeded(elementType)
-
+                                        elementType.isUnitType -> ctx.anyRepresentativeType().optionalIfNeeded(elementType)
                                         else -> elementType.translateType(ctx)
                                     }
                                     if (translatedElement !is SirErrorType && translatedElement !is SirUnsupportedType) {
@@ -128,9 +131,10 @@ public class SirTypeProviderImpl(
                         ?: SirUnsupportedType
                 }
                 is KaFunctionType -> {
+                    @OptIn(KaExperimentalApi::class)
                     SirFunctionalType(
-                        contextTypes = kaType.contextParameterTypes.map {
-                            it.translateType(ctx.copy(currentPosition = ctx.currentPosition.flip())).withEscapingIfNeeded()
+                        contextTypes = kaType.contextReceivers.map {
+                            it.type.translateType(ctx.copy(currentPosition = ctx.currentPosition.flip())).withEscapingIfNeeded()
                         },
                         parameterTypes = listOfNotNull(
                             kaType.receiverType?.translateType(ctx.copy(currentPosition = ctx.currentPosition.flip()))
@@ -240,9 +244,6 @@ public class SirTypeProviderImpl(
             }
             is SirTupleType -> {
                 types.forEach { [_, type] -> type.handleImports(processTypeImports) }
-            }
-            is SirType.Metatype -> {
-                type.handleImports(processTypeImports)
             }
             is SirErrorType -> {}
             SirUnsupportedType -> {}

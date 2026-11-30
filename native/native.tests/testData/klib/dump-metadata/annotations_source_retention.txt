@@ -1,5 +1,5 @@
 library {
-  // module name: <main>
+  // module name: <annotations_source_retention.kt>
 
   library fragment {
     // package name: test

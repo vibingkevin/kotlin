@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: BACKEND
-// LANGUAGE: +CompanionBlocks +CompanionExtensions +MultiPlatformProjects
+// LANGUAGE: +CompanionBlocksAndExtensions +MultiPlatformProjects
 // MODULE: m1-common
 // FILE: common.kt
 class Foo

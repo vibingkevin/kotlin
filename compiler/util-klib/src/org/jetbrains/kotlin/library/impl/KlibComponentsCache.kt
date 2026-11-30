@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.library.KlibLayoutReaderFactory
 internal class KlibComponentsCache(private val layoutReaderFactory: KlibLayoutReaderFactory) {
     private val cache = mutableMapOf<KlibComponent.Kind<*, *>, Any>()
 
+    @Synchronized
     fun <KC : KlibComponent, KCL : KlibComponentLayout> getComponent(kind: KlibComponent.Kind<KC, KCL>): KC? {
         val component = cache.getOrPut(kind) {
             val layoutReader = layoutReaderFactory.createLayoutReader(kind::createLayout)

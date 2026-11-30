@@ -1,0 +1,460 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.NetworkBoost>
+final class platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var onNetworkHandoverComplete // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback.onNetworkHandoverComplete|{}onNetworkHandoverComplete[100]
+        final fun <get-onNetworkHandoverComplete>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete>?, kotlin/Unit>>>? // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback.onNetworkHandoverComplete.<get-onNetworkHandoverComplete>|<get-onNetworkHandoverComplete>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-onNetworkHandoverComplete>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete>?, kotlin/Unit>>>?) // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback.onNetworkHandoverComplete.<set-onNetworkHandoverComplete>|<set-onNetworkHandoverComplete>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_HandoverComplete>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var onNetworkHandoverStart // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback.onNetworkHandoverStart|{}onNetworkHandoverStart[100]
+        final fun <get-onNetworkHandoverStart>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart>?, kotlin/Unit>>>? // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback.onNetworkHandoverStart.<get-onNetworkHandoverStart>|<get-onNetworkHandoverStart>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-onNetworkHandoverStart>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart>?, kotlin/Unit>>>?) // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback.onNetworkHandoverStart.<set-onNetworkHandoverStart>|<set-onNetworkHandoverStart>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_HandoverStart>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var dataSpeedSimpleAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.dataSpeedSimpleAction|{}dataSpeedSimpleAction[100]
+        final fun <get-dataSpeedSimpleAction>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.dataSpeedSimpleAction.<get-dataSpeedSimpleAction>|<get-dataSpeedSimpleAction>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-dataSpeedSimpleAction>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.dataSpeedSimpleAction.<set-dataSpeedSimpleAction>|<set-dataSpeedSimpleAction>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var linkDownBandwidth // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.linkDownBandwidth|{}linkDownBandwidth[100]
+        final fun <get-linkDownBandwidth>(): kotlin/ULong // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.linkDownBandwidth.<get-linkDownBandwidth>|<get-linkDownBandwidth>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-linkDownBandwidth>(kotlin/ULong) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.linkDownBandwidth.<set-linkDownBandwidth>|<set-linkDownBandwidth>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var linkUpBandwidth // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.linkUpBandwidth|{}linkUpBandwidth[100]
+        final fun <get-linkUpBandwidth>(): kotlin/ULong // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.linkUpBandwidth.<get-linkUpBandwidth>|<get-linkUpBandwidth>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-linkUpBandwidth>(kotlin/ULong) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.linkUpBandwidth.<set-linkUpBandwidth>|<set-linkUpBandwidth>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val newDataSpeedAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.newDataSpeedAction|{}newDataSpeedAction[100]
+        final fun <get-newDataSpeedAction>(): platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.newDataSpeedAction.<get-newDataSpeedAction>|<get-newDataSpeedAction>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final val newNetHandle // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.newNetHandle|{}newNetHandle[100]
+        final fun <get-newNetHandle>(): platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.newNetHandle.<get-newNetHandle>|<get-newNetHandle>(){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+    final val oldDataSpeedAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.oldDataSpeedAction|{}oldDataSpeedAction[100]
+        final fun <get-oldDataSpeedAction>(): platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.oldDataSpeedAction.<get-oldDataSpeedAction>|<get-oldDataSpeedAction>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final var handoverContinue // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.handoverContinue|{}handoverContinue[100]
+        final fun <get-handoverContinue>(): kotlin/Boolean // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.handoverContinue.<get-handoverContinue>|<get-handoverContinue>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-handoverContinue>(kotlin/Boolean) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.handoverContinue.<set-handoverContinue>|<set-handoverContinue>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var oldPathLifetime // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.oldPathLifetime|{}oldPathLifetime[100]
+        final fun <get-oldPathLifetime>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.oldPathLifetime.<get-oldPathLifetime>|<get-oldPathLifetime>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-oldPathLifetime>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.oldPathLifetime.<set-oldPathLifetime>|<set-oldPathLifetime>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var pathTypeChanged // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.pathTypeChanged|{}pathTypeChanged[100]
+        final fun <get-pathTypeChanged>(): kotlin/Boolean // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.pathTypeChanged.<get-pathTypeChanged>|<get-pathTypeChanged>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-pathTypeChanged>(kotlin/Boolean) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.pathTypeChanged.<set-pathTypeChanged>|<set-pathTypeChanged>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var reEstAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.reEstAction|{}reEstAction[100]
+        final fun <get-reEstAction>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.reEstAction.<get-reEstAction>|<get-reEstAction>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-reEstAction>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.reEstAction.<set-reEstAction>|<set-reEstAction>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var result // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.result|{}result[100]
+        final fun <get-result>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.result.<get-result>|<get-result>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-result>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.result.<set-result>|<set-result>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverComplete.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=80) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val dataSpeedAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart.dataSpeedAction|{}dataSpeedAction[100]
+        final fun <get-dataSpeedAction>(): platform.NetworkBoostKit.NetworkBoost/NetworkBoost_DataSpeedAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart.dataSpeedAction.<get-dataSpeedAction>|<get-dataSpeedAction>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var expires // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart.expires|{}expires[100]
+        final fun <get-expires>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart.expires.<get-expires>|<get-expires>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-expires>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart.expires.<set-expires>|<set-expires>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_HandoverStart.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val remaining // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota.remaining|{}remaining[100]
+        final fun <get-remaining>(): platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota.remaining.<get-remaining>|<get-remaining>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final val used // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota.used|{}used[100]
+        final fun <get-used>(): platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota.used.<get-used>|<get-used>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota.Companion|null[100] /* native-layout: CStruct.VarType(align=2, size=8) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var count // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo.count|{}count[100]
+        final fun <get-count>(): kotlin/UShort // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo.count.<get-count>|<get-count>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-count>(kotlin/UShort) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo.count.<set-count>|<set-count>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var duration // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo.duration|{}duration[100]
+        final fun <get-duration>(): kotlin/UShort // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo.duration.<get-duration>|<get-duration>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-duration>(kotlin/UShort) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo.duration.<set-duration>|<set-duration>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuotaInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=2, size=4) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRecommendation : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRecommendation|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRecommendation.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var action // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRecommendation.action|{}action[100]
+        final fun <get-action>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRecommendation.action.<get-action>|<get-action>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-action>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRecommendation.action.<set-action>|<set-action>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRecommendation.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=4) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRequestResult : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRequestResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRequestResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var result // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRequestResult.result|{}result[100]
+        final fun <get-result>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRequestResult.result.<get-result>|<get-result>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-result>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRequestResult.result.<set-result>|<set-result>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRequestResult.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=4) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val netHandle // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.netHandle|{}netHandle[100]
+        final fun <get-netHandle>(): platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.netHandle.<get-netHandle>|<get-netHandle>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var changeCause // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.changeCause|{}changeCause[100]
+        final fun <get-changeCause>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.changeCause.<get-changeCause>|<get-changeCause>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-changeCause>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.changeCause.<set-changeCause>|<set-changeCause>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var multiPathState // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.multiPathState|{}multiPathState[100]
+        final fun <get-multiPathState>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.multiPathState.<get-multiPathState>|<get-multiPathState>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-multiPathState>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.multiPathState.<set-multiPathState>|<set-multiPathState>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var pathState // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.pathState|{}pathState[100]
+        final fun <get-pathState>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.pathState.<get-pathState>|<get-pathState>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-pathState>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.pathState.<set-pathState>|<set-pathState>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var pathType // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.pathType|{}pathType[100]
+        final fun <get-pathType>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.pathType.<get-pathType>|<get-pathType>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-pathType>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.pathType.<set-pathType>|<set-pathType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var netId // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle.netId|{}netId[100]
+        final fun <get-netId>(): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle.netId.<get-netId>|<get-netId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-netId>(kotlin/Int) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle.netId.<set-netId>|<set-netId>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetHandle.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=4) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var linkDownBandwidth // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkDownBandwidth|{}linkDownBandwidth[100]
+        final fun <get-linkDownBandwidth>(): kotlin/ULong // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkDownBandwidth.<get-linkDownBandwidth>|<get-linkDownBandwidth>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-linkDownBandwidth>(kotlin/ULong) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkDownBandwidth.<set-linkDownBandwidth>|<set-linkDownBandwidth>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var linkDownRate // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkDownRate|{}linkDownRate[100]
+        final fun <get-linkDownRate>(): kotlin/ULong // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkDownRate.<get-linkDownRate>|<get-linkDownRate>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-linkDownRate>(kotlin/ULong) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkDownRate.<set-linkDownRate>|<set-linkDownRate>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var linkUpBandwidth // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBandwidth|{}linkUpBandwidth[100]
+        final fun <get-linkUpBandwidth>(): kotlin/ULong // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBandwidth.<get-linkUpBandwidth>|<get-linkUpBandwidth>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-linkUpBandwidth>(kotlin/ULong) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBandwidth.<set-linkUpBandwidth>|<set-linkUpBandwidth>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var linkUpBufferCongestionPercent // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBufferCongestionPercent|{}linkUpBufferCongestionPercent[100]
+        final fun <get-linkUpBufferCongestionPercent>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBufferCongestionPercent.<get-linkUpBufferCongestionPercent>|<get-linkUpBufferCongestionPercent>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-linkUpBufferCongestionPercent>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBufferCongestionPercent.<set-linkUpBufferCongestionPercent>|<set-linkUpBufferCongestionPercent>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var linkUpBufferDelayMs // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBufferDelayMs|{}linkUpBufferDelayMs[100]
+        final fun <get-linkUpBufferDelayMs>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBufferDelayMs.<get-linkUpBufferDelayMs>|<get-linkUpBufferDelayMs>(){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+        final fun <set-linkUpBufferDelayMs>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpBufferDelayMs.<set-linkUpBufferDelayMs>|<set-linkUpBufferDelayMs>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+    final var linkUpRate // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpRate|{}linkUpRate[100]
+        final fun <get-linkUpRate>(): kotlin/ULong // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpRate.<get-linkUpRate>|<get-linkUpRate>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-linkUpRate>(kotlin/ULong) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.linkUpRate.<set-linkUpRate>|<set-linkUpRate>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var pathType // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.pathType|{}pathType[100]
+        final fun <get-pathType>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.pathType.<get-pathType>|<get-pathType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-pathType>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.pathType.<set-pathType>|<set-pathType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var rttMs // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.rttMs|{}rttMs[100]
+        final fun <get-rttMs>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.rttMs.<get-rttMs>|<get-rttMs>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-rttMs>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.rttMs.<set-rttMs>|<set-rttMs>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=56) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val networkQos // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray.networkQos|{}networkQos[100]
+        final fun <get-networkQos>(): kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQos> // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray.networkQos.<get-networkQos>|<get-networkQos>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var pathNum // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray.pathNum|{}pathNum[100]
+        final fun <get-pathNum>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray.pathNum.<get-pathNum>|<get-pathNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-pathNum>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray.pathNum.<set-pathNum>|<set-pathNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=232) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val weakSignalPrediction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.weakSignalPrediction|{}weakSignalPrediction[100]
+        final fun <get-weakSignalPrediction>(): platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.weakSignalPrediction.<get-weakSignalPrediction>|<get-weakSignalPrediction>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+
+    final var pathType // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.pathType|{}pathType[100]
+        final fun <get-pathType>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.pathType.<get-pathType>|<get-pathType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-pathType>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.pathType.<set-pathType>|<set-pathType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var recommendedAction // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.recommendedAction|{}recommendedAction[100]
+        final fun <get-recommendedAction>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.recommendedAction.<get-recommendedAction>|<get-recommendedAction>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-recommendedAction>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.recommendedAction.<set-recommendedAction>|<set-recommendedAction>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var scene // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.scene|{}scene[100]
+        final fun <get-scene>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.scene.<get-scene>|<get-scene>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-scene>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.scene.<set-scene>|<set-scene>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=24) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var duration // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.duration|{}duration[100]
+        final fun <get-duration>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.duration.<get-duration>|<get-duration>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-duration>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.duration.<set-duration>|<set-duration>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var scene // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.scene|{}scene[100]
+        final fun <get-scene>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.scene.<get-scene>|<get-scene>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-scene>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.scene.<set-scene>|<set-scene>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var sceneEvent // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.sceneEvent|{}sceneEvent[100]
+        final fun <get-sceneEvent>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.sceneEvent.<get-sceneEvent>|<get-sceneEvent>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-sceneEvent>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.sceneEvent.<set-sceneEvent>|<set-sceneEvent>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var startTime // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.startTime|{}startTime[100]
+        final fun <get-startTime>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.startTime.<get-startTime>|<get-startTime>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-startTime>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.startTime.<set-startTime>|<set-startTime>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction : kotlinx.cinterop/CStructVar { // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var duration // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.duration|{}duration[100]
+        final fun <get-duration>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.duration.<get-duration>|<get-duration>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-duration>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.duration.<set-duration>|<set-duration>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var isLastPredictionValid // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.isLastPredictionValid|{}isLastPredictionValid[100]
+        final fun <get-isLastPredictionValid>(): kotlin/Boolean // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.isLastPredictionValid.<get-isLastPredictionValid>|<get-isLastPredictionValid>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-isLastPredictionValid>(kotlin/Boolean) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.isLastPredictionValid.<set-isLastPredictionValid>|<set-isLastPredictionValid>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var startTime // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.startTime|{}startTime[100]
+        final fun <get-startTime>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.startTime.<get-startTime>|<get-startTime>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-startTime>(kotlin/UInt) // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.startTime.<set-startTime>|<set-startTime>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkBoostKit.NetworkBoost/NetworkBoost_WeakSignalPrediction.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ACTION_DECREASE_DATA // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_DECREASE_DATA|{}NB_ACTION_DECREASE_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ACTION_DECREASE_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_DECREASE_DATA.<get-NB_ACTION_DECREASE_DATA>|<get-NB_ACTION_DECREASE_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ACTION_DO_CACHING // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_DO_CACHING|{}NB_ACTION_DO_CACHING[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ACTION_DO_CACHING>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_DO_CACHING.<get-NB_ACTION_DO_CACHING>|<get-NB_ACTION_DO_CACHING>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ACTION_INCREASE_DATA // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_INCREASE_DATA|{}NB_ACTION_INCREASE_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ACTION_INCREASE_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_INCREASE_DATA.<get-NB_ACTION_INCREASE_DATA>|<get-NB_ACTION_INCREASE_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ACTION_KEEP_DATA // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_KEEP_DATA|{}NB_ACTION_KEEP_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ACTION_KEEP_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_KEEP_DATA.<get-NB_ACTION_KEEP_DATA>|<get-NB_ACTION_KEEP_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ACTION_SUSPEND_DATA // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_SUSPEND_DATA|{}NB_ACTION_SUSPEND_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ACTION_SUSPEND_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ACTION_SUSPEND_DATA.<get-NB_ACTION_SUSPEND_DATA>|<get-NB_ACTION_SUSPEND_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_BPS // platform.NetworkBoostKit.NetworkBoost/NB_BPS|{}NB_BPS[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_BPS>(): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/NB_BPS.<get-NB_BPS>|<get-NB_BPS>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ERROR_ABORT // platform.NetworkBoostKit.NetworkBoost/NB_ERROR_ABORT|{}NB_ERROR_ABORT[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ERROR_ABORT>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ERROR_ABORT.<get-NB_ERROR_ABORT>|<get-NB_ERROR_ABORT>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ERROR_HANDOVER_TIMEOUT // platform.NetworkBoostKit.NetworkBoost/NB_ERROR_HANDOVER_TIMEOUT|{}NB_ERROR_HANDOVER_TIMEOUT[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ERROR_HANDOVER_TIMEOUT>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ERROR_HANDOVER_TIMEOUT.<get-NB_ERROR_HANDOVER_TIMEOUT>|<get-NB_ERROR_HANDOVER_TIMEOUT>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ERROR_NEW_PATH_ACTIVATION_FAILED // platform.NetworkBoostKit.NetworkBoost/NB_ERROR_NEW_PATH_ACTIVATION_FAILED|{}NB_ERROR_NEW_PATH_ACTIVATION_FAILED[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ERROR_NEW_PATH_ACTIVATION_FAILED>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ERROR_NEW_PATH_ACTIVATION_FAILED.<get-NB_ERROR_NEW_PATH_ACTIVATION_FAILED>|<get-NB_ERROR_NEW_PATH_ACTIVATION_FAILED>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_ERROR_NONE // platform.NetworkBoostKit.NetworkBoost/NB_ERROR_NONE|{}NB_ERROR_NONE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_ERROR_NONE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_ERROR_NONE.<get-NB_ERROR_NONE>|<get-NB_ERROR_NONE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_GBPS // platform.NetworkBoostKit.NetworkBoost/NB_GBPS|{}NB_GBPS[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_GBPS>(): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/NB_GBPS.<get-NB_GBPS>|<get-NB_GBPS>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_KBPS // platform.NetworkBoostKit.NetworkBoost/NB_KBPS|{}NB_KBPS[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_KBPS>(): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/NB_KBPS.<get-NB_KBPS>|<get-NB_KBPS>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MBPS // platform.NetworkBoostKit.NetworkBoost/NB_MBPS|{}NB_MBPS[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MBPS>(): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/NB_MBPS.<get-NB_MBPS>|<get-NB_MBPS>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MODE_DELEGATION // platform.NetworkBoostKit.NetworkBoost/NB_MODE_DELEGATION|{}NB_MODE_DELEGATION[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MODE_DELEGATION>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MODE_DELEGATION.<get-NB_MODE_DELEGATION>|<get-NB_MODE_DELEGATION>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MODE_DISCRETION // platform.NetworkBoostKit.NetworkBoost/NB_MODE_DISCRETION|{}NB_MODE_DISCRETION[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MODE_DISCRETION>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MODE_DISCRETION.<get-NB_MODE_DISCRETION>|<get-NB_MODE_DISCRETION>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ACTION_RELEASE // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ACTION_RELEASE|{}NB_MULTIPATH_ACTION_RELEASE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_ACTION_RELEASE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ACTION_RELEASE.<get-NB_MULTIPATH_ACTION_RELEASE>|<get-NB_MULTIPATH_ACTION_RELEASE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ACTION_REQUEST // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ACTION_REQUEST|{}NB_MULTIPATH_ACTION_REQUEST[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_ACTION_REQUEST>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ACTION_REQUEST.<get-NB_MULTIPATH_ACTION_REQUEST>|<get-NB_MULTIPATH_ACTION_REQUEST>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_NORMAL // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_NORMAL|{}NB_MULTIPATH_CAUSE_RELEASE_NORMAL[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CAUSE_RELEASE_NORMAL>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_NORMAL.<get-NB_MULTIPATH_CAUSE_RELEASE_NORMAL>|<get-NB_MULTIPATH_CAUSE_RELEASE_NORMAL>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_NO_QUOTA // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_NO_QUOTA|{}NB_MULTIPATH_CAUSE_RELEASE_NO_QUOTA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CAUSE_RELEASE_NO_QUOTA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_NO_QUOTA.<get-NB_MULTIPATH_CAUSE_RELEASE_NO_QUOTA>|<get-NB_MULTIPATH_CAUSE_RELEASE_NO_QUOTA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_POWER_CONSUMPTION // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_POWER_CONSUMPTION|{}NB_MULTIPATH_CAUSE_RELEASE_POWER_CONSUMPTION[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CAUSE_RELEASE_POWER_CONSUMPTION>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_RELEASE_POWER_CONSUMPTION.<get-NB_MULTIPATH_CAUSE_RELEASE_POWER_CONSUMPTION>|<get-NB_MULTIPATH_CAUSE_RELEASE_POWER_CONSUMPTION>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_REQUEST_NORMAL // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_REQUEST_NORMAL|{}NB_MULTIPATH_CAUSE_REQUEST_NORMAL[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CAUSE_REQUEST_NORMAL>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CAUSE_REQUEST_NORMAL.<get-NB_MULTIPATH_CAUSE_REQUEST_NORMAL>|<get-NB_MULTIPATH_CAUSE_REQUEST_NORMAL>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_CONN_PROPERTIES_UPDATE // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_CONN_PROPERTIES_UPDATE|{}NB_MULTIPATH_CHANGE_CAUSE_CONN_PROPERTIES_UPDATE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_CONN_PROPERTIES_UPDATE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_CONN_PROPERTIES_UPDATE.<get-NB_MULTIPATH_CHANGE_CAUSE_CONN_PROPERTIES_UPDATE>|<get-NB_MULTIPATH_CHANGE_CAUSE_CONN_PROPERTIES_UPDATE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_CONFLICT // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_CONFLICT|{}NB_MULTIPATH_CHANGE_CAUSE_RELEASE_CONFLICT[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_CONFLICT>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_CONFLICT.<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_CONFLICT>|<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_CONFLICT>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_INSUFFICIENT_TRAFFIC // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_INSUFFICIENT_TRAFFIC|{}NB_MULTIPATH_CHANGE_CAUSE_RELEASE_INSUFFICIENT_TRAFFIC[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_INSUFFICIENT_TRAFFIC>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_INSUFFICIENT_TRAFFIC.<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_INSUFFICIENT_TRAFFIC>|<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_INSUFFICIENT_TRAFFIC>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_NETWORK // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_NETWORK|{}NB_MULTIPATH_CHANGE_CAUSE_RELEASE_NETWORK[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_NETWORK>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_NETWORK.<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_NETWORK>|<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_NETWORK>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_DEFAULT // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_DEFAULT|{}NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_DEFAULT[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_DEFAULT>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_DEFAULT.<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_DEFAULT>|<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_DEFAULT>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_FUSING // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_FUSING|{}NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_FUSING[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_FUSING>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_FUSING.<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_FUSING>|<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_SYS_FUSING>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_USER_REFUSED // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_USER_REFUSED|{}NB_MULTIPATH_CHANGE_CAUSE_RELEASE_USER_REFUSED[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_USER_REFUSED>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_RELEASE_USER_REFUSED.<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_USER_REFUSED>|<get-NB_MULTIPATH_CHANGE_CAUSE_RELEASE_USER_REFUSED>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_ENTER // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_ENTER|{}NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_ENTER[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_ENTER>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_ENTER.<get-NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_ENTER>|<get-NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_ENTER>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_LEAVE // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_LEAVE|{}NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_LEAVE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_LEAVE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_LEAVE.<get-NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_LEAVE>|<get-NB_MULTIPATH_CHANGE_CAUSE_SUSPEND_LEAVE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CREATED // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CREATED|{}NB_MULTIPATH_CREATED[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CREATED>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CREATED.<get-NB_MULTIPATH_CREATED>|<get-NB_MULTIPATH_CREATED>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CREATING // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CREATING|{}NB_MULTIPATH_CREATING[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_CREATING>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_CREATING.<get-NB_MULTIPATH_CREATING>|<get-NB_MULTIPATH_CREATING>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_LOCAL // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_LOCAL|{}NB_MULTIPATH_ERROR_LOCAL[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_ERROR_LOCAL>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_LOCAL.<get-NB_MULTIPATH_ERROR_LOCAL>|<get-NB_MULTIPATH_ERROR_LOCAL>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_NETWORK_REFUSED // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_NETWORK_REFUSED|{}NB_MULTIPATH_ERROR_NETWORK_REFUSED[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_ERROR_NETWORK_REFUSED>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_NETWORK_REFUSED.<get-NB_MULTIPATH_ERROR_NETWORK_REFUSED>|<get-NB_MULTIPATH_ERROR_NETWORK_REFUSED>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_NONE // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_NONE|{}NB_MULTIPATH_ERROR_NONE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_ERROR_NONE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_NONE.<get-NB_MULTIPATH_ERROR_NONE>|<get-NB_MULTIPATH_ERROR_NONE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_TIMEOUT // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_TIMEOUT|{}NB_MULTIPATH_ERROR_TIMEOUT[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_ERROR_TIMEOUT>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_ERROR_TIMEOUT.<get-NB_MULTIPATH_ERROR_TIMEOUT>|<get-NB_MULTIPATH_ERROR_TIMEOUT>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_IDLE // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_IDLE|{}NB_MULTIPATH_IDLE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_IDLE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_IDLE.<get-NB_MULTIPATH_IDLE>|<get-NB_MULTIPATH_IDLE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_RELEASING // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_RELEASING|{}NB_MULTIPATH_RELEASING[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_MULTIPATH_RELEASING>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_MULTIPATH_RELEASING.<get-NB_MULTIPATH_RELEASING>|<get-NB_MULTIPATH_RELEASING>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_NO_EST // platform.NetworkBoostKit.NetworkBoost/NB_NO_EST|{}NB_NO_EST[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_NO_EST>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_NO_EST.<get-NB_NO_EST>|<get-NB_NO_EST>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_PATH_CELLULAR_PRIMARY // platform.NetworkBoostKit.NetworkBoost/NB_PATH_CELLULAR_PRIMARY|{}NB_PATH_CELLULAR_PRIMARY[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_PATH_CELLULAR_PRIMARY>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_PATH_CELLULAR_PRIMARY.<get-NB_PATH_CELLULAR_PRIMARY>|<get-NB_PATH_CELLULAR_PRIMARY>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_PATH_CELLULAR_SECONDARY // platform.NetworkBoostKit.NetworkBoost/NB_PATH_CELLULAR_SECONDARY|{}NB_PATH_CELLULAR_SECONDARY[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_PATH_CELLULAR_SECONDARY>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_PATH_CELLULAR_SECONDARY.<get-NB_PATH_CELLULAR_SECONDARY>|<get-NB_PATH_CELLULAR_SECONDARY>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_PATH_CONNECTED // platform.NetworkBoostKit.NetworkBoost/NB_PATH_CONNECTED|{}NB_PATH_CONNECTED[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_PATH_CONNECTED>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_PATH_CONNECTED.<get-NB_PATH_CONNECTED>|<get-NB_PATH_CONNECTED>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_PATH_IDLE // platform.NetworkBoostKit.NetworkBoost/NB_PATH_IDLE|{}NB_PATH_IDLE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_PATH_IDLE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_PATH_IDLE.<get-NB_PATH_IDLE>|<get-NB_PATH_IDLE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_PATH_SUSPENDED // platform.NetworkBoostKit.NetworkBoost/NB_PATH_SUSPENDED|{}NB_PATH_SUSPENDED[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_PATH_SUSPENDED>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_PATH_SUSPENDED.<get-NB_PATH_SUSPENDED>|<get-NB_PATH_SUSPENDED>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_PATH_WIFI_PRIMARY // platform.NetworkBoostKit.NetworkBoost/NB_PATH_WIFI_PRIMARY|{}NB_PATH_WIFI_PRIMARY[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_PATH_WIFI_PRIMARY>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_PATH_WIFI_PRIMARY.<get-NB_PATH_WIFI_PRIMARY>|<get-NB_PATH_WIFI_PRIMARY>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_PATH_WIFI_SECONDARY // platform.NetworkBoostKit.NetworkBoost/NB_PATH_WIFI_SECONDARY|{}NB_PATH_WIFI_SECONDARY[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_PATH_WIFI_SECONDARY>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_PATH_WIFI_SECONDARY.<get-NB_PATH_WIFI_SECONDARY>|<get-NB_PATH_WIFI_SECONDARY>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_HIGH_JITTER // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_HIGH_JITTER|{}NB_QOE_BAD_HIGH_JITTER[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_QOE_BAD_HIGH_JITTER>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_HIGH_JITTER.<get-NB_QOE_BAD_HIGH_JITTER>|<get-NB_QOE_BAD_HIGH_JITTER>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_HIGH_LATENCY // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_HIGH_LATENCY|{}NB_QOE_BAD_HIGH_LATENCY[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_QOE_BAD_HIGH_LATENCY>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_HIGH_LATENCY.<get-NB_QOE_BAD_HIGH_LATENCY>|<get-NB_QOE_BAD_HIGH_LATENCY>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_NO_DATA // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_NO_DATA|{}NB_QOE_BAD_NO_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_QOE_BAD_NO_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_NO_DATA.<get-NB_QOE_BAD_NO_DATA>|<get-NB_QOE_BAD_NO_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_PACKET_LOST // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_PACKET_LOST|{}NB_QOE_BAD_PACKET_LOST[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_QOE_BAD_PACKET_LOST>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_PACKET_LOST.<get-NB_QOE_BAD_PACKET_LOST>|<get-NB_QOE_BAD_PACKET_LOST>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_PACKET_OUT_OF_ORDER // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_PACKET_OUT_OF_ORDER|{}NB_QOE_BAD_PACKET_OUT_OF_ORDER[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_QOE_BAD_PACKET_OUT_OF_ORDER>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_PACKET_OUT_OF_ORDER.<get-NB_QOE_BAD_PACKET_OUT_OF_ORDER>|<get-NB_QOE_BAD_PACKET_OUT_OF_ORDER>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_SERVER_ERROR // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_SERVER_ERROR|{}NB_QOE_BAD_SERVER_ERROR[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_QOE_BAD_SERVER_ERROR>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_SERVER_ERROR.<get-NB_QOE_BAD_SERVER_ERROR>|<get-NB_QOE_BAD_SERVER_ERROR>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_UNKNOWN // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_UNKNOWN|{}NB_QOE_BAD_UNKNOWN[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_QOE_BAD_UNKNOWN>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_QOE_BAD_UNKNOWN.<get-NB_QOE_BAD_UNKNOWN>|<get-NB_QOE_BAD_UNKNOWN>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_QOE_GOOD // platform.NetworkBoostKit.NetworkBoost/NB_QOE_GOOD|{}NB_QOE_GOOD[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_QOE_GOOD>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_QOE_GOOD.<get-NB_QOE_GOOD>|<get-NB_QOE_GOOD>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_REEST_CHANGE_IP_VERSION // platform.NetworkBoostKit.NetworkBoost/NB_REEST_CHANGE_IP_VERSION|{}NB_REEST_CHANGE_IP_VERSION[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_REEST_CHANGE_IP_VERSION>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_REEST_CHANGE_IP_VERSION.<get-NB_REEST_CHANGE_IP_VERSION>|<get-NB_REEST_CHANGE_IP_VERSION>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_REEST_CHANGE_REMOTE_IP // platform.NetworkBoostKit.NetworkBoost/NB_REEST_CHANGE_REMOTE_IP|{}NB_REEST_CHANGE_REMOTE_IP[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_REEST_CHANGE_REMOTE_IP>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_REEST_CHANGE_REMOTE_IP.<get-NB_REEST_CHANGE_REMOTE_IP>|<get-NB_REEST_CHANGE_REMOTE_IP>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_REEST_DEFAULT // platform.NetworkBoostKit.NetworkBoost/NB_REEST_DEFAULT|{}NB_REEST_DEFAULT[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_REEST_DEFAULT>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_REEST_DEFAULT.<get-NB_REEST_DEFAULT>|<get-NB_REEST_DEFAULT>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_REEST_QUERY_DNS // platform.NetworkBoostKit.NetworkBoost/NB_REEST_QUERY_DNS|{}NB_REEST_QUERY_DNS[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_REEST_QUERY_DNS>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_REEST_QUERY_DNS.<get-NB_REEST_QUERY_DNS>|<get-NB_REEST_QUERY_DNS>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SCENE_CONGESTION // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_CONGESTION|{}NB_SCENE_CONGESTION[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SCENE_CONGESTION>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_CONGESTION.<get-NB_SCENE_CONGESTION>|<get-NB_SCENE_CONGESTION>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_ENTER // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_ENTER|{}NB_SCENE_EVENT_ENTER[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SCENE_EVENT_ENTER>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_ENTER.<get-NB_SCENE_EVENT_ENTER>|<get-NB_SCENE_EVENT_ENTER>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_LEAVE // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_LEAVE|{}NB_SCENE_EVENT_LEAVE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SCENE_EVENT_LEAVE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_LEAVE.<get-NB_SCENE_EVENT_LEAVE>|<get-NB_SCENE_EVENT_LEAVE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_UPDATE // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_UPDATE|{}NB_SCENE_EVENT_UPDATE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SCENE_EVENT_UPDATE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_EVENT_UPDATE.<get-NB_SCENE_EVENT_UPDATE>|<get-NB_SCENE_EVENT_UPDATE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SCENE_FREQUENT_HANDOVER // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_FREQUENT_HANDOVER|{}NB_SCENE_FREQUENT_HANDOVER[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SCENE_FREQUENT_HANDOVER>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_FREQUENT_HANDOVER.<get-NB_SCENE_FREQUENT_HANDOVER>|<get-NB_SCENE_FREQUENT_HANDOVER>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SCENE_NORMAL // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_NORMAL|{}NB_SCENE_NORMAL[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SCENE_NORMAL>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_NORMAL.<get-NB_SCENE_NORMAL>|<get-NB_SCENE_NORMAL>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SCENE_WEAK_SIGNAL // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_WEAK_SIGNAL|{}NB_SCENE_WEAK_SIGNAL[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SCENE_WEAK_SIGNAL>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SCENE_WEAK_SIGNAL.<get-NB_SCENE_WEAK_SIGNAL>|<get-NB_SCENE_WEAK_SIGNAL>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_AUDIO // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_AUDIO|{}NB_SERVICE_AUDIO[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_AUDIO>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_AUDIO.<get-NB_SERVICE_AUDIO>|<get-NB_SERVICE_AUDIO>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_BACKGROUND // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_BACKGROUND|{}NB_SERVICE_BACKGROUND[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_BACKGROUND>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_BACKGROUND.<get-NB_SERVICE_BACKGROUND>|<get-NB_SERVICE_BACKGROUND>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_BROWSER // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_BROWSER|{}NB_SERVICE_BROWSER[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_BROWSER>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_BROWSER.<get-NB_SERVICE_BROWSER>|<get-NB_SERVICE_BROWSER>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_CALL_SIGNALING // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_CALL_SIGNALING|{}NB_SERVICE_CALL_SIGNALING[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_CALL_SIGNALING>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_CALL_SIGNALING.<get-NB_SERVICE_CALL_SIGNALING>|<get-NB_SERVICE_CALL_SIGNALING>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_CLOUDSERVICE // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_CLOUDSERVICE|{}NB_SERVICE_CLOUDSERVICE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_CLOUDSERVICE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_CLOUDSERVICE.<get-NB_SERVICE_CLOUDSERVICE>|<get-NB_SERVICE_CLOUDSERVICE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DEFAULT // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DEFAULT|{}NB_SERVICE_DEFAULT[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_DEFAULT>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DEFAULT.<get-NB_SERVICE_DEFAULT>|<get-NB_SERVICE_DEFAULT>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DETECTION // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DETECTION|{}NB_SERVICE_DETECTION[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_DETECTION>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DETECTION.<get-NB_SERVICE_DETECTION>|<get-NB_SERVICE_DETECTION>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DOWNLOAD // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DOWNLOAD|{}NB_SERVICE_DOWNLOAD[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_DOWNLOAD>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_DOWNLOAD.<get-NB_SERVICE_DOWNLOAD>|<get-NB_SERVICE_DOWNLOAD>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LIVE_STREAMING_ANCHOR // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LIVE_STREAMING_ANCHOR|{}NB_SERVICE_LIVE_STREAMING_ANCHOR[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_LIVE_STREAMING_ANCHOR>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LIVE_STREAMING_ANCHOR.<get-NB_SERVICE_LIVE_STREAMING_ANCHOR>|<get-NB_SERVICE_LIVE_STREAMING_ANCHOR>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LIVE_STREAMING_WATCHER // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LIVE_STREAMING_WATCHER|{}NB_SERVICE_LIVE_STREAMING_WATCHER[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_LIVE_STREAMING_WATCHER>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LIVE_STREAMING_WATCHER.<get-NB_SERVICE_LIVE_STREAMING_WATCHER>|<get-NB_SERVICE_LIVE_STREAMING_WATCHER>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LOGIN // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LOGIN|{}NB_SERVICE_LOGIN[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_LOGIN>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LOGIN.<get-NB_SERVICE_LOGIN>|<get-NB_SERVICE_LOGIN>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LONG_VIDEO // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LONG_VIDEO|{}NB_SERVICE_LONG_VIDEO[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_LONG_VIDEO>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_LONG_VIDEO.<get-NB_SERVICE_LONG_VIDEO>|<get-NB_SERVICE_LONG_VIDEO>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_NAVIGATION // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_NAVIGATION|{}NB_SERVICE_NAVIGATION[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_NAVIGATION>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_NAVIGATION.<get-NB_SERVICE_NAVIGATION>|<get-NB_SERVICE_NAVIGATION>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_NORMAL_GAME // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_NORMAL_GAME|{}NB_SERVICE_NORMAL_GAME[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_NORMAL_GAME>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_NORMAL_GAME.<get-NB_SERVICE_NORMAL_GAME>|<get-NB_SERVICE_NORMAL_GAME>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_GAME // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_GAME|{}NB_SERVICE_REAL_TIME_GAME[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_REAL_TIME_GAME>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_GAME.<get-NB_SERVICE_REAL_TIME_GAME>|<get-NB_SERVICE_REAL_TIME_GAME>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_VIDEO // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_VIDEO|{}NB_SERVICE_REAL_TIME_VIDEO[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_REAL_TIME_VIDEO>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_VIDEO.<get-NB_SERVICE_REAL_TIME_VIDEO>|<get-NB_SERVICE_REAL_TIME_VIDEO>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_VOICE // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_VOICE|{}NB_SERVICE_REAL_TIME_VOICE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_REAL_TIME_VOICE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_REAL_TIME_VOICE.<get-NB_SERVICE_REAL_TIME_VOICE>|<get-NB_SERVICE_REAL_TIME_VOICE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SECKILL_SERVICE // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SECKILL_SERVICE|{}NB_SERVICE_SECKILL_SERVICE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_SECKILL_SERVICE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SECKILL_SERVICE.<get-NB_SERVICE_SECKILL_SERVICE>|<get-NB_SERVICE_SECKILL_SERVICE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SHOPPING // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SHOPPING|{}NB_SERVICE_SHOPPING[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_SHOPPING>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SHOPPING.<get-NB_SERVICE_SHOPPING>|<get-NB_SERVICE_SHOPPING>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SHORT_VIDEO // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SHORT_VIDEO|{}NB_SERVICE_SHORT_VIDEO[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_SHORT_VIDEO>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_SHORT_VIDEO.<get-NB_SERVICE_SHORT_VIDEO>|<get-NB_SERVICE_SHORT_VIDEO>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_TRANSACTION // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_TRANSACTION|{}NB_SERVICE_TRANSACTION[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_TRANSACTION>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_TRANSACTION.<get-NB_SERVICE_TRANSACTION>|<get-NB_SERVICE_TRANSACTION>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_UPLOAD // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_UPLOAD|{}NB_SERVICE_UPLOAD[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_UPLOAD>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_UPLOAD.<get-NB_SERVICE_UPLOAD>|<get-NB_SERVICE_UPLOAD>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_VIDEO_CONFERENCE // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_VIDEO_CONFERENCE|{}NB_SERVICE_VIDEO_CONFERENCE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_VIDEO_CONFERENCE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_VIDEO_CONFERENCE.<get-NB_SERVICE_VIDEO_CONFERENCE>|<get-NB_SERVICE_VIDEO_CONFERENCE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_VOICE_CONFERENCE // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_VOICE_CONFERENCE|{}NB_SERVICE_VOICE_CONFERENCE[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SERVICE_VOICE_CONFERENCE>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SERVICE_VOICE_CONFERENCE.<get-NB_SERVICE_VOICE_CONFERENCE>|<get-NB_SERVICE_VOICE_CONFERENCE>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_DECREASE_DATA // platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_DECREASE_DATA|{}NB_SIMPLEACTION_DECREASE_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SIMPLEACTION_DECREASE_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_DECREASE_DATA.<get-NB_SIMPLEACTION_DECREASE_DATA>|<get-NB_SIMPLEACTION_DECREASE_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_INCREASE_DATA // platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_INCREASE_DATA|{}NB_SIMPLEACTION_INCREASE_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SIMPLEACTION_INCREASE_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_INCREASE_DATA.<get-NB_SIMPLEACTION_INCREASE_DATA>|<get-NB_SIMPLEACTION_INCREASE_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_KEEP_DATA // platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_KEEP_DATA|{}NB_SIMPLEACTION_KEEP_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SIMPLEACTION_KEEP_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_KEEP_DATA.<get-NB_SIMPLEACTION_KEEP_DATA>|<get-NB_SIMPLEACTION_KEEP_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_SUSPEND_DATA // platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_SUSPEND_DATA|{}NB_SIMPLEACTION_SUSPEND_DATA[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_SIMPLEACTION_SUSPEND_DATA>(): kotlin/UInt // platform.NetworkBoostKit.NetworkBoost/NB_SIMPLEACTION_SUSPEND_DATA.<get-NB_SIMPLEACTION_SUSPEND_DATA>|<get-NB_SIMPLEACTION_SUSPEND_DATA>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NB_TBPS // platform.NetworkBoostKit.NetworkBoost/NB_TBPS|{}NB_TBPS[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NB_TBPS>(): kotlin/Long // platform.NetworkBoostKit.NetworkBoost/NB_TBPS.<get-NB_TBPS>|<get-NB_TBPS>(){}[100]
+final const val platform.NetworkBoostKit.NetworkBoost/NETBOOST_MAX_PATH_NUM // platform.NetworkBoostKit.NetworkBoost/NETBOOST_MAX_PATH_NUM|{}NETBOOST_MAX_PATH_NUM[100]
+    final fun platform.NetworkBoostKit.NetworkBoost/<get-NETBOOST_MAX_PATH_NUM>(): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/NETBOOST_MAX_PATH_NUM.<get-NETBOOST_MAX_PATH_NUM>|<get-NETBOOST_MAX_PATH_NUM>(){}[100]
+
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_GetMultiPathQuotaStats(kotlinx.cinterop/CValuesRef<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathQuota>?): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_GetMultiPathQuotaStats|HMS_NetworkBoost_GetMultiPathQuotaStats(kotlinx.cinterop.CValuesRef<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_MultiPathQuota>?){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterHandoverChangeCallback(kotlinx.cinterop/CValuesRef<platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_HandoverCallback>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterHandoverChangeCallback|HMS_NetworkBoost_RegisterHandoverChangeCallback(kotlinx.cinterop.CValuesRef<platform.NetworkBoostKit.NetworkBoost.HMS_NetworkBoost_HandoverCallback>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterMultiPathRecommendationCallback(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRecommendation>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterMultiPathRecommendationCallback|HMS_NetworkBoost_RegisterMultiPathRecommendationCallback(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_MultiPathRecommendation>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterMultiPathStateChangeCallback(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathStateChange>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterMultiPathStateChangeCallback|HMS_NetworkBoost_RegisterMultiPathStateChangeCallback(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_MultiPathStateChange>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterNetQosCallback(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkQosArray>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterNetQosCallback|HMS_NetworkBoost_RegisterNetQosCallback(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_NetworkQosArray>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterNetSceneCallback(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_NetworkScene>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RegisterNetSceneCallback|HMS_NetworkBoost_RegisterNetSceneCallback(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_NetworkScene>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_ReleaseMultiPath(): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_ReleaseMultiPath|HMS_NetworkBoost_ReleaseMultiPath(){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_ReportQoe(kotlin/UInt, kotlin/UInt): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_ReportQoe|HMS_NetworkBoost_ReportQoe(kotlin.UInt;kotlin.UInt){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RequestMultiPath(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_MultiPathRequestResult>?, kotlin/Unit>>>?): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_RequestMultiPath|HMS_NetworkBoost_RequestMultiPath(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_MultiPathRequestResult>?,kotlin.Unit>>>?){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_SetHandoverMode(kotlin/UInt): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_SetHandoverMode|HMS_NetworkBoost_SetHandoverMode(kotlin.UInt){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_SetSceneDesc(kotlinx.cinterop/CValue<platform.NetworkBoostKit.NetworkBoost/NetworkBoost_SceneDesc>): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_SetSceneDesc|HMS_NetworkBoost_SetSceneDesc(kotlinx.cinterop.CValue<platform.NetworkBoostKit.NetworkBoost.NetworkBoost_SceneDesc>){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterHandoverChangeCallback(kotlin/UInt): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterHandoverChangeCallback|HMS_NetworkBoost_UnregisterHandoverChangeCallback(kotlin.UInt){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterMultiPathRecommendationCallback(kotlin/UInt): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterMultiPathRecommendationCallback|HMS_NetworkBoost_UnregisterMultiPathRecommendationCallback(kotlin.UInt){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterMultiPathStateChangeCallback(kotlin/UInt): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterMultiPathStateChangeCallback|HMS_NetworkBoost_UnregisterMultiPathStateChangeCallback(kotlin.UInt){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterNetQosCallback(kotlin/UInt): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterNetQosCallback|HMS_NetworkBoost_UnregisterNetQosCallback(kotlin.UInt){}[100]
+final fun platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterNetSceneCallback(kotlin/UInt): kotlin/Int // platform.NetworkBoostKit.NetworkBoost/HMS_NetworkBoost_UnregisterNetSceneCallback|HMS_NetworkBoost_UnregisterNetSceneCallback(kotlin.UInt){}[100]

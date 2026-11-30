@@ -5,14 +5,16 @@
 
 package org.jetbrains.abi.tools.test.api
 
-import org.junit.jupiter.api.io.TempDir
+import org.junit.Rule
+import org.junit.rules.TemporaryFolder
 import java.io.File
 
 public open class BaseKotlinGradleTest {
-    @field:TempDir
-    lateinit var testProjectDir: File
+    @Rule
+    @JvmField
+    internal val testProjectDir: TemporaryFolder = TemporaryFolder()
 
-    internal val rootProjectDir: File get() = testProjectDir
+    internal val rootProjectDir: File get() = testProjectDir.root
 
     internal val rootProjectApiDump: File get() = rootProjectDir.resolve("$API_DIR/${rootProjectDir.name}.api")
 

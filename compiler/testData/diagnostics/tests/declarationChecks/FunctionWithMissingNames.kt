@@ -22,7 +22,7 @@ fun outerFun() {
     fun () {}
     fun B.() {}
 
-    <!RUNTIME_ANNOTATION_ON_LAMBDA_IS_NOT_RETAINED!>@a<!> fun () {}
+    @a fun () {}
     fun @a A.() {}
 }
 

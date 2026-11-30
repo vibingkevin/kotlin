@@ -183,17 +183,14 @@ public interface KaSourceModule : KaModule {
  *
  * ### Platform-specific content scope restriction
  *
- * The [contentScope] of the library module excludes file types that are harmful for the [targetPlatform]. For example, a JVM library module
- * filters out `.kotlin_metadata` and `.knm` files, which excludes Kotlin declarations from non-JVM platforms. It also filters out source
- * files.
+ * In the K2 implementation of the Analysis API, the [contentScope] of the library module is restricted to file types that are relevant for
+ * the [targetPlatform]. For example, a JVM library module filters out any files that are not `.class` and `.kotlin_builtins` files. This
+ * allows the Analysis API to exclude content which isn't relevant for the target platform, such as `.knm` files in a JVM library.
  *
  * While most proper library module setups don't need such filtering, there are both pathological as well as legitimate use cases in the
  * wild. For example, certain Kotlin stdlib setups required both the `kotlin-stdlib` and `kotlin-stdlib-common` JARs to be part of the same
  * [KaLibraryModule] (this has been fixed with 2.x stdlibs). Such a library module has the JVM target platform, and we need to exclude
  * `.kotlin_metadata` files from the content scope.
- *
- * As another example, a JVM library module might accidentally include source JARs in its binary roots. These sources must be excluded.
- * Otherwise, the Analysis API might accidentally try to load library declarations from them.
  */
 @SubclassOptInRequired(KaPlatformInterface::class)
 public interface KaLibraryModule : KaModule {
@@ -217,16 +214,7 @@ public interface KaLibraryModule : KaModule {
     public val binaryRoots: Collection<Path>
 
     /**
-     * A list of binary roots which constitute the library, in [VirtualFile] form. Like [binaryRoots], the list can contain JARs, KLIBs,
-     * folders with `.class` files, and so on.
-     *
-     * Originally, this property was only intended to cover libraries in an in-memory file system, whose roots cannot be represented as
-     * paths in [binaryRoots]. However, not every disk-based binary root can be represented as a path either (e.g. roots in a JAR file
-     * system), so the Analysis API is moving towards virtual files as the canonical representation of binary roots (see
-     * [KT-72676](https://youtrack.jetbrains.com/issue/KT-72676)): [binaryVirtualFiles] is to cover *all* binary roots, and [binaryRoots]
-     * will eventually change its return type to a collection of [VirtualFile]s (after a deprecation cycle), at which point this property
-     * will be removed. The IntelliJ platform implementation already exposes all binary roots through this property, while the Standalone
-     * platform currently exposes only in-memory roots, keeping disk-based roots in [binaryRoots].
+     * A list of binary files in [VirtualFile] form if the library module represents a library in an in-memory file system.
      */
     @KaExperimentalApi
     public val binaryVirtualFiles: Collection<VirtualFile>
@@ -295,9 +283,8 @@ public interface KaLibrarySourceModule : KaModule {
  * [dependentLibrary]. This allows resolving symbols defined in the dependencies of the library. In most cases, while not perfectly precise,
  * this approach resolves the correct symbols.
  *
- * The fallback dependencies module's [baseContentScope] should be the scope of the *binary files* of all libraries excluding
- * [dependentLibrary]. Source files must not be included. Additionally, the module should have the same [targetPlatform] as
- * [dependentLibrary].
+ * The fallback dependencies module's [baseContentScope] should be the scope of all libraries excluding [dependentLibrary]. It should have
+ * the same [targetPlatform] as [dependentLibrary].
  *
  * [KaLibraryFallbackDependenciesModule] is not [resolvable][isResolvable] and thus cannot be a use-site module of an [analyze][org.jetbrains.kotlin.analysis.api.session.analyze]
  * call. It should not be returned by [KaModuleProvider.getModule].

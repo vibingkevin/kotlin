@@ -9,11 +9,9 @@ import org.gradle.util.GradleVersion
 import org.jetbrains.kotlin.gradle.testbase.*
 import org.jetbrains.kotlin.gradle.util.replaceText
 import org.jetbrains.kotlin.test.TestMetadata
-import org.jetbrains.kotlin.util.capitalizeDecapitalize.capitalizeAsciiOnly
 import org.junit.jupiter.api.Timeout
 import java.io.PipedInputStream
 import java.io.PipedOutputStream
-import java.nio.file.Path
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
 import kotlin.io.path.exists
@@ -32,29 +30,7 @@ import kotlin.time.TimeSource
  *- A bug (in KGP, or configuration of the external processes) could cause the Gradle build, and thus daemon, to hang.
  *  Using independent daemons per-test means one hanging test won't affect others.
  */
-class JsContinuousBuildIT : AbstractWebContinuousBuildIT() {
-    @GradleTest
-    @TestMetadata("js-run-continuous")
-    // Timeout is much longer than expected test duration because sometimes KGP needs to download JS tools.
-    @Timeout(value = 10, unit = TimeUnit.MINUTES)
-    fun testJsRunContinuousBuild(
-        gradleVersion: GradleVersion,
-    ) {
-        doTest(gradleVersion, "js", "js") {
-            assertFileContains(
-                it,
-                /* language=text */ """
-                    |  function main() {
-                    |    println('Hello, world!');
-                    |    println('Hello again!!!');
-                    |  }
-                    """.trimMargin()
-            )
-        }
-    }
-}
-
-abstract class AbstractWebContinuousBuildIT : KGPDaemonsBaseTest() {
+class JsContinuousBuildIT : KGPDaemonsBaseTest() {
 
     override val defaultBuildOptions: BuildOptions
         get() = super.defaultBuildOptions.copy(
@@ -62,21 +38,21 @@ abstract class AbstractWebContinuousBuildIT : KGPDaemonsBaseTest() {
             fileSystemWatchEnabled = true,
         ).disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
 
-    protected fun doTest(
+    @GradleTest
+    @TestMetadata("js-run-continuous")
+    // Timeout is much longer than expected test duration because sometimes KGP needs to download JS tools.
+    @Timeout(value = 10, unit = TimeUnit.MINUTES)
+    fun testJsRunContinuousBuild(
         gradleVersion: GradleVersion,
-        targetName: String,
-        sourceSetName: String,
-        expectedInFile: (Path) -> Unit,
     ) {
-        project("$targetName-run-continuous", gradleVersion) {
+        project("js-run-continuous", gradleVersion) {
 
-            val compiledJs =
-                projectPath.resolve("build/compileSync/$sourceSetName/main/developmentExecutable/kotlin/$targetName-run-continuous.$targetName")
+            val compiledJs = projectPath.resolve("build/compileSync/js/main/developmentExecutable/kotlin/js-run-continuous.js")
 
             val daemonRelease = PipedOutputStream()
             val daemonStdin = PipedInputStream(daemonRelease)
 
-            val checker = thread(name = "test${targetName.capitalizeAsciiOnly()}RunContinuousBuild checker", isDaemon = true) {
+            val checker = thread(name = "testJsRunContinuousBuild checker", isDaemon = true) {
                 try {
                     val buildStartMark = TimeSource.Monotonic.markNow()
                     fun checkBuildDuration() {
@@ -97,7 +73,7 @@ abstract class AbstractWebContinuousBuildIT : KGPDaemonsBaseTest() {
                     Thread.sleep(5000)
 
                     // modify a file to trigger a re-build
-                    projectPath.resolve("src/${sourceSetName}Main/kotlin/main.kt")
+                    projectPath.resolve("src/jsMain/kotlin/main.kt")
                         .replaceText("//println", "println")
                     println("Modified main.kt")
 
@@ -119,7 +95,7 @@ abstract class AbstractWebContinuousBuildIT : KGPDaemonsBaseTest() {
             }
 
             build(
-                "${targetName}BrowserDevelopmentRun",
+                "jsBrowserDevelopmentRun",
                 buildOptions = defaultBuildOptions.copy(
                     verboseVfsLogging = true,
                     continuousBuild = true,
@@ -129,28 +105,43 @@ abstract class AbstractWebContinuousBuildIT : KGPDaemonsBaseTest() {
             ) {
                 checker.join()
 
-                expectedInFile(compiledJs)
+                assertFileContains(
+                    compiledJs,
+                    /* language=text */ """
+                    |  function main() {
+                    |    println('Hello, world!');
+                    |    println('Hello again!!!');
+                    |  }
+                    """.trimMargin()
+                )
 
                 // verify yarn dependency resolution can run
-                assertTasksExecuted(":kotlin${if (targetName == "js") "" else targetName.capitalizeAsciiOnly()}StoreYarnLock")
+                assertTasksExecuted(":kotlinStoreYarnLock")
 
                 // verify there's no error in the ExecAsyncHandle thread management
                 assertOutputDoesNotContain("Exception in thread")
 
                 // Verify webpack starts and is aborted.
                 // (Webpack is launched using DeploymentHandle and runs continuously until Gradle stops the handle.)
-                val expectedMessage =
+                val expectedMessage = if (gradleVersion != GradleVersion.version(TestVersions.Gradle.G_8_12)) {
                     // language=text
                     """
-                    |[ExecAsyncHandle webpack webpack/bin/webpack.js ${sourceSetName}Main] started
-                    |[ExecAsyncHandle webpack webpack/bin/webpack.js ${sourceSetName}Main] finished {exitValue=?, failure=null}
-                    |[ExecAsyncHandle webpack webpack/bin/webpack.js ${sourceSetName}Main] aborted
+                    |[ExecAsyncHandle webpack webpack/bin/webpack.js jsMain] started
+                    |[ExecAsyncHandle webpack webpack/bin/webpack.js jsMain] finished {exitValue=?, failure=null}
+                    |[ExecAsyncHandle webpack webpack/bin/webpack.js jsMain] aborted
                     """.trimMargin()
-
+                } else {
+                    // language=text
+                    """
+                    |[ExecAsyncHandle webpack webpack/bin/webpack.js jsMain] started
+                    |[ExecAsyncHandle webpack webpack/bin/webpack.js jsMain] aborted
+                    |[ExecAsyncHandle webpack webpack/bin/webpack.js jsMain] failed org.gradle.internal.UncheckedException: java.lang.InterruptedException
+                    """.trimMargin()
+                }
                 assertEquals(
                     expectedMessage,
                     output
-                        .filterLinesStartingWith("[ExecAsyncHandle webpack webpack/bin/webpack.js ${sourceSetName}Main]")
+                        .filterLinesStartingWith("[ExecAsyncHandle webpack webpack/bin/webpack.js jsMain]")
                         // For some reason webpack doesn't close with a consistent exit code.
                         // We don't really care about the exit code, only that it _does_ exit.
                         // So, replace the exit code with a '?' to make the assertion stable.
@@ -161,10 +152,10 @@ abstract class AbstractWebContinuousBuildIT : KGPDaemonsBaseTest() {
                 assertEquals(
                     // language=text
                     """
-                    |[:${sourceSetName}BrowserDevelopmentRun] webpack-dev-server started webpack webpack/bin/webpack.js ${sourceSetName}Main
-                    |[:${sourceSetName}BrowserDevelopmentRun] webpack-dev-server stopped webpack webpack/bin/webpack.js ${sourceSetName}Main
+                    |[:jsBrowserDevelopmentRun] webpack-dev-server started webpack webpack/bin/webpack.js jsMain
+                    |[:jsBrowserDevelopmentRun] webpack-dev-server stopped webpack webpack/bin/webpack.js jsMain
                     """.trimMargin(),
-                    output.filterLinesStartingWith("[:${sourceSetName}BrowserDevelopmentRun] webpack")
+                    output.filterLinesStartingWith("[:jsBrowserDevelopmentRun] webpack")
                 )
             }
         }

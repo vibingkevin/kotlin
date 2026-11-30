@@ -6,14 +6,13 @@
 package org.jetbrains.kotlin.backend.konan.objcexport
 
 import org.jetbrains.kotlin.backend.konan.InternalKotlinNativeApi
+import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.psi.KtFile
-import kotlin.io.path.Path
-import kotlin.io.path.writeLines
 
 @InternalKotlinNativeApi
 fun ObjCExportLazy.dumpObjCHeader(files: Collection<KtFile>, outputFile: String, shouldExportKDoc: Boolean) {
     val lines = (this.generateBase() + files.flatMap { this.translate(it) })
         .flatMap { StubRenderer.render(it, shouldExportKDoc) + listOf("") }
 
-    Path(outputFile).writeLines(lines)
+    File(outputFile).writeLines(lines)
 }

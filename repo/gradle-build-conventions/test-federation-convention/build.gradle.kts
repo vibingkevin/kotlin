@@ -16,28 +16,30 @@ group = "org.jetbrains.kotlin"
 
 kotlin {
     @OptIn(ExperimentalKotlinGradlePluginApi::class, ExperimentalBuildToolsApi::class)
-    compilerVersion = embeddedKotlinVersion
-    coreLibrariesVersion = embeddedKotlinVersion
+    compilerVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation
     jvmToolchain(17)
 
     compilerOptions {
-        optIn.add("org.jetbrains.kotlin.testFederation.DelicateTestFederationApi")
-
         allWarningsAsErrors.set(true)
         freeCompilerArgs.add("-Xsuppress-version-warnings")
+
+        //youtrack.jetbrains.com/issue/KT-85412
+        moduleName.set(project.name)
     }
 }
 
-listOf(
-    org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main",
-    org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Test",
-    "compilePluginsBlocksPluginClasspathElements",
-).forEach { confName ->
-    project.configurations.named(confName) {
-        resolutionStrategy {
-            eachDependency {
-                if (this.requested.group == "org.jetbrains.kotlin") useVersion(embeddedKotlinVersion)
-            }
+project.configurations.named(org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Main") {
+    resolutionStrategy {
+        eachDependency {
+            if (this.requested.group == "org.jetbrains.kotlin") useVersion(libs.versions.kotlin.`for`.gradle.plugins.compilation.get())
+        }
+    }
+}
+
+project.configurations.named(org.jetbrains.kotlin.gradle.plugin.PLUGIN_CLASSPATH_CONFIGURATION_NAME + "Test") {
+    resolutionStrategy {
+        eachDependency {
+            if (this.requested.group == "org.jetbrains.kotlin") useVersion(libs.versions.kotlin.`for`.gradle.plugins.compilation.get())
         }
     }
 }
@@ -62,15 +64,15 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
-    implementation(kotlin("tooling-core", version = embeddedKotlinVersion))
+    implementation(kotlin("stdlib", version = libs.versions.kotlin.`for`.gradle.plugins.compilation.get()))
+    implementation(kotlin("tooling-core", version = libs.versions.kotlin.`for`.gradle.plugins.compilation.get()))
     implementation(libs.jackson.module.kotlin)
     implementation(libs.jackson.dataformat.yaml)
-    compileOnly(libs.develocity.gradlePlugin)
 
     testImplementation(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
     testRuntimeOnly(libs.junit.platform.launcher)
-    testImplementation(kotlin("test-junit5"))
+    testImplementation(kotlin("test-junit5", libs.versions.kotlin.`for`.gradle.plugins.compilation.get()))
     testImplementation(libs.opentest4j)
     testImplementation(gradleTestKit())
 

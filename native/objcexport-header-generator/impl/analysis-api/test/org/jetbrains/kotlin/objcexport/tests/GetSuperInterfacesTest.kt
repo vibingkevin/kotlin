@@ -1,13 +1,12 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.objcexport.tests
 
+import org.jetbrains.kotlin.analysis.api.analyze
 import org.jetbrains.kotlin.analysis.api.export.utilities.getDeclaredSuperInterfaceSymbols
-import org.jetbrains.kotlin.analysis.api.session.analyze
-import org.jetbrains.kotlin.analysis.api.session.useSiteSession
 import org.jetbrains.kotlin.export.test.InlineSourceCodeAnalysis
 import org.jetbrains.kotlin.export.test.getClassOrFail
 import org.junit.jupiter.api.Test
@@ -32,12 +31,11 @@ class GetSuperInterfacesTest(
         )
 
         analyze(file) {
-            val session = useSiteSession
-            val foo = session.getClassOrFail(file, "Foo")
+            val foo = getClassOrFail(file, "Foo")
 
             assertEquals(
-                listOf(session.getClassOrFail(file, "X"), session.getClassOrFail(file, "Y")),
-                session.getDeclaredSuperInterfaceSymbols(foo)
+                listOf(getClassOrFail(file, "X"), getClassOrFail(file, "Y")),
+                getDeclaredSuperInterfaceSymbols(foo)
             )
         }
     }
@@ -54,10 +52,9 @@ class GetSuperInterfacesTest(
         )
 
         analyze(file) {
-            val session = useSiteSession
             assertEquals(
-                listOf(session.getClassOrFail(file, "A"), session.getClassOrFail(file, "B")),
-                session.getDeclaredSuperInterfaceSymbols(session.getClassOrFail(file, "Foo"))
+                listOf(getClassOrFail(file, "A"), getClassOrFail(file, "B")),
+                getDeclaredSuperInterfaceSymbols(getClassOrFail(file, "Foo"))
             )
         }
     }
@@ -73,10 +70,9 @@ class GetSuperInterfacesTest(
         )
 
         analyze(file) {
-            val session = useSiteSession
             assertEquals(
-                listOf(session.getClassOrFail(file, "A"), session.getClassOrFail(file, "B")),
-                session.getDeclaredSuperInterfaceSymbols(session.getClassOrFail(file, "Foo"))
+                listOf(getClassOrFail(file, "A"), getClassOrFail(file, "B")),
+                getDeclaredSuperInterfaceSymbols(getClassOrFail(file, "Foo"))
             )
         }
     }

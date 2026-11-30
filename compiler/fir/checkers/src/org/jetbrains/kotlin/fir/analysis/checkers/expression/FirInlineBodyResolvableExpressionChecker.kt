@@ -5,7 +5,6 @@
 
 package org.jetbrains.kotlin.fir.analysis.checkers.expression
 
-import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.FirSession
@@ -13,11 +12,11 @@ import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
 import org.jetbrains.kotlin.fir.analysis.checkers.isArrayLambdaConstructor
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors
+import org.jetbrains.kotlin.fir.declarations.FirFunction
 import org.jetbrains.kotlin.fir.declarations.FirValueParameter
 import org.jetbrains.kotlin.fir.declarations.isInlinable
 import org.jetbrains.kotlin.fir.declarations.utils.isInline
 import org.jetbrains.kotlin.fir.expressions.*
-import org.jetbrains.kotlin.fir.isEnabled
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.types.isSomeFunctionType
@@ -35,7 +34,7 @@ object FirInlineBodyResolvableExpressionChecker : FirBasicExpressionChecker(MppC
     }
 
     class InlinableParameterContext(
-        private val inlineFunction: FirFunctionSymbol<*>,
+        private val inlineFunction: FirFunction,
         private val inlinableParameters: List<FirValueParameterSymbol>,
         private val session: FirSession,
     ) {
@@ -95,7 +94,7 @@ object FirInlineBodyResolvableExpressionChecker : FirBasicExpressionChecker(MppC
         context(context: CheckerContext)
         private fun isNonLocalReturnAllowed(): Boolean {
             val declarations = context.containingDeclarations
-            val inlineFunctionIndex = declarations.indexOf(inlineFunction)
+            val inlineFunctionIndex = declarations.indexOf(inlineFunction.symbol)
             if (inlineFunctionIndex == -1) return true
 
             for (i in (inlineFunctionIndex + 1) until declarations.size) {
@@ -146,12 +145,9 @@ object FirInlineBodyResolvableExpressionChecker : FirBasicExpressionChecker(MppC
 
                 val valueParameterOfOriginalInlineFunction = inlinableParameters.firstOrNull { it == resolvedArgumentSymbol }
                 if (valueParameterOfOriginalInlineFunction != null) {
-                    val calledFunctionIsInline = calledFunctionSymbol.isInline ||
-                            LanguageFeature.ConsiderLambdaArrayConstructorsInlinableInBodiesOfInlineFunctions.isEnabled() &&
-                            calledFunctionSymbol.isArrayLambdaConstructor()
                     val factory = when {
-                        calledFunctionIsInline -> when {
-                            !valueParameter.symbol.isInlinable(session) -> {
+                        calledFunctionSymbol.isInline -> when {
+                            !valueParameter.isInlinable(session) -> {
                                 FirErrors.USAGE_IS_NOT_INLINABLE
                             }
                             !valueParameterOfOriginalInlineFunction.isCrossinline &&
@@ -194,10 +190,7 @@ object FirInlineBodyResolvableExpressionChecker : FirBasicExpressionChecker(MppC
     }
 }
 
-fun createInlinableParameterContext(
-    function: FirFunctionSymbol<*>,
-    session: FirSession,
-): FirInlineBodyResolvableExpressionChecker.InlinableParameterContext {
-    val inlinableParameters = function.valueParameterSymbols.filter { it.isInlinable(session) }
+fun createInlinableParameterContext(function: FirFunction, session: FirSession): FirInlineBodyResolvableExpressionChecker.InlinableParameterContext {
+    val inlinableParameters = function.valueParameters.mapNotNull { p -> p.takeIf { it.isInlinable(session) }?.symbol }
     return FirInlineBodyResolvableExpressionChecker.InlinableParameterContext(function, inlinableParameters, session)
 }

@@ -78,8 +78,7 @@ class InterfaceDefaultMethodCallChecker(val jvmTarget: JvmTarget, project: Proje
         bindingContext: BindingContext
     ): CallableMemberDescriptor? {
         val parents = generateSequence({ startExpression.parent }) { it.parent }
-        var child: PsiElement = startExpression
-        for (parent in parents) {
+        parents.fold<PsiElement, PsiElement>(startExpression) { child, parent ->
             if (parent is KtClassBody &&
                 descriptorToSearch == bindingContext.get(BindingContext.CLASS, parent.parent)
             ) {
@@ -88,8 +87,7 @@ class InterfaceDefaultMethodCallChecker(val jvmTarget: JvmTarget, project: Proje
                     is KtProperty -> bindingContext.get(BindingContext.VARIABLE, child) as? PropertyDescriptor
                     else -> null
                 }
-            }
-            child = parent
+            } else parent
         }
 
         return null

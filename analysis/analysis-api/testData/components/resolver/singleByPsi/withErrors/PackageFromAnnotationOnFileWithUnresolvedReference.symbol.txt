@@ -1,8 +1,7 @@
 KtNameReferenceExpression(28,31): 'jvm'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin.jvm
     ]

@@ -42,11 +42,7 @@ class KotlinDaemonIT : KGPDaemonsBaseTest() {
     @DisplayName("Kotlin daemon is reused in multiproject")
     @GradleTest
     fun testDaemonMultiproject(gradleVersion: GradleVersion) {
-        project(
-            "multiprojectWithDependency",
-            gradleVersion,
-            kotlinDaemonIdleTimeout = null,
-        ) {
+        project("multiprojectWithDependency", gradleVersion) {
             gradleProperties.append(
                 "\nkotlin.compiler.execution.strategy=daemon"
             )
@@ -80,11 +76,7 @@ class KotlinDaemonIT : KGPDaemonsBaseTest() {
     @DisplayName("Client file is deleted on exit")
     @GradleTest
     fun testClientFileIsDeletedOnExit(gradleVersion: GradleVersion) {
-        project(
-            "kotlinProject",
-            gradleVersion,
-            kotlinDaemonIdleTimeout = null,
-        ) {
+        project("kotlinProject", gradleVersion) {
             build("assemble") {
                 val regex = "(?m)($CREATED_CLIENT_FILE_PREFIX|$EXISTING_CLIENT_FILE_PREFIX)(.+)$".toRegex()
                 val clientFiles = regex.findAll(output).map { Paths.get(it.groupValues[2]) }.toList()
@@ -138,10 +130,7 @@ class KotlinDaemonIT : KGPDaemonsBaseTest() {
         project(
             "jvmAndJsProject",
             gradleVersion,
-            buildJdk = jdk.location,
-            buildOptions = defaultBuildOptions
-                .suppressDeprecatedJdkWarningWithGradle814(gradleVersion, jdk)
-                .disableIsolatedProjectsBecauseOfJsAndWasmKT75899()
+            buildJdk = jdk.location
         ) {
             build(":jsLib:assemble")
             build("jvmLib:assemble") {

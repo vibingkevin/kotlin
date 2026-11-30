@@ -1,0 +1,34 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.OHIPCErrorCode>
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_CHECK_PARAM_ERROR // platform.IPCKit.OHIPCErrorCode/OH_IPC_CHECK_PARAM_ERROR|{}OH_IPC_CHECK_PARAM_ERROR[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_CHECK_PARAM_ERROR>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_CHECK_PARAM_ERROR.<get-OH_IPC_CHECK_PARAM_ERROR>|<get-OH_IPC_CHECK_PARAM_ERROR>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_CODE_OUT_OF_RANGE // platform.IPCKit.OHIPCErrorCode/OH_IPC_CODE_OUT_OF_RANGE|{}OH_IPC_CODE_OUT_OF_RANGE[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_CODE_OUT_OF_RANGE>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_CODE_OUT_OF_RANGE.<get-OH_IPC_CODE_OUT_OF_RANGE>|<get-OH_IPC_CODE_OUT_OF_RANGE>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_DEAD_REMOTE_OBJECT // platform.IPCKit.OHIPCErrorCode/OH_IPC_DEAD_REMOTE_OBJECT|{}OH_IPC_DEAD_REMOTE_OBJECT[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_DEAD_REMOTE_OBJECT>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_DEAD_REMOTE_OBJECT.<get-OH_IPC_DEAD_REMOTE_OBJECT>|<get-OH_IPC_DEAD_REMOTE_OBJECT>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_ERROR_CODE_BASE // platform.IPCKit.OHIPCErrorCode/OH_IPC_ERROR_CODE_BASE|{}OH_IPC_ERROR_CODE_BASE[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_ERROR_CODE_BASE>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_ERROR_CODE_BASE.<get-OH_IPC_ERROR_CODE_BASE>|<get-OH_IPC_ERROR_CODE_BASE>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_ERROR_CODE_MAX // platform.IPCKit.OHIPCErrorCode/OH_IPC_ERROR_CODE_MAX|{}OH_IPC_ERROR_CODE_MAX[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_ERROR_CODE_MAX>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_ERROR_CODE_MAX.<get-OH_IPC_ERROR_CODE_MAX>|<get-OH_IPC_ERROR_CODE_MAX>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_INNER_ERROR // platform.IPCKit.OHIPCErrorCode/OH_IPC_INNER_ERROR|{}OH_IPC_INNER_ERROR[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_INNER_ERROR>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_INNER_ERROR.<get-OH_IPC_INNER_ERROR>|<get-OH_IPC_INNER_ERROR>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_INVALID_USER_ERROR_CODE // platform.IPCKit.OHIPCErrorCode/OH_IPC_INVALID_USER_ERROR_CODE|{}OH_IPC_INVALID_USER_ERROR_CODE[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_INVALID_USER_ERROR_CODE>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_INVALID_USER_ERROR_CODE.<get-OH_IPC_INVALID_USER_ERROR_CODE>|<get-OH_IPC_INVALID_USER_ERROR_CODE>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_MEM_ALLOCATOR_ERROR // platform.IPCKit.OHIPCErrorCode/OH_IPC_MEM_ALLOCATOR_ERROR|{}OH_IPC_MEM_ALLOCATOR_ERROR[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_MEM_ALLOCATOR_ERROR>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_MEM_ALLOCATOR_ERROR.<get-OH_IPC_MEM_ALLOCATOR_ERROR>|<get-OH_IPC_MEM_ALLOCATOR_ERROR>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_PARCEL_READ_ERROR // platform.IPCKit.OHIPCErrorCode/OH_IPC_PARCEL_READ_ERROR|{}OH_IPC_PARCEL_READ_ERROR[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_PARCEL_READ_ERROR>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_PARCEL_READ_ERROR.<get-OH_IPC_PARCEL_READ_ERROR>|<get-OH_IPC_PARCEL_READ_ERROR>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_PARCEL_WRITE_ERROR // platform.IPCKit.OHIPCErrorCode/OH_IPC_PARCEL_WRITE_ERROR|{}OH_IPC_PARCEL_WRITE_ERROR[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_PARCEL_WRITE_ERROR>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_PARCEL_WRITE_ERROR.<get-OH_IPC_PARCEL_WRITE_ERROR>|<get-OH_IPC_PARCEL_WRITE_ERROR>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_SUCCESS // platform.IPCKit.OHIPCErrorCode/OH_IPC_SUCCESS|{}OH_IPC_SUCCESS[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_SUCCESS>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_SUCCESS.<get-OH_IPC_SUCCESS>|<get-OH_IPC_SUCCESS>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_USER_ERROR_CODE_MAX // platform.IPCKit.OHIPCErrorCode/OH_IPC_USER_ERROR_CODE_MAX|{}OH_IPC_USER_ERROR_CODE_MAX[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_USER_ERROR_CODE_MAX>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_USER_ERROR_CODE_MAX.<get-OH_IPC_USER_ERROR_CODE_MAX>|<get-OH_IPC_USER_ERROR_CODE_MAX>(){}[100]
+final const val platform.IPCKit.OHIPCErrorCode/OH_IPC_USER_ERROR_CODE_MIN // platform.IPCKit.OHIPCErrorCode/OH_IPC_USER_ERROR_CODE_MIN|{}OH_IPC_USER_ERROR_CODE_MIN[100]
+    final fun platform.IPCKit.OHIPCErrorCode/<get-OH_IPC_USER_ERROR_CODE_MIN>(): kotlin/UInt // platform.IPCKit.OHIPCErrorCode/OH_IPC_USER_ERROR_CODE_MIN.<get-OH_IPC_USER_ERROR_CODE_MIN>|<get-OH_IPC_USER_ERROR_CODE_MIN>(){}[100]

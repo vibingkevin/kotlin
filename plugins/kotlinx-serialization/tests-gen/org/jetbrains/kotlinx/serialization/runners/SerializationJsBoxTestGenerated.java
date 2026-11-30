@@ -112,12 +112,6 @@ public class SerializationJsBoxTestGenerated extends AbstractSerializationJsBoxT
   }
 
   @Test
-  @TestMetadata("encodeDefaultArrayContentEquals.kt")
-  public void testEncodeDefaultArrayContentEquals() {
-    run("encodeDefaultArrayContentEquals.kt");
-  }
-
-  @Test
   @TestMetadata("enumsAreCached.kt")
   public void testEnumsAreCached() {
     run("enumsAreCached.kt");
@@ -178,15 +172,15 @@ public class SerializationJsBoxTestGenerated extends AbstractSerializationJsBoxT
   }
 
   @Test
-  @TestMetadata("generics.kt")
-  public void testGenerics() {
-    run("generics.kt");
+  @TestMetadata("genericWithClassUpperBoundMultiModule.kt")
+  public void testGenericWithClassUpperBoundMultiModule() {
+    run("genericWithClassUpperBoundMultiModule.kt");
   }
 
   @Test
-  @TestMetadata("genericsExtended.kt")
-  public void testGenericsExtended() {
-    run("genericsExtended.kt");
+  @TestMetadata("generics.kt")
+  public void testGenerics() {
+    run("generics.kt");
   }
 
   @Test

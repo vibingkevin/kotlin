@@ -19,11 +19,11 @@ class SirSubscriptBuilder {
     var origin: SirOrigin = SirOrigin.Unknown
     var visibility: SirVisibility = SirVisibility.PUBLIC
     var documentation: String? = null
-    val attributes: MutableList<SirAttribute> = []
+    val attributes: MutableList<SirAttribute> = mutableListOf()
     var isOverride: Boolean = false
     var isInstance: Boolean = true
     var modality: SirModality = SirModality.UNSPECIFIED
-    val parameters: MutableList<SirParameter> = []
+    val parameters: MutableList<SirParameter> = mutableListOf()
     lateinit var returnType: SirType
     lateinit var getter: SirGetter
     var setter: SirSetter? = null

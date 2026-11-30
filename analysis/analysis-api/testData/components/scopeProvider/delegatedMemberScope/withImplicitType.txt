@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: /A.foo
   contextParameters: []
@@ -23,8 +22,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: foo
   origin: DELEGATED
-  psi: KtNamedFunction
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -43,11 +40,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtClass
   annotations: []
   callableId: /A.bar
   contextParameters: []
@@ -71,8 +66,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: bar
   origin: DELEGATED
-  psi: KtNamedFunction
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -91,5 +84,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: bar
   importableFqName: null

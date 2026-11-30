@@ -1,0 +1,7 @@
+package = platform.DriverDevelopmentKit.HidDdk
+headers = hid/hid_ddk_api.h hid/hid_ddk_types.h
+headerFilter = hid/**
+linkerOpts = -lhid.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

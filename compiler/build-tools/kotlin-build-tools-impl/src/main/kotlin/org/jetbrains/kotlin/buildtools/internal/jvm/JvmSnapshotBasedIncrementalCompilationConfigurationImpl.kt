@@ -14,7 +14,7 @@ import org.jetbrains.kotlin.buildtools.internal.*
 import java.nio.file.Path
 
 @Suppress("DEPRECATION_ERROR")
-internal class JvmSnapshotBasedIncrementalCompilationConfigurationImpl private constructor(
+internal class JvmSnapshotBasedIncrementalCompilationConfigurationImpl @Suppress("DEPRECATION") private constructor(
     workingDirectory: Path,
     sourcesChanges: SourcesChanges,
     dependenciesSnapshotFiles: List<Path>,
@@ -55,6 +55,7 @@ internal class JvmSnapshotBasedIncrementalCompilationConfigurationImpl private c
 
     override fun toBuilder(): Builder = deepCopy()
 
+    @Suppress("DEPRECATION")
     override fun deepCopy(): JvmSnapshotBasedIncrementalCompilationConfigurationImpl =
         JvmSnapshotBasedIncrementalCompilationConfigurationImpl(
             workingDirectory,
@@ -216,7 +217,7 @@ internal fun JvmSnapshotBasedIncrementalCompilationConfiguration.toOptions(): Ha
             override val dependenciesSnapshotFiles: List<Path>
                 get() = this@toOptions.dependenciesSnapshotFiles
 
-            @Suppress("DEPRECATION_ERROR")
+            @Suppress("DEPRECATION")
             override val shrunkClasspathSnapshot: Path
                 get() = this@toOptions.shrunkClasspathSnapshot
 

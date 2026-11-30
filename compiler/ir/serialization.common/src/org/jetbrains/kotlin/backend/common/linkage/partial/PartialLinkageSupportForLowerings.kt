@@ -38,6 +38,9 @@ val IrClass.partialLinkageStatus: ClassifierPartialLinkageStatus?
 interface PartialLinkageSupportForLowerings {
     val isEnabled: Boolean
 
+    /** Whether these lowerings have handled a PL error, including errors deferred to runtime reflection. */
+    val hasPatchedIr: Boolean
+
     fun renderAndLogLinkageError(
         partialLinkageCase: PartialLinkageCase,
         element: IrElement,
@@ -56,6 +59,7 @@ interface PartialLinkageSupportForLowerings {
     companion object {
         val DISABLED = object : PartialLinkageSupportForLowerings {
             override val isEnabled get() = false
+            override val hasPatchedIr get() = false
             override fun renderAndLogLinkageError(
                 partialLinkageCase: PartialLinkageCase,
                 element: IrElement,

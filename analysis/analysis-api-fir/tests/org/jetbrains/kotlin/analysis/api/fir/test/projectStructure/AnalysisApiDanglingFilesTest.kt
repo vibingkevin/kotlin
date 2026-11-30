@@ -5,15 +5,10 @@
 
 package org.jetbrains.kotlin.analysis.api.fir.test.projectStructure
 
+import org.jetbrains.kotlin.analysis.api.analyze
 import org.jetbrains.kotlin.analysis.api.platform.modification.publishGlobalModuleStateModificationEvent
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaDanglingFileModule
 import org.jetbrains.kotlin.analysis.api.projectStructure.isStable
-import org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol
-import org.jetbrains.kotlin.analysis.api.session.analyze
-import org.jetbrains.kotlin.analysis.api.session.canBeAnalysed
-import org.jetbrains.kotlin.analysis.api.session.useSiteModule
-import org.jetbrains.kotlin.analysis.api.symbols.symbol
-import org.jetbrains.kotlin.analysis.api.types.builtinTypes
 import org.jetbrains.kotlin.analysis.low.level.api.fir.test.configurators.LLSourceLikeTestConfigurator
 import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiExecutionTest
 import org.jetbrains.kotlin.psi.*
@@ -53,7 +48,7 @@ class AnalysisApiDanglingFilesTest : AbstractAnalysisApiExecutionTest("testData/
         analyze(codeFragmentExpression) {
             assertions.assertTrue(useSiteModule::class.isSubclassOf(KaDanglingFileModule::class))
 
-            val callableSymbol = codeFragmentExpression.resolveSuccessfulSymbol()
+            val callableSymbol = codeFragmentExpression.resolveSymbol()
 
             // Check whether the code fragment is configured correctly
             assertions.assertEquals(method, callableSymbol?.psi)
@@ -69,7 +64,7 @@ class AnalysisApiDanglingFilesTest : AbstractAnalysisApiExecutionTest("testData/
         analyze(codeFragmentCopyExpression) {
             assertions.assertTrue(useSiteModule::class.isSubclassOf(KaDanglingFileModule::class))
 
-            val callableSymbol = codeFragmentCopyExpression.resolveSuccessfulSymbol()
+            val callableSymbol = codeFragmentCopyExpression.resolveSymbol()
 
             // Check whether the code fragment copy is configured correctly
             assertions.assertEquals(method, callableSymbol?.psi)
@@ -121,7 +116,7 @@ class AnalysisApiDanglingFilesTest : AbstractAnalysisApiExecutionTest("testData/
             // unstable.
             assertions.assertFalse(useSiteModule.isStable) { "Expected the code fragment to be unstable." }
 
-            val callableSymbol = codeFragmentExpression.resolveSuccessfulSymbol()
+            val callableSymbol = codeFragmentExpression.resolveSymbol()
 
             // Check whether the code fragment is configured correctly.
             assertions.assertEquals(method, callableSymbol?.psi)
@@ -145,7 +140,7 @@ class AnalysisApiDanglingFilesTest : AbstractAnalysisApiExecutionTest("testData/
 
             assertions.assertFalse(useSiteModule.isStable) { "Expected the nested code fragment to be unstable." }
 
-            val callableSymbol = nestedCodeFragmentExpression.resolveSuccessfulSymbol()
+            val callableSymbol = nestedCodeFragmentExpression.resolveSymbol()
 
             // Check whether the code fragment is configured correctly.
             assertions.assertEquals(method, callableSymbol?.psi)

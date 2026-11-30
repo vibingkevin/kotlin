@@ -8,9 +8,9 @@ package org.jetbrains.kotlin.gradle
 import org.gradle.util.GradleVersion
 import org.jetbrains.kotlin.gradle.testbase.*
 import org.junit.jupiter.api.DisplayName
-import java.nio.file.Path
-import kotlin.io.path.absolutePathString
 import kotlin.io.path.deleteRecursively
+import kotlin.io.path.listDirectoryEntries
+import kotlin.io.path.pathString
 import kotlin.test.assertEquals
 import kotlin.test.assertNotEquals
 
@@ -34,20 +34,24 @@ class FusPluginIT : KGPBaseTest() {
                 """.trimIndent()
             }
 
-            validateFusFiles(
+            build(
                 "test-fus",
-                fusFilesType = listOf(FusFileType.KOTLIN_PROFILE_FILES),
-            ) { fusFiles ->
+                "-Pkotlin.session.logger.root.path=${projectPath.resolve(reportRelativePath).pathString}",
+            ) {
                 assertFilesCombinedContains(
-                    fusFiles,
+                    projectPath.resolve("$reportRelativePath/kotlin-profile").listDirectoryEntries(),
                     "$metricName=$metricValue",
                     "BUILD FINISHED"
                 )
             }
+            projectPath.resolve(reportRelativePath).deleteRecursively()
         }
     }
 
     @DisplayName("with configuration cache and project isolation")
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_0, TestVersions.Gradle.G_8_1],
+    )
     @GradleTest
     fun withConfigurationCacheAndProjectIsolation(gradleVersion: GradleVersion) {
         val executionTimeValue = "EXECUTION_METRIC_VALUE"
@@ -77,17 +81,13 @@ class FusPluginIT : KGPBaseTest() {
                 }
             }
 
-            val fusReportRootDirectory = projectPath.resolve(reportRelativePath)
-
-            validateFusFiles(
+            build(
                 "test-fus",
-                buildAction = BuildActions.build,
-                fusFilesType = listOf(FusFileType.KOTLIN_PROFILE_FILES),
-                fusReportRootDirectory = fusReportRootDirectory,
-                buildAssertions = { assertConfigurationCacheStored() }
-            ) { fusFiles ->
+                "-Pkotlin.session.logger.root.path=${projectPath.resolve(reportRelativePath).pathString}",
+            ) {
+                assertConfigurationCacheStored()
                 assertFilesCombinedContains(
-                    fusFiles,
+                    projectPath.resolve("$reportRelativePath/kotlin-profile").listDirectoryEntries(),
                     "app=$executionTimeValue",
                     "lib=$executionTimeValue",
                     "$configurationTimeMetricName=app",
@@ -96,40 +96,39 @@ class FusPluginIT : KGPBaseTest() {
                 )
             }
 
-            val firstBuildId = checkBuildReportIdInFusReportAndReturn(fusReportRootDirectory)
+            val firstBuildId = checkBuildReportIdInFusReportAndReturn()
 
-            fusReportRootDirectory.deleteRecursively()
+            projectPath.resolve(reportRelativePath).deleteRecursively()
             build("clean")
 
-            validateFusFiles(
+            build(
                 "test-fus",
-                buildAction = BuildActions.build,
-                fusFilesType = listOf(FusFileType.KOTLIN_PROFILE_FILES),
-                fusReportRootDirectory = fusReportRootDirectory,
-                buildAssertions = { assertConfigurationCacheReused() }
-            ) { fusFiles ->
+                "-Pkotlin.session.logger.root.path=${projectPath.resolve(reportRelativePath).pathString}",
+            ) {
+                assertConfigurationCacheReused()
+
                 assertFilesCombinedContains(
-                    fusFiles,
+                    projectPath.resolve("$reportRelativePath/kotlin-profile").listDirectoryEntries(),
                     "$configurationTimeMetricName=app",
                     "$configurationTimeMetricName=lib",
                     "BUILD FINISHED"
                 )
             }
 
-            val secondBuildId = checkBuildReportIdInFusReportAndReturn(fusReportRootDirectory)
+            val secondBuildId = checkBuildReportIdInFusReportAndReturn()
 
             assertNotEquals(firstBuildId, secondBuildId, "Build is should be unique for every build")
 
-            fusReportRootDirectory.deleteRecursively()
+            projectPath.resolve(reportRelativePath).deleteRecursively()
         }
     }
 
-    private fun checkBuildReportIdInFusReportAndReturn(fusReportRootDirectory: Path): String {
-        val fusReports = fusReportRootDirectory.resolve("kotlin-profile").toFile().listFiles()
+    private fun TestProject.checkBuildReportIdInFusReportAndReturn(): String {
+        val fusReports = projectPath.resolve(reportRelativePath).toFile().resolve("kotlin-profile").listFiles()
         val buildIds = fusReports?.filter { !it.name.endsWith(".finish-profile") }?.map { it.readText().lines()[0] }
             ?.distinct() //the first line is build id
         assertEquals(1, buildIds?.size, "Build is in all FUS files should be the same.")
-        return buildIds!![0] //all checks were made on the assertion above
+        return buildIds?.get(0)!! //all checks were made on the assertion above
     }
 
     @DisplayName("test override metrics for fus-statistics-gradle-plugin")
@@ -148,18 +147,38 @@ class FusPluginIT : KGPBaseTest() {
                 """.trimIndent()
             }
 
-            validateFusFiles(
+            build(
                 "test-fus", "test-fus-second",
-                fusFilesType = listOf(FusFileType.KOTLIN_PROFILE_FILES),
-            ) { fusFiles ->
+                "-Pkotlin.session.logger.root.path=${projectPath.resolve(reportRelativePath).pathString}",
+            ) {
                 //Metrics should not be overridden and both metrics should be in the file
                 assertFilesCombinedContains(
-                    fusFiles,
+                    projectPath.resolve("$reportRelativePath/kotlin-profile").listDirectoryEntries(),
                     "Build: ",
                     "$metricName=1",
                     "$metricName=2",
                     "BUILD FINISHED"
                 )
+            }
+            projectPath.resolve(reportRelativePath).deleteRecursively()
+        }
+    }
+
+    @DisplayName("test invalid fus report directory")
+    @GradleTest
+    fun testInvalidFusReportDir(gradleVersion: GradleVersion) {
+        project("simpleProject", gradleVersion) {
+            buildGradle.modify {
+                """
+                ${applyFusPluginAndCreateTestFusTask(it)}
+                
+                ${registerTaskAndReportMetric("test-fus", "metricName", "metricValue")}
+                
+                """.trimIndent()
+            }
+
+            build("test-fus", "-Pkotlin.session.logger.root.path=") {
+                assertOutputContains("Fus metrics wont be collected")
             }
         }
     }
@@ -183,30 +202,32 @@ class FusPluginIT : KGPBaseTest() {
                 }
             }
 
-            validateFusFiles(
+            build(
                 "assemble",
-                fusFilesType = listOf(FusFileType.KOTLIN_PROFILE_FILES),
-            ) { fusFiles ->
+                "-Pkotlin.session.logger.root.path=${projectPath.resolve(reportRelativePath).pathString}",
+            ) {
                 assertFilesCombinedContains(
-                    fusFiles,
+                    projectPath.resolve("$reportRelativePath/kotlin-profile").listDirectoryEntries(),
                     "subProjectA=value",
                     "subProjectB=value",
                     "BUILD FINISHED"
                 )
             }
 
-            //the second build reports the same configuration metrics from the configuration cache
-            validateFusFiles(
+            projectPath.resolve(reportRelativePath).deleteRecursively()
+
+            build(
                 "assemble",
-                fusFilesType = listOf(FusFileType.KOTLIN_PROFILE_FILES),
-            ) { fusFiles ->
+                "-Pkotlin.session.logger.root.path=${projectPath.resolve(reportRelativePath).pathString}",
+            ) {
                 assertFilesCombinedContains(
-                    fusFiles,
+                    projectPath.resolve("$reportRelativePath/kotlin-profile").listDirectoryEntries(),
                     "subProjectA=value",
                     "subProjectB=value",
                     "BUILD FINISHED"
                 )
             }
+            projectPath.resolve(reportRelativePath).deleteRecursively()
         }
     }
 

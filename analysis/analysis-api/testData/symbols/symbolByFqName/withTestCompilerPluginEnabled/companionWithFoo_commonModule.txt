@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: test/WithGeneratedCompanion.Companion
   classKind: COMPANION_OBJECT
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Companion
   origin: PLUGIN
-  psi: null
-  realPsi: null
   superTypes: [
     KaUsualClassType:
       annotations: []

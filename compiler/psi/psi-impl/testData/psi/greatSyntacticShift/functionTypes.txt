@@ -21,7 +21,7 @@ KtFile: functionTypes.kt
   PsiErrorElement:Expecting a top level declaration
     PsiElement(IDENTIFIER)('n')
   PsiWhiteSpace(' ')
-  FUNCTION
+  FUN
     PsiErrorElement:Expecting a top level declaration
       <empty list>
     BLOCK

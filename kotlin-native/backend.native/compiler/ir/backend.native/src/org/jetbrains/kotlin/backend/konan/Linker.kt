@@ -5,41 +5,26 @@ import org.jetbrains.kotlin.backend.konan.util.toObsoleteKind
 import org.jetbrains.kotlin.config.CommonConfigurationKeys
 import org.jetbrains.kotlin.config.nativeBinaryOptions.AndroidProgramType
 import org.jetbrains.kotlin.config.nativeBinaryOptions.BinaryOptions
+import org.jetbrains.kotlin.config.nativeBinaryOptions.GC
+import org.jetbrains.kotlin.config.nativeBinaryOptions.MemoryManagerMode
 import org.jetbrains.kotlin.konan.KonanExternalToolFailure
 import org.jetbrains.kotlin.konan.TempFiles
 import org.jetbrains.kotlin.konan.config.NativeConfigurationKeys
 import org.jetbrains.kotlin.konan.exec.Command
+import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.konan.library.components.nativeIncludedBinaries
 import org.jetbrains.kotlin.konan.library.linkerOpts
 import org.jetbrains.kotlin.konan.target.CompilerOutputKind
 import org.jetbrains.kotlin.konan.target.Family
+import org.jetbrains.kotlin.konan.target.HostManager
+import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.konan.target.LinkerArguments
+import org.jetbrains.kotlin.konan.target.OhosConfigurables
 import org.jetbrains.kotlin.konan.target.LinkerOutputKind
 import org.jetbrains.kotlin.library.metadata.isCInteropLibrary
 import org.jetbrains.kotlin.library.uniqueName
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
-import kotlin.io.path.createDirectories
-import kotlin.io.path.deleteExisting
-import kotlin.io.path.deleteIfExists
 import kotlin.io.path.name
 import kotlin.io.path.pathString
-
-private data class ExecutableTarget(
-        val path: String,
-        val flags: List<String>
-)
-
-private fun List<String>.asLinkerArgs(useCompilerDriverAsLinker: Boolean): List<String> {
-    if (useCompilerDriverAsLinker) return this
-    return flatMap { arg ->
-        if (arg.startsWith("-Wl,")) {
-            arg.substring(4).split(',')
-        } else {
-            listOf(arg)
-        }
-    }
-}
 
 internal fun determineLinkerOutput(context: NativeBackendPhaseContext): LinkerOutputKind =
         when (context.config.produce) {
@@ -68,10 +53,10 @@ internal fun determineLinkerOutput(context: NativeBackendPhaseContext): LinkerOu
 
 // TODO: We have a Linker.kt file in the shared module.
 internal class Linker(
-        private val config: NativeSecondStageCompilationConfig,
-        private val linkerOutput: LinkerOutputKind,
-        private val outputFiles: OutputFiles,
-        private val tempFiles: TempFiles,
+    private val config: NativeSecondStageCompilationConfig,
+    private val linkerOutput: LinkerOutputKind,
+    private val outputFiles: OutputFiles,
+    private val tempFiles: TempFiles,
 ) {
     private val platform = config.platform
     private val linker = platform.linker
@@ -84,7 +69,6 @@ internal class Linker(
             objectFiles: List<ObjectFile>,
             dependenciesTrackingResult: DependenciesTrackingResult,
             caches: ResolvedCacheBinaries,
-            extraLinkerFlags: List<String> = emptyList()
     ): List<Command> {
         val nativeDependencies = dependenciesTrackingResult.nativeDependenciesToLink
 
@@ -94,87 +78,204 @@ internal class Linker(
             library.nativeIncludedBinaries(config.target)?.nativeIncludedBinaryFilePaths?.map { it.pathString }.orEmpty()
         }
 
-        val libraryProvidedLinkerFlags = dependenciesTrackingResult.allNativeDependencies.flatMap { it.linkerOpts }
-        return runLinker(outputFile, objectFiles, includedBinaries, libraryProvidedLinkerFlags, extraLinkerFlags, caches)
+        val libraryProvidedLinkerFlags = dependenciesTrackingResult.allNativeDependencies.map { it.linkerOpts }.flatten()
+        return runLinker(outputFile, objectFiles, includedBinaries, libraryProvidedLinkerFlags, caches)
     }
 
-    private fun resolveExecutableTarget(outputFile: String): ExecutableTarget = when (config.produce) {
-        CompilerOutputKind.TEST_BUNDLE -> {
-            require(target.family.isAppleFamily) {
-                "Test Bundle requires a target belonging to Apple family"
+    private fun buildModuleIncludesLinkerFlags(): List<String> {
+        val moduleIncludeOnly = config.moduleIncludeOnly
+        val moduleIncludes = config.moduleIncludes
+        val runtimeName = config.runtimeName
+        val stdlibName = config.stdlibName
+        val outputModule = config.outputModule
+        if (moduleIncludeOnly.isEmpty()) return emptyList()
+
+        val stubsDir = tempFiles.create("module_stub_libs")
+        stubsDir.mkdirs()
+
+        val stubModules = moduleIncludes.keys.toMutableSet()
+        stubModules += runtimeName
+        stubModules += stdlibName
+
+        val emptyCSource = File(stubsDir, "empty.c").also { it.writeBytes(ByteArray(0)) }
+        for (moduleName in stubModules) {
+            val stubSo = File(stubsDir, "lib${moduleName}.so")
+            if (!stubSo.exists) {
+                val compilerCmd = config.clang.clangCXX(
+                        "-shared", "-nostdlib",
+                        "-o", stubSo.absolutePath,
+                        emptyCSource.absolutePath
+                )
+                Command(compilerCmd).getResult(withErrors = false, handleError = false)
             }
-            val bundleDir = Path(outputFile)
-            val name = bundleDir.name.removeSuffix(config.produce.suffix())
-            val bundleRelativePath = if (target.family == Family.OSX) "Contents/MacOS/$name" else name
-
-            ExecutableTarget(
-                    path = bundleDir.resolve(bundleRelativePath).absolutePathString(),
-                    flags = listOf("-bundle", "-dead_strip")
-            )
         }
-        CompilerOutputKind.FRAMEWORK -> {
-            val framework = Path(outputFile)
-            val dylibName = framework.name.removeSuffix(".framework")
-            val dylibRelativePath = when (target.family) {
-                Family.IOS, Family.TVOS, Family.WATCHOS -> dylibName
-                Family.OSX -> "Versions/A/$dylibName"
-                else -> error("Unsupported target family for Framework: $target")
+
+        val flags = mutableListOf("-L${stubsDir.absolutePath}")
+        for (moduleName in moduleIncludes.keys.filter { it != outputModule}) {
+            flags += "-l${moduleName}"
+        }
+        flags += "-l${runtimeName}"
+        flags += "-l${stdlibName}"
+        return flags
+    }
+
+    private fun asLinkerArgs(args: List<String>): List<String> {
+        if (linker.useCompilerDriverAsLinker) {
+            return args
+        }
+
+        val result = mutableListOf<String>()
+        for (arg in args) {
+            // If user passes compiler arguments to us - transform them to linker ones.
+            if (arg.startsWith("-Wl,")) {
+                result.addAll(arg.substring(4).split(','))
+            } else {
+                result.add(arg)
             }
-
-            ExecutableTarget(
-                    path = framework.resolve(dylibRelativePath).absolutePathString(),
-                    flags = listOf("-dead_strip", "-install_name", "@rpath/${framework.name}/$dylibRelativePath")
-            )
         }
-        else -> {
-            val flags = if (target.family.isAppleFamily) {
-                when (config.produce) {
-                    CompilerOutputKind.DYNAMIC_CACHE -> listOf("-install_name", outputFiles.dynamicCacheInstallName)
-                    else -> listOf("-dead_strip")
-                }
-            } else emptyList()
-
-            ExecutableTarget(outputFiles.nativeBinaryFile, flags)
-        }
+        return result
     }
 
-    private fun prepareFileSystem(executablePath: String) {
-        val file = Path(executablePath)
-        file.parent.createDirectories()
-        file.deleteIfExists()
+    private fun stubObjectsForTarget(): List<ObjectFile> {
+        if (target != KonanTarget.OHOS_ARM64 && target != KonanTarget.MACOS_ARM64) return emptyList()
+        if (!config.enableStackmap) return emptyList()
+        // `moduleIncludeOnly.isNotEmpty()` ≡ "modular/split build AND this binary is not the runtime carrier".
+        if (config.moduleIncludeOnly.isNotEmpty()) return emptyList()
+        // Kotlin 2.4 represents separately linked cache artifacts explicitly. Keep the
+        // trampoline providers in the final runtime carrier instead of every cache.
+        if (!config.isFinalBinary) return emptyList()
+
+        val stubsDir = "${config.distribution.konanHome}/konan/targets/${target.name}/stubs_objs"
+        return listOf(
+                "N2KStub.o",
+                "K2NStub.o",
+                "K2RStub.o",
+                "KonanStartStub.o",
+                "EnterKotlinFromCppStub.o",
+        ).map { "$stubsDir/$it" }
     }
+
+    private fun ohosProfileRuntimeLinkage(): ProfileRuntimeLinkage =
+            profileRuntimeLinkage(config.pgoMode, linkerOutput) {
+                val configurables = platform.configurables as OhosConfigurables
+                val llvmVersion = checkNotNull(configurables.llvmVersion) { "llvmVersion is not configured for $target" }
+                ohosProfileRuntimeArchivePath(configurables.absoluteTargetToolchain, llvmVersion)
+            }
 
     private fun runLinker(
             outputFile: String,
             objectFiles: List<ObjectFile>,
             includedBinaries: List<String>,
             libraryProvidedLinkerFlags: List<String>,
-            extraLinkerFlags: List<String>,
             caches: ResolvedCacheBinaries,
     ): List<Command> {
+        val additionalLinkerArgs: List<String>
+        val executable: String
 
-        val [executablePath, produceKindFlags] = resolveExecutableTarget(outputFile).also {
-            prepareFileSystem(it.path)
+        when (config.produce) {
+            CompilerOutputKind.TEST_BUNDLE -> {
+                val bundleDir = File(outputFile)
+                val name = bundleDir.name.removeSuffix(config.produce.suffix())
+                require(target.family.isAppleFamily)
+                val bundleRelativePath = if (target.family == Family.OSX) "Contents/MacOS/$name" else name
+                additionalLinkerArgs = listOf("-bundle", "-dead_strip")
+                val bundlePath = bundleDir.child(bundleRelativePath)
+                bundlePath.parentFile.mkdirs()
+                executable = bundlePath.absolutePath
+            }
+            CompilerOutputKind.FRAMEWORK -> {
+                val framework = File(outputFile)
+                val dylibName = framework.name.removeSuffix(".framework")
+                val dylibRelativePath = when (target.family) {
+                    Family.IOS,
+                    Family.TVOS,
+                    Family.WATCHOS -> dylibName
+                    Family.OSX -> "Versions/A/$dylibName"
+                    else -> error(target)
+                }
+                additionalLinkerArgs = listOf("-dead_strip", "-install_name", "@rpath/${framework.name}/$dylibRelativePath")
+                val dylibPath = framework.child(dylibRelativePath)
+                dylibPath.parentFile.mkdirs()
+                executable = dylibPath.absolutePath
+            }
+            else -> {
+                additionalLinkerArgs = if (target.family.isAppleFamily) {
+                    when (config.produce) {
+                        CompilerOutputKind.DYNAMIC_CACHE ->
+                            listOf("-install_name", outputFiles.dynamicCacheInstallName)
+                        else -> listOf("-dead_strip")
+                    }
+                } else {
+                    emptyList()
+                }
+                executable = outputFiles.nativeBinaryFile
+            }
         }
+        File(executable).delete()
 
-        val driverLinkerFlags = config.configuration.getNotNull(NativeConfigurationKeys.LINKER_ARGS)
-                .asLinkerArgs(linker.useCompilerDriverAsLinker)
-        val linkerArgs = driverLinkerFlags + libraryProvidedLinkerFlags + produceKindFlags + extraLinkerFlags
+        val moduleIncludesFlags = buildModuleIncludesLinkerFlags()
+
+        val stubObjects = stubObjectsForTarget()
+        val libcrtFile = if (
+            config.gc == GC.CONCURRENT_MARK_AND_COPY ||
+            config.allocationMode == AllocationMode.CRT ||
+            config.memoryManagerMode == MemoryManagerMode.RUNTIME_SWITCH
+        ) {
+            File(config.distribution.defaultNatives(target)).child("libcrt.so").also { file ->
+                check(file.exists) {
+                    "libcrt.so not found at ${file.absolutePath}. " +
+                            "gc=cmc / allocator=crt / runtimeSwitchMemoryManager=true requires a CRT-enabled distribution."
+                }
+            }
+        } else {
+            null
+        }
+        val cmcDynamicLibraries = libcrtFile?.let { listOf(it.absolutePath) } ?: emptyList()
+        // Add an rpath to the dist native dir so an in-place run resolves it. (ELF/ohos
+        // doesn't need this: libcrt.so is found via the app's native-lib search path.)
+        val appleLibcrtRpath = if (libcrtFile != null && target.family.isAppleFamily) {
+            listOf("-rpath", libcrtFile.parentFile.absolutePath)
+        } else {
+            emptyList()
+        }
+        val profileRuntime = ohosProfileRuntimeLinkage()
+        var linkerArgs = asLinkerArgs(config.configuration.getNotNull(NativeConfigurationKeys.LINKER_ARGS)) +
+                caches.dynamic +
+                libraryProvidedLinkerFlags + additionalLinkerArgs + moduleIncludesFlags + appleLibcrtRpath +
+                (if (config.enableThinLTO) config.thinLtoLinkerOptions() else emptyList()) +
+                profileRuntime.linkerArgs
 
         return with(linker) {
             LinkerArguments(
                     tempFiles = tempFiles,
-                    objectFiles = objectFiles,
-                    executable = executablePath,
-                    staticLibraries = linker.linkStaticLibraries(includedBinaries) + caches.static,
-                    dynamicLibraries = caches.dynamic,
+                    objectFiles = objectFiles + stubObjects,
+                    executable = executable,
+                    staticLibraries = linker.linkStaticLibraries(includedBinaries) + caches.static + profileRuntime.staticLibraries,
+                    dynamicLibraries = caches.dynamic + cmcDynamicLibraries,
                     linkerArgs = linkerArgs,
                     optimize = optimize,
                     debug = debug,
                     kind = linkerOutput,
                     outputDsymBundle = outputFiles.symbolicInfoFile,
                     sanitizer = config.sanitizer?.toObsoleteKind(),
-            ).finalLinkCommands()
+            ).finalLinkCommands().map { command ->
+                val distributor = config.thinLtoDistributor
+                if (config.enableThinLTO && HostManager.hostIsMingw) {
+                    Command(listOf(config.windowsThinLtoLinkerPath) + command.args, command.redirectInputFile, command.workingDirectory)
+                } else if (distributor != null &&
+                        java.io.File(command.argsWithExecutable.first()).name == "ld.lld") {
+                    DistributedThinLtoLink(
+                            command.argsWithExecutable, command.redirectInputFile, command.workingDirectory,
+                            DistributedThinLtoSettings(
+                                    llvmHome = java.io.File(platform.absoluteLlvmHome),
+                                    plugin = java.io.File(config.thinLtoPluginPath),
+                                    worker = java.io.File(config.thinLtoWorkerPath),
+                                    jobs = config.thinLtoJobs,
+                                    distributor = distributor,
+                                    target = target,
+                            ))
+                } else command
+            }
         }
     }
 }
@@ -201,7 +302,6 @@ internal fun runLinkerCommands(context: NativeBackendPhaseContext, commands: Lis
     } else null
 
     val extraUserSetupInfo = run {
-        // Note: The order of libraries is not important.
         context.config.resolvedLibraries.getFullList()
                 .filter { it.isCInteropLibrary() }
                 .mapNotNull { library ->

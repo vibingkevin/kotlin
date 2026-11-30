@@ -32,7 +32,7 @@ object TestGeneratorForJUnit5 : AbstractTestGenerator() {
     }
 
     private fun Printer.generateSmokeTestAnnotation() {
-        println("@MustRunAlways")
+        println("@SmokeTest")
     }
 
     private fun Printer.generateNestedAnnotation(isNested: Boolean) {
@@ -69,7 +69,6 @@ object TestGeneratorForJUnit5 : AbstractTestGenerator() {
         testClass: TestGroup.TestClass,
         dryRun: Boolean,
         allowGenerationOnTeamCity: Boolean,
-        tolerateEmptyModels: Boolean,
         mainClassName: String?,
     ): GenerationResult {
         val generatorInstance = TestGeneratorInstance(
@@ -79,7 +78,7 @@ object TestGeneratorForJUnit5 : AbstractTestGenerator() {
             testClass.testModels,
             mainClassName,
         )
-        return generatorInstance.generateAndSave(dryRun, allowGenerationOnTeamCity, tolerateEmptyModels)
+        return generatorInstance.generateAndSave(dryRun, allowGenerationOnTeamCity)
     }
 
     private class TestGeneratorInstance(
@@ -97,8 +96,8 @@ object TestGeneratorForJUnit5 : AbstractTestGenerator() {
             baseDir + "/" + this.suiteClassPackage.replace(".", "/") + "/" + this.suiteClassName + ".java"
 
         @Throws(IOException::class)
-        fun generateAndSave(dryRun: Boolean, allowGenerationOnTeamCity: Boolean, tolerateEmptyModels: Boolean): GenerationResult {
-            val generatedCode = generate(tolerateEmptyModels)
+        fun generateAndSave(dryRun: Boolean, allowGenerationOnTeamCity: Boolean): GenerationResult {
+            val generatedCode = generate()
 
             val testSourceFile = File(testSourceFilePath)
             val changed = if (!dryRun) {
@@ -114,7 +113,7 @@ object TestGeneratorForJUnit5 : AbstractTestGenerator() {
             return GenerationResult(changed, testSourceFilePath)
         }
 
-        private fun generate(tolerateEmptyModels: Boolean): String {
+        private fun generate(): String {
             val out = StringBuilder()
             val p = Printer(out, indentUnit = Printer.TWO_SPACE_INDENT)
 
@@ -199,7 +198,7 @@ object TestGeneratorForJUnit5 : AbstractTestGenerator() {
                 }
             }
 
-            generateTestClass(p, model, tolerateEmptyModels, isNested = false)
+            generateTestClass(p, model, isNested = false)
             return out.toString()
         }
 
@@ -270,7 +269,6 @@ object TestGeneratorForJUnit5 : AbstractTestGenerator() {
         private fun generateTestClass(
             p: Printer,
             testClassModel: TestClassModel,
-            tolerateEmptyModels: Boolean,
             isNested: Boolean,
         ) {
             p.generateNestedAnnotation(isNested)
@@ -289,28 +287,26 @@ object TestGeneratorForJUnit5 : AbstractTestGenerator() {
 
             var first = true
 
-            if (!testClassModel.isEmpty) {
-                for (methodModel in testMethods) {
-                    if (first) {
-                        first = false
-                    } else {
-                        p.println()
-                    }
-
-                    generateTestMethod(p, methodModel)
-                }
-            } else if (!tolerateEmptyModels) {
-                throw IllegalStateException("Test class ${testClassModel.name}: ${testClassModel.testKClass} (with data at ${testClassModel.dataString}) is empty. Please remove it")
-            }
-
-            for (innerTestClass in innerTestClasses) {
+            for (methodModel in testMethods) {
                 if (first) {
                     first = false
                 } else {
                     p.println()
                 }
 
-                generateTestClass(p, innerTestClass, tolerateEmptyModels, true)
+                generateTestMethod(p, methodModel)
+            }
+
+            for (innerTestClass in innerTestClasses) {
+                if (!innerTestClass.isEmpty) {
+                    if (first) {
+                        first = false
+                    } else {
+                        p.println()
+                    }
+
+                    generateTestClass(p, innerTestClass, true)
+                }
             }
 
             p.popIndent()

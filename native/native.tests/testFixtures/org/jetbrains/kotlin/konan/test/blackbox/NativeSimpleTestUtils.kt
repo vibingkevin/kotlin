@@ -14,6 +14,7 @@ import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.TestCompilat
 import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestExecutable
 import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRunChecks
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.Binaries
+import org.jetbrains.kotlin.konan.test.blackbox.support.settings.BinaryLibraryKind
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.KotlinNativeTargets
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.Settings
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.Timeouts
@@ -104,6 +105,32 @@ internal class ExecutableBuilder(
         )
 }
 
+/**
+ * Builds a host program or OHOS-style dynamic library with IC flags (see [compileMainWithIc]).
+ */
+internal class MainLinkBuilder(
+    private val hostTest: AbstractNativeSimpleTest,
+    rootDir: File,
+    targetSrc: String,
+    dependencies: List<TestCompilationDependency<*>>,
+    private val produceDynamic: Boolean,
+) : ArtifactBuilder<CompiledMainLink>(hostTest, rootDir, targetSrc, dependencies) {
+    private val freeCompilerArgs = mutableListOf<String>()
+
+    operator fun String.unaryPlus() {
+        freeCompilerArgs.add(this)
+    }
+
+    override fun build(sourcesDir: File, outputDir: File, dependencies: List<TestCompilationDependency<*>>) =
+        hostTest.compileMainWithIc(
+            sourcesDir,
+            tryPassSystemCacheDirectory = false,
+            freeCompilerArgs = if (freeCompilerArgs.isEmpty()) TestCompilerArgs.EMPTY else TestCompilerArgs(freeCompilerArgs),
+            dependencies = dependencies,
+            produceDynamic = produceDynamic,
+        )
+}
+
 val AbstractNativeSimpleTest.buildDir: File get() = testRunSettings.get<Binaries>().testBinariesDir
 val AbstractNativeSimpleTest.targets: KotlinNativeTargets get() = testRunSettings.get()
 
@@ -167,6 +194,64 @@ internal class CompiledExecutable(
     val executableFile: File get() = compilationResult.resultingArtifact.executableFile
 
     val testExecutable by lazy { TestExecutable.fromCompilationResult(testCase, compilationResult) }
+}
+
+/** Host program or cross-compiled dynamic library produced with IC compiler flags. */
+class CompiledMainLink(
+    val testCase: TestCase,
+    val outputFile: File,
+    val testExecutable: TestExecutable?,
+) {
+    val executableFile: File get() = outputFile
+}
+
+/**
+ * One-stage link with per-file IC flags (used by [AbstractNativeIncrementalCompilationTest]).
+ * [produceDynamic] matches KMP `linkDebugSharedOhos*` (no test runner / device execution).
+ */
+internal fun AbstractNativeSimpleTest.compileMainWithIc(
+    sourcesDir: File,
+    tryPassSystemCacheDirectory: Boolean,
+    freeCompilerArgs: TestCompilerArgs,
+    dependencies: List<TestCompilationDependency<*>>,
+    produceDynamic: Boolean,
+): CompiledMainLink {
+    // Do not pass -Xpartial-linkage=disable: the flag is deprecated and ignored (PL is always on);
+    // it only produces deprecation diagnostics that fail the test.
+    val icFreeCompilerArgs = freeCompilerArgs
+
+    if (produceDynamic) {
+        val moduleName = sourcesDir.name.removeSuffix(".kt")
+        val module = TestModule.Exclusive(moduleName, emptySet(), emptySet(), emptySet())
+        sourcesDir.walkTopDown()
+            .filter { it.isFile && it.extension == "kt" }
+            .forEach { file -> module.files += TestFile.createCommitted(file, module) }
+        val testCase = TestCase(
+            id = TestCaseId.Named(moduleName),
+            kind = TestKind.STANDALONE_NO_TR,
+            modules = setOf(module),
+            freeCompilerArgs = icFreeCompilerArgs,
+            nominalPackageName = PackageName.EMPTY,
+            checks = TestRunChecks.Default(testRunSettings.get<Timeouts>().executionTimeout),
+            extras = TestCase.NoTestRunnerExtras(),
+        ).apply { initialize(null, null) }
+        val family = testRunSettings.get<KotlinNativeTargets>().testTarget.family
+        val artifact = TestCompilationArtifact.BinaryLibrary(
+            buildDir.resolve("${family.dynamicPrefix}app.${family.dynamicSuffix}")
+        )
+        BinaryLibraryCompilation(
+            settings = testRunSettings,
+            freeCompilerArgs = testCase.freeCompilerArgs,
+            sourceModules = testCase.modules,
+            dependencies = dependencies,
+            expectedArtifact = artifact,
+            kind = BinaryLibraryKind.DYNAMIC,
+        ).result.assertSuccess()
+        return CompiledMainLink(testCase, artifact.libraryFile, testExecutable = null)
+    }
+
+    val executable = compileToExecutableInOneStage(sourcesDir, tryPassSystemCacheDirectory, icFreeCompilerArgs, dependencies)
+    return CompiledMainLink(executable.testCase, executable.executableFile, executable.testExecutable)
 }
 
 // WARNING: compiles in one-stage mode (sources->executable) even when `mode=TWO_STAGE_MULTI_MODULE`

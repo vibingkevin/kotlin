@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: null
   annotations: []
   classId: kotlin/collections/Iterator
   classKind: INTERFACE
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: ABSTRACT
   name: Iterator
   origin: LIBRARY
-  psi: null
-  realPsi: null
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -26,7 +23,6 @@ KaNamedClassSymbol:
   ]
   typeParameters: [
     KaTypeParameterSymbol:
-      anchorPsi: null
       annotations: []
       isActual: false
       isExpect: false
@@ -36,8 +32,6 @@ KaNamedClassSymbol:
       modality: FINAL
       name: T
       origin: LIBRARY
-      psi: null
-      realPsi: null
       upperBounds: []
       variance: OUT_VARIANCE
       visibility: LOCAL

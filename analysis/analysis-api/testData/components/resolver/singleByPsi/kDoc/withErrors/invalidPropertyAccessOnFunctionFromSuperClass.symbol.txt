@@ -1,5 +1,5 @@
 KDocName(89,97): 'A.toName'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SuperClass.toName(<dispatch receiver>: SuperClass): kotlin.String
     ]

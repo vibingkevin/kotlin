@@ -1,0 +1,21 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.AVImageGenerator>
+final const val platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_CLOSEST // platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_CLOSEST|{}OH_AVIMAGE_GENERATOR_QUERY_CLOSEST[100]
+    final fun platform.MediaKit.AVImageGenerator/<get-OH_AVIMAGE_GENERATOR_QUERY_CLOSEST>(): kotlin/UInt // platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_CLOSEST.<get-OH_AVIMAGE_GENERATOR_QUERY_CLOSEST>|<get-OH_AVIMAGE_GENERATOR_QUERY_CLOSEST>(){}[100]
+final const val platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_CLOSEST_SYNC // platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_CLOSEST_SYNC|{}OH_AVIMAGE_GENERATOR_QUERY_CLOSEST_SYNC[100]
+    final fun platform.MediaKit.AVImageGenerator/<get-OH_AVIMAGE_GENERATOR_QUERY_CLOSEST_SYNC>(): kotlin/UInt // platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_CLOSEST_SYNC.<get-OH_AVIMAGE_GENERATOR_QUERY_CLOSEST_SYNC>|<get-OH_AVIMAGE_GENERATOR_QUERY_CLOSEST_SYNC>(){}[100]
+final const val platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_NEXT_SYNC // platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_NEXT_SYNC|{}OH_AVIMAGE_GENERATOR_QUERY_NEXT_SYNC[100]
+    final fun platform.MediaKit.AVImageGenerator/<get-OH_AVIMAGE_GENERATOR_QUERY_NEXT_SYNC>(): kotlin/UInt // platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_NEXT_SYNC.<get-OH_AVIMAGE_GENERATOR_QUERY_NEXT_SYNC>|<get-OH_AVIMAGE_GENERATOR_QUERY_NEXT_SYNC>(){}[100]
+final const val platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_PREVIOUS_SYNC // platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_PREVIOUS_SYNC|{}OH_AVIMAGE_GENERATOR_QUERY_PREVIOUS_SYNC[100]
+    final fun platform.MediaKit.AVImageGenerator/<get-OH_AVIMAGE_GENERATOR_QUERY_PREVIOUS_SYNC>(): kotlin/UInt // platform.MediaKit.AVImageGenerator/OH_AVIMAGE_GENERATOR_QUERY_PREVIOUS_SYNC.<get-OH_AVIMAGE_GENERATOR_QUERY_PREVIOUS_SYNC>|<get-OH_AVIMAGE_GENERATOR_QUERY_PREVIOUS_SYNC>(){}[100]
+
+final fun platform.MediaKit.AVImageGenerator/OH_AVImageGenerator_Create(): kotlinx.cinterop/CPointer<cnames.structs/OH_AVImageGenerator>? // platform.MediaKit.AVImageGenerator/OH_AVImageGenerator_Create|OH_AVImageGenerator_Create(){}[100]
+final fun platform.MediaKit.AVImageGenerator/OH_AVImageGenerator_FetchFrameByTime(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVImageGenerator>?, kotlin/Long, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_PixelmapNative>>>?): kotlin/UInt // platform.MediaKit.AVImageGenerator/OH_AVImageGenerator_FetchFrameByTime|OH_AVImageGenerator_FetchFrameByTime(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVImageGenerator>?;kotlin.Long;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_PixelmapNative>>>?){}[100]
+final fun platform.MediaKit.AVImageGenerator/OH_AVImageGenerator_Release(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVImageGenerator>?): kotlin/UInt // platform.MediaKit.AVImageGenerator/OH_AVImageGenerator_Release|OH_AVImageGenerator_Release(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVImageGenerator>?){}[100]
+final fun platform.MediaKit.AVImageGenerator/OH_AVImageGenerator_SetFDSource(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVImageGenerator>?, kotlin/Int, kotlin/Long, kotlin/Long): kotlin/UInt // platform.MediaKit.AVImageGenerator/OH_AVImageGenerator_SetFDSource|OH_AVImageGenerator_SetFDSource(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVImageGenerator>?;kotlin.Int;kotlin.Long;kotlin.Long){}[100]

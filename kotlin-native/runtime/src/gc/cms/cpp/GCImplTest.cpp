@@ -11,9 +11,9 @@
 #include "gtest/gtest.h"
 
 #include "ExternalRCRef.hpp"
-#include "mm/GlobalData.hpp"
+#include "GlobalData.hpp"
 #include "TestSupport.hpp"
-#include "gc/TracingGCTest.hpp"
+#include "TracingGCTest.hpp"
 
 using namespace kotlin;
 

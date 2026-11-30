@@ -136,9 +136,9 @@ object FirDiagnosticsDirectives : SimpleDirectivesContainer() {
         """
     )
 
-    val RENDER_SPECIFIC_FIR_DECLARATION_ATTRIBUTES by stringDirective(
+    val RENDER_FIR_DECLARATION_ATTRIBUTES by directive(
         description = """
-            Renders specified attributes to `.fir.txt` dumps
+            Prints declaration attributes to dumps in load compiled kotlin tests
         """
     )
 

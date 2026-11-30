@@ -7,8 +7,7 @@ KtPackageDirective(59,70): 'package foo'
 KtNameReferenceExpression(67,70): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo
     ]
@@ -35,25 +34,25 @@ KtSuperTypeList(114,122): 'Sealed()'
   null
 
 KtSuperTypeCallEntry(114,122): 'Sealed()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtConstructorCalleeExpression(114,120): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtTypeReference(114,120): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(114,120): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -61,8 +60,7 @@ KtUserType(114,120): 'Sealed'
 KtNameReferenceExpression(114,120): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -86,13 +84,13 @@ KtParameter(140,150): 'val x: Int'
   null
 
 KtTypeReference(147,150): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(147,150): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -100,8 +98,7 @@ KtUserType(147,150): 'Int'
 KtNameReferenceExpression(147,150): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -110,25 +107,25 @@ KtSuperTypeList(154,162): 'Sealed()'
   null
 
 KtSuperTypeCallEntry(154,162): 'Sealed()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtConstructorCalleeExpression(154,160): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtTypeReference(154,160): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(154,160): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -136,8 +133,7 @@ KtUserType(154,160): 'Sealed'
 KtNameReferenceExpression(154,160): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -155,25 +151,25 @@ KtSuperTypeList(183,191): 'Sealed()'
   null
 
 KtSuperTypeCallEntry(183,191): 'Sealed()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtConstructorCalleeExpression(183,189): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtTypeReference(183,189): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(183,189): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -181,8 +177,7 @@ KtUserType(183,189): 'Sealed'
 KtNameReferenceExpression(183,189): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -206,13 +201,13 @@ KtParameter(209,219): 'val y: Int'
   null
 
 KtTypeReference(216,219): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(216,219): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -220,8 +215,7 @@ KtUserType(216,219): 'Int'
 KtNameReferenceExpression(216,219): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -230,25 +224,25 @@ KtSuperTypeList(223,231): 'Sealed()'
   null
 
 KtSuperTypeCallEntry(223,231): 'Sealed()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtConstructorCalleeExpression(223,229): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtTypeReference(223,229): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(223,229): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -256,8 +250,7 @@ KtUserType(223,229): 'Sealed'
 KtNameReferenceExpression(223,229): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -281,19 +274,19 @@ KtParameter(254,274): 'val t: kotlin.String'
   null
 
 KtTypeReference(261,274): 'kotlin.String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(261,274): 'kotlin.String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(261,267): 'kotlin'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin
     ]
@@ -301,8 +294,7 @@ KtUserType(261,267): 'kotlin'
 KtNameReferenceExpression(261,267): 'kotlin'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin
     ]
@@ -310,8 +302,7 @@ KtNameReferenceExpression(261,267): 'kotlin'
 KtNameReferenceExpression(268,274): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -320,25 +311,25 @@ KtSuperTypeList(278,286): 'Sealed()'
   null
 
 KtSuperTypeCallEntry(278,286): 'Sealed()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtConstructorCalleeExpression(278,284): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): foo.Sealed
     ]
 
 KtTypeReference(278,284): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(278,284): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -346,8 +337,7 @@ KtUserType(278,284): 'Sealed'
 KtNameReferenceExpression(278,284): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -368,13 +358,13 @@ KtProperty(319,352): 'val CompanionA: Sealed = Sealed.A'
   null
 
 KtTypeReference(335,341): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(335,341): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -382,8 +372,7 @@ KtUserType(335,341): 'Sealed'
 KtNameReferenceExpression(335,341): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -394,8 +383,7 @@ KtDotQualifiedExpression(344,352): 'Sealed.A'
 KtNameReferenceExpression(344,350): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -403,8 +391,7 @@ KtNameReferenceExpression(344,350): 'Sealed'
 KtNameReferenceExpression(351,352): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.A
     ]
@@ -413,13 +400,13 @@ KtProperty(361,394): 'val CompanionB: Sealed = Sealed.A'
   null
 
 KtTypeReference(377,383): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(377,383): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -427,8 +414,7 @@ KtUserType(377,383): 'Sealed'
 KtNameReferenceExpression(377,383): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -439,8 +425,7 @@ KtDotQualifiedExpression(386,394): 'Sealed.A'
 KtNameReferenceExpression(386,392): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -448,8 +433,7 @@ KtNameReferenceExpression(386,392): 'Sealed'
 KtNameReferenceExpression(393,394): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.A
     ]
@@ -464,13 +448,13 @@ KtParameter(413,422): 's: Sealed'
   null
 
 KtTypeReference(416,422): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(416,422): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -478,20 +462,19 @@ KtUserType(416,422): 'Sealed'
 KtNameReferenceExpression(416,422): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtTypeReference(425,428): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(425,428): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -499,8 +482,7 @@ KtUserType(425,428): 'Int'
 KtNameReferenceExpression(425,428): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -515,13 +497,13 @@ KtProperty(447,470): 'val CompanionB: Int = 0'
   null
 
 KtTypeReference(463,466): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(463,466): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -529,8 +511,7 @@ KtUserType(463,466): 'Int'
 KtNameReferenceExpression(463,466): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -539,7 +520,7 @@ KtConstantExpression(469,470): '0'
   null
 
 KtReturnExpression(476,617): 'return when (s) {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/test(s: foo.Sealed): kotlin.Int
     ]
@@ -550,8 +531,7 @@ KtWhenExpression(483,617): 'when (s) {'
 KtNameReferenceExpression(489,490): 's'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       s: foo.Sealed
     ]
@@ -563,13 +543,13 @@ KtWhenConditionIsPattern(502,506): 'is B'
   null
 
 KtTypeReference(505,506): 'B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       B
     ]
 
 KtUserType(505,506): 'B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       B
     ]
@@ -577,8 +557,7 @@ KtUserType(505,506): 'B'
 KtNameReferenceExpression(505,506): 'B'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       B
     ]
@@ -595,8 +574,7 @@ KtWhenConditionWithExpression(520,521): 'C'
 KtNameReferenceExpression(520,521): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.C
     ]
@@ -611,13 +589,13 @@ KtWhenConditionIsPattern(535,539): 'is D'
   null
 
 KtTypeReference(538,539): 'D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
 
 KtUserType(538,539): 'D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
@@ -625,8 +603,7 @@ KtUserType(538,539): 'D'
 KtNameReferenceExpression(538,539): 'D'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
@@ -641,13 +618,13 @@ KtWhenConditionIsPattern(553,562): 'is String'
   null
 
 KtTypeReference(556,562): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(556,562): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -655,8 +632,7 @@ KtUserType(556,562): 'String'
 KtNameReferenceExpression(556,562): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -673,8 +649,7 @@ KtWhenConditionWithExpression(576,586): 'CompanionB'
 KtNameReferenceExpression(576,586): 'CompanionB'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionB: kotlin.Int
     ]
@@ -698,13 +673,13 @@ KtParameter(636,645): 's: Sealed'
   null
 
 KtTypeReference(639,645): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(639,645): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -712,20 +687,19 @@ KtUserType(639,645): 'Sealed'
 KtNameReferenceExpression(639,645): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtTypeReference(648,651): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(648,651): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -733,8 +707,7 @@ KtUserType(648,651): 'Int'
 KtNameReferenceExpression(648,651): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -749,13 +722,13 @@ KtProperty(670,693): 'val CompanionB: Int = 0'
   null
 
 KtTypeReference(686,689): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(686,689): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -763,8 +736,7 @@ KtUserType(686,689): 'Int'
 KtNameReferenceExpression(686,689): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -773,7 +745,7 @@ KtConstantExpression(692,693): '0'
   null
 
 KtReturnExpression(699,875): 'return when (s) {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/testSealed(s: foo.Sealed): kotlin.Int
     ]
@@ -784,8 +756,7 @@ KtWhenExpression(706,875): 'when (s) {'
 KtNameReferenceExpression(712,713): 's'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       s: foo.Sealed
     ]
@@ -797,19 +768,19 @@ KtWhenConditionIsPattern(725,736): 'is Sealed.B'
   null
 
 KtTypeReference(728,736): 'Sealed.B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.B
     ]
 
 KtUserType(728,736): 'Sealed.B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.B
     ]
 
 KtUserType(728,734): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -817,8 +788,7 @@ KtUserType(728,734): 'Sealed'
 KtNameReferenceExpression(728,734): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -826,8 +796,7 @@ KtNameReferenceExpression(728,734): 'Sealed'
 KtNameReferenceExpression(735,736): 'B'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.B
     ]
@@ -847,8 +816,7 @@ KtDotQualifiedExpression(750,758): 'Sealed.C'
 KtNameReferenceExpression(750,756): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -856,8 +824,7 @@ KtNameReferenceExpression(750,756): 'Sealed'
 KtNameReferenceExpression(757,758): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.C
     ]
@@ -872,19 +839,19 @@ KtWhenConditionIsPattern(772,783): 'is Sealed.D'
   null
 
 KtTypeReference(775,783): 'Sealed.D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
 
 KtUserType(775,783): 'Sealed.D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
 
 KtUserType(775,781): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -892,8 +859,7 @@ KtUserType(775,781): 'Sealed'
 KtNameReferenceExpression(775,781): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -901,8 +867,7 @@ KtNameReferenceExpression(775,781): 'Sealed'
 KtNameReferenceExpression(782,783): 'D'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
@@ -917,19 +882,19 @@ KtWhenConditionIsPattern(797,813): 'is Sealed.String'
   null
 
 KtTypeReference(800,813): 'Sealed.String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.String
     ]
 
 KtUserType(800,813): 'Sealed.String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.String
     ]
 
 KtUserType(800,806): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -937,8 +902,7 @@ KtUserType(800,806): 'Sealed'
 KtNameReferenceExpression(800,806): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -946,8 +910,7 @@ KtNameReferenceExpression(800,806): 'Sealed'
 KtNameReferenceExpression(807,813): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.String
     ]
@@ -962,7 +925,7 @@ KtWhenConditionWithExpression(827,844): 'Sealed.CompanionB'
   null
 
 KtDotQualifiedExpression(827,844): 'Sealed.CompanionB'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionB: foo.Sealed
     ]
@@ -970,8 +933,7 @@ KtDotQualifiedExpression(827,844): 'Sealed.CompanionB'
 KtNameReferenceExpression(827,833): 'Sealed'
   isImplicitReferenceToCompanion: true
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.Companion
     ]
@@ -979,8 +941,7 @@ KtNameReferenceExpression(827,833): 'Sealed'
 KtNameReferenceExpression(834,844): 'CompanionB'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionB: foo.Sealed
     ]
@@ -1013,13 +974,13 @@ KtProperty(944,967): 'val CompanionB: Int = 0'
   null
 
 KtTypeReference(960,963): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(960,963): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -1027,8 +988,7 @@ KtUserType(960,963): 'Int'
 KtNameReferenceExpression(960,963): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -1046,13 +1006,13 @@ KtParameter(982,991): 's: Sealed'
   null
 
 KtTypeReference(985,991): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(985,991): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1060,20 +1020,19 @@ KtUserType(985,991): 'Sealed'
 KtNameReferenceExpression(985,991): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtTypeReference(994,997): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(994,997): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -1081,8 +1040,7 @@ KtUserType(994,997): 'Int'
 KtNameReferenceExpression(994,997): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -1091,7 +1049,7 @@ KtBlockExpression(998,1230): '{'
   null
 
 KtReturnExpression(1008,1224): 'return when (s) {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.test(<dispatch receiver>: foo.Test, s: foo.Sealed): kotlin.Int
     ]
@@ -1102,8 +1060,7 @@ KtWhenExpression(1015,1224): 'when (s) {'
 KtNameReferenceExpression(1021,1022): 's'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       s: foo.Sealed
     ]
@@ -1117,8 +1074,7 @@ KtWhenConditionWithExpression(1038,1039): 'A'
 KtNameReferenceExpression(1038,1039): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.A
     ]
@@ -1133,13 +1089,13 @@ KtWhenConditionIsPattern(1057,1061): 'is B'
   null
 
 KtTypeReference(1060,1061): 'B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.B
     ]
 
 KtUserType(1060,1061): 'B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.B
     ]
@@ -1147,8 +1103,7 @@ KtUserType(1060,1061): 'B'
 KtNameReferenceExpression(1060,1061): 'B'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.B
     ]
@@ -1165,8 +1120,7 @@ KtWhenConditionWithExpression(1079,1080): 'C'
 KtNameReferenceExpression(1079,1080): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.C
     ]
@@ -1181,13 +1135,13 @@ KtWhenConditionIsPattern(1098,1102): 'is D'
   null
 
 KtTypeReference(1101,1102): 'D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
 
 KtUserType(1101,1102): 'D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
@@ -1195,8 +1149,7 @@ KtUserType(1101,1102): 'D'
 KtNameReferenceExpression(1101,1102): 'D'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
@@ -1211,13 +1164,13 @@ KtWhenConditionIsPattern(1120,1129): 'is String'
   null
 
 KtTypeReference(1123,1129): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(1123,1129): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1225,8 +1178,7 @@ KtUserType(1123,1129): 'String'
 KtNameReferenceExpression(1123,1129): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1243,8 +1195,7 @@ KtWhenConditionWithExpression(1147,1157): 'CompanionA'
 KtNameReferenceExpression(1147,1157): 'CompanionA'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.CompanionA
     ]
@@ -1261,8 +1212,7 @@ KtWhenConditionWithExpression(1175,1185): 'CompanionB'
 KtNameReferenceExpression(1175,1185): 'CompanionB'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionB: kotlin.Int
     ]
@@ -1286,13 +1236,13 @@ KtParameter(1250,1259): 's: Sealed'
   null
 
 KtTypeReference(1253,1259): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(1253,1259): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1300,20 +1250,19 @@ KtUserType(1253,1259): 'Sealed'
 KtNameReferenceExpression(1253,1259): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtTypeReference(1262,1265): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(1262,1265): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -1321,8 +1270,7 @@ KtUserType(1262,1265): 'Int'
 KtNameReferenceExpression(1262,1265): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -1331,7 +1279,7 @@ KtBlockExpression(1266,1539): '{'
   null
 
 KtReturnExpression(1276,1533): 'return when (s) {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.testClass(<dispatch receiver>: foo.Test, s: foo.Sealed): kotlin.Int
     ]
@@ -1342,8 +1290,7 @@ KtWhenExpression(1283,1533): 'when (s) {'
 KtNameReferenceExpression(1289,1290): 's'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       s: foo.Sealed
     ]
@@ -1360,8 +1307,7 @@ KtDotQualifiedExpression(1306,1312): 'Test.A'
 KtNameReferenceExpression(1306,1310): 'Test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test
     ]
@@ -1369,8 +1315,7 @@ KtNameReferenceExpression(1306,1310): 'Test'
 KtNameReferenceExpression(1311,1312): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.A
     ]
@@ -1385,19 +1330,19 @@ KtWhenConditionIsPattern(1330,1339): 'is Test.B'
   null
 
 KtTypeReference(1333,1339): 'Test.B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.B
     ]
 
 KtUserType(1333,1339): 'Test.B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.B
     ]
 
 KtUserType(1333,1337): 'Test'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test
     ]
@@ -1405,8 +1350,7 @@ KtUserType(1333,1337): 'Test'
 KtNameReferenceExpression(1333,1337): 'Test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test
     ]
@@ -1414,8 +1358,7 @@ KtNameReferenceExpression(1333,1337): 'Test'
 KtNameReferenceExpression(1338,1339): 'B'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.B
     ]
@@ -1435,8 +1378,7 @@ KtDotQualifiedExpression(1357,1365): 'Sealed.C'
 KtNameReferenceExpression(1357,1363): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1444,8 +1386,7 @@ KtNameReferenceExpression(1357,1363): 'Sealed'
 KtNameReferenceExpression(1364,1365): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.C
     ]
@@ -1460,19 +1401,19 @@ KtWhenConditionIsPattern(1383,1394): 'is Sealed.D'
   null
 
 KtTypeReference(1386,1394): 'Sealed.D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
 
 KtUserType(1386,1394): 'Sealed.D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
 
 KtUserType(1386,1392): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1480,8 +1421,7 @@ KtUserType(1386,1392): 'Sealed'
 KtNameReferenceExpression(1386,1392): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1489,8 +1429,7 @@ KtNameReferenceExpression(1386,1392): 'Sealed'
 KtNameReferenceExpression(1393,1394): 'D'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
@@ -1505,19 +1444,19 @@ KtWhenConditionIsPattern(1412,1428): 'is kotlin.String'
   null
 
 KtTypeReference(1415,1428): 'kotlin.String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(1415,1428): 'kotlin.String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(1415,1421): 'kotlin'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin
     ]
@@ -1525,8 +1464,7 @@ KtUserType(1415,1421): 'kotlin'
 KtNameReferenceExpression(1415,1421): 'kotlin'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin
     ]
@@ -1534,8 +1472,7 @@ KtNameReferenceExpression(1415,1421): 'kotlin'
 KtNameReferenceExpression(1422,1428): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -1555,8 +1492,7 @@ KtDotQualifiedExpression(1446,1461): 'Test.CompanionA'
 KtNameReferenceExpression(1446,1450): 'Test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test
     ]
@@ -1564,8 +1500,7 @@ KtNameReferenceExpression(1446,1450): 'Test'
 KtNameReferenceExpression(1451,1461): 'CompanionA'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.CompanionA
     ]
@@ -1580,13 +1515,13 @@ KtWhenConditionWithExpression(1479,1494): 'this.CompanionB'
   null
 
 KtDotQualifiedExpression(1479,1494): 'this.CompanionB'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionB: kotlin.Int
     ]
 
 KtThisExpression(1479,1483): 'this'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test
     ]
@@ -1594,8 +1529,7 @@ KtThisExpression(1479,1483): 'this'
 KtNameReferenceExpression(1479,1483): 'this'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test
     ]
@@ -1603,8 +1537,7 @@ KtNameReferenceExpression(1479,1483): 'this'
 KtNameReferenceExpression(1484,1494): 'CompanionB'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionB: kotlin.Int
     ]
@@ -1628,13 +1561,13 @@ KtParameter(1560,1569): 's: Sealed'
   null
 
 KtTypeReference(1563,1569): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtUserType(1563,1569): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1642,20 +1575,19 @@ KtUserType(1563,1569): 'Sealed'
 KtNameReferenceExpression(1563,1569): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
 
 KtTypeReference(1572,1575): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(1572,1575): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -1663,8 +1595,7 @@ KtUserType(1572,1575): 'Int'
 KtNameReferenceExpression(1572,1575): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -1673,7 +1604,7 @@ KtBlockExpression(1576,1857): '{'
   null
 
 KtReturnExpression(1586,1851): 'return when (s) {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Test.testSealed(<dispatch receiver>: foo.Test, s: foo.Sealed): kotlin.Int
     ]
@@ -1684,8 +1615,7 @@ KtWhenExpression(1593,1851): 'when (s) {'
 KtNameReferenceExpression(1599,1600): 's'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       s: foo.Sealed
     ]
@@ -1702,8 +1632,7 @@ KtDotQualifiedExpression(1616,1624): 'Sealed.A'
 KtNameReferenceExpression(1616,1622): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1711,8 +1640,7 @@ KtNameReferenceExpression(1616,1622): 'Sealed'
 KtNameReferenceExpression(1623,1624): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.A
     ]
@@ -1727,19 +1655,19 @@ KtWhenConditionIsPattern(1642,1653): 'is Sealed.B'
   null
 
 KtTypeReference(1645,1653): 'Sealed.B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.B
     ]
 
 KtUserType(1645,1653): 'Sealed.B'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.B
     ]
 
 KtUserType(1645,1651): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1747,8 +1675,7 @@ KtUserType(1645,1651): 'Sealed'
 KtNameReferenceExpression(1645,1651): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1756,8 +1683,7 @@ KtNameReferenceExpression(1645,1651): 'Sealed'
 KtNameReferenceExpression(1652,1653): 'B'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.B
     ]
@@ -1777,8 +1703,7 @@ KtDotQualifiedExpression(1671,1679): 'Sealed.C'
 KtNameReferenceExpression(1671,1677): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1786,8 +1711,7 @@ KtNameReferenceExpression(1671,1677): 'Sealed'
 KtNameReferenceExpression(1678,1679): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.C
     ]
@@ -1802,19 +1726,19 @@ KtWhenConditionIsPattern(1697,1708): 'is Sealed.D'
   null
 
 KtTypeReference(1700,1708): 'Sealed.D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
 
 KtUserType(1700,1708): 'Sealed.D'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
 
 KtUserType(1700,1706): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1822,8 +1746,7 @@ KtUserType(1700,1706): 'Sealed'
 KtNameReferenceExpression(1700,1706): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1831,8 +1754,7 @@ KtNameReferenceExpression(1700,1706): 'Sealed'
 KtNameReferenceExpression(1707,1708): 'D'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.D
     ]
@@ -1847,19 +1769,19 @@ KtWhenConditionIsPattern(1726,1742): 'is Sealed.String'
   null
 
 KtTypeReference(1729,1742): 'Sealed.String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.String
     ]
 
 KtUserType(1729,1742): 'Sealed.String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.String
     ]
 
 KtUserType(1729,1735): 'Sealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1867,8 +1789,7 @@ KtUserType(1729,1735): 'Sealed'
 KtNameReferenceExpression(1729,1735): 'Sealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed
     ]
@@ -1876,8 +1797,7 @@ KtNameReferenceExpression(1729,1735): 'Sealed'
 KtNameReferenceExpression(1736,1742): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.String
     ]
@@ -1892,7 +1812,7 @@ KtWhenConditionWithExpression(1760,1777): 'Sealed.CompanionA'
   null
 
 KtDotQualifiedExpression(1760,1777): 'Sealed.CompanionA'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionA: foo.Sealed
     ]
@@ -1900,8 +1820,7 @@ KtDotQualifiedExpression(1760,1777): 'Sealed.CompanionA'
 KtNameReferenceExpression(1760,1766): 'Sealed'
   isImplicitReferenceToCompanion: true
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.Companion
     ]
@@ -1909,8 +1828,7 @@ KtNameReferenceExpression(1760,1766): 'Sealed'
 KtNameReferenceExpression(1767,1777): 'CompanionA'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionA: foo.Sealed
     ]
@@ -1925,7 +1843,7 @@ KtWhenConditionWithExpression(1795,1812): 'Sealed.CompanionB'
   null
 
 KtDotQualifiedExpression(1795,1812): 'Sealed.CompanionB'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionB: foo.Sealed
     ]
@@ -1933,8 +1851,7 @@ KtDotQualifiedExpression(1795,1812): 'Sealed.CompanionB'
 KtNameReferenceExpression(1795,1801): 'Sealed'
   isImplicitReferenceToCompanion: true
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo/Sealed.Companion
     ]
@@ -1942,8 +1859,7 @@ KtNameReferenceExpression(1795,1801): 'Sealed'
 KtNameReferenceExpression(1802,1812): 'CompanionB'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val CompanionB: foo.Sealed
     ]

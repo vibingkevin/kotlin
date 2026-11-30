@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +ForbidReturnInExpressionBodyWithoutExplicitTypeEdgeCases
+// LANGUAGE: +CollectionLiterals +ForbidReturnInExpressionBodyWithoutExplicitTypeEdgeCases
 
 class A {
     companion object {

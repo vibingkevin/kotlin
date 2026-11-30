@@ -1,2 +1,0 @@
-KtNameReferenceExpression(72,75): 'Foo'
-  null

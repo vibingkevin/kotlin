@@ -1,55 +1,55 @@
 KtFile: 'companionBlockNoCompanionQualifier.kt'
   NO_CANDIDATES
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   NO_CANDIDATES
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   NO_CANDIDATES
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   NO_CANDIDATES
 
-KtClass(65,119): 'class C {'
+KtClass(57,111): 'class C {'
   NO_CANDIDATES
 
-KtClassBody(73,119): '{'
+KtClassBody(65,111): '{'
   NO_CANDIDATES
 
-KtCompanionBlock(79,117): 'companion {'
+KtCompanionBlock(71,109): 'companion {'
   NO_CANDIDATES
 
-KtDeclarationModifierList(79,88): 'companion'
+KtDeclarationModifierList(71,80): 'companion'
   NO_CANDIDATES
 
-KtClassBody(89,117): '{'
+KtClassBody(81,109): '{'
   NO_CANDIDATES
 
-KtNamedFunction(99,111): 'fun foo() {}'
+KtNamedFunction(91,103): 'fun foo() {}'
   NO_CANDIDATES
 
-KtParameterList(106,108): '()'
+KtParameterList(98,100): '()'
   NO_CANDIDATES
 
-KtBlockExpression(109,111): '{}'
+KtBlockExpression(101,103): '{}'
   NO_CANDIDATES
 
-KtNamedFunction(121,274): 'fun usage() {'
+KtNamedFunction(113,266): 'fun usage() {'
   NO_CANDIDATES
 
-KtParameterList(130,132): '()'
+KtParameterList(122,124): '()'
   NO_CANDIDATES
 
-KtBlockExpression(133,274): '{'
+KtBlockExpression(125,266): '{'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(255,272): 'C.Companion.foo()'
+KtDotQualifiedExpression(247,264): 'C.Companion.foo()'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(255,266): 'C.Companion'
+KtDotQualifiedExpression(247,258): 'C.Companion'
   NO_CANDIDATES
 
-KtNameReferenceExpression(255,256): 'C'
+KtNameReferenceExpression(247,248): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -68,14 +68,14 @@ KtNameReferenceExpression(255,256): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtNameReferenceExpression(257,266): 'Companion'
+KtNameReferenceExpression(249,258): 'Companion'
   NO_CANDIDATES
 
-KtCallExpression(267,272): 'foo()'
+KtCallExpression(259,264): 'foo()'
   NO_CANDIDATES
 
-KtNameReferenceExpression(267,270): 'foo'
+KtNameReferenceExpression(259,262): 'foo'
   NO_CANDIDATES
 
-KtValueArgumentList(270,272): '()'
+KtValueArgumentList(262,264): '()'
   NO_CANDIDATES

@@ -7,6 +7,7 @@ package org.jetbrains.kotlin.analysis.test.framework.targets
 
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.symbols.*
+import org.jetbrains.kotlin.analysis.api.symbols.markers.KaTypeParameterOwnerSymbol
 import org.jetbrains.kotlin.analysis.test.framework.targets.TestSymbolTarget.*
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.ClassId
@@ -106,7 +107,7 @@ internal class KaSymbolTestSymbolTargetResolver(private val session: KaSession) 
     }
 
     override fun resolveTypeParameterTarget(target: TypeParameterTarget, owner: KaSymbol): KaSymbol? {
-        requireSpecificOwner<KaDeclarationSymbol>(target, owner)
+        requireSpecificOwner<KaTypeParameterOwnerSymbol>(target, owner)
         return owner.typeParameters.find { it.name == target.name }
     }
 
@@ -128,11 +129,6 @@ internal class KaSymbolTestSymbolTargetResolver(private val session: KaSession) 
     override fun resolveSetterTarget(target: SetterTarget, owner: KaSymbol): KaSymbol? {
         requireSpecificOwner<KaPropertySymbol>(target, owner)
         return owner.setter
-    }
-
-    override fun resolveReceiverParameterTarget(target: ReceiverParameterTarget, owner: KaSymbol): KaSymbol? {
-        requireSpecificOwner<KaCallableSymbol>(target, owner)
-        return owner.receiverParameter
     }
 
     override fun resolveFieldTarget(target: FieldTarget): KaSymbol? {

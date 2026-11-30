@@ -25,10 +25,13 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirValueParameterSymbol
 import org.jetbrains.kotlin.fir.types.classId
 import org.jetbrains.kotlin.fir.types.toRegularClassSymbol
 import org.jetbrains.kotlin.fir.visitors.FirVisitorVoid
+import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.parcelize.ParcelizeNames
-import org.jetbrains.kotlin.parcelize.fir.parcelizeService
 
-object FirParcelizeConstructorChecker : FirConstructorChecker(MppCheckerKind.Platform) {
+class FirParcelizeConstructorChecker(
+    private val parcelizeAnnotations: List<ClassId>,
+    private val experimentalCodeGeneration: Boolean
+) : FirConstructorChecker(MppCheckerKind.Platform) {
     context(context: CheckerContext, reporter: DiagnosticReporter)
     override fun check(declaration: FirConstructor) {
         if (!declaration.isPrimary) return
@@ -38,7 +41,7 @@ object FirParcelizeConstructorChecker : FirConstructorChecker(MppCheckerKind.Pla
 
         @OptIn(SymbolInternals::class)
         val containingClass = containingClassSymbol.fir
-        if (!containingClassSymbol.isParcelize(context.session)
+        if (!containingClassSymbol.isParcelize(context.session, parcelizeAnnotations)
             || containingClass.hasCustomParceler(context.session)) {
             return
         }
@@ -65,9 +68,8 @@ object FirParcelizeConstructorChecker : FirConstructorChecker(MppCheckerKind.Pla
             }
         }
         val superIsParcelize = containingClass.superTypeRefs.any {
-            it.toRegularClassSymbol(context.session)?.isParcelize(context.session) == true
+            it.toRegularClassSymbol(context.session)?.isParcelize(context.session, parcelizeAnnotations) == true
         }
-        val experimentalCodeGeneration = context.session.parcelizeService.experimentalCodeGeneration
         val allowBareValueArguments = experimentalCodeGeneration
                 && superIsParcelize
                 && !containingClassSymbol.hasParcelerCompanionInChain(context.session)
@@ -92,7 +94,7 @@ object FirParcelizeConstructorChecker : FirConstructorChecker(MppCheckerKind.Pla
     }
 
     private fun FirRegularClassSymbol.hasParcelerCompanionInChain(session: FirSession): Boolean {
-        if (!isParcelize(session)) return false
+        if (!isParcelize(session, parcelizeAnnotations)) return false
         return hasCustomParceler(session) || this.resolvedSuperTypeRefs.any {
             it.toRegularClassSymbol(session)?.hasParcelerCompanionInChain(session) == true
         }

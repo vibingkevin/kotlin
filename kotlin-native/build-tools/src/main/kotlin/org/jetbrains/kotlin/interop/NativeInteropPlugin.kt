@@ -41,6 +41,7 @@ open class NativeInteropPlugin : Plugin<Project> {
 
         val nativeInteropPlugin = target.extensions.create<NativeInteropExtension>("nativeInteropPlugin")
         nativeInteropPlugin.useBootstrapNativeDistribution.convention(false)
+        nativeInteropPlugin.generateBindings.convention(true)
 
         val cppImplementation = target.configurations.create(CPP_IMPLEMENTATION_CONFIGURATION) {
             isCanBeConsumed = false
@@ -109,7 +110,8 @@ open class NativeInteropPlugin : Plugin<Project> {
             dependsOn(target.extensions.getByType<NativeDependenciesExtension>().hostPlatformDependency)
             dependsOn(target.extensions.getByType<NativeDependenciesExtension>().llvmDependency)
             outputDirectory.set(target.layout.buildDirectory.dir("nativeInteropStubs"))
-            defFile.set(target.layout.projectDirectory.file(nativeInteropPlugin.defFileName))
+            defFile.set(nativeInteropPlugin.defFile.orElse(
+                target.layout.projectDirectory.file(nativeInteropPlugin.defFileName)))
             compilerOpts.set(nativeInteropPlugin.cCompilerArgs)
             compilerOpts.addAll(nativeInteropPlugin.commonCompilerArgs)
             headersDirs.workingDir.set(target.layout.projectDirectory)
@@ -130,9 +132,6 @@ open class NativeInteropPlugin : Plugin<Project> {
         val generatedTestsRoot = target.layout.projectDirectory.dir("tests-gen")
 
         val kotlinJvm = target.extensions.getByType<KotlinJvmProjectExtension>()
-        kotlinJvm.sourceSets.named("main") {
-            kotlin.srcDir(bindingsRoot.map { it.dir("kotlin") })
-        }
         kotlinJvm.sourceSets.named("test") {
             kotlin.srcDir(generatedTestsRoot)
         }
@@ -140,12 +139,13 @@ open class NativeInteropPlugin : Plugin<Project> {
         val usePrebuiltSources = nativeInteropPlugin.usePrebuiltSources
 
         val updatePrebuilt = target.tasks.register<Sync>("updatePrebuilt") {
-            onlyIf { usePrebuiltSources.get() }
+            onlyIf { nativeInteropPlugin.generateBindings.get() && usePrebuiltSources.get() }
             into(prebuiltRoot)
             from(generatedRoot)
         }
 
         target.tasks.register("generateTests") {
+            onlyIf { nativeInteropPlugin.generateBindings.get() }
             val packageName = "org.jetbrains.kotlin.konan.interop"
             val testName = "ConsistencyCheckTest"
 
@@ -166,6 +166,7 @@ open class NativeInteropPlugin : Plugin<Project> {
         }
 
         target.tasks.named<Test>("test") {
+            onlyIf { nativeInteropPlugin.generateBindings.get() }
             jvmArgumentProviders.add(target.objects.newInstance<ConsistencyCheckArgumentsProvider>().apply {
                 this.usePrebuiltSources.set(usePrebuiltSources)
                 this.generatedRoot.set(generatedRoot)
@@ -178,7 +179,16 @@ open class NativeInteropPlugin : Plugin<Project> {
         }
 
         target.afterEvaluate {
-            applyFinish(target, bindingsRoot, genTask)
+            nativeInteropPlugin.generateBindings.finalizeValue()
+            val generateBindings = nativeInteropPlugin.generateBindings.get()
+            if (generateBindings) {
+                kotlinJvm.sourceSets.named("main") {
+                    kotlin.srcDir(bindingsRoot.map { it.dir("kotlin") })
+                }
+            } else {
+                genTask.configure { enabled = false }
+            }
+            applyFinish(target, bindingsRoot, genTask, generateBindings)
         }
     }
 
@@ -186,6 +196,7 @@ open class NativeInteropPlugin : Plugin<Project> {
             target: Project,
             bindingsRoot: Provider<Directory>,
             genTask: TaskProvider<KonanJvmInteropTask>,
+            generateBindings: Boolean,
     ): Unit = with(target) {
         val nativeInteropPlugin = extensions.getByType<NativeInteropExtension>()
 
@@ -231,35 +242,50 @@ open class NativeInteropPlugin : Plugin<Project> {
         val interopStubGenerator = configurations.getByName(INTEROP_STUB_GENERATOR_CONFIGURATION)
         val interopStubGeneratorCppRuntime = configurations.getByName(INTEROP_STUB_GENERATOR_CPP_RUNTIME_CONFIGURATION)
 
-        if (useBootstrapNativeDistribution) {
-            val bootstrapDistribution = target.registerNativeBootstrapDistribution()
-            genTask.configure {
-                platformManagerProvider.distributionRoot.set(bootstrapDistribution.map { it.root })
-                interopStubGeneratorClasspath.from(bootstrapDistribution.map { it.compilerClasspath })
-                interopStubGeneratorNativeLibraries.from(target.files(bootstrapDistribution.map {
-                    it.nativeLibs.asFileTree.matching {
-                        include("**/*.dylib", "**/*.so", "**/*.dll")
-                    }
-                }))
-                suppressions.add("DEPRECATION_ERROR") // CVariable.Type deprecation; can be removed after the bootstrap update
-            }
-        } else {
-            target.dependencies {
-                interopStubGenerator(project(":kotlin-native:Interop:StubGenerator"))
-                interopStubGenerator(project(":kotlin-native:endorsedLibraries:kotlinx.cli", "jvmRuntimeElements"))
-                interopStubGeneratorCppRuntime(project(":kotlin-native:libclangInterop"))
-                interopStubGeneratorCppRuntime(project(":kotlin-native:Interop:Runtime"))
-            }
-            genTask.configure {
-                interopStubGeneratorClasspath.from(interopStubGenerator)
-                interopStubGeneratorNativeLibraries.from(interopStubGeneratorCppRuntime)
+        if (generateBindings) {
+            if (useBootstrapNativeDistribution) {
+                val bootstrapDistribution = target.registerNativeBootstrapDistribution()
+                genTask.configure {
+                    platformManagerProvider.distributionRoot.set(bootstrapDistribution.map { it.root })
+                    interopStubGeneratorClasspath.from(bootstrapDistribution.map { it.compilerClasspath })
+                    interopStubGeneratorNativeLibraries.from(target.files(bootstrapDistribution.map {
+                        it.nativeLibs.asFileTree.matching {
+                            include("**/*.dylib", "**/*.so", "**/*.dll")
+                        }
+                    }))
+                }
+            } else {
+                target.dependencies {
+                    interopStubGenerator(project(":kotlin-native:Interop:StubGenerator"))
+                    interopStubGenerator(project(":kotlin-native:endorsedLibraries:kotlinx.cli", "jvmRuntimeElements"))
+                    interopStubGeneratorCppRuntime(project(":kotlin-native:libclangInterop"))
+                    interopStubGeneratorCppRuntime(project(":kotlin-native:Interop:Runtime"))
+                }
+                genTask.configure {
+                    interopStubGeneratorClasspath.from(interopStubGenerator)
+                    interopStubGeneratorNativeLibraries.from(interopStubGeneratorCppRuntime)
+                }
             }
         }
 
         val includeDirs = project.files(*systemIncludeDirs.toTypedArray(), *selfHeaders.toTypedArray(), cppImplementation)
 
-        val stubsName = "${defFileName.removeSuffix(".def").split(".").reversed().joinToString(separator = "")}stubs"
-        val library = solib(stubsName)
+        nativeInteropPlugin.nativeLibraryBaseName.finalizeValue()
+        nativeInteropPlugin.cStubsDirectory.finalizeValue()
+        // C stubs are always named from the .def file (what genInteropStubs emits, e.g. llvmstubs.c).
+        // nativeLibraryBaseName only renames the linked shared library (e.g. libllvmstubs-ohos.dylib).
+        val stubsName = "${defFileName.removeSuffix(".def").split(".").reversed().joinToString("")}stubs"
+        val libraryBaseName = nativeInteropPlugin.nativeLibraryBaseName.orNull ?: stubsName
+        val library = solib(libraryBaseName)
+        val externalCStubsDir = nativeInteropPlugin.cStubsDirectory.orNull
+        require(generateBindings || externalCStubsDir != null) {
+            "nativeInteropPlugin.generateBindings=false requires cStubsDirectory (external *stubs.c)"
+        }
+        val cStubFile = if (externalCStubsDir != null) {
+            externalCStubsDir.file("$stubsName.c").asFile
+        } else {
+            bindingsRoot.get().file("c/$stubsName.c").asFile
+        }
 
         val linkedStaticLibraries = cppLink.incoming.artifactView {
             attributes {
@@ -315,7 +341,7 @@ open class NativeInteropPlugin : Plugin<Project> {
             }
             sourceSet {
                 "main-c" {
-                    file(bindingsRoot.get().file("c/$stubsName.c").asFile.toRelativeString(layout.projectDirectory.asFile))
+                    file(cStubFile.toRelativeString(layout.projectDirectory.asFile))
                 }
                 "main-cpp" {
                     dir("src/main/cpp")
@@ -328,7 +354,8 @@ open class NativeInteropPlugin : Plugin<Project> {
                 tool(*hostPlatform.clangForJni.clangCXX("").toTypedArray())
                 val ldflags = buildList {
                     addAll(reproduciblySortedFilePaths(linkedStaticLibraries).map { it.absolutePath })
-                    addAll(additionalLinkedStaticLibraries) // Do not additionally sort them, because they may have to be linked in a specific order.
+                    // Do not sort: static libraries may require a specific link order.
+                    addAll(additionalLinkedStaticLibraries)
                     reproduciblySortedFilePaths(cppLink.incoming.artifactView {
                         attributes {
                             attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.DYNAMIC_LIB))
@@ -359,7 +386,11 @@ open class NativeInteropPlugin : Plugin<Project> {
             inputs.files(additionalLinkedStaticLibraries).withPathSensitivity(PathSensitivity.NONE)
         }
         tasks.named(obj(stubsName)).configure {
-            inputs.dir(bindingsRoot.map { it.dir("c") }).withPathSensitivity(PathSensitivity.RELATIVE) // if C file was generated, need to set up task dependency
+            if (externalCStubsDir != null) {
+                inputs.file(cStubFile).withPathSensitivity(PathSensitivity.RELATIVE)
+            } else {
+                inputs.dir(bindingsRoot.map { it.dir("c") }).withPathSensitivity(PathSensitivity.RELATIVE) // if C file was generated, need to set up task dependency
+            }
             includeDirs.forEach { inputs.dir(it).withPathSensitivity(PathSensitivity.RELATIVE) }
         }
 

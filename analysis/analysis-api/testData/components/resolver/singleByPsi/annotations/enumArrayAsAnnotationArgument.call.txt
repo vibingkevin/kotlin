@@ -1,5 +1,5 @@
 KtNameReferenceExpression(29,45): 'MyJavaAnnotation'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaAnnotationCall:
       contextArgumentMapping = {}
       contextArguments = []

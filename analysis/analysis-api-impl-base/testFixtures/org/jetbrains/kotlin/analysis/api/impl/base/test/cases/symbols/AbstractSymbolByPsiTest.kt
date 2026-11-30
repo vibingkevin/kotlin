@@ -6,7 +6,6 @@
 package org.jetbrains.kotlin.analysis.api.impl.base.test.cases.symbols
 
 import org.jetbrains.kotlin.analysis.api.KaSession
-import org.jetbrains.kotlin.analysis.api.symbols.symbol
 import org.jetbrains.kotlin.psi.KtDeclaration
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.psiUtil.collectDescendantsOfType
@@ -15,8 +14,7 @@ import org.jetbrains.kotlin.test.services.TestServices
 abstract class AbstractSymbolByPsiTest : AbstractSymbolTest() {
     override val defaultRendererOption: PrettyRendererOption get() = PrettyRendererOption.BODY_WITH_MEMBERS
 
-    context(_: KaSession)
-    override fun collectSymbols(ktFile: KtFile, testServices: TestServices): SymbolsData {
+    override fun KaSession.collectSymbols(ktFile: KtFile, testServices: TestServices): SymbolsData {
         val allDeclarationSymbols = ktFile.collectDescendantsOfType<KtDeclaration> { it.isValidForSymbolCreation }.map { declaration ->
             declaration.symbol
         }

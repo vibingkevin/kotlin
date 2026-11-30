@@ -1,0 +1,140 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.VideoProcessing>
+final enum class platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel : kotlin/Enum<platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel>, kotlinx.cinterop/CEnum { // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel|null[100]
+    enum entry VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_HIGH|null[100]
+    enum entry VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_LOW // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_LOW|null[100]
+    enum entry VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_MEDIUM // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_MEDIUM|null[100]
+    enum entry VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_NONE // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.VIDEO_DETAIL_ENHANCER_QUALITY_LEVEL_NONE|null[100]
+
+    final val entries // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel> // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel> // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.Var.value|{}value[100]
+            final fun <get-value>(): platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel) // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.Var.value.<set-value>|<set-value>(platform.MediaKit.VideoProcessing.VideoDetailEnhancer_QualityLevel){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel // platform.MediaKit.VideoProcessing/VideoDetailEnhancer_QualityLevel.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.MediaKit.VideoProcessing/VideoProcessing_State : kotlin/Enum<platform.MediaKit.VideoProcessing/VideoProcessing_State>, kotlinx.cinterop/CEnum { // platform.MediaKit.VideoProcessing/VideoProcessing_State|null[100]
+    enum entry VIDEO_PROCESSING_STATE_RUNNING // platform.MediaKit.VideoProcessing/VideoProcessing_State.VIDEO_PROCESSING_STATE_RUNNING|null[100]
+    enum entry VIDEO_PROCESSING_STATE_STOPPED // platform.MediaKit.VideoProcessing/VideoProcessing_State.VIDEO_PROCESSING_STATE_STOPPED|null[100]
+
+    final val entries // platform.MediaKit.VideoProcessing/VideoProcessing_State.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.MediaKit.VideoProcessing/VideoProcessing_State> // platform.MediaKit.VideoProcessing/VideoProcessing_State.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.MediaKit.VideoProcessing/VideoProcessing_State.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VideoProcessing_State.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.MediaKit.VideoProcessing/VideoProcessing_State // platform.MediaKit.VideoProcessing/VideoProcessing_State.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.MediaKit.VideoProcessing/VideoProcessing_State> // platform.MediaKit.VideoProcessing/VideoProcessing_State.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.MediaKit.VideoProcessing/VideoProcessing_State.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.VideoProcessing/VideoProcessing_State.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.MediaKit.VideoProcessing/VideoProcessing_State.Var.value|{}value[100]
+            final fun <get-value>(): platform.MediaKit.VideoProcessing/VideoProcessing_State // platform.MediaKit.VideoProcessing/VideoProcessing_State.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.MediaKit.VideoProcessing/VideoProcessing_State) // platform.MediaKit.VideoProcessing/VideoProcessing_State.Var.value.<set-value>|<set-value>(platform.MediaKit.VideoProcessing.VideoProcessing_State){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.MediaKit.VideoProcessing/VideoProcessing_State.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.MediaKit.VideoProcessing/VideoProcessing_State.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.MediaKit.VideoProcessing/VideoProcessing_State // platform.MediaKit.VideoProcessing/VideoProcessing_State.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final class platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo : kotlinx.cinterop/CStructVar { // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var colorSpace // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.colorSpace|{}colorSpace[100]
+        final fun <get-colorSpace>(): kotlin/Int // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.colorSpace.<get-colorSpace>|<get-colorSpace>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-colorSpace>(kotlin/Int) // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.colorSpace.<set-colorSpace>|<set-colorSpace>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var metadataType // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.metadataType|{}metadataType[100]
+        final fun <get-metadataType>(): kotlin/Int // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.metadataType.<get-metadataType>|<get-metadataType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-metadataType>(kotlin/Int) // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.metadataType.<set-metadataType>|<set-metadataType>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var pixelFormat // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.pixelFormat|{}pixelFormat[100]
+        final fun <get-pixelFormat>(): kotlin/Int // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.pixelFormat.<get-pixelFormat>|<get-pixelFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pixelFormat>(kotlin/Int) // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.pixelFormat.<set-pixelFormat>|<set-pixelFormat>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final const val platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_BRIGHT_MODE // platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_BRIGHT_MODE|{}VIDEO_METADATA_GENERATOR_BRIGHT_MODE[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_METADATA_GENERATOR_BRIGHT_MODE>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_BRIGHT_MODE.<get-VIDEO_METADATA_GENERATOR_BRIGHT_MODE>|<get-VIDEO_METADATA_GENERATOR_BRIGHT_MODE>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_CONTRAST_MODE // platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_CONTRAST_MODE|{}VIDEO_METADATA_GENERATOR_CONTRAST_MODE[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_METADATA_GENERATOR_CONTRAST_MODE>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_CONTRAST_MODE.<get-VIDEO_METADATA_GENERATOR_CONTRAST_MODE>|<get-VIDEO_METADATA_GENERATOR_CONTRAST_MODE>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_CREATE_FAILED // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_CREATE_FAILED|{}VIDEO_PROCESSING_ERROR_CREATE_FAILED[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_CREATE_FAILED>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_CREATE_FAILED.<get-VIDEO_PROCESSING_ERROR_CREATE_FAILED>|<get-VIDEO_PROCESSING_ERROR_CREATE_FAILED>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED|{}VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED.<get-VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED>|<get-VIDEO_PROCESSING_ERROR_INITIALIZE_FAILED>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_INSTANCE // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_INSTANCE|{}VIDEO_PROCESSING_ERROR_INVALID_INSTANCE[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_INVALID_INSTANCE>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_INSTANCE.<get-VIDEO_PROCESSING_ERROR_INVALID_INSTANCE>|<get-VIDEO_PROCESSING_ERROR_INVALID_INSTANCE>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_PARAMETER // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_PARAMETER|{}VIDEO_PROCESSING_ERROR_INVALID_PARAMETER[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_INVALID_PARAMETER>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_PARAMETER.<get-VIDEO_PROCESSING_ERROR_INVALID_PARAMETER>|<get-VIDEO_PROCESSING_ERROR_INVALID_PARAMETER>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_VALUE // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_VALUE|{}VIDEO_PROCESSING_ERROR_INVALID_VALUE[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_INVALID_VALUE>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_INVALID_VALUE.<get-VIDEO_PROCESSING_ERROR_INVALID_VALUE>|<get-VIDEO_PROCESSING_ERROR_INVALID_VALUE>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_NO_MEMORY // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_NO_MEMORY|{}VIDEO_PROCESSING_ERROR_NO_MEMORY[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_NO_MEMORY>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_NO_MEMORY.<get-VIDEO_PROCESSING_ERROR_NO_MEMORY>|<get-VIDEO_PROCESSING_ERROR_NO_MEMORY>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED|{}VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED.<get-VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED>|<get-VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_PROCESS_FAILED // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_PROCESS_FAILED|{}VIDEO_PROCESSING_ERROR_PROCESS_FAILED[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_PROCESS_FAILED>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_PROCESS_FAILED.<get-VIDEO_PROCESSING_ERROR_PROCESS_FAILED>|<get-VIDEO_PROCESSING_ERROR_PROCESS_FAILED>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_UNKNOWN // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_UNKNOWN|{}VIDEO_PROCESSING_ERROR_UNKNOWN[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_UNKNOWN>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_UNKNOWN.<get-VIDEO_PROCESSING_ERROR_UNKNOWN>|<get-VIDEO_PROCESSING_ERROR_UNKNOWN>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING|{}VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING.<get-VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING>|<get-VIDEO_PROCESSING_ERROR_UNSUPPORTED_PROCESSING>(){}[100]
+final const val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_SUCCESS // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_SUCCESS|{}VIDEO_PROCESSING_SUCCESS[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_SUCCESS>(): kotlin/UInt // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_SUCCESS.<get-VIDEO_PROCESSING_SUCCESS>|<get-VIDEO_PROCESSING_SUCCESS>(){}[100]
+
+final val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_COLOR_SPACE_CONVERSION // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_COLOR_SPACE_CONVERSION|{}VIDEO_PROCESSING_TYPE_COLOR_SPACE_CONVERSION[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_TYPE_COLOR_SPACE_CONVERSION>(): kotlin/Int // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_COLOR_SPACE_CONVERSION.<get-VIDEO_PROCESSING_TYPE_COLOR_SPACE_CONVERSION>|<get-VIDEO_PROCESSING_TYPE_COLOR_SPACE_CONVERSION>(){}[100]
+final val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER|{}VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER>(): kotlin/Int // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER.<get-VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER>|<get-VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER>(){}[100]
+final val platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_METADATA_GENERATION // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_METADATA_GENERATION|{}VIDEO_PROCESSING_TYPE_METADATA_GENERATION[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_PROCESSING_TYPE_METADATA_GENERATION>(): kotlin/Int // platform.MediaKit.VideoProcessing/VIDEO_PROCESSING_TYPE_METADATA_GENERATION.<get-VIDEO_PROCESSING_TYPE_METADATA_GENERATION>|<get-VIDEO_PROCESSING_TYPE_METADATA_GENERATION>(){}[100]
+
+final var platform.MediaKit.VideoProcessing/VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL // platform.MediaKit.VideoProcessing/VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL|{}VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.MediaKit.VideoProcessing/VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL.<get-VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL>|<get-VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL>(){}[100]
+    final fun platform.MediaKit.VideoProcessing/<set-VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.MediaKit.VideoProcessing/VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL.<set-VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL>|<set-VIDEO_DETAIL_ENHANCER_PARAMETER_KEY_QUALITY_LEVEL>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_STYLE_CONTROL // platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_STYLE_CONTROL|{}VIDEO_METADATA_GENERATOR_STYLE_CONTROL[100]
+    final fun platform.MediaKit.VideoProcessing/<get-VIDEO_METADATA_GENERATOR_STYLE_CONTROL>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_STYLE_CONTROL.<get-VIDEO_METADATA_GENERATOR_STYLE_CONTROL>|<get-VIDEO_METADATA_GENERATOR_STYLE_CONTROL>(){}[100]
+    final fun platform.MediaKit.VideoProcessing/<set-VIDEO_METADATA_GENERATOR_STYLE_CONTROL>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.MediaKit.VideoProcessing/VIDEO_METADATA_GENERATOR_STYLE_CONTROL.<set-VIDEO_METADATA_GENERATOR_STYLE_CONTROL>|<set-VIDEO_METADATA_GENERATOR_STYLE_CONTROL>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_BindOnError(kotlinx.cinterop/CValuesRef<cnames.structs/VideoProcessing_Callback>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<cnames.structs/OH_VideoProcessing>?, kotlin/UInt, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_BindOnError|OH_VideoProcessingCallback_BindOnError(kotlinx.cinterop.CValuesRef<cnames.structs.VideoProcessing_Callback>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<cnames.structs.OH_VideoProcessing>?,kotlin.UInt,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_BindOnNewOutputBuffer(kotlinx.cinterop/CValuesRef<cnames.structs/VideoProcessing_Callback>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<cnames.structs/OH_VideoProcessing>?, kotlin/UInt, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_BindOnNewOutputBuffer|OH_VideoProcessingCallback_BindOnNewOutputBuffer(kotlinx.cinterop.CValuesRef<cnames.structs.VideoProcessing_Callback>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<cnames.structs.OH_VideoProcessing>?,kotlin.UInt,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_BindOnState(kotlinx.cinterop/CValuesRef<cnames.structs/VideoProcessing_Callback>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<cnames.structs/OH_VideoProcessing>?, platform.MediaKit.VideoProcessing/VideoProcessing_State, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_BindOnState|OH_VideoProcessingCallback_BindOnState(kotlinx.cinterop.CValuesRef<cnames.structs.VideoProcessing_Callback>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<cnames.structs.OH_VideoProcessing>?,platform.MediaKit.VideoProcessing.VideoProcessing_State,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_Create(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/VideoProcessing_Callback>>>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_Create|OH_VideoProcessingCallback_Create(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.VideoProcessing_Callback>>>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/VideoProcessing_Callback>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessingCallback_Destroy|OH_VideoProcessingCallback_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.VideoProcessing_Callback>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_Create(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_VideoProcessing>>>?, kotlin/Int): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_Create|OH_VideoProcessing_Create(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_VideoProcessing>>>?;kotlin.Int){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_DeinitializeEnvironment(): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_DeinitializeEnvironment|OH_VideoProcessing_DeinitializeEnvironment(){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_Destroy|OH_VideoProcessing_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_GetParameter(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVFormat>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_GetParameter|OH_VideoProcessing_GetParameter(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVFormat>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_GetSurface(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/NativeWindow>>>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_GetSurface|OH_VideoProcessing_GetSurface(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.NativeWindow>>>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_InitializeEnvironment(): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_InitializeEnvironment|OH_VideoProcessing_InitializeEnvironment(){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_IsColorSpaceConversionSupported(kotlinx.cinterop/CValuesRef<platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo>?, kotlinx.cinterop/CValuesRef<platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo>?): kotlin/Boolean // platform.MediaKit.VideoProcessing/OH_VideoProcessing_IsColorSpaceConversionSupported|OH_VideoProcessing_IsColorSpaceConversionSupported(kotlinx.cinterop.CValuesRef<platform.MediaKit.VideoProcessing.VideoProcessing_ColorSpaceInfo>?;kotlinx.cinterop.CValuesRef<platform.MediaKit.VideoProcessing.VideoProcessing_ColorSpaceInfo>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_IsMetadataGenerationSupported(kotlinx.cinterop/CValuesRef<platform.MediaKit.VideoProcessing/VideoProcessing_ColorSpaceInfo>?): kotlin/Boolean // platform.MediaKit.VideoProcessing/OH_VideoProcessing_IsMetadataGenerationSupported|OH_VideoProcessing_IsMetadataGenerationSupported(kotlinx.cinterop.CValuesRef<platform.MediaKit.VideoProcessing.VideoProcessing_ColorSpaceInfo>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_RegisterCallback(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?, kotlinx.cinterop/CValuesRef<cnames.structs/VideoProcessing_Callback>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_RegisterCallback|OH_VideoProcessing_RegisterCallback(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?;kotlinx.cinterop.CValuesRef<cnames.structs.VideoProcessing_Callback>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_RenderOutputBuffer(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?, kotlin/UInt): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_RenderOutputBuffer|OH_VideoProcessing_RenderOutputBuffer(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?;kotlin.UInt){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_SetParameter(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVFormat>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_SetParameter|OH_VideoProcessing_SetParameter(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVFormat>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_SetSurface(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?, kotlinx.cinterop/CValuesRef<cnames.structs/NativeWindow>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_SetSurface|OH_VideoProcessing_SetSurface(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?;kotlinx.cinterop.CValuesRef<cnames.structs.NativeWindow>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_Start(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_Start|OH_VideoProcessing_Start(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?){}[100]
+final fun platform.MediaKit.VideoProcessing/OH_VideoProcessing_Stop(kotlinx.cinterop/CValuesRef<cnames.structs/OH_VideoProcessing>?): kotlin/UInt // platform.MediaKit.VideoProcessing/OH_VideoProcessing_Stop|OH_VideoProcessing_Stop(kotlinx.cinterop.CValuesRef<cnames.structs.OH_VideoProcessing>?){}[100]

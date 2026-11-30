@@ -1,4 +1,4 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions +CollectionLiterals
 // RUN_PIPELINE_TILL: BACKEND
 
 class HiddenSetInObject {

@@ -258,7 +258,7 @@ class TimeMarkTest {
     fun longTimeMarkInfinities() {
         for (unit in units) {
             val timeSource = LongTimeSource(unit).apply {
-                val _ = markNow() // fix zero reading
+                markNow() // fix zero reading
                 reading = Long.MIN_VALUE + 1
             }
 

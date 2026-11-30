@@ -24,7 +24,6 @@ import org.jetbrains.kotlin.buildtools.api.arguments.enums.JvmTarget
 import org.jetbrains.kotlin.buildtools.api.arguments.enums.LambdasMode
 import org.jetbrains.kotlin.buildtools.api.arguments.enums.SamConversionsMode
 import org.jetbrains.kotlin.buildtools.api.arguments.enums.StringConcatMode
-import org.jetbrains.kotlin.buildtools.api.arguments.enums.ValhallaSupportMode
 import org.jetbrains.kotlin.buildtools.api.arguments.enums.WhenExpressionsMode
 
 /**
@@ -48,7 +47,7 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
    */
   @Deprecated(
     message = "This method is no longer useful when compiling with Kotlin compiler 2.3.20 and above, as the arguments instance now contains default values for all arguments.",
-    level = DeprecationLevel.ERROR,
+    level = DeprecationLevel.WARNING,
   )
   public operator fun contains(key: JvmCompilerArgument<*>): Boolean
 
@@ -91,7 +90,7 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
      */
     @Deprecated(
       message = "This method is no longer useful when compiling with Kotlin compiler 2.3.20 and above, as the arguments instance now contains default values for all arguments.",
-      level = DeprecationLevel.ERROR,
+      level = DeprecationLevel.WARNING,
     )
     public operator fun contains(key: JvmCompilerArgument<*>): Boolean
 
@@ -241,12 +240,9 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
      * Enhance not-null-annotated type parameter types to definitely-non-nullable types ('@NotNull T' => 'T & Any').
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_ENHANCE_TYPE_PARAMETER_TYPES_TO_DEF_NOT_NULL: JvmCompilerArgument<Boolean> =
         JvmCompilerArgument("X_ENHANCE_TYPE_PARAMETER_TYPES_TO_DEF_NOT_NULL", KotlinReleaseVersion(1, 6, 0))
 
@@ -305,12 +301,9 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
      * When using the IR backend, do not clear BindingContext between 'psi2ir' and lowerings.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_IR_DO_NOT_CLEAR_BINDING_CONTEXT: JvmCompilerArgument<Boolean> =
         JvmCompilerArgument("X_IR_DO_NOT_CLEAR_BINDING_CONTEXT", KotlinReleaseVersion(1, 4, 30))
 
@@ -326,16 +319,6 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
     @RemovedCompilerArgument
     public val X_IR_INLINER: JvmCompilerArgument<Boolean> =
         JvmCompilerArgument("X_IR_INLINER", KotlinReleaseVersion(1, 9, 0))
-
-    /**
-     * Experimental direct java support.
-     *
-     * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     */
-    @JvmField
-    @ExperimentalCompilerArgument
-    public val X_JAVA_DIRECT: JvmCompilerArgument<Boolean> =
-        JvmCompilerArgument("X_JAVA_DIRECT", KotlinReleaseVersion(2, 5, 0))
 
     /**
      * Package prefix for Java files.
@@ -359,7 +342,7 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
 
     /**
      * Compile against the specified JDK API version, similarly to javac's '-release'. This requires JDK 9 or newer.
-     * The supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–27.
+     * The supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–26.
      * This also sets the value of '-jvm-target' to be equal to the selected JDK version.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
@@ -421,12 +404,9 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
      * Paths to cross-platform libraries in the .klib format.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_KLIB: JvmCompilerArgument<List<Path>?> =
         JvmCompilerArgument("X_KLIB", KotlinReleaseVersion(1, 4, 0))
 
@@ -453,12 +433,10 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
      *
      * Deprecated in Kotlin version 2.0.0.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
+    @DeprecatedCompilerArgument
     public val X_LINK_VIA_SIGNATURES: JvmCompilerArgument<Boolean> =
         JvmCompilerArgument("X_LINK_VIA_SIGNATURES", KotlinReleaseVersion(1, 7, 0))
 
@@ -648,16 +626,12 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
 
     /**
      * Suppress warnings about deprecated JVM target versions.
+     * This option has no effect and will be deleted in a future version.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Deprecated in Kotlin version 1.7.20.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_SUPPRESS_DEPRECATED_JVM_TARGET_WARNING: JvmCompilerArgument<Boolean> =
         JvmCompilerArgument("X_SUPPRESS_DEPRECATED_JVM_TARGET_WARNING", KotlinReleaseVersion(1, 5, 0))
 
@@ -677,12 +651,9 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
      * See KT-45671 for more details.
      *
      * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     *
-     * Removed in Kotlin version 2.5.0.
      */
     @JvmField
     @ExperimentalCompilerArgument
-    @RemovedCompilerArgument
     public val X_TYPE_ENHANCEMENT_IMPROVEMENTS_STRICT_MODE: JvmCompilerArgument<Boolean> =
         JvmCompilerArgument("X_TYPE_ENHANCEMENT_IMPROVEMENTS_STRICT_MODE", KotlinReleaseVersion(1, 5, 0))
 
@@ -749,16 +720,6 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
     @ExperimentalCompilerArgument
     public val X_USE_TYPE_TABLE: JvmCompilerArgument<Boolean> =
         JvmCompilerArgument("X_USE_TYPE_TABLE", KotlinReleaseVersion(1, 2, 40))
-
-    /**
-     * Select which declarations are compiled to behave as experimental Project Valhalla value classes. Use 'none' for a JDK that is not Valhalla-compatible (the default); any other mode requires a Valhalla-compatible JDK.
-     *
-     * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
-     */
-    @JvmField
-    @ExperimentalCompilerArgument
-    public val X_VALHALLA_SUPPORT: JvmCompilerArgument<ValhallaSupportMode?> =
-        JvmCompilerArgument("X_VALHALLA_SUPPORT", KotlinReleaseVersion(2, 5, 0))
 
     /**
      * Validate generated JVM bytecode before and after optimizations.
@@ -831,7 +792,7 @@ public interface JvmCompilerArguments : CommonCompilerArguments {
         JvmCompilerArgument("JVM_DEFAULT", KotlinReleaseVersion(2, 2, 0))
 
     /**
-     * The target version of the generated JVM bytecode (1.8 and 9–27), with 1.8 as the default.
+     * The target version of the generated JVM bytecode (1.8 and 9–26), with 1.8 as the default.
      */
     @JvmField
     public val JVM_TARGET: JvmCompilerArgument<JvmTarget?> =

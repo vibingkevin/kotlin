@@ -5,13 +5,14 @@
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("d8-configuration")
     id("share-foreign-java-nullability-annotations")
     id("java-test-fixtures")
-    id("test-inputs-check")
-    id("test-coverage-convention")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
     id("require-explicit-types")
 }
 
@@ -74,16 +75,13 @@ kotlin {
 
 projectTests {
     testTask(
+        jUnitMode = JUnitMode.JUnit5,
         javaLauncher = JdkMajorVersion.JDK_1_8,
-        maxHeapSize = testMaxHeapSizeLarge,
-        // Use Parallel GC because this test runs on JDK 8.
-        garbageCollector = GarbageCollector.Parallel,
         defineJDKEnvVariables = listOf(
             JdkMajorVersion.JDK_1_8,
             JdkMajorVersion.JDK_11_0,
             JdkMajorVersion.JDK_17_0,
-            JdkMajorVersion.JDK_21_0,
-            JdkMajorVersion.JDK_25_0,
+            JdkMajorVersion.JDK_21_0
         )
     ) {
         useJUnitPlatform()

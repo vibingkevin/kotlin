@@ -6,7 +6,7 @@
 package org.jetbrains.kotlin.fir.resolve.substitution
 
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
 import org.jetbrains.kotlin.fir.utils.exceptions.withConeTypeEntry
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 import org.jetbrains.kotlin.utils.exceptions.errorWithAttachment
@@ -52,7 +52,7 @@ abstract class AbstractConeSubstitutor(protected val typeContext: ConeTypeContex
             substitutedType?.attributes?.add(it) ?: it
         }
 
-        return runIf(substitutedType != null || substitutedAttributes != null) {
+        return if (substitutedType != null || substitutedAttributes != null) {
             var result = substitutedType ?: type
 
             if (substitutedAttributes != null) {
@@ -60,13 +60,15 @@ abstract class AbstractConeSubstitutor(protected val typeContext: ConeTypeContex
             }
 
             result
+        } else {
+            null
         }
     }
 
     private fun ConeKotlinType.substituteRecursive(): ConeKotlinType? {
         return when (this) {
             is ConeClassLikeType -> this.substituteArguments()
-            is ConeTypeParameterType, is ConeTypeVariableType -> null
+            is ConeLookupTagBasedType, is ConeTypeVariableType -> null
             is ConeFlexibleType -> this.mapTypesOrNull(typeContext) { substituteOrNull(it) }
             is ConeCapturedType -> this.substitute(::substituteOrNull)
             is ConeDefinitelyNotNullType -> this.substituteOriginal()

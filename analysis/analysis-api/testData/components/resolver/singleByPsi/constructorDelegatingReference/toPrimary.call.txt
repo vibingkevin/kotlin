@@ -1,5 +1,5 @@
 KtConstructorDelegationReferenceExpression(38,42): 'this'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []

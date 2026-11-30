@@ -1,5 +1,4 @@
 KaTypeParameterSymbol:
-  anchorPsi: KtTypeParameter
   annotations: []
   isActual: false
   isExpect: false
@@ -9,8 +8,6 @@ KaTypeParameterSymbol:
   modality: FINAL
   name: TYPE
   origin: SOURCE
-  psi: KtTypeParameter
-  realPsi: KtTypeParameter
   upperBounds: []
   variance: INVARIANT
   visibility: LOCAL

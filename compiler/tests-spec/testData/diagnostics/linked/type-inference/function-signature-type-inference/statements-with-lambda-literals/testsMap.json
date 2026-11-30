@@ -1,0 +1,128 @@
+{
+  "1": {
+    "neg": {
+      "1": [
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "five-step lambda statement processing — step 3 Important phantom it does not override zero-parameter choice",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/type-inference/function-signature-type-inference/statements-with-lambda-literals/p-1/neg/1.2.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main",
+          "helpers": "checkType"
+        },
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "five-step lambda statement processing — step 2 overload resolution before lambda body",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/type-inference/function-signature-type-inference/statements-with-lambda-literals/p-1/neg/1.1.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main",
+          "helpers": "checkType"
+        }
+      ]
+    },
+    "pos": {
+      "1": [
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "five-step lambda statement processing — step 5 external expected type constrains nested run",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/type-inference/function-signature-type-inference/statements-with-lambda-literals/p-1/pos/1.6.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main",
+          "helpers": "checkType"
+        },
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "five-step lambda statement processing — step 3 zero-parameter lambda",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/type-inference/function-signature-type-inference/statements-with-lambda-literals/p-1/pos/1.2.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main",
+          "helpers": "checkType"
+        },
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "five-step lambda statement processing — step 3 one-parameter lambda with phantom it",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/type-inference/function-signature-type-inference/statements-with-lambda-literals/p-1/pos/1.3.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main",
+          "helpers": "checkType"
+        },
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "five-step lambda statement processing — step 4 top-down recursive analysis",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/type-inference/function-signature-type-inference/statements-with-lambda-literals/p-1/pos/1.4.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main",
+          "helpers": "checkType"
+        },
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "five-step lambda statement processing — step 5 bottom-up inference nested run example",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/type-inference/function-signature-type-inference/statements-with-lambda-literals/p-1/pos/1.5.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main",
+          "helpers": "checkType"
+        },
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "five-step lambda statement processing — step 1 empty constraint system Q",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/type-inference/function-signature-type-inference/statements-with-lambda-literals/p-1/pos/1.1.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main",
+          "helpers": "checkType"
+        }
+      ]
+    }
+  },
+  "2": {
+    "pos": {
+      "2": [
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "lambda destructuring parameter types inferred from Pair argument",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/combine-test/expressions/function-literals/lambda-literals/p-2/pos/2.1.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "primary",
+          "helpers": "checkType"
+        }
+      ]
+    }
+  },
+  "13": {
+    "pos": {
+      "13": [
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "trailing lambda parameter type inference from call context",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/combine-test/expressions/call-and-property-access-expressions/function-calls-and-property-access/p-13/pos/13.1.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "primary",
+          "helpers": "checkType"
+        }
+      ]
+    }
+  },
+  "14": {
+    "neg": {
+      "14": [
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "explicit lambda parameter type incompatible with expected function type",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/combine-test/expressions/call-and-property-access-expressions/function-calls-and-property-access/p-14/neg/14.1.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "primary"
+        }
+      ]
+    }
+  }
+}

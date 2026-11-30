@@ -15,8 +15,7 @@ import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.TaskProvider
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider
-import org.jetbrains.kotlin.gradle.targets.js.internal.checkIsJsToolingProject
-import org.jetbrains.kotlin.gradle.targets.js.internal.jsToolingProject
+import org.jetbrains.kotlin.gradle.targets.js.MultiplePluginDeclarationDetector
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootPlugin
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.TasksRequirements
 import org.jetbrains.kotlin.gradle.targets.js.npm.*
@@ -47,8 +46,10 @@ internal class NodeJsRootPluginApplier(
 ) {
 
     fun apply(project: Project) {
-        checkIsJsToolingProject(project) {
-            "Cannot register ${this::class.simpleName} in ${project.displayName}. It can only be registered in ${project.jsToolingProject().displayName}."
+        MultiplePluginDeclarationDetector.detect(project)
+
+        check(project == project.rootProject) {
+            "${this::class.java.name} can be applied only to root project"
         }
 
         project.plugins.apply(BasePlugin::class.java)
@@ -293,6 +294,15 @@ internal class NodeJsRootPluginApplier(
         npm.postInstallTasks.value(
             listOf(npm.storePackageLockTaskProvider)
         ).disallowChanges()
+
+        @Suppress("DEPRECATION_ERROR")
+        project.tasks.register(
+            platformDisambiguate.extensionName(
+                "node" + org.jetbrains.kotlin.gradle.tasks.CleanDataTask.NAME_SUFFIX,
+                prefix = null,
+            ),
+            org.jetbrains.kotlin.gradle.tasks.CleanDataTask::class.java
+        ) {}
 
         beforePackageManager(project)
 

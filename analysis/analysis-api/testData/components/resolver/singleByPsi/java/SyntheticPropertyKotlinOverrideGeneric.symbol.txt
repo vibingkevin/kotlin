@@ -2,8 +2,7 @@
   KtNameReferenceExpression(306,309): 'foo'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var foo: Foo<kotlin.Any>
       ]
@@ -12,8 +11,7 @@
   KtNameReferenceExpression(327,330): 'foo'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var foo: Foo<kotlin.Any>
       ]
@@ -22,8 +20,7 @@
   KtNameReferenceExpression(439,442): 'foo'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var foo: it(Foo<kotlin.Any> & Foo<T!>)
       ]

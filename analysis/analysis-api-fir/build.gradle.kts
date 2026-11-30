@@ -1,14 +1,18 @@
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 import org.jetbrains.kotlin.testFederation.SmokeTestConfig
+import org.jetbrains.kotlin.testFederation.TemporaryTestFederationApi
 import org.jetbrains.kotlin.testFederation.smokeTestConfig
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("generated-sources")
     id("java-test-fixtures")
+    id("project-tests-convention")
     id("test-data-manager")
-    id("test-inputs-check")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -27,8 +31,6 @@ dependencies {
     api(project(":analysis:light-classes-base"))
     implementation(project(":compiler:backend.jvm.entrypoint"))
     api(intellijCore())
-    implementation(project(":analysis:analysis-internal-utils"))
-    implementation(project(":analysis:analysis-api-fir-diagnostics"))
     implementation(project(":analysis:analysis-api-platform-interface"))
     implementation(project(":analysis:symbol-light-classes"))
     implementation(project(":native:native.config"))
@@ -36,14 +38,15 @@ dependencies {
     implementation(libs.opentelemetry.api)
 
     testFixturesImplementation(testFixtures(project(":analysis:low-level-api-fir")))
-    testFixturesApi(project(":analysis:analysis-api-standalone:analysis-api-standalone-fir"))
+    testFixturesApi(project(":analysis:analysis-api-standalone:analysis-api-standalone-base"))
     testFixturesImplementation(testFixtures(project(":compiler:tests-common")))
     testFixturesApi(testFixtures(project(":compiler:test-infrastructure-utils")))
     testFixturesApi(testFixtures(project(":compiler:test-infrastructure")))
     testFixturesImplementation(testFixtures(project(":compiler:tests-common-new")))
     testFixturesApi(testFixtures(project(":analysis:analysis-api-impl-base")))
 
-    testFixturesImplementation(kotlinTest("junit5"))
+    testFixturesImplementation(project(":analysis:analysis-api-standalone:analysis-api-fir-standalone-base"))
+    testFixturesImplementation(kotlinTest("junit"))
     testFixturesApi(testFixtures(project(":analysis:analysis-test-framework")))
 
     testImplementation(testFixtures(project(":analysis:low-level-api-fir")))
@@ -69,11 +72,14 @@ optInToUnsafeDuringIrConstructionAPI()
 
 projectTests {
     testTask(
+        jUnitMode = JUnitMode.JUnit5,
+        javaLauncher = JdkMajorVersion.JDK_1_8,
         defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_11_0, JdkMajorVersion.JDK_21_0)
     ) {
         useJUnitPlatform()
 
-        smokeTestConfig = SmokeTestConfig.Enabled(autoSmokeTestPercentage = 3)
+        @OptIn(TemporaryTestFederationApi::class)
+        smokeTestConfig = SmokeTestConfig.Enabled(autoSmokeTestPercentage = 5)
     }
 
     testGenerator("org.jetbrains.kotlin.analysis.api.fir.test.TestGeneratorKt")
@@ -91,7 +97,6 @@ projectTests {
     withMockJdkAnnotationsJar()
     withScriptRuntime()
     withPluginSandboxAnnotations()
-    withPluginSandboxJar()
     withWasmRuntime()
 
     @OptIn(KotlinCompilerDistUsage::class)
@@ -105,38 +110,33 @@ projectTests {
     }
 }
 
-kotlin {
-    compilerOptions.optIn.addAll(
-        listOf(
-            "org.jetbrains.kotlin.fir.symbols.SymbolInternals",
-            "org.jetbrains.kotlin.analysis.api.KaImplementationDetail",
-            "org.jetbrains.kotlin.analysis.api.KaExperimentalApi",
-            "org.jetbrains.kotlin.analysis.api.KaNonPublicApi",
-            "org.jetbrains.kotlin.analysis.api.KaIdeApi",
-            "org.jetbrains.kotlin.analysis.api.KaPlatformInterface",
-            "org.jetbrains.kotlin.analysis.api.permissions.KaAllowProhibitedAnalyzeFromWriteAction",
-            "org.jetbrains.kotlin.analysis.api.KaContextParameterApi",
-            "org.jetbrains.kotlin.analysis.api.components.KaSessionComponentImplementationDetail",
-            "org.jetbrains.kotlin.analysis.api.KaSpiExtensionPoint",
+allprojects {
+    tasks.withType<KotlinJvmCompile>().configureEach {
+        compilerOptions.optIn.addAll(
+            listOf(
+                "org.jetbrains.kotlin.fir.symbols.SymbolInternals",
+                "org.jetbrains.kotlin.analysis.api.KaImplementationDetail",
+                "org.jetbrains.kotlin.analysis.api.KaExperimentalApi",
+                "org.jetbrains.kotlin.analysis.api.KaNonPublicApi",
+                "org.jetbrains.kotlin.analysis.api.KaIdeApi",
+                "org.jetbrains.kotlin.analysis.api.KaPlatformInterface",
+                "org.jetbrains.kotlin.analysis.api.permissions.KaAllowProhibitedAnalyzeFromWriteAction",
+                "org.jetbrains.kotlin.analysis.api.KaContextParameterApi",
+                "org.jetbrains.kotlin.analysis.api.components.KaSessionComponentImplementationDetail",
+                "org.jetbrains.kotlin.analysis.api.KaSpiExtensionPoint",
+            )
         )
-    )
+    }
 }
 
-val generateDiagnostics = generatedSourcesTask(
+generatedSourcesTask(
     taskName = "generateDiagnostics",
-    generatorProject = ":analysis:analysis-api-fir-diagnostics:analysis-api-fir-diagnostics-generator",
+    generatorProject = ":analysis:analysis-api-fir:analysis-api-fir-generator",
     generatorMainClass = "org.jetbrains.kotlin.analysis.api.fir.generator.MainKt",
     argsProvider = { generationRoot ->
         listOf(
             "org.jetbrains.kotlin.analysis.api.fir.diagnostics",
             generationRoot.toString(),
-            "implementation",
         )
     }
 )
-
-generateDiagnostics.configure {
-//  The generated implementations implement the interfaces generated into 'analysis-api-fir-diagnostics'. Regenerating one half
-//  without the other yields red code in the IDE. For convenience, the interfaces are always regenerated together with them.
-    dependsOn(":analysis:analysis-api-fir-diagnostics:generateDiagnostics")
-}

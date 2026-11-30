@@ -18,8 +18,12 @@
 #ifdef KONAN_ANDROID
 #include <android/log.h>
 #endif
+#ifdef KONAN_OHOS
+#include <hilog/log.h>
+#endif
 #include <cstdio>
 #include <cstdlib>
+#include <securec.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <string.h>
@@ -36,14 +40,26 @@
 #include "Common.h"
 #include "CompilerConstants.hpp"
 #include "Porting.h"
+#include "Utf8Utils.h"
 #include "KAssert.h"
+#include "api/cpp/RuntimeDfxApi.h"
+
+// Three-source capture: porting-layer fallback hook (covers C++ consolePrintf/consoleErrorf and other
+// non-Kotlin console APIs). The hooks are declared in api/cpp/RuntimeDfxApi.h; inside the suppression
+// window (the upper Console.cpp already reported the same content) they return immediately.
 
 using namespace kotlin;
+
+namespace {
+// consolePrintf/consoleErrorf format into a stack buffer; one name keeps the two in step.
+constexpr size_t CONSOLE_MESSAGE_BYTES = 1024;
+}  // namespace
 
 namespace konan {
 
 // Console operations.
-void consoleInit() {
+void consoleInit()
+{
 #if KONAN_WINDOWS
   // Note that this code enforces UTF-8 console output, so we may want to rethink
   // how we perform console IO, if it turns out, that UTF-16 is better output format.
@@ -54,34 +70,76 @@ void consoleInit() {
 #endif
 }
 
-void consoleWriteUtf8(const char* utf8, uint32_t sizeBytes) {
-#ifdef KONAN_ANDROID
-  if (kotlin::compiler::printToAndroidLogcat()) {
-    // TODO: use sizeBytes!
-    __android_log_print(ANDROID_LOG_INFO, "Konan_main", "%s", utf8);
-  } else {
-    ::write(STDOUT_FILENO, utf8, sizeBytes);
-  }
-#else
-  ::write(STDOUT_FILENO, utf8, sizeBytes);
-#endif
+namespace {
+
+/**
+ * Fallback capture hook of the porting layer: reports one chunk of already-encoded console output.
+ *
+ * It covers consolePrintf / consoleErrorf and direct C++ console calls, so it knows nothing about
+ * line boundaries: the chunk is always reported as a fragment and the line buffer of the capture
+ * layer aggregates it. Skipped inside the suppression window, where the upper Console.cpp hook
+ * already reported the same content, and while no consumer is attached.
+ */
+void DfxReportConsoleRaw(const char* utf8, uint32_t sizeBytes, bool isStderr) noexcept
+{
+    if (utf8 == nullptr || sizeBytes == 0) {
+        return;
+    }
+    if (KotlinDfxIsConsoleSuppressed()) {
+        return;
+    }
+    if (!KotlinDfxIsConsoleCaptured()) {
+        return;
+    }
+    KotlinDfxOnConsoleChunk(utf8, static_cast<int32_t>(sizeBytes), isStderr, false,
+        static_cast<int64_t>(currentThreadId()));
 }
 
-void consoleErrorUtf8(const char* utf8, uint32_t sizeBytes) {
+} // namespace
+
+void consoleWriteUtf8(const char* utf8, uint32_t sizeBytes)
+{
 #ifdef KONAN_ANDROID
-  if (kotlin::compiler::printToAndroidLogcat()) {
-    // TODO: use sizeBytes!
-    __android_log_print(ANDROID_LOG_ERROR, "Konan_main", "%s", utf8);
-  } else {
-    ::write(STDERR_FILENO, utf8, sizeBytes);
-  }
+    if (kotlin::compiler::printToAndroidLogcat()) {
+        __android_log_print(ANDROID_LOG_INFO, "Konan_main", "%s", utf8);
+    } else {
+        ::write(STDOUT_FILENO, utf8, sizeBytes);
+    }
+#elif KONAN_OHOS
+    if (kotlin::compiler::printToOhosHiLog()) {
+        OH_LOG_Print(LOG_APP, LOG_INFO, LOG_DOMAIN, "Konan_main", "%{public}s", utf8);
+    } else {
+        ::write(STDOUT_FILENO, utf8, sizeBytes);
+    }
 #else
-  ::write(STDERR_FILENO, utf8, sizeBytes);
+    ::write(STDOUT_FILENO, utf8, sizeBytes);
 #endif
+    DfxReportConsoleRaw(utf8, sizeBytes, false);
+}
+
+void consoleErrorUtf8(const char* utf8, uint32_t sizeBytes)
+{
+#ifdef KONAN_ANDROID
+    if (kotlin::compiler::printToAndroidLogcat()) {
+        __android_log_print(ANDROID_LOG_ERROR, "Konan_main", "%s", utf8);
+    } else {
+        ::write(STDERR_FILENO, utf8, sizeBytes);
+    }
+#elif KONAN_OHOS
+    if (kotlin::compiler::printToOhosHiLog()) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "Konan_main", "%{public}s", utf8);
+    } else {
+        ::write(STDERR_FILENO, utf8, sizeBytes);
+    }
+#else
+    ::write(STDERR_FILENO, utf8, sizeBytes);
+#endif
+    DfxReportConsoleRaw(utf8, sizeBytes, true);
 }
 
 #if KONAN_WINDOWS
-int getLastErrorMessage(char* message, uint32_t size) {
+int getLastErrorMessage(char* message, uint32_t size)
+{
   auto errCode = ::GetLastError();
   if (errCode) {
     auto flags = FORMAT_MESSAGE_FROM_SYSTEM;
@@ -94,79 +152,89 @@ int getLastErrorMessage(char* message, uint32_t size) {
 }
 #endif
 
-int32_t consoleReadUtf8(void* utf8, uint32_t maxSizeBytes) {
+int32_t consoleReadUtf8(void* utf8, uint32_t maxSizeBytes)
+{
 #if KONAN_WINDOWS
-  auto length = 0;
-  void *stdInHandle = ::GetStdHandle(STD_INPUT_HANDLE);
-  if (::GetFileType(stdInHandle) == FILE_TYPE_CHAR) {
-    unsigned long bufferRead;
-    // In UTF-16 there are surrogate pairs that a 2 * 16-bit long (4 bytes).
-    auto bufferLength = maxSizeBytes / 4 - 1;
-    std::vector<wchar_t> buffer(bufferLength);
-    if (::ReadConsoleW(stdInHandle, buffer.data(), bufferLength, &bufferRead, NULL)) {
-      length = ::WideCharToMultiByte(CP_UTF8, 0, buffer.data(), bufferRead, (char*) utf8,
-                                     maxSizeBytes - 1, NULL, NULL);
-      if (!length && kotlin::compiler::shouldContainDebugInfo()) {
-        char msg[512];
-        auto errCode = getLastErrorMessage(msg, sizeof(msg));
-        consoleErrorf("UTF-16 to UTF-8 conversion error %d: %s", errCode, msg);
-      }
-      ((char*) utf8)[length] = 0;
-    } else if (kotlin::compiler::shouldContainDebugInfo()) {
-      char msg[512];
-      auto errCode = getLastErrorMessage(msg, sizeof(msg));
-      consoleErrorf("Console read failure: %d %s", errCode, msg);
+    auto length = 0;
+    void *stdInHandle = ::GetStdHandle(STD_INPUT_HANDLE);
+    if (::GetFileType(stdInHandle) == FILE_TYPE_CHAR) {
+        unsigned long bufferRead;
+        // In UTF-16 there are surrogate pairs that a 2 * 16-bit long (4 bytes).
+        auto bufferLength = maxSizeBytes / 4 - 1;
+        std::vector<wchar_t> buffer(bufferLength);
+        if (::ReadConsoleW(stdInHandle, buffer.data(), bufferLength, &bufferRead, NULL)) {
+            length = ::WideCharToMultiByte(CP_UTF8, 0, buffer.data(), bufferRead, (char*) utf8,
+                    maxSizeBytes - 1, NULL, NULL);
+            if (!length && kotlin::compiler::shouldContainDebugInfo()) {
+                char msg[512];
+                auto errCode = getLastErrorMessage(msg, sizeof(msg));
+                consoleErrorf("UTF-16 to UTF-8 conversion error %d: %s", errCode, msg);
+            }
+            ((char*) utf8)[length] = 0;
+        } else if (kotlin::compiler::shouldContainDebugInfo())
+        {
+            char msg[512];
+            auto errCode = getLastErrorMessage(msg, sizeof(msg));
+            consoleErrorf("Console read failure: %d %s", errCode, msg);
+        }
+    } else {
+        length = ::read(STDIN_FILENO, utf8, maxSizeBytes - 1);
     }
-  } else {
-    length = ::read(STDIN_FILENO, utf8, maxSizeBytes - 1);
-  }
 #else
-  auto length = ::read(STDIN_FILENO, utf8, maxSizeBytes - 1);
+    auto length = ::read(STDIN_FILENO, utf8, maxSizeBytes - 1);
 #endif
-  if (length <= 0) return -1;
-  char* start = reinterpret_cast<char*>(utf8);
-  start[length] = 0;
-  char* current = start + length - 1;
-  bool isTrimming = true;
-  while (current >= start && isTrimming) {
-    switch (*current) {
-      case '\n':
-      case '\r':
-        *current = 0;
-        length--;
-        break;
-      default:
-        isTrimming = false;
+    if (length <= 0) {
+        return -1;
     }
-    current--;
-  }
-  return length;
+    char* textStart = reinterpret_cast<char*>(utf8);
+    textStart[length] = 0;
+    char* current = textStart + length - 1;
+    bool isTrimming = true;
+    while (current >= textStart && isTrimming) {
+        switch (*current) {
+            case '\n':
+            case '\r':
+                *current = 0;
+                length--;
+                break;
+            default:
+                isTrimming = false;
+        }
+        current--;
+    }
+    return length;
 }
 
-NO_EXTERNAL_CALLS_CHECK void consolePrintf(const char* format, ...) {
-  char buffer[1024];
-  va_list args;
-  va_start(args, format);
-  int rv = std::vsnprintf(buffer, sizeof(buffer), format, args);
-  if (rv < 0) return; // TODO: this may be too much exotic, but should i try to print itoa(error) and terminate?
-  if (static_cast<size_t>(rv) >= sizeof(buffer)) rv = sizeof(buffer) - 1;  // TODO: Consider realloc or report truncating.
-  va_end(args);
-  consoleWriteUtf8(buffer, rv);
+NO_EXTERNAL_CALLS_CHECK void consolePrintf(const char* format, ...)
+{
+    char buffer[CONSOLE_MESSAGE_BYTES];
+    va_list args;
+    va_start(args, format);
+    const int rv = vsnprintf_truncated_s(buffer, sizeof(buffer), format, args);
+    va_end(args);
+    if (rv < 0) {
+        return;
+    }
+    const auto length = utf8::CompleteUtf8PrefixLength(buffer, static_cast<size_t>(rv));
+    consoleWriteUtf8(buffer, static_cast<uint32_t>(length));
 }
 
-// TODO: Avoid code duplication.
-NO_EXTERNAL_CALLS_CHECK void consoleErrorf(const char* format, ...) {
-  char buffer[1024];
-  va_list args;
-  va_start(args, format);
-  int rv = std::vsnprintf(buffer, sizeof(buffer), format, args);
-  if (rv < 0) return; // TODO: this may be too much exotic, but should i try to print itoa(error) and terminate?
-  if (static_cast<size_t>(rv) >= sizeof(buffer)) rv = sizeof(buffer) - 1;  // TODO: Consider realloc or report truncating.
-  va_end(args);
-  consoleErrorUtf8(buffer, rv);
+NO_EXTERNAL_CALLS_CHECK void consoleErrorf(const char* format, ...)
+{
+    char buffer[CONSOLE_MESSAGE_BYTES];
+    va_list args;
+    va_start(args, format);
+    const int rv = vsnprintf_truncated_s(buffer, sizeof(buffer), format, args);
+    va_end(args);
+    if (rv < 0) {
+        return;
+    }
+    const auto length = utf8::CompleteUtf8PrefixLength(buffer, static_cast<size_t>(rv));
+    consoleErrorUtf8(buffer, static_cast<uint32_t>(length));
 }
 
-void consoleFlush() {
+void consoleFlush()
+{
   ::fflush(stdout);
   ::fflush(stderr);
 }
@@ -182,7 +250,8 @@ struct DestructorRecord {
   void* destructorParameter;
 };
 
-static void onThreadExitCallback(void* value) {
+static void onThreadExitCallback(void* value)
+{
   DestructorRecord* record = reinterpret_cast<DestructorRecord*>(value);
   pthread_setspecific(terminationKey, nullptr);
   while (record != nullptr) {
@@ -193,15 +262,17 @@ static void onThreadExitCallback(void* value) {
   }
 }
 
-NO_EXTERNAL_CALLS_CHECK bool isOnThreadExitNotSetOrAlreadyStarted() {
+NO_EXTERNAL_CALLS_CHECK bool isOnThreadExitNotSetOrAlreadyStarted()
+{
     return terminationKey != 0 && pthread_getspecific(terminationKey) == nullptr;
 }
 
-#if KONAN_LINUX
+#if KONAN_LINUX || KONAN_OHOS
 static pthread_key_t dummyKey;
 #endif
-static void onThreadExitInit() {
-#if KONAN_LINUX
+static void onThreadExitInit()
+{
+#if KONAN_LINUX || KONAN_OHOS
   // Due to glibc bug we have to create first key as dummy, to avoid
   // conflicts with potentially uninitialized dlfcn error key.
   // https://code.woboq.org/userspace/glibc/dlfcn/dlerror.c.html#237
@@ -213,7 +284,8 @@ static void onThreadExitInit() {
   pthread_key_create(&terminationKey, onThreadExitCallback);
 }
 
-void onThreadExit(void (*destructor)(void*), void* destructorParameter) {
+void onThreadExit(void (*destructor)(void*), void* destructorParameter)
+{
   // We cannot use pthread_cleanup_push() as it is lexical scope bound.
   pthread_once(&terminationKeyOnceControl, onThreadExitInit);
   DestructorRecord* destructorRecord = (DestructorRecord*)std::calloc(1, sizeof(DestructorRecord));
@@ -224,7 +296,7 @@ void onThreadExit(void (*destructor)(void*), void* destructorParameter) {
   pthread_setspecific(terminationKey, destructorRecord);
 }
 
-#if KONAN_LINUX
+#if KONAN_LINUX || KONAN_OHOS
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/syscall.h>
@@ -232,12 +304,14 @@ void onThreadExit(void (*destructor)(void*), void* destructorParameter) {
 /**
  * We can't use gettid from glibc 2.30 because it is too new for us.
  */
-NO_EXTERNAL_CALLS_CHECK NO_INLINE int gettid() {
+NO_EXTERNAL_CALLS_CHECK NO_INLINE int gettid()
+{
     return static_cast<int>(syscall(__NR_gettid));
 }
 #endif
 
-NO_EXTERNAL_CALLS_CHECK uintptr_t currentThreadId() {
+NO_EXTERNAL_CALLS_CHECK uintptr_t currentThreadId()
+{
 #if defined(KONAN_OSX) or defined(KONAN_IOS) or defined(KONAN_TVOS) or defined(KONAN_WATCHOS)
     uint64_t tid;
     pthread_t self = pthread_self();
@@ -248,7 +322,7 @@ NO_EXTERNAL_CALLS_CHECK uintptr_t currentThreadId() {
     return tid;
 #elif KONAN_ANDROID
     return gettid();
-#elif KONAN_LINUX
+#elif KONAN_LINUX || KONAN_OHOS
     return gettid();
 #elif KONAN_WINDOWS
   return GetCurrentThreadId();
@@ -263,23 +337,28 @@ using namespace std::chrono;
 // Get steady clock as a source of time
 using steady_time_clock = std::conditional<high_resolution_clock::is_steady, high_resolution_clock, steady_clock>::type;
 
-uint64_t getTimeMillis() {
+uint64_t getTimeMillis()
+{
   return duration_cast<milliseconds>(steady_time_clock::now().time_since_epoch()).count();
 }
 
-uint64_t getTimeNanos() {
+uint64_t getTimeNanos()
+{
   return duration_cast<nanoseconds>(steady_time_clock::now().time_since_epoch()).count();
 }
 
-uint64_t getTimeMicros() {
+uint64_t getTimeMicros()
+{
   return duration_cast<microseconds>(steady_time_clock::now().time_since_epoch()).count();
 }
 
-uint64_t getSystemTimeNanos() {
+uint64_t getSystemTimeNanos()
+{
   return duration_cast<nanoseconds>(system_clock::now().time_since_epoch()).count();
 }
 
-bool isLittleEndian() {
+bool isLittleEndian()
+{
   return __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__;
 }
 

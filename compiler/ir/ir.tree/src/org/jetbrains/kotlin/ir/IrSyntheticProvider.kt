@@ -8,11 +8,13 @@ package org.jetbrains.kotlin.ir
 import org.jetbrains.kotlin.builtins.PrimitiveType
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.descriptors.Modality
+import org.jetbrains.kotlin.descriptors.PackageFragmentDescriptor
 import org.jetbrains.kotlin.ir.IrBuiltIns.Companion.BUILTIN_OPERATOR
 import org.jetbrains.kotlin.ir.builders.declarations.addValueParameter
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.declarations.impl.IrExternalPackageFragmentImpl
-import org.jetbrains.kotlin.ir.descriptors.IrBuiltinsPackageFragmentDescriptorImpl
+import org.jetbrains.kotlin.ir.expressions.IrAnnotation
+import org.jetbrains.kotlin.ir.expressions.impl.IrAnnotationImpl
 import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
 import org.jetbrains.kotlin.ir.symbols.impl.IrExternalPackageFragmentSymbolImpl
 import org.jetbrains.kotlin.ir.symbols.impl.IrTypeParameterSymbolImpl
@@ -23,19 +25,23 @@ import org.jetbrains.kotlin.ir.types.impl.IrSimpleTypeImpl
 import org.jetbrains.kotlin.ir.types.makeNullable
 import org.jetbrains.kotlin.ir.util.IdSignature
 import org.jetbrains.kotlin.ir.util.SymbolTable
+import org.jetbrains.kotlin.ir.util.primaryConstructor
 import org.jetbrains.kotlin.ir.util.toIdSignature
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.StandardClassIds
 import org.jetbrains.kotlin.types.Variance
 
+@OptIn(InternalSymbolFinderAPI::class)
 class IrSyntheticProvider(
-    module: IrModuleFragment,
+    packageFragmentDescriptor: PackageFragmentDescriptor,
     private val symbolTable: SymbolTable,
     private val signatureComputer: (IrDeclaration) -> IdSignature,
 ) {
     private val irFactory: IrFactory = symbolTable.irFactory
-    val operatorsPackageFragment = createOperatorsPackageFragment(module)
+    val operatorsPackageFragment = IrExternalPackageFragmentImpl(
+        IrExternalPackageFragmentSymbolImpl(descriptor = packageFragmentDescriptor), StandardClassIds.BASE_INTERNAL_IR_PACKAGE
+    )
 
     private val anyClass = symbolTable.referenceClass(StandardClassIds.Any.toIdSignature())
     private val anyType = anyClass.defaultTypeWithoutArguments
@@ -61,6 +67,8 @@ class IrSyntheticProvider(
     private val stringType = stringClass.defaultTypeWithoutArguments
     private val nothingClass = symbolTable.referenceClass(StandardClassIds.Nothing.toIdSignature())
     private val nothingType = nothingClass.defaultTypeWithoutArguments
+
+    private val intrinsicConstAnnotation = symbolTable.referenceClass(StandardClassIds.Annotations.IntrinsicConstEvaluation.toIdSignature())
 
     private val primitiveTypeToIrType: Map<PrimitiveType, IrType> = mapOf(
         PrimitiveType.BOOLEAN to booleanType,
@@ -230,6 +238,11 @@ class IrSyntheticProvider(
 
         val signature = signatureComputer(function)
         val symbol = symbolTable.referenceSimpleFunction(signature)
+        // TODO KT-84836 Drop this check. Symbol is bound because we use old `IrBuiltInsOverDescriptors`. It should be replaced with `IrBuiltInsOverLinker`
+        if (symbol.isBound) {
+            parent.declarations.remove(function)
+            return symbol
+        }
         function.acquireSymbol(symbol)
         return symbol
     }
@@ -246,11 +259,37 @@ class IrSyntheticProvider(
         }
     }
 
-    private fun createOperatorsPackageFragment(module: IrModuleFragment): IrExternalPackageFragment {
-        val packageDescriptor = IrBuiltinsPackageFragmentDescriptorImpl(module.descriptor, StandardClassIds.BASE_INTERNAL_IR_PACKAGE)
-        val packageSymbol = IrExternalPackageFragmentSymbolImpl(packageDescriptor)
+    private fun intrinsicConstAnnotationCall(): IrAnnotation {
+        return IrAnnotationImpl(
+            startOffset = UNDEFINED_OFFSET, endOffset = UNDEFINED_OFFSET,
+            type = IrSimpleTypeImpl(
+                classifier = intrinsicConstAnnotation,
+                nullability = SimpleTypeNullability.DEFINITELY_NOT_NULL,
+                arguments = emptyList(),
+                annotations = emptyList()
+            ),
+            symbol = intrinsicConstAnnotation.owner.primaryConstructor!!.symbol,
+            typeArgumentsCount = 0,
+            constructorTypeArgumentsCount = 0,
+            origin = null
+        )
+    }
 
-        return IrExternalPackageFragmentImpl(packageSymbol, packageDescriptor.fqName, module)
+    public fun finish() {
+        fun IrSimpleFunctionSymbol.applyIntrinsicConstAnnotation(): IrSimpleFunctionSymbol {
+            return apply {
+                owner.annotations += intrinsicConstAnnotationCall()
+            }
+        }
+
+        ieee754equalsFunByOperandType.values.forEach { it.applyIntrinsicConstAnnotation() }
+        eqeqSymbol.applyIntrinsicConstAnnotation()
+        andandSymbol.applyIntrinsicConstAnnotation()
+        ororSymbol.applyIntrinsicConstAnnotation()
+        lessFunByOperandType.values.forEach { it.applyIntrinsicConstAnnotation() }
+        lessOrEqualFunByOperandType.values.forEach { it.applyIntrinsicConstAnnotation() }
+        greaterOrEqualFunByOperandType.values.forEach { it.applyIntrinsicConstAnnotation() }
+        greaterFunByOperandType.values.forEach { it.applyIntrinsicConstAnnotation() }
     }
 
     companion object {

@@ -32,13 +32,13 @@ KtParameter(136,158): 'val prop: String = "1"'
   null
 
 KtTypeReference(146,152): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(146,152): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -46,8 +46,7 @@ KtUserType(146,152): 'String'
 KtNameReferenceExpression(146,152): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -62,25 +61,25 @@ KtSuperTypeList(161,174): 'SealedClass()'
   null
 
 KtSuperTypeCallEntry(161,174): 'SealedClass()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): SealedClass
     ]
 
 KtConstructorCalleeExpression(161,172): 'SealedClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): SealedClass
     ]
 
 KtTypeReference(161,172): 'SealedClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass
     ]
 
 KtUserType(161,172): 'SealedClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass
     ]
@@ -88,8 +87,7 @@ KtUserType(161,172): 'SealedClass'
 KtNameReferenceExpression(161,172): 'SealedClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass
     ]
@@ -104,25 +102,25 @@ KtSuperTypeList(210,227): 'SealedInheritor()'
   null
 
 KtSuperTypeCallEntry(210,227): 'SealedInheritor()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(prop: kotlin.String): SealedClass.SealedInheritor
     ]
 
 KtConstructorCalleeExpression(210,225): 'SealedInheritor'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(prop: kotlin.String): SealedClass.SealedInheritor
     ]
 
 KtTypeReference(210,225): 'SealedInheritor'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.SealedInheritor
     ]
 
 KtUserType(210,225): 'SealedInheritor'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.SealedInheritor
     ]
@@ -130,8 +128,7 @@ KtUserType(210,225): 'SealedInheritor'
 KtNameReferenceExpression(210,225): 'SealedInheritor'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.SealedInheritor
     ]
@@ -149,13 +146,13 @@ KtParameter(264,285): 'instance: SealedClass'
   null
 
 KtTypeReference(274,285): 'SealedClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass
     ]
 
 KtUserType(274,285): 'SealedClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass
     ]
@@ -163,20 +160,19 @@ KtUserType(274,285): 'SealedClass'
 KtNameReferenceExpression(274,285): 'SealedClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass
     ]
 
 KtTypeReference(288,294): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(288,294): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -184,8 +180,7 @@ KtUserType(288,294): 'String'
 KtNameReferenceExpression(288,294): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -194,7 +189,7 @@ KtBlockExpression(295,438): '{'
   null
 
 KtReturnExpression(301,436): 'return when (instance) {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /testIsInWhenGuardSealedClass(instance: SealedClass): kotlin.String
     ]
@@ -205,8 +200,7 @@ KtWhenExpression(308,436): 'when (instance) {'
 KtNameReferenceExpression(314,322): 'instance'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance: SealedClass
     ]
@@ -218,13 +212,13 @@ KtWhenConditionIsPattern(334,352): 'is SealedInheritor'
   null
 
 KtTypeReference(337,352): 'SealedInheritor'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.SealedInheritor
     ]
 
 KtUserType(337,352): 'SealedInheritor'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.SealedInheritor
     ]
@@ -232,8 +226,7 @@ KtUserType(337,352): 'SealedInheritor'
 KtNameReferenceExpression(337,352): 'SealedInheritor'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.SealedInheritor
     ]
@@ -247,8 +240,7 @@ KtIsExpression(356,391): 'instance is IndirectSealedInheritor'
 KtNameReferenceExpression(356,364): 'instance'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance: SealedClass
     ]
@@ -256,17 +248,16 @@ KtNameReferenceExpression(356,364): 'instance'
 KtOperationReferenceExpression(365,367): 'is'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(368,391): 'IndirectSealedInheritor'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.IndirectSealedInheritor
     ]
 
 KtUserType(368,391): 'IndirectSealedInheritor'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.IndirectSealedInheritor
     ]
@@ -274,14 +265,13 @@ KtUserType(368,391): 'IndirectSealedInheritor'
 KtNameReferenceExpression(368,391): 'IndirectSealedInheritor'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /SealedClass.IndirectSealedInheritor
     ]
 
 KtDotQualifiedExpression(395,408): 'instance.prop'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop: kotlin.String
     ]
@@ -289,8 +279,7 @@ KtDotQualifiedExpression(395,408): 'instance.prop'
 KtNameReferenceExpression(395,403): 'instance'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance: SealedClass
     ]
@@ -298,8 +287,7 @@ KtNameReferenceExpression(395,403): 'instance'
 KtNameReferenceExpression(404,408): 'prop'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop: kotlin.String
     ]
@@ -338,13 +326,13 @@ KtParameter(505,527): 'val prop: String = "1"'
   null
 
 KtTypeReference(515,521): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(515,521): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -352,8 +340,7 @@ KtUserType(515,521): 'String'
 KtNameReferenceExpression(515,521): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -368,25 +355,25 @@ KtSuperTypeList(530,541): 'OpenClass()'
   null
 
 KtSuperTypeCallEntry(530,541): 'OpenClass()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): OpenClass
     ]
 
 KtConstructorCalleeExpression(530,539): 'OpenClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): OpenClass
     ]
 
 KtTypeReference(530,539): 'OpenClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass
     ]
 
 KtUserType(530,539): 'OpenClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass
     ]
@@ -394,8 +381,7 @@ KtUserType(530,539): 'OpenClass'
 KtNameReferenceExpression(530,539): 'OpenClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass
     ]
@@ -410,25 +396,25 @@ KtSuperTypeList(588,616): 'SealedInheritorOfOpenClass()'
   null
 
 KtSuperTypeCallEntry(588,616): 'SealedInheritorOfOpenClass()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(prop: kotlin.String): OpenClass.SealedInheritorOfOpenClass
     ]
 
 KtConstructorCalleeExpression(588,614): 'SealedInheritorOfOpenClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(prop: kotlin.String): OpenClass.SealedInheritorOfOpenClass
     ]
 
 KtTypeReference(588,614): 'SealedInheritorOfOpenClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass.SealedInheritorOfOpenClass
     ]
 
 KtUserType(588,614): 'SealedInheritorOfOpenClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass.SealedInheritorOfOpenClass
     ]
@@ -436,8 +422,7 @@ KtUserType(588,614): 'SealedInheritorOfOpenClass'
 KtNameReferenceExpression(588,614): 'SealedInheritorOfOpenClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass.SealedInheritorOfOpenClass
     ]
@@ -455,13 +440,13 @@ KtParameter(651,670): 'instance: OpenClass'
   null
 
 KtTypeReference(661,670): 'OpenClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass
     ]
 
 KtUserType(661,670): 'OpenClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass
     ]
@@ -469,20 +454,19 @@ KtUserType(661,670): 'OpenClass'
 KtNameReferenceExpression(661,670): 'OpenClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /OpenClass
     ]
 
 KtTypeReference(673,679): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(673,679): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -490,8 +474,7 @@ KtUserType(673,679): 'String'
 KtNameReferenceExpression(673,679): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -500,7 +483,7 @@ KtBlockExpression(680,845): '{'
   null
 
 KtReturnExpression(686,843): 'return when (instance) {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /testIsInWhenGuardOpenClass(instance: OpenClass): kotlin.String
     ]
@@ -511,8 +494,7 @@ KtWhenExpression(693,843): 'when (instance) {'
 KtNameReferenceExpression(699,707): 'instance'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance: OpenClass
     ]
@@ -524,20 +506,19 @@ KtWhenConditionIsPattern(719,748): 'is SealedInheritorOfOpenClass'
   null
 
 KtTypeReference(722,748): 'SealedInheritorOfOpenClass'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'SealedInheritorOfOpenClass'.>
 
 KtUserType(722,748): 'SealedInheritorOfOpenClass'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'SealedInheritorOfOpenClass'.>
 
 KtNameReferenceExpression(722,748): 'SealedInheritorOfOpenClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'SealedInheritorOfOpenClass'.>
 
@@ -550,8 +531,7 @@ KtIsExpression(752,798): 'instance is IndirectSealedInheritorOfOpenClass'
 KtNameReferenceExpression(752,760): 'instance'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance: OpenClass
     ]
@@ -559,37 +539,34 @@ KtNameReferenceExpression(752,760): 'instance'
 KtOperationReferenceExpression(761,763): 'is'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
   null
 
 KtTypeReference(764,798): 'IndirectSealedInheritorOfOpenClass'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'IndirectSealedInheritorOfOpenClass'.>
 
 KtUserType(764,798): 'IndirectSealedInheritorOfOpenClass'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'IndirectSealedInheritorOfOpenClass'.>
 
 KtNameReferenceExpression(764,798): 'IndirectSealedInheritorOfOpenClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'IndirectSealedInheritorOfOpenClass'.>
 
 KtDotQualifiedExpression(802,815): 'instance.prop'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'prop' on receiver of type 'OpenClass'.>
 
 KtNameReferenceExpression(802,810): 'instance'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       instance: OpenClass
     ]
@@ -597,8 +574,7 @@ KtNameReferenceExpression(802,810): 'instance'
 KtNameReferenceExpression(811,815): 'prop'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'prop' on receiver of type 'OpenClass'.>
 

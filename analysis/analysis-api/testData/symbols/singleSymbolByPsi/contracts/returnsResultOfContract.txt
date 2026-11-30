@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: [
     kotlin/OptIn(markerClass = [kotlin.contracts.ExperimentalContracts::class])
       psi: KtAnnotationEntry
@@ -13,11 +12,11 @@ KaNamedFunctionSymbol:
         KaContractExplicitParameterValue:
           symbol:
             KaValueParameterSymbol:
-              anchorPsi: KtParameter
               annotations: []
               callableId: null
               contextParameters: []
               contextReceivers: []
+              generatedPrimaryConstructorProperty: null
               hasDeclaredDefaultValue: false
               hasDefaultValue: false
               isActual: false
@@ -35,9 +34,6 @@ KaNamedFunctionSymbol:
               modality: FINAL
               name: block
               origin: SOURCE
-              primaryConstructorProperty: null
-              psi: KtParameter
-              realPsi: KtParameter
               receiverParameter: null
               returnType: KaFunctionType:
                 annotations: []
@@ -50,7 +46,6 @@ KaNamedFunctionSymbol:
                     type: R
                 ]
                 type: (T) -> R
-              typeParameters: []
               visibility: PUBLIC
               getContainingFileSymbol: KaFileSymbol(returnsResultOfContract.kt)
               getContainingJvmClassName: ReturnsResultOfContractKt
@@ -63,11 +58,11 @@ KaNamedFunctionSymbol:
         KaContractExplicitParameterValue:
           symbol:
             KaValueParameterSymbol:
-              anchorPsi: KtParameter
               annotations: []
               callableId: null
               contextParameters: []
               contextReceivers: []
+              generatedPrimaryConstructorProperty: null
               hasDeclaredDefaultValue: false
               hasDefaultValue: false
               isActual: false
@@ -85,9 +80,6 @@ KaNamedFunctionSymbol:
               modality: FINAL
               name: block
               origin: SOURCE
-              primaryConstructorProperty: null
-              psi: KtParameter
-              realPsi: KtParameter
               receiverParameter: null
               returnType: KaFunctionType:
                 annotations: []
@@ -100,7 +92,6 @@ KaNamedFunctionSymbol:
                     type: R
                 ]
                 type: (T) -> R
-              typeParameters: []
               visibility: PUBLIC
               getContainingFileSymbol: KaFileSymbol(returnsResultOfContract.kt)
               getContainingJvmClassName: ReturnsResultOfContractKt
@@ -126,10 +117,7 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: myLet
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: KaReceiverParameterSymbol:
-    anchorPsi: KtTypeReference
     annotations: []
     callableId: null
     contextParameters: []
@@ -146,13 +134,10 @@ KaNamedFunctionSymbol:
     name: <receiver>
     origin: SOURCE
     owningCallableSymbol: KaNamedFunctionSymbol(/myLet)
-    psi: KtTypeReference
-    realPsi: KtTypeReference
     receiverParameter: null
     returnType: KaTypeParameterType:
       annotations: []
       type: T
-    typeParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: KaFileSymbol(returnsResultOfContract.kt)
     getContainingJvmClassName: ReturnsResultOfContractKt
@@ -164,7 +149,6 @@ KaNamedFunctionSymbol:
     type: R
   typeParameters: [
     KaTypeParameterSymbol:
-      anchorPsi: KtTypeParameter
       annotations: []
       isActual: false
       isExpect: false
@@ -174,8 +158,6 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: T
       origin: SOURCE
-      psi: KtTypeParameter
-      realPsi: KtTypeParameter
       upperBounds: []
       variance: INVARIANT
       visibility: LOCAL
@@ -184,7 +166,6 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaTypeParameterSymbol:
-      anchorPsi: KtTypeParameter
       annotations: []
       isActual: false
       isExpect: false
@@ -194,8 +175,6 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: R
       origin: SOURCE
-      psi: KtTypeParameter
-      realPsi: KtTypeParameter
       upperBounds: []
       variance: INVARIANT
       visibility: LOCAL
@@ -206,11 +185,11 @@ KaNamedFunctionSymbol:
   ]
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -228,9 +207,6 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: block
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaFunctionType:
         annotations: []
@@ -243,7 +219,6 @@ KaNamedFunctionSymbol:
             type: R
         ]
         type: (T) -> R
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(returnsResultOfContract.kt)
       getContainingJvmClassName: ReturnsResultOfContractKt
@@ -258,5 +233,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: myLet
   importableFqName: myLet

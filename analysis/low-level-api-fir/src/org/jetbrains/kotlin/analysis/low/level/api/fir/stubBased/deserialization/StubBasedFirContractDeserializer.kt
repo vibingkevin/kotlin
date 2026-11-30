@@ -2,7 +2,6 @@
  * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
-@file:OptIn(KtImplementationDetail::class)
 
 package org.jetbrains.kotlin.analysis.low.level.api.fir.stubBased.deserialization
 
@@ -18,7 +17,6 @@ import org.jetbrains.kotlin.fir.diagnostics.ConeDiagnostic
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.utils.exceptions.withFirEntry
 import org.jetbrains.kotlin.psi.KtDeclarationWithBody
-import org.jetbrains.kotlin.psi.KtImplementationDetail
 import org.jetbrains.kotlin.psi.KtNamedFunction
 import org.jetbrains.kotlin.psi.KtPropertyAccessor
 import org.jetbrains.kotlin.psi.stubs.impl.KotlinContractConstantValues
@@ -89,16 +87,6 @@ internal class StubBasedFirContractDeserializer(
         ): ConeContractDescriptionElement? {
             val parameterReference = returnsResultOfEffect.valueParameterReference.accept(this, data) ?: return null
             return ConeReturnsResultOfDeclaration(
-                parameterReference as KtValueParameterReference<ConeKotlinType, ConeDiagnostic>
-            )
-        }
-
-        override fun visitReturnsParameterEffectDeclaration(
-            returnsParameterEffect: KtReturnsParameterDeclaration<KotlinTypeBean, Nothing?>,
-            data: Nothing?
-        ): ConeContractDescriptionElement? {
-            val parameterReference = returnsParameterEffect.valueParameterReference.accept(this, data) ?: return null
-            return ConeReturnsParameterDeclaration(
                 parameterReference as KtValueParameterReference<ConeKotlinType, ConeDiagnostic>
             )
         }

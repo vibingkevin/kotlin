@@ -1,0 +1,98 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.GlobalColorPicker>
+final class platform.PenKit.GlobalColorPicker/HMS_GCP_Color : kotlinx.cinterop/CStructVar { // platform.PenKit.GlobalColorPicker/HMS_GCP_Color|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var alpha // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.alpha|{}alpha[100]
+        final fun <get-alpha>(): kotlin/Int // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.alpha.<get-alpha>|<get-alpha>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-alpha>(kotlin/Int) // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.alpha.<set-alpha>|<set-alpha>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var blue // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.blue|{}blue[100]
+        final fun <get-blue>(): kotlin/Int // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.blue.<get-blue>|<get-blue>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-blue>(kotlin/Int) // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.blue.<set-blue>|<set-blue>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var green // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.green|{}green[100]
+        final fun <get-green>(): kotlin/Int // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.green.<get-green>|<get-green>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-green>(kotlin/Int) // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.green.<set-green>|<set-green>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var red // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.red|{}red[100]
+        final fun <get-red>(): kotlin/Int // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.red.<get-red>|<get-red>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-red>(kotlin/Int) // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.red.<set-red>|<set-red>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PenKit.GlobalColorPicker/HMS_GCP_Color.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo : kotlinx.cinterop/CStructVar { // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val color // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.color|{}color[100]
+        final fun <get-color>(): platform.PenKit.GlobalColorPicker/HMS_GCP_Color // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.color.<get-color>|<get-color>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var colorSpace // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.colorSpace|{}colorSpace[100]
+        final fun <get-colorSpace>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.colorSpace.<get-colorSpace>|<get-colorSpace>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-colorSpace>(kotlin/UInt) // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.colorSpace.<set-colorSpace>|<set-colorSpace>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var timestamp // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.timestamp|{}timestamp[100]
+        final fun <get-timestamp>(): kotlin/Long // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.timestamp.<get-timestamp>|<get-timestamp>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-timestamp>(kotlin/Long) // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.timestamp.<set-timestamp>|<set-timestamp>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final const val platform.PenKit.GlobalColorPicker/CUSTOM // platform.PenKit.GlobalColorPicker/CUSTOM|{}CUSTOM[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-CUSTOM>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/CUSTOM.<get-CUSTOM>|<get-CUSTOM>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_ADOBE_RGB_1998 // platform.PenKit.GlobalColorPicker/HMS_GCP_ADOBE_RGB_1998|{}HMS_GCP_ADOBE_RGB_1998[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_ADOBE_RGB_1998>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_ADOBE_RGB_1998.<get-HMS_GCP_ADOBE_RGB_1998>|<get-HMS_GCP_ADOBE_RGB_1998>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_ADOBE_RGB_1998_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_ADOBE_RGB_1998_LIMIT|{}HMS_GCP_ADOBE_RGB_1998_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_ADOBE_RGB_1998_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_ADOBE_RGB_1998_LIMIT.<get-HMS_GCP_ADOBE_RGB_1998_LIMIT>|<get-HMS_GCP_ADOBE_RGB_1998_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_HLG // platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_HLG|{}HMS_GCP_BT2020_HLG[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT2020_HLG>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_HLG.<get-HMS_GCP_BT2020_HLG>|<get-HMS_GCP_BT2020_HLG>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_HLG_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_HLG_LIMIT|{}HMS_GCP_BT2020_HLG_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT2020_HLG_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_HLG_LIMIT.<get-HMS_GCP_BT2020_HLG_LIMIT>|<get-HMS_GCP_BT2020_HLG_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_PQ // platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_PQ|{}HMS_GCP_BT2020_PQ[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT2020_PQ>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_PQ.<get-HMS_GCP_BT2020_PQ>|<get-HMS_GCP_BT2020_PQ>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_PQ_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_PQ_LIMIT|{}HMS_GCP_BT2020_PQ_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT2020_PQ_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT2020_PQ_LIMIT.<get-HMS_GCP_BT2020_PQ_LIMIT>|<get-HMS_GCP_BT2020_PQ_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_EBU // platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_EBU|{}HMS_GCP_BT601_EBU[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT601_EBU>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_EBU.<get-HMS_GCP_BT601_EBU>|<get-HMS_GCP_BT601_EBU>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_EBU_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_EBU_LIMIT|{}HMS_GCP_BT601_EBU_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT601_EBU_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_EBU_LIMIT.<get-HMS_GCP_BT601_EBU_LIMIT>|<get-HMS_GCP_BT601_EBU_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_SMPTE_C // platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_SMPTE_C|{}HMS_GCP_BT601_SMPTE_C[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT601_SMPTE_C>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_SMPTE_C.<get-HMS_GCP_BT601_SMPTE_C>|<get-HMS_GCP_BT601_SMPTE_C>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_SMPTE_C_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_SMPTE_C_LIMIT|{}HMS_GCP_BT601_SMPTE_C_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT601_SMPTE_C_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT601_SMPTE_C_LIMIT.<get-HMS_GCP_BT601_SMPTE_C_LIMIT>|<get-HMS_GCP_BT601_SMPTE_C_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT709 // platform.PenKit.GlobalColorPicker/HMS_GCP_BT709|{}HMS_GCP_BT709[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT709>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT709.<get-HMS_GCP_BT709>|<get-HMS_GCP_BT709>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_BT709_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_BT709_LIMIT|{}HMS_GCP_BT709_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_BT709_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_BT709_LIMIT.<get-HMS_GCP_BT709_LIMIT>|<get-HMS_GCP_BT709_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_DCI_P3 // platform.PenKit.GlobalColorPicker/HMS_GCP_DCI_P3|{}HMS_GCP_DCI_P3[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_DCI_P3>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_DCI_P3.<get-HMS_GCP_DCI_P3>|<get-HMS_GCP_DCI_P3>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_DISPLAY_P3 // platform.PenKit.GlobalColorPicker/HMS_GCP_DISPLAY_P3|{}HMS_GCP_DISPLAY_P3[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_DISPLAY_P3>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_DISPLAY_P3.<get-HMS_GCP_DISPLAY_P3>|<get-HMS_GCP_DISPLAY_P3>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_DISPLAY_P3_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_DISPLAY_P3_LIMIT|{}HMS_GCP_DISPLAY_P3_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_DISPLAY_P3_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_DISPLAY_P3_LIMIT.<get-HMS_GCP_DISPLAY_P3_LIMIT>|<get-HMS_GCP_DISPLAY_P3_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_BT2020 // platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_BT2020|{}HMS_GCP_LINEAR_BT2020[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_LINEAR_BT2020>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_BT2020.<get-HMS_GCP_LINEAR_BT2020>|<get-HMS_GCP_LINEAR_BT2020>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_P3 // platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_P3|{}HMS_GCP_LINEAR_P3[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_LINEAR_P3>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_P3.<get-HMS_GCP_LINEAR_P3>|<get-HMS_GCP_LINEAR_P3>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_SRGB // platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_SRGB|{}HMS_GCP_LINEAR_SRGB[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_LINEAR_SRGB>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_LINEAR_SRGB.<get-HMS_GCP_LINEAR_SRGB>|<get-HMS_GCP_LINEAR_SRGB>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_P3_HLG // platform.PenKit.GlobalColorPicker/HMS_GCP_P3_HLG|{}HMS_GCP_P3_HLG[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_P3_HLG>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_P3_HLG.<get-HMS_GCP_P3_HLG>|<get-HMS_GCP_P3_HLG>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_P3_HLG_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_P3_HLG_LIMIT|{}HMS_GCP_P3_HLG_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_P3_HLG_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_P3_HLG_LIMIT.<get-HMS_GCP_P3_HLG_LIMIT>|<get-HMS_GCP_P3_HLG_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_P3_PQ // platform.PenKit.GlobalColorPicker/HMS_GCP_P3_PQ|{}HMS_GCP_P3_PQ[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_P3_PQ>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_P3_PQ.<get-HMS_GCP_P3_PQ>|<get-HMS_GCP_P3_PQ>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_P3_PQ_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_P3_PQ_LIMIT|{}HMS_GCP_P3_PQ_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_P3_PQ_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_P3_PQ_LIMIT.<get-HMS_GCP_P3_PQ_LIMIT>|<get-HMS_GCP_P3_PQ_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_SRGB // platform.PenKit.GlobalColorPicker/HMS_GCP_SRGB|{}HMS_GCP_SRGB[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_SRGB>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_SRGB.<get-HMS_GCP_SRGB>|<get-HMS_GCP_SRGB>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_SRGB_LIMIT // platform.PenKit.GlobalColorPicker/HMS_GCP_SRGB_LIMIT|{}HMS_GCP_SRGB_LIMIT[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_SRGB_LIMIT>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_SRGB_LIMIT.<get-HMS_GCP_SRGB_LIMIT>|<get-HMS_GCP_SRGB_LIMIT>(){}[100]
+final const val platform.PenKit.GlobalColorPicker/HMS_GCP_UNKNOWN // platform.PenKit.GlobalColorPicker/HMS_GCP_UNKNOWN|{}HMS_GCP_UNKNOWN[100]
+    final fun platform.PenKit.GlobalColorPicker/<get-HMS_GCP_UNKNOWN>(): kotlin/UInt // platform.PenKit.GlobalColorPicker/HMS_GCP_UNKNOWN.<get-HMS_GCP_UNKNOWN>|<get-HMS_GCP_UNKNOWN>(){}[100]
+
+final fun platform.PenKit.GlobalColorPicker/HMS_GCP_StartColorPicker(kotlin/Int, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CValue<platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo>, kotlin/Int, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.PenKit.GlobalColorPicker/HMS_GCP_StartColorPicker|HMS_GCP_StartColorPicker(kotlin.Int;kotlin.Int;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CValue<platform.PenKit.GlobalColorPicker.HMS_GCP_PickedColorInfo>,kotlin.Int,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.PenKit.GlobalColorPicker/HMS_GCP_StartColorPickerWithColorValue(kotlin/Int, kotlin/Int, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CValue<platform.PenKit.GlobalColorPicker/HMS_GCP_PickedColorInfo>, kotlin/Int, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.PenKit.GlobalColorPicker/HMS_GCP_StartColorPickerWithColorValue|HMS_GCP_StartColorPickerWithColorValue(kotlin.Int;kotlin.Int;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CValue<platform.PenKit.GlobalColorPicker.HMS_GCP_PickedColorInfo>,kotlin.Int,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]

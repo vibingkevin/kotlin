@@ -1,5 +1,5 @@
 KDocName(94,103): 'staticFun'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       dependency/JavaBase.staticFun(): kotlin.Unit
     ]

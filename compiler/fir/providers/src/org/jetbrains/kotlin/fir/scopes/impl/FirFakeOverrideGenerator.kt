@@ -26,6 +26,7 @@ import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.types.*
 import org.jetbrains.kotlin.fir.types.builder.buildResolvedTypeRef
+import org.jetbrains.kotlin.fir.types.impl.ConeTypeParameterTypeImpl
 import org.jetbrains.kotlin.fir.types.impl.FirImplicitTypeRefImplWithoutSource
 import org.jetbrains.kotlin.fir.utils.exceptions.withFirEntry
 import org.jetbrains.kotlin.name.CallableId
@@ -332,14 +333,10 @@ object FirFakeOverrideGenerator {
         contextParameters += baseFunction.contextParameters.zip(
             newContextParameterTypes ?: List(baseFunction.contextParameters.size) { null }
         ) { contextParameter, newType ->
-            buildCopyForValueParameter(
-                contextParameter,
-                contextParameter.returnTypeRef.withReplacedConeType(newType),
-                origin,
-                fakeFunctionSymbol,
-                this@configureAnnotationsAndSignature.source ?: contextParameter.source,
-                copyDefaultValues = false,
-            )
+            buildValueParameterCopy(contextParameter) {
+                symbol = FirValueParameterSymbol()
+                returnTypeRef = contextParameter.returnTypeRef.withReplacedConeType(newType)
+            }
         }
     }
 
@@ -347,7 +344,7 @@ object FirFakeOverrideGenerator {
         original: FirValueParameter,
         returnTypeRef: FirTypeRef,
         origin: FirDeclarationOrigin,
-        containingDeclarationSymbol: FirBasedSymbol<*>,
+        containingDeclarationSymbol: FirFunctionSymbol<*>,
         source: KtSourceElement?,
         copyDefaultValues: Boolean = true,
     ): FirValueParameter = buildValueParameterCopy(original) {
@@ -494,7 +491,7 @@ object FirFakeOverrideGenerator {
                 isVal = baseField.isVal
 
                 configureAnnotationsAndSignature(
-                    baseField, symbol, newReceiverType, newContextParameterTypes, explicitBackingFieldNewReturnType,
+                    baseField, newReceiverType, newContextParameterTypes, explicitBackingFieldNewReturnType,
                     explicitBackingFieldCopySubstitutionForTypeUpdater, updateReceiver = false,
                 )
             }
@@ -514,7 +511,7 @@ object FirFakeOverrideGenerator {
         newSource: KtSourceElement? = source,
         newVisibility: Visibility = visibility,
         newModality: Modality? = modality,
-    ): FirPropertyAccessor? = when {
+    ) = when {
         annotations.isNotEmpty() || newVisibility != baseProperty.visibility ||
                 origin == FirDeclarationOrigin.Delegated ||
                 origin is FirDeclarationOrigin.SubstitutionOverride ||
@@ -544,7 +541,7 @@ object FirFakeOverrideGenerator {
         newSource: KtSourceElement? = source,
         newVisibility: Visibility = visibility,
         newModality: Modality? = modality,
-    ): FirPropertyAccessor = when (this) {
+    ) = when (this) {
         is FirDefaultPropertyGetter -> FirDefaultPropertyGetter(
             source = newSource,
             moduleData = moduleData,
@@ -570,7 +567,7 @@ object FirFakeOverrideGenerator {
             modality = modality,
             effectiveVisibility = effectiveVisibility,
             resolvePhase = origin.resolvePhaseForCopy,
-            parameterSource = newSource ?: valueParameters.first().source,
+            parameterSource = valueParameters.first().source,
             isOverride = true,
             attributes = attributes.copy(),
         ).apply {
@@ -588,19 +585,19 @@ object FirFakeOverrideGenerator {
             resolvePhase = origin.resolvePhaseForCopy
             this.status = status.copy(visibility = newVisibility)
             this.attributes = this@buildCopy.attributes.copy()
-        }.also { fakeFirAccessor ->
-            if (fakeFirAccessor.isSetter) {
-                val originalParameter = fakeFirAccessor.valueParameters.first()
+        }.also {
+            if (it.isSetter) {
+                val originalParameter = it.valueParameters.first()
                 val newParameter = buildCopyForValueParameter(
                     original = originalParameter,
                     returnTypeRef = propertyReturnTypeRef,
                     origin = origin,
-                    containingDeclarationSymbol = fakeFirAccessor.symbol,
-                    source = fakeFirAccessor.source ?: originalParameter.source,
+                    containingDeclarationSymbol = it.symbol,
+                    source = originalParameter.source,
                 )
-                fakeFirAccessor.replaceValueParameters(listOf(newParameter))
+                it.replaceValueParameters(listOf(newParameter))
             } else {
-                fakeFirAccessor.replaceReturnTypeRef(propertyReturnTypeRef)
+                it.replaceReturnTypeRef(propertyReturnTypeRef)
             }
         }
     }.also { accessor ->
@@ -637,7 +634,7 @@ object FirFakeOverrideGenerator {
         dispatchReceiverType = newDispatchReceiverType
         attributes = baseField.attributes.copy()
         configureAnnotationsAndSignature(
-            baseField, newSymbol, newReceiverType, newContextParameterTypes, newReturnType,
+            baseField, newReceiverType, newContextParameterTypes, newReturnType,
             deferredReturnTypeCalculation, updateReceiver = false
         )
         deprecationsProvider = baseField.deprecationsProvider
@@ -657,7 +654,7 @@ object FirFakeOverrideGenerator {
         return when {
             baseProperty.typeParameters.isEmpty() -> {
                 configureAnnotationsAndSignature(
-                    baseProperty, symbol, newReceiverType, newContextParameterTypes, newReturnType, deferredReturnTypeCalculation
+                    baseProperty, newReceiverType, newContextParameterTypes, newReturnType, deferredReturnTypeCalculation
                 )
                 emptyList()
             }
@@ -673,14 +670,14 @@ object FirFakeOverrideGenerator {
                     else -> null to DeferredReturnTypeOfSubstitution(substitutor, baseProperty.symbol)
                 }
                 configureAnnotationsAndSignature(
-                    baseProperty, symbol, copiedReceiverType, copiedContextParameterTypes,
+                    baseProperty, copiedReceiverType, copiedContextParameterTypes,
                     copiedReturnType, newCallableCopySubstitutionForTypeUpdater
                 )
                 copiedTypeParameters.filterIsInstance<FirTypeParameter>()
             }
             else -> {
                 configureAnnotationsAndSignature(
-                    baseProperty, symbol, newReceiverType, newContextParameterTypes, newReturnType, deferredReturnTypeCalculation
+                    baseProperty, newReceiverType, newContextParameterTypes, newReturnType, deferredReturnTypeCalculation
                 )
                 newTypeParameters
             }
@@ -721,7 +718,6 @@ object FirFakeOverrideGenerator {
 
     private fun FirVariableBuilder.configureAnnotationsAndSignature(
         baseVariable: FirVariable,
-        fakeVariableSymbol: FirVariableSymbol<*>,
         newReceiverType: ConeKotlinType?,
         newContextParameterTypes: List<ConeKotlinType?>?,
         newReturnType: ConeKotlinType?,
@@ -756,14 +752,10 @@ object FirFakeOverrideGenerator {
         contextParameters += baseVariable.contextParameters.zip(
             newContextParameterTypes ?: List(baseVariable.contextParameters.size) { null }
         ) { contextParameter, newType ->
-            buildCopyForValueParameter(
-                contextParameter,
-                contextParameter.returnTypeRef.withReplacedConeType(newType),
-                origin,
-                fakeVariableSymbol,
-                this@configureAnnotationsAndSignature.source ?: contextParameter.source,
-                copyDefaultValues = false
-            )
+            buildValueParameterCopy(contextParameter) {
+                symbol = FirValueParameterSymbol()
+                returnTypeRef = contextParameter.returnTypeRef.withReplacedConeType(newType)
+            }
         }
     }
 
@@ -898,7 +890,7 @@ object FirFakeOverrideGenerator {
             useSiteSession: FirSession,
         ): ConeSubstitutor = substitutorByMap(
             pairs.associate { [originalTypeParameter, new] ->
-                Pair(originalTypeParameter.symbol, ConeTypeParameterType(new.symbol.toLookupTag(), isMarkedNullable = false))
+                Pair(originalTypeParameter.symbol, ConeTypeParameterTypeImpl(new.symbol.toLookupTag(), isMarkedNullable = false))
             },
             useSiteSession
         )

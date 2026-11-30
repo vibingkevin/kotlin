@@ -1,83 +1,83 @@
 KtFile: 'companionExtension.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   null
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtClass(65,72): 'class C'
+KtClass(57,64): 'class C'
   null
 
-KtNamedFunction(74,98): 'companion fun C.foo() {}'
+KtNamedFunction(66,90): 'companion fun C.foo() {}'
   null
 
-KtDeclarationModifierList(74,83): 'companion'
+KtDeclarationModifierList(66,75): 'companion'
   null
 
-KtTypeReference(88,89): 'C'
+KtTypeReference(80,81): 'C'
   null
 
-KtUserType(88,89): 'C'
+KtUserType(80,81): 'C'
   null
 
-KtNameReferenceExpression(88,89): 'C'
+KtNameReferenceExpression(80,81): 'C'
   null
 
-KtParameterList(93,95): '()'
+KtParameterList(85,87): '()'
   null
 
-KtBlockExpression(96,98): '{}'
+KtBlockExpression(88,90): '{}'
   null
 
-KtProperty(99,134): 'companion val C.prop: Int get() = 1'
+KtProperty(91,126): 'companion val C.prop: Int get() = 1'
   null
 
-KtDeclarationModifierList(99,108): 'companion'
+KtDeclarationModifierList(91,100): 'companion'
   null
 
-KtTypeReference(113,114): 'C'
+KtTypeReference(105,106): 'C'
   null
 
-KtUserType(113,114): 'C'
+KtUserType(105,106): 'C'
   null
 
-KtNameReferenceExpression(113,114): 'C'
+KtNameReferenceExpression(105,106): 'C'
   null
 
-KtTypeReference(121,124): 'Int'
+KtTypeReference(113,116): 'Int'
   null
 
-KtUserType(121,124): 'Int'
+KtUserType(113,116): 'Int'
   null
 
-KtNameReferenceExpression(121,124): 'Int'
+KtNameReferenceExpression(113,116): 'Int'
   null
 
-KtPropertyAccessor(125,134): 'get() = 1'
+KtPropertyAccessor(117,126): 'get() = 1'
   null
 
-KtParameterList(128,130): '()'
+KtParameterList(120,122): '()'
   null
 
-KtConstantExpression(133,134): '1'
+KtConstantExpression(125,126): '1'
   null
 
-KtNamedFunction(136,198): 'fun usage() {'
+KtNamedFunction(128,190): 'fun usage() {'
   null
 
-KtParameterList(145,147): '()'
+KtParameterList(137,139): '()'
   null
 
-KtBlockExpression(148,198): '{'
+KtBlockExpression(140,190): '{'
   null
 
-KtDotQualifiedExpression(154,161): 'C.foo()'
-  KaSimpleCallResolutionSuccess:
+KtDotQualifiedExpression(146,153): 'C.foo()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -96,11 +96,11 @@ KtDotQualifiedExpression(154,161): 'C.foo()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(154,155): 'C'
+KtNameReferenceExpression(146,147): 'C'
   null
 
-KtCallExpression(156,161): 'foo()'
-  KaSimpleCallResolutionSuccess:
+KtCallExpression(148,153): 'foo()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -119,8 +119,8 @@ KtCallExpression(156,161): 'foo()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(156,159): 'foo'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(148,151): 'foo'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -139,11 +139,11 @@ KtNameReferenceExpression(156,159): 'foo'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtValueArgumentList(159,161): '()'
+KtValueArgumentList(151,153): '()'
   null
 
-KtDotQualifiedExpression(166,172): 'C.prop'
-  KaSimpleCallResolutionSuccess:
+KtDotQualifiedExpression(158,164): 'C.prop'
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -162,11 +162,11 @@ KtDotQualifiedExpression(166,172): 'C.prop'
         callableId = test/prop
       typeArgumentsMapping = {}
 
-KtNameReferenceExpression(166,167): 'C'
+KtNameReferenceExpression(158,159): 'C'
   null
 
-KtNameReferenceExpression(168,172): 'prop'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(160,164): 'prop'
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = null
@@ -185,8 +185,8 @@ KtNameReferenceExpression(168,172): 'prop'
         callableId = test/prop
       typeArgumentsMapping = {}
 
-KtCallableReferenceExpression(178,184): 'C::foo'
-  KaSimpleCallResolutionSuccess:
+KtCallableReferenceExpression(170,176): 'C::foo'
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = null
@@ -203,11 +203,11 @@ KtCallableReferenceExpression(178,184): 'C::foo'
         callableId = test/foo
       typeArgumentsMapping = {}
 
-KtNameReferenceExpression(178,179): 'C'
+KtNameReferenceExpression(170,171): 'C'
   null
 
-KtNameReferenceExpression(181,184): 'foo'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(173,176): 'foo'
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = null
@@ -224,8 +224,8 @@ KtNameReferenceExpression(181,184): 'foo'
         callableId = test/foo
       typeArgumentsMapping = {}
 
-KtCallableReferenceExpression(189,196): 'C::prop'
-  KaSimpleCallResolutionSuccess:
+KtCallableReferenceExpression(181,188): 'C::prop'
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = null
@@ -242,11 +242,11 @@ KtCallableReferenceExpression(189,196): 'C::prop'
         callableId = test/prop
       typeArgumentsMapping = {}
 
-KtNameReferenceExpression(189,190): 'C'
+KtNameReferenceExpression(181,182): 'C'
   null
 
-KtNameReferenceExpression(192,196): 'prop'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(184,188): 'prop'
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = null

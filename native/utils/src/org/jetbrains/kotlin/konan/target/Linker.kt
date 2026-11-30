@@ -20,16 +20,7 @@ import org.jetbrains.kotlin.konan.TempFiles
 import java.lang.ProcessBuilder
 import java.lang.ProcessBuilder.Redirect
 import org.jetbrains.kotlin.konan.exec.Command
-import org.jetbrains.kotlin.konan.file.isUnixStaticLib
-import org.jetbrains.kotlin.konan.file.isWindowsStaticLib
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import kotlin.io.path.Path
-import kotlin.io.path.absolutePathString
-import kotlin.io.path.exists
-import kotlin.io.path.listDirectoryEntries
-import kotlin.io.path.name
-import kotlin.io.path.writeLines
+import org.jetbrains.kotlin.konan.file.*
 
 typealias ObjectFile = String
 typealias ExecutableFile = String
@@ -80,11 +71,11 @@ private fun llvmArStaticLibraryCommands(
 private fun responseFileArg(tempFiles: TempFiles, responseFilePrefix: String, paths: List<String>): String {
     val responseFile = tempFiles.create(responseFilePrefix, ".rsp")
     responseFile.writeLines(paths.map { "\"$it\"" })
-    return "@${responseFile.absolutePathString()}"
+    return "@${responseFile.absolutePath}"
 }
 
 /**
- * Passes [this] to GCC/lld via a quoted `@response` file.
+ * Passes [this] to lld via a quoted `@response` file.
  * Quoting is required so paths with spaces are not split when lld expands the file.
  * Using `@file` also avoids ld.lld error=7 (Argument list too long).
  */
@@ -203,11 +194,90 @@ class AndroidLinker(targetProperties: AndroidConfigurables)
             if (optimize) +linkerOptimizationFlags
             if (!debug) +linkerNoDebugFlags
             if (dynamic) +linkerDynamicFlags
-            if (dynamic) +"-Wl,-soname,${Path(executable).name}"
+            if (dynamic) +"-Wl,-soname,${File(executable).name}"
             +linkerKonanFlags
             +staticLibraries
             +dynamicLibraries
             +linkerArgs
+        })
+    }
+}
+
+class OhosLinker(targetProperties: OhosConfigurables) : LinkerFlags(targetProperties), OhosConfigurables by targetProperties {
+
+    private val specificLibs = abiSpecificLibraries.map { "-L${absoluteTargetSysRoot}/$it" }
+    
+    private val llvmAr = "$absoluteTargetToolchain/bin/llvm-ar"
+
+    override val useCompilerDriverAsLinker: Boolean get() = false
+
+    override fun filterStaticLibraries(binaries: List<String>) = binaries.filter { it.isUnixStaticLib }
+
+    override fun LinkerArguments.finalLinkCommands(): List<Command> {
+        if (kind == LinkerOutputKind.STATIC_LIBRARY)
+            return llvmArStaticLibraryCommands(llvmAr, executable, objectFiles, staticLibraries, tempFiles)
+
+        // Fix: ld.lld error=7, Argument list too long.
+        val librariesArgs = staticLibraries.asGccSpreadArgument("libraries", tempFiles)
+
+        val dynamic = kind == LinkerOutputKind.DYNAMIC_LIBRARY
+        val targetToolchain = absoluteTargetToolchain
+        val crtPrefix = "$absoluteTargetSysRoot/$crtFilesLocation"
+        val targetLibDir = when (target) {
+            KonanTarget.OHOS_X64 -> "x86_64-linux-ohos"
+            KonanTarget.OHOS_ARM64 -> "aarch64-linux-ohos"
+            else -> error("Unexpected OHOS target: $target")
+        }
+        val targetLib = "$targetToolchain/lib/clang/$llvmVersion/lib/$targetLibDir"
+        return listOf(Command(absoluteLinker).apply {
+            +"--sysroot=${absoluteTargetSysRoot}"
+            +"-export-dynamic"
+            +"-z"
+            +"relro"
+            +"--build-id"
+            +"--eh-frame-hdr"
+            +"-dynamic-linker"
+            +dynamicLinker
+            linkerHostSpecificFlags.forEach { +it }
+            +"-o"
+            +executable
+            if (kind == LinkerOutputKind.EXECUTABLE) +"$crtPrefix/Scrt1.o"
+            +"$crtPrefix/crti.o"
+            +"--hash-style=gnu"
+            +"-L${targetToolchain}/lib/$targetLibDir"
+            +"-L${targetToolchain}/lib/$targetLibDir/c++"
+            +specificLibs
+            additionalTargetSysRoot?.let { name ->
+                +"-L${absolute(name)}/usr/lib/$targetLibDir"
+            }
+            if (optimize) +linkerOptimizationFlags
+            if (!debug) +linkerNoDebugFlags
+            if (dynamic) +linkerDynamicFlags
+            if (dynamic) +"--soname=${File(executable).name}"
+            +objectFiles
+            +"$targetLib/libclang_rt.builtins.a"
+            when (sanitizer) {
+                SanitizerKind.ADDRESS -> {
+                    +"$targetLib/libclang_rt.asan-preinit.a"
+                    +"$targetLib/libclang_rt.asan.so"
+                }
+                SanitizerKind.HWADDRESS -> {
+                    +"$targetLib/libclang_rt.hwasan-preinit.a"
+                    +"$targetLib/libclang_rt.hwasan.so"
+                }
+                SanitizerKind.THREAD -> {
+                    +"$targetLib/libclang_rt.tsan.so"
+                }
+                null -> {}
+            }
+            +librariesArgs
+            +dynamicLibraries
+            +linkerArgs
+            +linkerKonanFlags
+            if (sanitizer != null) {
+                +"$targetLib/clang_rt.crtend.o"
+            }
+            +"$crtPrefix/crtn.o"
         })
     }
 }
@@ -221,7 +291,7 @@ class MacOSBasedLinker(targetProperties: AppleConfigurables)
     private val dsymutil = "$absoluteTargetToolchain/bin/dsymutil"
 
     private val compilerRtDir: String? by lazy {
-        val dir = Path("$absoluteTargetToolchain/lib/clang/").listDirectoryEntries().firstOrNull()?.absolutePathString()
+        val dir = File("$absoluteTargetToolchain/lib/clang/").listFiles.firstOrNull()?.absolutePath
         if (dir != null) "$dir/lib/darwin/" else null
     }
 
@@ -287,14 +357,14 @@ class MacOSBasedLinker(targetProperties: AppleConfigurables)
             staticLibraries
         else tempFiles.create("libraries").let { librariesListFile ->
             librariesListFile.writeLines(staticLibraries)
-            listOf("-filelist", librariesListFile.absolutePathString())
+            listOf("-filelist", librariesListFile.absolutePath)
         }
 
         val dynamicLibrariesArgs = if (dynamicLibraries.isEmpty())
             dynamicLibraries
         else tempFiles.create("dynamic").let { dynamicLibrariesListFile ->
             dynamicLibrariesListFile.writeLines(dynamicLibraries)
-            listOf("-filelist", dynamicLibrariesListFile.absolutePathString())
+            listOf("-filelist", dynamicLibrariesListFile.absolutePath)
         }
 
         if (kind == LinkerOutputKind.STATIC_LIBRARY) {
@@ -338,6 +408,7 @@ class MacOSBasedLinker(targetProperties: AppleConfigurables)
             when (sanitizer) {
                 null -> {}
                 SanitizerKind.ADDRESS -> +provideCompilerRtLibrary("asan", isDynamic=true)!!
+                SanitizerKind.HWADDRESS -> error("HWADDRESS sanitizer is not supported on Apple targets")
                 SanitizerKind.THREAD -> +provideCompilerRtLibrary("tsan", isDynamic=true)!!
             }
         }
@@ -394,7 +465,7 @@ class MacOSBasedLinker(targetProperties: AppleConfigurables)
              * llvm-dsym doesn't have such a option, so we ignore annoying warning manually.
              */
             val errorStream = process.errorStream
-            val outputStream = BufferedReader(InputStreamReader(errorStream))
+            val outputStream = bufferedReader(errorStream)
             while (true) {
                 val line = outputStream.readLine() ?: break
                 if (!line.contains("warning: could not find object file symbol for symbol _main"))
@@ -423,10 +494,10 @@ class GccBasedLinker(targetProperties: GccConfigurables)
             "Dynamic compiler rt librares are unsupported"
         }
         // Flexibility required in upgrade from LLVM-11 to LLVM-16
-        val clangdir = Path("$absoluteLlvmHome/lib/clang/").listDirectoryEntries().firstOrNull()?.absolutePathString() ?: return null
-        val libdir = Path("$clangdir/lib/").listDirectoryEntries().firstOrNull()?.absolutePathString() ?: return null
-        val llvm11lib = Path("$libdir/libclang_rt.$libraryName-x86_64.a")
-        return if (llvm11lib.exists()) llvm11lib.absolutePathString() else "$libdir/libclang_rt.$libraryName.a"
+        val clangdir = File("$absoluteLlvmHome/lib/clang/").listFiles.firstOrNull()?.absolutePath ?: return null
+        val libdir = File("$clangdir/lib/").listFiles.firstOrNull()?.absolutePath ?: return null
+        val llvm11lib = File("$libdir/libclang_rt.$libraryName-x86_64.a")
+        return if (llvm11lib.exists) llvm11lib.absolutePath else "$libdir/libclang_rt.$libraryName.a"
     }
 
     override fun filterStaticLibraries(binaries: List<String>) = binaries.filter { it.isUnixStaticLib }
@@ -440,8 +511,6 @@ class GccBasedLinker(targetProperties: GccConfigurables)
         }
         val dynamic = kind == LinkerOutputKind.DYNAMIC_LIBRARY
         val crtPrefix = "$absoluteTargetSysRoot/$crtFilesLocation"
-        val staticLibrariesArgs = staticLibraries.asGccSpreadArgument("static", tempFiles)
-        val dynamicLibrariesArgs = dynamicLibraries.asGccSpreadArgument("dynamic", tempFiles)
         // TODO: Can we extract more to the konan.configurables?
         return listOf(Command(absoluteLinker).apply {
             +"--sysroot=${absoluteTargetSysRoot}"
@@ -472,14 +541,15 @@ class GccBasedLinker(targetProperties: GccConfigurables)
                     +provideCompilerRtLibrary("asan")!!
                     +provideCompilerRtLibrary("asan_cxx")!!
                 }
+                SanitizerKind.HWADDRESS -> error("HWADDRESS sanitizer is not supported on Gcc targets")
                 SanitizerKind.THREAD -> {
                     +"-lrt"
                     +provideCompilerRtLibrary("tsan")!!
                     +provideCompilerRtLibrary("tsan_cxx")!!
                 }
             }
-            +staticLibrariesArgs
-            +dynamicLibrariesArgs
+            +staticLibraries
+            +dynamicLibraries
             +linkerArgs
             // See explanation about `-u__llvm_profile_runtime` here:
             // https://github.com/llvm/llvm-project/blob/21e270a479a24738d641e641115bce6af6ed360a/llvm/lib/Transforms/Instrumentation/InstrProfiling.cpp#L930
@@ -509,7 +579,7 @@ class MingwLinker(targetProperties: MingwConfigurables)
             KonanTarget.MINGW_X64 -> "x86_64"
             else -> error("$target is not supported.")
         }
-        val dir = Path("$absoluteLlvmHome/lib/clang/").listDirectoryEntries().firstOrNull()?.absolutePathString()
+        val dir = File("$absoluteLlvmHome/lib/clang/").listFiles.firstOrNull()?.absolutePath
         return if (dir != null) "$dir/lib/windows/libclang_rt.$libraryName-$targetSuffix.a" else null
     }
 
@@ -564,6 +634,7 @@ fun linker(configurables: Configurables): LinkerFlags =
             is GccConfigurables -> GccBasedLinker(configurables)
             is AppleConfigurables -> MacOSBasedLinker(configurables)
             is AndroidConfigurables-> AndroidLinker(configurables)
+            is OhosConfigurables -> OhosLinker(configurables)
             is MingwConfigurables -> MingwLinker(configurables)
             else -> error("Unexpected target: ${configurables.target}")
         }

@@ -231,9 +231,7 @@ val TestServices.testConfiguration: TestConfigurationImplBase<*> by TestServices
 
 @OptIn(TestInfrastructureInternals::class)
 fun TestServices.shouldIsolateTestInGroupingConfiguration(testModuleStructure: TestModuleStructure, fileGenerationPhase: Boolean): Boolean {
-    val nonGroupingConfig = testConfiguration as? NonGroupingStageTestConfiguration
-        ?: testInfraError("Expected a NonGroupingStageTestConfiguration, but got ${testConfiguration::class.java.simpleName}")
-    val groupingTestIsolators = nonGroupingConfig.groupingTestIsolators
+    val groupingTestIsolators = (testConfiguration as NonGroupingStageTestConfiguration).groupingTestIsolators
         .applyIf(fileGenerationPhase) { filter { it.affectsFileGenerators } }
     return groupingTestIsolators.any {
         it.computeBatchToken(testModuleStructure) == GroupingTestIsolator.BatchToken.Isolated

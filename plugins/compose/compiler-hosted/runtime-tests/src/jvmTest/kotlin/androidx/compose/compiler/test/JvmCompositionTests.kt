@@ -22,14 +22,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.setMain
-import org.junit.jupiter.api.BeforeAll
+import org.junit.BeforeClass
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class JvmCompositionTests {
     companion object {
         @OptIn(ExperimentalCoroutinesApi::class)
-        @BeforeAll
+        @BeforeClass
         @JvmStatic
         fun setupMainDispatcher() {
             Dispatchers.setMain(StandardTestDispatcher())
@@ -48,7 +48,7 @@ class JvmCompositionTests {
     @Composable
     private fun rememberWFunctionReference(ref: () -> Int): Int {
         val remembered = remember(ref) { ref() }
-        assertEquals(0, remembered)
+        assertEquals(remembered, 0)
         return remembered
     }
 

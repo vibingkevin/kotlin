@@ -1,5 +1,5 @@
 KtPrefixExpression(128,136): '++m["a"]'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyMap.get(<dispatch receiver>: MyMap<K, V>, k: K): V,
       kotlin/Int.inc(<dispatch receiver>: kotlin.Int): kotlin.Int,

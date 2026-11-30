@@ -2,7 +2,6 @@ depends = CFCGTypes CoreFoundation CoreFoundationBase CoreGraphics CoreText Core
 language = Objective-C
 package = platform.AuthenticationServices
 modules = AuthenticationServices
-apiNotesSwiftName = true
 
 compilerOpts = -framework AuthenticationServices
 linkerOpts = -framework AuthenticationServices

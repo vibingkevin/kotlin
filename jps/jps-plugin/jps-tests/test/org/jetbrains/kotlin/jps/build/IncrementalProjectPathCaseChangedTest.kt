@@ -19,25 +19,22 @@ package org.jetbrains.kotlin.jps.build
 import com.intellij.openapi.util.SystemInfoRt
 import org.jetbrains.jps.model.java.JavaSourceRootType
 import org.jetbrains.kotlin.incremental.testingUtils.Modification
-import org.junit.jupiter.api.Test
 
 class IncrementalProjectPathCaseChangedTest : AbstractIncrementalJpsTest(checkDumpsCaseInsensitively = true) {
-    @Test
     fun testProjectPathCaseChanged() {
-        runTest("jps/jps-plugin/testData/incremental/custom/projectPathCaseChanged/")
+        doTest("jps/jps-plugin/testData/incremental/custom/projectPathCaseChanged/")
     }
 
-    @Test
     fun testProjectPathCaseChangedMultiFile() {
-        runTest("jps/jps-plugin/testData/incremental/custom/projectPathCaseChangedMultiFile/")
+        doTest("jps/jps-plugin/testData/incremental/custom/projectPathCaseChangedMultiFile/")
     }
 
-    override fun runTest(testDataPath: String) {
+    override fun doTest(testDataPath: String) {
         if (SystemInfoRt.isFileSystemCaseSensitive) {
             return
         }
 
-        super.runTest(testDataPath)
+        super.doTest(testDataPath)
     }
 
     override fun performAdditionalModifications(modifications: List<Modification>) {

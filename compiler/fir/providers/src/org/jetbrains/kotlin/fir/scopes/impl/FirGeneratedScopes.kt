@@ -29,7 +29,6 @@ import org.jetbrains.kotlin.utils.addToStdlib.runIf
 class FirGeneratedClassDeclaredMemberScope private constructor(
     classId: ClassId,
     private val storage: FirGeneratedMemberDeclarationsStorage.CallableStorage,
-    private val generationContext: MemberGenerationContext,
     private val nestedClassifierScope: FirNestedClassifierScope?
 ) : FirClassDeclaredMemberScope(classId) {
     companion object {
@@ -39,8 +38,6 @@ class FirGeneratedClassDeclaredMemberScope private constructor(
             regularDeclaredScope: FirClassDeclaredMemberScope?,
             scopeForGeneratedClass: Boolean
         ): FirGeneratedClassDeclaredMemberScope? {
-            val generationContext = MemberGenerationContext(classSymbol, regularDeclaredScope)
-
             /*
              * Extensions can modify source classes of the same session in which they are enabled
              * This implies the contract that if declaration-site session and use-site session
@@ -50,7 +47,7 @@ class FirGeneratedClassDeclaredMemberScope private constructor(
             val storage = classSymbol.moduleData
                 .session
                 .generatedDeclarationsStorage
-                .getCallableStorage(classSymbol, generationContext, scopeForGeneratedClass)
+                .getCallableStorage(classSymbol, regularDeclaredScope, scopeForGeneratedClass)
                 ?: return null
 
             val nestedClassifierScope = runIf(scopeForGeneratedClass) {
@@ -60,8 +57,7 @@ class FirGeneratedClassDeclaredMemberScope private constructor(
             return FirGeneratedClassDeclaredMemberScope(
                 classSymbol.classId,
                 storage,
-                generationContext,
-                nestedClassifierScope,
+                nestedClassifierScope
             )
         }
     }
@@ -82,20 +78,20 @@ class FirGeneratedClassDeclaredMemberScope private constructor(
 
     override fun processFunctionsByName(name: Name, processor: (FirNamedFunctionSymbol) -> Unit) {
         if (name !in getCallableNames()) return
-        for (functionSymbol in storage.functionCache.getValue(name, generationContext)) {
+        for (functionSymbol in storage.functionCache.getValue(name)) {
             processor(functionSymbol)
         }
     }
 
     override fun processPropertiesByName(name: Name, processor: (FirVariableSymbol<*>) -> Unit) {
         if (name !in getCallableNames()) return
-        for (propertySymbol in storage.propertyCache.getValue(name, generationContext)) {
+        for (propertySymbol in storage.propertyCache.getValue(name)) {
             processor(propertySymbol)
         }
     }
 
     override fun processDeclaredConstructors(processor: (FirConstructorSymbol) -> Unit) {
-        for (constructorSymbol in storage.constructorCache.getValue(generationContext)) {
+        for (constructorSymbol in storage.constructorCache.getValue()) {
             processor(constructorSymbol)
         }
     }
@@ -109,8 +105,7 @@ class FirGeneratedClassDeclaredMemberScope private constructor(
 class FirGeneratedClassNestedClassifierScope private constructor(
     useSiteSession: FirSession,
     klass: FirClass,
-    private val storage: FirGeneratedMemberDeclarationsStorage.ClassifierStorage,
-    private val generationContext: NestedClassGenerationContext,
+    private val storage: FirGeneratedMemberDeclarationsStorage.ClassifierStorage
 ) : FirNestedClassifierScope(klass, useSiteSession) {
     companion object {
         fun create(
@@ -118,8 +113,6 @@ class FirGeneratedClassNestedClassifierScope private constructor(
             classSymbol: FirClassSymbol<*>,
             regularNestedClassifierScope: FirNestedClassifierScope?,
         ): FirGeneratedClassNestedClassifierScope? {
-            val generationContext = NestedClassGenerationContext(classSymbol, regularNestedClassifierScope)
-
             /*
              * Extensions can modify source classes of the same session in which they are enabled
              * This implies the contract that if declaration-site session and use-site session
@@ -129,20 +122,15 @@ class FirGeneratedClassNestedClassifierScope private constructor(
             val storage = classSymbol.moduleData
                 .session
                 .generatedDeclarationsStorage
-                .getClassifierStorage(classSymbol, generationContext)
+                .getClassifierStorage(classSymbol, regularNestedClassifierScope)
                 ?: return null
 
-            return FirGeneratedClassNestedClassifierScope(
-                useSiteSession,
-                classSymbol.fir,
-                storage,
-                generationContext,
-            )
+            return FirGeneratedClassNestedClassifierScope(useSiteSession, classSymbol.fir, storage)
         }
     }
 
     override fun getNestedClassSymbol(name: Name): FirRegularClassSymbol? {
-        return storage.classifiersCache.getValue(name, generationContext)
+        return storage.classifiersCache.getValue(name)
     }
 
     override fun isEmpty(): Boolean {
@@ -159,81 +147,73 @@ class FirGeneratedClassNestedClassifierScope private constructor(
     }
 }
 
-/**
- * A storage for caching compiler plugin-generated callables and classifiers. Centralized caching ensures the uniqueness of these
- * declarations, while avoiding injection of the declarations into the original FIR.
- *
- * @see CallableStorage
- * @see ClassifierStorage
- */
 class FirGeneratedMemberDeclarationsStorage(private val session: FirSession) : FirSessionComponent {
     private val cachesFactory = session.firCachesFactory
 
     internal fun getCallableStorage(
         classSymbol: FirClassSymbol<*>,
-        generationContext: MemberGenerationContext,
+        regularDeclaredScope: FirClassDeclaredMemberScope?,
         scopeForGeneratedClass: Boolean
     ): CallableStorage? {
+        val generationContext = MemberGenerationContext(classSymbol, regularDeclaredScope)
         val extensionsByCallableName = groupExtensionsByName(classSymbol) { getCallableNamesForClass(it, generationContext) }
         if (extensionsByCallableName.isEmpty() && !scopeForGeneratedClass) return null
-        return callableStorageByClass.getValue(classSymbol, extensionsByCallableName)
+        return callableStorageByClass.getValue(classSymbol, StorageContext(generationContext, extensionsByCallableName))
     }
 
     internal fun getClassifierStorage(
         classSymbol: FirClassSymbol<*>,
-        generationContext: NestedClassGenerationContext,
+        regularNestedClassifierScope: FirNestedClassifierScope?
     ): ClassifierStorage? {
+        val generationContext = NestedClassGenerationContext(classSymbol, regularNestedClassifierScope)
         val extensionsByClassifierName = groupExtensionsByName(classSymbol) { getNestedClassifiersNames(it, generationContext) }
         if (extensionsByClassifierName.isEmpty()) return null
-        return classifierStorageByClass.getValue(classSymbol, extensionsByClassifierName)
+        return classifierStorageByClass.getValue(classSymbol, StorageContext(generationContext, extensionsByClassifierName))
     }
 
-    private typealias ExtensionsByName = Map<Name, List<FirDeclarationGenerationExtension>>
+    private data class StorageContext<C>(
+        val generationContext: C,
+        val extensionsByName: Map<Name, List<FirDeclarationGenerationExtension>>
+    )
 
-    private val callableStorageByClass: FirCache<FirClassSymbol<*>, CallableStorage, ExtensionsByName> =
-        cachesFactory.createCache { classSymbol, extensionsMap ->
-            CallableStorage(cachesFactory, classSymbol, extensionsMap)
+    private val callableStorageByClass: FirCache<FirClassSymbol<*>, CallableStorage, StorageContext<MemberGenerationContext>> =
+        cachesFactory.createCache { _, (val context = generationContext, val extensionsMap = extensionsByName) ->
+            CallableStorage(cachesFactory, context, extensionsMap)
         }
 
-    private val classifierStorageByClass: FirCache<FirClassSymbol<*>, ClassifierStorage, ExtensionsByName> =
-        cachesFactory.createCache { classSymbol, extensionsMap ->
-            ClassifierStorage(cachesFactory, classSymbol, extensionsMap)
+    private val classifierStorageByClass: FirCache<FirClassSymbol<*>, ClassifierStorage, StorageContext<NestedClassGenerationContext>> =
+        cachesFactory.createCache { classSymbol, (val context = generationContext, val extensionsMap = extensionsByName) ->
+            ClassifierStorage(cachesFactory, classSymbol, context, extensionsMap)
         }
 
-    /**
-     * A storage for compiler plugin-generated callables.
-     *
-     * The storage avoids caching the [MemberGenerationContext] that is used to generate declarations. This is crucial, as we would
-     * otherwise cache the heavy member scope embedded into the context. Instead, the storage requires passing a generation context on each
-     * cache access.
-     *
-     * @see FirGeneratedMemberDeclarationsStorage
-     */
     internal class CallableStorage(
         cachesFactory: FirCachesFactory,
-        val classSymbol: FirClassSymbol<*>,
+        private val generationContext: MemberGenerationContext,
         private val extensionsByCallableName: Map<Name, List<FirDeclarationGenerationExtension>>
     ) {
-        val functionCache: FirCache<Name, List<FirNamedFunctionSymbol>, MemberGenerationContext> =
-            cachesFactory.createCache { name, context -> generateMemberFunctions(name, context) }
+        val functionCache: FirCache<Name, List<FirNamedFunctionSymbol>, Nothing?> =
+            cachesFactory.createCache { name -> generateMemberFunctions(name) }
 
-        val propertyCache: FirCache<Name, List<FirVariableSymbol<*>>, MemberGenerationContext> =
-            cachesFactory.createCache { name, context -> generateMemberProperties(name, context) }
+        val propertyCache: FirCache<Name, List<FirVariableSymbol<*>>, Nothing?> =
+            cachesFactory.createCache { name -> generateMemberProperties(name) }
 
-        val constructorCache: FirLazyValueWithContext<List<FirConstructorSymbol>, MemberGenerationContext> =
-            cachesFactory.createLazyValueWithContext { context -> generateConstructors(context) }
+        val constructorCache: FirLazyValue<List<FirConstructorSymbol>> =
+            cachesFactory.createLazyValue { generateConstructors() }
 
         val allCallableNames: Set<Name>
             get() = extensionsByCallableName.keys
 
-        private fun generateMemberFunctions(name: Name, generationContext: MemberGenerationContext): List<FirNamedFunctionSymbol> {
+        private val classSymbol: FirClassSymbol<*>
+            get() = generationContext.owner
+
+        private fun generateMemberFunctions(name: Name): List<FirNamedFunctionSymbol> {
             if (name == SpecialNames.INIT) return emptyList()
             return extensionsByCallableName[name].orEmpty()
                 .flatMap { it.generateFunctions(CallableId(classSymbol.classId, name), generationContext) }
                 .onEach { it.fir.validate() }
         }
 
-        private fun generateMemberProperties(name: Name, generationContext: MemberGenerationContext): List<FirVariableSymbol<*>> {
+        private fun generateMemberProperties(name: Name): List<FirVariableSymbol<*>> {
             if (name == SpecialNames.INIT) return emptyList()
             val extensions = extensionsByCallableName[name] ?: return emptyList()
             return buildList {
@@ -246,34 +226,26 @@ class FirGeneratedMemberDeclarationsStorage(private val session: FirSession) : F
             }.onEach { it.fir.validate() }
         }
 
-        private fun generateConstructors(generationContext: MemberGenerationContext): List<FirConstructorSymbol> {
+        private fun generateConstructors(): List<FirConstructorSymbol> {
             return extensionsByCallableName[SpecialNames.INIT].orEmpty()
                 .flatMap { it.generateConstructors(generationContext) }
                 .onEach { it.fir.validate() }
         }
     }
 
-    /**
-     * A storage for compiler plugin-generated classifiers.
-     *
-     * The storage avoids caching the [NestedClassGenerationContext] that is used to generate declarations. This is crucial, as we would
-     * otherwise cache the heavy member scope embedded into the context. Instead, the storage requires passing a generation context on each
-     * cache access.
-     *
-     * @see FirGeneratedMemberDeclarationsStorage
-     */
     internal class ClassifierStorage(
         cachesFactory: FirCachesFactory,
         private val classSymbol: FirClassSymbol<*>,
+        private val generationContext: NestedClassGenerationContext,
         private val extensionsByClassifierName: Map<Name, List<FirDeclarationGenerationExtension>>
     ) {
-        val classifiersCache: FirCache<Name, FirRegularClassSymbol?, NestedClassGenerationContext> =
-            cachesFactory.createCache { name, context -> generateNestedClassifier(name, context) }
+        val classifiersCache: FirCache<Name, FirRegularClassSymbol?, Nothing?> =
+            cachesFactory.createCache { name -> generateNestedClassifier(name) }
 
         val allClassifierNames: Set<Name>
             get() = extensionsByClassifierName.keys
 
-        private fun generateNestedClassifier(name: Name, generationContext: NestedClassGenerationContext): FirRegularClassSymbol? {
+        private fun generateNestedClassifier(name: Name): FirRegularClassSymbol? {
             if (classSymbol is FirRegularClassSymbol) {
                 val companion = classSymbol.companionObjectSymbol
                 if (companion != null && companion.origin.generated && companion.classId.shortClassName == name) {

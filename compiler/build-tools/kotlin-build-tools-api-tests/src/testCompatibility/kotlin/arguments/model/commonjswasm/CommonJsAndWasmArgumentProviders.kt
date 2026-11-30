@@ -8,6 +8,7 @@
 package org.jetbrains.kotlin.buildtools.tests.arguments.model.commonjswasm
 
 import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments
+import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.Companion.IR_OUTPUT_DIR
 import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.Companion.LIBRARIES
 import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmArguments.Companion.X_FRIEND_MODULES
 import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerLinkingArguments
@@ -16,6 +17,7 @@ import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerLink
 import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerLinkingArguments.Companion.SOURCE_MAP_EMBED_SOURCES
 import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerLinkingArguments.Companion.SOURCE_MAP_NAMES_POLICY
 import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerLinkingArguments.Companion.X_CACHE_DIRECTORY
+import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerLinkingArguments.Companion.X_INCLUDE
 import org.jetbrains.kotlin.buildtools.api.arguments.CommonJsAndWasmCompilerLinkingArguments.Companion.X_IR_DCE_RUNTIME_DIAGNOSTIC
 import org.jetbrains.kotlin.buildtools.api.arguments.ExperimentalCompilerArgument
 import org.jetbrains.kotlin.buildtools.api.arguments.enums.JsIrDiagnosticMode
@@ -34,32 +36,31 @@ import org.junit.jupiter.api.Named.named
 import org.junit.jupiter.api.extension.ExtensionContext
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.ArgumentsProvider
-import org.junit.jupiter.params.support.ParameterDeclarations
 import java.io.File
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.util.stream.Stream
 
 internal class AllCommonJsAndWasmCompilerArgumentsWithBtaVersionsArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedArgumentConfiguration().map { Arguments.of(it) }.stream()
     }
 }
 
 internal class InvalidArgumentValueCommonJsAndWasmCompilerArgumentsWithBtaVersionsArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedArgumentConfiguration { it.runsInvalidArgumentValueTest }.map { Arguments.of(it) }.stream()
     }
 }
 
 internal class InvalidRawValueCommonJsAndWasmCompilerArgumentsBtaV2StrategyAgnosticArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedInvalidRawValueBtaV2ArgumentConfigurations().map { Arguments.of(it) }.stream()
     }
 }
 
 internal class NullableCommonJsAndWasmCompilerArgumentsWithBtaVersionsArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedArgumentConfiguration { it.runsNullableTest }.map { Arguments.of(it) }.stream()
     }
 }
@@ -83,7 +84,7 @@ private fun namedInvalidRawValueBtaV2ArgumentConfigurations(): List<Named<Pair<C
 private fun namedArgumentConfiguration(
     argumentPredicate: (CommonJsAndWasmArgumentTestDescriptor<*>) -> Boolean = { true },
 ): List<Named<CommonJsAndWasmArgumentConfiguration<*>>> {
-    val btaVersions = BtaVersionsCompilationTestArgumentProvider.namedToolchainProviders()
+    val btaVersions = BtaVersionsCompilationTestArgumentProvider.namedStrategyArguments()
     val compilerArguments = commonJsAndWasmCompilerArguments.filter { argumentPredicate(it) }
 
     return btaVersions.flatMap { namedKotlinToolchains ->
@@ -91,7 +92,7 @@ private fun namedArgumentConfiguration(
             descriptor.operationKinds.mapNotNull { operationKind ->
                 named(
                     namedKotlinToolchains.name + "[${operationKind.displayName}][${descriptor.argumentName}]",
-                    CommonJsAndWasmArgumentConfiguration(namedKotlinToolchains.payload(), descriptor, operationKind)
+                    CommonJsAndWasmArgumentConfiguration(namedKotlinToolchains.payload, descriptor, operationKind)
                 )
             }
         }
@@ -102,6 +103,19 @@ private val testBaseDir: Path = Paths.get("").toAbsolutePath()
 
 @OptIn(ExperimentalCompilerArgument::class)
 private val commonJsAndWasmCompilerArguments: List<CommonJsAndWasmArgumentTestDescriptor<*>> = listOf(
+    CommonJsAndWasmArgumentTestDescriptor(
+        argumentName = "ir-output-dir",
+        argument = IR_OUTPUT_DIR,
+        availableSinceVersion = IR_OUTPUT_DIR.availableSinceVersion,
+        operationKinds = listOf(JS_KLIB, WASM_KLIB),
+        argumentValues = listOf(testBaseDir.resolve("path/to/output")),
+        argumentRawValues = listOf(testBaseDir.resolve("path/to/output").toFile().absolutePath),
+        runsNullableTest = true,
+        valueString = { value -> value?.toFile()?.absolutePath },
+        expectedArgumentStringsFor = { value -> listOf("-ir-output-dir", value) },
+        setArgumentValue = { value -> (this as CommonJsAndWasmArguments.Builder)[IR_OUTPUT_DIR] = value },
+        getArgumentValue = { (this as CommonJsAndWasmArguments)[IR_OUTPUT_DIR] },
+    ),
     CommonJsAndWasmArgumentTestDescriptor(
         argumentName = "libraries",
         argument = LIBRARIES,
@@ -153,6 +167,19 @@ private val commonJsAndWasmCompilerArguments: List<CommonJsAndWasmArgumentTestDe
         expectedArgumentStringsFor = { value -> listOf("-Xfriend-modules=$value") },
         setArgumentValue = { value -> (this as CommonJsAndWasmArguments.Builder)[X_FRIEND_MODULES] = value },
         getArgumentValue = { (this as CommonJsAndWasmArguments)[X_FRIEND_MODULES] },
+    ),
+    CommonJsAndWasmArgumentTestDescriptor(
+        argumentName = "Xinclude",
+        argument = X_INCLUDE,
+        availableSinceVersion = X_INCLUDE.availableSinceVersion,
+        operationKinds = listOf(JS_LINKING, WASM_LINKING),
+        argumentValues = listOf(testBaseDir.resolve("path/to/included.klib")),
+        argumentRawValues = listOf(testBaseDir.resolve("path/to/included.klib").toFile().absolutePath),
+        runsNullableTest = true,
+        valueString = { value -> value?.toFile()?.absolutePath },
+        expectedArgumentStringsFor = { value -> listOf("-Xinclude=$value") },
+        setArgumentValue = { value -> (this as CommonJsAndWasmCompilerLinkingArguments.Builder)[X_INCLUDE] = value },
+        getArgumentValue = { (this as CommonJsAndWasmCompilerLinkingArguments)[X_INCLUDE] },
     ),
     CommonJsAndWasmArgumentTestDescriptor(
         argumentName = "Xcache-directory",

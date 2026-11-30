@@ -149,7 +149,7 @@ class MppDslPublishedMetadataIT : KGPBaseTest() {
             build(
                 "clean",
                 "publish",
-                buildOptions = buildOptions.suppressingGradlePluginErrors("KotlinTargetAlreadyDeclaredError"),
+                "-Pkotlin.internal.suppressGradlePluginErrors=KotlinTargetAlreadyDeclaredError",
             ) {
                 assertFileContains(
                     localRepoDir.resolve("com/exampleapp/sample-app-nodejs/1.0/sample-app-nodejs-1.0.pom"),
@@ -188,7 +188,7 @@ class MppDslPublishedMetadataIT : KGPBaseTest() {
             build(
                 "publish",
                 "-Pkotlin.mpp.keepMppDependenciesIntactInPoms=true",
-                buildOptions = buildOptions.suppressingGradlePluginErrors("KotlinTargetAlreadyDeclaredError"),
+                "-Pkotlin.internal.suppressGradlePluginErrors=KotlinTargetAlreadyDeclaredError",
             ) {
                 assertFileContains(
                     localRepoDir.resolve("com/exampleapp/sample-app-nodejs/1.0/sample-app-nodejs-1.0.pom"),

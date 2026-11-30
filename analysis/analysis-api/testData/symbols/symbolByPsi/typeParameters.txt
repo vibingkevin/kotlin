@@ -1,5 +1,4 @@
 KaTypeParameterSymbol:
-  anchorPsi: KtTypeParameter
   annotations: []
   isActual: false
   isExpect: false
@@ -9,8 +8,6 @@ KaTypeParameterSymbol:
   modality: FINAL
   name: T
   origin: SOURCE
-  psi: KtTypeParameter
-  realPsi: KtTypeParameter
   upperBounds: [
     KaClassErrorType:
       annotations: []
@@ -24,7 +21,6 @@ KaTypeParameterSymbol:
   importableFqName: null
 
 KaLocalVariableSymbol:
-  anchorPsi: KtProperty
   annotations: []
   callableId: null
   contextParameters: []
@@ -41,14 +37,11 @@ KaLocalVariableSymbol:
   modality: FINAL
   name: x
   origin: SOURCE
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(typeParameters.kt)
   getContainingJvmClassName: null
@@ -57,7 +50,6 @@ KaLocalVariableSymbol:
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /f
   contextParameters: []
@@ -81,8 +73,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: f
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -97,5 +87,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: f
   importableFqName: f

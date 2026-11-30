@@ -9,6 +9,7 @@ package kotlin.coroutines.intrinsics
 
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.CoroutineImpl
+import kotlin.coroutines.CoroutineImplStateMachine
 import kotlin.internal.UsedFromCompilerGeneratedCode
 import kotlin.wasm.internal.WasmCoroutineMode
 
@@ -37,7 +38,7 @@ private inline fun <T> createCoroutineFromSuspendFunction(
     completion: Continuation<T>,
     crossinline block: () -> Any?
 ): Continuation<Unit> {
-    return object : CoroutineImpl(completion as Continuation<Any?>) {
+    return object : CoroutineImplStateMachine(completion as Continuation<Any?>) {
         override fun doResume(): Any? {
             exception?.let { throw it }
             return block()
@@ -46,11 +47,12 @@ private inline fun <T> createCoroutineFromSuspendFunction(
 }
 
 // Is not used by Stack Switching implementation
+@PublishedApi
 @Suppress("UNCHECKED_CAST")
 @UsedFromCompilerGeneratedCode
 internal fun <T> createSimpleCoroutineFromSuspendFunction(
     completion: Continuation<T>
-): CoroutineImpl = object : CoroutineImpl(completion as Continuation<Any?>) {
+): CoroutineImpl<Any?, Any?> = object : CoroutineImplStateMachine(completion as Continuation<Any?>) {
     override fun doResume(): Any? {
         if (exception != null) throw exception as Throwable
         return result

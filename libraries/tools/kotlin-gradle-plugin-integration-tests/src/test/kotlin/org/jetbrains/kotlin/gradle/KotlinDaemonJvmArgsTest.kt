@@ -28,7 +28,6 @@ class KotlinDaemonJvmArgsTest : KGPDaemonsBaseTest() {
             gradleVersion = gradleVersion,
             enableKotlinDaemonMemoryLimitInMb = null,
             enableGradleDaemonMemoryLimitInMb = null,
-            addHeapDumpOptions = false
         ) {
             gradleProperties.append(
                 """
@@ -52,7 +51,6 @@ class KotlinDaemonJvmArgsTest : KGPDaemonsBaseTest() {
             gradleVersion = gradleVersion,
             enableKotlinDaemonMemoryLimitInMb = null,
             enableGradleDaemonMemoryLimitInMb = null,
-            addHeapDumpOptions = false
         ) {
             gradleProperties.append(
                 """
@@ -177,7 +175,6 @@ class KotlinDaemonJvmArgsTest : KGPDaemonsBaseTest() {
             gradleVersion = gradleVersion,
             enableKotlinDaemonMemoryLimitInMb = null,
             enableGradleDaemonMemoryLimitInMb = null,
-            addHeapDumpOptions = false
         ) {
             gradleProperties.append(
                 """
@@ -255,7 +252,6 @@ class KotlinDaemonJvmArgsTest : KGPDaemonsBaseTest() {
                 "assemble",
                 buildOptions = buildOptions.copy(
                     configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED,
-                    isolatedProjects = BuildOptions.IsolatedProjectsMode.DISABLED,
                     runViaBuildToolsApi = withBta
                 )
             ) {

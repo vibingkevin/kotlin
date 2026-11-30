@@ -15,6 +15,6 @@ public interface B {
 
 // FILE: C.kt
 
-interface <!CONFLICTING_INHERITED_JVM_DECLARATIONS!>I<!> : A, B
+<!CONFLICTING_INHERITED_JVM_DECLARATIONS!>interface I : A, B<!>
 
 /* GENERATED_FIR_TAGS: interfaceDeclaration, javaType */

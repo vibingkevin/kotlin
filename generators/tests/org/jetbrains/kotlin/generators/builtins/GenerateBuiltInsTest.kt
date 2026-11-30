@@ -7,16 +7,13 @@ package org.jetbrains.kotlin.generators.builtins.test
 
 import com.intellij.openapi.util.io.FileUtil
 import com.intellij.openapi.util.text.StringUtil
+import junit.framework.TestCase
 import org.jetbrains.kotlin.generators.builtins.generateBuiltIns.generateBuiltIns
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInCoreLibs
-import org.junit.jupiter.api.Assertions
-import org.junit.jupiter.api.Test
+import org.junit.Assert
 import java.io.PrintWriter
 import java.io.StringWriter
 
-@MustRunOnChangesInCoreLibs
-class GenerateBuiltInsTest {
-    @Test
+class GenerateBuiltInsTest : TestCase() {
     fun testBuiltInsAreUpToDate() {
         generateBuiltIns { file, generator ->
             val sw = StringWriter()
@@ -27,7 +24,7 @@ class GenerateBuiltInsTest {
             val expected = StringUtil.convertLineSeparators(sw.toString().trim())
             val actual = StringUtil.convertLineSeparators(FileUtil.loadFile(file).trim())
 
-            Assertions.assertEquals(expected, actual, "To fix this problem you need to regenerate built-ins (run generateBuiltIns.kt)")
+            Assert.assertEquals("To fix this problem you need to regenerate built-ins (run generateBuiltIns.kt)", expected, actual)
         }
     }
 }

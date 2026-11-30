@@ -57,8 +57,8 @@ interface Configurables : TargetableExternalStorage, RelocationModeFlags {
                 ?.let(TargetTriple.Companion::fromString)
                 ?: error("quadruple for $target is not set.")
 
-    val llvmHome get() = hostString("llvmHome")
-    val llvmVersion get() = hostString("llvmVersion")
+    val llvmHome get() = hostTargetString("llvmHome") ?: hostString("llvmHome")
+    val llvmVersion get() = hostTargetString("llvmVersion") ?: hostString("llvmVersion")
     val libffiDir get() = hostString("libffiDir")
 
     val cacheableTargets get() = hostList("cacheableTargets")
@@ -131,3 +131,17 @@ interface GccConfigurables : Configurables, ClangFlags {
 }
 
 interface AndroidConfigurables : Configurables, ClangFlags
+
+interface OhosConfigurables : Configurables, ClangFlags {
+    override val targetToolchain get() = hostTargetString("targetToolchain")
+
+    val dynamicLinker get() = targetString("dynamicLinker")!!
+    val abiSpecificLibraries get() = targetList("abiSpecificLibraries")
+    val crtFilesLocation get() = targetString("crtFilesLocation")!!
+
+    val linker get() = hostTargetString("linker")
+    val linkerHostSpecificFlags get() = hostTargetList("linkerHostSpecificFlags")
+    val absoluteLinker get() = absolute(linker)
+
+    val additionalTargetSysRoot get() = targetString("additionalTargetSysRoot.ohos")
+}

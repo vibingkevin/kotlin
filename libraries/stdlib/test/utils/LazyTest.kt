@@ -19,7 +19,7 @@ class LazyTest {
         assertEquals(1, callCount)
         assertTrue(lazyInt.isInitialized())
 
-        assertEquals(1, lazyInt.value)
+        lazyInt.value
         assertEquals(1, callCount)
     }
 

@@ -143,21 +143,14 @@ class FirStatusResolver(
         function: FirNamedFunction,
         containingClass: FirClass?,
         isLocal: Boolean,
-        overriddenFunctions: List<FirNamedFunction>? = null,
+        overriddenStatuses: List<FirResolvedDeclarationStatus>? = null,
     ): FirResolvedDeclarationStatus {
         val status = function.applyExtensionTransformers {
             transformStatus(it, function, containingClass?.symbol, isLocal)
         }
 
-        val overriddenFunctions = overriddenFunctions ?: getOverriddenFunctions(function, containingClass)
-        if (session.languageVersionSettings.supportsFeature(LanguageFeature.StrictEquals)
-            && function.isEquals(session)
-            && function.equalityBoundTypeOfParameter == null
-        ) {
-            function.setEqualityBoundTypeFromOverridden(overriddenFunctions, session)
-        }
-
-        val statuses = overriddenFunctions.map { it.status as FirResolvedDeclarationStatus }
+        val statuses = overriddenStatuses
+            ?: getOverriddenFunctions(function, containingClass).map { it.status as FirResolvedDeclarationStatus }
 
         return resolveStatus(function, status, containingClass, null, isLocal, statuses)
     }

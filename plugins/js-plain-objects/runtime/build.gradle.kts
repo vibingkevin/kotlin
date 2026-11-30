@@ -5,6 +5,7 @@ description = "Runtime library for the JS Plain Objects compiler plugin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("multiplatform")
     `maven-publish`
@@ -28,7 +29,7 @@ kotlin {
     }
 }
 
-val emptyJavadocJar = tasks.register("emptyJavadocJar", Jar::class) {
+val emptyJavadocJar by tasks.registering(Jar::class) {
     archiveClassifier.set("javadoc")
 }
 

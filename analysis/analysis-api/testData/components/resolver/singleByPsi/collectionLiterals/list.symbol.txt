@@ -1,5 +1,5 @@
 KtCollectionLiteralExpression(40,42): '[]'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/listOf(): kotlin.collections.List<T>
     ]

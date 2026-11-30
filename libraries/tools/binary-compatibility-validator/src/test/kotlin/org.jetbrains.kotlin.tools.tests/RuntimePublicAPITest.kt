@@ -8,20 +8,16 @@ package org.jetbrains.kotlin.tools.tests
 import kotlinx.validation.api.filterOutAnnotated
 import kotlinx.validation.api.filterOutNonPublic
 import kotlinx.validation.api.loadApiFromJvmClasses
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.TestInfo
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TestName
 import java.io.File
 import java.util.jar.JarFile
 
 class RuntimePublicAPITest {
 
-    private lateinit var testMethodName: String
-
-    @BeforeEach
-    fun captureTestName(testInfo: TestInfo) {
-        testMethodName = testInfo.testMethod.get().name
-    }
+    @[Rule JvmField]
+    val testName = TestName()
 
     @Test fun kotlinStdlibRuntimeMerged() {
         snapshotAPIAndCompare("../../stdlib/build/libs", "kotlin-stdlib", listOf("kotlin.jvm.internal"))
@@ -57,7 +53,7 @@ class RuntimePublicAPITest {
             .filterOutAnnotated(nonPublicAnnotations.toSet())
 
         val target = File("reference-public-api")
-            .resolve(testMethodName.replaceCamelCaseWithDashedLowerCase() + ".txt")
+            .resolve(testName.methodName.replaceCamelCaseWithDashedLowerCase() + ".txt")
 
         api.dumpAndCompareWith(target)
     }

@@ -6,12 +6,8 @@
 package org.jetbrains.kotlin.psi;
 
 import com.intellij.lang.ASTNode;
-import kotlin.SubclassOptInRequired;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.kotlin.KtNodeTypes;
-import org.jetbrains.kotlin.psi.stubs.KotlinPlaceHolderStub;
-
-import java.util.Objects;
 
 /**
  * Represents an {@code object} literal expression that creates an anonymous object.
@@ -25,16 +21,9 @@ import java.util.Objects;
  * // The entire block from 'object :' to the closing curly brace
  * }</pre>
  */
-@SubclassOptInRequired(markerClass = KtImplementationDetail.class)
-public class KtObjectLiteralExpression extends KtExpressionImplStub<KotlinPlaceHolderStub<KtObjectLiteralExpression>> {
-    @KtImplementationDetail
+public class KtObjectLiteralExpression extends KtExpressionImpl {
     public KtObjectLiteralExpression(@NotNull ASTNode node) {
         super(node);
-    }
-
-    @KtImplementationDetail
-    public KtObjectLiteralExpression(@NotNull KotlinPlaceHolderStub<KtObjectLiteralExpression> stub) {
-        super(stub, KtNodeTypes.OBJECT_LITERAL);
     }
 
     @Override
@@ -42,9 +31,8 @@ public class KtObjectLiteralExpression extends KtExpressionImplStub<KotlinPlaceH
         return visitor.visitObjectLiteralExpression(this, data);
     }
 
-    /** Returns the anonymous object declaration wrapped by this expression. */
     @NotNull
     public KtObjectDeclaration getObjectDeclaration() {
-        return Objects.requireNonNull(getStubOrPsiChild(KtNodeTypes.OBJECT_DECLARATION, KtObjectDeclaration.class));
+        return (KtObjectDeclaration) findChildByType(KtNodeTypes.OBJECT_DECLARATION);
     }
 }

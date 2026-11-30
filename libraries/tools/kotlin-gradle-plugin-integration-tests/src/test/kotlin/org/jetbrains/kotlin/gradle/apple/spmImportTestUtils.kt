@@ -26,7 +26,6 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftImportExecu
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftImportTestExecutionKind
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftImportTestExecutionService
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.SwiftPMImportExtension
-import org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport.fingerprintJson
 import org.jetbrains.kotlin.gradle.testbase.TestProject
 import org.jetbrains.kotlin.gradle.testbase.XCTestHelpers
 import org.jetbrains.kotlin.gradle.testbase.assertDirectoryExists
@@ -448,18 +447,8 @@ internal fun TestProject.initDefaultKmp(
 internal val materializedDumpEntries = listOf("clangDump.sh", "ldDump.sh", "clang_args_dump", "ld_args_dump")
 
 
-@Serializable
-internal data class SwiftImportFingerprint(
-    val taskInvalidationFingerprint: String,
-    val incrementalFingerprint: String,
-)
-
-
-internal fun parseSwiftPMFingerprint(fingerprintFile : Path) : SwiftImportFingerprint =
-    JsonHolder.fingerprintJson.decodeFromString<SwiftImportFingerprint>(fingerprintFile.readText())
-
-internal fun parseSwiftPMIncrementalFingerprint(fingerprintFile: Path): String =
-    parseSwiftPMFingerprint(fingerprintFile).incrementalFingerprint
+internal fun parseSwiftPMFingerprint(fingerprintFile: Path): String =
+    fingerprintFile.toFile().readText().trim().split("\n")[1]
 
 internal fun swiftPMXcodeBuildFingerprint(
     projectDir: Path,
@@ -476,7 +465,7 @@ internal fun swiftPMFingerprintCheckoutDir(
     projectDir: Path,
     rootProject: Path,
 ): Path {
-    val packageFingerprint = parseSwiftPMIncrementalFingerprint(swiftPMSyntheticPackageFingerprint(projectDir))
+    val packageFingerprint = parseSwiftPMFingerprint(swiftPMSyntheticPackageFingerprint(projectDir))
     return rootProject.resolve(SHARED_CHECKOUT_DIR).resolve(packageFingerprint)
 
 }
@@ -490,7 +479,7 @@ private fun swiftPMXcodeDumpRoot(
     rootDir: Path,
     fingerprintFile: Path,
 ): Path =
-    rootDir.resolve(SHARED_XCODE_DUMP_DIR).resolve(parseSwiftPMIncrementalFingerprint(fingerprintFile))
+    rootDir.resolve(SHARED_XCODE_DUMP_DIR).resolve(parseSwiftPMFingerprint(fingerprintFile))
 
 private fun swiftPMXcodeDumpPath(
     rootDir: Path,
@@ -521,7 +510,7 @@ internal fun swiftPMXcodebuildDerivedDataPath(
         "swiftImportDd/dd_$sdk",
     )
 
-internal fun TestProject.localXcodebuildFingerprintFile(
+internal fun TestProject.localXcodebuildFingerprint(
     projectName: String? = null,
     sdk: String,
 ): Path =
@@ -530,7 +519,7 @@ internal fun TestProject.localXcodebuildFingerprintFile(
         sdk = sdk,
     )
 
-internal fun TestProject.localPackageFingerprintFile(
+internal fun TestProject.localPackageFingerprint(
     projectName: String? = null,
 ): Path =
     swiftPMPackageFingerprint(
@@ -543,7 +532,7 @@ internal fun TestProject.localDumpDir(
 ): Path =
     swiftPMXcodebuildClangDumpPath(
         rootDir = projectPath,
-        hashFile = localXcodebuildFingerprintFile(projectName, sdk),
+        hashFile = localXcodebuildFingerprint(projectName, sdk),
         sdk = sdk,
     )
 
@@ -553,19 +542,19 @@ internal fun TestProject.localDerivedDataDir(
 ): Path =
     swiftPMXcodebuildDerivedDataPath(
         rootDir = projectPath,
-        hashFile = localXcodebuildFingerprintFile(projectName, sdk),
+        hashFile = localXcodebuildFingerprint(projectName, sdk),
         sdk = sdk,
     )
 
 internal fun TestProject.localIphoneosDumpFingerprintFile(
     projectName: String? = null,
 ): Path =
-    localXcodebuildFingerprintFile(projectName, "iphoneos")
+    localXcodebuildFingerprint(projectName, "iphoneos")
 
 internal fun TestProject.localIphonesimulatorDumpFingerprintFile(
     projectName: String? = null,
 ): Path =
-    localXcodebuildFingerprintFile(projectName, "iphonesimulator")
+    localXcodebuildFingerprint(projectName, "iphonesimulator")
 
 internal fun TestProject.localIphoneosDumpDir(
     projectName: String? = null,
@@ -589,6 +578,9 @@ internal fun TestProject.localIphonesimulatorDerivedDataDir(
 
 internal fun sharedRootBucketDir(dumpDir: Path): Path =
     dumpDir.parent.parent
+
+internal fun xcodeDumpFingerprintStamp(dumpDir: Path): Path =
+    dumpDir.resolve("xcode-dump-fingerprint.json")
 
 internal fun assertDumpDirectoryContainsXcodebuildArgsDump(dumpDir: Path) {
     assertDirectoryExists(dumpDir)
@@ -1095,23 +1087,6 @@ private object JsonHolder {
     val json = Json {
         ignoreUnknownKeys = true
     }
-
-    val fingerprintJson = Json {
-        encodeDefaults = true
-        ignoreUnknownKeys = true
-
-    }
-}
-
-internal fun Path.writeFingerprint(incrementalFingerprint: String) {
-    writeText(
-        JsonHolder.fingerprintJson.encodeToString(
-            SwiftImportFingerprint(
-                taskInvalidationFingerprint = "versioned-$incrementalFingerprint",
-                incrementalFingerprint = incrementalFingerprint,
-            )
-        )
-    )
 }
 
 private inline fun <reified T> runAppleToolCommand(
@@ -1499,32 +1474,31 @@ fun TestProject.commonizeAndDumpCinteropSignatures(
 }
 
 private val CINTEROP_NOISE_SIGNATURE_LINES = setOf(
-    "val swiftPMImport/emptyxcode/SWIFT_TYPEDEFS: kotlin/Int",
-    "/* getter */ swiftPMImport/emptyxcode/SWIFT_TYPEDEFS.<get-SWIFT_TYPEDEFS>",
-    "typealias swiftPMImport/emptyxcode/char16_t",
-    "typealias swiftPMImport/emptyxcode/char16_tVar",
-    "typealias swiftPMImport/emptyxcode/char32_t",
-    "typealias swiftPMImport/emptyxcode/char32_tVar",
-    "typealias swiftPMImport/emptyxcode/char8_t",
-    "typealias swiftPMImport/emptyxcode/char8_tVar",
-    "typealias swiftPMImport/emptyxcode/swift_double2Var",
-    "typealias swiftPMImport/emptyxcode/swift_float3",
-    "typealias swiftPMImport/emptyxcode/swift_float3Var",
-    "typealias swiftPMImport/emptyxcode/swift_float4",
-    "typealias swiftPMImport/emptyxcode/swift_float4Var",
-    "typealias swiftPMImport/emptyxcode/swift_int3",
-    "typealias swiftPMImport/emptyxcode/swift_int3Var",
-    "typealias swiftPMImport/emptyxcode/swift_int4",
-    "typealias swiftPMImport/emptyxcode/swift_int4Var",
-    "typealias swiftPMImport/emptyxcode/swift_uint3",
-    "typealias swiftPMImport/emptyxcode/swift_uint3Var",
-    "typealias swiftPMImport/emptyxcode/swift_uint4",
-    "typealias swiftPMImport/emptyxcode/swift_uint4Var",
-    "typealias swiftPMImport/emptyxcode/swift_double2",
+    "swiftPMImport.emptyxcode/SWIFT_TYPEDEFS.<get-SWIFT_TYPEDEFS>|<get-SWIFT_TYPEDEFS>(){}[0]",
+    "swiftPMImport.emptyxcode/SWIFT_TYPEDEFS|{}SWIFT_TYPEDEFS[0]",
+    "swiftPMImport.emptyxcode/char16_tVar|null[0]",
+    "swiftPMImport.emptyxcode/char16_t|null[0]",
+    "swiftPMImport.emptyxcode/char32_tVar|null[0]",
+    "swiftPMImport.emptyxcode/char32_t|null[0]",
+    "swiftPMImport.emptyxcode/char8_tVar|null[0]",
+    "swiftPMImport.emptyxcode/char8_t|null[0]",
+    "swiftPMImport.emptyxcode/swift_double2Var|null[0]",
+    "swiftPMImport.emptyxcode/swift_double2|null[0]",
+    "swiftPMImport.emptyxcode/swift_float3Var|null[0]",
+    "swiftPMImport.emptyxcode/swift_float3|null[0]",
+    "swiftPMImport.emptyxcode/swift_float4Var|null[0]",
+    "swiftPMImport.emptyxcode/swift_float4|null[0]",
+    "swiftPMImport.emptyxcode/swift_int3Var|null[0]",
+    "swiftPMImport.emptyxcode/swift_int3|null[0]",
+    "swiftPMImport.emptyxcode/swift_int4Var|null[0]",
+    "swiftPMImport.emptyxcode/swift_int4|null[0]",
+    "swiftPMImport.emptyxcode/swift_uint3Var|null[0]",
+    "swiftPMImport.emptyxcode/swift_uint3|null[0]",
+    "swiftPMImport.emptyxcode/swift_uint4Var|null[0]",
+    "swiftPMImport.emptyxcode/swift_uint4|null[0]",
 )
 
-fun String.filterOutNoiseSignatures() = lineSequence().filter { line ->
-    CINTEROP_NOISE_SIGNATURE_LINES.none { it in line }
-}.joinToString("\n").trim()
+fun String.filterOutNoiseSignatures() =
+    lines().filter { it !in CINTEROP_NOISE_SIGNATURE_LINES }.joinToString("\n").trim()
 
 const val SYNTHETIC_PACKAGE_FINGERPRINT_BUILD_DIR_PATH = "build/${FingerprintSyntheticPackage.SYNTHETIC_PACKAGE_FINGERPRINT_PATH}"

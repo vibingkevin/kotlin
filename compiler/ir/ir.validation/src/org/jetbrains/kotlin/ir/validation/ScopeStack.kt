@@ -13,38 +13,32 @@ class ScopeStack<E> {
     // The outer list is never empty
     private val scopes = mutableListOf<MutableList<Scope<E>>>(mutableListOf())
 
-    private fun withNestedScope(isGlobalScope: Boolean, populateScope: MutableSet<E>.() -> Unit = {}) {
-        val newScope = Scope<E>(isGlobalScope).apply { values.populateScope() }
-        scopes.last().add(newScope)
-    }
+    private fun <R> withNestedScope(isGlobalScope: Boolean, populateScope: MutableSet<E>.() -> Unit = {}, block: () -> R): R =
+        scopes.last().temporarilyPushing(Scope(isGlobalScope)) {
+            it.values.populateScope()
+            block()
+        }
 
     /**
-     * Creates a new scope.
+     * Creates a new scope and runs [block] with it.
      *
      * @param isGlobalScope Whether values of this new scope are always visible in nested scopes,
      *   even for those nested scopes where [outerScopesAreInvisible] is `true`.
      * @param outerScopesAreInvisible Whether values of outer scopes are invisible in this new scope, except when an outer scope is global.
      */
-    fun enterScope(
+    fun <R> withNewScope(
         isGlobalScope: Boolean = false,
         outerScopesAreInvisible: Boolean = false,
         populateScope: MutableSet<E>.() -> Unit = {},
-    ) {
+        block: () -> R,
+    ): R =
         if (outerScopesAreInvisible) {
-            scopes.add(scopes.last().filterTo(mutableListOf(), Scope<E>::isGlobal))
-            withNestedScope(isGlobalScope = false, populateScope)
+            scopes.temporarilyPushing(scopes.last().filterTo(mutableListOf(), Scope<E>::isGlobal)) {
+                withNestedScope(isGlobalScope = false, populateScope, block)
+            }
         } else {
-            withNestedScope(isGlobalScope, populateScope,)
+            withNestedScope(isGlobalScope, populateScope, block)
         }
-    }
-
-    fun exitScope(outerScopesAreInvisible: Boolean = false) {
-        if (outerScopesAreInvisible) {
-            scopes.removeLast()
-        } else {
-            scopes.last().removeLast()
-        }
-    }
 
     fun addToCurrentScope(element: E) {
         scopes.last().lastOrNull()?.values?.add(element)

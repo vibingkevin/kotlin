@@ -87,7 +87,7 @@ internal class CommonizerQueue(
     }
 
     fun invokeTarget(outputTarget: OutputCommonizerTarget) {
-        val _ = commonizedTargets[outputTarget]?.invoke()
+        commonizedTargets[outputTarget]?.invoke()
     }
 
     private fun enqueue(outputTarget: OutputCommonizerTarget) {

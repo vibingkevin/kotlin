@@ -1,0 +1,486 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.HiDebug>
+final enum class platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType : kotlin/Enum<platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType>, kotlinx.cinterop/CEnum { // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType|null[100]
+    enum entry OH_RES_TYPE_FD // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.OH_RES_TYPE_FD|null[100]
+    enum entry OH_RES_TYPE_GLOBAL_HANDLE // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.OH_RES_TYPE_GLOBAL_HANDLE|null[100]
+    enum entry OH_RES_TYPE_GPU // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.OH_RES_TYPE_GPU|null[100]
+    enum entry OH_RES_TYPE_NATIVE // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.OH_RES_TYPE_NATIVE|null[100]
+    enum entry OH_RES_TYPE_THREAD // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.OH_RES_TYPE_THREAD|null[100]
+
+    final val entries // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType> // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType> // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.Var.value|{}value[100]
+            final fun <get-value>(): platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.Var.value.<set-value>|<set-value>(platform.PerformanceAnalysisKit.HiDebug.OH_HiDebug_ResourceType){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var gl // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary.gl|{}gl[100]
+        final fun <get-gl>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary.gl.<get-gl>|<get-gl>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-gl>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary.gl.<set-gl>|<set-gl>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var graph // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary.graph|{}graph[100]
+        final fun <get-graph>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary.graph.<get-graph>|<get-graph>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-graph>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary.graph.<set-graph>|<set-graph>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var column // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.column|{}column[100]
+        final fun <get-column>(): kotlin/Int // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.column.<get-column>|<get-column>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-column>(kotlin/Int) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.column.<set-column>|<set-column>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var functionName // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.functionName|{}functionName[100]
+        final fun <get-functionName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.functionName.<get-functionName>|<get-functionName>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-functionName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.functionName.<set-functionName>|<set-functionName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var line // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.line|{}line[100]
+        final fun <get-line>(): kotlin/Int // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.line.<get-line>|<get-line>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-line>(kotlin/Int) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.line.<set-line>|<set-line>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var mapName // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.mapName|{}mapName[100]
+        final fun <get-mapName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.mapName.<get-mapName>|<get-mapName>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-mapName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.mapName.<set-mapName>|<set-mapName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var packageName // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.packageName|{}packageName[100]
+        final fun <get-packageName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.packageName.<get-packageName>|<get-packageName>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-packageName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.packageName.<set-packageName>|<set-packageName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var relativePc // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.relativePc|{}relativePc[100]
+        final fun <get-relativePc>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.relativePc.<get-relativePc>|<get-relativePc>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-relativePc>(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.relativePc.<set-relativePc>|<set-relativePc>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var url // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.url|{}url[100]
+        final fun <get-url>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.url.<get-url>|<get-url>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-url>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.url.<set-url>|<set-url>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var calloc // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.calloc|{}calloc[100]
+        final fun <get-calloc>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/ULong, kotlin/ULong, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.calloc.<get-calloc>|<get-calloc>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-calloc>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/ULong, kotlin/ULong, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.calloc.<set-calloc>|<set-calloc>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.ULong,kotlin.ULong,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var free // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.free|{}free[100]
+        final fun <get-free>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.free.<get-free>|<get-free>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-free>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.free.<set-free>|<set-free>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var malloc // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.malloc|{}malloc[100]
+        final fun <get-malloc>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlin/ULong, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.malloc.<get-malloc>|<get-malloc>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-malloc>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlin/ULong, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.malloc.<set-malloc>|<set-malloc>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlin.ULong,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var mmap // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.mmap|{}mmap[100]
+        final fun <get-mmap>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function6<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Long, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.mmap.<get-mmap>|<get-mmap>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-mmap>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function6<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Long, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.mmap.<set-mmap>|<set-mmap>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function6<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.ULong,kotlin.Int,kotlin.Int,kotlin.Int,kotlin.Long,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var munmap // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.munmap|{}munmap[100]
+        final fun <get-munmap>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlin/Int>>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.munmap.<get-munmap>|<get-munmap>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-munmap>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlin/Int>>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.munmap.<set-munmap>|<set-munmap>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.ULong,kotlin.Int>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var realloc // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.realloc|{}realloc[100]
+        final fun <get-realloc>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.realloc.<get-realloc>|<get-realloc>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-realloc>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/ULong, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?>>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.realloc.<set-realloc>|<set-realloc>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.ULong,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var rssLimit // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit.rssLimit|{}rssLimit[100]
+        final fun <get-rssLimit>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit.rssLimit.<get-rssLimit>|<get-rssLimit>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-rssLimit>(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit.rssLimit.<set-rssLimit>|<set-rssLimit>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var vssLimit // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit.vssLimit|{}vssLimit[100]
+        final fun <get-vssLimit>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit.vssLimit.<get-vssLimit>|<get-vssLimit>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-vssLimit>(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit.vssLimit.<set-vssLimit>|<set-vssLimit>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var privateClean // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.privateClean|{}privateClean[100]
+        final fun <get-privateClean>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.privateClean.<get-privateClean>|<get-privateClean>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-privateClean>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.privateClean.<set-privateClean>|<set-privateClean>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var privateDirty // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.privateDirty|{}privateDirty[100]
+        final fun <get-privateDirty>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.privateDirty.<get-privateDirty>|<get-privateDirty>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-privateDirty>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.privateDirty.<set-privateDirty>|<set-privateDirty>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var pss // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.pss|{}pss[100]
+        final fun <get-pss>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.pss.<get-pss>|<get-pss>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-pss>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.pss.<set-pss>|<set-pss>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var rss // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.rss|{}rss[100]
+        final fun <get-rss>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.rss.<get-rss>|<get-rss>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-rss>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.rss.<set-rss>|<set-rss>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sharedClean // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.sharedClean|{}sharedClean[100]
+        final fun <get-sharedClean>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.sharedClean.<get-sharedClean>|<get-sharedClean>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-sharedClean>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.sharedClean.<set-sharedClean>|<set-sharedClean>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var sharedDirty // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.sharedDirty|{}sharedDirty[100]
+        final fun <get-sharedDirty>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.sharedDirty.<get-sharedDirty>|<get-sharedDirty>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-sharedDirty>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.sharedDirty.<set-sharedDirty>|<set-sharedDirty>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var vss // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.vss|{}vss[100]
+        final fun <get-vss>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.vss.<get-vss>|<get-vss>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-vss>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.vss.<set-vss>|<set-vss>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=28) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var buildId // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.buildId|{}buildId[100]
+        final fun <get-buildId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.buildId.<get-buildId>|<get-buildId>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-buildId>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.buildId.<set-buildId>|<set-buildId>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var funcOffset // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.funcOffset|{}funcOffset[100]
+        final fun <get-funcOffset>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.funcOffset.<get-funcOffset>|<get-funcOffset>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-funcOffset>(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.funcOffset.<set-funcOffset>|<set-funcOffset>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var functionName // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.functionName|{}functionName[100]
+        final fun <get-functionName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.functionName.<get-functionName>|<get-functionName>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-functionName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.functionName.<set-functionName>|<set-functionName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var mapName // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.mapName|{}mapName[100]
+        final fun <get-mapName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.mapName.<get-mapName>|<get-mapName>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-mapName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.mapName.<set-mapName>|<set-mapName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var relativePc // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.relativePc|{}relativePc[100]
+        final fun <get-relativePc>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.relativePc.<get-relativePc>|<get-relativePc>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-relativePc>(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.relativePc.<set-relativePc>|<set-relativePc>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var reserved // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.reserved|{}reserved[100]
+        final fun <get-reserved>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.reserved.<get-reserved>|<get-reserved>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-reserved>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.reserved.<set-reserved>|<set-reserved>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var duration // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.duration|{}duration[100]
+        final fun <get-duration>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.duration.<get-duration>|<get-duration>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-duration>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.duration.<set-duration>|<set-duration>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var frequency // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.frequency|{}frequency[100]
+        final fun <get-frequency>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.frequency.<get-frequency>|<get-frequency>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-frequency>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.frequency.<set-frequency>|<set-frequency>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var reserved // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.reserved|{}reserved[100]
+        final fun <get-reserved>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.reserved.<get-reserved>|<get-reserved>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-reserved>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.reserved.<set-reserved>|<set-reserved>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var size // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var tids // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.tids|{}tids[100]
+        final fun <get-tids>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.tids.<get-tids>|<get-tids>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-tids>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.tids.<set-tids>|<set-tids>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val frame // platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame.frame|{}frame[100]
+        final fun <get-frame>(): platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1 // platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame.frame.<get-frame>|<get-frame>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=56) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var availableMem // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.availableMem|{}availableMem[100]
+        final fun <get-availableMem>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.availableMem.<get-availableMem>|<get-availableMem>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-availableMem>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.availableMem.<set-availableMem>|<set-availableMem>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var freeMem // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.freeMem|{}freeMem[100]
+        final fun <get-freeMem>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.freeMem.<get-freeMem>|<get-freeMem>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-freeMem>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.freeMem.<set-freeMem>|<set-freeMem>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var totalMem // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.totalMem|{}totalMem[100]
+        final fun <get-totalMem>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.totalMem.<get-totalMem>|<get-totalMem>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-totalMem>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.totalMem.<set-totalMem>|<set-totalMem>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var cpuUsage // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.cpuUsage|{}cpuUsage[100]
+        final fun <get-cpuUsage>(): kotlin/Double // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.cpuUsage.<get-cpuUsage>|<get-cpuUsage>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-cpuUsage>(kotlin/Double) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.cpuUsage.<set-cpuUsage>|<set-cpuUsage>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var next // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.next|{}next[100]
+        final fun <get-next>(): kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage>? // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.next.<get-next>|<get-next>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-next>(kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage>?) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.next.<set-next>|<set-next>(kotlinx.cinterop.CPointer<platform.PerformanceAnalysisKit.HiDebug.HiDebug_ThreadCpuUsage>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var threadId // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.threadId|{}threadId[100]
+        final fun <get-threadId>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.threadId.<get-threadId>|<get-threadId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-threadId>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.threadId.<set-threadId>|<set-threadId>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var filePath // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult.filePath|{}filePath[100]
+        final fun <get-filePath>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult.filePath.<get-filePath>|<get-filePath>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-filePath>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult.filePath.<set-filePath>|<set-filePath>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var resourceType // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult.resourceType|{}resourceType[100]
+        final fun <get-resourceType>(): platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult.resourceType.<get-resourceType>|<get-resourceType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-resourceType>(platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult.resourceType.<set-resourceType>|<set-resourceType>(platform.PerformanceAnalysisKit.HiDebug.OH_HiDebug_ResourceType){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var bufferSizeKb // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.bufferSizeKb|{}bufferSizeKb[100]
+        final fun <get-bufferSizeKb>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.bufferSizeKb.<get-bufferSizeKb>|<get-bufferSizeKb>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-bufferSizeKb>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.bufferSizeKb.<set-bufferSizeKb>|<set-bufferSizeKb>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var durationMs // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.durationMs|{}durationMs[100]
+        final fun <get-durationMs>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.durationMs.<get-durationMs>|<get-durationMs>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-durationMs>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.durationMs.<set-durationMs>|<set-durationMs>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var identifier // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.identifier|{}identifier[100]
+        final fun <get-identifier>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.identifier.<get-identifier>|<get-identifier>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-identifier>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.identifier.<set-identifier>|<set-identifier>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var reserved // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.reserved|{}reserved[100]
+        final fun <get-reserved>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.reserved.<get-reserved>|<get-reserved>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-reserved>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.reserved.<set-reserved>|<set-reserved>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var filterSize // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.filterSize|{}filterSize[100]
+        final fun <get-filterSize>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.filterSize.<get-filterSize>|<get-filterSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-filterSize>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.filterSize.<set-filterSize>|<set-filterSize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var maxDuration // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.maxDuration|{}maxDuration[100]
+        final fun <get-maxDuration>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.maxDuration.<get-maxDuration>|<get-maxDuration>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-maxDuration>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.maxDuration.<set-maxDuration>|<set-maxDuration>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var maxStackDepth // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.maxStackDepth|{}maxStackDepth[100]
+        final fun <get-maxStackDepth>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.maxStackDepth.<get-maxStackDepth>|<get-maxStackDepth>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-maxStackDepth>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.maxStackDepth.<set-maxStackDepth>|<set-maxStackDepth>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sampleInterval // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.sampleInterval|{}sampleInterval[100]
+        final fun <get-sampleInterval>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.sampleInterval.<get-sampleInterval>|<get-sampleInterval>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-sampleInterval>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.sampleInterval.<set-sampleInterval>|<set-sampleInterval>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var statisticsInterval // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.statisticsInterval|{}statisticsInterval[100]
+        final fun <get-statisticsInterval>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.statisticsInterval.<get-statisticsInterval>|<get-statisticsInterval>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-statisticsInterval>(kotlin/UInt) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.statisticsInterval.<set-statisticsInterval>|<set-statisticsInterval>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=20) */
+}
+
+final class platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1 : kotlinx.cinterop/CStructVar { // platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val js // platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1.js|{}js[100]
+        final fun <get-js>(): platform.PerformanceAnalysisKit.HiDebug/HiDebug_JsStackFrame // platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1.js.<get-js>|<get-js>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val native // platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1.native|{}native[100]
+        final fun <get-native>(): platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeStackFrame // platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1.native.<get-native>|<get-native>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.PerformanceAnalysisKit.HiDebug/anonymousStruct1.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_1024B // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_1024B|{}HIDEBUG_CRASHOBJ_MEMORY_1024B[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_CRASHOBJ_MEMORY_1024B>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_1024B.<get-HIDEBUG_CRASHOBJ_MEMORY_1024B>|<get-HIDEBUG_CRASHOBJ_MEMORY_1024B>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_2048B // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_2048B|{}HIDEBUG_CRASHOBJ_MEMORY_2048B[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_CRASHOBJ_MEMORY_2048B>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_2048B.<get-HIDEBUG_CRASHOBJ_MEMORY_2048B>|<get-HIDEBUG_CRASHOBJ_MEMORY_2048B>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_256B // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_256B|{}HIDEBUG_CRASHOBJ_MEMORY_256B[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_CRASHOBJ_MEMORY_256B>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_256B.<get-HIDEBUG_CRASHOBJ_MEMORY_256B>|<get-HIDEBUG_CRASHOBJ_MEMORY_256B>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_4096B // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_4096B|{}HIDEBUG_CRASHOBJ_MEMORY_4096B[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_CRASHOBJ_MEMORY_4096B>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_4096B.<get-HIDEBUG_CRASHOBJ_MEMORY_4096B>|<get-HIDEBUG_CRASHOBJ_MEMORY_4096B>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_64B // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_64B|{}HIDEBUG_CRASHOBJ_MEMORY_64B[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_CRASHOBJ_MEMORY_64B>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_MEMORY_64B.<get-HIDEBUG_CRASHOBJ_MEMORY_64B>|<get-HIDEBUG_CRASHOBJ_MEMORY_64B>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_STRING // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_STRING|{}HIDEBUG_CRASHOBJ_STRING[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_CRASHOBJ_STRING>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_CRASHOBJ_STRING.<get-HIDEBUG_CRASHOBJ_STRING>|<get-HIDEBUG_CRASHOBJ_STRING>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_INVALID_ARGUMENT // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_INVALID_ARGUMENT|{}HIDEBUG_INVALID_ARGUMENT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_INVALID_ARGUMENT>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_INVALID_ARGUMENT.<get-HIDEBUG_INVALID_ARGUMENT>|<get-HIDEBUG_INVALID_ARGUMENT>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_INVALID_SYMBOLIC_PC_ADDRESS // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_INVALID_SYMBOLIC_PC_ADDRESS|{}HIDEBUG_INVALID_SYMBOLIC_PC_ADDRESS[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_INVALID_SYMBOLIC_PC_ADDRESS>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_INVALID_SYMBOLIC_PC_ADDRESS.<get-HIDEBUG_INVALID_SYMBOLIC_PC_ADDRESS>|<get-HIDEBUG_INVALID_SYMBOLIC_PC_ADDRESS>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NOT_SUPPORTED // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NOT_SUPPORTED|{}HIDEBUG_NOT_SUPPORTED[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_NOT_SUPPORTED>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NOT_SUPPORTED.<get-HIDEBUG_NOT_SUPPORTED>|<get-HIDEBUG_NOT_SUPPORTED>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NO_PERMISSION // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NO_PERMISSION|{}HIDEBUG_NO_PERMISSION[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_NO_PERMISSION>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NO_PERMISSION.<get-HIDEBUG_NO_PERMISSION>|<get-HIDEBUG_NO_PERMISSION>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NO_TRACE_RUNNING // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NO_TRACE_RUNNING|{}HIDEBUG_NO_TRACE_RUNNING[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_NO_TRACE_RUNNING>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_NO_TRACE_RUNNING.<get-HIDEBUG_NO_TRACE_RUNNING>|<get-HIDEBUG_NO_TRACE_RUNNING>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RESOURCE_UNAVAILABLE // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RESOURCE_UNAVAILABLE|{}HIDEBUG_RESOURCE_UNAVAILABLE[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RESOURCE_UNAVAILABLE>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RESOURCE_UNAVAILABLE.<get-HIDEBUG_RESOURCE_UNAVAILABLE>|<get-HIDEBUG_RESOURCE_UNAVAILABLE>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_ALREADY_STARTED // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_ALREADY_STARTED|{}HIDEBUG_RES_PROF_ALREADY_STARTED[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_ALREADY_STARTED>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_ALREADY_STARTED.<get-HIDEBUG_RES_PROF_ALREADY_STARTED>|<get-HIDEBUG_RES_PROF_ALREADY_STARTED>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION|{}HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION.<get-HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION>|<get-HIDEBUG_RES_PROF_AUTO_STOPPED_BY_DURATION>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_CONFLICT // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_CONFLICT|{}HIDEBUG_RES_PROF_CONFLICT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_CONFLICT>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_CONFLICT.<get-HIDEBUG_RES_PROF_CONFLICT>|<get-HIDEBUG_RES_PROF_CONFLICT>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_CPU_OVERLOADED // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_CPU_OVERLOADED|{}HIDEBUG_RES_PROF_CPU_OVERLOADED[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_CPU_OVERLOADED>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_CPU_OVERLOADED.<get-HIDEBUG_RES_PROF_CPU_OVERLOADED>|<get-HIDEBUG_RES_PROF_CPU_OVERLOADED>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED|{}HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED.<get-HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED>|<get-HIDEBUG_RES_PROF_DAILY_QUOTA_EXCEEDED>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_FAILURE // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_FAILURE|{}HIDEBUG_RES_PROF_FAILURE[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_FAILURE>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_FAILURE.<get-HIDEBUG_RES_PROF_FAILURE>|<get-HIDEBUG_RES_PROF_FAILURE>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_ARG // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_ARG|{}HIDEBUG_RES_PROF_INVALID_ARG[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_INVALID_ARG>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_ARG.<get-HIDEBUG_RES_PROF_INVALID_ARG>|<get-HIDEBUG_RES_PROF_INVALID_ARG>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_FILTER_SIZE // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_FILTER_SIZE|{}HIDEBUG_RES_PROF_INVALID_FILTER_SIZE[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_INVALID_FILTER_SIZE>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_FILTER_SIZE.<get-HIDEBUG_RES_PROF_INVALID_FILTER_SIZE>|<get-HIDEBUG_RES_PROF_INVALID_FILTER_SIZE>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_MAX_DURATION // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_MAX_DURATION|{}HIDEBUG_RES_PROF_INVALID_MAX_DURATION[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_INVALID_MAX_DURATION>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_MAX_DURATION.<get-HIDEBUG_RES_PROF_INVALID_MAX_DURATION>|<get-HIDEBUG_RES_PROF_INVALID_MAX_DURATION>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH|{}HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH.<get-HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH>|<get-HIDEBUG_RES_PROF_INVALID_MAX_STACK_DEPTH>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE|{}HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE.<get-HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE>|<get-HIDEBUG_RES_PROF_INVALID_RESOURCE_TYPE>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL|{}HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL.<get-HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL>|<get-HIDEBUG_RES_PROF_INVALID_SAMPLE_INTERVAL>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL|{}HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL.<get-HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL>|<get-HIDEBUG_RES_PROF_INVALID_STATISTICS_INTERVAL>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL|{}HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL.<get-HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL>|<get-HIDEBUG_RES_PROF_MEM_PRESSURE_CRITICAL>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_NOT_STARTED // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_NOT_STARTED|{}HIDEBUG_RES_PROF_NOT_STARTED[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_NOT_STARTED>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_NOT_STARTED.<get-HIDEBUG_RES_PROF_NOT_STARTED>|<get-HIDEBUG_RES_PROF_NOT_STARTED>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_PERMISSION_DENIED // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_PERMISSION_DENIED|{}HIDEBUG_RES_PROF_PERMISSION_DENIED[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_PERMISSION_DENIED>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_PERMISSION_DENIED.<get-HIDEBUG_RES_PROF_PERMISSION_DENIED>|<get-HIDEBUG_RES_PROF_PERMISSION_DENIED>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_PROCESS_OVERLIMIT // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_PROCESS_OVERLIMIT|{}HIDEBUG_RES_PROF_PROCESS_OVERLIMIT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_PROCESS_OVERLIMIT>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_PROCESS_OVERLIMIT.<get-HIDEBUG_RES_PROF_PROCESS_OVERLIMIT>|<get-HIDEBUG_RES_PROF_PROCESS_OVERLIMIT>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL|{}HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL.<get-HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL>|<get-HIDEBUG_RES_PROF_STORAGE_PRESSURE_CRITICAL>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_SUCCESS // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_SUCCESS|{}HIDEBUG_RES_PROF_SUCCESS[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_RES_PROF_SUCCESS>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_RES_PROF_SUCCESS.<get-HIDEBUG_RES_PROF_SUCCESS>|<get-HIDEBUG_RES_PROF_SUCCESS>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_STACK_FRAME_TYPE_JS // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_STACK_FRAME_TYPE_JS|{}HIDEBUG_STACK_FRAME_TYPE_JS[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_STACK_FRAME_TYPE_JS>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_STACK_FRAME_TYPE_JS.<get-HIDEBUG_STACK_FRAME_TYPE_JS>|<get-HIDEBUG_STACK_FRAME_TYPE_JS>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_STACK_FRAME_TYPE_NATIVE // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_STACK_FRAME_TYPE_NATIVE|{}HIDEBUG_STACK_FRAME_TYPE_NATIVE[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_STACK_FRAME_TYPE_NATIVE>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_STACK_FRAME_TYPE_NATIVE.<get-HIDEBUG_STACK_FRAME_TYPE_NATIVE>|<get-HIDEBUG_STACK_FRAME_TYPE_NATIVE>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_SUCCESS // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_SUCCESS|{}HIDEBUG_SUCCESS[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_SUCCESS>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_SUCCESS.<get-HIDEBUG_SUCCESS>|<get-HIDEBUG_SUCCESS>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_ABNORMAL // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_ABNORMAL|{}HIDEBUG_TRACE_ABNORMAL[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_ABNORMAL>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_ABNORMAL.<get-HIDEBUG_TRACE_ABNORMAL>|<get-HIDEBUG_TRACE_ABNORMAL>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_CAPTURED_ALREADY // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_CAPTURED_ALREADY|{}HIDEBUG_TRACE_CAPTURED_ALREADY[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_CAPTURED_ALREADY>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_CAPTURED_ALREADY.<get-HIDEBUG_TRACE_CAPTURED_ALREADY>|<get-HIDEBUG_TRACE_CAPTURED_ALREADY>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_FLAG_ALL_THREADS // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_FLAG_ALL_THREADS|{}HIDEBUG_TRACE_FLAG_ALL_THREADS[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_FLAG_ALL_THREADS>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_FLAG_ALL_THREADS.<get-HIDEBUG_TRACE_FLAG_ALL_THREADS>|<get-HIDEBUG_TRACE_FLAG_ALL_THREADS>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_FLAG_MAIN_THREAD // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_FLAG_MAIN_THREAD|{}HIDEBUG_TRACE_FLAG_MAIN_THREAD[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_FLAG_MAIN_THREAD>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_FLAG_MAIN_THREAD.<get-HIDEBUG_TRACE_FLAG_MAIN_THREAD>|<get-HIDEBUG_TRACE_FLAG_MAIN_THREAD>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ABILITY_MANAGER // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ABILITY_MANAGER|{}HIDEBUG_TRACE_TAG_ABILITY_MANAGER[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_ABILITY_MANAGER>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ABILITY_MANAGER.<get-HIDEBUG_TRACE_TAG_ABILITY_MANAGER>|<get-HIDEBUG_TRACE_TAG_ABILITY_MANAGER>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ARK // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ARK|{}HIDEBUG_TRACE_TAG_ARK[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_ARK>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ARK.<get-HIDEBUG_TRACE_TAG_ARK>|<get-HIDEBUG_TRACE_TAG_ARK>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ARKUI // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ARKUI|{}HIDEBUG_TRACE_TAG_ARKUI[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_ARKUI>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_ARKUI.<get-HIDEBUG_TRACE_TAG_ARKUI>|<get-HIDEBUG_TRACE_TAG_ARKUI>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_AUDIO // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_AUDIO|{}HIDEBUG_TRACE_TAG_AUDIO[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_AUDIO>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_AUDIO.<get-HIDEBUG_TRACE_TAG_AUDIO>|<get-HIDEBUG_TRACE_TAG_AUDIO>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_BLUETOOTH // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_BLUETOOTH|{}HIDEBUG_TRACE_TAG_BLUETOOTH[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_BLUETOOTH>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_BLUETOOTH.<get-HIDEBUG_TRACE_TAG_BLUETOOTH>|<get-HIDEBUG_TRACE_TAG_BLUETOOTH>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_CAMERA // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_CAMERA|{}HIDEBUG_TRACE_TAG_CAMERA[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_CAMERA>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_CAMERA.<get-HIDEBUG_TRACE_TAG_CAMERA>|<get-HIDEBUG_TRACE_TAG_CAMERA>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_COMMON_LIBRARY // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_COMMON_LIBRARY|{}HIDEBUG_TRACE_TAG_COMMON_LIBRARY[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_COMMON_LIBRARY>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_COMMON_LIBRARY.<get-HIDEBUG_TRACE_TAG_COMMON_LIBRARY>|<get-HIDEBUG_TRACE_TAG_COMMON_LIBRARY>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_AUDIO // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_AUDIO|{}HIDEBUG_TRACE_TAG_DISTRIBUTED_AUDIO[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_AUDIO>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_AUDIO.<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_AUDIO>|<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_AUDIO>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_CAMERA // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_CAMERA|{}HIDEBUG_TRACE_TAG_DISTRIBUTED_CAMERA[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_CAMERA>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_CAMERA.<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_CAMERA>|<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_CAMERA>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_DATA // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_DATA|{}HIDEBUG_TRACE_TAG_DISTRIBUTED_DATA[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_DATA>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_DATA.<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_DATA>|<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_DATA>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_DEVICE_MANAGER // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_DEVICE_MANAGER|{}HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_DEVICE_MANAGER[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_DEVICE_MANAGER>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_DEVICE_MANAGER.<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_DEVICE_MANAGER>|<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_DEVICE_MANAGER>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_FRAMEWORK // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_FRAMEWORK|{}HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_FRAMEWORK[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_FRAMEWORK>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_FRAMEWORK.<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_FRAMEWORK>|<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_HARDWARE_FRAMEWORK>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_INPUT // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_INPUT|{}HIDEBUG_TRACE_TAG_DISTRIBUTED_INPUT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_INPUT>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_INPUT.<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_INPUT>|<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_INPUT>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_SCHEDULER // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_SCHEDULER|{}HIDEBUG_TRACE_TAG_DISTRIBUTED_SCHEDULER[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_SCHEDULER>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_SCHEDULER.<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_SCHEDULER>|<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_SCHEDULER>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_SCREEN // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_SCREEN|{}HIDEBUG_TRACE_TAG_DISTRIBUTED_SCREEN[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_SCREEN>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_DISTRIBUTED_SCREEN.<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_SCREEN>|<get-HIDEBUG_TRACE_TAG_DISTRIBUTED_SCREEN>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_FFRT // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_FFRT|{}HIDEBUG_TRACE_TAG_FFRT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_FFRT>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_FFRT.<get-HIDEBUG_TRACE_TAG_FFRT>|<get-HIDEBUG_TRACE_TAG_FFRT>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_FILE_MANAGEMENT // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_FILE_MANAGEMENT|{}HIDEBUG_TRACE_TAG_FILE_MANAGEMENT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_FILE_MANAGEMENT>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_FILE_MANAGEMENT.<get-HIDEBUG_TRACE_TAG_FILE_MANAGEMENT>|<get-HIDEBUG_TRACE_TAG_FILE_MANAGEMENT>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_GLOBAL_RESOURCE_MANAGER // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_GLOBAL_RESOURCE_MANAGER|{}HIDEBUG_TRACE_TAG_GLOBAL_RESOURCE_MANAGER[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_GLOBAL_RESOURCE_MANAGER>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_GLOBAL_RESOURCE_MANAGER.<get-HIDEBUG_TRACE_TAG_GLOBAL_RESOURCE_MANAGER>|<get-HIDEBUG_TRACE_TAG_GLOBAL_RESOURCE_MANAGER>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_GRAPHICS // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_GRAPHICS|{}HIDEBUG_TRACE_TAG_GRAPHICS[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_GRAPHICS>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_GRAPHICS.<get-HIDEBUG_TRACE_TAG_GRAPHICS>|<get-HIDEBUG_TRACE_TAG_GRAPHICS>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_HDF // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_HDF|{}HIDEBUG_TRACE_TAG_HDF[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_HDF>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_HDF.<get-HIDEBUG_TRACE_TAG_HDF>|<get-HIDEBUG_TRACE_TAG_HDF>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_IMAGE // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_IMAGE|{}HIDEBUG_TRACE_TAG_IMAGE[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_IMAGE>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_IMAGE.<get-HIDEBUG_TRACE_TAG_IMAGE>|<get-HIDEBUG_TRACE_TAG_IMAGE>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MEDIA // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MEDIA|{}HIDEBUG_TRACE_TAG_MEDIA[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_MEDIA>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MEDIA.<get-HIDEBUG_TRACE_TAG_MEDIA>|<get-HIDEBUG_TRACE_TAG_MEDIA>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MISC // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MISC|{}HIDEBUG_TRACE_TAG_MISC[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_MISC>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MISC.<get-HIDEBUG_TRACE_TAG_MISC>|<get-HIDEBUG_TRACE_TAG_MISC>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MULTIMODAL_INPUT // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MULTIMODAL_INPUT|{}HIDEBUG_TRACE_TAG_MULTIMODAL_INPUT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_MULTIMODAL_INPUT>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_MULTIMODAL_INPUT.<get-HIDEBUG_TRACE_TAG_MULTIMODAL_INPUT>|<get-HIDEBUG_TRACE_TAG_MULTIMODAL_INPUT>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NET // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NET|{}HIDEBUG_TRACE_TAG_NET[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_NET>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NET.<get-HIDEBUG_TRACE_TAG_NET>|<get-HIDEBUG_TRACE_TAG_NET>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NOTIFICATION // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NOTIFICATION|{}HIDEBUG_TRACE_TAG_NOTIFICATION[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_NOTIFICATION>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NOTIFICATION.<get-HIDEBUG_TRACE_TAG_NOTIFICATION>|<get-HIDEBUG_TRACE_TAG_NOTIFICATION>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NWEB // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NWEB|{}HIDEBUG_TRACE_TAG_NWEB[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_NWEB>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_NWEB.<get-HIDEBUG_TRACE_TAG_NWEB>|<get-HIDEBUG_TRACE_TAG_NWEB>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_OHOS // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_OHOS|{}HIDEBUG_TRACE_TAG_OHOS[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_OHOS>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_OHOS.<get-HIDEBUG_TRACE_TAG_OHOS>|<get-HIDEBUG_TRACE_TAG_OHOS>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_POWER_MANAGER // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_POWER_MANAGER|{}HIDEBUG_TRACE_TAG_POWER_MANAGER[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_POWER_MANAGER>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_POWER_MANAGER.<get-HIDEBUG_TRACE_TAG_POWER_MANAGER>|<get-HIDEBUG_TRACE_TAG_POWER_MANAGER>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_RPC // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_RPC|{}HIDEBUG_TRACE_TAG_RPC[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_RPC>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_RPC.<get-HIDEBUG_TRACE_TAG_RPC>|<get-HIDEBUG_TRACE_TAG_RPC>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_SAMGR // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_SAMGR|{}HIDEBUG_TRACE_TAG_SAMGR[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_SAMGR>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_SAMGR.<get-HIDEBUG_TRACE_TAG_SAMGR>|<get-HIDEBUG_TRACE_TAG_SAMGR>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_WINDOW_MANAGER // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_WINDOW_MANAGER|{}HIDEBUG_TRACE_TAG_WINDOW_MANAGER[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_TRACE_TAG_WINDOW_MANAGER>(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_TRACE_TAG_WINDOW_MANAGER.<get-HIDEBUG_TRACE_TAG_WINDOW_MANAGER>|<get-HIDEBUG_TRACE_TAG_WINDOW_MANAGER>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_UNDER_SAMPLING // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_UNDER_SAMPLING|{}HIDEBUG_UNDER_SAMPLING[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-HIDEBUG_UNDER_SAMPLING>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/HIDEBUG_UNDER_SAMPLING.<get-HIDEBUG_UNDER_SAMPLING>|<get-HIDEBUG_UNDER_SAMPLING>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_DO_NOTHING // platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_DO_NOTHING|{}OH_HIDEBUG_DO_NOTHING[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-OH_HIDEBUG_DO_NOTHING>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_DO_NOTHING.<get-OH_HIDEBUG_DO_NOTHING>|<get-OH_HIDEBUG_DO_NOTHING>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_DUMP_SNAPSHOT // platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_DUMP_SNAPSHOT|{}OH_HIDEBUG_DUMP_SNAPSHOT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-OH_HIDEBUG_DUMP_SNAPSHOT>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_DUMP_SNAPSHOT.<get-OH_HIDEBUG_DUMP_SNAPSHOT>|<get-OH_HIDEBUG_DUMP_SNAPSHOT>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_RUNNING_GC // platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_RUNNING_GC|{}OH_HIDEBUG_RUNNING_GC[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-OH_HIDEBUG_RUNNING_GC>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_RUNNING_GC.<get-OH_HIDEBUG_RUNNING_GC>|<get-OH_HIDEBUG_RUNNING_GC>(){}[100]
+final const val platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_TRACE_STORAGE_LIMIT // platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_TRACE_STORAGE_LIMIT|{}OH_HIDEBUG_TRACE_STORAGE_LIMIT[100]
+    final fun platform.PerformanceAnalysisKit.HiDebug/<get-OH_HIDEBUG_TRACE_STORAGE_LIMIT>(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HIDEBUG_TRACE_STORAGE_LIMIT.<get-OH_HIDEBUG_TRACE_STORAGE_LIMIT>|<get-OH_HIDEBUG_TRACE_STORAGE_LIMIT>(){}[100]
+
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_AcquireAsyncContext(): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_AcquireAsyncContext|OH_HiDebug_AcquireAsyncContext(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_BacktraceFromFp(kotlinx.cinterop/CPointer<cnames.structs/HiDebug_Backtrace_Object__>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>>>?, kotlin/Int): kotlin/Int // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_BacktraceFromFp|OH_HiDebug_BacktraceFromFp(kotlinx.cinterop.CPointer<cnames.structs.HiDebug_Backtrace_Object__>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>>>?;kotlin.Int){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_CreateBacktraceObject(): kotlinx.cinterop/CPointer<cnames.structs/HiDebug_Backtrace_Object__>? // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_CreateBacktraceObject|OH_HiDebug_CreateBacktraceObject(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_DestroyBacktraceObject(kotlinx.cinterop/CPointer<cnames.structs/HiDebug_Backtrace_Object__>?) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_DestroyBacktraceObject|OH_HiDebug_DestroyBacktraceObject(kotlinx.cinterop.CPointer<cnames.structs.HiDebug_Backtrace_Object__>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_FreeThreadCpuUsage(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage>>>?) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_FreeThreadCpuUsage|OH_HiDebug_FreeThreadCpuUsage(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.PerformanceAnalysisKit.HiDebug.HiDebug_ThreadCpuUsage>>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppCpuUsage(): kotlin/Double // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppCpuUsage|OH_HiDebug_GetAppCpuUsage(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppMemoryLimit(kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/HiDebug_MemoryLimit>?) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppMemoryLimit|OH_HiDebug_GetAppMemoryLimit(kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.HiDebug_MemoryLimit>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppNativeMemInfo(kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo>?) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppNativeMemInfo|OH_HiDebug_GetAppNativeMemInfo(kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.HiDebug_NativeMemInfo>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppNativeMemInfoWithCache(kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/HiDebug_NativeMemInfo>?, kotlin/Boolean) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppNativeMemInfoWithCache|OH_HiDebug_GetAppNativeMemInfoWithCache(kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.HiDebug_NativeMemInfo>?;kotlin.Boolean){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppThreadCpuUsage(): kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiDebug/HiDebug_ThreadCpuUsage>? // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetAppThreadCpuUsage|OH_HiDebug_GetAppThreadCpuUsage(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetDefaultMallocDispatchTable(): kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch>? // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetDefaultMallocDispatchTable|OH_HiDebug_GetDefaultMallocDispatchTable(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetGraphicsMemory(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetGraphicsMemory|OH_HiDebug_GetGraphicsMemory(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetGraphicsMemorySummary(kotlin/UInt, kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/HiDebug_GraphicsMemorySummary>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetGraphicsMemorySummary|OH_HiDebug_GetGraphicsMemorySummary(kotlin.UInt;kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.HiDebug_GraphicsMemorySummary>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetSystemCpuUsage(): kotlin/Double // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetSystemCpuUsage|OH_HiDebug_GetSystemCpuUsage(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetSystemMemInfo(kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/HiDebug_SystemMemInfo>?) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_GetSystemMemInfo|OH_HiDebug_GetSystemMemInfo(kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.HiDebug_SystemMemInfo>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_PopAsyncContext(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_PopAsyncContext|OH_HiDebug_PopAsyncContext(kotlin.ULong){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_PushAsyncContext(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_PushAsyncContext|OH_HiDebug_PushAsyncContext(kotlin.ULong){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RegisterMemDumpListener(kotlin/String?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlin/Int, kotlin/UInt, kotlin/Boolean, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Boolean>>>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RegisterMemDumpListener|OH_HiDebug_RegisterMemDumpListener(kotlin.String?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlin.Int,kotlin.UInt,kotlin.Boolean,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.Boolean>>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RegisterMemDumpListener(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlin/Int, kotlin/UInt, kotlin/Boolean, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Boolean>>>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RegisterMemDumpListener|OH_HiDebug_RegisterMemDumpListener(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlin.Int,kotlin.UInt,kotlin.Boolean,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.Boolean>>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ReleaseAsyncContext(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ReleaseAsyncContext|OH_HiDebug_ReleaseAsyncContext(kotlin.ULong){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestThreadLiteSampling(kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/HiDebug_ProcessSamplerConfig>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Unit>>>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestThreadLiteSampling|OH_HiDebug_RequestThreadLiteSampling(kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.HiDebug_ProcessSamplerConfig>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.Unit>>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTrace(kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTraceConfig>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/UInt, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Unit>>>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RequestTrace|OH_HiDebug_RequestTrace(kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.OH_HiDebug_RequestTraceConfig>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.UInt,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.Unit>>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResetCrashObj(kotlin/ULong) // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResetCrashObj|OH_HiDebug_ResetCrashObj(kotlin.ULong){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RestoreMallocDispatchTable() // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_RestoreMallocDispatchTable|OH_HiDebug_RestoreMallocDispatchTable(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_SetCrashObj(kotlin/UInt, kotlinx.cinterop/CValuesRef<*>?): kotlin/ULong // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_SetCrashObj|OH_HiDebug_SetCrashObj(kotlin.UInt;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_SetMallocDispatchTable(kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/HiDebug_MallocDispatch>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_SetMallocDispatchTable|OH_HiDebug_SetMallocDispatchTable(kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.HiDebug_MallocDispatch>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_StartAppTraceCapture(kotlin/UInt, kotlin/ULong, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_StartAppTraceCapture|OH_HiDebug_StartAppTraceCapture(kotlin.UInt;kotlin.ULong;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.UInt){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_StartProfiler(platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResourceType, kotlinx.cinterop/CValuesRef<platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ResProfilerConfig>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_ProfilingResult>?, kotlin/Unit>>>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_StartProfiler|OH_HiDebug_StartProfiler(platform.PerformanceAnalysisKit.HiDebug.OH_HiDebug_ResourceType;kotlinx.cinterop.CValuesRef<platform.PerformanceAnalysisKit.HiDebug.OH_HiDebug_ResProfilerConfig>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<platform.PerformanceAnalysisKit.HiDebug.OH_HiDebug_ProfilingResult>?,kotlin.Unit>>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_StopAppTraceCapture(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_StopAppTraceCapture|OH_HiDebug_StopAppTraceCapture(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_StopProfiler(): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_StopProfiler|OH_HiDebug_StopProfiler(){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_SymbolicAddress(kotlinx.cinterop/CPointer<cnames.structs/HiDebug_Backtrace_Object__>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CValuesRef<*>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<platform.PerformanceAnalysisKit.HiDebug/HiDebug_StackFrame>?, kotlin/Unit>>>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_SymbolicAddress|OH_HiDebug_SymbolicAddress(kotlinx.cinterop.CPointer<cnames.structs.HiDebug_Backtrace_Object__>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CValuesRef<*>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CPointer<platform.PerformanceAnalysisKit.HiDebug.HiDebug_StackFrame>?,kotlin.Unit>>>?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_UnregisterMemDumpListener(kotlin/String?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_UnregisterMemDumpListener|OH_HiDebug_UnregisterMemDumpListener(kotlin.String?){}[100]
+final fun platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_UnregisterMemDumpListener(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/UInt // platform.PerformanceAnalysisKit.HiDebug/OH_HiDebug_UnregisterMemDumpListener|OH_HiDebug_UnregisterMemDumpListener(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]

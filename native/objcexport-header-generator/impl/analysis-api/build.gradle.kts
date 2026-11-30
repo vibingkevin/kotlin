@@ -3,10 +3,12 @@ import org.jetbrains.kotlin.testFederation.smokeTestConfig
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
+    id("project-tests-convention")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("test-inputs-check-v2")
 }
 
 kotlin {
@@ -44,8 +46,6 @@ projectTests {
         "test",
         allowUnsafe = true, // KT-85212
     ) {
-        // Ideally, it should be marked as affected by AnalysisApi instead.
-        // But this would be cumbersome and the tests are very fast, so let's keep things simple:
         smokeTestConfig = SmokeTestConfig.RunAllTests
     }
 }

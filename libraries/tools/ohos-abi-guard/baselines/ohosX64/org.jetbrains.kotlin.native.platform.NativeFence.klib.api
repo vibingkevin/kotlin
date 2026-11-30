@@ -1,0 +1,12 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.NativeFence>
+final fun platform.ArkGraphics2D.NativeFence/OH_NativeFence_Close(kotlin/Int) // platform.ArkGraphics2D.NativeFence/OH_NativeFence_Close|OH_NativeFence_Close(kotlin.Int){}[100]
+final fun platform.ArkGraphics2D.NativeFence/OH_NativeFence_IsValid(kotlin/Int): kotlin/Boolean // platform.ArkGraphics2D.NativeFence/OH_NativeFence_IsValid|OH_NativeFence_IsValid(kotlin.Int){}[100]
+final fun platform.ArkGraphics2D.NativeFence/OH_NativeFence_Wait(kotlin/Int, kotlin/UInt): kotlin/Boolean // platform.ArkGraphics2D.NativeFence/OH_NativeFence_Wait|OH_NativeFence_Wait(kotlin.Int;kotlin.UInt){}[100]
+final fun platform.ArkGraphics2D.NativeFence/OH_NativeFence_WaitForever(kotlin/Int): kotlin/Boolean // platform.ArkGraphics2D.NativeFence/OH_NativeFence_WaitForever|OH_NativeFence_WaitForever(kotlin.Int){}[100]

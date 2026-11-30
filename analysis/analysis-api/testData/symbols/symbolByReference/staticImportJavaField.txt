@@ -1,5 +1,4 @@
 KaJavaFieldSymbol:
-  anchorPsi: PsiFieldImpl
   annotations: []
   callableId: /Dependency.bar
   contextParameters: []
@@ -16,14 +15,11 @@ KaJavaFieldSymbol:
   modality: FINAL
   name: bar
   origin: JAVA_SOURCE
-  psi: PsiFieldImpl
-  realPsi: PsiFieldImpl
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: PUBLIC
   getContainingFileSymbol: null
   getContainingJvmClassName: Dependency

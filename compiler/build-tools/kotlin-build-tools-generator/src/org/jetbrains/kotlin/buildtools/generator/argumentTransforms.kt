@@ -13,6 +13,7 @@ import org.jetbrains.kotlin.arguments.dsl.base.KotlinCompilerPhase
 import org.jetbrains.kotlin.arguments.dsl.base.KotlinReleaseVersion
 import org.jetbrains.kotlin.buildtools.generator.BtaCompilerArgument.CustomCompilerArgument
 import org.jetbrains.kotlin.buildtools.generator.BtaCompilerArgument.SSoTCompilerArgument
+import org.jetbrains.kotlin.buildtools.generator.drop
 import org.jetbrains.kotlin.cli.arguments.generator.calculateName
 
 sealed interface ArgumentTransform {
@@ -47,6 +48,7 @@ private val levelsToArgumentTransforms: Map<String, Map<String, ArgumentTransfor
             drop("Xplugin")
             drop("Xcompiler-plugin")
             drop("Xcompiler-plugin-order")
+            drop("Xintellij-plugin-root")
             drop("Xcommon-sources")
             restrict(
                 "Xenable-incremental-compilation",
@@ -59,12 +61,15 @@ private val levelsToArgumentTransforms: Map<String, Map<String, ArgumentTransfor
 
             // KMP related
             drop("Xmulti-platform")
+            drop("Xno-check-actual")
             drop("Xfragments")
             drop("Xfragment-sources")
             drop("Xfragment-refines")
             drop("Xfragment-dependency")
             drop("Xseparate-kmp-compilation")
+            drop("Xdirect-java-actualization")
             drop("Xfragment-friend-dependency")
+            drop("Xfragment-incremental-classpath")
 
             // "wrong" metadata in argument description - argument existed before, but was added to argument description in 2.3.0
             fix("XXdump-model") { it.copy(releaseVersionsMetadata = it.releaseVersionsMetadata.copy(introducedVersion = KotlinReleaseVersion.v2_3_0)) }
@@ -72,9 +77,6 @@ private val levelsToArgumentTransforms: Map<String, Map<String, ArgumentTransfor
         }
         with(removedCommonCompilerArguments) {
             drop("Xuse-k2")
-            drop("Xdirect-java-actualization")
-            drop("Xintellij-plugin-root")
-            drop("Xno-check-actual")
         }
     })
     put(actualCommonToolsArguments.name, buildMap {
@@ -87,15 +89,11 @@ private val levelsToArgumentTransforms: Map<String, Map<String, ArgumentTransfor
         with(actualMetadataArguments) {
             restrict(
                 "d",
-                reason = "The destination is configured via the destination parameter of metadataKlibCompilationOperationBuilder.",
+                reason = "The destination is configured via the destinationDirectory parameter of jvmCompilationOperationBuilder.",
                 warningSince = KotlinReleaseVersion.v2_4_0,
                 errorSince = KotlinReleaseVersion.v2_5_0
             ) // configured explicitly when instantiating operations
-            restrict(
-                "Xlegacy-metadata-jar-k2",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            ) // unsupported in BTA, we produce only metadata klib
+            drop("Xlegacy-metadata-jar-k2")
         }
     })
     put(actualJvmCompilerArguments.name, buildMap {
@@ -123,8 +121,7 @@ private val levelsToArgumentTransforms: Map<String, Map<String, ArgumentTransfor
             override("Xjsr305", CustomCompilerArguments.jsr305Factory)
 
             // KMP related
-            drop("Xuse-metadata-on-incremental-classpath")
-            drop("Xdirect-java-actualization")
+            drop("Xcommon-fragments-metadata-destination")
         }
         with(removedJvmCompilerArguments) {
             drop("Xuse-javac")
@@ -132,80 +129,11 @@ private val levelsToArgumentTransforms: Map<String, Map<String, ArgumentTransfor
             drop("Xjavac-arguments")
         }
     })
-    put(SyntheticArgumentNames.commonJsAndWasmCompilerKlibArguments, buildMap {
-        with(syntheticLevels.getValue(SyntheticArgumentNames.commonJsAndWasmCompilerKlibArguments)) {
-            restrict(
-                "Xir-produce-klib-dir",
-                reason = "Producing packed/unpacked klib is controlled using the `nopack` argument.",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-            restrict(
-                "Xir-produce-klib-file",
-                reason = "Producing packed/unpacked klib is controlled using the `nopack` argument.",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-        }
-    })
-    put(SyntheticArgumentNames.commonJsAndWasmCompilerLinkingArguments, buildMap {
-        with(syntheticLevels.getValue(SyntheticArgumentNames.commonJsAndWasmCompilerLinkingArguments)) {
-            restrict(
-                "Xir-produce-js",
-                reason = "It is added automatically based on type of operation (klib vs linking).",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-            restrict(
-                "Xinclude",
-                reason = "It is overwritten with the klib property of the linking operation.",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-        }
-    })
-    put(SyntheticArgumentNames.commonJsAndWasmArguments, buildMap {
-        with(syntheticLevels.getValue(SyntheticArgumentNames.commonJsAndWasmArguments)) {
-            restrict(
-                "ir-output-dir",
-                reason = "It is overwritten with the destination property of the build operation. ",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-        }
-    })
     put(actualCommonJsAndWasmArguments.name, buildMap {
         with(actualCommonJsAndWasmArguments) {
-            restrict(
-                "Xir-produce-js",
-                reason = "It is added automatically based on type of operation (klib vs linking).",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-            restrict(
-                "ir-output-dir",
-                reason = "It is overwritten with the destination property of the build operation. ",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-            restrict(
-                "Xinclude",
-                reason = "It is overwritten with the klib property of the linking operation.",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-            restrict(
-                "Xir-produce-klib-dir",
-                reason = "Producing packed/unpacked klib is controlled using the `nopack` argument.",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
-            restrict(
-                "Xir-produce-klib-file",
-                reason = "Producing packed/unpacked klib is controlled using the `nopack` argument.",
-                warningSince = KotlinReleaseVersion.v2_5_0,
-                errorSince = KotlinReleaseVersion.v2_6_0
-            )
+            drop("Xir-produce-js")
+            drop("Xir-produce-klib-dir")
+            drop("Xir-produce-klib-file")
         }
     })
 }
@@ -329,4 +257,104 @@ private fun KotlinCompilerArgumentsLevel.findAncestorsTo(targetLevel: KotlinComp
         if (path != null) return listOf(this) + path
     }
     return null
+}
+
+internal class SyntheticArgumentInterface(
+    val name: String,
+    val level: KotlinCompilerArgumentsLevel,
+    val parentInterfaces: List<SyntheticArgumentInterface>,
+    val concreteClassName: String? = null,
+    val restrictedToCompilerPhase: KotlinCompilerPhase? = null,
+)
+
+internal val syntheticArgumentInterfaces = buildList {
+    val commonKlibBasedCompilerArguments = SyntheticArgumentInterface(
+        "CommonKlibBasedArguments",
+        actualCommonKlibBasedArguments,
+        emptyList(),
+        "CommonKlibBasedArgumentsImpl",
+    ).also(::add)
+    val commonKlibBasedCompilerKlibArguments = SyntheticArgumentInterface(
+        "CommonKlibBasedArgumentsKlibArguments",
+        actualCommonKlibBasedArguments,
+        listOf(commonKlibBasedCompilerArguments),
+        "CommonKlibBasedArgumentsImpl",
+        KotlinCompilerPhase.KLIB_COMPILATION
+    ).also(::add)
+    val commonKlibBasedCompilerLinkingArguments = SyntheticArgumentInterface(
+        "CommonKlibBasedArgumentsLinkingArguments",
+        actualCommonKlibBasedArguments,
+        listOf(commonKlibBasedCompilerArguments),
+        "CommonKlibBasedArgumentsImpl",
+        KotlinCompilerPhase.BACKEND_COMPILATION
+    ).also(::add)
+
+    val commonJsAndWasmCompilerArguments = SyntheticArgumentInterface(
+        "CommonJsAndWasmArguments",
+        actualCommonJsAndWasmArguments,
+        listOf(commonKlibBasedCompilerArguments),
+        "CommonJsAndWasmArgumentsImpl",
+    ).also(::add)
+
+    val commonJsAndWasmCompilerKlibArguments = SyntheticArgumentInterface(
+        "CommonJsAndWasmCompilerKlibArguments",
+        actualCommonJsAndWasmArguments,
+        listOf(commonJsAndWasmCompilerArguments, commonKlibBasedCompilerKlibArguments),
+        "CommonJsAndWasmArgumentsImpl",
+        KotlinCompilerPhase.KLIB_COMPILATION
+    ).also(::add)
+
+    val commonJsAndWasmCompilerLinkingArguments = SyntheticArgumentInterface(
+        "CommonJsAndWasmCompilerLinkingArguments",
+        actualCommonJsAndWasmArguments,
+        listOf(commonJsAndWasmCompilerArguments, commonKlibBasedCompilerLinkingArguments),
+        "CommonJsAndWasmArgumentsImpl",
+        KotlinCompilerPhase.BACKEND_COMPILATION
+    ).also(::add)
+
+    val jsCompilerArguments = SyntheticArgumentInterface(
+        "JsCompilerArguments",
+        actualJsArguments,
+        listOf(commonJsAndWasmCompilerArguments),
+        "JsArgumentsImpl",
+    ).also(::add)
+
+    SyntheticArgumentInterface(
+        "JsCompilerKlibArguments",
+        actualJsArguments,
+        listOf(jsCompilerArguments, commonJsAndWasmCompilerKlibArguments),
+        "JsArgumentsImpl",
+        KotlinCompilerPhase.KLIB_COMPILATION
+    ).also(::add)
+
+    SyntheticArgumentInterface(
+        "JsCompilerLinkingArguments",
+        actualJsArguments,
+        listOf(jsCompilerArguments, commonJsAndWasmCompilerLinkingArguments),
+        "JsArgumentsImpl",
+        KotlinCompilerPhase.BACKEND_COMPILATION
+    ).also(::add)
+
+    val wasmCompilerArguments = SyntheticArgumentInterface(
+        "WasmCompilerArguments",
+        actualWasmArguments,
+        listOf(commonJsAndWasmCompilerArguments),
+        "WasmArgumentsImpl",
+    ).also(::add)
+
+    SyntheticArgumentInterface(
+        "WasmCompilerKlibArguments",
+        actualWasmArguments,
+        listOf(wasmCompilerArguments, commonJsAndWasmCompilerKlibArguments),
+        "WasmArgumentsImpl",
+        KotlinCompilerPhase.KLIB_COMPILATION
+    ).also(::add)
+
+    SyntheticArgumentInterface(
+        "WasmCompilerLinkingArguments",
+        actualWasmArguments,
+        listOf(wasmCompilerArguments, commonJsAndWasmCompilerLinkingArguments),
+        "WasmArgumentsImpl",
+        KotlinCompilerPhase.BACKEND_COMPILATION
+    ).also(::add)
 }

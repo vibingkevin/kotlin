@@ -5,15 +5,15 @@
 
 package org.jetbrains.kotlin.scripting.ide_services
 
+import junit.framework.TestCase
 import org.jetbrains.kotlin.scripting.ide_services.compiler.completion
 import org.jetbrains.kotlin.scripting.ide_services.compiler.filterOutShadowedDescriptors
 import org.jetbrains.kotlin.scripting.ide_services.compiler.nameFilter
 import org.jetbrains.kotlin.scripting.ide_services.test_util.*
 import org.jetbrains.kotlin.scripting.resolve.skipExtensionsResolutionForImplicits
 import org.jetbrains.kotlin.scripting.resolve.skipExtensionsResolutionForImplicitsExceptInnermost
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Disabled
-import org.junit.jupiter.api.Test
+import org.junit.Ignore
+import org.junit.Test
 import java.io.Writer
 import kotlin.script.experimental.api.*
 import kotlin.script.experimental.jvm.jvm
@@ -22,8 +22,7 @@ import kotlin.script.experimental.jvm.util.classpathFromClass
 
 typealias TestRunConfigurator = (TestConf.Run).() -> Unit
 
-@Suppress("DEPRECATION_ERROR")
-class ReplCompletionAndErrorsAnalysisTest {
+class ReplCompletionAndErrorsAnalysisTest : TestCase() {
     @Test
     fun testTrivial() = test {
         run {
@@ -476,7 +475,7 @@ class ReplCompletionAndErrorsAnalysisTest {
         }
     }
 
-    @Disabled("Should be fixed by KT-39314")
+    @Ignore("Should be fixed by KT-39314")
     @Test
     fun ignore_testDefaultImportsNotFirst() = test {
         run {
@@ -523,7 +522,7 @@ class ReplCompletionAndErrorsAnalysisTest {
 }
 
 // Artificial split into several testsuites, to speed up parallel testing
-class IdeServicesLongRunningTest1 {
+class IdeServicesLongRunningTest1 : TestCase() {
     @Test
     fun testLongRunningCompletion() = test {
         // This test normally completes in about 15-25s
@@ -540,7 +539,7 @@ class IdeServicesLongRunningTest1 {
 }
 
 // Artificial split into several testsuites, to speed up parallel testing
-class IdeServicesLongRunningTest2 {
+class IdeServicesLongRunningTest2 : TestCase() {
     @Test
     fun testLongRunningCompilation() = test {
         // This test normally completes in about 10-20s
@@ -595,7 +594,7 @@ private fun longCompletionRun(writer: Writer, i: Int, conf: ScriptCompilationCon
     }
 }
 
-class ReplCompletionAndErrorsAnalysisLongRunningTest1 {
+class ReplCompletionAndErrorsAnalysisLongRunningTest1 : TestCase() {
 
     @Test
     fun testLongRunningCompilationWithReceiver() = test {

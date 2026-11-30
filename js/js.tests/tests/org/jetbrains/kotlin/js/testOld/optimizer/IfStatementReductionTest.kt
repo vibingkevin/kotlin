@@ -16,7 +16,7 @@
 
 package org.jetbrains.kotlin.js.testOld.optimizer
 
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class IfStatementReductionTest : BasicOptimizerTest("if-reduction") {
     @Test fun assignment() = box()

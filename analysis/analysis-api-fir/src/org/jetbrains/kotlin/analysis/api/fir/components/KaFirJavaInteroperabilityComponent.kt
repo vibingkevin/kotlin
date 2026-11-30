@@ -7,7 +7,6 @@ package org.jetbrains.kotlin.analysis.api.fir.components
 
 import com.intellij.lang.java.JavaLanguage
 import com.intellij.openapi.progress.ProgressManager
-import com.intellij.openapi.util.text.StringUtil
 import com.intellij.psi.*
 import com.intellij.psi.impl.compiled.ClsElementImpl
 import com.intellij.psi.impl.compiled.ClsTypeElementImpl
@@ -15,9 +14,7 @@ import com.intellij.psi.impl.compiled.SignatureParsing
 import com.intellij.psi.impl.compiled.StubBuildingVisitor
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.psi.util.PsiUtil
-import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.fir.KaFirSession
-import org.jetbrains.kotlin.analysis.api.fir.components.bridges.lightClassBridge
 import org.jetbrains.kotlin.analysis.api.fir.findPsi
 import org.jetbrains.kotlin.analysis.api.fir.getJvmNameFromAnnotation
 import org.jetbrains.kotlin.analysis.api.fir.symbols.KaFirPsiJavaClassSymbol
@@ -34,7 +31,9 @@ import org.jetbrains.kotlin.analysis.api.internals.KaInternalsJavaInteroperabili
 import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion
 import org.jetbrains.kotlin.analysis.api.scopes.KaScope
 import org.jetbrains.kotlin.analysis.api.symbols.*
-import org.jetbrains.kotlin.analysis.api.types.*
+import org.jetbrains.kotlin.analysis.api.types.KaType
+import org.jetbrains.kotlin.analysis.api.types.KaTypeMappingMode
+import org.jetbrains.kotlin.analysis.api.types.symbol
 import org.jetbrains.kotlin.analysis.low.level.api.fir.providers.jvmClassNameIfDeserialized
 import org.jetbrains.kotlin.analysis.low.level.api.fir.util.getContainingFile
 import org.jetbrains.kotlin.analysis.low.level.api.fir.util.isLocalClass
@@ -49,6 +48,7 @@ import org.jetbrains.kotlin.descriptors.java.JavaVisibilities
 import org.jetbrains.kotlin.fileClasses.javaFileFacadeFqName
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.backend.jvm.FirJvmTypeMapper
+import org.jetbrains.kotlin.fir.backend.jvm.jvmTypeMapper
 import org.jetbrains.kotlin.fir.declarations.DirectDeclarationsAccess
 import org.jetbrains.kotlin.fir.declarations.FirProperty
 import org.jetbrains.kotlin.fir.declarations.hasAnnotation
@@ -86,11 +86,21 @@ import org.jetbrains.kotlin.psi.psiUtil.parentsWithSelf
 import org.jetbrains.kotlin.types.model.RigidTypeMarker
 import org.jetbrains.kotlin.types.updateArgumentModeFromAnnotations
 import org.jetbrains.kotlin.utils.addToStdlib.firstIsInstanceOrNull
+import org.jetbrains.org.objectweb.asm.Type
 
 internal class KaFirJavaInteroperabilityComponent(
     override val analysisSessionProvider: () -> KaFirSession,
 ) : KaBaseSessionComponent<KaFirSession>(), KaInternalsJavaInteroperabilityComponent, KaFirSessionComponent {
-    private val jvmTypeMapper: FirJvmTypeMapper by lazy { createFirJvmTypeMapper(analysisSession) }
+    private val jvmTypeMapper: FirJvmTypeMapper by lazy {
+        when {
+            analysisSession.targetPlatform.has<JvmPlatform>() -> rootModuleSession.jvmTypeMapper
+            else -> {
+                // Type mapper is not registered in non-JVM sessions.
+                // Here we use its custom instance for generating Java-like types in multiplatform source-sets.
+                FirJvmTypeMapper(rootModuleSession)
+            }
+        }
+    }
 
     /**
      * [useSitePosition] is used as pure psi, so there is no need to validate it.
@@ -279,6 +289,10 @@ internal class KaFirJavaInteroperabilityComponent(
         return jvmTypeMapper.mapType(type.coneType, TypeMappingMode.DEFAULT, sw = null, unresolvedQualifierRemapper = null).descriptor
     }
 
+    override fun mapToJvmType(type: KaType, mode: TypeMappingMode): Type = withValidityAssertion {
+        return jvmTypeMapper.mapType(type.coneType, mode, sw = null, unresolvedQualifierRemapper = null)
+    }
+
     override fun isPrimitiveBacked(type: KaType): Boolean = withValidityAssertion {
         if (analysisSession.targetPlatform.has<JvmPlatform>()) {
             return jvmTypeMapper.isPrimitiveBacked(type.coneType)
@@ -293,7 +307,7 @@ internal class KaFirJavaInteroperabilityComponent(
                 val classSymbol = type.symbol
                 if (classSymbol is KaNamedClassSymbol && classSymbol.isInline) {
                     val onlyProperty = classSymbol.memberScope.callables
-                        .singleOrNull { it is KaKotlinPropertySymbol && it.primaryConstructorParameter != null }
+                        .singleOrNull { it is KaPropertySymbol && it.isFromPrimaryConstructor }
 
                     if (onlyProperty != null && isPrimitiveBacked(onlyProperty.returnType)) {
                         return true
@@ -435,89 +449,6 @@ internal class KaFirJavaInteroperabilityComponent(
         val identifier = property.name.takeUnless { it.isSpecial }?.identifier ?: return null
         return if (isSetter) JvmAbi.setterName(identifier) else JvmAbi.getterName(identifier)
     }
-
-    override fun javaMethodName(function: KaFunctionSymbol): String? = withValidityAssertion {
-        context(analysisSession) {
-            val defaultName = defaultJavaMethodName(function) ?: return null
-            lightClassBridge.computeJavaMethodName(
-                symbol = function,
-                defaultName = defaultName,
-                ignoreValueClassMangling = false
-            )?.takeIf(StringUtil::isJavaIdentifier)
-        }
-    }
-
-    /**
-     * The Java method name for [function] as if there were no [JvmName] annotation and no `internal` mangling.
-     *
-     * @return `null` if [function] has no method visible from Java
-     */
-    context(_: KaSession)
-    private fun defaultJavaMethodName(function: KaFunctionSymbol): String? = when (function) {
-        is KaNamedFunctionSymbol -> {
-            // Names of local declarations are invented during lowering, so they cannot be computed from a symbol
-            if (function.location == KaSymbolLocation.LOCAL) {
-                null
-            } else {
-                function.name.asString()
-            }
-        }
-
-        is KaPropertyAccessorSymbol -> defaultJavaAccessorName(function)
-
-        // Constructors are neither renamed nor mangled, and there is no JVM method behind a SAM constructor
-        is KaAnonymousFunctionSymbol, is KaConstructorSymbol, is KaSamConstructorSymbol -> null
-    }
-
-    /**
-     * @see defaultJavaMethodName
-     */
-    context(_: KaSession)
-    private fun defaultJavaAccessorName(accessor: KaPropertyAccessorSymbol): String? {
-        val property = accessor.containingDeclaration as? KaPropertySymbol ?: return null
-        if (property is KaSyntheticJavaPropertySymbol) {
-            val javaAccessor = when (accessor) {
-                is KaPropertyGetterSymbol -> property.javaGetterSymbol
-                is KaPropertySetterSymbol -> property.javaSetterSymbol
-            }
-
-            return javaAccessor?.name?.asString()
-        }
-
-        // A `const` property, as well as a property with a `JvmField` backing field, is materialized as a field,
-        // so it has no accessor methods
-        if (property is KaKotlinPropertySymbol && property.isConst) {
-            return null
-        }
-
-        if (property.backingFieldSymbol?.annotations?.contains(JvmStandardClassIds.Annotations.JvmField) == true) {
-            return null
-        }
-
-        val identifier = property.name.identifierOrNullIfSpecial ?: return null
-        if (hasPrefixlessAccessorNames(property)) {
-            return identifier
-        }
-
-        return if (accessor is KaPropertyGetterSymbol) {
-            JvmAbi.getterName(identifier)
-        } else {
-            JvmAbi.setterName(identifier)
-        }
-    }
-
-    /**
-     * Whether accessors of [property] are named after the property itself, without the `get`/`set` prefix.
-     *
-     * @see org.jetbrains.kotlin.backend.jvm.mapping.MethodSignatureMapper
-     */
-    context(_: KaSession)
-    private fun hasPrefixlessAccessorNames(property: KaPropertySymbol): Boolean {
-        val containingClass = property.containingDeclaration as? KaClassSymbol ?: return false
-        return containingClass.classKind == KaClassKind.ANNOTATION_CLASS ||
-                JvmStandardClassIds.Annotations.JvmRecord in containingClass.annotations
-    }
-
 }
 
 private fun ConeKotlinType.simplifyType(

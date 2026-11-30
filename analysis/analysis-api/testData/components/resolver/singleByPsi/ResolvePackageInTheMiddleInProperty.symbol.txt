@@ -1,8 +1,7 @@
 KtNameReferenceExpression(58,63): 'test2'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test1.test2
     ]

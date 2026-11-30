@@ -90,7 +90,7 @@ class HashMapCompactTest {
 
     @Test
     fun kt68298() {
-        val _ = buildMap { performOperations() }
+        buildMap { performOperations() }
         HashMap<IntWrapper, String?>().performOperations()
         LinkedHashMap<IntWrapper, String?>().performOperations()
     }

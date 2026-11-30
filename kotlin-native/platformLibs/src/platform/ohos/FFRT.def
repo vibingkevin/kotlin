@@ -1,0 +1,8 @@
+package = platform.FunctionFlowRuntimeKit.FFRT
+headers = ffrt/condition_variable.h ffrt/fiber.h ffrt/loop.h ffrt/mutex.h ffrt/queue.h ffrt/shared_mutex.h ffrt/sleep.h ffrt/task.h ffrt/timer.h ffrt/type_def.h
+headerFilter = ffrt/**
+depends = posix
+linkerOpts = -lffrt.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

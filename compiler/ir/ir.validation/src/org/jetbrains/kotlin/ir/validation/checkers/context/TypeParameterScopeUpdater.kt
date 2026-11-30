@@ -9,16 +9,15 @@ import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.declarations.IrTypeParametersContainer
 
 object TypeParameterScopeUpdater : ContextUpdater {
-    override fun enterContext(context: CheckerContext, element: IrElement) {
+    override fun runInNewContext(
+        context: CheckerContext,
+        element: IrElement,
+        block: () -> Unit,
+    ) {
         if (element is IrTypeParametersContainer) {
-            context.enterNewScopeWithTypeParameters(element)
-
-        }
-    }
-
-    override fun exitContext(context: CheckerContext, element: IrElement) {
-        if (element is IrTypeParametersContainer) {
-            context.exitScopeWithTypeParameters(element)
+            context.withTypeParametersInScope(element, block)
+        } else {
+            block()
         }
     }
 }

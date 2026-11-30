@@ -1,10 +1,17 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.backend.wasm.ic
 
+import org.jetbrains.kotlin.wasm.config.WasmConfigurationKeys
+import org.jetbrains.kotlin.config.CompilerConfiguration
+import org.jetbrains.kotlin.ir.backend.js.WholeWorldStageController
+import org.jetbrains.kotlin.ir.backend.js.ic.*
+import org.jetbrains.kotlin.ir.declarations.*
+import org.jetbrains.kotlin.ir.util.IdSignature
+import org.jetbrains.kotlin.ir.util.fileOrNull
 import org.jetbrains.kotlin.backend.common.compilationException
 import org.jetbrains.kotlin.backend.wasm.WasmBackendContext
 import org.jetbrains.kotlin.backend.wasm.WasmCompilerWithICMultimodule
@@ -19,44 +26,58 @@ import org.jetbrains.kotlin.backend.wasm.ir2wasm.Synthetics.Functions.tryGetAsso
 import org.jetbrains.kotlin.backend.wasm.ir2wasm.Synthetics.Functions.unitGetInstanceBuiltIn
 import org.jetbrains.kotlin.backend.wasm.ir2wasm.Synthetics.HeapTypes.anyBuiltInType
 import org.jetbrains.kotlin.backend.wasm.ir2wasm.Synthetics.HeapTypes.throwableBuiltInType
-import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.config.CompilerConfigurationKey
 import org.jetbrains.kotlin.ir.IrBuiltIns
-import org.jetbrains.kotlin.ir.backend.js.WholeWorldStageController
-import org.jetbrains.kotlin.ir.backend.js.ic.IrICProgramFragments
-import org.jetbrains.kotlin.ir.backend.js.ic.ModuleArtifact
-import org.jetbrains.kotlin.ir.backend.js.ic.PlatformDependentICContext
-import org.jetbrains.kotlin.ir.backend.js.ic.SrcFileArtifact
+import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
+import org.jetbrains.kotlin.ir.backend.js.JsCommonBackendContext
 import org.jetbrains.kotlin.ir.backend.js.utils.findUnitGetInstanceFunction
-import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.irAttribute
-import org.jetbrains.kotlin.ir.util.IdSignature
 import org.jetbrains.kotlin.ir.util.SymbolTable
-import org.jetbrains.kotlin.ir.util.fileOrNull
 import org.jetbrains.kotlin.js.config.JSConfigurationKeys
-import org.jetbrains.kotlin.wasm.config.WasmConfigurationKeys
 import java.io.File
 
-abstract class WasmICContextBase<TModuleArtifact, TFileArtifact, TFragments> :
-    PlatformDependentICContext<TModuleArtifact, TFileArtifact, TFragments, WasmBackendContext>
-        where TModuleArtifact : ModuleArtifact,
-              TFileArtifact : SrcFileArtifact,
-              TFragments : IrICProgramFragments {
-
-    override fun getICCacheStableKeys(): Set<CompilerConfigurationKey<*>> =
-        setOf(
-            JSConfigurationKeys.LIBRARIES,
-            JSConfigurationKeys.FRIEND_LIBRARIES,
-            JSConfigurationKeys.INCLUDES,
-            WasmConfigurationKeys.WASM_IC_GENERATE_UNCHANGED_MODULES
+private object WasmICCacheInvalidatingKeys : ICCacheInvalidatingKeys {
+    override val stringKeys: List<CompilerConfigurationKey<String>>
+        get() = listOf(
+            JSConfigurationKeys.SOURCE_MAP_PREFIX,
+            WasmConfigurationKeys.WASM_INTERNAL_LOCAL_VARIABLE_PREFIX,
         )
 
+    override val booleanKeys: List<CompilerConfigurationKey<Boolean>>
+        get() = listOf(
+            JSConfigurationKeys.SOURCE_MAP,
+            JSConfigurationKeys.GENERATE_DTS,
+            JSConfigurationKeys.PROPERTY_LAZY_INITIALIZATION,
+            WasmConfigurationKeys.WASM_ENABLE_ARRAY_RANGE_CHECKS,
+            WasmConfigurationKeys.WASM_DISABLE_ARRAY_RANGE_CHECKS_SAFE_ELIMINATION,
+            WasmConfigurationKeys.WASM_ENABLE_ASSERTS,
+            WasmConfigurationKeys.WASM_USE_TRAPS_INSTEAD_OF_EXCEPTIONS,
+            WasmConfigurationKeys.WASM_USE_NEW_EXCEPTION_PROPOSAL,
+            WasmConfigurationKeys.WASM_USE_STACK_SWITCHING_PROPOSAL,
+            WasmConfigurationKeys.WASM_DEBUG,
+            WasmConfigurationKeys.WASM_GENERATE_WAT,
+            WasmConfigurationKeys.WASM_GENERATE_DWARF,
+            WasmConfigurationKeys.WASM_FORCE_DEBUG_FRIENDLY_COMPILATION,
+            WasmConfigurationKeys.WASM_INCLUDED_MODULE_ONLY,
+            WasmConfigurationKeys.WASM_DISABLE_CROSS_FILE_OPTIMISATIONS,
+            WasmConfigurationKeys.WASM_GENERATE_CLOSED_WORLD_MULTIMODULE,
+        )
+
+    override val enumKeys: List<CompilerConfigurationKey<Enum<*>>>
+        get() = listOf()
+}
+
+abstract class WasmICContextBase : PlatformDependentICContext {
+    override fun getCacheInvalidatingKeys(): ICCacheInvalidatingKeys =
+        WasmICCacheInvalidatingKeys
+
+    @OptIn(ObsoleteDescriptorBasedAPI::class)
     override fun createBackendContext(
         mainModule: IrModuleFragment,
         irBuiltIns: IrBuiltIns,
         symbolTable: SymbolTable,
         configuration: CompilerConfiguration,
-    ): WasmBackendContext {
+    ): JsCommonBackendContext {
         // Hack (KT-71039, restored after KT-78040) - pre-load functional interfaces in case if IrLoader cut its count
         // `WasmAddFunctionSupertypeToSuspendFunctionLowering` of Kotlin/Wasm backend
         // adds `Function<...>` supertypes to `SuspendFunction<...>` interfaces.
@@ -72,6 +93,7 @@ abstract class WasmICContextBase<TModuleArtifact, TFileArtifact, TFragments> :
         }
 
         return WasmBackendContext(
+            mainModule.descriptor,
             irBuiltIns,
             symbolTable,
             mainModule,
@@ -85,7 +107,7 @@ open class WasmICContextMultimodule(
     protected val skipLocalNames: Boolean,
     private val skipCommentInstructions: Boolean,
     private val skipLocations: Boolean,
-) : WasmICContextBase<WasmModuleArtifactMultimodule, WasmSrcFileArtifactMultimodule, WasmIrProgramFragmentsMultimodule>() {
+) : WasmICContextBase() {
     override fun createIrFactory(): IrFactory =
         IrFactoryImplForWasmIC(WholeWorldStageController())
 
@@ -93,32 +115,28 @@ open class WasmICContextMultimodule(
         mainModule: IrModuleFragment,
         irBuiltIns: IrBuiltIns,
         configuration: CompilerConfiguration,
-        context: WasmBackendContext,
-    ): WasmCompilerWithICMultimodule =
+        context: JsCommonBackendContext,
+    ): IrCompilerICInterface =
         WasmCompilerWithICMultimodule(
             mainModule = mainModule,
             allowIncompleteImplementations = allowIncompleteImplementations,
             skipCommentInstructions = skipCommentInstructions,
             skipLocations = skipLocations,
-            context = context,
+            context = context as WasmBackendContext,
         )
 
-    override fun createSrcFileArtifact(
-        srcFilePath: String,
-        fragments: WasmIrProgramFragmentsMultimodule?,
-        astArtifact: File?,
-    ): WasmSrcFileArtifactMultimodule =
-        WasmSrcFileArtifactMultimodule(fragments, astArtifact, skipLocalNames)
+    override fun createSrcFileArtifact(srcFilePath: String, fragments: IrICProgramFragments?, astArtifact: File?): SrcFileArtifact =
+        WasmSrcFileArtifactMultimodule(fragments as? WasmIrProgramFragmentsMultimodule, astArtifact, skipLocalNames)
 
     override fun createModuleArtifact(
         moduleName: String,
-        fileArtifacts: List<WasmSrcFileArtifactMultimodule>,
+        fileArtifacts: List<SrcFileArtifact>,
         artifactsDir: File?,
         forceRebuild: Boolean,
         externalModuleName: String?,
-    ): WasmModuleArtifactMultimodule =
+    ): ModuleArtifact =
         WasmModuleArtifactMultimodule(
-            fileArtifacts = fileArtifacts,
+            fileArtifacts = fileArtifacts.map { it as WasmSrcFileArtifactMultimodule },
             moduleName = moduleName,
             externalModuleName = externalModuleName,
             forceRebuildWasm = forceRebuild
@@ -131,7 +149,7 @@ open class WasmICContextSingleModule(
     protected val skipLocalNames: Boolean,
     private val skipCommentInstructions: Boolean,
     private val skipLocations: Boolean,
-) : WasmICContextBase<WasmModuleArtifactSingleModule, WasmSrcFileArtifactSingleModule, WasmIrProgramFragmentsSingleModule>() {
+) : WasmICContextBase() {
     override fun createIrFactory(): IrFactory =
         IrFactoryImplForWasmIC(WholeWorldStageController())
 
@@ -139,31 +157,27 @@ open class WasmICContextSingleModule(
         mainModule: IrModuleFragment,
         irBuiltIns: IrBuiltIns,
         configuration: CompilerConfiguration,
-        context: WasmBackendContext,
-    ): WasmCompilerWithICSingleModule =
+        context: JsCommonBackendContext,
+    ): IrCompilerICInterface =
         WasmCompilerWithICSingleModule(
             mainModule = mainModule,
             allowIncompleteImplementations = allowIncompleteImplementations,
             skipCommentInstructions = skipCommentInstructions,
             skipLocations = skipLocations,
-            context = context,
+            context = context as WasmBackendContext,
         )
 
-    override fun createSrcFileArtifact(
-        srcFilePath: String,
-        fragments: WasmIrProgramFragmentsSingleModule?,
-        astArtifact: File?,
-    ): WasmSrcFileArtifactSingleModule =
-        WasmSrcFileArtifactSingleModule(fragments, astArtifact, skipLocalNames)
+    override fun createSrcFileArtifact(srcFilePath: String, fragments: IrICProgramFragments?, astArtifact: File?): SrcFileArtifact =
+        WasmSrcFileArtifactSingleModule(fragments as? WasmIrProgramFragmentsSingleModule, astArtifact, skipLocalNames)
 
     override fun createModuleArtifact(
         moduleName: String,
-        fileArtifacts: List<WasmSrcFileArtifactSingleModule>,
+        fileArtifacts: List<SrcFileArtifact>,
         artifactsDir: File?,
         forceRebuild: Boolean,
         externalModuleName: String?,
-    ): WasmModuleArtifactSingleModule =
-        WasmModuleArtifactSingleModule(fileArtifacts, moduleName, externalModuleName)
+    ): ModuleArtifact =
+        WasmModuleArtifactSingleModule(fileArtifacts.map { it as WasmSrcFileArtifactSingleModule }, moduleName, externalModuleName)
 }
 
 open class WasmICContextWholeWorld(
@@ -171,7 +185,7 @@ open class WasmICContextWholeWorld(
     protected val skipLocalNames: Boolean,
     private val skipCommentInstructions: Boolean,
     private val skipLocations: Boolean,
-) : WasmICContextBase<WasmModuleArtifact, WasmSrcFileArtifact, WasmIrProgramFragments>() {
+) : WasmICContextBase() {
     override fun createIrFactory(): IrFactory =
         IrFactoryImplForWasmIC(WholeWorldStageController())
 
@@ -179,26 +193,27 @@ open class WasmICContextWholeWorld(
         mainModule: IrModuleFragment,
         irBuiltIns: IrBuiltIns,
         configuration: CompilerConfiguration,
-        context: WasmBackendContext,
-    ): WasmCompilerWithICWholeWorld =
+        context: JsCommonBackendContext,
+    ): IrCompilerICInterface =
         WasmCompilerWithICWholeWorld(
             mainModule = mainModule,
             allowIncompleteImplementations = allowIncompleteImplementations,
             skipCommentInstructions = skipCommentInstructions,
             skipLocations = skipLocations,
-            context = context,
+            context = context as WasmBackendContext,
         )
 
-    override fun createSrcFileArtifact(srcFilePath: String, fragments: WasmIrProgramFragments?, astArtifact: File?): WasmSrcFileArtifact =
-        WasmSrcFileArtifact(fragments, astArtifact, skipLocalNames)
+    override fun createSrcFileArtifact(srcFilePath: String, fragments: IrICProgramFragments?, astArtifact: File?): SrcFileArtifact =
+        WasmSrcFileArtifact(fragments as? WasmIrProgramFragments, astArtifact, skipLocalNames)
 
     override fun createModuleArtifact(
         moduleName: String,
-        fileArtifacts: List<WasmSrcFileArtifact>,
+        fileArtifacts: List<SrcFileArtifact>,
         artifactsDir: File?,
         forceRebuild: Boolean,
         externalModuleName: String?,
-    ): WasmModuleArtifact = WasmModuleArtifact(fileArtifacts)
+    ): ModuleArtifact =
+        WasmModuleArtifact(fileArtifacts.map { it as WasmSrcFileArtifact })
 }
 
 class IrFactoryImplForWasmIC(stageController: StageController) : IrFactory(stageController), IdSignatureRetriever {

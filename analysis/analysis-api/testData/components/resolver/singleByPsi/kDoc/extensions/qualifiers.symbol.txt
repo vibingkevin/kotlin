@@ -1,41 +1,41 @@
 <caret_1>:
   KDocName(54,57): 'one'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         one
       ]
 
 <caret_2>:
   KDocName(71,78): 'one.two'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         one.two
       ]
 
 <caret_3>:
   KDocName(91,94): 'Foo'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         one/two/Foo
       ]
 
 <caret_4>:
   KDocName(104,115): 'one.two.Foo'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         one/two/Foo
       ]
 
 <caret_5>:
   KDocName(128,131): 'one'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         one
       ]
 
 <caret_6>:
   KDocName(149,156): 'one.two'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         one.two
       ]

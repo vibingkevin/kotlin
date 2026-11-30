@@ -112,10 +112,11 @@ public class Arena(parent: NativeFreeablePlacement = nativeHeap) : ArenaBase(par
  */
 @ExperimentalForeignApi
 public inline fun <reified T : CVariable> NativePlacement.alloc(): T =
-        alloc(sizeOf<T>(), alignOf<T>()).reinterpret()
+        @Suppress("DEPRECATION")
+        alloc(typeOf<T>()).reinterpret()
 
 @PublishedApi
-@Suppress("DEPRECATION_ERROR")
+@Suppress("DEPRECATION")
 @ExperimentalForeignApi
 @UsedFromCompilerGeneratedCode
 internal fun NativePlacement.alloc(type: CVariable.Type): NativePointed =
@@ -311,7 +312,7 @@ public fun <T : CVariable> CPointed.readValue(size: Long, align: Int): CValue<T>
     }
 }
 
-@Suppress("DEPRECATION_ERROR")
+@Suppress("DEPRECATION")
 @PublishedApi
 @ExperimentalForeignApi
 @UsedFromCompilerGeneratedCode
@@ -320,8 +321,9 @@ internal fun <T : CVariable> CPointed.readValue(type: CVariable.Type): CValue<T>
 
 // Note: can't be declared as property due to possible clash with a struct field.
 // TODO: find better name.
+@Suppress("DEPRECATION")
 @ExperimentalForeignApi
-public inline fun <reified T : CStructVar> T.readValue(): CValue<T> = this.readValue(sizeOf<T>(), alignOf<T>())
+public inline fun <reified T : CStructVar> T.readValue(): CValue<T> = this.readValue(typeOf<T>())
 
 @ExperimentalForeignApi
 public fun <T : CVariable> CValue<T>.write(location: NativePtr) {
@@ -348,7 +350,6 @@ public fun <T : CVariable> CValues<T>.getBytes(): ByteArray = memScoped {
 public inline fun <reified T : CStructVar, R> CValue<T>.useContents(block: T.() -> R): R {
     contract {
         callsInPlace(block, InvocationKind.EXACTLY_ONCE)
-        returnsResultOf(block)
     }
 
     return memScoped {
@@ -711,10 +712,9 @@ public class MemScope : ArenaBase() {
  */
 @ExperimentalForeignApi
 @OptIn(kotlin.contracts.ExperimentalContracts::class)
-public inline fun <R> memScoped(block: MemScope.() -> R): R {
+public inline fun <R> memScoped(block: MemScope.()->R): R {
     contract {
         callsInPlace(block, InvocationKind.EXACTLY_ONCE)
-        returnsResultOf(block)
     }
 
     val memScope = MemScope()

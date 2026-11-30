@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("multiplatform")
 }
@@ -30,14 +31,15 @@ kotlin {
     sourceSets {
         commonTest.dependencies {
             implementation(project(":kotlin-stdlib-common"))
-            implementation(kotlinTest("junit5"))
+            implementation(kotlinTest("junit"))
         }
 
-        val jvmTest = getByName("jvmTest") {
+        val jvmTest by getting {
             dependsOn(commonTest.get())
 
             dependencies {
                 // junit
+                implementation(libs.junit4)
                 implementation(project.dependencies.platform(libs.junit.bom))
                 implementation(libs.junit.jupiter.api)
                 runtimeOnly(libs.junit.jupiter.engine)
@@ -50,7 +52,6 @@ kotlin {
 
                 // external deps
                 implementation(composeRuntime()) { isTransitive = false }
-                implementation(composeRuntimeDesktop()) { isTransitive = false }
                 implementation(project(":plugins:compose-compiler-plugin:compiler-hosted:runtime-test-utils"))
                 implementation(libs.androidx.collections)
             }

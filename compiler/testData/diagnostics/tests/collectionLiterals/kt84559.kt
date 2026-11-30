@@ -1,4 +1,4 @@
-// LANGUAGE: +ContextSensitiveResolutionUsingExpectedType
+// LANGUAGE: +CollectionLiterals, +ContextSensitiveResolutionUsingExpectedType
 // RUN_PIPELINE_TILL: FRONTEND
 // WITH_STDLIB
 

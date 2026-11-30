@@ -1,5 +1,5 @@
 library {
-  // module name: <main>
+  // module name: <FunctionModifiers.kt>
 
   library fragment {
     // package name: <root>

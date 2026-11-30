@@ -1,0 +1,36 @@
+# Copyright (C) 2026 Huawei Device Co., Ltd.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Version catalog for the standalone build of the OHOS DFX logging module.
+#
+# The module is normally included by the sample application, which resolves these aliases from
+# its own catalog; this file only matters when the module is built on its own:
+#
+#     ./gradlew -p libraries/dfxlogging compileKotlinOhosArm64
+#
+# Only the aliases used by build.gradle.kts are declared here.
+
+[versions]
+# OHOS Kotlin fork: the plain org.jetbrains.kotlin release has no ohosArm64 target.
+kotlin = "2.4.20-0.1.0-12"
+# OHOS builds of Kermit and coroutines are not published to Maven Central.
+kermit = "2.0.8-1.0.0"
+kotlinx-coroutines = "1.10.2-0.4.0-02"
+
+[libraries]
+kermit = { module = "co.touchlab:kermit", version.ref = "kermit" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
+
+[plugins]
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

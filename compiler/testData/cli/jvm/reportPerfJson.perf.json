@@ -16,7 +16,7 @@
   "translationToIrStats": {
     "nanos": $UINT$
   },
-  "klibMetadataWritingStats": {
+  "klibWritingStats": {
     "nanos": $UINT$
   },
   "irLoweringStats": {

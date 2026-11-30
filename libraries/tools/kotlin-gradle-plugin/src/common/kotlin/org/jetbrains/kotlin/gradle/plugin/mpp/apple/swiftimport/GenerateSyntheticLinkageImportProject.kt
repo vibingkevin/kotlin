@@ -8,7 +8,7 @@ package org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.FileSystemOperations
-import org.gradle.api.model.ObjectFactory
+import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.provider.SetProperty
@@ -44,8 +44,10 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
         project.layout.buildDirectory.dir("kotlin/swiftImport")
     )
 
-    @get:Nested
-    abstract val syntheticPackageFingerprint: SwiftImportFingerprintInput
+    @get:InputFile
+    @get:Optional
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val syntheticPackageFingerprint: RegularFileProperty
 
     @get:Internal
     abstract val coordinationService: Property<SwiftImportFingerprintedCoordinationService>
@@ -102,16 +104,18 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
     @get:Inject
     abstract val fs: FileSystemOperations
 
-    @get:Inject
-    abstract val objects: ObjectFactory
-
     init {
         // The shared package cannot be declared as an output by every coordinated task. Its local output may still be
         // up-to-date after the root build directory is deleted, so explicitly invalidate the task when the shared marker disappears.
         outputs.upToDateWhen {
-            syntheticPackageFingerprint.readFingerprintOrNull()?.incrementalFingerprint?.let { fingerprint ->
-                coordinationService.get().sharedPackageGenerationOutputsExist(fingerprint)
-            } ?: true
+            val fingerprintFile = syntheticPackageFingerprint.asFile.orNull
+            if (fingerprintFile == null) {
+                true
+            } else {
+                fingerprintFile.isFile && coordinationService.get().sharedPackageGenerationOutputsExist(
+                        fingerprintFile.readText().trim().split("\n")[1]
+                    )
+            }
         }
     }
 
@@ -140,32 +144,31 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
             )
         }
 
-        if (!syntheticPackageFingerprint.fingerprintFile.isPresent) {
+        if (!syntheticPackageFingerprint.isPresent) {
             runPackageGeneration(
                 syntheticImportProjectRoot.get().asFile
             )
             return
-        }
-
-        val claim = coordinationService.get().claimOrJoinPackageGeneration(
-            packageHash = syntheticPackageFingerprint.readFingerprint().incrementalFingerprint
-        )
-
-        when (claim) {
-            is CoordinationClaim.Existing -> {
-                coordinationService.get().awaitPackageGeneration(claim.bucket)
-            }
-
-            is CoordinationClaim.Owner -> runOwnerPackageGeneration(
-                claim.bucket
+        } else {
+            val claim = coordinationService.get().claimOrJoinPackageGeneration(
+                packageHash = syntheticPackageFingerprint.get().asFile.readText().trim().split("\n")[1]
             )
+
+            when (claim) {
+                is CoordinationClaim.Existing -> {
+                    coordinationService.get().awaitPackageGeneration(claim.bucket)
+                }
+
+                is CoordinationClaim.Owner -> runOwnerPackageGeneration(
+                    claim.bucket
+                )
+            }
+            syncFromOwner(
+                claim.bucket.ownerSyntheticPackageRoot,
+                syntheticImportProjectRoot.get().asFile,
+            )
+
         }
-        syncFromOwner(
-            claim.bucket.ownerSyntheticPackageRoot,
-            syntheticImportProjectRoot.get().asFile,
-        )
-
-
     }
 
     private fun syncFromOwner(
@@ -175,22 +178,9 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
         require(source.isDirectory) {
             "Expected shared synthetic package root is missing: $source"
         }
-
-        objects.fileTree().from(destination).visit { details ->
-            if (!details.isDirectory) {
-                details.file.setWritable(true)
-            }
-        }
-
         fs.sync {
             it.from(source)
             it.into(destination)
-        }
-
-        objects.fileTree().from(source).visit { details ->
-            if (!details.isDirectory && !details.file.canWrite()) {
-                destination.resolve(details.relativePath.pathString).setReadOnly()
-            }
         }
     }
 
@@ -214,14 +204,12 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
 
         failOnNonIdempotentChangesIfNeeded {
             val packageRoot = syntheticImportProjectRoot.normalizedAbsoluteFile()
-            val generatedSubpackages = mutableSetOf<String>()
             val binaryTarget = if (xcframeworkPath.isPresent) BinaryTarget(
                 name = xcframeworkPath.get().nameWithoutExtension,
                 relativePath = xcframeworkPath.get().toRelativeString(packageRoot)
             ) else null
             when (syntheticProductType.get()) {
                 SyntheticProductType.DYNAMIC -> {
-                    generatedSubpackages += SYNTHETIC_IMPORT_DYLIB
                     generatePackageManifest(
                         identifier = SYNTHETIC_IMPORT_DYLIB,
                         packageRoot = packageRoot.resolve("${SUBPACKAGES}/${SYNTHETIC_IMPORT_DYLIB}"),
@@ -261,11 +249,6 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
                 }
             }
             transitiveSwiftPMMetadata.get().metadataByDependencyIdentifier.forEach { (dependencyIdentifier, swiftPMDependencies) ->
-                // Implicit platform constraint from the dependency's konanTargets; null means unconstrained.
-                val implicitConstraints: Set<SwiftPMDependency.Platform>? =
-                    swiftPMDependencies.konanTargets.toSwiftPMPlatforms().takeIf { it.isNotEmpty() }
-
-                generatedSubpackages += dependencyIdentifier.identifier
                 generatePackageManifest(
                     identifier = dependencyIdentifier.identifier,
                     packageRoot = packageRoot.resolve("${SUBPACKAGES}/${dependencyIdentifier.identifier}"),
@@ -279,23 +262,9 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
                     transitiveSyntheticPackages = setOf(),
                     transitiveSyntheticPackagesPath = "..",
                     binaryTarget = null,
-                    implicitPlatformConstraints = implicitConstraints,
                 )
             }
-            removeStaleSubpackages(packageRoot, generatedSubpackages)
         }
-    }
-
-    private fun removeStaleSubpackages(
-        packageRoot: File,
-        generatedSubpackages: Set<String>,
-    ) {
-        val staleSubpackages = packageRoot.resolve(SUBPACKAGES)
-            .listFiles()
-            .orEmpty()
-            .filter { it.isDirectory && it.name !in generatedSubpackages }
-        if (staleSubpackages.isEmpty()) return
-        fs.delete { it.delete(staleSubpackages) }
     }
 
     private fun failOnNonIdempotentChangesIfNeeded(work: () -> Unit) {
@@ -336,7 +305,6 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
         transitiveSyntheticPackages: Set<SwiftPMDependencyIdentifier>,
         transitiveSyntheticPackagesPath: String,
         binaryTarget: BinaryTarget?,
-        implicitPlatformConstraints: Set<SwiftPMDependency.Platform>? = null,
     ) {
         val repoDependencies = (directlyImportedSwiftPMDependencies.map { importedPackage ->
             buildString {
@@ -372,9 +340,6 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
         } + transitiveSyntheticPackages.map {
             ".package(path: \"${transitiveSyntheticPackagesPath}/${it.identifier}\")"
         })
-        // Skip the condition when it would cover all umbrella platforms anyway.
-        val umbrellaPlatforms: Set<SwiftPMDependency.Platform> = konanTargets.get().toSwiftPMPlatforms()
-
         val targetDependencies = (directlyImportedSwiftPMDependencies.flatMap { dependency ->
             dependency.products.map { product -> product to dependency.packageName }
         }.map { dependency ->
@@ -383,13 +348,9 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
                 val dependencyArguments = mutableListOf<String>()
                 dependencyArguments += "  name: \"${dependency.first.name}\""
                 dependencyArguments += "  package: \"${dependency.second}\""
-                val conditionPlatforms = conditionPlatforms(
-                    explicitPlatformConstraints = dependency.first.platformConstraints,
-                    implicitPlatformConstraints = implicitPlatformConstraints,
-                    umbrellaPlatforms = umbrellaPlatforms,
-                )
-                if (conditionPlatforms != null) {
-                    val platformsString = conditionPlatforms.joinToString(", ") { platform -> ".${platform.swiftEnumName}" }
+                val platformConstraints = dependency.first.platformConstraints
+                if (platformConstraints != null) {
+                    val platformsString = platformConstraints.joinToString(", ") { platform -> ".${platform.swiftEnumName}" }
                     dependencyArguments += "  condition: .when(platforms: [${platformsString}])"
                 }
                 appendLine(dependencyArguments.joinToString(",\n"))
@@ -444,6 +405,7 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
                 Family.LINUX,
                 Family.MINGW,
                 Family.ANDROID,
+                Family.OHOS,
                     -> error("Unexpected SwiftPM import family: $it")
             }
         }
@@ -453,7 +415,10 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
             SyntheticProductType.INFERRED -> ".none"
         }
 
-        packageRoot.resolve(MANIFEST_NAME).writeGeneratedFile(
+        val manifest = packageRoot.resolve(MANIFEST_NAME)
+        manifest.also {
+            it.parentFile.mkdirs()
+        }.writeText(
             SwiftImportManifestGenerator.generateManifest(
                 identifier = identifier,
                 productType = productType,
@@ -467,18 +432,20 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
         val objcSource = "Sources/${identifier}/${identifier}.m"
         val objcHeader = "Sources/${identifier}/include/${identifier}.h"
         // Generate ObjC sources specifically because the next CC-overriding step relies on passing a clang shim to dump compiler arguments
-        packageRoot.resolve(objcSource).writeGeneratedFile("")
-        packageRoot.resolve(objcHeader).writeGeneratedFile("")
+        packageRoot.resolve(objcSource).also {
+            it.parentFile.mkdirs()
+        }.writeText("")
+        packageRoot.resolve(objcHeader).also {
+            it.parentFile.mkdirs()
+        }.writeText("")
 
         val moduleMap = "Sources/${identifier}/include/module.modulemap"
-        packageRoot.resolve(moduleMap).writeGeneratedFile("")
-    }
+        packageRoot.resolve(moduleMap).also {
+            it.parentFile.mkdirs()
+        }.writeText(
+            ""
+        )
 
-    private fun File.writeGeneratedFile(content: String) {
-        parentFile.mkdirs()
-        setWritable(true)
-        writeText(content)
-        setReadOnly()
     }
 
     /**
@@ -516,11 +483,8 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
             DYNAMIC,
             INFERRED,
         }
-
         const val TASK_NAME = "generateSyntheticLinkageSwiftPMImportProject"
         const val SYNTHETIC_IMPORT_TARGET_MAGIC_NAME = "KotlinMultiplatformLinkedPackage"
-
-        const val SWIFT_PM_IMPORT_CINTEROP_NAME = "swiftPMImport"
         const val SYNTHETIC_IMPORT_DYLIB = "KotlinMultiplatformLinkedPackageDylib"
         const val SUBPACKAGES = "subpackages"
         const val MANIFEST_NAME = "Package.swift"
@@ -542,26 +506,4 @@ internal abstract class GenerateSyntheticLinkageImportProject : DefaultTask(), U
         const val WATCHOS_DEPLOYMENT_TARGET_DEFAULT = "9.0"
         const val TVOS_DEPLOYMENT_TARGET_DEFAULT = "15.0"
     }
-}
-
-/**
- * Platforms to restrict a `.product(...)` entry to via `condition: .when(platforms: ...)`, or null to skip the condition.
- *
- * [explicitPlatformConstraints] is whatever the product itself declares; when set it wins. Otherwise we fall back to
- * [implicitPlatformConstraints], derived from the dependency's `konanTargets`. An empty set counts as unset (an empty
- * `condition` would be meaningless). No condition is needed when the result already matches [umbrellaPlatforms].
- */
-internal fun conditionPlatforms(
-    explicitPlatformConstraints: Set<SwiftPMDependency.Platform>?,
-    implicitPlatformConstraints: Set<SwiftPMDependency.Platform>?,
-    umbrellaPlatforms: Set<SwiftPMDependency.Platform>,
-): Set<SwiftPMDependency.Platform>? {
-    val explicit = explicitPlatformConstraints?.takeIf { it.isNotEmpty() }
-    val implicit = implicitPlatformConstraints?.takeIf { it.isNotEmpty() }
-    val effectiveConstraint = when {
-        explicit != null -> explicit
-        implicit != null -> implicit
-        else -> null
-    }
-    return effectiveConstraint?.takeIf { !it.containsAll(umbrellaPlatforms) }
 }

@@ -1,11 +1,10 @@
 // TARGET_BACKEND: NATIVE
 // FILECHECK_STAGE: CStubs
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_ONLY_DIST
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_EVERYWHERE
 
 fun plus1(x: Int) = x + 1
 
-// CHECK-LABEL: define ptr @"kfun:#box(){}kotlin.String"
+// CHECK-STACKMAP-LABEL: define ptr addrspace(1) @"kfun:#box(){}kotlin.String"
+// CHECK-NOSTACKMAP-LABEL: define ptr @"kfun:#box(){}kotlin.String"
 // CHECK-OPT-NOT: Int-box
 // CHECK-OPT-NOT: Int-unbox
 // CHECK-DEBUG: Int-box

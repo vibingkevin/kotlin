@@ -1,10 +1,11 @@
 @file:kotlin.Suppress("DEPRECATION_ERROR")
 @file:kotlin.native.internal.objc.BindClassToObjCName(ClassA::class, "4main6ClassAC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(ClassB::class, "4main6ClassBC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(Semaphore::class, "_main_Semaphore")
+@file:kotlin.native.internal.objc.BindClassToObjCName(Semaphore::class, "_Semaphore")
 
 import kotlin.native.internal.ExportedBridge
 import kotlinx.cinterop.*
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ExportedBridge("ClassB_hash__TypesOfArguments__anyU20KotlinRuntimeSupport__KotlinBridgeable__")
 public fun ClassB_hash__TypesOfArguments__anyU20KotlinRuntimeSupport__KotlinBridgeable__(self: kotlin.native.internal.NativePtr, intoOk: kotlin.native.internal.NativePtr): Boolean {

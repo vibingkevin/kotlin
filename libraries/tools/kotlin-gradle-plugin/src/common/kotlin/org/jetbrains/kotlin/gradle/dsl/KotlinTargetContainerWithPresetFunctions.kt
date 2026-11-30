@@ -26,6 +26,25 @@ import org.jetbrains.kotlin.konan.target.DEPRECATED_TARGET_MESSAGE
 @KotlinGradlePluginPublicDsl
 interface KotlinTargetContainerWithPresetFunctions : KotlinTargetsContainer {
 
+    fun ohosArm64(
+        name: String = "ohosArm64",
+        configure: KotlinNativeTarget.() -> Unit = { }
+    ): KotlinNativeTarget
+    fun ohosArm64() = ohosArm64("ohosArm64") { }
+    fun ohosArm64(name: String) = ohosArm64(name) { }
+    fun ohosArm64(name: String, configure: Action<KotlinNativeTarget>) = ohosArm64(name) { configure.execute(this) }
+    fun ohosArm64(configure: Action<KotlinNativeTarget>) = ohosArm64 { configure.execute(this) }
+    // endregion
+
+    // region Eeaytec
+    fun ohosX64(
+        name: String = "ohosX64",
+        configure: KotlinNativeTarget.() -> Unit = { }
+    ): KotlinNativeTarget
+    fun ohosX64() = ohosX64("ohosX64") { }
+    fun ohosX64(name: String) = ohosX64(name) { }
+    fun ohosX64(name: String, configure: Action<KotlinNativeTarget>) = ohosX64(name) { configure.execute(this) }
+    fun ohosX64(configure: Action<KotlinNativeTarget>) = ohosX64 { configure.execute(this) }
     fun jvm(
         name: String = "jvm",
         configure: KotlinJvmTarget.() -> Unit = { }
@@ -93,104 +112,68 @@ interface KotlinTargetContainerWithPresetFunctions : KotlinTargetsContainer {
      */
     fun androidTarget(configure: Action<KotlinAndroidTarget>) = androidTarget { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     fun androidNativeX64(
         name: String = "androidNativeX64",
         configure: KotlinNativeTarget.() -> Unit = { }
     ): KotlinNativeTarget
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeX64() = androidNativeX64("androidNativeX64") { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeX64(name: String) = androidNativeX64(name) { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeX64(
         name: String,
         configure: Action<KotlinNativeTarget>
     ) = androidNativeX64(name) { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeX64(configure: Action<KotlinNativeTarget>) = androidNativeX64 { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     fun androidNativeX86(
         name: String = "androidNativeX86",
         configure: KotlinNativeTarget.() -> Unit = { }
     ): KotlinNativeTarget
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeX86() = androidNativeX86("androidNativeX86") { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeX86(name: String) = androidNativeX86(name) { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeX86(
         name: String,
         configure: Action<KotlinNativeTarget>
     ) = androidNativeX86(name) { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeX86(configure: Action<KotlinNativeTarget>) = androidNativeX86 { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     fun androidNativeArm32(
         name: String = "androidNativeArm32",
         configure: KotlinNativeTarget.() -> Unit = { }
     ): KotlinNativeTarget
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeArm32() = androidNativeArm32("androidNativeArm32") { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeArm32(name: String) = androidNativeArm32(name) { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeArm32(
         name: String,
         configure: Action<KotlinNativeTarget>
     ) = androidNativeArm32(name) { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeArm32(configure: Action<KotlinNativeTarget>) = androidNativeArm32 { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     fun androidNativeArm64(
         name: String = "androidNativeArm64",
         configure: KotlinNativeTarget.() -> Unit = { }
     ): KotlinNativeTarget
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeArm64() = androidNativeArm64("androidNativeArm64") { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeArm64(name: String) = androidNativeArm64(name) { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeArm64(
         name: String,
         configure: Action<KotlinNativeTarget>
     ) = androidNativeArm64(name) { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
-    @Suppress("DEPRECATION")
     fun androidNativeArm64(configure: Action<KotlinNativeTarget>) = androidNativeArm64 { configure.execute(this) }
 
     fun iosArm64(
@@ -241,6 +224,22 @@ interface KotlinTargetContainerWithPresetFunctions : KotlinTargetsContainer {
 
     fun iosSimulatorArm64(configure: Action<KotlinNativeTargetWithSimulatorTests>) = iosSimulatorArm64 { configure.execute(this) }
 
+    fun watchosArm32(
+        name: String = "watchosArm32",
+        configure: KotlinNativeTarget.() -> Unit = { }
+    ): KotlinNativeTarget
+
+    fun watchosArm32() = watchosArm32("watchosArm32") { }
+
+    fun watchosArm32(name: String) = watchosArm32(name) { }
+
+    fun watchosArm32(
+        name: String,
+        configure: Action<KotlinNativeTarget>
+    ) = watchosArm32(name) { configure.execute(this) }
+
+    fun watchosArm32(configure: Action<KotlinNativeTarget>) = watchosArm32 { configure.execute(this) }
+
     fun watchosArm64(
         name: String = "watchosArm64",
         configure: KotlinNativeTarget.() -> Unit = { }
@@ -257,29 +256,29 @@ interface KotlinTargetContainerWithPresetFunctions : KotlinTargetsContainer {
 
     fun watchosArm64(configure: Action<KotlinNativeTarget>) = watchosArm64 { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     fun watchosX64(
         name: String = "watchosX64",
         configure: KotlinNativeTargetWithSimulatorTests.() -> Unit = { }
     ): KotlinNativeTargetWithSimulatorTests
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun watchosX64() = watchosX64("watchosX64") { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun watchosX64(name: String) = watchosX64(name) { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun watchosX64(
         name: String,
         configure: Action<KotlinNativeTargetWithSimulatorTests>
     ) = watchosX64(name) { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun watchosX64(configure: Action<KotlinNativeTargetWithSimulatorTests>) = watchosX64 { configure.execute(this) }
 
     fun watchosSimulatorArm64(
@@ -330,29 +329,29 @@ interface KotlinTargetContainerWithPresetFunctions : KotlinTargetsContainer {
 
     fun tvosArm64(configure: Action<KotlinNativeTarget>) = tvosArm64 { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     fun tvosX64(
         name: String = "tvosX64",
         configure: KotlinNativeTargetWithSimulatorTests.() -> Unit = { }
     ): KotlinNativeTargetWithSimulatorTests
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun tvosX64() = tvosX64("tvosX64") { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun tvosX64(name: String) = tvosX64(name) { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun tvosX64(
         name: String,
         configure: Action<KotlinNativeTargetWithSimulatorTests>
     ) = tvosX64(name) { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun tvosX64(configure: Action<KotlinNativeTargetWithSimulatorTests>) = tvosX64 { configure.execute(this) }
 
     fun tvosSimulatorArm64(
@@ -403,29 +402,29 @@ interface KotlinTargetContainerWithPresetFunctions : KotlinTargetsContainer {
 
     fun mingwX64(configure: Action<KotlinNativeTargetWithHostTests>) = mingwX64 { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     fun macosX64(
         name: String = "macosX64",
         configure: KotlinNativeTargetWithHostTests.() -> Unit = { }
     ): KotlinNativeTargetWithHostTests
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun macosX64() = macosX64("macosX64") { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun macosX64(name: String) = macosX64(name) { }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun macosX64(
         name: String,
         configure: Action<KotlinNativeTargetWithHostTests>
     ) = macosX64(name) { configure.execute(this) }
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
-    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
+    @Suppress("DEPRECATION")
     fun macosX64(configure: Action<KotlinNativeTargetWithHostTests>) = macosX64 { configure.execute(this) }
 
     fun macosArm64(
@@ -501,6 +500,26 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
     val presets: NamedDomainObjectCollection<InternalKotlinTargetPreset<*>> =
         objectFactory.domainObjectContainer(InternalKotlinTargetPreset::class.java)
 
+    override fun ohosArm64(
+        name: String,
+        configure: KotlinNativeTarget.() -> Unit
+    ): KotlinNativeTarget = configureOrCreate(
+        name,
+        @Suppress("DEPRECATION_ERROR")
+        presets.getByName("ohosArm64") as KotlinNativeTargetPreset,
+        project,
+        configure
+    )
+    override fun ohosX64(
+        name: String,
+        configure: KotlinNativeTarget.() -> Unit
+    ): KotlinNativeTarget = configureOrCreate(
+        name,
+        @Suppress("DEPRECATION_ERROR")
+        presets.getByName("ohosX64") as KotlinNativeTargetPreset,
+        project,
+        configure
+    )
     override fun jvm(
         name: String,
         configure: KotlinJvmTarget.() -> Unit
@@ -530,7 +549,6 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             configure
         )
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     override fun androidNativeX64(
         name: String,
         configure: KotlinNativeTarget.() -> Unit
@@ -542,7 +560,6 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             configure
         )
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     override fun androidNativeX86(
         name: String,
         configure: KotlinNativeTarget.() -> Unit
@@ -554,7 +571,6 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             configure
         )
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     override fun androidNativeArm32(
         name: String,
         configure: KotlinNativeTarget.() -> Unit
@@ -566,7 +582,6 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             configure
         )
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     override fun androidNativeArm64(
         name: String,
         configure: KotlinNativeTarget.() -> Unit
@@ -611,6 +626,17 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             configure
         )
 
+    override fun watchosArm32(
+        name: String,
+        configure: KotlinNativeTarget.() -> Unit
+    ): KotlinNativeTarget =
+        configureOrCreate(
+            name,
+            presets.getByName("watchosArm32") as KotlinNativeTargetPreset,
+            project,
+            configure
+        )
+
     override fun watchosArm64(
         name: String,
         configure: KotlinNativeTarget.() -> Unit
@@ -622,7 +648,7 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             configure
         )
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     override fun watchosX64(
         name: String,
         configure: KotlinNativeTargetWithSimulatorTests.() -> Unit
@@ -667,7 +693,7 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             configure
         )
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     override fun tvosX64(
         name: String,
         configure: KotlinNativeTargetWithSimulatorTests.() -> Unit
@@ -712,7 +738,7 @@ internal abstract class DefaultKotlinTargetContainerWithPresetFunctions @Inject 
             configure
         )
 
-    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.ERROR)
+    @Deprecated(DEPRECATED_TARGET_MESSAGE, level = DeprecationLevel.WARNING)
     override fun macosX64(
         name: String,
         configure: KotlinNativeTargetWithHostTests.() -> Unit

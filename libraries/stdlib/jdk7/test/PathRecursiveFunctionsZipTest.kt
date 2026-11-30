@@ -7,6 +7,7 @@ package kotlin.jdk7.test
 
 import test.testOnJvm8
 import test.testOnJvm9AndAbove
+import java.lang.NullPointerException
 import java.nio.file.*
 import java.util.zip.ZipEntry
 import java.util.zip.ZipException
@@ -143,7 +144,6 @@ class PathRecursiveFunctionsZipTest : AbstractPathTest() {
         }
     }
 
-    @IgnorableReturnValue
     private inline fun <reified T> testDeleteMaybeFailsWith(path: Path): Boolean {
         return try {
             testDeleteSucceeds(path)
@@ -254,15 +254,13 @@ class PathRecursiveFunctionsZipTest : AbstractPathTest() {
         }
 
         withZip("Archive2.zip", listOf("normal", "//")) { root, zipRoot ->
-            testOnJvm8 {
-                assertFailsWith<FileSystemLoopException> {
-                    zipRoot.walkIncludeDirectories().toList()
-                }
-            }
-            testOnJvm9AndAbove {
+            // Fails in jvm8, succeeds in jvm9+
+            try {
+                zipRoot.walkIncludeDirectories().toList()
                 // ["/", "//", "normal"] in jvm9-10
                 // ["/", "/normal"] in jvm11
-                val _ = zipRoot.walkIncludeDirectories().toList()
+            } catch (exception: Exception) {
+                assertIs<FileSystemLoopException>(exception)
             }
 
             val target = root.resolve("UnzipArchive2")
@@ -277,15 +275,13 @@ class PathRecursiveFunctionsZipTest : AbstractPathTest() {
         withZip("Archive3.zip", listOf("a/", "a//")) { root, zipRoot ->
             val aFile = zipRoot.resolve("a")
             val aDir = zipRoot.resolve("a/")
-            testOnJvm8 {
-                assertFailsWith<FileSystemLoopException> {
-                    zipRoot.walkIncludeDirectories().toList()
-                }
-            }
-            testOnJvm9AndAbove {
+            // Fails in jvm8, succeeds in jvm9+
+            try {
+                zipRoot.walkIncludeDirectories().toList()
                 // ["/", "/a", "/a/"] in jvm9-10
                 // ["/", "/a"] in jvm11
-                val _ = zipRoot.walkIncludeDirectories().toList()
+            } catch (exception: Exception) {
+                assertIs<FileSystemLoopException>(exception)
             }
             testWalkMaybeFailsWith<FileSystemLoopException>(aFile, setOf(aFile))
             testWalkMaybeFailsWith<FileSystemLoopException>(aDir, setOf(aFile))

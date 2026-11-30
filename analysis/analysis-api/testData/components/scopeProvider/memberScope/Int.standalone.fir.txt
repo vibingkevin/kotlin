@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -26,8 +25,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: compareTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -36,11 +33,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -58,15 +55,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Byte
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -85,11 +78,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: compareTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -116,8 +107,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: compareTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -126,11 +115,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -148,15 +137,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Short
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -175,11 +160,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: compareTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -206,8 +189,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: compareTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -216,11 +197,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -238,15 +219,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -265,11 +242,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: compareTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -296,8 +271,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: compareTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -306,11 +279,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -328,15 +301,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -355,11 +324,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: compareTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -386,8 +353,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: compareTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -396,11 +361,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -418,15 +383,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Float
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -445,11 +406,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: compareTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -476,8 +435,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: compareTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -486,11 +443,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -508,15 +465,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Double
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -535,11 +488,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: compareTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -566,8 +517,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: plus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -576,11 +525,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -598,15 +547,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Byte
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -625,11 +570,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: plus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -656,8 +599,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: plus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -666,11 +607,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -688,15 +629,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Short
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -715,11 +652,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: plus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -746,8 +681,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: plus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -756,11 +689,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -778,15 +711,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -805,11 +734,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: plus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -836,8 +763,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: plus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -846,11 +771,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -868,15 +793,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -895,11 +816,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: plus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -926,8 +845,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: plus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -936,11 +853,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -958,15 +875,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Float
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -985,11 +898,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: plus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1016,8 +927,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: plus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1026,11 +935,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1048,15 +957,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Double
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1075,11 +980,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: plus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1106,8 +1009,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: minus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1116,11 +1017,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1138,15 +1039,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Byte
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1165,11 +1062,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: minus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1196,8 +1091,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: minus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1206,11 +1099,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1228,15 +1121,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Short
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1255,11 +1144,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: minus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1286,8 +1173,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: minus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1296,11 +1181,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1318,15 +1203,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1345,11 +1226,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: minus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1376,8 +1255,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: minus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1386,11 +1263,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1408,15 +1285,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1435,11 +1308,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: minus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1466,8 +1337,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: minus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1476,11 +1345,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1498,15 +1367,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Float
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1525,11 +1390,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: minus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1556,8 +1419,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: minus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1566,11 +1427,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1588,15 +1449,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Double
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1615,11 +1472,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: minus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1646,8 +1501,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: times
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1656,11 +1509,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1678,15 +1531,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Byte
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1705,11 +1554,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: times
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1736,8 +1583,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: times
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1746,11 +1591,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1768,15 +1613,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Short
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1795,11 +1636,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: times
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1826,8 +1665,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: times
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1836,11 +1673,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1858,15 +1695,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1885,11 +1718,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: times
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -1916,8 +1747,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: times
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1926,11 +1755,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1948,15 +1777,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -1975,11 +1800,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: times
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -2006,8 +1829,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: times
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2016,11 +1837,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2038,15 +1859,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Float
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2065,11 +1882,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: times
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -2096,8 +1911,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: times
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2106,11 +1919,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2128,15 +1941,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Double
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2155,11 +1964,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: times
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -2186,8 +1993,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: div
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2196,11 +2001,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2218,15 +2023,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Byte
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2245,11 +2046,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: div
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -2276,8 +2075,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: div
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2286,11 +2083,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2308,15 +2105,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Short
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2335,11 +2128,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: div
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -2366,8 +2157,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: div
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2376,11 +2165,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2398,15 +2187,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2425,11 +2210,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: div
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -2456,8 +2239,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: div
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2466,11 +2247,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2488,15 +2269,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2515,11 +2292,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: div
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -2546,8 +2321,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: div
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2556,11 +2329,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2578,15 +2351,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Float
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2605,11 +2374,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: div
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -2636,8 +2403,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: div
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2646,11 +2411,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2668,15 +2433,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Double
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2695,11 +2456,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: div
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.1")
       psi: null
@@ -2728,8 +2487,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rem
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2738,11 +2495,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2760,15 +2517,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Byte
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2787,11 +2540,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rem
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.1")
       psi: null
@@ -2820,8 +2571,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rem
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2830,11 +2579,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2852,15 +2601,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Short
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2879,11 +2624,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rem
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.1")
       psi: null
@@ -2912,8 +2655,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rem
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2922,11 +2663,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2944,15 +2685,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -2971,11 +2708,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rem
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.1")
       psi: null
@@ -3004,8 +2739,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rem
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3014,11 +2747,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3036,15 +2769,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3063,11 +2792,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rem
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.1")
       psi: null
@@ -3096,8 +2823,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rem
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3106,11 +2831,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3128,15 +2853,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Float
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3155,11 +2876,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rem
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.1")
       psi: null
@@ -3188,8 +2907,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rem
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3198,11 +2915,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3220,15 +2937,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Double
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3247,11 +2960,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rem
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: []
   callableId: kotlin/Int.inc
   contextParameters: []
@@ -3275,8 +2986,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: inc
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3295,11 +3004,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: inc
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: []
   callableId: kotlin/Int.dec
   contextParameters: []
@@ -3323,8 +3030,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: dec
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3343,11 +3048,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: dec
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -3374,8 +3077,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: unaryPlus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3394,11 +3095,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: unaryPlus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -3425,8 +3124,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: unaryMinus
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3445,11 +3142,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: unaryMinus
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: []
   callableId: kotlin/Int.rangeTo
   contextParameters: []
@@ -3473,8 +3168,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rangeTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3483,11 +3176,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3505,15 +3198,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Byte
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3532,11 +3221,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rangeTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: []
   callableId: kotlin/Int.rangeTo
   contextParameters: []
@@ -3560,8 +3247,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rangeTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3570,11 +3255,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3592,15 +3277,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Short
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3619,11 +3300,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rangeTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: []
   callableId: kotlin/Int.rangeTo
   contextParameters: []
@@ -3647,8 +3326,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rangeTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3657,11 +3334,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3679,15 +3356,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3706,11 +3379,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rangeTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: []
   callableId: kotlin/Int.rangeTo
   contextParameters: []
@@ -3734,8 +3405,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rangeTo
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3744,11 +3413,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3766,15 +3435,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3793,11 +3458,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rangeTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.9")
       psi: null
@@ -3826,8 +3489,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rangeUntil
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3836,11 +3497,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3858,15 +3519,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Byte
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3885,11 +3542,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rangeUntil
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.9")
       psi: null
@@ -3918,8 +3573,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rangeUntil
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3928,11 +3581,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3950,15 +3603,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Short
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -3977,11 +3626,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rangeUntil
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.9")
       psi: null
@@ -4010,8 +3657,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rangeUntil
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4020,11 +3665,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4042,15 +3687,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -4069,11 +3710,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rangeUntil
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/SinceKotlin(version = "1.9")
       psi: null
@@ -4102,8 +3741,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: rangeUntil
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4112,11 +3749,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4134,15 +3771,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Long
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -4161,11 +3794,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: rangeUntil
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4192,8 +3823,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: shl
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4202,11 +3831,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4224,15 +3853,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: bitCount
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -4251,11 +3876,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: shl
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4282,8 +3905,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: shr
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4292,11 +3913,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4314,15 +3935,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: bitCount
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -4341,11 +3958,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: shr
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4372,8 +3987,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: ushr
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4382,11 +3995,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4404,15 +4017,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: bitCount
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -4431,11 +4040,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: ushr
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4462,8 +4069,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: and
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4472,11 +4077,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4494,15 +4099,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -4521,11 +4122,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: and
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4552,8 +4151,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: or
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4562,11 +4159,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4584,15 +4181,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -4611,11 +4204,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: or
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4642,8 +4233,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: xor
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4652,11 +4241,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4674,15 +4263,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -4701,11 +4286,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: xor
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4732,8 +4315,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: inv
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4752,11 +4333,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: inv
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4783,8 +4362,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toByte
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4803,11 +4380,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toByte
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4834,8 +4409,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toChar
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4854,11 +4427,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toChar
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4885,8 +4456,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toShort
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4905,11 +4474,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toShort
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4936,8 +4503,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toInt
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4956,11 +4521,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toInt
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -4987,8 +4550,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toLong
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5007,11 +4568,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toLong
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -5038,8 +4597,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toFloat
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5058,11 +4615,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toFloat
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -5089,8 +4644,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toDouble
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5109,11 +4662,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toDouble
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -5140,8 +4691,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toString
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5160,11 +4709,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toString
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: [
     kotlin/internal/IntrinsicConstEvaluation()
       psi: null
@@ -5191,8 +4738,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: equals
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5201,11 +4746,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5223,15 +4768,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: LIBRARY
-      primaryConstructorProperty: null
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Any?
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: kotlin.Int
@@ -5250,11 +4791,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: equals
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: null
   annotations: []
   callableId: kotlin/Any.hashCode
   contextParameters: []
@@ -5278,8 +4817,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: hashCode
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5298,11 +4835,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: hashCode
   importableFqName: null
 
 KaNamedClassSymbol:
-  anchorPsi: null
   annotations: []
   classId: kotlin/Int.Companion
   classKind: COMPANION_OBJECT
@@ -5319,8 +4854,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Companion
   origin: LIBRARY
-  psi: null
-  realPsi: null
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -5336,7 +4869,6 @@ KaNamedClassSymbol:
   importableFqName: kotlin.Int.Companion
 
 KaConstructorSymbol:
-  anchorPsi: null
   annotations: []
   callableId: null
   containingClassId: kotlin/Int
@@ -5352,8 +4884,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: LIBRARY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5366,5 +4896,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: kotlin.Int
   getContainingModule: KaBuiltinsModule "Builtins for JVM (1.8)"
   deprecation: null
-  javaMethodName: null
   importableFqName: kotlin.Int

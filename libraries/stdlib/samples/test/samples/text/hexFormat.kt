@@ -8,10 +8,10 @@ package samples.text
 import samples.*
 import kotlin.test.*
 
+@RunWith(Enclosed::class)
 class HexFormats {
 
-    @Nested
-    inner class HexFormatClass {
+    class HexFormatClass {
         @Sample
         fun hexFormatBuilderFunction() {
             // Specifying format options for numeric values.
@@ -74,8 +74,7 @@ class HexFormats {
         }
     }
 
-    @Nested
-    inner class ByteArrays {
+    class ByteArrays {
         @Sample
         fun bytesPerLine() {
             val data = ByteArray(7) { it.toByte() }
@@ -233,8 +232,7 @@ class HexFormats {
         }
     }
 
-    @Nested
-    inner class Numbers {
+    class Numbers {
         @Sample
         fun numberHexFormat() {
             val numberHexFormat = HexFormat {
@@ -363,8 +361,7 @@ class HexFormats {
         }
     }
 
-    @Nested
-    inner class Extensions {
+    class Extensions {
         @Sample
         fun byteArrayToHexString() {
             val data = byteArrayOf(0xDE.toByte(), 0x2D, 0x02, 0xC0.toByte(), 0x5C, 0x0E)

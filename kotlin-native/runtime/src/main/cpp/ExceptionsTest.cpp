@@ -5,13 +5,15 @@
 #include "Exceptions.h"
 
 #include <csignal>
-#include <memory>
 #include <future>
+#include <memory>
+#include <thread>
 
 #include "gtest/gtest.h"
 #include "gmock/gmock.h"
 
 #include "Memory.h"
+#include "GlobalData.hpp"
 #include "ObjectTestSupport.hpp"
 #include "Runtime.h"
 #include "concurrent/ScopedThread.hpp"
@@ -427,6 +429,7 @@ TEST(TerminationThreadStateDeathTest, UnhandledKotlinExceptionInNativeState) {
         // Do not use RunInNewThread because the termination handler will check initiliazation
         // of the whole runtime while RunInNewThread initializes the memory only.
         ScopedThread([]() {
+            [[maybe_unused]] common::CallToFFixedX28 guard;
             Kotlin_initRuntimeIfNeeded();
 
             loggingAssert(GetThreadState() == ThreadState::kNative, "Expected kNative thread state before throwing");
@@ -519,4 +522,35 @@ TEST(TerminationThreadStateDeathTest, TerminationInForeignExceptionCatch) {
     };
 
      EXPECT_DEATH(testBlock(), AllOf(ASSERTS_PASSED, NATIVE_HANDLER_RAN, Not(KOTLIN_HANDLER_RAN)));
+}
+
+// ThrowIllegalStateExceptionFromCString must not be called on a thread that already ran ScopedMemoryInit
+// (its CalledFromNativeGuard always invokes Kotlin_initRuntimeIfNeeded). Match cinterop: detached native thread.
+namespace {
+
+void expectIllegalStateFromCStringOnNativeThread(const char* message, const char* expected) {
+    ScopedThread([message, expected]() {
+        try {
+            ThrowIllegalStateExceptionFromCString(message);
+            FAIL() << "Expected std::runtime_error";
+        } catch (const std::runtime_error& error) {
+            EXPECT_STREQ(expected, error.what());
+        }
+    });
+    // Detached cinterop-style threads leave the Kotlin string in the shared legacy allocator.
+    mm::GlobalData::Instance().allocator().clearForTests();
+}
+
+} // namespace
+
+TEST(ExceptionTest, ThrowIllegalStateExceptionFromCString_ForwardsToKotlinIllegalState) {
+    expectIllegalStateFromCStringOnNativeThread("Missing API symbol: test_symbol", "Missing API symbol: test_symbol");
+}
+
+TEST(ExceptionTest, ThrowIllegalStateExceptionFromCString_NullMessageUsesEmptyString) {
+    expectIllegalStateFromCStringOnNativeThread(nullptr, "");
+}
+
+TEST(ExceptionTest, ThrowIllegalStateExceptionFromCString_IsExported) {
+    EXPECT_NE(nullptr, reinterpret_cast<void*>(&ThrowIllegalStateExceptionFromCString));
 }

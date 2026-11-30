@@ -1,5 +1,5 @@
 // IGNORE_BACKEND: ANDROID
-// LANGUAGE: +CompanionBlocks +CompanionExtensions +CollectionLiterals
+// LANGUAGE: +CompanionBlocksAndExtensions +CollectionLiterals
 // WITH_STDLIB
 
 class MyStringStorage(val s: String){

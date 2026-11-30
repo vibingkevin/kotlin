@@ -3,7 +3,7 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=ComparisonKt]]
   partSimpleName: "ComparisonKt"
   PACKAGE_DIRECTIVE
   IMPORT_LIST
-  FUNCTION[fqName=naturalOrder, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=naturalOrder]
+  FUN[fqName=naturalOrder, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=naturalOrder]
     TYPE_PARAMETER_LIST
       TYPE_PARAMETER[fqName=null, name=T]
         MODIFIER_LIST[in]
@@ -27,14 +27,7 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=ComparisonKt]]
     TYPE_REFERENCE
       USER_TYPE
         REFERENCE_EXPRESSION[referencedName=Int]
-    DOT_QUALIFIED_EXPRESSION
-      REFERENCE_EXPRESSION[referencedName=a]
-      CALL_EXPRESSION
-        REFERENCE_EXPRESSION[referencedName=compareTo]
-        VALUE_ARGUMENT_LIST
-          VALUE_ARGUMENT[isSpread=false]
-            REFERENCE_EXPRESSION[referencedName=b]
-  FUNCTION[fqName=castingNaturalOrder, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=castingNaturalOrder]
+  FUN[fqName=castingNaturalOrder, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=true, mayHaveContract=false, name=castingNaturalOrder]
     VALUE_PARAMETER_LIST
       VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=a]
         TYPE_REFERENCE
@@ -47,19 +40,13 @@ FILE[kind=Facade[packageFqName=<root>, facadeFqName=ComparisonKt]]
     TYPE_REFERENCE
       USER_TYPE
         REFERENCE_EXPRESSION[referencedName=Int]
-    DOT_QUALIFIED_EXPRESSION
-      PARENTHESIZED
-      CALL_EXPRESSION
-        REFERENCE_EXPRESSION[referencedName=compareTo]
-        VALUE_ARGUMENT_LIST
-          VALUE_ARGUMENT[isSpread=false]
   CLASS[classId=/ComparisonResult, fqName=ComparisonResult, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=ComparisonResult, superNames=[]]
     MODIFIER_LIST[enum]
     CLASS_BODY
       ENUM_ENTRY[classId=null, fqName=ComparisonResult.LS, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=LS, superNames=[]]
       ENUM_ENTRY[classId=null, fqName=ComparisonResult.EQ, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=EQ, superNames=[]]
       ENUM_ENTRY[classId=null, fqName=ComparisonResult.GR, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=GR, superNames=[]]
-  FUNCTION[fqName=asMatchableComparison, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=true, mayHaveContract=false, name=asMatchableComparison]
+  FUN[fqName=asMatchableComparison, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=true, isExtension=false, isTopLevel=true, mayHaveContract=false, name=asMatchableComparison]
     TYPE_PARAMETER_LIST
       TYPE_PARAMETER[fqName=null, name=T]
     VALUE_PARAMETER_LIST

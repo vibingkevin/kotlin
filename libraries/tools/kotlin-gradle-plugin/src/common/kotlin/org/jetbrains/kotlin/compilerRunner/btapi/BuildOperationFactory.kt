@@ -16,8 +16,7 @@ internal interface BuildOperationFactory<out T : BaseCompilationOperation.Builde
 
 internal fun extractSourceFiles(freeArgs: List<String>): List<Path> = freeArgs.mapNotNull {
     try {
-        // all source paths are converted to absolute, so use this as a cheap check
-        Paths.get(it).takeIf { file -> file.isAbsolute }
+        Paths.get(it)
     } catch (_: Exception) {
         null
     }

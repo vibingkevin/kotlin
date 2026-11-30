@@ -106,6 +106,7 @@ internal val stdlibClassLoader: ClassLoader
 
 private fun loadClass(classLoader: ClassLoader, packageName: String, className: String, arrayDimensions: Int): Class<*>? {
     if (packageName == "kotlin") {
+        // See mapBuiltInType() in typeSignatureMapping.kt
         when (className) {
             "Array" -> return Array<Any>::class.java
             "BooleanArray" -> return BooleanArray::class.java
@@ -116,12 +117,6 @@ private fun loadClass(classLoader: ClassLoader, packageName: String, className: 
             "IntArray" -> return IntArray::class.java
             "LongArray" -> return LongArray::class.java
             "ShortArray" -> return ShortArray::class.java
-            "Unit" -> {
-                // JDK and kotlin-stdlib can be loaded by different class loaders. In this case, trying to resolve `kotlin/Unit` reference
-                // in a builtin class will use the JDK class loader which cannot load `kotlin/Unit`. This should happen for all non-mapped
-                // builtin classes referenced from builtins, but right now Unit seems to be the only one.
-                return Unit::class.java
-            }
         }
     }
 
@@ -319,11 +314,9 @@ internal fun Any?.asReflectCallable(): ReflectKCallable<*>? = when (this) {
 internal val DescriptorKCallable<*>.instanceReceiverParameter: ReceiverParameterDescriptor?
     get() {
         val descriptor = descriptor
-        val propertyIfAccessor = propertyIfAccessor
         return when {
-            propertyIfAccessor.overriddenStorage.isFakeOverride ->
-                if (propertyIfAccessor.isStatic) null
-                else (this.container as? KClassImpl<*>)?.descriptor?.thisAsReceiverParameter
+            overriddenStorage.isFakeOverride && isStatic -> null
+            overriddenStorage.isFakeOverride && !isStatic -> (this.container as? KClassImpl<*>)?.descriptor?.thisAsReceiverParameter
             descriptor is ConstructorDescriptor -> descriptor.dispatchReceiverParameter
             descriptor.dispatchReceiverParameter != null -> (descriptor.containingDeclaration as ClassDescriptor).thisAsReceiverParameter
             else -> null
@@ -381,11 +374,6 @@ internal fun defaultPrimitiveValue(type: Type): Any? =
         }
     } else null
 
-internal class CreateNonConstructorKCallableVisitor(container: KDeclarationContainerImpl) : CreateKCallableVisitor(container) {
-    override fun visitConstructorDescriptor(descriptor: ConstructorDescriptor, data: Unit): DescriptorKCallable<*> =
-        throw IllegalStateException("No constructors should appear here: $descriptor")
-}
-
 internal open class CreateKCallableVisitor(private val container: KDeclarationContainerImpl) : CreateKFunctionVisitor(container) {
     override fun visitPropertyDescriptor(descriptor: PropertyDescriptor, data: Unit): DescriptorKCallable<*> {
         val receiverCount =
@@ -394,20 +382,18 @@ internal open class CreateKCallableVisitor(private val container: KDeclarationCo
             else
                 (descriptor.dispatchReceiverParameter?.let { 1 } ?: 0) + (descriptor.extensionReceiverParameter?.let { 1 } ?: 0)
 
-        val boundReceiver = CallableReference.NO_RECEIVER
-        val overriddenStorage = KCallableOverriddenStorage.EMPTY
         when {
             descriptor.isVar -> when (receiverCount) {
-                -1 -> return DescriptorKMutablePropertyN<Any?>(container, descriptor, boundReceiver, overriddenStorage)
-                0 -> return DescriptorKMutableProperty0<Any?>(container, descriptor, boundReceiver, overriddenStorage)
-                1 -> return DescriptorKMutableProperty1<Any?, Any?>(container, descriptor, boundReceiver, overriddenStorage)
-                2 -> return DescriptorKMutableProperty2<Any?, Any?, Any?>(container, descriptor, boundReceiver, overriddenStorage)
+                -1 -> return DescriptorKMutablePropertyN<Any?>(container, descriptor, KCallableOverriddenStorage.EMPTY)
+                0 -> return DescriptorKMutableProperty0<Any?>(container, descriptor, KCallableOverriddenStorage.EMPTY)
+                1 -> return DescriptorKMutableProperty1<Any?, Any?>(container, descriptor, KCallableOverriddenStorage.EMPTY)
+                2 -> return DescriptorKMutableProperty2<Any?, Any?, Any?>(container, descriptor, KCallableOverriddenStorage.EMPTY)
             }
             else -> when (receiverCount) {
-                -1 -> return DescriptorKPropertyN<Any?>(container, descriptor, boundReceiver, overriddenStorage)
-                0 -> return DescriptorKProperty0<Any?>(container, descriptor, boundReceiver, overriddenStorage)
-                1 -> return DescriptorKProperty1<Any?, Any?>(container, descriptor, boundReceiver, overriddenStorage)
-                2 -> return DescriptorKProperty2<Any?, Any?, Any?>(container, descriptor, boundReceiver, overriddenStorage)
+                -1 -> return DescriptorKPropertyN<Any?>(container, descriptor, KCallableOverriddenStorage.EMPTY)
+                0 -> return DescriptorKProperty0<Any?>(container, descriptor, KCallableOverriddenStorage.EMPTY)
+                1 -> return DescriptorKProperty1<Any?, Any?>(container, descriptor, KCallableOverriddenStorage.EMPTY)
+                2 -> return DescriptorKProperty2<Any?, Any?, Any?>(container, descriptor, KCallableOverriddenStorage.EMPTY)
             }
         }
 

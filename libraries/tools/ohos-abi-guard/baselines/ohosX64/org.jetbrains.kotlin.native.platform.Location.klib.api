@@ -1,0 +1,101 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Location>
+final class platform.LocationKit.Location/Location_BasicInfo : kotlinx.cinterop/CStructVar { // platform.LocationKit.Location/Location_BasicInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.LocationKit.Location/Location_BasicInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var accuracy // platform.LocationKit.Location/Location_BasicInfo.accuracy|{}accuracy[100]
+        final fun <get-accuracy>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.accuracy.<get-accuracy>|<get-accuracy>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-accuracy>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.accuracy.<set-accuracy>|<set-accuracy>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var altitude // platform.LocationKit.Location/Location_BasicInfo.altitude|{}altitude[100]
+        final fun <get-altitude>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.altitude.<get-altitude>|<get-altitude>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-altitude>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.altitude.<set-altitude>|<set-altitude>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var altitudeAccuracy // platform.LocationKit.Location/Location_BasicInfo.altitudeAccuracy|{}altitudeAccuracy[100]
+        final fun <get-altitudeAccuracy>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.altitudeAccuracy.<get-altitudeAccuracy>|<get-altitudeAccuracy>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-altitudeAccuracy>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.altitudeAccuracy.<set-altitudeAccuracy>|<set-altitudeAccuracy>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var direction // platform.LocationKit.Location/Location_BasicInfo.direction|{}direction[100]
+        final fun <get-direction>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.direction.<get-direction>|<get-direction>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-direction>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.direction.<set-direction>|<set-direction>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var directionAccuracy // platform.LocationKit.Location/Location_BasicInfo.directionAccuracy|{}directionAccuracy[100]
+        final fun <get-directionAccuracy>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.directionAccuracy.<get-directionAccuracy>|<get-directionAccuracy>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-directionAccuracy>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.directionAccuracy.<set-directionAccuracy>|<set-directionAccuracy>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var latitude // platform.LocationKit.Location/Location_BasicInfo.latitude|{}latitude[100]
+        final fun <get-latitude>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.latitude.<get-latitude>|<get-latitude>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-latitude>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.latitude.<set-latitude>|<set-latitude>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var locationSourceType // platform.LocationKit.Location/Location_BasicInfo.locationSourceType|{}locationSourceType[100]
+        final fun <get-locationSourceType>(): kotlin/UInt // platform.LocationKit.Location/Location_BasicInfo.locationSourceType.<get-locationSourceType>|<get-locationSourceType>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+        final fun <set-locationSourceType>(kotlin/UInt) // platform.LocationKit.Location/Location_BasicInfo.locationSourceType.<set-locationSourceType>|<set-locationSourceType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+    final var longitude // platform.LocationKit.Location/Location_BasicInfo.longitude|{}longitude[100]
+        final fun <get-longitude>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.longitude.<get-longitude>|<get-longitude>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-longitude>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.longitude.<set-longitude>|<set-longitude>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var speed // platform.LocationKit.Location/Location_BasicInfo.speed|{}speed[100]
+        final fun <get-speed>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.speed.<get-speed>|<get-speed>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-speed>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.speed.<set-speed>|<set-speed>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var speedAccuracy // platform.LocationKit.Location/Location_BasicInfo.speedAccuracy|{}speedAccuracy[100]
+        final fun <get-speedAccuracy>(): kotlin/Double // platform.LocationKit.Location/Location_BasicInfo.speedAccuracy.<get-speedAccuracy>|<get-speedAccuracy>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-speedAccuracy>(kotlin/Double) // platform.LocationKit.Location/Location_BasicInfo.speedAccuracy.<set-speedAccuracy>|<set-speedAccuracy>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var timeForFix // platform.LocationKit.Location/Location_BasicInfo.timeForFix|{}timeForFix[100]
+        final fun <get-timeForFix>(): kotlin/Long // platform.LocationKit.Location/Location_BasicInfo.timeForFix.<get-timeForFix>|<get-timeForFix>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-timeForFix>(kotlin/Long) // platform.LocationKit.Location/Location_BasicInfo.timeForFix.<set-timeForFix>|<set-timeForFix>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var timeSinceBoot // platform.LocationKit.Location/Location_BasicInfo.timeSinceBoot|{}timeSinceBoot[100]
+        final fun <get-timeSinceBoot>(): kotlin/Long // platform.LocationKit.Location/Location_BasicInfo.timeSinceBoot.<get-timeSinceBoot>|<get-timeSinceBoot>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-timeSinceBoot>(kotlin/Long) // platform.LocationKit.Location/Location_BasicInfo.timeSinceBoot.<set-timeSinceBoot>|<set-timeSinceBoot>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var uncertaintyOfTimeSinceBoot // platform.LocationKit.Location/Location_BasicInfo.uncertaintyOfTimeSinceBoot|{}uncertaintyOfTimeSinceBoot[100]
+        final fun <get-uncertaintyOfTimeSinceBoot>(): kotlin/Long // platform.LocationKit.Location/Location_BasicInfo.uncertaintyOfTimeSinceBoot.<get-uncertaintyOfTimeSinceBoot>|<get-uncertaintyOfTimeSinceBoot>(){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+        final fun <set-uncertaintyOfTimeSinceBoot>(kotlin/Long) // platform.LocationKit.Location/Location_BasicInfo.uncertaintyOfTimeSinceBoot.<set-uncertaintyOfTimeSinceBoot>|<set-uncertaintyOfTimeSinceBoot>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.LocationKit.Location/Location_BasicInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=104) */
+}
+
+final const val platform.LocationKit.Location/LOCATION_HIGH_POWER_CONSUMPTION // platform.LocationKit.Location/LOCATION_HIGH_POWER_CONSUMPTION|{}LOCATION_HIGH_POWER_CONSUMPTION[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_HIGH_POWER_CONSUMPTION>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_HIGH_POWER_CONSUMPTION.<get-LOCATION_HIGH_POWER_CONSUMPTION>|<get-LOCATION_HIGH_POWER_CONSUMPTION>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_INVALID_PARAM // platform.LocationKit.Location/LOCATION_INVALID_PARAM|{}LOCATION_INVALID_PARAM[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_INVALID_PARAM>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_INVALID_PARAM.<get-LOCATION_INVALID_PARAM>|<get-LOCATION_INVALID_PARAM>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_LOW_POWER_CONSUMPTION // platform.LocationKit.Location/LOCATION_LOW_POWER_CONSUMPTION|{}LOCATION_LOW_POWER_CONSUMPTION[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_LOW_POWER_CONSUMPTION>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_LOW_POWER_CONSUMPTION.<get-LOCATION_LOW_POWER_CONSUMPTION>|<get-LOCATION_LOW_POWER_CONSUMPTION>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_NOT_SUPPORTED // platform.LocationKit.Location/LOCATION_NOT_SUPPORTED|{}LOCATION_NOT_SUPPORTED[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_NOT_SUPPORTED>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_NOT_SUPPORTED.<get-LOCATION_NOT_SUPPORTED>|<get-LOCATION_NOT_SUPPORTED>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_NO_POWER_CONSUMPTION // platform.LocationKit.Location/LOCATION_NO_POWER_CONSUMPTION|{}LOCATION_NO_POWER_CONSUMPTION[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_NO_POWER_CONSUMPTION>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_NO_POWER_CONSUMPTION.<get-LOCATION_NO_POWER_CONSUMPTION>|<get-LOCATION_NO_POWER_CONSUMPTION>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_PERMISSION_DENIED // platform.LocationKit.Location/LOCATION_PERMISSION_DENIED|{}LOCATION_PERMISSION_DENIED[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_PERMISSION_DENIED>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_PERMISSION_DENIED.<get-LOCATION_PERMISSION_DENIED>|<get-LOCATION_PERMISSION_DENIED>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_SERVICE_UNAVAILABLE // platform.LocationKit.Location/LOCATION_SERVICE_UNAVAILABLE|{}LOCATION_SERVICE_UNAVAILABLE[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_SERVICE_UNAVAILABLE>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_SERVICE_UNAVAILABLE.<get-LOCATION_SERVICE_UNAVAILABLE>|<get-LOCATION_SERVICE_UNAVAILABLE>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_SOURCE_TYPE_GNSS // platform.LocationKit.Location/LOCATION_SOURCE_TYPE_GNSS|{}LOCATION_SOURCE_TYPE_GNSS[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_SOURCE_TYPE_GNSS>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_SOURCE_TYPE_GNSS.<get-LOCATION_SOURCE_TYPE_GNSS>|<get-LOCATION_SOURCE_TYPE_GNSS>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_SOURCE_TYPE_INDOOR // platform.LocationKit.Location/LOCATION_SOURCE_TYPE_INDOOR|{}LOCATION_SOURCE_TYPE_INDOOR[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_SOURCE_TYPE_INDOOR>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_SOURCE_TYPE_INDOOR.<get-LOCATION_SOURCE_TYPE_INDOOR>|<get-LOCATION_SOURCE_TYPE_INDOOR>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_SOURCE_TYPE_NETWORK // platform.LocationKit.Location/LOCATION_SOURCE_TYPE_NETWORK|{}LOCATION_SOURCE_TYPE_NETWORK[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_SOURCE_TYPE_NETWORK>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_SOURCE_TYPE_NETWORK.<get-LOCATION_SOURCE_TYPE_NETWORK>|<get-LOCATION_SOURCE_TYPE_NETWORK>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_SOURCE_TYPE_RTK // platform.LocationKit.Location/LOCATION_SOURCE_TYPE_RTK|{}LOCATION_SOURCE_TYPE_RTK[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_SOURCE_TYPE_RTK>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_SOURCE_TYPE_RTK.<get-LOCATION_SOURCE_TYPE_RTK>|<get-LOCATION_SOURCE_TYPE_RTK>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_SUCCESS // platform.LocationKit.Location/LOCATION_SUCCESS|{}LOCATION_SUCCESS[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_SUCCESS>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_SUCCESS.<get-LOCATION_SUCCESS>|<get-LOCATION_SUCCESS>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_SWITCH_OFF // platform.LocationKit.Location/LOCATION_SWITCH_OFF|{}LOCATION_SWITCH_OFF[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_SWITCH_OFF>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_SWITCH_OFF.<get-LOCATION_SWITCH_OFF>|<get-LOCATION_SWITCH_OFF>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_USE_SCENE_DAILY_LIFE_SERVICE // platform.LocationKit.Location/LOCATION_USE_SCENE_DAILY_LIFE_SERVICE|{}LOCATION_USE_SCENE_DAILY_LIFE_SERVICE[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_USE_SCENE_DAILY_LIFE_SERVICE>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_USE_SCENE_DAILY_LIFE_SERVICE.<get-LOCATION_USE_SCENE_DAILY_LIFE_SERVICE>|<get-LOCATION_USE_SCENE_DAILY_LIFE_SERVICE>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_USE_SCENE_NAVIGATION // platform.LocationKit.Location/LOCATION_USE_SCENE_NAVIGATION|{}LOCATION_USE_SCENE_NAVIGATION[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_USE_SCENE_NAVIGATION>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_USE_SCENE_NAVIGATION.<get-LOCATION_USE_SCENE_NAVIGATION>|<get-LOCATION_USE_SCENE_NAVIGATION>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_USE_SCENE_SPORT // platform.LocationKit.Location/LOCATION_USE_SCENE_SPORT|{}LOCATION_USE_SCENE_SPORT[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_USE_SCENE_SPORT>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_USE_SCENE_SPORT.<get-LOCATION_USE_SCENE_SPORT>|<get-LOCATION_USE_SCENE_SPORT>(){}[100]
+final const val platform.LocationKit.Location/LOCATION_USE_SCENE_TRANSPORT // platform.LocationKit.Location/LOCATION_USE_SCENE_TRANSPORT|{}LOCATION_USE_SCENE_TRANSPORT[100]
+    final fun platform.LocationKit.Location/<get-LOCATION_USE_SCENE_TRANSPORT>(): kotlin/UInt // platform.LocationKit.Location/LOCATION_USE_SCENE_TRANSPORT.<get-LOCATION_USE_SCENE_TRANSPORT>|<get-LOCATION_USE_SCENE_TRANSPORT>(){}[100]
+
+final fun platform.LocationKit.Location/OH_LocationInfo_GetAdditionalInfo(kotlinx.cinterop/CValuesRef<cnames.structs/Location_Info>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt): kotlin/UInt // platform.LocationKit.Location/OH_LocationInfo_GetAdditionalInfo|OH_LocationInfo_GetAdditionalInfo(kotlinx.cinterop.CValuesRef<cnames.structs.Location_Info>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.UInt){}[100]
+final fun platform.LocationKit.Location/OH_LocationInfo_GetBasicInfo(kotlinx.cinterop/CValuesRef<cnames.structs/Location_Info>?): kotlinx.cinterop/CValue<platform.LocationKit.Location/Location_BasicInfo> // platform.LocationKit.Location/OH_LocationInfo_GetBasicInfo|OH_LocationInfo_GetBasicInfo(kotlinx.cinterop.CValuesRef<cnames.structs.Location_Info>?){}[100]
+final fun platform.LocationKit.Location/OH_LocationInfo_IsFromMock(kotlinx.cinterop/CValuesRef<cnames.structs/Location_Info>?): kotlin/Boolean // platform.LocationKit.Location/OH_LocationInfo_IsFromMock|OH_LocationInfo_IsFromMock(kotlinx.cinterop.CValuesRef<cnames.structs.Location_Info>?){}[100]
+final fun platform.LocationKit.Location/OH_LocationRequestConfig_SetCallback(kotlinx.cinterop/CValuesRef<cnames.structs/Location_RequestConfig>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<cnames.structs/Location_Info>?, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?) // platform.LocationKit.Location/OH_LocationRequestConfig_SetCallback|OH_LocationRequestConfig_SetCallback(kotlinx.cinterop.CValuesRef<cnames.structs.Location_RequestConfig>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<cnames.structs.Location_Info>?,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.LocationKit.Location/OH_LocationRequestConfig_SetInterval(kotlinx.cinterop/CValuesRef<cnames.structs/Location_RequestConfig>?, kotlin/Int) // platform.LocationKit.Location/OH_LocationRequestConfig_SetInterval|OH_LocationRequestConfig_SetInterval(kotlinx.cinterop.CValuesRef<cnames.structs.Location_RequestConfig>?;kotlin.Int){}[100]
+final fun platform.LocationKit.Location/OH_LocationRequestConfig_SetPowerConsumptionScene(kotlinx.cinterop/CValuesRef<cnames.structs/Location_RequestConfig>?, kotlin/UInt) // platform.LocationKit.Location/OH_LocationRequestConfig_SetPowerConsumptionScene|OH_LocationRequestConfig_SetPowerConsumptionScene(kotlinx.cinterop.CValuesRef<cnames.structs.Location_RequestConfig>?;kotlin.UInt){}[100]
+final fun platform.LocationKit.Location/OH_LocationRequestConfig_SetUseScene(kotlinx.cinterop/CValuesRef<cnames.structs/Location_RequestConfig>?, kotlin/UInt) // platform.LocationKit.Location/OH_LocationRequestConfig_SetUseScene|OH_LocationRequestConfig_SetUseScene(kotlinx.cinterop.CValuesRef<cnames.structs.Location_RequestConfig>?;kotlin.UInt){}[100]
+final fun platform.LocationKit.Location/OH_Location_CreateRequestConfig(): kotlinx.cinterop/CPointer<cnames.structs/Location_RequestConfig>? // platform.LocationKit.Location/OH_Location_CreateRequestConfig|OH_Location_CreateRequestConfig(){}[100]
+final fun platform.LocationKit.Location/OH_Location_DestroyRequestConfig(kotlinx.cinterop/CValuesRef<cnames.structs/Location_RequestConfig>?) // platform.LocationKit.Location/OH_Location_DestroyRequestConfig|OH_Location_DestroyRequestConfig(kotlinx.cinterop.CValuesRef<cnames.structs.Location_RequestConfig>?){}[100]
+final fun platform.LocationKit.Location/OH_Location_IsLocatingEnabled(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/UInt // platform.LocationKit.Location/OH_Location_IsLocatingEnabled|OH_Location_IsLocatingEnabled(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.LocationKit.Location/OH_Location_StartLocating(kotlinx.cinterop/CValuesRef<cnames.structs/Location_RequestConfig>?): kotlin/UInt // platform.LocationKit.Location/OH_Location_StartLocating|OH_Location_StartLocating(kotlinx.cinterop.CValuesRef<cnames.structs.Location_RequestConfig>?){}[100]
+final fun platform.LocationKit.Location/OH_Location_StopLocating(kotlinx.cinterop/CValuesRef<cnames.structs/Location_RequestConfig>?): kotlin/UInt // platform.LocationKit.Location/OH_Location_StopLocating|OH_Location_StopLocating(kotlinx.cinterop.CValuesRef<cnames.structs.Location_RequestConfig>?){}[100]

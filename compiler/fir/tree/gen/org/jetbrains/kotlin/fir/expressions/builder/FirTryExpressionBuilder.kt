@@ -28,10 +28,10 @@ import org.jetbrains.kotlin.fir.types.ConeKotlinType
 class FirTryExpressionBuilder : FirAnnotationContainerBuilder, FirExpressionBuilder {
     override var source: KtSourceElement? = null
     override var coneTypeOrNull: ConeKotlinType? = null
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
     var calleeReference: FirReference = FirStubReference
     lateinit var tryBlock: FirBlock
-    val catches: MutableList<FirCatch> = []
+    val catches: MutableList<FirCatch> = mutableListOf()
     var finallyBlock: FirBlock? = null
 
     override fun build(): FirTryExpression {

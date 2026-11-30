@@ -11,9 +11,9 @@ import org.jetbrains.kotlin.arguments.dsl.base.ReleaseDependent
 import org.jetbrains.kotlin.arguments.dsl.base.asReleaseDependent
 import org.jetbrains.kotlin.arguments.dsl.base.compilerArgumentsLevel
 import org.jetbrains.kotlin.arguments.dsl.defaultFalse
+import org.jetbrains.kotlin.arguments.dsl.defaultTrue
 import org.jetbrains.kotlin.arguments.dsl.defaultNull
 import org.jetbrains.kotlin.arguments.dsl.defaultOne
-import org.jetbrains.kotlin.arguments.dsl.previous
 import org.jetbrains.kotlin.arguments.dsl.types.BooleanType
 import org.jetbrains.kotlin.arguments.dsl.types.IntType
 import org.jetbrains.kotlin.arguments.dsl.types.StringArrayType
@@ -65,12 +65,10 @@ val actualNativeArguments by compilerArgumentsLevel(CompilerArgumentsLevelNames.
         shortName = "trw"
         description = "Produce a worker runner for unit tests.".asReleaseDependent()
         valueType = BooleanType.defaultFalse
-        deprecatedMessage = "Use '-generate-test-runner' ('-tr')"
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v1_5_20,
             stabilizedVersion = KotlinReleaseVersion.v1_5_20,
-            deprecatedVersion = KotlinReleaseVersion.v2_5_0,
         )
     }
 
@@ -326,6 +324,17 @@ val actualNativeArguments by compilerArgumentsLevel(CompilerArgumentsLevelNames.
     // Advanced options with -X prefix
 
     compilerArgument {
+        name = "Xbundle-id"
+        description = "Bundle ID to be set in the Info.plist file of the produced framework. This option is deprecated. Please use '-Xbinary=bundleId=<id>'.".asReleaseDependent()
+        valueType = StringType.defaultNull
+        valueDescription = "<id>".asReleaseDependent()
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_6_20,
+        )
+    }
+
+    compilerArgument {
         name = "Xcache-directory"
         compilerName = "cacheDirectories"
         description = "Path to the directory containing caches.".asReleaseDependent()
@@ -378,6 +387,17 @@ By default caches will be placed into the kotlin-native system cache directory."
     }
 
     compilerArgument {
+        name = "Xic-symbol-cache-enabled"
+        compilerName = "icSymbolCacheEnabled"
+        description = "Enable symbol-based incremental cache invalidation on supported targets. Set to false to use file-based invalidation. Enabled by default.".asReleaseDependent()
+        valueType = BooleanType.defaultTrue
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_20,
+        )
+    }
+
+    compilerArgument {
         name = "Xic-cache-dir"
         compilerName = "incrementalCacheDir"
         description = "Path to the directory where incremental build caches should be put.".asReleaseDependent()
@@ -400,6 +420,69 @@ By default caches will be placed into the kotlin-native system cache directory."
         delimiter = KotlinCompilerArgument.Delimiter.None
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v2_4_20
+        )
+    }
+
+    compilerArgument {
+        name = "Xic-remote-url"
+        compilerName = "icRemoteUrl"
+        description = "Base URL for Native IC remote cache HTTP sync.".asReleaseDependent()
+        valueType = StringType.defaultNull
+        valueDescription = "<url>".asReleaseDependent()
+        delimiter = KotlinCompilerArgument.Delimiter.None
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_20,
+        )
+    }
+
+    compilerArgument {
+        name = "Xic-remote-namespace"
+        compilerName = "icRemoteNamespace"
+        description = "Namespace used when addressing Native IC remote cache objects.".asReleaseDependent()
+        valueType = StringType.defaultNull
+        valueDescription = "<name>".asReleaseDependent()
+        delimiter = KotlinCompilerArgument.Delimiter.None
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_20,
+        )
+    }
+
+    compilerArgument {
+        name = "Xic-remote-push"
+        compilerName = "icRemotePush"
+        description = "Allow uploading Native IC remote cache entries.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_20,
+        )
+    }
+
+    compilerArgument {
+        name = "Xic-remote-token-read"
+        compilerName = "icRemoteTokenRead"
+        description = "Authorization header value for Native IC remote cache downloads.".asReleaseDependent()
+        valueType = StringType.defaultNull
+        valueDescription = "<token>".asReleaseDependent()
+        delimiter = KotlinCompilerArgument.Delimiter.None
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_20,
+        )
+    }
+
+    compilerArgument {
+        name = "Xic-remote-token-write"
+        compilerName = "icRemoteTokenWrite"
+        description = "Authorization header value for Native IC remote cache uploads.".asReleaseDependent()
+        valueType = StringType.defaultNull
+        valueDescription = "<token>".asReleaseDependent()
+        delimiter = KotlinCompilerArgument.Delimiter.None
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_20,
         )
     }
 
@@ -455,6 +538,16 @@ This library must be one of the ones passed with '-library'.""".asReleaseDepende
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v2_0_0,
+        )
+    }
+
+    compilerArgument {
+        name = "Xfake-override-validator"
+        description = "Enable the IR fake override validator.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_5_20,
         )
     }
 
@@ -599,6 +692,17 @@ The default value is 1.""".asReleaseDependent()
         description = "Print files.".asReleaseDependent()
         valueType = BooleanType.defaultFalse
         affectsCompilationOutcome = false
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_5_20,
+        )
+    }
+
+    compilerArgument {
+        name = "Xpurge-user-libs"
+        deprecatedName = "-purge_user_libs"
+        description = "Don't link unused libraries even if explicitly specified.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v1_5_20,
@@ -821,6 +925,17 @@ The default value is 1.""".asReleaseDependent()
     }
 
     compilerArgument {
+        name = "Xdestroy-runtime-mode"
+        description = "When to destroy the runtime – 'legacy' and 'on-shutdown' are currently supported. Note that 'legacy' mode is deprecated and will be removed.".asReleaseDependent()
+        valueType = StringType.defaultNull
+        valueDescription = "<mode>".asReleaseDependent()
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_5_20,
+        )
+    }
+
+    compilerArgument {
         name = "Xgc"
         description = "GC to use – 'noop', 'stms', and 'cms' are currently supported. This works only with '-memory-model experimental'.".asReleaseDependent()
         valueType = StringType.defaultNull
@@ -840,6 +955,21 @@ The default value is 1.""".asReleaseDependent()
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v1_6_0,
+        )
+    }
+
+    compilerArgument {
+        name = "Xworker-exception-handling"
+        description = "Unhandled exception processing in 'Worker.executeAfter'. Possible values: 'legacy' and 'use-hook'. The default value is 'legacy' and for '-memory-model experimental', the default value is 'use-hook'.".asReleaseDependent()
+        valueType = StringType.defaultNull
+        valueDescription = "<mode>".asReleaseDependent()
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_6_0,
+            deprecatedVersion = KotlinReleaseVersion.v2_4_20,
+            // The CLI arguments generation is broken if use a future `removedVersion`.
+            // TODO: uncomment after switching to 2.5 or after fixing of KT-87495
+            // removedVersion = KotlinReleaseVersion.v2_5_0,
         )
     }
 
@@ -982,6 +1112,17 @@ The default value is 1.""".asReleaseDependent()
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v2_0_20,
+        )
+    }
+
+    compilerArgument {
+        name = "Xnative-debuginfo-minify"
+        compilerName = "nativeDebuginfoMinify"
+        description = "kotlin.native.debuginfo.minify in gradle.properties: defaults to true if unspecified (valid values: true/false). Only effective for ohos targets.".asReleaseDependent()
+        valueType = BooleanType.defaultNull
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_2_0,
         )
     }
 }

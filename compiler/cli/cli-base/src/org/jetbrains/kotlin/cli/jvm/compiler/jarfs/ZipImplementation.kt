@@ -5,7 +5,6 @@
 
 package org.jetbrains.kotlin.cli.jvm.compiler.jarfs
 
-import java.lang.reflect.InvocationTargetException
 import java.nio.ByteBuffer
 import java.util.zip.Inflater
 
@@ -56,7 +55,7 @@ internal fun LargeDynamicMappedBuffer.contentsToByteArray(
 
                 val result = ByteArray(zipEntryDescription.uncompressedSize.toInt())
 
-                inflateToByteArray(inflater, result)
+                inflater.inflate(result)
                 inflater.end()
 
                 result
@@ -163,7 +162,7 @@ private fun LargeDynamicMappedBuffer.parseCentralDirectoryRecordsNumberAndOffset
 /**
  * `Inflater.setInput(ByteBuffer)` exists since JDK 11. When it is available, we can feed the inflater a slice of the
  * memory-mapped buffer directly, avoiding both the allocation and the `ByteBuffer.get(...)` copy of the compressed data
- * (see KT-69758).
+ * (the latter pins a heap array via `Unsafe.copyMemory`/GCLocker since JDK 17, see KT-69758).
  *
  * On older JDKs (8-10) the method is absent, this stays `null`, and we fall back to the copying path.
  * TODO: Get rid of this property once this module is switched to JDK 11+ (KT-86803)
@@ -171,63 +170,11 @@ private fun LargeDynamicMappedBuffer.parseCentralDirectoryRecordsNumberAndOffset
 private val setInflaterInputFromBuffer: ((Inflater, ByteBuffer) -> Unit)? =
     try {
         val method = Inflater::class.java.getMethod("setInput", ByteBuffer::class.java)
-        val setter: (Inflater, ByteBuffer) -> Unit = { inflater, buffer ->
-            try {
-                method.invoke(inflater, buffer)
-            } catch (e: InvocationTargetException) {
-                throw e.cause ?: e
-            }
-        }
+        val setter: (Inflater, ByteBuffer) -> Unit = { inflater, buffer -> method.invoke(inflater, buffer) }
         setter
-    } catch (_: Throwable) {
+    } catch (e: Throwable) {
         null
     }
-
-/**
- * `Inflater.inflate(ByteBuffer)` exists since JDK 11. When it is available, we inflate into a direct buffer and copy the result out,
- * instead of inflating into the heap array directly: the latter pins the array via `GetPrimitiveArrayCritical`, which blocks GC until
- * the call is over, and under load leads to spurious `OutOfMemoryError`s on JDKs before 22 (KTI-3258).
- *
- * On older JDKs (8-10), we fall back to inflating into the array.
- * TODO: Get rid of this property once this module is switched to JDK 11+ (KT-86803)
- */
-private val inflateToBuffer: ((Inflater, ByteBuffer) -> Int)? =
-    try {
-        val method = Inflater::class.java.getMethod("inflate", ByteBuffer::class.java)
-        val inflate: (Inflater, ByteBuffer) -> Int = { inflater, buffer ->
-            try {
-                method.invoke(inflater, buffer) as Int
-            } catch (e: InvocationTargetException) {
-                throw e.cause ?: e
-            }
-        }
-        inflate
-    } catch (_: Throwable) {
-        null
-    }
-
-private const val DIRECT_BUFFER_SIZE = 1 shl 16
-
-private val directBuffer: ThreadLocal<ByteBuffer> = ThreadLocal()
-
-private fun inflateToByteArray(inflater: Inflater, result: ByteArray) {
-    val inflate = inflateToBuffer ?: run {
-        inflater.inflate(result)
-        return
-    }
-    val buffer = directBuffer.get() ?: ByteBuffer.allocateDirect(DIRECT_BUFFER_SIZE).also(directBuffer::set)
-    var offset = 0
-    while (offset < result.size) {
-        buffer.clear()
-        buffer.limit(minOf(DIRECT_BUFFER_SIZE, result.size - offset))
-        if (inflate(inflater, buffer) == 0) break
-        buffer.flip()
-        val count = buffer.remaining()
-        buffer.get(result, offset, count)
-        offset += count
-    }
-}
-
 private fun LargeDynamicMappedBuffer.Mapping.parseZip64CentralDirectoryRecordsNumberAndOffset(): Pair<Long, Long> {
     var endOfCentralDirectoryOffset = endOffset() - END_OF_CENTRAL_DIR_ZIP64_SIZE
     while (endOfCentralDirectoryOffset >= 0) {

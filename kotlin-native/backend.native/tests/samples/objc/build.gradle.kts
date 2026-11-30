@@ -3,7 +3,7 @@ plugins {
 }
 
 kotlin {
-    macosArm64("objc") {
+    macosX64("objc") {
         binaries {
             executable {
                 entryPoint = "sample.objc.main"

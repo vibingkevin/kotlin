@@ -1,6 +1,5 @@
 Inital from Sources of main:
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: [
     org/jetbrains/kotlin/plugin/sandbox/AllOpen()
       psi: KtAnnotationEntry
@@ -20,8 +19,6 @@ KaNamedClassSymbol:
   modality: OPEN
   name: Foo
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -33,7 +30,6 @@ KaNamedClassSymbol:
 
 Restored in Sources of restoreInContextOf:
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: [
     org/jetbrains/kotlin/plugin/sandbox/AllOpen()
       psi: KtAnnotationEntry
@@ -53,8 +49,6 @@ KaNamedClassSymbol:
   modality: OPEN
   name: Foo
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []

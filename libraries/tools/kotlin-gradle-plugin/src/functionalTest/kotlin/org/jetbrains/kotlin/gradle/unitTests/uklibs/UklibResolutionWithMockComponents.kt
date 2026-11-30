@@ -9,6 +9,7 @@ import org.gradle.api.Project
 import org.gradle.api.artifacts.ModuleDependency
 import org.gradle.internal.component.resolution.failure.exception.VariantSelectionByAttributesException
 import org.gradle.internal.exceptions.MultiCauseException
+import org.gradle.kotlin.dsl.maven
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dependencyResolutionTests.kotlinBuildDeps
 import org.jetbrains.kotlin.gradle.dependencyResolutionTests.mavenCentralCacheRedirector
@@ -65,12 +66,12 @@ class UklibResolutionTestsWithMockComponents {
         val consumer = uklibConsumer {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
         assertEquals(
@@ -125,10 +126,10 @@ class UklibResolutionTestsWithMockComponents {
         val consumer = uklibConsumer(
             resolutionStrategy = KmpResolutionStrategy.InterlibraryUklibAndPSMResolution_PreferUklibs,
         ) {
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 js()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
@@ -208,14 +209,14 @@ class UklibResolutionTestsWithMockComponents {
         val consumer = uklibConsumer {
             kotlin {
                 js()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         assertEquals(
             mapOf<String, ResolvedComponentWithArtifacts>(
                 "foo:direct:1.0" to ResolvedComponentWithArtifacts(
@@ -283,7 +284,7 @@ class UklibResolutionTestsWithMockComponents {
                 jvm()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
         assertEquals(
@@ -351,7 +352,7 @@ class UklibResolutionTestsWithMockComponents {
         val consumer = uklibConsumer {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -359,7 +360,7 @@ class UklibResolutionTestsWithMockComponents {
                 wasmWasi()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
         // Resolvable metadata configurations resolve as usual
@@ -381,7 +382,7 @@ class UklibResolutionTestsWithMockComponents {
         }
 
         // All the missing in producer targets resolve into metadata variant with metadata jar
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         listOf(
             { consumer.multiplatformExtension.iosX64() },
             { consumer.multiplatformExtension.jvm() },
@@ -481,15 +482,15 @@ class UklibResolutionTestsWithMockComponents {
         val consumer = uklibConsumer {
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         assertEquals(
             mapOf<String, ResolvedComponentWithArtifacts>(
                 "foo:direct:1.0" to ResolvedComponentWithArtifacts(
@@ -515,7 +516,7 @@ class UklibResolutionTestsWithMockComponents {
             repositories.kotlinBuildDeps()
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -591,7 +592,7 @@ class UklibResolutionTestsWithMockComponents {
             repositories.mavenCentralCacheRedirector()
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -729,10 +730,10 @@ class UklibResolutionTestsWithMockComponents {
         )
 
         val consumer = uklibConsumer {
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -808,10 +809,10 @@ class UklibResolutionTestsWithMockComponents {
         )
 
         val consumer = uklibConsumer {
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -881,7 +882,7 @@ class UklibResolutionTestsWithMockComponents {
             repositories.mavenCentralCacheRedirector()
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -948,7 +949,7 @@ class UklibResolutionTestsWithMockComponents {
             repositories.mavenCentralCacheRedirector()
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -1105,10 +1106,10 @@ class UklibResolutionTestsWithMockComponents {
         )
 
         val consumer = uklibConsumer {
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -1193,10 +1194,10 @@ class UklibResolutionTestsWithMockComponents {
         )
 
         val consumer = uklibConsumer {
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -1212,7 +1213,7 @@ class UklibResolutionTestsWithMockComponents {
                 ),
             ).prettyPrinted, consumer.multiplatformExtension.iosArm64().compilationResolution().prettyPrinted
         )
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         assertEquals(
             mapOf<String, ResolvedComponentWithArtifacts>(
                 "foo:direct:1.0" to ResolvedComponentWithArtifacts(
@@ -1308,7 +1309,7 @@ class UklibResolutionTestsWithMockComponents {
                 wasmWasi()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
         listOf(
@@ -1452,7 +1453,7 @@ class UklibResolutionTestsWithMockComponents {
                 androidTarget()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
         assertEquals(
@@ -1508,7 +1509,7 @@ class UklibResolutionTestsWithMockComponents {
                 androidTarget()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
         assertEquals(
@@ -1584,7 +1585,7 @@ class UklibResolutionTestsWithMockComponents {
                 androidTarget()
                 sourceSets.commonMain.dependencies { implementation("foo:direct:1.0") }
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
         }
 
         assertEquals(
@@ -1649,7 +1650,7 @@ class UklibResolutionTestsWithMockComponents {
             kotlin {
                 jvm()
             }
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
             configurations.create("empty") {
                 it.isCanBeConsumed = false
                 it.dependencies.add(dependencies.create("foo:direct:1.0"))
@@ -2130,10 +2131,10 @@ class UklibResolutionTestsWithMockComponents {
         val consumer = uklibConsumer(
             resolutionStrategy = KmpResolutionStrategy.StandardKMPResolution,
         ) {
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()
@@ -2192,7 +2193,7 @@ class UklibResolutionTestsWithMockComponents {
         }
         val iosX64ResolutionExceptions = findMatchingExceptions(
             runCatching {
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 consumer.multiplatformExtension.iosX64().compilationResolution()
             }.exceptionOrNull() ?: error("Expect a failure"),
             VariantSelectionByAttributesException::class.java
@@ -2223,10 +2224,10 @@ class UklibResolutionTestsWithMockComponents {
         val consumer = uklibConsumer(
             resolutionStrategy = KmpResolutionStrategy.StandardKMPResolution,
         ) {
-            repositories.maven { it.setUrl(repo) }
+            repositories.maven(repo)
             kotlin {
                 iosArm64()
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 iosX64()
                 jvm()
                 js()

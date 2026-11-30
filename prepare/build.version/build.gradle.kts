@@ -4,13 +4,14 @@ import java.io.File
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
 }
 
 val buildVersionFilePath = layout.buildDirectory.file("build.txt")
-val buildVersion = configurations.create("buildVersion")
+val buildVersion by configurations.creating
 
-val writeBuildNumber = tasks.register("writeBuildNumber") {
+val writeBuildNumber by tasks.registering {
     val versionFile = buildVersionFilePath
     val buildNumber = project.kotlinBuildProperties.buildNumber
     inputs.property("version", buildNumber)
@@ -29,7 +30,7 @@ artifacts.add(buildVersion.name, buildVersionFilePath) {
 
 
 
-val writeStdlibVersion = tasks.register("writeStdlibVersion") {
+val writeStdlibVersion by tasks.registering {
     val kotlinVersionLocal = kotlinBuildProperties.kotlinVersion
     val versionFile = rootDir.resolve("libraries/stdlib/src/kotlin/util/KotlinVersion.kt")
     inputs.property("version", kotlinVersionLocal)
@@ -58,8 +59,8 @@ val writeStdlibVersion = tasks.register("writeStdlibVersion") {
     }
 }
 
-val writePluginVersion = tasks.register("writePluginVersion") // Remove this task after removing usages in the TeamCity build
+val writePluginVersion by tasks.registering // Remove this task after removing usages in the TeamCity build
 
-val writeVersions = tasks.register("writeVersions") {
+val writeVersions by tasks.registering {
     dependsOn(writeBuildNumber, writeStdlibVersion)
 }

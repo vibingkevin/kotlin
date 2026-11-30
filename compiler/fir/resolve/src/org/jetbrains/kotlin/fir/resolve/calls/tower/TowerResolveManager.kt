@@ -25,7 +25,7 @@ class TowerResolveManager private constructor(private val shouldStopAtTheLevel: 
         queue.clear()
     }
 
-    private suspend fun suspendResolverTask(group: TowerGroup): Unit =
+    private suspend fun suspendResolverTask(group: TowerGroup) =
         suspendCoroutineUninterceptedOrReturn<Unit> {
             queue += SuspendedResolverTask(it, group)
             COROUTINE_SUSPENDED

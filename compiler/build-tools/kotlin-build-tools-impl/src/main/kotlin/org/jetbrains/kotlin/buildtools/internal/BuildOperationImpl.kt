@@ -27,24 +27,14 @@ internal abstract class BuildOperationImpl<R> : BuildOperation<R>, BuildOperatio
         options[key] = value
     }
 
-    fun execute(
-        projectId: ProjectId,
-        executionPolicy: ExecutionPolicy,
-        logger: KotlinLogger? = null,
-        executionContext: ExecutionContext
-    ): R {
+    fun execute(projectId: ProjectId, executionPolicy: ExecutionPolicy, logger: KotlinLogger? = null): R {
         check(executionStarted.compareAndSet(expectedValue = false, newValue = true)) {
             "Build operation $this already started execution."
         }
-        return executeImpl(projectId, executionPolicy, logger, executionContext)
+        return executeImpl(projectId, executionPolicy, logger)
     }
 
-    abstract fun executeImpl(
-        projectId: ProjectId,
-        executionPolicy: ExecutionPolicy,
-        logger: KotlinLogger? = null,
-        executionContext: ExecutionContext
-    ): R
+    abstract fun executeImpl(projectId: ProjectId, executionPolicy: ExecutionPolicy, logger: KotlinLogger? = null): R
 
     /**
      * `true` if this operation uses [org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreApplicationEnvironment], so the [org.jetbrains.kotlin.buildtools.api.KotlinToolchains.BuildSession] can reuse it across operations.
@@ -67,6 +57,5 @@ internal abstract class BuildOperationImpl<R> : BuildOperation<R>, BuildOperatio
         val METRICS_COLLECTOR: Option<BuildMetricsCollector?> = Option("METRICS_COLLECTOR", default = null)
         val XX_KGP_METRICS_COLLECTOR: Option<Boolean> = Option("XX_KGP_METRICS_COLLECTOR", default = false)
         val XX_KGP_METRICS_COLLECTOR_OUT: Option<ByteArray?> = Option("XX_KGP_METRICS_COLLECTOR_OUT", default = null)
-        val ENABLE_CLASSLOADER_CACHE: Option<Boolean> = Option("ENABLE_CLASSLOADER_CACHE", true)
     }
 }

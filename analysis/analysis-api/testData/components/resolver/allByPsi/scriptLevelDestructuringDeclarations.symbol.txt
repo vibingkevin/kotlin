@@ -7,8 +7,7 @@ KtPackageDirective(0,12): 'package util'
 KtNameReferenceExpression(8,12): 'util'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util
     ]
@@ -38,13 +37,13 @@ KtParameter(36,51): 'val str: String'
   null
 
 KtTypeReference(45,51): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(45,51): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -52,8 +51,7 @@ KtUserType(45,51): 'String'
 KtNameReferenceExpression(45,51): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -86,7 +84,7 @@ KtParameter(94,225): 'val a: @Anno("a type $constant") List<@Anno("a nested type
   null
 
 KtTypeReference(101,225): '@Anno("a type $constant") List<@Anno("a nested type $constant") Collection<@Anno("a nested nested type $constant") String>>?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
@@ -95,25 +93,25 @@ KtDeclarationModifierList(101,126): '@Anno("a type $constant")'
   null
 
 KtAnnotationEntry(101,126): '@Anno("a type $constant")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(102,106): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(102,106): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(102,106): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -121,8 +119,7 @@ KtUserType(102,106): 'Anno'
 KtNameReferenceExpression(102,106): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -145,20 +142,19 @@ KtSimpleNameStringTemplateEntry(115,124): '$constant'
 KtNameReferenceExpression(116,124): 'constant'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val constant: kotlin.String
     ]
 
 KtNullableType(127,225): 'List<@Anno("a nested type $constant") Collection<@Anno("a nested nested type $constant") String>>?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
 
 KtUserType(127,224): 'List<@Anno("a nested type $constant") Collection<@Anno("a nested nested type $constant") String>>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
@@ -166,8 +162,7 @@ KtUserType(127,224): 'List<@Anno("a nested type $constant") Collection<@Anno("a 
 KtNameReferenceExpression(127,131): 'List'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
@@ -179,7 +174,7 @@ KtTypeProjection(132,223): '@Anno("a nested type $constant") Collection<@Anno("a
   null
 
 KtTypeReference(132,223): '@Anno("a nested type $constant") Collection<@Anno("a nested nested type $constant") String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/Collection
     ]
@@ -188,25 +183,25 @@ KtDeclarationModifierList(132,164): '@Anno("a nested type $constant")'
   null
 
 KtAnnotationEntry(132,164): '@Anno("a nested type $constant")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(133,137): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(133,137): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(133,137): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -214,8 +209,7 @@ KtUserType(133,137): 'Anno'
 KtNameReferenceExpression(133,137): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -238,14 +232,13 @@ KtSimpleNameStringTemplateEntry(153,162): '$constant'
 KtNameReferenceExpression(154,162): 'constant'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val constant: kotlin.String
     ]
 
 KtUserType(165,223): 'Collection<@Anno("a nested nested type $constant") String>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/Collection
     ]
@@ -253,8 +246,7 @@ KtUserType(165,223): 'Collection<@Anno("a nested nested type $constant") String>
 KtNameReferenceExpression(165,175): 'Collection'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/Collection
     ]
@@ -266,7 +258,7 @@ KtTypeProjection(176,222): '@Anno("a nested nested type $constant") String'
   null
 
 KtTypeReference(176,222): '@Anno("a nested nested type $constant") String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -275,25 +267,25 @@ KtDeclarationModifierList(176,215): '@Anno("a nested nested type $constant")'
   null
 
 KtAnnotationEntry(176,215): '@Anno("a nested nested type $constant")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(177,181): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(177,181): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(177,181): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -301,8 +293,7 @@ KtUserType(177,181): 'Anno'
 KtNameReferenceExpression(177,181): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -325,14 +316,13 @@ KtSimpleNameStringTemplateEntry(204,213): '$constant'
 KtNameReferenceExpression(205,213): 'constant'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val constant: kotlin.String
     ]
 
 KtUserType(216,222): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -340,8 +330,7 @@ KtUserType(216,222): 'String'
 KtNameReferenceExpression(216,222): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -350,7 +339,7 @@ KtParameter(227,350): 'val b: @Anno("b type $constant") Array<@Anno("b nested ty
   null
 
 KtTypeReference(234,350): '@Anno("b type $constant") Array<@Anno("b nested type $constant") List<@Anno("b nested nested type $constant") Int>>?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Array
     ]
@@ -359,25 +348,25 @@ KtDeclarationModifierList(234,259): '@Anno("b type $constant")'
   null
 
 KtAnnotationEntry(234,259): '@Anno("b type $constant")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(235,239): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(235,239): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(235,239): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -385,8 +374,7 @@ KtUserType(235,239): 'Anno'
 KtNameReferenceExpression(235,239): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -409,20 +397,19 @@ KtSimpleNameStringTemplateEntry(248,257): '$constant'
 KtNameReferenceExpression(249,257): 'constant'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val constant: kotlin.String
     ]
 
 KtNullableType(260,350): 'Array<@Anno("b nested type $constant") List<@Anno("b nested nested type $constant") Int>>?'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Array
     ]
 
 KtUserType(260,349): 'Array<@Anno("b nested type $constant") List<@Anno("b nested nested type $constant") Int>>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Array
     ]
@@ -430,8 +417,7 @@ KtUserType(260,349): 'Array<@Anno("b nested type $constant") List<@Anno("b neste
 KtNameReferenceExpression(260,265): 'Array'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Array
     ]
@@ -443,7 +429,7 @@ KtTypeProjection(266,348): '@Anno("b nested type $constant") List<@Anno("b neste
   null
 
 KtTypeReference(266,348): '@Anno("b nested type $constant") List<@Anno("b nested nested type $constant") Int>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
@@ -452,25 +438,25 @@ KtDeclarationModifierList(266,298): '@Anno("b nested type $constant")'
   null
 
 KtAnnotationEntry(266,298): '@Anno("b nested type $constant")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(267,271): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(267,271): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(267,271): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -478,8 +464,7 @@ KtUserType(267,271): 'Anno'
 KtNameReferenceExpression(267,271): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -502,14 +487,13 @@ KtSimpleNameStringTemplateEntry(287,296): '$constant'
 KtNameReferenceExpression(288,296): 'constant'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val constant: kotlin.String
     ]
 
 KtUserType(299,348): 'List<@Anno("b nested nested type $constant") Int>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
@@ -517,8 +501,7 @@ KtUserType(299,348): 'List<@Anno("b nested nested type $constant") Int>'
 KtNameReferenceExpression(299,303): 'List'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
@@ -530,7 +513,7 @@ KtTypeProjection(304,347): '@Anno("b nested nested type $constant") Int'
   null
 
 KtTypeReference(304,347): '@Anno("b nested nested type $constant") Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -539,25 +522,25 @@ KtDeclarationModifierList(304,343): '@Anno("b nested nested type $constant")'
   null
 
 KtAnnotationEntry(304,343): '@Anno("b nested nested type $constant")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(305,309): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(305,309): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(305,309): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -565,8 +548,7 @@ KtUserType(305,309): 'Anno'
 KtNameReferenceExpression(305,309): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -589,14 +571,13 @@ KtSimpleNameStringTemplateEntry(332,341): '$constant'
 KtNameReferenceExpression(333,341): 'constant'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val constant: kotlin.String
     ]
 
 KtUserType(344,347): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -604,8 +585,7 @@ KtUserType(344,347): 'Int'
 KtNameReferenceExpression(344,347): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -629,25 +609,25 @@ KtDeclarationModifierList(376,398): '@Anno("destr 1 $prop")'
   null
 
 KtAnnotationEntry(376,398): '@Anno("destr 1 $prop")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(377,381): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(377,381): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(377,381): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -655,8 +635,7 @@ KtUserType(377,381): 'Anno'
 KtNameReferenceExpression(377,381): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -679,14 +658,13 @@ KtSimpleNameStringTemplateEntry(391,396): '$prop'
 KtNameReferenceExpression(392,396): 'prop'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop: kotlin.String
     ]
 
 KtDestructuringDeclarationEntry(404,422): '@Anno("a $prop") a'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Pair.component1(<dispatch receiver>: util.Pair): @R|util.Anno|(str = <strcat>(String(a type ), R|util.constant|) [evaluated = String(a type s)])  kotlin.collections.List<@R|util.Anno|(str = <strcat>(String(a nested type ), R|util.constant|) [evaluated = String(a nested type s)])  kotlin.collections.Collection<@R|util.Anno|(str = <strcat>(String(a nested nested type ), R|util.constant|) [evaluated = String(a nested nested type s)])  kotlin.String>>?
     ]
@@ -695,25 +673,25 @@ KtDeclarationModifierList(404,420): '@Anno("a $prop")'
   null
 
 KtAnnotationEntry(404,420): '@Anno("a $prop")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(405,409): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(405,409): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(405,409): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -721,8 +699,7 @@ KtUserType(405,409): 'Anno'
 KtNameReferenceExpression(405,409): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -745,14 +722,13 @@ KtSimpleNameStringTemplateEntry(413,418): '$prop'
 KtNameReferenceExpression(414,418): 'prop'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop: kotlin.String
     ]
 
 KtDestructuringDeclarationEntry(424,442): '@Anno("b $prop") b'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Pair.component2(<dispatch receiver>: util.Pair): @R|util.Anno|(str = <strcat>(String(b type ), R|util.constant|) [evaluated = String(b type s)])  kotlin.Array<@R|util.Anno|(str = <strcat>(String(b nested type ), R|util.constant|) [evaluated = String(b nested type s)])  kotlin.collections.List<@R|util.Anno|(str = <strcat>(String(b nested nested type ), R|util.constant|) [evaluated = String(b nested nested type s)])  kotlin.Int>>?
     ]
@@ -761,25 +737,25 @@ KtDeclarationModifierList(424,440): '@Anno("b $prop")'
   null
 
 KtAnnotationEntry(424,440): '@Anno("b $prop")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(425,429): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(425,429): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(425,429): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -787,8 +763,7 @@ KtUserType(425,429): 'Anno'
 KtNameReferenceExpression(425,429): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -811,14 +786,13 @@ KtSimpleNameStringTemplateEntry(433,438): '$prop'
 KtNameReferenceExpression(434,438): 'prop'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop: kotlin.String
     ]
 
 KtCallExpression(446,462): 'Pair(null, null)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(a: @R|util.Anno|(str = <strcat>(String(a type ), R|util.constant|) [evaluated = String(a type s)])  kotlin.collections.List<@R|util.Anno|(str = <strcat>(String(a nested type ), R|util.constant|) [evaluated = String(a nested type s)])  kotlin.collections.Collection<@R|util.Anno|(str = <strcat>(String(a nested nested type ), R|util.constant|) [evaluated = String(a nested nested type s)])  kotlin.String>>?, b: @R|util.Anno|(str = <strcat>(String(b type ), R|util.constant|) [evaluated = String(b type s)])  kotlin.Array<@R|util.Anno|(str = <strcat>(String(b nested type ), R|util.constant|) [evaluated = String(b nested type s)])  kotlin.collections.List<@R|util.Anno|(str = <strcat>(String(b nested nested type ), R|util.constant|) [evaluated = String(b nested nested type s)])  kotlin.Int>>?): util.Pair
     ]
@@ -826,8 +800,7 @@ KtCallExpression(446,462): 'Pair(null, null)'
 KtNameReferenceExpression(446,450): 'Pair'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Pair
     ]
@@ -854,25 +827,25 @@ KtDeclarationModifierList(464,486): '@Anno("destr 1 $prop")'
   null
 
 KtAnnotationEntry(464,486): '@Anno("destr 1 $prop")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(465,469): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(465,469): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(465,469): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -880,8 +853,7 @@ KtUserType(465,469): 'Anno'
 KtNameReferenceExpression(465,469): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -904,14 +876,13 @@ KtSimpleNameStringTemplateEntry(479,484): '$prop'
 KtNameReferenceExpression(480,484): 'prop'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop: kotlin.String
     ]
 
 KtDestructuringDeclarationEntry(492,510): '@Anno("c $prop") c'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Pair.component1(<dispatch receiver>: util.Pair): @R|util.Anno|(str = <strcat>(String(a type ), R|util.constant|) [evaluated = String(a type s)])  kotlin.collections.List<@R|util.Anno|(str = <strcat>(String(a nested type ), R|util.constant|) [evaluated = String(a nested type s)])  kotlin.collections.Collection<@R|util.Anno|(str = <strcat>(String(a nested nested type ), R|util.constant|) [evaluated = String(a nested nested type s)])  kotlin.String>>?
     ]
@@ -920,25 +891,25 @@ KtDeclarationModifierList(492,508): '@Anno("c $prop")'
   null
 
 KtAnnotationEntry(492,508): '@Anno("c $prop")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(493,497): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(493,497): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(493,497): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -946,8 +917,7 @@ KtUserType(493,497): 'Anno'
 KtNameReferenceExpression(493,497): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -970,14 +940,13 @@ KtSimpleNameStringTemplateEntry(501,506): '$prop'
 KtNameReferenceExpression(502,506): 'prop'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop: kotlin.String
     ]
 
 KtDestructuringDeclarationEntry(512,530): '@Anno("d $prop") d'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Pair.component2(<dispatch receiver>: util.Pair): @R|util.Anno|(str = <strcat>(String(b type ), R|util.constant|) [evaluated = String(b type s)])  kotlin.Array<@R|util.Anno|(str = <strcat>(String(b nested type ), R|util.constant|) [evaluated = String(b nested type s)])  kotlin.collections.List<@R|util.Anno|(str = <strcat>(String(b nested nested type ), R|util.constant|) [evaluated = String(b nested nested type s)])  kotlin.Int>>?
     ]
@@ -986,25 +955,25 @@ KtDeclarationModifierList(512,528): '@Anno("d $prop")'
   null
 
 KtAnnotationEntry(512,528): '@Anno("d $prop")'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtConstructorCalleeExpression(513,517): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(str: kotlin.String): util.Anno
     ]
 
 KtTypeReference(513,517): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
 
 KtUserType(513,517): 'Anno'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -1012,8 +981,7 @@ KtUserType(513,517): 'Anno'
 KtNameReferenceExpression(513,517): 'Anno'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Anno
     ]
@@ -1036,14 +1004,13 @@ KtSimpleNameStringTemplateEntry(521,526): '$prop'
 KtNameReferenceExpression(522,526): 'prop'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val prop: kotlin.String
     ]
 
 KtCallExpression(534,550): 'Pair(null, null)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(a: @R|util.Anno|(str = <strcat>(String(a type ), R|util.constant|) [evaluated = String(a type s)])  kotlin.collections.List<@R|util.Anno|(str = <strcat>(String(a nested type ), R|util.constant|) [evaluated = String(a nested type s)])  kotlin.collections.Collection<@R|util.Anno|(str = <strcat>(String(a nested nested type ), R|util.constant|) [evaluated = String(a nested nested type s)])  kotlin.String>>?, b: @R|util.Anno|(str = <strcat>(String(b type ), R|util.constant|) [evaluated = String(b type s)])  kotlin.Array<@R|util.Anno|(str = <strcat>(String(b nested type ), R|util.constant|) [evaluated = String(b nested type s)])  kotlin.collections.List<@R|util.Anno|(str = <strcat>(String(b nested nested type ), R|util.constant|) [evaluated = String(b nested nested type s)])  kotlin.Int>>?): util.Pair
     ]
@@ -1051,8 +1018,7 @@ KtCallExpression(534,550): 'Pair(null, null)'
 KtNameReferenceExpression(534,538): 'Pair'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       util/Pair
     ]

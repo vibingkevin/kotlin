@@ -1,44 +1,19 @@
-library {
-  // module name: <main>
+package test
 
-  library fragment {
-    // package name: test
+@test.JustString(string = "kotlin") @test.StringArray(stringArray = {}) public final class C1 {
+    public constructor C1()
+}
 
-    // class name: test/JustString
-    // class name: test/StringArray
-    // class name: test/C1
-    // class name: test/C2
+@test.StringArray(stringArray = {"java", ""}) public final class C2 {
+    public constructor C2()
+}
 
-    public final annotation class test/JustString : kotlin/Annotation {
+public final annotation class JustString : kotlin.Annotation {
+    public constructor JustString(/*0*/ string: kotlin.String)
+    public final val string: kotlin.String
+}
 
-      public constructor(string: kotlin/String)
-
-      public final val string: kotlin/String
-        public final get
-    }
-
-    public final annotation class test/StringArray : kotlin/Annotation {
-
-      public constructor(stringArray: kotlin/Array<kotlin/String>)
-
-      public final val stringArray: kotlin/Array<kotlin/String>
-        public final get
-    }
-
-    @test/JustString(string = "kotlin")
-    @test/StringArray(stringArray = [])
-    public final class test/C1 : kotlin/Any {
-
-      public constructor()
-    }
-
-    @test/StringArray(stringArray = ["java", ""])
-    public final class test/C2 : kotlin/Any {
-
-      public constructor()
-    }
-
-    package {
-    }
-  }
+public final annotation class StringArray : kotlin.Annotation {
+    public constructor StringArray(/*0*/ stringArray: kotlin.Array<kotlin.String>)
+    public final val stringArray: kotlin.Array<kotlin.String>
 }

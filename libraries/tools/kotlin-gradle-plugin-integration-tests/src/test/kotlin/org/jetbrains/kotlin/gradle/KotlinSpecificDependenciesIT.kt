@@ -12,7 +12,6 @@ import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.extension.ExtensionContext
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.*
-import org.junit.jupiter.params.support.ParameterDeclarations
 import java.nio.file.Path
 import java.util.*
 import java.util.stream.Stream
@@ -135,8 +134,7 @@ class KotlinSpecificDependenciesIT : KGPBaseTest() {
             buildOptions = defaultBuildOptions
                 .copy(
                     androidVersion = agpVersion,
-                )
-                .suppressAgpWarningIsProperty(gradleVersion),
+                ),
             buildJdk = jdkVersion.location
         ) {
             removeDependencies(buildGradle)
@@ -159,11 +157,9 @@ class KotlinSpecificDependenciesIT : KGPBaseTest() {
         project(
             "AndroidLibraryKotlinProject",
             gradleVersion,
-            buildOptions = defaultBuildOptions
-                .copy(
-                    androidVersion = agpVersion,
-                )
-                .suppressAgpWarningIsProperty(gradleVersion),
+            buildOptions = defaultBuildOptions.copy(
+                androidVersion = agpVersion,
+            ),
             buildJdk = jdkVersion.location
         ) {
             removeDependencies(buildGradle)
@@ -653,6 +649,9 @@ class KotlinSpecificDependenciesIT : KGPBaseTest() {
     @JvmGradlePluginTests
     @DisplayName("KT-65271: Don't mutate dependency after it is being finalized")
     @GradleTest
+    @GradleTestVersions(
+        additionalVersions = [TestVersions.Gradle.G_8_6]
+    )
     @TestMetadata("kt-65271-test-suite-with-kotlin-test-dependency")
     fun testDontMutateDependencyAfterItIsFinalized(gradleVersion: GradleVersion) {
         project("kt-65271-test-suite-with-kotlin-test-dependency", gradleVersion) {
@@ -787,10 +786,9 @@ class KotlinSpecificDependenciesIT : KGPBaseTest() {
 
     internal class GradleAndTestFrameworksArgumentsProvider : GradleArgumentsProvider() {
         override fun provideArguments(
-            parameters: ParameterDeclarations,
             context: ExtensionContext,
         ): Stream<out Arguments> {
-            val gradleVersions = super.provideArguments(parameters, context).map { it.get().first() as GradleVersion }.toList()
+            val gradleVersions = super.provideArguments(context).map { it.get().first() as GradleVersion }.toList()
             return testFrameworks
                 .flatMap { testFramework ->
                     gradleVersions.map { it to testFramework }

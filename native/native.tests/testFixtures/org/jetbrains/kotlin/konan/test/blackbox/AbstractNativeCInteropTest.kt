@@ -22,9 +22,9 @@ import org.jetbrains.kotlin.test.services.JUnit5Assertions.assertTrue
 import org.junit.jupiter.api.Assumptions
 import org.junit.jupiter.api.Tag
 import java.io.File
+import kotlin.test.assertFalse
 import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.TestCompilationArtifact.KLIB
 import org.jetbrains.kotlin.library.loader.KlibLoader
-import org.jetbrains.kotlin.library.isHeader
 import org.jetbrains.kotlin.konan.library.components.bitcode
 
 abstract class AbstractNativeCInteropFModulesTest : AbstractNativeCInteropTest() {
@@ -51,7 +51,6 @@ abstract class AbstractNativeCInteropHeaderModeTest : AbstractNativeCInteropNoFM
         val bitcodeFiles = library.bitcode(targets.testTarget)?.bitcodeFilePaths ?: emptyList()
 
         assertTrue(bitcodeFiles.isEmpty()) { "Klib contains bitcode files: $bitcodeFiles" }
-        assertTrue(library.isHeader) { "Expected header klib manifest to contain header=true" }
     }
 }
 
@@ -200,12 +199,15 @@ abstract class AbstractNativeCInteropTest : AbstractNativeCInteropBaseTest() {
             KonanTarget.LINUX_ARM32_HFP -> "ARM32"
             KonanTarget.LINUX_ARM64 -> "ARM64"
             KonanTarget.LINUX_X64 -> "X64"
+            KonanTarget.OHOS_ARM64 -> "ARM64"
+            KonanTarget.OHOS_X64 -> "X64"
             KonanTarget.MACOS_ARM64 -> "CPointerByteVar"
             KonanTarget.MACOS_X64 -> "X64"
             KonanTarget.MINGW_X64 -> "CPointerByteVar"
             KonanTarget.TVOS_ARM64 -> "CPointerByteVar"
             KonanTarget.TVOS_SIMULATOR_ARM64 -> "CPointerByteVar"
             KonanTarget.TVOS_X64 -> "X64"
+            KonanTarget.WATCHOS_ARM32 -> "CPointerByteVar"
             KonanTarget.WATCHOS_ARM64 -> "CPointerByteVar"
             KonanTarget.WATCHOS_DEVICE_ARM64 -> "CPointerByteVar"
             KonanTarget.WATCHOS_SIMULATOR_ARM64 -> "CPointerByteVar"

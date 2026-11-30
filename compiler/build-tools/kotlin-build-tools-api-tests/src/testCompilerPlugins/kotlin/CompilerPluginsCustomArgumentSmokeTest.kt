@@ -15,10 +15,8 @@ import org.jetbrains.kotlin.buildtools.tests.compilation.model.BtaV2StrategyAgno
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.LogLevel
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.jvmProject
 import org.jetbrains.kotlin.test.TestMetadata
-import org.jetbrains.kotlin.testFederation.MustRunAlways
 import org.junit.jupiter.api.DisplayName
 
-@MustRunAlways
 class CompilerPluginsCustomArgumentSmokeTest : BaseCompilationTest() {
     @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Smoke test of compiler plugins application")
@@ -30,7 +28,7 @@ class CompilerPluginsCustomArgumentSmokeTest : BaseCompilationTest() {
     }
 
     @BtaV2StrategyAgnosticCompilationTest
-    @DisplayName("Smoke test of compiler plugins application through applyCommandLineArguments (default way)")
+    @DisplayName("Smoke test of compiler plugins application through applyArgumentStrings (default way)")
     @TestMetadata("compiler-plugins")
     fun smokeTestCompilerPluginsApplicationDefaultArgumentsString(strategyConfig: CompilerExecutionStrategyConfiguration) {
         smokeTest(strategyConfig) {
@@ -46,12 +44,12 @@ class CompilerPluginsCustomArgumentSmokeTest : BaseCompilationTest() {
                     }
                 }.joinToString(","))
             }
-            it.compilerArguments.applyCommandLineArguments(it.compilerArguments.build().toArgumentStrings() + compilerPluginArgs)
+            it.compilerArguments.applyArgumentStrings(it.compilerArguments.build().toArgumentStrings() + compilerPluginArgs)
         }
     }
 
     @BtaV2StrategyAgnosticCompilationTest
-    @DisplayName("Smoke test of compiler plugins application through applyCommandLineArguments (modern way)")
+    @DisplayName("Smoke test of compiler plugins application through applyArgumentStrings (modern way)")
     @TestMetadata("compiler-plugins")
     fun smokeTestCompilerPluginsApplicationModernArgumentsString(strategyConfig: CompilerExecutionStrategyConfiguration) {
         smokeTest(strategyConfig) {
@@ -75,12 +73,12 @@ class CompilerPluginsCustomArgumentSmokeTest : BaseCompilationTest() {
                     }"
                 )
             }
-            it.compilerArguments.applyCommandLineArguments(it.compilerArguments.build().toArgumentStrings() + compilerPluginArgs)
+            it.compilerArguments.applyArgumentStrings(it.compilerArguments.build().toArgumentStrings() + compilerPluginArgs)
         }
     }
 
     @BtaV2StrategyAgnosticCompilationTest
-    @DisplayName("Smoke test of compiler plugins application through applyCommandLineArguments (combo BTA + default way)")
+    @DisplayName("Smoke test of compiler plugins application through applyArgumentStrings (combo BTA + default way)")
     @TestMetadata("compiler-plugins")
     fun smokeTestCompilerPluginsApplicationComboDefaultArgumentsString(strategyConfig: CompilerExecutionStrategyConfiguration) {
         smokeTest(strategyConfig) {
@@ -94,12 +92,12 @@ class CompilerPluginsCustomArgumentSmokeTest : BaseCompilationTest() {
                 }.joinToString(","))
             }
             it.compilerArguments[COMPILER_PLUGINS] = listOf(ASSIGNMENT_PLUGIN)
-            it.compilerArguments.applyCommandLineArguments(it.compilerArguments.build().toArgumentStrings() + compilerPluginArgs)
+            it.compilerArguments.applyArgumentStrings(it.compilerArguments.build().toArgumentStrings() + compilerPluginArgs)
         }
     }
 
     @BtaV2StrategyAgnosticCompilationTest
-    @DisplayName("Smoke test of compiler plugins application through applyCommandLineArguments (combo BTA + modern way)")
+    @DisplayName("Smoke test of compiler plugins application through applyArgumentStrings (combo BTA + modern way)")
     @TestMetadata("compiler-plugins")
     fun smokeTestCompilerPluginsApplicationComboModernArgumentsString(strategyConfig: CompilerExecutionStrategyConfiguration) {
         jvmProject(strategyConfig) {
@@ -117,7 +115,7 @@ class CompilerPluginsCustomArgumentSmokeTest : BaseCompilationTest() {
                     )
                 }
                 it.compilerArguments[COMPILER_PLUGINS] = listOf(ASSIGNMENT_PLUGIN)
-                it.compilerArguments.applyCommandLineArguments(it.compilerArguments.build().toArgumentStrings() + compilerPluginArgs)
+                it.compilerArguments.applyArgumentStrings(it.compilerArguments.build().toArgumentStrings() + compilerPluginArgs)
             }) {
                 // BTA currently transforms the structured way to the "default way", such a combination is considered illegal
                 expectFail()
@@ -130,7 +128,7 @@ class CompilerPluginsCustomArgumentSmokeTest : BaseCompilationTest() {
     }
 
     @BtaV2StrategyAgnosticCompilationTest
-    @DisplayName("Smoke test of compiler plugins application through applyCommandLineArguments (legacy + modern mixed)")
+    @DisplayName("Smoke test of compiler plugins application through applyArgumentStrings (legacy + modern mixed)")
     @TestMetadata("compiler-plugins")
     fun smokeTestCompilerPluginsApplicationLegacyModernMixedArgumentsString(strategyConfig: CompilerExecutionStrategyConfiguration) {
         jvmProject(strategyConfig) {
@@ -156,7 +154,7 @@ class CompilerPluginsCustomArgumentSmokeTest : BaseCompilationTest() {
                         }"
                     )
                 }
-                it.compilerArguments.applyCommandLineArguments(it.compilerArguments.build().toArgumentStrings() + legacyArgs + modernArgs)
+                it.compilerArguments.applyArgumentStrings(it.compilerArguments.build().toArgumentStrings() + legacyArgs + modernArgs)
             }) {
                 expectFail()
                 assertLogContainsPatterns(

@@ -19,9 +19,10 @@ language = C
 
 _Bool Kotlin_Debugging_isThreadStateNative(void);
 
+// CPF precise StackMap routes plain @SymbolName calls through K2NStub.
 int kt77616_functionWithoutAnnotation(void) {
-    if (Kotlin_Debugging_isThreadStateNative()) {
-        printf("Incorrect thread state. Expected runnable thread state.");
+    if (!Kotlin_Debugging_isThreadStateNative()) {
+        printf("Incorrect thread state. Expected native thread state.");
         abort();
     }
     return 43;

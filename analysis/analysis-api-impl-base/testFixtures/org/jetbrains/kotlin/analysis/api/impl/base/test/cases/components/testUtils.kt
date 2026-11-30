@@ -150,7 +150,7 @@ internal fun stringRepresentation(any: Any?): String = with(any) {
                             /** This is already covered by [KaFunctionCall.valueArgumentMapping] and [KaFunctionCall.contextArguments] */
                             !(klass.isSubclassOf(KaFunctionCall::class) && property.name == KaFunctionCall<*>::combinedArgumentMapping.name) &&
                             // The multi-call resolution attempt already renders all attempts via individual named properties
-                            !(klass.isSubclassOf(KaMultiCallResolutionAttempt::class) && property.name == KaMultiCallResolutionAttempt::simpleAttempts.name) &&
+                            !(klass.isSubclassOf(KaMultiCallResolutionAttempt::class) && property.name == KaMultiCallResolutionAttempt::attempts.name) &&
                             // If call is present, skip individual attempt properties (they're redundant with the call)
                             !(klass.isSubclassOf(KaMultiCallResolutionAttempt::class) && multiCallResolutionAttemptCallValue != null &&
                                     property.name.endsWith("Attempt")) &&
@@ -163,11 +163,11 @@ internal fun stringRepresentation(any: Any?): String = with(any) {
                         @Suppress("UNCHECKED_CAST")
                         val value = (property as KProperty1<Any, *>).get(this@with)?.let { value ->
                             when {
-                                (KaErrorCallInfo::class.isSuperclassOf(klass) || KaSimpleCallResolutionError::class.isSuperclassOf(klass)) && name == "candidateCalls" -> {
-                                    sortedCalls(value as Collection<KaSimpleOrMultiCall>)
+                                (KaErrorCallInfo::class.isSuperclassOf(klass) || KaCallResolutionError::class.isSuperclassOf(klass)) && name == "candidateCalls" -> {
+                                    sortedCalls(value as Collection<KaSingleOrMultiCall>)
                                 }
 
-                                KaSimpleSymbolResolutionError::class.isSuperclassOf(klass) && name == KaSimpleSymbolResolutionError::candidateSymbols.name -> {
+                                KaSymbolResolutionError::class.isSuperclassOf(klass) && name == KaSymbolResolutionError::candidateSymbols.name -> {
                                     sortedSymbols(value as Collection<KaSymbol>)
                                 }
 
@@ -263,8 +263,8 @@ internal fun prettyPrintSignature(signature: KaCallableSignature<*>): String = p
 
 context(_: KaSession)
 internal fun sortedCalls(
-    collection: Collection<KaSimpleOrMultiCall>,
-): Collection<KaSimpleOrMultiCall> = collection.sortedWith { call1, call2 ->
+    collection: Collection<KaSingleOrMultiCall>,
+): Collection<KaSingleOrMultiCall> = collection.sortedWith { call1, call2 ->
     compareCalls(call1, call2)
 }
 
@@ -281,7 +281,7 @@ internal fun compareSymbols(symbol1: KaSymbol, symbol2: KaSymbol): Int {
 }
 
 context(_: KaSession)
-internal fun compareCalls(call1: KaSimpleOrMultiCall, call2: KaSimpleOrMultiCall): Int {
+internal fun compareCalls(call1: KaSingleOrMultiCall, call2: KaSingleOrMultiCall): Int {
     return stringRepresentation(call1).compareTo(stringRepresentation(call2))
 }
 
@@ -325,15 +325,15 @@ internal fun assertStableResult(
     }
 
     assertions.assertEquals(firstAttempt::class, secondAttempt::class)
-    if (firstAttempt is KaSimpleSymbolResolutionError) {
+    if (firstAttempt is KaSymbolResolutionError) {
         assertStableResult(
             testServices = testServices,
             firstDiagnostic = firstAttempt.diagnostic,
-            secondDiagnostic = (secondAttempt as KaSimpleSymbolResolutionError).diagnostic,
+            secondDiagnostic = (secondAttempt as KaSymbolResolutionError).diagnostic,
         )
     }
 
-    if (firstAttempt is KaSimpleSymbolResolutionSuccess) {
+    if (firstAttempt is KaSymbolResolutionSuccess) {
         assertions.assertTrue(firstAttempt.symbols.isNotEmpty()) {
             "Success result has no symbols"
         }
@@ -366,12 +366,12 @@ internal fun assertStableResult(
         null -> return
 
         // Cannot check name reference expressions since they might have different result
-        is KaSimpleCallResolutionError if mainElement is KtNameReferenceExpression -> {}
+        is KaCallResolutionError if mainElement is KtNameReferenceExpression -> {}
 
-        is KaSimpleCallResolutionError -> {
-            if (symbolResolutionAttempt !is KaSimpleSymbolResolutionError) {
+        is KaCallResolutionError -> {
+            if (symbolResolutionAttempt !is KaSymbolResolutionError) {
                 testServices.assertions.fail {
-                    "${KaSimpleSymbolResolutionError::class.simpleName} is expected, but ${symbolResolutionAttempt?.let { it::class.simpleName }} is found"
+                    "${KaSymbolResolutionError::class.simpleName} is expected, but ${symbolResolutionAttempt?.let { it::class.simpleName }} is found"
                 }
             }
 
@@ -383,8 +383,8 @@ internal fun assertStableResult(
         }
 
         is KaMultiCallResolutionAttempt -> if (symbolResolutionAttempt is KaCompoundSymbolResolutionError) {
-            val callErrors = callResolutionAttempt.errors
-            val symbolErrors = symbolResolutionAttempt.errors
+            val callErrors = callResolutionAttempt.attempts.filterIsInstance<KaCallResolutionError>()
+            val symbolErrors = symbolResolutionAttempt.attempts.filterIsInstance<KaSymbolResolutionError>()
             assertions.assertEquals(callErrors.size, symbolErrors.size) {
                 "Number of error attempts differs between call and symbol resolution"
             }
@@ -402,7 +402,7 @@ internal fun assertStableResult(
     }
 
     val symbols = symbolResolutionAttempt?.symbols?.let { sortedSymbols(it) }.orEmpty()
-    val symbolsFromCall = sortedSymbols(callResolutionAttempt.calls.flatMap(KaSimpleOrMultiCall::symbols))
+    val symbolsFromCall = sortedSymbols(callResolutionAttempt.calls.flatMap(KaSingleOrMultiCall::symbols))
     if (mainElement is KtOperationReferenceExpression) {
         assertions.assertContainsElements(symbolsFromCall, symbols)
         return
@@ -445,15 +445,15 @@ internal fun assertStableResult(
     assertions.assertEquals(firstAttempt::class, secondAttempt::class)
 
     when (firstAttempt) {
-        is KaSimpleCallResolutionError -> {
+        is KaCallResolutionError -> {
             assertStableResult(
                 testServices = testServices,
                 firstDiagnostic = firstAttempt.diagnostic,
-                secondDiagnostic = (secondAttempt as KaSimpleCallResolutionError).diagnostic,
+                secondDiagnostic = (secondAttempt as KaCallResolutionError).diagnostic,
             )
         }
 
-        is KaSimpleCallResolutionSuccess -> {
+        is KaCallResolutionSuccess -> {
             assertConsistency(testServices, firstAttempt.call)
         }
 
@@ -461,14 +461,14 @@ internal fun assertStableResult(
             assertMultiCallConsistency(testServices, firstAttempt)
 
             val secondMulti = secondAttempt as KaMultiCallResolutionAttempt
-            assertions.assertEquals(firstAttempt.simpleAttempts.size, secondMulti.simpleAttempts.size)
-            for ((first, second) in firstAttempt.simpleAttempts.zip(secondMulti.simpleAttempts)) {
+            assertions.assertEquals(firstAttempt.attempts.size, secondMulti.attempts.size)
+            for ((first, second) in firstAttempt.attempts.zip(secondMulti.attempts)) {
                 assertions.assertEquals(first::class, second::class)
-                if (first is KaSimpleCallResolutionError) {
+                if (first is KaCallResolutionError) {
                     assertStableResult(
                         testServices = testServices,
                         firstDiagnostic = first.diagnostic,
-                        secondDiagnostic = (second as KaSimpleCallResolutionError).diagnostic,
+                        secondDiagnostic = (second as KaCallResolutionError).diagnostic,
                     )
                 }
             }
@@ -492,14 +492,14 @@ private fun assertMultiCallConsistency(testServices: TestServices, attempt: KaMu
     val call = attempt.call
     if (call != null) {
         // All attempts must be successful
-        for (subAttempt in attempt.simpleAttempts) {
-            assertions.assertTrue(subAttempt is KaSimpleCallResolutionSuccess) {
+        for (subAttempt in attempt.attempts) {
+            assertions.assertTrue(subAttempt is KaCallResolutionSuccess) {
                 "Multi-call has non-null call, but attempt ${subAttempt::class.simpleName} is not success"
             }
         }
     } else {
         // At least one attempt must be an error
-        assertions.assertTrue(attempt.simpleAttempts.any { it is KaSimpleCallResolutionError }) {
+        assertions.assertTrue(attempt.attempts.any { it is KaCallResolutionError }) {
             "Multi-call has null call, but no error attempts found"
         }
     }
@@ -511,14 +511,14 @@ private fun assertMultiCallConsistency(testServices: TestServices, attempt: KaMu
 context(_: KaSession)
 private fun assertMultiSymbolConsistency(testServices: TestServices, attempt: KaCompoundSymbolResolutionError) {
     val assertions = testServices.assertions
-    val attempts = attempt.simpleAttempts
+    val attempts = attempt.attempts
     // At least one attempt must be an error
-    assertions.assertTrue(attempts.any { it is KaSimpleSymbolResolutionError }) {
+    assertions.assertTrue(attempts.any { it is KaSymbolResolutionError }) {
         "Multi-call has no error attempts found"
     }
 
     // At most one attempt must be successful
-    assertions.assertTrue(attempts.count { it is KaSimpleSymbolResolutionSuccess } <= 1) {
+    assertions.assertTrue(attempts.count { it is KaSymbolResolutionSuccess } <= 1) {
         "Multi-call has more than one successful attempts found"
     }
 
@@ -529,7 +529,7 @@ private fun assertMultiSymbolConsistency(testServices: TestServices, attempt: Ka
 }
 
 context(_: KaSession)
-internal fun assertStableResult(testServices: TestServices, firstCall: KaSimpleOrMultiCall, secondCall: KaSimpleOrMultiCall) {
+internal fun assertStableResult(testServices: TestServices, firstCall: KaSingleOrMultiCall, secondCall: KaSingleOrMultiCall) {
     val assertions = testServices.assertions
     assertions.assertEquals(firstCall::class, secondCall::class)
 
@@ -542,7 +542,7 @@ internal fun assertStableResult(testServices: TestServices, firstCall: KaSimpleO
 }
 
 context(_: KaSession)
-internal fun assertConsistency(testServices: TestServices, call: KaSimpleOrMultiCall, checkTypeArgumentsMapping: Boolean = true) {
+internal fun assertConsistency(testServices: TestServices, call: KaSingleOrMultiCall, checkTypeArgumentsMapping: Boolean = true) {
     when (call) {
         is KaMultiCall -> {
             // Multi-call sub-calls may have empty type argument mappings
@@ -554,7 +554,7 @@ internal fun assertConsistency(testServices: TestServices, call: KaSimpleOrMulti
             return
         }
 
-        is KaSimpleCall<*, *> -> {
+        is KaSingleCall<*, *> -> {
             // The rest of the function body validates it
         }
     }
@@ -637,7 +637,6 @@ internal fun renderScopeWithParentDeclarations(scope: KaScope): String = prettyP
         append(symbol.render(renderer))
         append(" fromClass ")
         append(containingDeclaration.classId?.asString())
-
         if (symbol.typeParameters.isNotEmpty()) {
             appendLine()
             withIndent {
@@ -646,31 +645,6 @@ internal fun renderScopeWithParentDeclarations(scope: KaScope): String = prettyP
                     append(typeParameter.render(renderer))
                     append(" from ")
                     append(containingDeclarationForTypeParameter?.qualifiedNameString())
-                }
-            }
-        }
-
-        if (symbol is KaCallableSymbol) {
-            if (symbol.contextParameters.isNotEmpty()) {
-                appendLine()
-                withIndent {
-                    printCollection(symbol.contextParameters, separator = "\n") { contextParameter ->
-                        val containingDeclarationForContextParameter = contextParameter.containingDeclaration
-                        append(contextParameter.render(renderer))
-                        append(" from ")
-                        append(containingDeclarationForContextParameter?.qualifiedNameString())
-                    }
-                }
-            }
-
-            val receiverParameterSymbol = symbol.receiverParameter
-            if (receiverParameterSymbol != null) {
-                withIndent {
-                    appendLine()
-                    append("receiver ")
-                    append(receiverParameterSymbol.render(renderer))
-                    append(" from ")
-                    append(receiverParameterSymbol.containingDeclaration?.qualifiedNameString())
                 }
             }
         }

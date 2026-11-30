@@ -9,6 +9,7 @@
 
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
+#include "api/cpp/RuntimeDfxApi.h"
 
 using namespace kotlin;
 
@@ -30,6 +31,107 @@ std_support::span<char> FormatLogEntry(
     auto result = logging::internal::FormatLogEntry(buffer, level, tagsSpan, threadId, timestamp, format, args);
     va_end(args);
     return result;
+}
+
+} // namespace
+
+namespace {
+
+// The formatter reserves one byte in addition to the string terminator.
+constexpr size_t FORMATTER_RESERVED_BYTES = 2;
+constexpr size_t RUNTIME_MESSAGE_LIMIT = dfx::MESSAGE_CAPACITY - FORMATTER_RESERVED_BYTES;
+constexpr size_t UTF8_FOUR_BYTE_LENGTH = 4;
+
+class RuntimeLogCaptureTest : public testing::Test {
+protected:
+    class DiscardingLogger : public logging::internal::Logger {
+    public:
+        void Log(logging::Level, std_support::span<const logging::Tag>, std::string_view) const noexcept override {}
+    };
+
+    void SetUp() override
+    {
+        dfx::RuntimeDfxClearRuntimeLogs();
+        dfx::RuntimeDfxSetLogNotifyHook(&OnLogNotify, nullptr);
+    }
+
+    void TearDown() override
+    {
+        dfx::RuntimeDfxSetLogNotifyHook(nullptr, nullptr);
+        dfx::RuntimeDfxClearRuntimeLogs();
+    }
+
+    static void OnLogNotify(void*) noexcept {}
+
+    std::vector<dfx::LogRecord> Capture(const char* format, ...)
+    {
+        std::va_list args;
+        va_start(args, format);
+        const std::array tags{logging::Tag::kRT};
+        // Test runtime log levels are all zero, so kNone satisfies the caller's enabled contract.
+        logging::internal::Log(logger_, logging::Level::kNone, tags, 0, kotlin::nanoseconds(0), format, args);
+        va_end(args);
+        return dfx::RuntimeDfxTakeRuntimeLogEntries(1);
+    }
+
+private:
+    DiscardingLogger logger_;
+};
+
+TEST_F(RuntimeLogCaptureTest, ShortMessageKeepsTagAndIsNotTruncated)
+{
+    const auto records = Capture("%s", "message");
+    ASSERT_EQ(records.size(), 1u);
+    EXPECT_STREQ(records.front().tag, "rt.core");
+    EXPECT_STREQ(records.front().message, "message");
+    EXPECT_FALSE(records.front().truncated);
+}
+
+TEST_F(RuntimeLogCaptureTest, EmptyMessageIsNotTruncated)
+{
+    const auto records = Capture("%s", "");
+    ASSERT_EQ(records.size(), 1u);
+    EXPECT_STREQ(records.front().message, "");
+    EXPECT_FALSE(records.front().truncated);
+}
+
+TEST_F(RuntimeLogCaptureTest, ExactFitIsNotTruncated)
+{
+    const std::string message(RUNTIME_MESSAGE_LIMIT, 'a');
+    const auto records = Capture("%s", message.c_str());
+    ASSERT_EQ(records.size(), 1u);
+    EXPECT_STREQ(records.front().message, message.c_str());
+    EXPECT_FALSE(records.front().truncated);
+}
+
+TEST_F(RuntimeLogCaptureTest, OverflowKeepsTagAndReportsTruncation)
+{
+    const std::string message(RUNTIME_MESSAGE_LIMIT + 1, 'a');
+    const auto records = Capture("%s", message.c_str());
+    ASSERT_EQ(records.size(), 1u);
+    EXPECT_STREQ(records.front().tag, "rt.core");
+    EXPECT_EQ(std::string(records.front().message), message.substr(0, RUNTIME_MESSAGE_LIMIT));
+    EXPECT_TRUE(records.front().truncated);
+}
+
+TEST_F(RuntimeLogCaptureTest, PartialUtf8IsRemovedAndReportsTruncation)
+{
+    const std::string prefix(RUNTIME_MESSAGE_LIMIT - 1, 'a');
+    const auto records = Capture("%s%s", prefix.c_str(), "\xE4\xB8\xAD");
+    ASSERT_EQ(records.size(), 1u);
+    EXPECT_STREQ(records.front().tag, "rt.core");
+    EXPECT_STREQ(records.front().message, prefix.c_str());
+    EXPECT_TRUE(records.front().truncated);
+}
+
+TEST_F(RuntimeLogCaptureTest, CompleteUtf8AtBoundaryIsNotTruncated)
+{
+    const std::string prefix(RUNTIME_MESSAGE_LIMIT - UTF8_FOUR_BYTE_LENGTH, 'a');
+    const std::string message = prefix + "\xF0\x9F\x98\x80";
+    const auto records = Capture("%s", message.c_str());
+    ASSERT_EQ(records.size(), 1u);
+    EXPECT_STREQ(records.front().message, message.c_str());
+    EXPECT_FALSE(records.front().truncated);
 }
 
 } // namespace
@@ -87,6 +189,14 @@ TEST(LoggingTest, FormatLogEntry_Overflow) {
     FormatLogEntry(buffer, logging::Level::kError, {logging::Tag::kRT, logging::Tag::kGC}, 123, kotlin::nanoseconds(42'500'000'000), "Log #%d", 42);
     // Only 18 characters are used for the log string contents, another 2 are \n and \0.
     EXPECT_THAT(buffer.data(), testing::StrEq("[ERROR][rt,gc][tid\n"));
+}
+
+TEST(LoggingTest, FormatLogEntry_OverflowKeepsUtf8Valid) {
+    std::array<char, 49> buffer;
+    const char* suffix = "\xE4\xB8\xAD";
+    FormatLogEntry(buffer, logging::Level::kError, {logging::Tag::kRT}, 1, kotlin::nanoseconds(0),
+        "%s%s", "aaaaaaaaaaaaaaaaaaa", suffix);
+    EXPECT_THAT(buffer.data(), testing::StrEq("[ERROR][rt][tid#1][0.000s] aaaaaaaaaaaaaaaaaaa\n"));
 }
 
 TEST(LoggingDeathTest, StderrLogger) {

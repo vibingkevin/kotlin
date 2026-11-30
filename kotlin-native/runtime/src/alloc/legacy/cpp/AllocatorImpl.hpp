@@ -5,19 +5,19 @@
 
 #pragma once
 
-#include "alloc/Allocator.hpp"
+#include "Allocator.hpp"
 
 #include <optional>
 
 #include "ExtraObjectDataFactory.hpp"
-#include "gc/GC.hpp"
-#include "gcScheduler/GCScheduler.hpp"
-#include "gc/GCStatistics.hpp"
-#include "mm/GlobalData.hpp"
+#include "GC.hpp"
+#include "GCScheduler.hpp"
+#include "GCStatistics.hpp"
+#include "GlobalData.hpp"
 #include "ObjectFactory.hpp"
 #include "ObjectFactoryAllocator.hpp"
 #include "ObjectFactorySweep.hpp"
-#include "alloc/SegregatedFinalizerProcessor.hpp"
+#include "SegregatedFinalizerProcessor.hpp"
 #include "Logging.hpp"
 
 namespace kotlin::alloc {

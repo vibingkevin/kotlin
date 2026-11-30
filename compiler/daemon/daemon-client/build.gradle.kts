@@ -2,8 +2,10 @@ description = "Kotlin Daemon Client"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
+    id("project-tests-convention")
 }
 
 dependencies {
@@ -22,7 +24,7 @@ dependencies {
 }
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 }
 
 configureKotlinCompileTasksGradleCompatibility()

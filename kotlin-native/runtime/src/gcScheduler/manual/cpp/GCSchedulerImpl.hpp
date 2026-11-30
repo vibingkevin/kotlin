@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "gcScheduler/GCScheduler.hpp"
+#include "GCScheduler.hpp"
 
 #include "Logging.hpp"
 

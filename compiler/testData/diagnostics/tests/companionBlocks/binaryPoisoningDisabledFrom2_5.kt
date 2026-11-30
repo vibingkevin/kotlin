@@ -1,8 +1,9 @@
-// RUN_PIPELINE_TILL: FRONTEND
-// DIAGNOSTICS: -PRE_RELEASE_CLASS
+// RUN_PIPELINE_TILL: BACKEND
+// ALLOW_DANGEROUS_LANGUAGE_VERSION_TESTING
+// LANGUAGE_VERSION: 2.5
 
 // MODULE: m1
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 // FILE: m1.kt
 class C {
     companion {
@@ -11,7 +12,7 @@ class C {
 }
 
 // MODULE: m2(m1)
-// LANGUAGE: -CompanionBlocks -CompanionExtensions
+// LANGUAGE: -CompanionBlocksAndExtensions
 // FILE: m2.kt
 fun test() {
     C()

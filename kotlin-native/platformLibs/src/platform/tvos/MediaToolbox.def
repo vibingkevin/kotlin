@@ -2,7 +2,6 @@ depends = AudioToolbox CFCGTypes CFNetwork CoreAudio CoreAudioTypes CoreFoundati
 language = Objective-C
 package = platform.MediaToolbox
 modules = MediaToolbox
-apiNotesSwiftName = true
 
 compilerOpts = -framework MediaToolbox
 linkerOpts = -framework MediaToolbox

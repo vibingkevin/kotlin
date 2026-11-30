@@ -1,0 +1,146 @@
+[
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.CommonCallsBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 12.694,
+      "scoreError": 13.037,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.ComplexDataFlowBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 510.221,
+      "scoreError": 193.508,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.ControlFlowOperators.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 2247.642,
+      "scoreError": 1567.016,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.InferenceBaselineCallsBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 59.539,
+      "scoreError": 30.723,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.InferenceExplicitArgumentsCallsBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 120.686,
+      "scoreError": 52.286,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.InferenceForInApplicableCandidate.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 124.223,
+      "scoreError": 75.316,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.InferenceFromArgumentCallsBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 93.012,
+      "scoreError": 30.938,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.InferenceFromReturnTypeCallsBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 28.311,
+      "scoreError": 17.219,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.IntArrayPlusBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 110.905,
+      "scoreError": 148.726,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.ManyValsBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 19.929,
+      "scoreError": 8.774,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.ManyVarsBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 19.767,
+      "scoreError": 4.468,
+      "scoreUnit": "ms/op"
+    }
+  },
+  {
+    "benchmark": "org.jetbrains.kotlin.benchmarks.jmh.SimpleDataFlowBenchmark.benchmark",
+    "mode": "avgt",
+    "params": {
+      "size": "1000"
+    },
+    "primaryMetric": {
+      "score": 48.645,
+      "scoreError": 8.176,
+      "scoreUnit": "ms/op"
+    }
+  }
+]

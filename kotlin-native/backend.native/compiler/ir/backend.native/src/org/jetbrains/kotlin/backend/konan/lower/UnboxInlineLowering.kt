@@ -6,9 +6,9 @@
 package org.jetbrains.kotlin.backend.konan.lower
 
 import org.jetbrains.kotlin.backend.common.BodyLoweringPass
+import org.jetbrains.kotlin.backend.common.CommonBackendContext
 import org.jetbrains.kotlin.backend.common.lower.createIrBuilder
-import org.jetbrains.kotlin.backend.common.phaser.PhasePrerequisites
-import org.jetbrains.kotlin.backend.konan.NativeLoweringContext
+import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.backend.konan.getUnboxFunction
 import org.jetbrains.kotlin.backend.konan.ir.isUnbox
 import org.jetbrains.kotlin.ir.builders.irGetField
@@ -24,9 +24,8 @@ import org.jetbrains.kotlin.ir.visitors.transformChildrenVoid
  * In case the body of <T-unbox> is exactly RETURN(GET_FIELD(IrExpression, backing_field)), it is inlined.
  * So, the snippets `CALL 'public final fun <T-unbox> (IrExpression)` are transformed to 'GET_FIELD(IrExpression, backing_field)'.
  */
-@PhasePrerequisites(RedundantCoercionsCleaner::class)
 internal class UnboxInlineLowering(
-        private val context: NativeLoweringContext,
+        private val context: CommonBackendContext,
 ) : BodyLoweringPass {
 
     override fun lower(irBody: IrBody, container: IrDeclaration) {
@@ -34,7 +33,9 @@ internal class UnboxInlineLowering(
     }
 }
 
-private class AccessorInliner(private val context: NativeLoweringContext) : IrElementTransformerVoid() {
+private class AccessorInliner(commonBackendContext: CommonBackendContext) : IrElementTransformerVoid() {
+    private val context = commonBackendContext as Context
+
     private fun IrFunction.isEasyInlineableUnbox(): Boolean = !returnType.isNullable() && isUnbox()
 
     override fun visitCall(expression: IrCall): IrExpression {

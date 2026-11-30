@@ -1,5 +1,5 @@
 library {
-  // module name: <main>
+  // module name: <nestedClassesAndObjects.kt>
 
   library fragment {
     // package name: test

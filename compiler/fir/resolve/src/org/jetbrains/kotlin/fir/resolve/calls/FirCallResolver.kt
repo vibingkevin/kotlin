@@ -59,8 +59,7 @@ import org.jetbrains.kotlin.resolve.calls.tower.CandidateApplicability
 import org.jetbrains.kotlin.resolve.calls.tower.isSuccess
 import org.jetbrains.kotlin.resolve.calls.tower.shouldStopResolve
 import org.jetbrains.kotlin.types.Variance
-import org.jetbrains.kotlin.util.ArrayLiteralResolution
-import org.jetbrains.kotlin.util.OnlyForDefaultLanguageFeatureDisabled
+import org.jetbrains.kotlin.util.OperatorNameConventions
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 import org.jetbrains.kotlin.utils.addToStdlib.shouldNotBeCalled
 
@@ -920,6 +919,9 @@ class FirCallResolver(
         expectedCandidates: Collection<Candidate>? = null
     ): FirNamedReference {
         val source = reference.source
+        val operatorToken = runIf(callInfo.origin == FirFunctionCallOrigin.Operator) {
+            OperatorNameConventions.TOKENS_BY_OPERATOR_NAME[name]
+        }
 
         fun diagnosticOrNull() = when {
             candidates.isEmpty() -> {
@@ -936,8 +938,8 @@ class FirCallResolver(
                             classLikeBySuperRef?.isExpect == true -> ConeNoImplicitDefaultConstructorOnExpectClass
                             else -> ConeUnresolvedNameError(
                                 name = name,
-                                operatorToken = callInfo.operatorToken(),
-                                receiverInfo = explicitReceiver?.takeIf { it !is FirResolvedQualifier }?.toReceiverInfo(),
+                                operatorToken = operatorToken,
+                                receiverType = explicitReceiver?.takeIf { it !is FirResolvedQualifier }?.resolvedType,
                             )
                         }
                     }
@@ -1003,7 +1005,7 @@ class FirCallResolver(
                                         singleExpectedCandidate
                                     )
                                 }
-                                else -> ConeUnresolvedNameError(name, callInfo.operatorToken())
+                                else -> ConeUnresolvedNameError(name, operatorToken)
                             }
                         }
                     }
@@ -1115,7 +1117,7 @@ class AllCandidatesCollector(
 
         // To preserve the behavior of a HashSet which keeps the first added item, we use getOrPut instead of put.
         // Changing this behavior breaks testData/components/callResolver/resolveCandidates/singleCandidate/functionTypeVariableCall_extensionReceiver.kt
-        val _ = allCandidatesMap.getOrPut(key) { candidate }
+        allCandidatesMap.getOrPut(key) { candidate }
         return super.consumeCandidate(group, candidate, context)
     }
 

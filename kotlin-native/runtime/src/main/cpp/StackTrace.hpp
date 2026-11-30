@@ -7,7 +7,9 @@
 #define RUNTIME_STACK_TRACE_H
 
 #include <algorithm>
+#include <cstdint>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include "Common.h"
@@ -130,7 +132,7 @@ public:
     StackTrace(const StackTrace& other) = default;
     StackTrace(StackTrace&& other) noexcept = default;
 
-    StackTrace& operator=(const StackTrace& other) noexcept = default;
+    StackTrace& operator=(const StackTrace& other) = default;
     StackTrace& operator=(StackTrace&& other) noexcept = default;
 
     size_t size() const noexcept {
@@ -181,6 +183,11 @@ public:
         return StackTrace(std::move(traceElements));
     }
 
+    // Built from already-captured PC frames (used after cross-thread signal capture).
+    static StackTrace fromFrames(std::vector<void*> frames) noexcept {
+        return StackTrace(std::move(frames));
+    }
+
     struct TestSupport : private Pinned {
         static StackTrace constructFrom(std::initializer_list<void*> values) {
             std::vector<void*> traceElements(values);
@@ -189,12 +196,29 @@ public:
     };
 
 private:
-    explicit StackTrace(std::vector<void*>&& buffer) noexcept : buffer_(buffer) {}
+    explicit StackTrace(std::vector<void*>&& buffer) noexcept : buffer_(std::move(buffer)) {}
 
     std::vector<void*> buffer_;
 };
 
 std::vector<std::string> GetStackTraceStrings(std_support::span<void* const> stackTrace) noexcept;
+
+/**
+ * Structured parts of a single symbolicated frame, for callers that format
+ * their own output (ThreadDump text export / CDP JSON). GetStackTraceStrings
+ * keeps its legacy single-line text for existing consumers.
+ */
+struct StackTraceFrameParts {
+    std::string image;
+    uintptr_t imageOffset = 0;
+    std::string symbol;
+    ptrdiff_t symbolOffset = 0;
+    std::string location;
+    bool inlined = false;
+    bool inlinedFramesSkipped = false;
+};
+
+std::vector<StackTraceFrameParts> GetStackTraceFrameParts(std_support::span<void* const> stackTrace) noexcept;
 
 // It's not always safe to extract SourceInfo during unhandled exception termination.
 void DisallowSourceInfo();

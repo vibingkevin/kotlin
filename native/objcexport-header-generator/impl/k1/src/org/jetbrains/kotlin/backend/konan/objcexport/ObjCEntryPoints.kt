@@ -5,11 +5,11 @@
 
 package org.jetbrains.kotlin.backend.konan.objcexport
 
-import org.jetbrains.kotlin.backend.konan.descriptors.getPackageFragments
 import org.jetbrains.kotlin.descriptors.*
+import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.resolve.descriptorUtil.fqNameSafe
-import java.nio.file.Path
+import org.jetbrains.kotlin.backend.konan.descriptors.getPackageFragments
 
 /** A predicate which checks whether the given declaration is entry point, and should be exposed in Objective-C. */
 interface ObjCEntryPoints {
@@ -26,11 +26,45 @@ interface ObjCEntryPoints {
     }
 }
 
+// The limit of 16 is specified by the requirements document: at most 16 entry point files.
+private const val MAX_ENTRY_POINT_FILES = 16
+
+/**
+ * Reads and merges entry points from a semicolon-separated list of files.
+ */
+fun readObjCEntryPoints(paths: String): ObjCEntryPoints {
+    val pathList = paths.split(';').map { it.trim() }
+    require(pathList.size <= MAX_ENTRY_POINT_FILES) {
+        "too many export entry point files: ${pathList.size}, maximum is $MAX_ENTRY_POINT_FILES"
+    }
+    pathList.forEachIndexed { index, path ->
+        require(path.isNotEmpty()) {
+            "empty export entry point file path at position ${index + 1}"
+        }
+    }
+    return pathList.map(::File).readObjCEntryPoints()
+}
+
 /**
  * Reads entry points from this file.
  */
-fun Path.readObjCEntryPoints(): ObjCEntryPoints =
-    readObjCEntryPointList()
+fun File.readObjCEntryPoints(): ObjCEntryPoints =
+    listOf(this).readObjCEntryPoints()
+
+/**
+ * Reads entry points from all files and combines them into a single predicate.
+ */
+fun Iterable<File>.readObjCEntryPoints(): ObjCEntryPoints =
+    flatMap { file ->
+        try {
+            file.readObjCEntryPointList()
+        } catch (cause: Exception) {
+            throw IllegalArgumentException(
+                "failed to read export entry points file '${file.path}': ${cause.message}",
+                cause,
+            )
+        }
+    }
         .toSet()
         .let { entryPointSet ->
             object : ObjCEntryPoints {

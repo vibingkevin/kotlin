@@ -1,0 +1,8 @@
+package = platform.AbilityKit.Native_Bundle
+headers = bundle/ability_resource_info.h bundle/bundle_manager_common.h bundle/native_interface_bundle.h
+headerFilter = bundle/**
+depends = ArkUI_NativeModule
+linkerOpts = -lbundle_ndk.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

@@ -8,8 +8,8 @@
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
 
-#include "mm/GlobalData.hpp"
-#include "gc/TracingGCTest.hpp"
+#include "GlobalData.hpp"
+#include "TracingGCTest.hpp"
 
 using namespace kotlin;
 

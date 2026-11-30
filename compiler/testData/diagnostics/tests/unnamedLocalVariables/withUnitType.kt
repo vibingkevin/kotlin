@@ -3,7 +3,7 @@
 // LANGUAGE: +UnnamedLocalVariables +NameBasedDestructuring
 // LATEST_LV_DIFFERENCE
 
-// FILE: test/JavaUtils.java
+// FILE: JavaUtils.java
 
 package test;
 

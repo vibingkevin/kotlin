@@ -1,0 +1,882 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Netstack>
+final enum class platform.NetworkKit.Netstack/Http_ProxyType : kotlin/Enum<platform.NetworkKit.Netstack/Http_ProxyType>, kotlinx.cinterop/CEnum { // platform.NetworkKit.Netstack/Http_ProxyType|null[100]
+    enum entry HTTP_PROXY_CUSTOM // platform.NetworkKit.Netstack/Http_ProxyType.HTTP_PROXY_CUSTOM|null[100]
+    enum entry HTTP_PROXY_NOT_USE // platform.NetworkKit.Netstack/Http_ProxyType.HTTP_PROXY_NOT_USE|null[100]
+    enum entry HTTP_PROXY_SYSTEM // platform.NetworkKit.Netstack/Http_ProxyType.HTTP_PROXY_SYSTEM|null[100]
+
+    final val entries // platform.NetworkKit.Netstack/Http_ProxyType.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.NetworkKit.Netstack/Http_ProxyType> // platform.NetworkKit.Netstack/Http_ProxyType.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.NetworkKit.Netstack/Http_ProxyType.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_ProxyType.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.NetworkKit.Netstack/Http_ProxyType // platform.NetworkKit.Netstack/Http_ProxyType.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.NetworkKit.Netstack/Http_ProxyType> // platform.NetworkKit.Netstack/Http_ProxyType.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.NetworkKit.Netstack/Http_ProxyType.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_ProxyType.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.NetworkKit.Netstack/Http_ProxyType.Var.value|{}value[100]
+            final fun <get-value>(): platform.NetworkKit.Netstack/Http_ProxyType // platform.NetworkKit.Netstack/Http_ProxyType.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.NetworkKit.Netstack/Http_ProxyType) // platform.NetworkKit.Netstack/Http_ProxyType.Var.value.<set-value>|<set-value>(platform.NetworkKit.Netstack.Http_ProxyType){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.NetworkKit.Netstack/Http_ProxyType.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.NetworkKit.Netstack/Http_ProxyType.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.NetworkKit.Netstack/Http_ProxyType // platform.NetworkKit.Netstack/Http_ProxyType.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.NetworkKit.Netstack/NetStack_CertificatePinningKind : kotlin/Enum<platform.NetworkKit.Netstack/NetStack_CertificatePinningKind>, kotlinx.cinterop/CEnum { // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind|null[100]
+    enum entry PUBLIC_KEY // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.PUBLIC_KEY|null[100]
+
+    final val entries // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.NetworkKit.Netstack/NetStack_CertificatePinningKind> // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.NetworkKit.Netstack/NetStack_CertificatePinningKind // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.NetworkKit.Netstack/NetStack_CertificatePinningKind> // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.Var.value|{}value[100]
+            final fun <get-value>(): platform.NetworkKit.Netstack/NetStack_CertificatePinningKind // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.NetworkKit.Netstack/NetStack_CertificatePinningKind) // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.Var.value.<set-value>|<set-value>(platform.NetworkKit.Netstack.NetStack_CertificatePinningKind){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.NetworkKit.Netstack/NetStack_CertificatePinningKind // platform.NetworkKit.Netstack/NetStack_CertificatePinningKind.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.NetworkKit.Netstack/NetStack_HashAlgorithm : kotlin/Enum<platform.NetworkKit.Netstack/NetStack_HashAlgorithm>, kotlinx.cinterop/CEnum { // platform.NetworkKit.Netstack/NetStack_HashAlgorithm|null[100]
+    enum entry SHA_256 // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.SHA_256|null[100]
+
+    final val entries // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.NetworkKit.Netstack/NetStack_HashAlgorithm> // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.NetworkKit.Netstack/NetStack_HashAlgorithm // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.NetworkKit.Netstack/NetStack_HashAlgorithm> // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.Var.value|{}value[100]
+            final fun <get-value>(): platform.NetworkKit.Netstack/NetStack_HashAlgorithm // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.NetworkKit.Netstack/NetStack_HashAlgorithm) // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.Var.value.<set-value>|<set-value>(platform.NetworkKit.Netstack.NetStack_HashAlgorithm){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.NetworkKit.Netstack/NetStack_HashAlgorithm // platform.NetworkKit.Netstack/NetStack_HashAlgorithm.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.NetworkKit.Netstack/OH_Interceptor_Result : kotlin/Enum<platform.NetworkKit.Netstack/OH_Interceptor_Result>, kotlinx.cinterop/CEnum { // platform.NetworkKit.Netstack/OH_Interceptor_Result|null[100]
+    enum entry OH_ABORT // platform.NetworkKit.Netstack/OH_Interceptor_Result.OH_ABORT|null[100]
+    enum entry OH_CONTINUE // platform.NetworkKit.Netstack/OH_Interceptor_Result.OH_CONTINUE|null[100]
+
+    final val entries // platform.NetworkKit.Netstack/OH_Interceptor_Result.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.NetworkKit.Netstack/OH_Interceptor_Result> // platform.NetworkKit.Netstack/OH_Interceptor_Result.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.NetworkKit.Netstack/OH_Interceptor_Result.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_Interceptor_Result.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.NetworkKit.Netstack/OH_Interceptor_Result // platform.NetworkKit.Netstack/OH_Interceptor_Result.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.NetworkKit.Netstack/OH_Interceptor_Result> // platform.NetworkKit.Netstack/OH_Interceptor_Result.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.NetworkKit.Netstack/OH_Interceptor_Result.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/OH_Interceptor_Result.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.NetworkKit.Netstack/OH_Interceptor_Result.Var.value|{}value[100]
+            final fun <get-value>(): platform.NetworkKit.Netstack/OH_Interceptor_Result // platform.NetworkKit.Netstack/OH_Interceptor_Result.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.NetworkKit.Netstack/OH_Interceptor_Result) // platform.NetworkKit.Netstack/OH_Interceptor_Result.Var.value.<set-value>|<set-value>(platform.NetworkKit.Netstack.OH_Interceptor_Result){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.NetworkKit.Netstack/OH_Interceptor_Result.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.NetworkKit.Netstack/OH_Interceptor_Result.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.NetworkKit.Netstack/OH_Interceptor_Result // platform.NetworkKit.Netstack/OH_Interceptor_Result.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.NetworkKit.Netstack/OH_Interceptor_Stage : kotlin/Enum<platform.NetworkKit.Netstack/OH_Interceptor_Stage>, kotlinx.cinterop/CEnum { // platform.NetworkKit.Netstack/OH_Interceptor_Stage|null[100]
+    enum entry OH_STAGE_REQUEST // platform.NetworkKit.Netstack/OH_Interceptor_Stage.OH_STAGE_REQUEST|null[100]
+    enum entry OH_STAGE_RESPONSE // platform.NetworkKit.Netstack/OH_Interceptor_Stage.OH_STAGE_RESPONSE|null[100]
+
+    final val entries // platform.NetworkKit.Netstack/OH_Interceptor_Stage.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.NetworkKit.Netstack/OH_Interceptor_Stage> // platform.NetworkKit.Netstack/OH_Interceptor_Stage.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.NetworkKit.Netstack/OH_Interceptor_Stage.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_Interceptor_Stage.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.NetworkKit.Netstack/OH_Interceptor_Stage // platform.NetworkKit.Netstack/OH_Interceptor_Stage.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.NetworkKit.Netstack/OH_Interceptor_Stage> // platform.NetworkKit.Netstack/OH_Interceptor_Stage.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.NetworkKit.Netstack/OH_Interceptor_Stage.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/OH_Interceptor_Stage.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.NetworkKit.Netstack/OH_Interceptor_Stage.Var.value|{}value[100]
+            final fun <get-value>(): platform.NetworkKit.Netstack/OH_Interceptor_Stage // platform.NetworkKit.Netstack/OH_Interceptor_Stage.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.NetworkKit.Netstack/OH_Interceptor_Stage) // platform.NetworkKit.Netstack/OH_Interceptor_Stage.Var.value.<set-value>|<set-value>(platform.NetworkKit.Netstack.OH_Interceptor_Stage){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.NetworkKit.Netstack/OH_Interceptor_Stage.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.NetworkKit.Netstack/OH_Interceptor_Stage.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.NetworkKit.Netstack/OH_Interceptor_Stage // platform.NetworkKit.Netstack/OH_Interceptor_Stage.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.NetworkKit.Netstack/OH_Interceptor_Type : kotlin/Enum<platform.NetworkKit.Netstack/OH_Interceptor_Type>, kotlinx.cinterop/CEnum { // platform.NetworkKit.Netstack/OH_Interceptor_Type|null[100]
+    enum entry OH_TYPE_MODIFY_NETWORK_KIT // platform.NetworkKit.Netstack/OH_Interceptor_Type.OH_TYPE_MODIFY_NETWORK_KIT|null[100]
+    enum entry OH_TYPE_READ_ONLY // platform.NetworkKit.Netstack/OH_Interceptor_Type.OH_TYPE_READ_ONLY|null[100]
+
+    final val entries // platform.NetworkKit.Netstack/OH_Interceptor_Type.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.NetworkKit.Netstack/OH_Interceptor_Type> // platform.NetworkKit.Netstack/OH_Interceptor_Type.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.NetworkKit.Netstack/OH_Interceptor_Type.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_Interceptor_Type.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.NetworkKit.Netstack/OH_Interceptor_Type // platform.NetworkKit.Netstack/OH_Interceptor_Type.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.NetworkKit.Netstack/OH_Interceptor_Type> // platform.NetworkKit.Netstack/OH_Interceptor_Type.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.NetworkKit.Netstack/OH_Interceptor_Type.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/OH_Interceptor_Type.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.NetworkKit.Netstack/OH_Interceptor_Type.Var.value|{}value[100]
+            final fun <get-value>(): platform.NetworkKit.Netstack/OH_Interceptor_Type // platform.NetworkKit.Netstack/OH_Interceptor_Type.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.NetworkKit.Netstack/OH_Interceptor_Type) // platform.NetworkKit.Netstack/OH_Interceptor_Type.Var.value.<set-value>|<set-value>(platform.NetworkKit.Netstack.OH_Interceptor_Type){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.NetworkKit.Netstack/OH_Interceptor_Type.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.NetworkKit.Netstack/OH_Interceptor_Type.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.NetworkKit.Netstack/OH_Interceptor_Type // platform.NetworkKit.Netstack/OH_Interceptor_Type.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final class platform.NetworkKit.Netstack/Http_Buffer : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_Buffer|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_Buffer.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var buffer // platform.NetworkKit.Netstack/Http_Buffer.buffer|{}buffer[100]
+        final fun <get-buffer>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_Buffer.buffer.<get-buffer>|<get-buffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-buffer>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_Buffer.buffer.<set-buffer>|<set-buffer>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var length // platform.NetworkKit.Netstack/Http_Buffer.length|{}length[100]
+        final fun <get-length>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_Buffer.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-length>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_Buffer.length.<set-length>|<set-length>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_Buffer.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/Http_ClientCert : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_ClientCert|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_ClientCert.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var certPath // platform.NetworkKit.Netstack/Http_ClientCert.certPath|{}certPath[100]
+        final fun <get-certPath>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_ClientCert.certPath.<get-certPath>|<get-certPath>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-certPath>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_ClientCert.certPath.<set-certPath>|<set-certPath>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var keyPassword // platform.NetworkKit.Netstack/Http_ClientCert.keyPassword|{}keyPassword[100]
+        final fun <get-keyPassword>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_ClientCert.keyPassword.<get-keyPassword>|<get-keyPassword>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-keyPassword>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_ClientCert.keyPassword.<set-keyPassword>|<set-keyPassword>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var keyPath // platform.NetworkKit.Netstack/Http_ClientCert.keyPath|{}keyPath[100]
+        final fun <get-keyPath>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_ClientCert.keyPath.<get-keyPath>|<get-keyPath>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-keyPath>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_ClientCert.keyPath.<set-keyPath>|<set-keyPath>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var type // platform.NetworkKit.Netstack/Http_ClientCert.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_ClientCert.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-type>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_ClientCert.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_ClientCert.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.NetworkKit.Netstack/Http_CustomProxy : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_CustomProxy|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_CustomProxy.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var exclusionLists // platform.NetworkKit.Netstack/Http_CustomProxy.exclusionLists|{}exclusionLists[100]
+        final fun <get-exclusionLists>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_CustomProxy.exclusionLists.<get-exclusionLists>|<get-exclusionLists>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-exclusionLists>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_CustomProxy.exclusionLists.<set-exclusionLists>|<set-exclusionLists>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var host // platform.NetworkKit.Netstack/Http_CustomProxy.host|{}host[100]
+        final fun <get-host>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_CustomProxy.host.<get-host>|<get-host>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-host>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_CustomProxy.host.<set-host>|<set-host>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var port // platform.NetworkKit.Netstack/Http_CustomProxy.port|{}port[100]
+        final fun <get-port>(): kotlin/Int // platform.NetworkKit.Netstack/Http_CustomProxy.port.<get-port>|<get-port>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-port>(kotlin/Int) // platform.NetworkKit.Netstack/Http_CustomProxy.port.<set-port>|<set-port>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_CustomProxy.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.NetworkKit.Netstack/Http_EventsHandler : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_EventsHandler|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_EventsHandler.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var onCanceled // platform.NetworkKit.Netstack/Http_EventsHandler.onCanceled|{}onCanceled[100]
+        final fun <get-onCanceled>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>? // platform.NetworkKit.Netstack/Http_EventsHandler.onCanceled.<get-onCanceled>|<get-onCanceled>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-onCanceled>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>?) // platform.NetworkKit.Netstack/Http_EventsHandler.onCanceled.<set-onCanceled>|<set-onCanceled>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function0<kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var onDataEnd // platform.NetworkKit.Netstack/Http_EventsHandler.onDataEnd|{}onDataEnd[100]
+        final fun <get-onDataEnd>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>? // platform.NetworkKit.Netstack/Http_EventsHandler.onDataEnd.<get-onDataEnd>|<get-onDataEnd>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-onDataEnd>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>?) // platform.NetworkKit.Netstack/Http_EventsHandler.onDataEnd.<set-onDataEnd>|<set-onDataEnd>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function0<kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var onDataReceive // platform.NetworkKit.Netstack/Http_EventsHandler.onDataReceive|{}onDataReceive[100]
+        final fun <get-onDataReceive>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong, kotlin/Unit>>>? // platform.NetworkKit.Netstack/Http_EventsHandler.onDataReceive.<get-onDataReceive>|<get-onDataReceive>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-onDataReceive>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/Http_EventsHandler.onDataReceive.<set-onDataReceive>|<set-onDataReceive>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.ULong,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var onDownloadProgress // platform.NetworkKit.Netstack/Http_EventsHandler.onDownloadProgress|{}onDownloadProgress[100]
+        final fun <get-onDownloadProgress>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/ULong, kotlin/ULong, kotlin/Unit>>>? // platform.NetworkKit.Netstack/Http_EventsHandler.onDownloadProgress.<get-onDownloadProgress>|<get-onDownloadProgress>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-onDownloadProgress>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/ULong, kotlin/ULong, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/Http_EventsHandler.onDownloadProgress.<set-onDownloadProgress>|<set-onDownloadProgress>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.ULong,kotlin.ULong,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var onHeadersReceive // platform.NetworkKit.Netstack/Http_EventsHandler.onHeadersReceive|{}onHeadersReceive[100]
+        final fun <get-onHeadersReceive>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<cnames.structs/Http_Headers>?, kotlin/Unit>>>? // platform.NetworkKit.Netstack/Http_EventsHandler.onHeadersReceive.<get-onHeadersReceive>|<get-onHeadersReceive>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-onHeadersReceive>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<cnames.structs/Http_Headers>?, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/Http_EventsHandler.onHeadersReceive.<set-onHeadersReceive>|<set-onHeadersReceive>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<cnames.structs.Http_Headers>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var onUploadProgress // platform.NetworkKit.Netstack/Http_EventsHandler.onUploadProgress|{}onUploadProgress[100]
+        final fun <get-onUploadProgress>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/ULong, kotlin/ULong, kotlin/Unit>>>? // platform.NetworkKit.Netstack/Http_EventsHandler.onUploadProgress.<get-onUploadProgress>|<get-onUploadProgress>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-onUploadProgress>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/ULong, kotlin/ULong, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/Http_EventsHandler.onUploadProgress.<set-onUploadProgress>|<set-onUploadProgress>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.ULong,kotlin.ULong,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_EventsHandler.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final class platform.NetworkKit.Netstack/Http_HeaderEntry : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_HeaderEntry|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_HeaderEntry.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var key // platform.NetworkKit.Netstack/Http_HeaderEntry.key|{}key[100]
+        final fun <get-key>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_HeaderEntry.key.<get-key>|<get-key>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-key>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_HeaderEntry.key.<set-key>|<set-key>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var next // platform.NetworkKit.Netstack/Http_HeaderEntry.next|{}next[100]
+        final fun <get-next>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderEntry>? // platform.NetworkKit.Netstack/Http_HeaderEntry.next.<get-next>|<get-next>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-next>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderEntry>?) // platform.NetworkKit.Netstack/Http_HeaderEntry.next.<set-next>|<set-next>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_HeaderEntry>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var value // platform.NetworkKit.Netstack/Http_HeaderEntry.value|{}value[100]
+        final fun <get-value>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderValue>? // platform.NetworkKit.Netstack/Http_HeaderEntry.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-value>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderValue>?) // platform.NetworkKit.Netstack/Http_HeaderEntry.value.<set-value>|<set-value>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_HeaderValue>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_HeaderEntry.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.NetworkKit.Netstack/Http_HeaderValue : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_HeaderValue|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_HeaderValue.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var next // platform.NetworkKit.Netstack/Http_HeaderValue.next|{}next[100]
+        final fun <get-next>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderValue>? // platform.NetworkKit.Netstack/Http_HeaderValue.next.<get-next>|<get-next>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-next>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderValue>?) // platform.NetworkKit.Netstack/Http_HeaderValue.next.<set-next>|<set-next>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_HeaderValue>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var value // platform.NetworkKit.Netstack/Http_HeaderValue.value|{}value[100]
+        final fun <get-value>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_HeaderValue.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-value>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_HeaderValue.value.<set-value>|<set-value>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_HeaderValue.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/Http_PerformanceTiming : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_PerformanceTiming|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_PerformanceTiming.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var dnsTiming // platform.NetworkKit.Netstack/Http_PerformanceTiming.dnsTiming|{}dnsTiming[100]
+        final fun <get-dnsTiming>(): kotlin/Double // platform.NetworkKit.Netstack/Http_PerformanceTiming.dnsTiming.<get-dnsTiming>|<get-dnsTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-dnsTiming>(kotlin/Double) // platform.NetworkKit.Netstack/Http_PerformanceTiming.dnsTiming.<set-dnsTiming>|<set-dnsTiming>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var firstReceiveTiming // platform.NetworkKit.Netstack/Http_PerformanceTiming.firstReceiveTiming|{}firstReceiveTiming[100]
+        final fun <get-firstReceiveTiming>(): kotlin/Double // platform.NetworkKit.Netstack/Http_PerformanceTiming.firstReceiveTiming.<get-firstReceiveTiming>|<get-firstReceiveTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-firstReceiveTiming>(kotlin/Double) // platform.NetworkKit.Netstack/Http_PerformanceTiming.firstReceiveTiming.<set-firstReceiveTiming>|<set-firstReceiveTiming>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var firstSendTiming // platform.NetworkKit.Netstack/Http_PerformanceTiming.firstSendTiming|{}firstSendTiming[100]
+        final fun <get-firstSendTiming>(): kotlin/Double // platform.NetworkKit.Netstack/Http_PerformanceTiming.firstSendTiming.<get-firstSendTiming>|<get-firstSendTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-firstSendTiming>(kotlin/Double) // platform.NetworkKit.Netstack/Http_PerformanceTiming.firstSendTiming.<set-firstSendTiming>|<set-firstSendTiming>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var redirectTiming // platform.NetworkKit.Netstack/Http_PerformanceTiming.redirectTiming|{}redirectTiming[100]
+        final fun <get-redirectTiming>(): kotlin/Double // platform.NetworkKit.Netstack/Http_PerformanceTiming.redirectTiming.<get-redirectTiming>|<get-redirectTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-redirectTiming>(kotlin/Double) // platform.NetworkKit.Netstack/Http_PerformanceTiming.redirectTiming.<set-redirectTiming>|<set-redirectTiming>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var tcpTiming // platform.NetworkKit.Netstack/Http_PerformanceTiming.tcpTiming|{}tcpTiming[100]
+        final fun <get-tcpTiming>(): kotlin/Double // platform.NetworkKit.Netstack/Http_PerformanceTiming.tcpTiming.<get-tcpTiming>|<get-tcpTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-tcpTiming>(kotlin/Double) // platform.NetworkKit.Netstack/Http_PerformanceTiming.tcpTiming.<set-tcpTiming>|<set-tcpTiming>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var tlsTiming // platform.NetworkKit.Netstack/Http_PerformanceTiming.tlsTiming|{}tlsTiming[100]
+        final fun <get-tlsTiming>(): kotlin/Double // platform.NetworkKit.Netstack/Http_PerformanceTiming.tlsTiming.<get-tlsTiming>|<get-tlsTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-tlsTiming>(kotlin/Double) // platform.NetworkKit.Netstack/Http_PerformanceTiming.tlsTiming.<set-tlsTiming>|<set-tlsTiming>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var totalFinishTiming // platform.NetworkKit.Netstack/Http_PerformanceTiming.totalFinishTiming|{}totalFinishTiming[100]
+        final fun <get-totalFinishTiming>(): kotlin/Double // platform.NetworkKit.Netstack/Http_PerformanceTiming.totalFinishTiming.<get-totalFinishTiming>|<get-totalFinishTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-totalFinishTiming>(kotlin/Double) // platform.NetworkKit.Netstack/Http_PerformanceTiming.totalFinishTiming.<set-totalFinishTiming>|<set-totalFinishTiming>(kotlin.Double){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_PerformanceTiming.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=56) */
+}
+
+final class platform.NetworkKit.Netstack/Http_Proxy : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_Proxy|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_Proxy.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val customProxy // platform.NetworkKit.Netstack/Http_Proxy.customProxy|{}customProxy[100]
+        final fun <get-customProxy>(): platform.NetworkKit.Netstack/Http_CustomProxy // platform.NetworkKit.Netstack/Http_Proxy.customProxy.<get-customProxy>|<get-customProxy>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var proxyType // platform.NetworkKit.Netstack/Http_Proxy.proxyType|{}proxyType[100]
+        final fun <get-proxyType>(): platform.NetworkKit.Netstack/Http_ProxyType // platform.NetworkKit.Netstack/Http_Proxy.proxyType.<get-proxyType>|<get-proxyType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-proxyType>(platform.NetworkKit.Netstack/Http_ProxyType) // platform.NetworkKit.Netstack/Http_Proxy.proxyType.<set-proxyType>|<set-proxyType>(platform.NetworkKit.Netstack.Http_ProxyType){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_Proxy.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.NetworkKit.Netstack/Http_Request : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_Request|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_Request.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var options // platform.NetworkKit.Netstack/Http_Request.options|{}options[100]
+        final fun <get-options>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_RequestOptions>? // platform.NetworkKit.Netstack/Http_Request.options.<get-options>|<get-options>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-options>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_RequestOptions>?) // platform.NetworkKit.Netstack/Http_Request.options.<set-options>|<set-options>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_RequestOptions>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var requestId // platform.NetworkKit.Netstack/Http_Request.requestId|{}requestId[100]
+        final fun <get-requestId>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_Request.requestId.<get-requestId>|<get-requestId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-requestId>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_Request.requestId.<set-requestId>|<set-requestId>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var url // platform.NetworkKit.Netstack/Http_Request.url|{}url[100]
+        final fun <get-url>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_Request.url.<get-url>|<get-url>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-url>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_Request.url.<set-url>|<set-url>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_Request.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.NetworkKit.Netstack/Http_RequestOptions : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_RequestOptions|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_RequestOptions.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var addressFamily // platform.NetworkKit.Netstack/Http_RequestOptions.addressFamily|{}addressFamily[100]
+        final fun <get-addressFamily>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_RequestOptions.addressFamily.<get-addressFamily>|<get-addressFamily>(){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+        final fun <set-addressFamily>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_RequestOptions.addressFamily.<set-addressFamily>|<set-addressFamily>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+    final var caPath // platform.NetworkKit.Netstack/Http_RequestOptions.caPath|{}caPath[100]
+        final fun <get-caPath>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_RequestOptions.caPath.<get-caPath>|<get-caPath>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-caPath>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_RequestOptions.caPath.<set-caPath>|<set-caPath>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var clientCert // platform.NetworkKit.Netstack/Http_RequestOptions.clientCert|{}clientCert[100]
+        final fun <get-clientCert>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_ClientCert>? // platform.NetworkKit.Netstack/Http_RequestOptions.clientCert.<get-clientCert>|<get-clientCert>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-clientCert>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_ClientCert>?) // platform.NetworkKit.Netstack/Http_RequestOptions.clientCert.<set-clientCert>|<set-clientCert>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_ClientCert>?){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var connectTimeout // platform.NetworkKit.Netstack/Http_RequestOptions.connectTimeout|{}connectTimeout[100]
+        final fun <get-connectTimeout>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_RequestOptions.connectTimeout.<get-connectTimeout>|<get-connectTimeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-connectTimeout>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_RequestOptions.connectTimeout.<set-connectTimeout>|<set-connectTimeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final var dnsOverHttps // platform.NetworkKit.Netstack/Http_RequestOptions.dnsOverHttps|{}dnsOverHttps[100]
+        final fun <get-dnsOverHttps>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_RequestOptions.dnsOverHttps.<get-dnsOverHttps>|<get-dnsOverHttps>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-dnsOverHttps>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_RequestOptions.dnsOverHttps.<set-dnsOverHttps>|<set-dnsOverHttps>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var headers // platform.NetworkKit.Netstack/Http_RequestOptions.headers|{}headers[100]
+        final fun <get-headers>(): kotlinx.cinterop/CPointer<cnames.structs/Http_Headers>? // platform.NetworkKit.Netstack/Http_RequestOptions.headers.<get-headers>|<get-headers>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-headers>(kotlinx.cinterop/CPointer<cnames.structs/Http_Headers>?) // platform.NetworkKit.Netstack/Http_RequestOptions.headers.<set-headers>|<set-headers>(kotlinx.cinterop.CPointer<cnames.structs.Http_Headers>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var httpProtocol // platform.NetworkKit.Netstack/Http_RequestOptions.httpProtocol|{}httpProtocol[100]
+        final fun <get-httpProtocol>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_RequestOptions.httpProtocol.<get-httpProtocol>|<get-httpProtocol>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-httpProtocol>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_RequestOptions.httpProtocol.<set-httpProtocol>|<set-httpProtocol>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var httpProxy // platform.NetworkKit.Netstack/Http_RequestOptions.httpProxy|{}httpProxy[100]
+        final fun <get-httpProxy>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_Proxy>? // platform.NetworkKit.Netstack/Http_RequestOptions.httpProxy.<get-httpProxy>|<get-httpProxy>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-httpProxy>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_Proxy>?) // platform.NetworkKit.Netstack/Http_RequestOptions.httpProxy.<set-httpProxy>|<set-httpProxy>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_Proxy>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var method // platform.NetworkKit.Netstack/Http_RequestOptions.method|{}method[100]
+        final fun <get-method>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_RequestOptions.method.<get-method>|<get-method>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-method>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_RequestOptions.method.<set-method>|<set-method>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var priority // platform.NetworkKit.Netstack/Http_RequestOptions.priority|{}priority[100]
+        final fun <get-priority>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_RequestOptions.priority.<get-priority>|<get-priority>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-priority>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_RequestOptions.priority.<set-priority>|<set-priority>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var readTimeout // platform.NetworkKit.Netstack/Http_RequestOptions.readTimeout|{}readTimeout[100]
+        final fun <get-readTimeout>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_RequestOptions.readTimeout.<get-readTimeout>|<get-readTimeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-readTimeout>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_RequestOptions.readTimeout.<set-readTimeout>|<set-readTimeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var resumeFrom // platform.NetworkKit.Netstack/Http_RequestOptions.resumeFrom|{}resumeFrom[100]
+        final fun <get-resumeFrom>(): kotlin/Long // platform.NetworkKit.Netstack/Http_RequestOptions.resumeFrom.<get-resumeFrom>|<get-resumeFrom>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-resumeFrom>(kotlin/Long) // platform.NetworkKit.Netstack/Http_RequestOptions.resumeFrom.<set-resumeFrom>|<set-resumeFrom>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var resumeTo // platform.NetworkKit.Netstack/Http_RequestOptions.resumeTo|{}resumeTo[100]
+        final fun <get-resumeTo>(): kotlin/Long // platform.NetworkKit.Netstack/Http_RequestOptions.resumeTo.<get-resumeTo>|<get-resumeTo>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-resumeTo>(kotlin/Long) // platform.NetworkKit.Netstack/Http_RequestOptions.resumeTo.<set-resumeTo>|<set-resumeTo>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_RequestOptions.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=96) */
+}
+
+final class platform.NetworkKit.Netstack/Http_Response : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/Http_Response|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/Http_Response.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val body // platform.NetworkKit.Netstack/Http_Response.body|{}body[100]
+        final fun <get-body>(): platform.NetworkKit.Netstack/Http_Buffer // platform.NetworkKit.Netstack/Http_Response.body.<get-body>|<get-body>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var cookies // platform.NetworkKit.Netstack/Http_Response.cookies|{}cookies[100]
+        final fun <get-cookies>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/Http_Response.cookies.<get-cookies>|<get-cookies>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-cookies>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/Http_Response.cookies.<set-cookies>|<set-cookies>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var destroyResponse // platform.NetworkKit.Netstack/Http_Response.destroyResponse|{}destroyResponse[100]
+        final fun <get-destroyResponse>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_Response>>>?, kotlin/Unit>>>? // platform.NetworkKit.Netstack/Http_Response.destroyResponse.<get-destroyResponse>|<get-destroyResponse>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-destroyResponse>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_Response>>>?, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/Http_Response.destroyResponse.<set-destroyResponse>|<set-destroyResponse>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_Response>>>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var headers // platform.NetworkKit.Netstack/Http_Response.headers|{}headers[100]
+        final fun <get-headers>(): kotlinx.cinterop/CPointer<cnames.structs/Http_Headers>? // platform.NetworkKit.Netstack/Http_Response.headers.<get-headers>|<get-headers>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-headers>(kotlinx.cinterop/CPointer<cnames.structs/Http_Headers>?) // platform.NetworkKit.Netstack/Http_Response.headers.<set-headers>|<set-headers>(kotlinx.cinterop.CPointer<cnames.structs.Http_Headers>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var performanceTiming // platform.NetworkKit.Netstack/Http_Response.performanceTiming|{}performanceTiming[100]
+        final fun <get-performanceTiming>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_PerformanceTiming>? // platform.NetworkKit.Netstack/Http_Response.performanceTiming.<get-performanceTiming>|<get-performanceTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-performanceTiming>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_PerformanceTiming>?) // platform.NetworkKit.Netstack/Http_Response.performanceTiming.<set-performanceTiming>|<set-performanceTiming>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_PerformanceTiming>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var responseCode // platform.NetworkKit.Netstack/Http_Response.responseCode|{}responseCode[100]
+        final fun <get-responseCode>(): kotlin/UInt // platform.NetworkKit.Netstack/Http_Response.responseCode.<get-responseCode>|<get-responseCode>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-responseCode>(kotlin/UInt) // platform.NetworkKit.Netstack/Http_Response.responseCode.<set-responseCode>|<set-responseCode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/Http_Response.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=56) */
+}
+
+final class platform.NetworkKit.Netstack/NetStack_CertBlob : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/NetStack_CertBlob|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/NetStack_CertBlob.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var data // platform.NetworkKit.Netstack/NetStack_CertBlob.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.NetworkKit.Netstack/NetStack_CertBlob.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.NetworkKit.Netstack/NetStack_CertBlob.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var size // platform.NetworkKit.Netstack/NetStack_CertBlob.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.NetworkKit.Netstack/NetStack_CertBlob.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-size>(kotlin/UInt) // platform.NetworkKit.Netstack/NetStack_CertBlob.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var type // platform.NetworkKit.Netstack/NetStack_CertBlob.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.NetworkKit.Netstack/NetStack_CertBlob.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UInt) // platform.NetworkKit.Netstack/NetStack_CertBlob.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/NetStack_CertBlob.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/NetStack_CertificatePinning : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/NetStack_CertificatePinning|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/NetStack_CertificatePinning.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var hashAlgorithm // platform.NetworkKit.Netstack/NetStack_CertificatePinning.hashAlgorithm|{}hashAlgorithm[100]
+        final fun <get-hashAlgorithm>(): platform.NetworkKit.Netstack/NetStack_HashAlgorithm // platform.NetworkKit.Netstack/NetStack_CertificatePinning.hashAlgorithm.<get-hashAlgorithm>|<get-hashAlgorithm>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-hashAlgorithm>(platform.NetworkKit.Netstack/NetStack_HashAlgorithm) // platform.NetworkKit.Netstack/NetStack_CertificatePinning.hashAlgorithm.<set-hashAlgorithm>|<set-hashAlgorithm>(platform.NetworkKit.Netstack.NetStack_HashAlgorithm){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var kind // platform.NetworkKit.Netstack/NetStack_CertificatePinning.kind|{}kind[100]
+        final fun <get-kind>(): platform.NetworkKit.Netstack/NetStack_CertificatePinningKind // platform.NetworkKit.Netstack/NetStack_CertificatePinning.kind.<get-kind>|<get-kind>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-kind>(platform.NetworkKit.Netstack/NetStack_CertificatePinningKind) // platform.NetworkKit.Netstack/NetStack_CertificatePinning.kind.<set-kind>|<set-kind>(platform.NetworkKit.Netstack.NetStack_CertificatePinningKind){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var publicKeyHash // platform.NetworkKit.Netstack/NetStack_CertificatePinning.publicKeyHash|{}publicKeyHash[100]
+        final fun <get-publicKeyHash>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/NetStack_CertificatePinning.publicKeyHash.<get-publicKeyHash>|<get-publicKeyHash>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-publicKeyHash>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/NetStack_CertificatePinning.publicKeyHash.<set-publicKeyHash>|<set-publicKeyHash>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/NetStack_CertificatePinning.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/NetStack_Certificates : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/NetStack_Certificates|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/NetStack_Certificates.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var content // platform.NetworkKit.Netstack/NetStack_Certificates.content|{}content[100]
+        final fun <get-content>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>? // platform.NetworkKit.Netstack/NetStack_Certificates.content.<get-content>|<get-content>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-content>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?) // platform.NetworkKit.Netstack/NetStack_Certificates.content.<set-content>|<set-content>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var length // platform.NetworkKit.Netstack/NetStack_Certificates.length|{}length[100]
+        final fun <get-length>(): kotlin/ULong // platform.NetworkKit.Netstack/NetStack_Certificates.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-length>(kotlin/ULong) // platform.NetworkKit.Netstack/NetStack_Certificates.length.<set-length>|<set-length>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/NetStack_Certificates.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/OH_Http_Interceptor : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/OH_Http_Interceptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/OH_Http_Interceptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var enabled // platform.NetworkKit.Netstack/OH_Http_Interceptor.enabled|{}enabled[100]
+        final fun <get-enabled>(): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_Interceptor.enabled.<get-enabled>|<get-enabled>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-enabled>(kotlin/Int) // platform.NetworkKit.Netstack/OH_Http_Interceptor.enabled.<set-enabled>|<set-enabled>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var groupId // platform.NetworkKit.Netstack/OH_Http_Interceptor.groupId|{}groupId[100]
+        final fun <get-groupId>(): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_Interceptor.groupId.<get-groupId>|<get-groupId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-groupId>(kotlin/Int) // platform.NetworkKit.Netstack/OH_Http_Interceptor.groupId.<set-groupId>|<set-groupId>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var handler // platform.NetworkKit.Netstack/OH_Http_Interceptor.handler|{}handler[100]
+        final fun <get-handler>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Request>?, kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Response>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/IntVarOf<kotlin/Int>>?, platform.NetworkKit.Netstack/OH_Interceptor_Result>>>? // platform.NetworkKit.Netstack/OH_Http_Interceptor.handler.<get-handler>|<get-handler>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-handler>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Request>?, kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Response>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/IntVarOf<kotlin/Int>>?, platform.NetworkKit.Netstack/OH_Interceptor_Result>>>?) // platform.NetworkKit.Netstack/OH_Http_Interceptor.handler.<set-handler>|<set-handler>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.OH_Http_Interceptor_Request>?,kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.OH_Http_Interceptor_Response>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.IntVarOf<kotlin.Int>>?,platform.NetworkKit.Netstack.OH_Interceptor_Result>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var stage // platform.NetworkKit.Netstack/OH_Http_Interceptor.stage|{}stage[100]
+        final fun <get-stage>(): platform.NetworkKit.Netstack/OH_Interceptor_Stage // platform.NetworkKit.Netstack/OH_Http_Interceptor.stage.<get-stage>|<get-stage>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-stage>(platform.NetworkKit.Netstack/OH_Interceptor_Stage) // platform.NetworkKit.Netstack/OH_Http_Interceptor.stage.<set-stage>|<set-stage>(platform.NetworkKit.Netstack.OH_Interceptor_Stage){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var type // platform.NetworkKit.Netstack/OH_Http_Interceptor.type|{}type[100]
+        final fun <get-type>(): platform.NetworkKit.Netstack/OH_Interceptor_Type // platform.NetworkKit.Netstack/OH_Http_Interceptor.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-type>(platform.NetworkKit.Netstack/OH_Interceptor_Type) // platform.NetworkKit.Netstack/OH_Http_Interceptor.type.<set-type>|<set-type>(platform.NetworkKit.Netstack.OH_Interceptor_Type){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/OH_Http_Interceptor.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var data // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var next // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers.next|{}next[100]
+        final fun <get-next>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers>? // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers.next.<get-next>|<get-next>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-next>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers>?) // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers.next.<set-next>|<set-next>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.OH_Http_Interceptor_Headers>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/OH_Http_Interceptor_Request : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val body // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.body|{}body[100]
+        final fun <get-body>(): platform.NetworkKit.Netstack/Http_Buffer // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.body.<get-body>|<get-body>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final val method // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.method|{}method[100]
+        final fun <get-method>(): platform.NetworkKit.Netstack/Http_Buffer // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.method.<get-method>|<get-method>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val url // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.url|{}url[100]
+        final fun <get-url>(): platform.NetworkKit.Netstack/Http_Buffer // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.url.<get-url>|<get-url>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var headers // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.headers|{}headers[100]
+        final fun <get-headers>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers>? // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.headers.<get-headers>|<get-headers>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-headers>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers>?) // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.headers.<set-headers>|<set-headers>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.OH_Http_Interceptor_Headers>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/OH_Http_Interceptor_Request.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=56) */
+}
+
+final class platform.NetworkKit.Netstack/OH_Http_Interceptor_Response : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val body // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.body|{}body[100]
+        final fun <get-body>(): platform.NetworkKit.Netstack/Http_Buffer // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.body.<get-body>|<get-body>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val performanceTiming // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.performanceTiming|{}performanceTiming[100]
+        final fun <get-performanceTiming>(): platform.NetworkKit.Netstack/Http_PerformanceTiming // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.performanceTiming.<get-performanceTiming>|<get-performanceTiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final var headers // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.headers|{}headers[100]
+        final fun <get-headers>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers>? // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.headers.<get-headers>|<get-headers>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-headers>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/OH_Http_Interceptor_Headers>?) // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.headers.<set-headers>|<set-headers>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.OH_Http_Interceptor_Headers>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var responseCode // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.responseCode|{}responseCode[100]
+        final fun <get-responseCode>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.responseCode.<get-responseCode>|<get-responseCode>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-responseCode>(kotlin/UInt) // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.responseCode.<set-responseCode>|<set-responseCode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/OH_Http_Interceptor_Response.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=88) */
+}
+
+final class platform.NetworkKit.Netstack/WebSocket : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/WebSocket|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/WebSocket.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val requestOptions // platform.NetworkKit.Netstack/WebSocket.requestOptions|{}requestOptions[100]
+        final fun <get-requestOptions>(): platform.NetworkKit.Netstack/WebSocket_RequestOptions // platform.NetworkKit.Netstack/WebSocket.requestOptions.<get-requestOptions>|<get-requestOptions>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final var onClose // platform.NetworkKit.Netstack/WebSocket.onClose|{}onClose[100]
+        final fun <get-onClose>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_CloseResult>, kotlin/Unit>>>? // platform.NetworkKit.Netstack/WebSocket.onClose.<get-onClose>|<get-onClose>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-onClose>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_CloseResult>, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/WebSocket.onClose.<set-onClose>|<set-onClose>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket>?,kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_CloseResult>,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var onError // platform.NetworkKit.Netstack/WebSocket.onError|{}onError[100]
+        final fun <get-onError>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_ErrorResult>, kotlin/Unit>>>? // platform.NetworkKit.Netstack/WebSocket.onError.<get-onError>|<get-onError>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-onError>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_ErrorResult>, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/WebSocket.onError.<set-onError>|<set-onError>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket>?,kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_ErrorResult>,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var onMessage // platform.NetworkKit.Netstack/WebSocket.onMessage|{}onMessage[100]
+        final fun <get-onMessage>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlin/Unit>>>? // platform.NetworkKit.Netstack/WebSocket.onMessage.<get-onMessage>|<get-onMessage>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-onMessage>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/WebSocket.onMessage.<set-onMessage>|<set-onMessage>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var onOpen // platform.NetworkKit.Netstack/WebSocket.onOpen|{}onOpen[100]
+        final fun <get-onOpen>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_OpenResult>, kotlin/Unit>>>? // platform.NetworkKit.Netstack/WebSocket.onOpen.<get-onOpen>|<get-onOpen>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-onOpen>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_OpenResult>, kotlin/Unit>>>?) // platform.NetworkKit.Netstack/WebSocket.onOpen.<set-onOpen>|<set-onOpen>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket>?,kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_OpenResult>,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/WebSocket.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.NetworkKit.Netstack/WebSocket_CloseOption : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/WebSocket_CloseOption|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/WebSocket_CloseOption.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var code // platform.NetworkKit.Netstack/WebSocket_CloseOption.code|{}code[100]
+        final fun <get-code>(): kotlin/UInt // platform.NetworkKit.Netstack/WebSocket_CloseOption.code.<get-code>|<get-code>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-code>(kotlin/UInt) // platform.NetworkKit.Netstack/WebSocket_CloseOption.code.<set-code>|<set-code>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var reason // platform.NetworkKit.Netstack/WebSocket_CloseOption.reason|{}reason[100]
+        final fun <get-reason>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/WebSocket_CloseOption.reason.<get-reason>|<get-reason>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-reason>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/WebSocket_CloseOption.reason.<set-reason>|<set-reason>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/WebSocket_CloseOption.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/WebSocket_CloseResult : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/WebSocket_CloseResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/WebSocket_CloseResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var code // platform.NetworkKit.Netstack/WebSocket_CloseResult.code|{}code[100]
+        final fun <get-code>(): kotlin/UInt // platform.NetworkKit.Netstack/WebSocket_CloseResult.code.<get-code>|<get-code>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-code>(kotlin/UInt) // platform.NetworkKit.Netstack/WebSocket_CloseResult.code.<set-code>|<set-code>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var reason // platform.NetworkKit.Netstack/WebSocket_CloseResult.reason|{}reason[100]
+        final fun <get-reason>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/WebSocket_CloseResult.reason.<get-reason>|<get-reason>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-reason>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/WebSocket_CloseResult.reason.<set-reason>|<set-reason>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/WebSocket_CloseResult.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/WebSocket_ErrorResult : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/WebSocket_ErrorResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/WebSocket_ErrorResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var errorCode // platform.NetworkKit.Netstack/WebSocket_ErrorResult.errorCode|{}errorCode[100]
+        final fun <get-errorCode>(): kotlin/UInt // platform.NetworkKit.Netstack/WebSocket_ErrorResult.errorCode.<get-errorCode>|<get-errorCode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-errorCode>(kotlin/UInt) // platform.NetworkKit.Netstack/WebSocket_ErrorResult.errorCode.<set-errorCode>|<set-errorCode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var errorMessage // platform.NetworkKit.Netstack/WebSocket_ErrorResult.errorMessage|{}errorMessage[100]
+        final fun <get-errorMessage>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/WebSocket_ErrorResult.errorMessage.<get-errorMessage>|<get-errorMessage>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-errorMessage>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/WebSocket_ErrorResult.errorMessage.<set-errorMessage>|<set-errorMessage>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/WebSocket_ErrorResult.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/WebSocket_Header : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/WebSocket_Header|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/WebSocket_Header.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var fieldName // platform.NetworkKit.Netstack/WebSocket_Header.fieldName|{}fieldName[100]
+        final fun <get-fieldName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/WebSocket_Header.fieldName.<get-fieldName>|<get-fieldName>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-fieldName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/WebSocket_Header.fieldName.<set-fieldName>|<set-fieldName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var fieldValue // platform.NetworkKit.Netstack/WebSocket_Header.fieldValue|{}fieldValue[100]
+        final fun <get-fieldValue>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/WebSocket_Header.fieldValue.<get-fieldValue>|<get-fieldValue>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-fieldValue>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/WebSocket_Header.fieldValue.<set-fieldValue>|<set-fieldValue>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var next // platform.NetworkKit.Netstack/WebSocket_Header.next|{}next[100]
+        final fun <get-next>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket_Header>? // platform.NetworkKit.Netstack/WebSocket_Header.next.<get-next>|<get-next>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-next>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket_Header>?) // platform.NetworkKit.Netstack/WebSocket_Header.next.<set-next>|<set-next>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket_Header>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/WebSocket_Header.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.NetworkKit.Netstack/WebSocket_OpenResult : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/WebSocket_OpenResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/WebSocket_OpenResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var code // platform.NetworkKit.Netstack/WebSocket_OpenResult.code|{}code[100]
+        final fun <get-code>(): kotlin/UInt // platform.NetworkKit.Netstack/WebSocket_OpenResult.code.<get-code>|<get-code>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-code>(kotlin/UInt) // platform.NetworkKit.Netstack/WebSocket_OpenResult.code.<set-code>|<set-code>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var reason // platform.NetworkKit.Netstack/WebSocket_OpenResult.reason|{}reason[100]
+        final fun <get-reason>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.NetworkKit.Netstack/WebSocket_OpenResult.reason.<get-reason>|<get-reason>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-reason>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.NetworkKit.Netstack/WebSocket_OpenResult.reason.<set-reason>|<set-reason>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/WebSocket_OpenResult.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.NetworkKit.Netstack/WebSocket_RequestOptions : kotlinx.cinterop/CStructVar { // platform.NetworkKit.Netstack/WebSocket_RequestOptions|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.Netstack/WebSocket_RequestOptions.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var headers // platform.NetworkKit.Netstack/WebSocket_RequestOptions.headers|{}headers[100]
+        final fun <get-headers>(): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket_Header>? // platform.NetworkKit.Netstack/WebSocket_RequestOptions.headers.<get-headers>|<get-headers>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-headers>(kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket_Header>?) // platform.NetworkKit.Netstack/WebSocket_RequestOptions.headers.<set-headers>|<set-headers>(kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket_Header>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.Netstack/WebSocket_RequestOptions.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final const val platform.NetworkKit.Netstack/E_BASE // platform.NetworkKit.Netstack/E_BASE|{}E_BASE[100]
+    final fun platform.NetworkKit.Netstack/<get-E_BASE>(): kotlin/UInt // platform.NetworkKit.Netstack/E_BASE.<get-E_BASE>|<get-E_BASE>(){}[100]
+final const val platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_DEFAULT // platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_DEFAULT|{}HTTP_ADDRESS_FAMILY_DEFAULT[100]
+    final fun platform.NetworkKit.Netstack/<get-HTTP_ADDRESS_FAMILY_DEFAULT>(): kotlin/UInt // platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_DEFAULT.<get-HTTP_ADDRESS_FAMILY_DEFAULT>|<get-HTTP_ADDRESS_FAMILY_DEFAULT>(){}[100]
+final const val platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_ONLY_V4 // platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_ONLY_V4|{}HTTP_ADDRESS_FAMILY_ONLY_V4[100]
+    final fun platform.NetworkKit.Netstack/<get-HTTP_ADDRESS_FAMILY_ONLY_V4>(): kotlin/UInt // platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_ONLY_V4.<get-HTTP_ADDRESS_FAMILY_ONLY_V4>|<get-HTTP_ADDRESS_FAMILY_ONLY_V4>(){}[100]
+final const val platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_ONLY_V6 // platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_ONLY_V6|{}HTTP_ADDRESS_FAMILY_ONLY_V6[100]
+    final fun platform.NetworkKit.Netstack/<get-HTTP_ADDRESS_FAMILY_ONLY_V6>(): kotlin/UInt // platform.NetworkKit.Netstack/HTTP_ADDRESS_FAMILY_ONLY_V6.<get-HTTP_ADDRESS_FAMILY_ONLY_V6>|<get-HTTP_ADDRESS_FAMILY_ONLY_V6>(){}[100]
+final const val platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_DER // platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_DER|{}NETSTACK_CERT_TYPE_DER[100]
+    final fun platform.NetworkKit.Netstack/<get-NETSTACK_CERT_TYPE_DER>(): kotlin/UInt // platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_DER.<get-NETSTACK_CERT_TYPE_DER>|<get-NETSTACK_CERT_TYPE_DER>(){}[100]
+final const val platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_INVALID // platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_INVALID|{}NETSTACK_CERT_TYPE_INVALID[100]
+    final fun platform.NetworkKit.Netstack/<get-NETSTACK_CERT_TYPE_INVALID>(): kotlin/UInt // platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_INVALID.<get-NETSTACK_CERT_TYPE_INVALID>|<get-NETSTACK_CERT_TYPE_INVALID>(){}[100]
+final const val platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_PEM // platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_PEM|{}NETSTACK_CERT_TYPE_PEM[100]
+    final fun platform.NetworkKit.Netstack/<get-NETSTACK_CERT_TYPE_PEM>(): kotlin/UInt // platform.NetworkKit.Netstack/NETSTACK_CERT_TYPE_PEM.<get-NETSTACK_CERT_TYPE_PEM>|<get-NETSTACK_CERT_TYPE_PEM>(){}[100]
+final const val platform.NetworkKit.Netstack/NET_HTTPMETHOD_DELETE // platform.NetworkKit.Netstack/NET_HTTPMETHOD_DELETE|{}NET_HTTPMETHOD_DELETE[100]
+    final fun platform.NetworkKit.Netstack/<get-NET_HTTPMETHOD_DELETE>(): kotlin/String // platform.NetworkKit.Netstack/NET_HTTPMETHOD_DELETE.<get-NET_HTTPMETHOD_DELETE>|<get-NET_HTTPMETHOD_DELETE>(){}[100]
+final const val platform.NetworkKit.Netstack/NET_HTTPMETHOD_HEAD // platform.NetworkKit.Netstack/NET_HTTPMETHOD_HEAD|{}NET_HTTPMETHOD_HEAD[100]
+    final fun platform.NetworkKit.Netstack/<get-NET_HTTPMETHOD_HEAD>(): kotlin/String // platform.NetworkKit.Netstack/NET_HTTPMETHOD_HEAD.<get-NET_HTTPMETHOD_HEAD>|<get-NET_HTTPMETHOD_HEAD>(){}[100]
+final const val platform.NetworkKit.Netstack/NET_HTTPMETHOD_OPTIONS // platform.NetworkKit.Netstack/NET_HTTPMETHOD_OPTIONS|{}NET_HTTPMETHOD_OPTIONS[100]
+    final fun platform.NetworkKit.Netstack/<get-NET_HTTPMETHOD_OPTIONS>(): kotlin/String // platform.NetworkKit.Netstack/NET_HTTPMETHOD_OPTIONS.<get-NET_HTTPMETHOD_OPTIONS>|<get-NET_HTTPMETHOD_OPTIONS>(){}[100]
+final const val platform.NetworkKit.Netstack/NET_HTTPMETHOD_TRACE // platform.NetworkKit.Netstack/NET_HTTPMETHOD_TRACE|{}NET_HTTPMETHOD_TRACE[100]
+    final fun platform.NetworkKit.Netstack/<get-NET_HTTPMETHOD_TRACE>(): kotlin/String // platform.NetworkKit.Netstack/NET_HTTPMETHOD_TRACE.<get-NET_HTTPMETHOD_TRACE>|<get-NET_HTTPMETHOD_TRACE>(){}[100]
+final const val platform.NetworkKit.Netstack/NET_HTTP_METHOD_GET // platform.NetworkKit.Netstack/NET_HTTP_METHOD_GET|{}NET_HTTP_METHOD_GET[100]
+    final fun platform.NetworkKit.Netstack/<get-NET_HTTP_METHOD_GET>(): kotlin/String // platform.NetworkKit.Netstack/NET_HTTP_METHOD_GET.<get-NET_HTTP_METHOD_GET>|<get-NET_HTTP_METHOD_GET>(){}[100]
+final const val platform.NetworkKit.Netstack/NET_HTTP_METHOD_PATCH // platform.NetworkKit.Netstack/NET_HTTP_METHOD_PATCH|{}NET_HTTP_METHOD_PATCH[100]
+    final fun platform.NetworkKit.Netstack/<get-NET_HTTP_METHOD_PATCH>(): kotlin/String // platform.NetworkKit.Netstack/NET_HTTP_METHOD_PATCH.<get-NET_HTTP_METHOD_PATCH>|<get-NET_HTTP_METHOD_PATCH>(){}[100]
+final const val platform.NetworkKit.Netstack/NET_HTTP_METHOD_POST // platform.NetworkKit.Netstack/NET_HTTP_METHOD_POST|{}NET_HTTP_METHOD_POST[100]
+    final fun platform.NetworkKit.Netstack/<get-NET_HTTP_METHOD_POST>(): kotlin/String // platform.NetworkKit.Netstack/NET_HTTP_METHOD_POST.<get-NET_HTTP_METHOD_POST>|<get-NET_HTTP_METHOD_POST>(){}[100]
+final const val platform.NetworkKit.Netstack/NET_HTTP_METHOD_PUT // platform.NetworkKit.Netstack/NET_HTTP_METHOD_PUT|{}NET_HTTP_METHOD_PUT[100]
+    final fun platform.NetworkKit.Netstack/<get-NET_HTTP_METHOD_PUT>(): kotlin/String // platform.NetworkKit.Netstack/NET_HTTP_METHOD_PUT.<get-NET_HTTP_METHOD_PUT>|<get-NET_HTTP_METHOD_PUT>(){}[100]
+final const val platform.NetworkKit.Netstack/OHOS_HTTP_DNS_SERVER_NUM_MAX // platform.NetworkKit.Netstack/OHOS_HTTP_DNS_SERVER_NUM_MAX|{}OHOS_HTTP_DNS_SERVER_NUM_MAX[100]
+    final fun platform.NetworkKit.Netstack/<get-OHOS_HTTP_DNS_SERVER_NUM_MAX>(): kotlin/Int // platform.NetworkKit.Netstack/OHOS_HTTP_DNS_SERVER_NUM_MAX.<get-OHOS_HTTP_DNS_SERVER_NUM_MAX>|<get-OHOS_HTTP_DNS_SERVER_NUM_MAX>(){}[100]
+final const val platform.NetworkKit.Netstack/OHOS_HTTP_MAX_PATH_LEN // platform.NetworkKit.Netstack/OHOS_HTTP_MAX_PATH_LEN|{}OHOS_HTTP_MAX_PATH_LEN[100]
+    final fun platform.NetworkKit.Netstack/<get-OHOS_HTTP_MAX_PATH_LEN>(): kotlin/Int // platform.NetworkKit.Netstack/OHOS_HTTP_MAX_PATH_LEN.<get-OHOS_HTTP_MAX_PATH_LEN>|<get-OHOS_HTTP_MAX_PATH_LEN>(){}[100]
+final const val platform.NetworkKit.Netstack/OHOS_HTTP_MAX_STR_LEN // platform.NetworkKit.Netstack/OHOS_HTTP_MAX_STR_LEN|{}OHOS_HTTP_MAX_STR_LEN[100]
+    final fun platform.NetworkKit.Netstack/<get-OHOS_HTTP_MAX_STR_LEN>(): kotlin/Int // platform.NetworkKit.Netstack/OHOS_HTTP_MAX_STR_LEN.<get-OHOS_HTTP_MAX_STR_LEN>|<get-OHOS_HTTP_MAX_STR_LEN>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP1_1 // platform.NetworkKit.Netstack/OH_HTTP1_1|{}OH_HTTP1_1[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP1_1>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP1_1.<get-OH_HTTP1_1>|<get-OH_HTTP1_1>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP2 // platform.NetworkKit.Netstack/OH_HTTP2|{}OH_HTTP2[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP2>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP2.<get-OH_HTTP2>|<get-OH_HTTP2>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP3 // platform.NetworkKit.Netstack/OH_HTTP3|{}OH_HTTP3[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP3>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP3.<get-OH_HTTP3>|<get-OH_HTTP3>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_ACCEPTED // platform.NetworkKit.Netstack/OH_HTTP_ACCEPTED|{}OH_HTTP_ACCEPTED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_ACCEPTED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_ACCEPTED.<get-OH_HTTP_ACCEPTED>|<get-OH_HTTP_ACCEPTED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_ACCESS_DOMAIN_NOT_ALLOWED // platform.NetworkKit.Netstack/OH_HTTP_ACCESS_DOMAIN_NOT_ALLOWED|{}OH_HTTP_ACCESS_DOMAIN_NOT_ALLOWED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_ACCESS_DOMAIN_NOT_ALLOWED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_ACCESS_DOMAIN_NOT_ALLOWED.<get-OH_HTTP_ACCESS_DOMAIN_NOT_ALLOWED>|<get-OH_HTTP_ACCESS_DOMAIN_NOT_ALLOWED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_ACCESS_REMOTE_DENIED // platform.NetworkKit.Netstack/OH_HTTP_ACCESS_REMOTE_DENIED|{}OH_HTTP_ACCESS_REMOTE_DENIED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_ACCESS_REMOTE_DENIED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_ACCESS_REMOTE_DENIED.<get-OH_HTTP_ACCESS_REMOTE_DENIED>|<get-OH_HTTP_ACCESS_REMOTE_DENIED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_AUTHENTICATION_ERROR // platform.NetworkKit.Netstack/OH_HTTP_AUTHENTICATION_ERROR|{}OH_HTTP_AUTHENTICATION_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_AUTHENTICATION_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_AUTHENTICATION_ERROR.<get-OH_HTTP_AUTHENTICATION_ERROR>|<get-OH_HTTP_AUTHENTICATION_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_BAD_GATEWAY // platform.NetworkKit.Netstack/OH_HTTP_BAD_GATEWAY|{}OH_HTTP_BAD_GATEWAY[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_BAD_GATEWAY>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_BAD_GATEWAY.<get-OH_HTTP_BAD_GATEWAY>|<get-OH_HTTP_BAD_GATEWAY>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_BAD_METHOD // platform.NetworkKit.Netstack/OH_HTTP_BAD_METHOD|{}OH_HTTP_BAD_METHOD[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_BAD_METHOD>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_BAD_METHOD.<get-OH_HTTP_BAD_METHOD>|<get-OH_HTTP_BAD_METHOD>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_BAD_REQUEST // platform.NetworkKit.Netstack/OH_HTTP_BAD_REQUEST|{}OH_HTTP_BAD_REQUEST[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_BAD_REQUEST>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_BAD_REQUEST.<get-OH_HTTP_BAD_REQUEST>|<get-OH_HTTP_BAD_REQUEST>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_CLIENT_TIMEOUT // platform.NetworkKit.Netstack/OH_HTTP_CLIENT_TIMEOUT|{}OH_HTTP_CLIENT_TIMEOUT[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_CLIENT_TIMEOUT>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_CLIENT_TIMEOUT.<get-OH_HTTP_CLIENT_TIMEOUT>|<get-OH_HTTP_CLIENT_TIMEOUT>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_CONFLICT // platform.NetworkKit.Netstack/OH_HTTP_CONFLICT|{}OH_HTTP_CONFLICT[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_CONFLICT>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_CONFLICT.<get-OH_HTTP_CONFLICT>|<get-OH_HTTP_CONFLICT>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_CONNECT_SERVER_FAILED // platform.NetworkKit.Netstack/OH_HTTP_CONNECT_SERVER_FAILED|{}OH_HTTP_CONNECT_SERVER_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_CONNECT_SERVER_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_CONNECT_SERVER_FAILED.<get-OH_HTTP_CONNECT_SERVER_FAILED>|<get-OH_HTTP_CONNECT_SERVER_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_CREATED // platform.NetworkKit.Netstack/OH_HTTP_CREATED|{}OH_HTTP_CREATED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_CREATED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_CREATED.<get-OH_HTTP_CREATED>|<get-OH_HTTP_CREATED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_DER // platform.NetworkKit.Netstack/OH_HTTP_DER|{}OH_HTTP_DER[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_DER>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_DER.<get-OH_HTTP_DER>|<get-OH_HTTP_DER>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_ENTITY_TOO_LARGE // platform.NetworkKit.Netstack/OH_HTTP_ENTITY_TOO_LARGE|{}OH_HTTP_ENTITY_TOO_LARGE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_ENTITY_TOO_LARGE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_ENTITY_TOO_LARGE.<get-OH_HTTP_ENTITY_TOO_LARGE>|<get-OH_HTTP_ENTITY_TOO_LARGE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_FILE_TOO_LARGE // platform.NetworkKit.Netstack/OH_HTTP_FILE_TOO_LARGE|{}OH_HTTP_FILE_TOO_LARGE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_FILE_TOO_LARGE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_FILE_TOO_LARGE.<get-OH_HTTP_FILE_TOO_LARGE>|<get-OH_HTTP_FILE_TOO_LARGE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_FORBIDDEN // platform.NetworkKit.Netstack/OH_HTTP_FORBIDDEN|{}OH_HTTP_FORBIDDEN[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_FORBIDDEN>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_FORBIDDEN.<get-OH_HTTP_FORBIDDEN>|<get-OH_HTTP_FORBIDDEN>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_GATEWAY_TIMEOUT // platform.NetworkKit.Netstack/OH_HTTP_GATEWAY_TIMEOUT|{}OH_HTTP_GATEWAY_TIMEOUT[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_GATEWAY_TIMEOUT>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_GATEWAY_TIMEOUT.<get-OH_HTTP_GATEWAY_TIMEOUT>|<get-OH_HTTP_GATEWAY_TIMEOUT>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_GONE // platform.NetworkKit.Netstack/OH_HTTP_GONE|{}OH_HTTP_GONE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_GONE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_GONE.<get-OH_HTTP_GONE>|<get-OH_HTTP_GONE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_HTTP2_FRAMING_ERROR // platform.NetworkKit.Netstack/OH_HTTP_HTTP2_FRAMING_ERROR|{}OH_HTTP_HTTP2_FRAMING_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_HTTP2_FRAMING_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_HTTP2_FRAMING_ERROR.<get-OH_HTTP_HTTP2_FRAMING_ERROR>|<get-OH_HTTP_HTTP2_FRAMING_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_INTERNAL_ERROR // platform.NetworkKit.Netstack/OH_HTTP_INTERNAL_ERROR|{}OH_HTTP_INTERNAL_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_INTERNAL_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_INTERNAL_ERROR.<get-OH_HTTP_INTERNAL_ERROR>|<get-OH_HTTP_INTERNAL_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_INVALID_ENCODING_FORMAT // platform.NetworkKit.Netstack/OH_HTTP_INVALID_ENCODING_FORMAT|{}OH_HTTP_INVALID_ENCODING_FORMAT[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_INVALID_ENCODING_FORMAT>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_INVALID_ENCODING_FORMAT.<get-OH_HTTP_INVALID_ENCODING_FORMAT>|<get-OH_HTTP_INVALID_ENCODING_FORMAT>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_INVALID_SERVER_RESPONSE // platform.NetworkKit.Netstack/OH_HTTP_INVALID_SERVER_RESPONSE|{}OH_HTTP_INVALID_SERVER_RESPONSE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_INVALID_SERVER_RESPONSE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_INVALID_SERVER_RESPONSE.<get-OH_HTTP_INVALID_SERVER_RESPONSE>|<get-OH_HTTP_INVALID_SERVER_RESPONSE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_INVALID_SSL_PEER_CERT // platform.NetworkKit.Netstack/OH_HTTP_INVALID_SSL_PEER_CERT|{}OH_HTTP_INVALID_SSL_PEER_CERT[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_INVALID_SSL_PEER_CERT>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_INVALID_SSL_PEER_CERT.<get-OH_HTTP_INVALID_SSL_PEER_CERT>|<get-OH_HTTP_INVALID_SSL_PEER_CERT>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_INVALID_URL // platform.NetworkKit.Netstack/OH_HTTP_INVALID_URL|{}OH_HTTP_INVALID_URL[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_INVALID_URL>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_INVALID_URL.<get-OH_HTTP_INVALID_URL>|<get-OH_HTTP_INVALID_URL>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_LENGTH_REQUIRED // platform.NetworkKit.Netstack/OH_HTTP_LENGTH_REQUIRED|{}OH_HTTP_LENGTH_REQUIRED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_LENGTH_REQUIRED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_LENGTH_REQUIRED.<get-OH_HTTP_LENGTH_REQUIRED>|<get-OH_HTTP_LENGTH_REQUIRED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_MOVED_PERM // platform.NetworkKit.Netstack/OH_HTTP_MOVED_PERM|{}OH_HTTP_MOVED_PERM[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_MOVED_PERM>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_MOVED_PERM.<get-OH_HTTP_MOVED_PERM>|<get-OH_HTTP_MOVED_PERM>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_MOVED_TEMP // platform.NetworkKit.Netstack/OH_HTTP_MOVED_TEMP|{}OH_HTTP_MOVED_TEMP[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_MOVED_TEMP>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_MOVED_TEMP.<get-OH_HTTP_MOVED_TEMP>|<get-OH_HTTP_MOVED_TEMP>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_MULTI_CHOICE // platform.NetworkKit.Netstack/OH_HTTP_MULTI_CHOICE|{}OH_HTTP_MULTI_CHOICE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_MULTI_CHOICE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_MULTI_CHOICE.<get-OH_HTTP_MULTI_CHOICE>|<get-OH_HTTP_MULTI_CHOICE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_NETSTACK_E_BASE // platform.NetworkKit.Netstack/OH_HTTP_NETSTACK_E_BASE|{}OH_HTTP_NETSTACK_E_BASE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_NETSTACK_E_BASE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_NETSTACK_E_BASE.<get-OH_HTTP_NETSTACK_E_BASE>|<get-OH_HTTP_NETSTACK_E_BASE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_NONE // platform.NetworkKit.Netstack/OH_HTTP_NONE|{}OH_HTTP_NONE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_NONE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_NONE.<get-OH_HTTP_NONE>|<get-OH_HTTP_NONE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_NON_AUTHORITATIVE_INFO // platform.NetworkKit.Netstack/OH_HTTP_NON_AUTHORITATIVE_INFO|{}OH_HTTP_NON_AUTHORITATIVE_INFO[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_NON_AUTHORITATIVE_INFO>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_NON_AUTHORITATIVE_INFO.<get-OH_HTTP_NON_AUTHORITATIVE_INFO>|<get-OH_HTTP_NON_AUTHORITATIVE_INFO>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_NOT_ACCEPTABLE // platform.NetworkKit.Netstack/OH_HTTP_NOT_ACCEPTABLE|{}OH_HTTP_NOT_ACCEPTABLE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_NOT_ACCEPTABLE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_NOT_ACCEPTABLE.<get-OH_HTTP_NOT_ACCEPTABLE>|<get-OH_HTTP_NOT_ACCEPTABLE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_NOT_FOUND // platform.NetworkKit.Netstack/OH_HTTP_NOT_FOUND|{}OH_HTTP_NOT_FOUND[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_NOT_FOUND>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_NOT_FOUND.<get-OH_HTTP_NOT_FOUND>|<get-OH_HTTP_NOT_FOUND>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_NOT_IMPLEMENTED // platform.NetworkKit.Netstack/OH_HTTP_NOT_IMPLEMENTED|{}OH_HTTP_NOT_IMPLEMENTED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_NOT_IMPLEMENTED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_NOT_IMPLEMENTED.<get-OH_HTTP_NOT_IMPLEMENTED>|<get-OH_HTTP_NOT_IMPLEMENTED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_NOT_MODIFIED // platform.NetworkKit.Netstack/OH_HTTP_NOT_MODIFIED|{}OH_HTTP_NOT_MODIFIED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_NOT_MODIFIED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_NOT_MODIFIED.<get-OH_HTTP_NOT_MODIFIED>|<get-OH_HTTP_NOT_MODIFIED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_NO_CONTENT // platform.NetworkKit.Netstack/OH_HTTP_NO_CONTENT|{}OH_HTTP_NO_CONTENT[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_NO_CONTENT>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_NO_CONTENT.<get-OH_HTTP_NO_CONTENT>|<get-OH_HTTP_NO_CONTENT>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_OK // platform.NetworkKit.Netstack/OH_HTTP_OK|{}OH_HTTP_OK[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_OK>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_OK.<get-OH_HTTP_OK>|<get-OH_HTTP_OK>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_OPEN_LOCAL_DATA_FAILED // platform.NetworkKit.Netstack/OH_HTTP_OPEN_LOCAL_DATA_FAILED|{}OH_HTTP_OPEN_LOCAL_DATA_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_OPEN_LOCAL_DATA_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_OPEN_LOCAL_DATA_FAILED.<get-OH_HTTP_OPEN_LOCAL_DATA_FAILED>|<get-OH_HTTP_OPEN_LOCAL_DATA_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_OPERATION_TIMEOUT // platform.NetworkKit.Netstack/OH_HTTP_OPERATION_TIMEOUT|{}OH_HTTP_OPERATION_TIMEOUT[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_OPERATION_TIMEOUT>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_OPERATION_TIMEOUT.<get-OH_HTTP_OPERATION_TIMEOUT>|<get-OH_HTTP_OPERATION_TIMEOUT>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_OUT_OF_MEMORY // platform.NetworkKit.Netstack/OH_HTTP_OUT_OF_MEMORY|{}OH_HTTP_OUT_OF_MEMORY[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_OUT_OF_MEMORY>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_OUT_OF_MEMORY.<get-OH_HTTP_OUT_OF_MEMORY>|<get-OH_HTTP_OUT_OF_MEMORY>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_P12 // platform.NetworkKit.Netstack/OH_HTTP_P12|{}OH_HTTP_P12[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_P12>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_P12.<get-OH_HTTP_P12>|<get-OH_HTTP_P12>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_PARAMETER_ERROR // platform.NetworkKit.Netstack/OH_HTTP_PARAMETER_ERROR|{}OH_HTTP_PARAMETER_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_PARAMETER_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_PARAMETER_ERROR.<get-OH_HTTP_PARAMETER_ERROR>|<get-OH_HTTP_PARAMETER_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_PARTIAL // platform.NetworkKit.Netstack/OH_HTTP_PARTIAL|{}OH_HTTP_PARTIAL[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_PARTIAL>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_PARTIAL.<get-OH_HTTP_PARTIAL>|<get-OH_HTTP_PARTIAL>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_PAYMENT_REQUIRED // platform.NetworkKit.Netstack/OH_HTTP_PAYMENT_REQUIRED|{}OH_HTTP_PAYMENT_REQUIRED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_PAYMENT_REQUIRED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_PAYMENT_REQUIRED.<get-OH_HTTP_PAYMENT_REQUIRED>|<get-OH_HTTP_PAYMENT_REQUIRED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_PEM // platform.NetworkKit.Netstack/OH_HTTP_PEM|{}OH_HTTP_PEM[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_PEM>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_PEM.<get-OH_HTTP_PEM>|<get-OH_HTTP_PEM>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_PERMISSION_DENIED // platform.NetworkKit.Netstack/OH_HTTP_PERMISSION_DENIED|{}OH_HTTP_PERMISSION_DENIED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_PERMISSION_DENIED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_PERMISSION_DENIED.<get-OH_HTTP_PERMISSION_DENIED>|<get-OH_HTTP_PERMISSION_DENIED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_PRECON_FAILED // platform.NetworkKit.Netstack/OH_HTTP_PRECON_FAILED|{}OH_HTTP_PRECON_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_PRECON_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_PRECON_FAILED.<get-OH_HTTP_PRECON_FAILED>|<get-OH_HTTP_PRECON_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_PROXY_AUTH // platform.NetworkKit.Netstack/OH_HTTP_PROXY_AUTH|{}OH_HTTP_PROXY_AUTH[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_PROXY_AUTH>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_PROXY_AUTH.<get-OH_HTTP_PROXY_AUTH>|<get-OH_HTTP_PROXY_AUTH>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_RANGE_NOT_MET // platform.NetworkKit.Netstack/OH_HTTP_RANGE_NOT_MET|{}OH_HTTP_RANGE_NOT_MET[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_RANGE_NOT_MET>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_RANGE_NOT_MET.<get-OH_HTTP_RANGE_NOT_MET>|<get-OH_HTTP_RANGE_NOT_MET>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_RECEIVE_DATA_FAILED // platform.NetworkKit.Netstack/OH_HTTP_RECEIVE_DATA_FAILED|{}OH_HTTP_RECEIVE_DATA_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_RECEIVE_DATA_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_RECEIVE_DATA_FAILED.<get-OH_HTTP_RECEIVE_DATA_FAILED>|<get-OH_HTTP_RECEIVE_DATA_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_REMOTE_DISK_FULL // platform.NetworkKit.Netstack/OH_HTTP_REMOTE_DISK_FULL|{}OH_HTTP_REMOTE_DISK_FULL[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_REMOTE_DISK_FULL>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_REMOTE_DISK_FULL.<get-OH_HTTP_REMOTE_DISK_FULL>|<get-OH_HTTP_REMOTE_DISK_FULL>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_REMOTE_FILE_EXISTS // platform.NetworkKit.Netstack/OH_HTTP_REMOTE_FILE_EXISTS|{}OH_HTTP_REMOTE_FILE_EXISTS[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_REMOTE_FILE_EXISTS>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_REMOTE_FILE_EXISTS.<get-OH_HTTP_REMOTE_FILE_EXISTS>|<get-OH_HTTP_REMOTE_FILE_EXISTS>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_REMOTE_FILE_NOT_FOUND // platform.NetworkKit.Netstack/OH_HTTP_REMOTE_FILE_NOT_FOUND|{}OH_HTTP_REMOTE_FILE_NOT_FOUND[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_REMOTE_FILE_NOT_FOUND>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_REMOTE_FILE_NOT_FOUND.<get-OH_HTTP_REMOTE_FILE_NOT_FOUND>|<get-OH_HTTP_REMOTE_FILE_NOT_FOUND>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_REQUEST_INTERCEPTED // platform.NetworkKit.Netstack/OH_HTTP_REQUEST_INTERCEPTED|{}OH_HTTP_REQUEST_INTERCEPTED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_REQUEST_INTERCEPTED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_REQUEST_INTERCEPTED.<get-OH_HTTP_REQUEST_INTERCEPTED>|<get-OH_HTTP_REQUEST_INTERCEPTED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_REQUEST_TOO_LONG // platform.NetworkKit.Netstack/OH_HTTP_REQUEST_TOO_LONG|{}OH_HTTP_REQUEST_TOO_LONG[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_REQUEST_TOO_LONG>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_REQUEST_TOO_LONG.<get-OH_HTTP_REQUEST_TOO_LONG>|<get-OH_HTTP_REQUEST_TOO_LONG>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_RESET // platform.NetworkKit.Netstack/OH_HTTP_RESET|{}OH_HTTP_RESET[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_RESET>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_RESET.<get-OH_HTTP_RESET>|<get-OH_HTTP_RESET>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_RESOLVE_HOST_FAILED // platform.NetworkKit.Netstack/OH_HTTP_RESOLVE_HOST_FAILED|{}OH_HTTP_RESOLVE_HOST_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_RESOLVE_HOST_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_RESOLVE_HOST_FAILED.<get-OH_HTTP_RESOLVE_HOST_FAILED>|<get-OH_HTTP_RESOLVE_HOST_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_RESOLVE_PROXY_FAILED // platform.NetworkKit.Netstack/OH_HTTP_RESOLVE_PROXY_FAILED|{}OH_HTTP_RESOLVE_PROXY_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_RESOLVE_PROXY_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_RESOLVE_PROXY_FAILED.<get-OH_HTTP_RESOLVE_PROXY_FAILED>|<get-OH_HTTP_RESOLVE_PROXY_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_RESULT_OK // platform.NetworkKit.Netstack/OH_HTTP_RESULT_OK|{}OH_HTTP_RESULT_OK[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_RESULT_OK>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_RESULT_OK.<get-OH_HTTP_RESULT_OK>|<get-OH_HTTP_RESULT_OK>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_SEE_OTHER // platform.NetworkKit.Netstack/OH_HTTP_SEE_OTHER|{}OH_HTTP_SEE_OTHER[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_SEE_OTHER>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_SEE_OTHER.<get-OH_HTTP_SEE_OTHER>|<get-OH_HTTP_SEE_OTHER>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_SEND_DATA_FAILED // platform.NetworkKit.Netstack/OH_HTTP_SEND_DATA_FAILED|{}OH_HTTP_SEND_DATA_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_SEND_DATA_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_SEND_DATA_FAILED.<get-OH_HTTP_SEND_DATA_FAILED>|<get-OH_HTTP_SEND_DATA_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_SERVER_RETURNED_NOTHING // platform.NetworkKit.Netstack/OH_HTTP_SERVER_RETURNED_NOTHING|{}OH_HTTP_SERVER_RETURNED_NOTHING[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_SERVER_RETURNED_NOTHING>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_SERVER_RETURNED_NOTHING.<get-OH_HTTP_SERVER_RETURNED_NOTHING>|<get-OH_HTTP_SERVER_RETURNED_NOTHING>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_SSL_CA_NOT_EXIST // platform.NetworkKit.Netstack/OH_HTTP_SSL_CA_NOT_EXIST|{}OH_HTTP_SSL_CA_NOT_EXIST[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_SSL_CA_NOT_EXIST>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_SSL_CA_NOT_EXIST.<get-OH_HTTP_SSL_CA_NOT_EXIST>|<get-OH_HTTP_SSL_CA_NOT_EXIST>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_SSL_CERTIFICATE_ERROR // platform.NetworkKit.Netstack/OH_HTTP_SSL_CERTIFICATE_ERROR|{}OH_HTTP_SSL_CERTIFICATE_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_SSL_CERTIFICATE_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_SSL_CERTIFICATE_ERROR.<get-OH_HTTP_SSL_CERTIFICATE_ERROR>|<get-OH_HTTP_SSL_CERTIFICATE_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_SSL_CIPHER_USED_ERROR // platform.NetworkKit.Netstack/OH_HTTP_SSL_CIPHER_USED_ERROR|{}OH_HTTP_SSL_CIPHER_USED_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_SSL_CIPHER_USED_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_SSL_CIPHER_USED_ERROR.<get-OH_HTTP_SSL_CIPHER_USED_ERROR>|<get-OH_HTTP_SSL_CIPHER_USED_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_TOO_MANY_REDIRECTIONS // platform.NetworkKit.Netstack/OH_HTTP_TOO_MANY_REDIRECTIONS|{}OH_HTTP_TOO_MANY_REDIRECTIONS[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_TOO_MANY_REDIRECTIONS>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_TOO_MANY_REDIRECTIONS.<get-OH_HTTP_TOO_MANY_REDIRECTIONS>|<get-OH_HTTP_TOO_MANY_REDIRECTIONS>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_TRANSFER_PARTIAL_FILE // platform.NetworkKit.Netstack/OH_HTTP_TRANSFER_PARTIAL_FILE|{}OH_HTTP_TRANSFER_PARTIAL_FILE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_TRANSFER_PARTIAL_FILE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_TRANSFER_PARTIAL_FILE.<get-OH_HTTP_TRANSFER_PARTIAL_FILE>|<get-OH_HTTP_TRANSFER_PARTIAL_FILE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_UNAUTHORIZED // platform.NetworkKit.Netstack/OH_HTTP_UNAUTHORIZED|{}OH_HTTP_UNAUTHORIZED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_UNAUTHORIZED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_UNAUTHORIZED.<get-OH_HTTP_UNAUTHORIZED>|<get-OH_HTTP_UNAUTHORIZED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_UNAVAILABLE // platform.NetworkKit.Netstack/OH_HTTP_UNAVAILABLE|{}OH_HTTP_UNAVAILABLE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_UNAVAILABLE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_UNAVAILABLE.<get-OH_HTTP_UNAVAILABLE>|<get-OH_HTTP_UNAVAILABLE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_UNKNOWN_ERROR // platform.NetworkKit.Netstack/OH_HTTP_UNKNOWN_ERROR|{}OH_HTTP_UNKNOWN_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_UNKNOWN_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_UNKNOWN_ERROR.<get-OH_HTTP_UNKNOWN_ERROR>|<get-OH_HTTP_UNKNOWN_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_UNSUPPORTED_PROTOCOL // platform.NetworkKit.Netstack/OH_HTTP_UNSUPPORTED_PROTOCOL|{}OH_HTTP_UNSUPPORTED_PROTOCOL[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_UNSUPPORTED_PROTOCOL>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_UNSUPPORTED_PROTOCOL.<get-OH_HTTP_UNSUPPORTED_PROTOCOL>|<get-OH_HTTP_UNSUPPORTED_PROTOCOL>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_UNSUPPORTED_TYPE // platform.NetworkKit.Netstack/OH_HTTP_UNSUPPORTED_TYPE|{}OH_HTTP_UNSUPPORTED_TYPE[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_UNSUPPORTED_TYPE>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_UNSUPPORTED_TYPE.<get-OH_HTTP_UNSUPPORTED_TYPE>|<get-OH_HTTP_UNSUPPORTED_TYPE>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_UPLOAD_FAILED // platform.NetworkKit.Netstack/OH_HTTP_UPLOAD_FAILED|{}OH_HTTP_UPLOAD_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_UPLOAD_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_UPLOAD_FAILED.<get-OH_HTTP_UPLOAD_FAILED>|<get-OH_HTTP_UPLOAD_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_USE_PROXY // platform.NetworkKit.Netstack/OH_HTTP_USE_PROXY|{}OH_HTTP_USE_PROXY[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_USE_PROXY>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_USE_PROXY.<get-OH_HTTP_USE_PROXY>|<get-OH_HTTP_USE_PROXY>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_VERSION // platform.NetworkKit.Netstack/OH_HTTP_VERSION|{}OH_HTTP_VERSION[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_VERSION>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_VERSION.<get-OH_HTTP_VERSION>|<get-OH_HTTP_VERSION>(){}[100]
+final const val platform.NetworkKit.Netstack/OH_HTTP_WRITE_DATA_FAILED // platform.NetworkKit.Netstack/OH_HTTP_WRITE_DATA_FAILED|{}OH_HTTP_WRITE_DATA_FAILED[100]
+    final fun platform.NetworkKit.Netstack/<get-OH_HTTP_WRITE_DATA_FAILED>(): kotlin/UInt // platform.NetworkKit.Netstack/OH_HTTP_WRITE_DATA_FAILED.<get-OH_HTTP_WRITE_DATA_FAILED>|<get-OH_HTTP_WRITE_DATA_FAILED>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_CLIENT_NOT_CREATED // platform.NetworkKit.Netstack/WEBSOCKET_CLIENT_NOT_CREATED|{}WEBSOCKET_CLIENT_NOT_CREATED[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_CLIENT_NOT_CREATED>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_CLIENT_NOT_CREATED.<get-WEBSOCKET_CLIENT_NOT_CREATED>|<get-WEBSOCKET_CLIENT_NOT_CREATED>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_CLIENT_NULL // platform.NetworkKit.Netstack/WEBSOCKET_CLIENT_NULL|{}WEBSOCKET_CLIENT_NULL[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_CLIENT_NULL>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_CLIENT_NULL.<get-WEBSOCKET_CLIENT_NULL>|<get-WEBSOCKET_CLIENT_NULL>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_CLOSED_BY_PEER // platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_CLOSED_BY_PEER|{}WEBSOCKET_CONNECTION_CLOSED_BY_PEER[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_CONNECTION_CLOSED_BY_PEER>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_CLOSED_BY_PEER.<get-WEBSOCKET_CONNECTION_CLOSED_BY_PEER>|<get-WEBSOCKET_CONNECTION_CLOSED_BY_PEER>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_ERROR // platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_ERROR|{}WEBSOCKET_CONNECTION_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_CONNECTION_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_ERROR.<get-WEBSOCKET_CONNECTION_ERROR>|<get-WEBSOCKET_CONNECTION_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_NO_MEMORY // platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_NO_MEMORY|{}WEBSOCKET_CONNECTION_NO_MEMORY[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_CONNECTION_NO_MEMORY>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_NO_MEMORY.<get-WEBSOCKET_CONNECTION_NO_MEMORY>|<get-WEBSOCKET_CONNECTION_NO_MEMORY>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_PARSE_URL_ERROR // platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_PARSE_URL_ERROR|{}WEBSOCKET_CONNECTION_PARSE_URL_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_CONNECTION_PARSE_URL_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_CONNECTION_PARSE_URL_ERROR.<get-WEBSOCKET_CONNECTION_PARSE_URL_ERROR>|<get-WEBSOCKET_CONNECTION_PARSE_URL_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_DATA_LENGTH_EXCEEDED // platform.NetworkKit.Netstack/WEBSOCKET_DATA_LENGTH_EXCEEDED|{}WEBSOCKET_DATA_LENGTH_EXCEEDED[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_DATA_LENGTH_EXCEEDED>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_DATA_LENGTH_EXCEEDED.<get-WEBSOCKET_DATA_LENGTH_EXCEEDED>|<get-WEBSOCKET_DATA_LENGTH_EXCEEDED>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_DESTROYED // platform.NetworkKit.Netstack/WEBSOCKET_DESTROYED|{}WEBSOCKET_DESTROYED[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_DESTROYED>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_DESTROYED.<get-WEBSOCKET_DESTROYED>|<get-WEBSOCKET_DESTROYED>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_HEADER_EXCEEDED // platform.NetworkKit.Netstack/WEBSOCKET_HEADER_EXCEEDED|{}WEBSOCKET_HEADER_EXCEEDED[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_HEADER_EXCEEDED>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_HEADER_EXCEEDED.<get-WEBSOCKET_HEADER_EXCEEDED>|<get-WEBSOCKET_HEADER_EXCEEDED>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_NO_CLIENT_CONTEXT // platform.NetworkKit.Netstack/WEBSOCKET_NO_CLIENT_CONTEXT|{}WEBSOCKET_NO_CLIENT_CONTEXT[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_NO_CLIENT_CONTEXT>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_NO_CLIENT_CONTEXT.<get-WEBSOCKET_NO_CLIENT_CONTEXT>|<get-WEBSOCKET_NO_CLIENT_CONTEXT>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_NO_CONNECTION // platform.NetworkKit.Netstack/WEBSOCKET_NO_CONNECTION|{}WEBSOCKET_NO_CONNECTION[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_NO_CONNECTION>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_NO_CONNECTION.<get-WEBSOCKET_NO_CONNECTION>|<get-WEBSOCKET_NO_CONNECTION>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_NO_CONNECTION_CONTEXT // platform.NetworkKit.Netstack/WEBSOCKET_NO_CONNECTION_CONTEXT|{}WEBSOCKET_NO_CONNECTION_CONTEXT[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_NO_CONNECTION_CONTEXT>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_NO_CONNECTION_CONTEXT.<get-WEBSOCKET_NO_CONNECTION_CONTEXT>|<get-WEBSOCKET_NO_CONNECTION_CONTEXT>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_NO_HEADER_CONTEXT // platform.NetworkKit.Netstack/WEBSOCKET_NO_HEADER_CONTEXT|{}WEBSOCKET_NO_HEADER_CONTEXT[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_NO_HEADER_CONTEXT>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_NO_HEADER_CONTEXT.<get-WEBSOCKET_NO_HEADER_CONTEXT>|<get-WEBSOCKET_NO_HEADER_CONTEXT>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_OK // platform.NetworkKit.Netstack/WEBSOCKET_OK|{}WEBSOCKET_OK[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_OK>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_OK.<get-WEBSOCKET_OK>|<get-WEBSOCKET_OK>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_PROTOCOL_ERROR // platform.NetworkKit.Netstack/WEBSOCKET_PROTOCOL_ERROR|{}WEBSOCKET_PROTOCOL_ERROR[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_PROTOCOL_ERROR>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_PROTOCOL_ERROR.<get-WEBSOCKET_PROTOCOL_ERROR>|<get-WEBSOCKET_PROTOCOL_ERROR>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_QUEUE_LENGTH_EXCEEDED // platform.NetworkKit.Netstack/WEBSOCKET_QUEUE_LENGTH_EXCEEDED|{}WEBSOCKET_QUEUE_LENGTH_EXCEEDED[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_QUEUE_LENGTH_EXCEEDED>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_QUEUE_LENGTH_EXCEEDED.<get-WEBSOCKET_QUEUE_LENGTH_EXCEEDED>|<get-WEBSOCKET_QUEUE_LENGTH_EXCEEDED>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_SEND_DATA_NULL // platform.NetworkKit.Netstack/WEBSOCKET_SEND_DATA_NULL|{}WEBSOCKET_SEND_DATA_NULL[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_SEND_DATA_NULL>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_SEND_DATA_NULL.<get-WEBSOCKET_SEND_DATA_NULL>|<get-WEBSOCKET_SEND_DATA_NULL>(){}[100]
+final const val platform.NetworkKit.Netstack/WEBSOCKET_SEND_NO_MEMORY // platform.NetworkKit.Netstack/WEBSOCKET_SEND_NO_MEMORY|{}WEBSOCKET_SEND_NO_MEMORY[100]
+    final fun platform.NetworkKit.Netstack/<get-WEBSOCKET_SEND_NO_MEMORY>(): kotlin/UInt // platform.NetworkKit.Netstack/WEBSOCKET_SEND_NO_MEMORY.<get-WEBSOCKET_SEND_NO_MEMORY>|<get-WEBSOCKET_SEND_NO_MEMORY>(){}[100]
+
+final fun platform.NetworkKit.Netstack/OH_Http_AddReadOnlyInterceptor(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/OH_Http_Interceptor>?): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_AddReadOnlyInterceptor|OH_Http_AddReadOnlyInterceptor(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.OH_Http_Interceptor>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_AddWritableInterceptor(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/OH_Http_Interceptor>?): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_AddWritableInterceptor|OH_Http_AddWritableInterceptor(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.OH_Http_Interceptor>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_CreateHeaders(): kotlinx.cinterop/CPointer<cnames.structs/Http_Headers>? // platform.NetworkKit.Netstack/OH_Http_CreateHeaders|OH_Http_CreateHeaders(){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_CreateRequest(kotlin/String?): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_Request>? // platform.NetworkKit.Netstack/OH_Http_CreateRequest|OH_Http_CreateRequest(kotlin.String?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_CreateRequest(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_Request>? // platform.NetworkKit.Netstack/OH_Http_CreateRequest|OH_Http_CreateRequest(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_Destroy(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_Request>>>?) // platform.NetworkKit.Netstack/OH_Http_Destroy|OH_Http_Destroy(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_Request>>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_DestroyHeaderEntries(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderEntry>>>?) // platform.NetworkKit.Netstack/OH_Http_DestroyHeaderEntries|OH_Http_DestroyHeaderEntries(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_HeaderEntry>>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_DestroyHeaders(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/Http_Headers>>>?) // platform.NetworkKit.Netstack/OH_Http_DestroyHeaders|OH_Http_DestroyHeaders(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.Http_Headers>>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_GetHeaderEntries(kotlinx.cinterop/CValuesRef<cnames.structs/Http_Headers>?): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderEntry>? // platform.NetworkKit.Netstack/OH_Http_GetHeaderEntries|OH_Http_GetHeaderEntries(kotlinx.cinterop.CValuesRef<cnames.structs.Http_Headers>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_GetHeaderValue(kotlinx.cinterop/CValuesRef<cnames.structs/Http_Headers>?, kotlin/String?): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderValue>? // platform.NetworkKit.Netstack/OH_Http_GetHeaderValue|OH_Http_GetHeaderValue(kotlinx.cinterop.CValuesRef<cnames.structs.Http_Headers>?;kotlin.String?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_GetHeaderValue(kotlinx.cinterop/CValuesRef<cnames.structs/Http_Headers>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_HeaderValue>? // platform.NetworkKit.Netstack/OH_Http_GetHeaderValue|OH_Http_GetHeaderValue(kotlinx.cinterop.CValuesRef<cnames.structs.Http_Headers>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_RemoveAllInterceptors(kotlin/Int): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_RemoveAllInterceptors|OH_Http_RemoveAllInterceptors(kotlin.Int){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_RemoveInterceptor(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/OH_Http_Interceptor>?): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_RemoveInterceptor|OH_Http_RemoveInterceptor(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.OH_Http_Interceptor>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_Request(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/Http_Request>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/Http_Response>?, kotlin/UInt, kotlin/Unit>>>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/Http_EventsHandler>): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_Request|OH_Http_Request(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.Http_Request>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.Http_Response>?,kotlin.UInt,kotlin.Unit>>>?;kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.Http_EventsHandler>){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_SetHeaderValue(kotlinx.cinterop/CValuesRef<cnames.structs/Http_Headers>?, kotlin/String?, kotlin/String?): kotlin/UInt // platform.NetworkKit.Netstack/OH_Http_SetHeaderValue|OH_Http_SetHeaderValue(kotlinx.cinterop.CValuesRef<cnames.structs.Http_Headers>?;kotlin.String?;kotlin.String?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_SetHeaderValue(kotlinx.cinterop/CValuesRef<cnames.structs/Http_Headers>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/UInt // platform.NetworkKit.Netstack/OH_Http_SetHeaderValue|OH_Http_SetHeaderValue(kotlinx.cinterop.CValuesRef<cnames.structs.Http_Headers>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_StartAllInterceptors(kotlin/Int): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_StartAllInterceptors|OH_Http_StartAllInterceptors(kotlin.Int){}[100]
+final fun platform.NetworkKit.Netstack/OH_Http_StopAllInterceptors(kotlin/Int): kotlin/Int // platform.NetworkKit.Netstack/OH_Http_StopAllInterceptors|OH_Http_StopAllInterceptors(kotlin.Int){}[100]
+final fun platform.NetworkKit.Netstack/OH_NetStack_CertVerification(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertBlob>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertBlob>?): kotlin/UInt // platform.NetworkKit.Netstack/OH_NetStack_CertVerification|OH_NetStack_CertVerification(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertBlob>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertBlob>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_NetStack_CreateAndVerifySortedCertChain(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertBlob>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertBlob>?, kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/NetStack_CertBlob>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.NetworkKit.Netstack/OH_NetStack_CreateAndVerifySortedCertChain|OH_NetStack_CreateAndVerifySortedCertChain(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertBlob>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertBlob>?;kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.NetStack_CertBlob>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_NetStack_CreateAndVerifySortedCertChain(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertBlob>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertBlob>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/NetStack_CertBlob>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.NetworkKit.Netstack/OH_NetStack_CreateAndVerifySortedCertChain|OH_NetStack_CreateAndVerifySortedCertChain(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertBlob>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertBlob>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.NetStack_CertBlob>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_NetStack_FreeCertChain(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertBlob>?, kotlin/ULong) // platform.NetworkKit.Netstack/OH_NetStack_FreeCertChain|OH_NetStack_FreeCertChain(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertBlob>?;kotlin.ULong){}[100]
+final fun platform.NetworkKit.Netstack/OH_NetStack_GetCertificatesForHostName(kotlin/String?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_Certificates>?): kotlin/Int // platform.NetworkKit.Netstack/OH_NetStack_GetCertificatesForHostName|OH_NetStack_GetCertificatesForHostName(kotlin.String?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_Certificates>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_NetStack_GetCertificatesForHostName(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_Certificates>?): kotlin/Int // platform.NetworkKit.Netstack/OH_NetStack_GetCertificatesForHostName|OH_NetStack_GetCertificatesForHostName(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_Certificates>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_NetStack_GetPinSetForHostName(kotlin/String?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertificatePinning>?): kotlin/Int // platform.NetworkKit.Netstack/OH_NetStack_GetPinSetForHostName|OH_NetStack_GetPinSetForHostName(kotlin.String?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertificatePinning>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_NetStack_GetPinSetForHostName(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_CertificatePinning>?): kotlin/Int // platform.NetworkKit.Netstack/OH_NetStack_GetPinSetForHostName|OH_NetStack_GetPinSetForHostName(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_CertificatePinning>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Netstack_DestroyCertificatesContent(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/NetStack_Certificates>?) // platform.NetworkKit.Netstack/OH_Netstack_DestroyCertificatesContent|OH_Netstack_DestroyCertificatesContent(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.NetStack_Certificates>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Netstack_IsCleartextCfgByComponent(kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/Int // platform.NetworkKit.Netstack/OH_Netstack_IsCleartextCfgByComponent|OH_Netstack_IsCleartextCfgByComponent(kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Netstack_IsCleartextCfgByComponent(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/Int // platform.NetworkKit.Netstack/OH_Netstack_IsCleartextCfgByComponent|OH_Netstack_IsCleartextCfgByComponent(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Netstack_IsCleartextPermitted(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/Int // platform.NetworkKit.Netstack/OH_Netstack_IsCleartextPermitted|OH_Netstack_IsCleartextPermitted(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Netstack_IsCleartextPermittedByHostName(kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/Int // platform.NetworkKit.Netstack/OH_Netstack_IsCleartextPermittedByHostName|OH_Netstack_IsCleartextPermittedByHostName(kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_Netstack_IsCleartextPermittedByHostName(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/Int // platform.NetworkKit.Netstack/OH_Netstack_IsCleartextPermittedByHostName|OH_Netstack_IsCleartextPermittedByHostName(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_WebSocketClient_AddHeader(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_Header>): kotlin/Int // platform.NetworkKit.Netstack/OH_WebSocketClient_AddHeader|OH_WebSocketClient_AddHeader(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.WebSocket>?;kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_Header>){}[100]
+final fun platform.NetworkKit.Netstack/OH_WebSocketClient_Close(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_CloseOption>): kotlin/Int // platform.NetworkKit.Netstack/OH_WebSocketClient_Close|OH_WebSocketClient_Close(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.WebSocket>?;kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_CloseOption>){}[100]
+final fun platform.NetworkKit.Netstack/OH_WebSocketClient_Connect(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/WebSocket>?, kotlin/String?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_RequestOptions>): kotlin/Int // platform.NetworkKit.Netstack/OH_WebSocketClient_Connect|OH_WebSocketClient_Connect(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.WebSocket>?;kotlin.String?;kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_RequestOptions>){}[100]
+final fun platform.NetworkKit.Netstack/OH_WebSocketClient_Connect(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_RequestOptions>): kotlin/Int // platform.NetworkKit.Netstack/OH_WebSocketClient_Connect|OH_WebSocketClient_Connect(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.WebSocket>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_RequestOptions>){}[100]
+final fun platform.NetworkKit.Netstack/OH_WebSocketClient_Constructor(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_OpenResult>, kotlin/Unit>>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlin/Unit>>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_ErrorResult>, kotlin/Unit>>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValue<platform.NetworkKit.Netstack/WebSocket_CloseResult>, kotlin/Unit>>>?): kotlinx.cinterop/CPointer<platform.NetworkKit.Netstack/WebSocket>? // platform.NetworkKit.Netstack/OH_WebSocketClient_Constructor|OH_WebSocketClient_Constructor(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket>?,kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_OpenResult>,kotlin.Unit>>>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt,kotlin.Unit>>>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket>?,kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_ErrorResult>,kotlin.Unit>>>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<platform.NetworkKit.Netstack.WebSocket>?,kotlinx.cinterop.CValue<platform.NetworkKit.Netstack.WebSocket_CloseResult>,kotlin.Unit>>>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_WebSocketClient_Destroy(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/WebSocket>?): kotlin/Int // platform.NetworkKit.Netstack/OH_WebSocketClient_Destroy|OH_WebSocketClient_Destroy(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.WebSocket>?){}[100]
+final fun platform.NetworkKit.Netstack/OH_WebSocketClient_Send(kotlinx.cinterop/CValuesRef<platform.NetworkKit.Netstack/WebSocket>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong): kotlin/Int // platform.NetworkKit.Netstack/OH_WebSocketClient_Send|OH_WebSocketClient_Send(kotlinx.cinterop.CValuesRef<platform.NetworkKit.Netstack.WebSocket>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.ULong){}[100]

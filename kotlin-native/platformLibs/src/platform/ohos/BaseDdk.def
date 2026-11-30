@@ -1,0 +1,7 @@
+package = platform.DriverDevelopmentKit.BaseDdk
+headers = ddk/ddk_api.h ddk/ddk_types.h
+headerFilter = ddk/**
+linkerOpts = -lddk_base.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

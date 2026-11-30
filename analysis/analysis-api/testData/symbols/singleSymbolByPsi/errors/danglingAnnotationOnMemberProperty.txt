@@ -1,5 +1,4 @@
 KaLocalVariableSymbol:
-  anchorPsi: KtProperty
   annotations: [
     Ann()
       psi: KtAnnotationEntry
@@ -19,14 +18,11 @@ KaLocalVariableSymbol:
   modality: FINAL
   name: localVal
   origin: SOURCE
-  psi: KtProperty
-  realPsi: KtProperty
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(danglingAnnotationOnMemberProperty.kt)
   getContainingJvmClassName: null

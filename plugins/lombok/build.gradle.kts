@@ -2,79 +2,64 @@ description = "Lombok compiler plugin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
-val guavaForTests = configurations.dependencyScope("guavaForTests").get()
-val guavaClasspathForTests = configurations.resolvable("guavaClasspathForTests") {
+val guavaForTests by configurations.dependencyScope("guavaForTests")
+val guavaClasspathForTests by configurations.resolvable("guavaClasspathForTests") {
     extendsFrom(guavaForTests)
     isTransitive = false
-}.get()
-
-val slf4jApiForTests = configurations.dependencyScope("slf4jApiForTests").get()
-
-val slf4jApiClasspathForTests = configurations.resolvable("slf4jApiClasspathForTests") {
+}
+val slf4jApiForTests by configurations.dependencyScope("slf4jApiForTests")
+val slf4jApiClasspathForTests by configurations.resolvable("slf4jApiClasspathForTests") {
     extendsFrom(slf4jApiForTests)
     isTransitive = false
-}.get()
-
-val slf4jExtForTests = configurations.dependencyScope("slf4jExtForTests").get()
-
-val slf4jExtClasspathForTests = configurations.resolvable("slf4jExtClasspathForTests") {
+}
+val slf4jExtForTests by configurations.dependencyScope("slf4jExtForTests")
+val slf4jExtClasspathForTests by configurations.resolvable("slf4jExtClasspathForTests") {
     extendsFrom(slf4jExtForTests)
     isTransitive = false
-}.get()
-
-val log4jOverSlf4jForTests = configurations.dependencyScope("log4jOverSlf4jForTests").get()
-
-val log4jOverSlf4jClasspathForTests = configurations.resolvable("log4jOverSlf4jClasspathForTests") {
+}
+val log4jOverSlf4jForTests by configurations.dependencyScope("log4jOverSlf4jForTests")
+val log4jOverSlf4jClasspathForTests by configurations.resolvable("log4jOverSlf4jClasspathForTests") {
     extendsFrom(log4jOverSlf4jForTests)
     isTransitive = false
-}.get()
-
-val commonsLoggingForTests = configurations.dependencyScope("commonsLoggingForTests").get()
-
-val commonsLoggingClasspathForTests = configurations.resolvable("commonsLoggingClasspathForTests") {
+}
+val commonsLoggingForTests by configurations.dependencyScope("commonsLoggingForTests")
+val commonsLoggingClasspathForTests by configurations.resolvable("commonsLoggingClasspathForTests") {
     extendsFrom(commonsLoggingForTests)
     isTransitive = false
-}.get()
-
-val floggerForTests = configurations.dependencyScope("floggerForTests").get()
-
-val floggerClasspathForTests = configurations.resolvable("floggerClasspathForTests") {
+}
+val floggerForTests by configurations.dependencyScope("floggerForTests")
+val floggerClasspathForTests by configurations.resolvable("floggerClasspathForTests") {
     extendsFrom(floggerForTests)
     isTransitive = false
-}.get()
-
-val floggerSystemBackendForTests = configurations.dependencyScope("floggerSystemBackendForTests").get()
-
-val floggerSystemBackendClasspathForTests = configurations.resolvable("floggerSystemBackendClasspathForTests") {
+}
+val floggerSystemBackendForTests by configurations.dependencyScope("floggerSystemBackendForTests")
+val floggerSystemBackendClasspathForTests by configurations.resolvable("floggerSystemBackendClasspathForTests") {
     extendsFrom(floggerSystemBackendForTests)
     isTransitive = false
-}.get()
-
-val jbossLoggingForTests = configurations.dependencyScope("jbossLoggingForTests").get()
-val jbossLoggingClasspathForTests = configurations.resolvable("jbossLoggingClasspathForTests") {
+}
+val jbossLoggingForTests by configurations.dependencyScope("jbossLoggingForTests")
+val jbossLoggingClasspathForTests by configurations.resolvable("jbossLoggingClasspathForTests") {
     extendsFrom(jbossLoggingForTests)
     isTransitive = false
-}.get()
-
-val log4j2ApiForTests = configurations.dependencyScope("log4j2ApiForTests").get()
-
-val log4j2ApiClasspathForTests = configurations.resolvable("log4j2ApiClasspathForTests") {
+}
+val log4j2ApiForTests by configurations.dependencyScope("log4j2ApiForTests")
+val log4j2ApiClasspathForTests by configurations.resolvable("log4j2ApiClasspathForTests") {
     extendsFrom(log4j2ApiForTests)
     isTransitive = false
-}.get()
-
-val log4j2CoreForTests = configurations.dependencyScope("log4j2CoreForTests").get()
-
-val log4j2CoreClasspathForTests = configurations.resolvable("log4j2CoreClasspathForTests") {
+}
+val log4j2CoreForTests by configurations.dependencyScope("log4j2CoreForTests")
+val log4j2CoreClasspathForTests by configurations.resolvable("log4j2CoreClasspathForTests") {
     extendsFrom(log4j2CoreForTests)
     isTransitive = false
-}.get()
+}
 
 dependencies {
     embedded(project(":kotlin-lombok-compiler-plugin.k2")) { isTransitive = false }
@@ -92,6 +77,8 @@ dependencies {
     testFixturesImplementation(testFixtures(project(":generators:test-generator")))
 
     testRuntimeOnly(libs.junit.jupiter.engine)
+
+    testFixturesApi(libs.junit4)
 
     testRuntimeOnly(commonDependency("org.codehaus.woodstox:stax2-api"))
     testRuntimeOnly(commonDependency("com.fasterxml:aalto-xml"))
@@ -118,7 +105,10 @@ sourceSets {
 }
 
 projectTests {
-    testTask(defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_17_0)) {
+    testTask(
+        jUnitMode = JUnitMode.JUnit5,
+        defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_17_0)
+    ) {
 
         val prefix = "org.jetbrains.kotlin.test"
         addClasspathProperty(guavaClasspathForTests, "$prefix.guava")

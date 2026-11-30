@@ -10,9 +10,9 @@
 #include <shared_mutex>
 
 #include "Utils.hpp"
-#include "gc/GCStatistics.hpp"
+#include "GCStatistics.hpp"
 #include "ReferenceOps.hpp"
-#include "gc/GC.hpp"
+#include "GC.hpp"
 
 /** See. `ConcurrentMark` */
 namespace kotlin::gc::barriers {

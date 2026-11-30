@@ -2,7 +2,6 @@ depends = CFCGTypes CoreFoundation CoreFoundationBase CoreGraphics CoreText Core
 language = Objective-C
 package = platform.SpriteKit
 modules = SpriteKit
-apiNotesSwiftName = true
 
 compilerOpts = -framework SpriteKit
 linkerOpts = -framework SpriteKit

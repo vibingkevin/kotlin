@@ -1,12 +1,10 @@
 KaSyntheticJavaPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: null
   callableId: /Derived.something
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: KtNamedFunction
     annotations: []
     callableId: /Derived.getSomething
     contextParameters: []
@@ -23,14 +21,11 @@ KaSyntheticJavaPropertySymbol:
     location: PROPERTY
     modality: OPEN
     origin: JAVA_SYNTHETIC_PROPERTY
-    psi: KtNamedFunction
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/String
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -41,7 +36,6 @@ KaSyntheticJavaPropertySymbol:
     getContainingJvmClassName: Derived
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: getSomething
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -53,6 +47,7 @@ KaSyntheticJavaPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isOverride: true
   isStatic: false
   isVal: false
@@ -62,15 +57,12 @@ KaSyntheticJavaPropertySymbol:
   modality: OPEN
   name: something
   origin: JAVA_SYNTHETIC_PROPERTY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/String
   setter: KaPropertySetterSymbol:
-    anchorPsi: KtNamedFunction
     annotations: []
     callableId: /Derived.setSomething
     contextParameters: []
@@ -88,11 +80,11 @@ KaSyntheticJavaPropertySymbol:
     modality: OPEN
     origin: JAVA_SYNTHETIC_PROPERTY
     parameter: KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -110,36 +102,29 @@ KaSyntheticJavaPropertySymbol:
       modality: FINAL
       name: s
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/String
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(Derived.kt)
       getContainingJvmClassName: Derived
       getContainingModule: KaSourceModule "Sources of main"
       deprecation: null
       importableFqName: null
-    psi: KtNamedFunction
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Unit
-    typeParameters: []
     valueParameters: [
       KaValueParameterSymbol:
-        anchorPsi: KtParameter
         annotations: []
         callableId: null
         contextParameters: []
         contextReceivers: []
+        generatedPrimaryConstructorProperty: null
         hasDeclaredDefaultValue: false
         hasDefaultValue: false
         isActual: false
@@ -157,15 +142,11 @@ KaSyntheticJavaPropertySymbol:
         modality: FINAL
         name: s
         origin: SOURCE
-        primaryConstructorProperty: null
-        psi: KtParameter
-        realPsi: KtParameter
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
           typeArguments: []
           type: kotlin/String
-        typeParameters: []
         visibility: PUBLIC
         getContainingFileSymbol: KaFileSymbol(Derived.kt)
         getContainingJvmClassName: Derived
@@ -182,7 +163,6 @@ KaSyntheticJavaPropertySymbol:
     getContainingJvmClassName: Derived
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: setSomething
     importableFqName: null
   typeParameters: []
   visibility: PUBLIC
@@ -194,4 +174,6 @@ KaSyntheticJavaPropertySymbol:
   getContainingJvmClassName: Derived
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
+  javaGetterName: getSomething
+  javaSetterName: setSomething
   importableFqName: null

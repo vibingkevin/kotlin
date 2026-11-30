@@ -4,6 +4,7 @@ import java.io.FileOutputStream
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("multiplatform")
     alias(libs.plugins.gradle.node)
@@ -33,13 +34,13 @@ kotlin {
     }
 
     sourceSets {
-        val jsMain = getByName("jsMain") {
+        val jsMain by getting {
             kotlin.srcDir("src/main/kotlin")
             dependencies {
                 implementation(project(":kotlin-stdlib"))
             }
         }
-        val jsTest = getByName("jsTest") {
+        val jsTest by getting {
             kotlin.srcDir("src/test/kotlin")
             dependencies {
                 implementation(project(":kotlin-test"))

@@ -6,6 +6,8 @@
 package org.jetbrains.kotlin.gradle.plugin.mpp.compilationImpl
 
 import org.gradle.api.plugins.BasePlugin
+import org.jetbrains.kotlin.compilerRunner.isKonanIncrementalCompilationEnabled
+import org.jetbrains.kotlin.compilerRunner.isKonanRemoteIcEnabled
 import org.jetbrains.kotlin.gradle.artifacts.klibOutputDirectory
 import org.jetbrains.kotlin.gradle.dsl.ExplicitApiMode
 import org.jetbrains.kotlin.gradle.dsl.topLevelExtension
@@ -46,11 +48,11 @@ internal val KotlinCreateNativeCompileTasksSideEffect = KotlinCompilationSideEff
             compilation.crossCompilationOnCurrentHostSupported
         }
 
-        task.onlyIf("Compilation of target '${compilationInfo.targetDisambiguationClassifier}' is supported on this host") {
+        task.onlyIf("Cross compilation should be supported on host") {
             enabledOnCurrentHost.get()
         }
 
-        task.onlyIf("Cross-compilation of target '${compilationInfo.targetDisambiguationClassifier}' with project dependencies is supported on this host") {
+        task.onlyIf("Cross compilation should be possible with project dependencies") {
             crossCompilationSharedData.dataForAllDependencies.all { it.crossCompilationSupported }
         }
 
@@ -85,6 +87,10 @@ internal val KotlinCreateNativeCompileTasksSideEffect = KotlinCompilationSideEff
         // for metadata tasks we should always provide unpackaged klib
         task.produceUnpackagedKlib.set(isMetadataCompilation || project.kotlinPropertiesProvider.useNonPackedKlibs)
         task.separateKmpCompilation.convention(project.kotlinPropertiesProvider.separateKmpCompilation)
+        if (project.isKonanIncrementalCompilationEnabled() && project.isKonanRemoteIcEnabled()) {
+            val relativePathBase = project.rootProject.projectDir.absolutePath
+            task.compilerOptions.freeCompilerArgs.add("-Xklib-relative-path-base=$relativePathBase")
+        }
     }
 
     (compilation as? KotlinNativeCompilation)?.let { nativeCompilation ->

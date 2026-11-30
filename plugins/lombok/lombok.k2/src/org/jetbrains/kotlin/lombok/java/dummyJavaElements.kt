@@ -7,27 +7,29 @@ package org.jetbrains.kotlin.lombok.java
 
 import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.load.java.structure.*
-import org.jetbrains.kotlin.lombok.LombokNames.JAVA_COLLECTION_ID
-import org.jetbrains.kotlin.lombok.LombokNames.JAVA_ITERABLE_ID
-import org.jetbrains.kotlin.lombok.LombokNames.JAVA_MAP_ID
-import org.jetbrains.kotlin.lombok.LombokNames.JAVA_OBJECT_ID
-import org.jetbrains.kotlin.lombok.LombokNames.TABLE_ID
-import org.jetbrains.kotlin.name.ClassId
+import org.jetbrains.kotlin.lombok.LombokNames
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
-import org.jetbrains.kotlin.utils.addToStdlib.shouldNotBeCalled
 
 object JavaClasses {
-    val Object = DummyJavaClass(JAVA_OBJECT_ID, numberOfTypeParameters = 0)
-    val Iterable = DummyJavaClass(JAVA_ITERABLE_ID, numberOfTypeParameters = 1)
-    val Collection = DummyJavaClass(JAVA_COLLECTION_ID, numberOfTypeParameters = 1)
-    val Map = DummyJavaClass(JAVA_MAP_ID, numberOfTypeParameters = 2)
-    val Table = DummyJavaClass(TABLE_ID, numberOfTypeParameters = 3)
+    val Object = DummyJavaClass("Object", javaLangName("Object"), numberOfTypeParameters = 0)
+    val Iterable = DummyJavaClass("Iterable", javaLangName("Iterable"), numberOfTypeParameters = 1)
+    val Collection = DummyJavaClass("Collection", javaUtilName("Collection"), numberOfTypeParameters = 1)
+    val Map = DummyJavaClass("Map", javaUtilName("Map"), numberOfTypeParameters = 2)
+    val Table = DummyJavaClass("Table", LombokNames.TABLE, numberOfTypeParameters = 3)
+
+
+    private fun javaUtilName(name: String): FqName {
+        return FqName.fromSegments(listOf("java", "util", name))
+    }
+
+    private fun javaLangName(name: String): FqName {
+        return FqName.fromSegments(listOf("java", "lang", name))
+    }
 }
 
-class DummyJavaClass(val classId: ClassId, numberOfTypeParameters: Int) : JavaClass {
-    override val fqName: FqName = classId.asSingleFqName()
-    override val name: Name = fqName.shortName()
+class DummyJavaClass(name: String, override val fqName: FqName, numberOfTypeParameters: Int) : JavaClass {
+    override val name: Name = Name.identifier(name)
 
     override val isFromSource: Boolean
         get() = shouldNotBeCalled()
@@ -71,13 +73,11 @@ class DummyJavaClass(val classId: ClassId, numberOfTypeParameters: Int) : JavaCl
         get() = shouldNotBeCalled()
     override val isRecord: Boolean
         get() = shouldNotBeCalled()
-    override val isValue: Boolean
-        get() = shouldNotBeCalled()
     override val isSealed: Boolean
         get() = shouldNotBeCalled()
     override val permittedTypes: Sequence<JavaClassifierType>
         get() = shouldNotBeCalled()
-    override val lightClassOriginKind: LightClassOriginKind
+    override val lightClassOriginKind: LightClassOriginKind?
         get() = shouldNotBeCalled()
     override val methods: Collection<JavaMethod>
         get() = shouldNotBeCalled()
@@ -108,3 +108,5 @@ class DummyJavaTypeParameter(override val name: Name) : JavaTypeParameter {
     override val upperBounds: Collection<JavaClassifierType>
         get() = emptyList()
 }
+
+private fun shouldNotBeCalled(): Nothing = error("should not be called")

@@ -1,5 +1,5 @@
 KtCallExpression(44,62): 'foo(localProperty)'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

@@ -172,6 +172,10 @@ public interface KaCompilationOptionsBuilder : org.jetbrains.kotlin.analysis.api
     @KaIdeApi
     override fun disableParameterAssertions(value: Boolean)
 
+    /** Ignores errors from constant expression optimization. */
+    @KaIdeApi
+    override fun ignoreConstOptimizationErrors(value: Boolean)
+
     /**
      * Sets the execution stack for debugger code fragment compilation.
      *
@@ -192,6 +196,10 @@ public interface KaCompilationOptionsBuilder : org.jetbrains.kotlin.analysis.api
     /** Uses `invokedynamic` for lambdas instead of generating anonymous classes. */
     @KaIdeApi
     override fun jvmUseInvokeDynamicForLambdas(value: Boolean)
+
+    /** Links JVM IR symbols via signatures instead of by descriptors. */
+    @KaIdeApi
+    override fun jvmLinkViaSignatures(value: Boolean)
 }
 
 /**
@@ -281,7 +289,6 @@ public interface KaCompiledFile : org.jetbrains.kotlin.analysis.api.compilation.
         "this.isClassFile",
         "org.jetbrains.kotlin.analysis.api.compilation.isClassFile",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaExperimentalApi
 public val KaCompiledFile.isClassFile: Boolean
@@ -380,7 +387,6 @@ public fun interface KaCompilerFacilityModuleActualizer {
         "compile(file, options)",
         "org.jetbrains.kotlin.analysis.api.compilation.compile",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaExperimentalApi
 @Throws(KaCodeCompilationException::class)
@@ -416,7 +422,6 @@ public fun compile(file: KtFile, options: KaCompilationOptions): KaCompilationRe
         "createCompilationOptions(init)",
         "org.jetbrains.kotlin.analysis.api.compilation.createCompilationOptions",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaExperimentalApi
 @KaContextParameterApi
@@ -442,7 +447,6 @@ public fun createCompilationOptions(init: KaCompilationOptionsBuilder.() -> Unit
         "this.modify(init)",
         "org.jetbrains.kotlin.analysis.api.compilation.modify",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaExperimentalApi
 @KaContextParameterApi

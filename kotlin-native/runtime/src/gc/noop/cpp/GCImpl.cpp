@@ -6,10 +6,14 @@
 #include "GCImpl.hpp"
 
 #include "Common.h"
-#include "gc/GC.hpp"
-#include "gc/GCStatistics.hpp"
+#include "GC.hpp"
+#include "GCStatistics.hpp"
 #include "KAssert.h"
 #include "Logging.hpp"
+#include "MemoryManagerSwitch.hpp"
+#ifdef ENABLE_CRT
+#include "crt/cpp/KNFinalizer.hpp"
+#endif
 
 using namespace kotlin;
 
@@ -26,20 +30,45 @@ void gc::GC::ThreadData::onThreadRegistration() noexcept {}
 ALWAYS_INLINE void gc::GC::ThreadData::onAllocation(ObjHeader* object) noexcept {}
 
 gc::GC::GC(alloc::Allocator&, gcScheduler::GCScheduler&) noexcept {
-    RuntimeLogInfo({kTagGC}, "No-op GC initialized");
+    checkUseCRT<CheckMode::Slow>(
+            [] { RuntimeLogInfo({kTagGC}, "CMC GC selected via runtime switch"); },
+            [] { RuntimeLogInfo({kTagGC}, "No-op GC initialized"); });
 }
 
 gc::GC::~GC() = default;
 
 void gc::GC::ClearForTests() noexcept {
-    GCHandle::ClearForTests();
+    checkNotCRT<CheckMode::Slow>([] { GCHandle::ClearForTests(); });
+}
+
+void gc::GC::StartFinalizerThreadIfNeeded() noexcept {
+    checkUseCRT<CheckMode::Slow>([] {
+        RuntimeAssert(common::KNFinalizationInterface::FinalizerThreadIsRunning(),
+            "CRT finalizer thread is expected to start during init");
+    });
+}
+
+void gc::GC::StopFinalizerThreadIfRunning() noexcept {
+    assertNotCRT();
+}
+
+bool gc::GC::FinalizersThreadIsRunning() noexcept {
+    return checkUseCRT<CheckMode::Slow>([] {
+        return common::KNFinalizationInterface::FinalizerThreadIsRunning();
+    }, [&] {
+        return false;
+    });
 }
 
 // static
-ALWAYS_INLINE void gc::GC::processObjectInMark(void* state, ObjHeader* object) noexcept {}
+ALWAYS_INLINE void gc::GC::processObjectInMark(void* state, ObjHeader* object) noexcept {
+    assertNotCRT();
+}
 
 // static
-ALWAYS_INLINE void gc::GC::processArrayInMark(void* state, ArrayHeader* array) noexcept {}
+ALWAYS_INLINE void gc::GC::processArrayInMark(void* state, ArrayHeader* array) noexcept {
+    assertNotCRT();
+}
 
 int64_t gc::GC::Schedule() noexcept {
     return 0;
@@ -49,19 +78,23 @@ void gc::GC::WaitFinished(int64_t epoch) noexcept {}
 
 void gc::GC::WaitFinalizers(int64_t epoch) noexcept {}
 
-ALWAYS_INLINE void gc::beforeHeapRefUpdate(mm::DirectRefAccessor ref, ObjHeader* value, bool loadAtomic) noexcept {}
+ALWAYS_INLINE void gc::beforeHeapRefUpdate(mm::DirectRefAccessor ref, ObjHeader* value, bool loadAtomic) noexcept {
+    checkUseCRT<CheckMode::Fast>(
+            [] { RuntimeFail("noop beforeHeapRefUpdate reached in CRT mode at %s", CURRENT_SOURCE_LOCATION); }, [] {});
+}
 
 ALWAYS_INLINE OBJ_GETTER(gc::weakRefReadBarrier, std_support::atomic_ref<ObjHeader*> weakReferee) noexcept {
+    assertNotCRT();
     RETURN_OBJ(weakReferee.load(std::memory_order_relaxed));
 }
 
 bool gc::isMarked(ObjHeader* object) noexcept {
-    // Could be reached in unit tests.
+    RuntimeAssert(false, "Should not reach here");
     return true;
 }
 
 ALWAYS_INLINE bool gc::tryResetMark(GC::ObjectData& objectData) noexcept {
-    // Could be reached in unit tests.
+    RuntimeAssert(false, "Should not reach here");
     return true;
 }
 

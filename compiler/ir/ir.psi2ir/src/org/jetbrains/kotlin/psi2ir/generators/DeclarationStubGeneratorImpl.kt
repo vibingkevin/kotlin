@@ -38,7 +38,7 @@ class DeclarationStubGeneratorImpl(
 ) : DeclarationStubGenerator(moduleDescriptor, symbolTable, irBuiltins, extensions) {
     private val lazyTable = symbolTable.lazyWrapper
 
-    private val typeTranslator: TypeTranslator =
+    override val typeTranslator: TypeTranslator =
         TypeTranslatorImpl(
             lazyTable,
             irBuiltins.languageVersionSettings,

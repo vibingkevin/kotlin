@@ -5,10 +5,7 @@
 
 package org.jetbrains.kotlin.analysis.api.impl.base.test.cases.symbols
 
-import com.intellij.psi.PsiClass
 import com.intellij.psi.PsiElement
-import com.intellij.psi.PsiMember
-import com.intellij.psi.PsiPackage
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.impl.base.components.KaBaseIllegalPsiException
 import org.jetbrains.kotlin.analysis.api.impl.base.symbols.pointers.KaBaseCachedSymbolPointer.Companion.isCacheable
@@ -17,20 +14,14 @@ import org.jetbrains.kotlin.analysis.api.impl.base.test.cases.symbols.SymbolTest
 import org.jetbrains.kotlin.analysis.api.impl.base.test.cases.symbols.SymbolTestDirectives.DO_NOT_REQUIRE_SYMBOL_RESTORATION
 import org.jetbrains.kotlin.analysis.api.impl.base.test.cases.symbols.SymbolTestDirectives.PRETTY_RENDERER_OPTION
 import org.jetbrains.kotlin.analysis.api.impl.base.test.cases.symbols.SymbolTestDirectives.RENDER_IS_PUBLIC_API
-import org.jetbrains.kotlin.analysis.api.javaInterop.callableSymbol
-import org.jetbrains.kotlin.analysis.api.javaInterop.namedClassSymbol
 import org.jetbrains.kotlin.analysis.api.renderer.declarations.KaDeclarationRenderer
 import org.jetbrains.kotlin.analysis.api.renderer.declarations.impl.KaDeclarationRendererForDebug
 import org.jetbrains.kotlin.analysis.api.renderer.declarations.renderers.KaClassifierBodyRenderer
-import org.jetbrains.kotlin.analysis.api.renderer.render
 import org.jetbrains.kotlin.analysis.api.renderer.types.KaExpandedTypeRenderingMode
 import org.jetbrains.kotlin.analysis.api.renderer.types.renderers.KaFunctionalTypeRenderer
-import org.jetbrains.kotlin.analysis.api.scopes.fileScope
 import org.jetbrains.kotlin.analysis.api.session.canBeAnalysed
-import org.jetbrains.kotlin.analysis.api.session.useSiteSession
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
-import org.jetbrains.kotlin.analysis.api.symbols.pointers.restoreSymbol
 import org.jetbrains.kotlin.analysis.test.data.manager.withAdditionalVariant
 import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
@@ -54,7 +45,6 @@ import org.jetbrains.kotlin.utils.mapToSetOrEmpty
 import java.util.concurrent.ExecutionException
 import kotlin.reflect.full.*
 import kotlin.reflect.jvm.javaField
-import kotlin.test.assertEquals
 import kotlin.test.fail
 
 abstract class AbstractSymbolTest : AbstractAnalysisApiBasedTest() {
@@ -65,8 +55,7 @@ abstract class AbstractSymbolTest : AbstractAnalysisApiBasedTest() {
     override val additionalDirectives: List<DirectivesContainer>
         get() = super.additionalDirectives + listOf(SymbolTestDirectives)
 
-    context(_: KaSession)
-    abstract fun collectSymbols(ktFile: KtFile, testServices: TestServices): SymbolsData
+    abstract fun KaSession.collectSymbols(ktFile: KtFile, testServices: TestServices): SymbolsData
 
     override fun doTestByMainFile(mainFile: KtFile, mainModule: KtTestModule, testServices: TestServices) {
         testServices.moduleStructure.allDirectives.suppressIf(
@@ -116,7 +105,7 @@ abstract class AbstractSymbolTest : AbstractAnalysisApiBasedTest() {
                         }
                     }
 
-                checkSymbols(symbols, mainFile, testServices, disablePsiBasedLogic)
+                checkSymbols(symbols, mainFile, testServices)
 
                 val pointerWithRenderedSymbol = symbols
                     .asSequence()
@@ -129,7 +118,6 @@ abstract class AbstractSymbolTest : AbstractAnalysisApiBasedTest() {
                             implicitSymbol to false
                         }
                     }
-                    .sortedByDescending { it.second }
                     .distinctBy { it.first }
                     .map { [symbol, shouldBeRendered] ->
                         PointerWithRenderedSymbol(
@@ -187,13 +175,13 @@ abstract class AbstractSymbolTest : AbstractAnalysisApiBasedTest() {
     }
 
     context(_: KaSession)
-    private fun checkSymbols(symbols: List<KaSymbol>, mainFile: KtFile, testServices: TestServices, disablePsiBasedLogic: Boolean) {
+    private fun checkSymbols(symbols: List<KaSymbol>, mainFile: KtFile, testServices: TestServices) {
         val allowedContainingFileSymbols = getAllowedContainingFiles(mainFile, testServices).mapToSetOrEmpty {
             it.takeIf { it.canBeAnalysed() }?.symbol
         }
 
         for (symbol in symbols) {
-            checkSymbol(symbol, disablePsiBasedLogic)
+            checkSymbol(symbol)
 
             if (symbol.origin != KaSymbolOrigin.SOURCE) continue
 
@@ -215,51 +203,7 @@ abstract class AbstractSymbolTest : AbstractAnalysisApiBasedTest() {
     }
 
     context(_: KaSession)
-    private fun checkSymbol(symbol: KaSymbol, disablePsiBasedLogic: Boolean) {
-        val realPsi = symbol.realPsi
-        if (!disablePsiBasedLogic && realPsi != null && realPsi !is PsiPackage) {
-            val recreatedSymbol = when (realPsi) {
-                is KtFile -> realPsi.symbol
-                is KtDeclaration -> realPsi.symbol
-                is KtTypeReference -> ((realPsi.parent as KtCallableDeclaration).symbol as KaCallableSymbol).receiverParameter
-                is PsiClass -> realPsi.namedClassSymbol
-                is PsiMember -> realPsi.callableSymbol
-                else -> error("Unexpected ${realPsi::class.simpleName} realPsi for ${symbol::class.simpleName}")
-            }
-
-            assertEquals<KaSymbol?>(symbol, recreatedSymbol)
-        }
-
-        /**
-         * [KaSymbol] members can rebuild the backingPsi from the FIR symbol
-         * even if the backing PSI was dropped for the containing symbol.
-         * Without dropping the backing PSI again, some checks will never pass.
-         *
-         * E.g., if the backing PSI was dropped for some [KaPropertySymbol], its [KaKotlinPropertySymbol.primaryConstructorParameter]
-         * will still have the backing PSI that was restored from the FIR.
-         * So check like `KaPropertySymbol == KaKotlinPropertySymbol.primaryConstructorParameter.primaryConstructorProperty`
-         * will always fail for nonPsi version as the symbol on the RHS will have some restored PSI, while the LHS symbol has it dropped.
-         */
-        fun <S : KaSymbol> S.dropPsiIfNeeded(): S = also { if (disablePsiBasedLogic) it.dropBackingPsi() }
-
-        when (symbol) {
-            is KaValueParameterSymbol -> {
-                val generatedPropertySymbol = symbol.primaryConstructorProperty
-                if (generatedPropertySymbol != null) {
-                    check(generatedPropertySymbol.primaryConstructorParameter?.dropPsiIfNeeded() == symbol) {
-                        "'primaryConstructorProperty' must be consistent with 'primaryConstructorParameter'"
-                    }
-                }
-            }
-            is KaKotlinPropertySymbol -> {
-                val parameterSymbol = symbol.primaryConstructorParameter
-                if (parameterSymbol != null) {
-                    check(parameterSymbol.primaryConstructorProperty?.dropPsiIfNeeded() == symbol) {
-                        "'primaryConstructorProperty' must be consistent with 'primaryConstructorParameter'"
-                    }
-                }
-            }
-        }
+    private fun checkSymbol(symbol: KaSymbol) {
         check(symbol.isDeprecated == (symbol.deprecation != null)) { "'isDeprecated' should be consistent with 'deprecation'" }
     }
 
@@ -334,10 +278,7 @@ abstract class AbstractSymbolTest : AbstractAnalysisApiBasedTest() {
                 val restored = pointer?.let { restoreSymbol(it, disablePsiBasedLogic) }
                 if (restored != null) {
                     if (psiOnly && disablePsiBasedLogic) {
-                        fail(
-                            "The symbol '${restored.name}' of type '${restored::class.simpleName}' is unexpectedly restored " +
-                                    "from '${pointer::class.simpleName}', so 'supportsOnlyPsiBasedPointersByDesign' must be updated."
-                        )
+                        fail("The symbol is unexpectedly restored from '${pointer::class.simpleName}', so 'supportsOnlyPsiBasedPointersByDesign' must be updated.")
                     }
 
                     restoredPointers += pointer
@@ -459,15 +400,13 @@ abstract class AbstractSymbolTest : AbstractAnalysisApiBasedTest() {
         }
     }
 
-    context(analysisSession: KaSession)
-    protected open fun renderSymbolForComparison(symbol: KaSymbol, directives: RegisteredDirectives): String {
+    protected open fun KaSession.renderSymbolForComparison(symbol: KaSymbol, directives: RegisteredDirectives): String {
         val renderer = KaDebugRenderer(
             renderExtra = true,
             renderExpandedTypes = directives[PRETTY_RENDERER_OPTION].any { it == PrettyRendererOption.FULLY_EXPANDED_TYPES },
             renderIsPublicApi = RENDER_IS_PUBLIC_API in directives
         )
-
-        return renderer.render(analysisSession, symbol)
+        return with(renderer) { render(useSiteSession, symbol) }
     }
 }
 
@@ -546,7 +485,6 @@ private data class PointerWithRenderedSymbol(
  *
  * The property must not be used to hide some errors.
  */
-context(_: KaSession)
 private val KaSymbol.supportsOnlyPsiBasedPointersByDesign: Boolean
     get() = when (this) {
         is KaFileSymbol,
@@ -554,33 +492,11 @@ private val KaSymbol.supportsOnlyPsiBasedPointersByDesign: Boolean
         is KaAnonymousObjectSymbol,
         is KaAnonymousFunctionSymbol,
         is KaLocalVariableSymbol,
-            // Destructuring declarations could be non-local and restorable in scripts.
-            // But now they are all local and PSI-only.
-            // Can be reconsidered after KT-61451/KT-76360
-        is KaDestructuringDeclarationSymbol
             -> true
-
-        is KaReceiverParameterSymbol
-            -> owningCallableSymbol.supportsOnlyPsiBasedPointersByDesign
-
-        is KaContextParameterSymbol
-            // Do not restore pointers for dangling / invalid context parameters
-            -> containingDeclaration !is KaNamedFunctionSymbol
-                && containingDeclaration !is KaAnonymousFunctionSymbol
-                && containingDeclaration !is KaKotlinPropertySymbol
 
         is KaNamedFunctionSymbol,
         is KaPropertySymbol,
-        is KaTypeAliasSymbol,
             -> location == KaSymbolLocation.LOCAL
-
-        is KaNamedClassSymbol -> {
-            when (location) {
-                KaSymbolLocation.LOCAL -> true
-                KaSymbolLocation.CLASS -> classId == null && containingDeclaration !is KaNamedClassSymbol
-                else -> false
-            }
-        }
 
         else -> false
     }
@@ -616,13 +532,12 @@ private fun KaSymbol?.withImplicitSymbols(): Sequence<KaSymbol> {
         }
 
         if (ktSymbol is KaValueParameterSymbol) {
-            yieldAll(ktSymbol.primaryConstructorProperty.withImplicitSymbols())
+            yieldAll(ktSymbol.generatedPrimaryConstructorProperty.withImplicitSymbols())
         }
     }
 }
 
-context(_: KaSession)
-private fun <S : KaSymbol> restoreSymbol(pointer: KaSymbolPointer<S>, disablePsiBasedLogic: Boolean): S? {
+private fun <S : KaSymbol> KaSession.restoreSymbol(pointer: KaSymbolPointer<S>, disablePsiBasedLogic: Boolean): S? {
     val symbol = pointer.restoreSymbol() ?: return null
     if (disablePsiBasedLogic) {
         symbol.dropBackingPsi()

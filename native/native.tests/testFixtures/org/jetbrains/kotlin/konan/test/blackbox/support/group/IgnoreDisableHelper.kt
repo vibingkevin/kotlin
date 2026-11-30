@@ -11,6 +11,7 @@ import org.jetbrains.kotlin.konan.target.Architecture
 import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.target.supportsCoreSymbolication
 import org.jetbrains.kotlin.konan.test.blackbox.support.ClassLevelProperty
+import org.jetbrains.kotlin.konan.test.blackbox.support.KLIB_IR_INLINER
 import org.jetbrains.kotlin.konan.test.blackbox.support.TestDirectives
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.*
 import org.jetbrains.kotlin.test.TargetBackend
@@ -30,10 +31,13 @@ private val OPTIMIZATION_MODE_NAMES = OptimizationMode.entries.map { it.name }
 private val GC_TYPE_NAMES = GC.entries.map { it.shortcut.uppercase() }
 private val GC_SCHEDULER_NAMES = GCSchedulerType.entries.map { it.name }
 private val ALLOCATOR_NAMES = Allocator.entries.map { it.name }
+private val PAGED_ALLOCATOR_NAMES = PagedAllocator.entries.map { it.name }
 private val THREAD_STATE_CHECKER_NAMES = ThreadStateChecker.entries.map { it.name }
+private val SANITIZER_NAMES = Sanitizer.entries.map { it.name }
 private val FAMILY_NAMES = Family.entries.map { it.name }
 private val ARCHITECTURE_NAMES = Architecture.entries.map { it.name }
 private val BOOLEAN_NAMES = listOf(true.toString(), false.toString())
+private val KLIB_IR_INLINER_NAMES = KlibIrInlinerMode.entries.map { it.name }
 
 internal val List<TargetBackend>.containsNativeOrAny: Boolean
     get() = TargetBackend.NATIVE in this || TargetBackend.ANY in this
@@ -79,11 +83,16 @@ internal fun Settings.evaluate(registeredDirectives: RegisteredDirectives, direc
                 ClassLevelProperty.GC_TYPE.shortName -> get<GCType>().gc?.let { it.shortcut.uppercase() to GC_TYPE_NAMES }
                 ClassLevelProperty.GC_SCHEDULER.shortName -> get<GCScheduler>().scheduler?.let { it.name to GC_SCHEDULER_NAMES }
                 ClassLevelProperty.ALLOCATOR.shortName -> get<Allocator>().name to ALLOCATOR_NAMES
+                ClassLevelProperty.PAGED_ALLOCATOR.shortName -> get<PagedAllocator>().name to PAGED_ALLOCATOR_NAMES
                 ClassLevelProperty.USE_THREAD_STATE_CHECKER.shortName -> get<ThreadStateChecker>().name to THREAD_STATE_CHECKER_NAMES
+                ClassLevelProperty.SANITIZER.shortName -> get<Sanitizer>().name to SANITIZER_NAMES
+                ClassLevelProperty.SPLIT_BC_FILE.shortName -> get<SplitBCfile>().partitions.toString() to null
+                ClassLevelProperty.ENABLE_THIN_LTO.shortName -> (get<EnableThinLTO>().enabled?.toString() ?: "unset") to null
                 TARGET_FAMILY -> get<KotlinNativeTargets>().testTarget.family.name to FAMILY_NAMES
                 TARGET_ARCHITECTURE -> get<KotlinNativeTargets>().testTarget.architecture.name to ARCHITECTURE_NAMES
                 IS_APPLE_TARGET -> get<KotlinNativeTargets>().testTarget.family.isAppleFamily.toString() to BOOLEAN_NAMES
                 SUPPORTS_CORE_SYMBOLICATION -> get<KotlinNativeTargets>().testTarget.supportsCoreSymbolication().toString() to BOOLEAN_NAMES
+                KLIB_IR_INLINER -> get<KlibIrInlinerMode>().name to KLIB_IR_INLINER_NAMES
                 else -> throw AssertionError("ClassLevelProperty name: $propName is not yet supported in IGNORE_NATIVE* test directives.")
             } ?: (null to null)
             val valueFromTestDirective = matchResult.groups[2]?.value!!

@@ -6,11 +6,14 @@
 #ifndef CUSTOM_ALLOC_CPP_CUSTOMFINALIZERPROCESSOR_HPP_
 #define CUSTOM_ALLOC_CPP_CUSTOMFINALIZERPROCESSOR_HPP_
 
-#include "alloc/Allocator.hpp"
+#include <cinttypes>
+
+#include "Allocator.hpp"
 #include "AtomicStack.hpp"
+#include "CustomLogging.hpp"
 #include "ExtraObjectCell.hpp"
 #include "FinalizerHooks.hpp"
-#include "alloc/SegregatedFinalizerQueue.hpp"
+#include "SegregatedFinalizerQueue.hpp"
 
 namespace kotlin::alloc {
 
@@ -31,7 +34,18 @@ struct FinalizerQueueTraits {
         if (auto* cell = queue.Pop()) {
             auto* extraObject = cell->Data();
             if (auto* baseObject = extraObject->GetBaseObject()) {
+#ifdef KONAN_OHOS
+                // RunFinalizers may clear typeInfo_ during GC sweep, so read the size first.
+                bool restraceEnabled = OH_GetSdkApiVersion() >= OHOS_RESTRACE_MIN_API && restrace;
+                uint64_t size = restraceEnabled ? allocatedHeapSize(baseObject) : 0;
+#endif
                 RunFinalizers(baseObject);
+#ifdef KONAN_OHOS
+                if (restraceEnabled) {
+                    CustomAllocInfo("restrace free object: addr=%p size=%" PRIu64, (void*)baseObject, size);
+                    restrace(RES_KMP_HEAP_MASK, (void*)baseObject, size, TAG_RES_KMP_HEAP_MASK, false);
+                }
+#endif
             } else {
                 // This `ExtraObjectData` does not have an object attached. This means
                 // that the only finalization step is destroying it.

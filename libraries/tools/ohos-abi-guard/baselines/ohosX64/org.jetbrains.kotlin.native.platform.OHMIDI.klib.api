@@ -1,0 +1,162 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.OHMIDI>
+final class platform.AudioKit.OHMIDI/OH_MIDICallbacks : kotlinx.cinterop/CStructVar { // platform.AudioKit.OHMIDI/OH_MIDICallbacks|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AudioKit.OHMIDI/OH_MIDICallbacks.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var onDeviceChange // platform.AudioKit.OHMIDI/OH_MIDICallbacks.onDeviceChange|{}onDeviceChange[100]
+        final fun <get-onDeviceChange>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt, kotlinx.cinterop/CValue<platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation>, kotlin/Unit>>>? // platform.AudioKit.OHMIDI/OH_MIDICallbacks.onDeviceChange.<get-onDeviceChange>|<get-onDeviceChange>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-onDeviceChange>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt, kotlinx.cinterop/CValue<platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation>, kotlin/Unit>>>?) // platform.AudioKit.OHMIDI/OH_MIDICallbacks.onDeviceChange.<set-onDeviceChange>|<set-onDeviceChange>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.UInt,kotlinx.cinterop.CValue<platform.AudioKit.OHMIDI.OH_MIDIDeviceInformation>,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var onError // platform.AudioKit.OHMIDI/OH_MIDICallbacks.onError|{}onError[100]
+        final fun <get-onError>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt, kotlin/Unit>>>? // platform.AudioKit.OHMIDI/OH_MIDICallbacks.onError.<get-onError>|<get-onError>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-onError>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/UInt, kotlin/Unit>>>?) // platform.AudioKit.OHMIDI/OH_MIDICallbacks.onError.<set-onError>|<set-onError>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.UInt,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AudioKit.OHMIDI/OH_MIDICallbacks.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation : kotlinx.cinterop/CStructVar { // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val deviceAddress // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.deviceAddress|{}deviceAddress[100]
+        final fun <get-deviceAddress>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.deviceAddress.<get-deviceAddress>|<get-deviceAddress>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=288) */
+    final val deviceName // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.deviceName|{}deviceName[100]
+        final fun <get-deviceName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.deviceName.<get-deviceName>|<get-deviceName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=16) */
+
+    final var deviceType // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.deviceType|{}deviceType[100]
+        final fun <get-deviceType>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.deviceType.<get-deviceType>|<get-deviceType>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-deviceType>(kotlin/UInt) // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.deviceType.<set-deviceType>|<set-deviceType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var midiDeviceId // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.midiDeviceId|{}midiDeviceId[100]
+        final fun <get-midiDeviceId>(): kotlin/Long // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.midiDeviceId.<get-midiDeviceId>|<get-midiDeviceId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-midiDeviceId>(kotlin/Long) // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.midiDeviceId.<set-midiDeviceId>|<set-midiDeviceId>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var nativeProtocol // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.nativeProtocol|{}nativeProtocol[100]
+        final fun <get-nativeProtocol>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.nativeProtocol.<get-nativeProtocol>|<get-nativeProtocol>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-nativeProtocol>(kotlin/UInt) // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.nativeProtocol.<set-nativeProtocol>|<set-nativeProtocol>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var productId // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.productId|{}productId[100]
+        final fun <get-productId>(): kotlin/ULong // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.productId.<get-productId>|<get-productId>(){}[100] /* native-layout: CStruct.MemberAt(offset=280) */
+        final fun <set-productId>(kotlin/ULong) // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.productId.<set-productId>|<set-productId>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=280) */
+    final var vendorId // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.vendorId|{}vendorId[100]
+        final fun <get-vendorId>(): kotlin/ULong // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.vendorId.<get-vendorId>|<get-vendorId>(){}[100] /* native-layout: CStruct.MemberAt(offset=272) */
+        final fun <set-vendorId>(kotlin/ULong) // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.vendorId.<set-vendorId>|<set-vendorId>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=272) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=352) */
+}
+
+final class platform.AudioKit.OHMIDI/OH_MIDIEvent : kotlinx.cinterop/CStructVar { // platform.AudioKit.OHMIDI/OH_MIDIEvent|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AudioKit.OHMIDI/OH_MIDIEvent.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var data // platform.AudioKit.OHMIDI/OH_MIDIEvent.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.AudioKit.OHMIDI/OH_MIDIEvent.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.AudioKit.OHMIDI/OH_MIDIEvent.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var length // platform.AudioKit.OHMIDI/OH_MIDIEvent.length|{}length[100]
+        final fun <get-length>(): kotlin/ULong // platform.AudioKit.OHMIDI/OH_MIDIEvent.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-length>(kotlin/ULong) // platform.AudioKit.OHMIDI/OH_MIDIEvent.length.<set-length>|<set-length>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var timestamp // platform.AudioKit.OHMIDI/OH_MIDIEvent.timestamp|{}timestamp[100]
+        final fun <get-timestamp>(): kotlin/ULong // platform.AudioKit.OHMIDI/OH_MIDIEvent.timestamp.<get-timestamp>|<get-timestamp>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-timestamp>(kotlin/ULong) // platform.AudioKit.OHMIDI/OH_MIDIEvent.timestamp.<set-timestamp>|<set-timestamp>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AudioKit.OHMIDI/OH_MIDIEvent.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor : kotlinx.cinterop/CStructVar { // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var portIndex // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor.portIndex|{}portIndex[100]
+        final fun <get-portIndex>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor.portIndex.<get-portIndex>|<get-portIndex>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-portIndex>(kotlin/UInt) // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor.portIndex.<set-portIndex>|<set-portIndex>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var protocol // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor.protocol|{}protocol[100]
+        final fun <get-protocol>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor.protocol.<get-protocol>|<get-protocol>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-protocol>(kotlin/UInt) // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor.protocol.<set-protocol>|<set-protocol>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.AudioKit.OHMIDI/OH_MIDIPortInformation : kotlinx.cinterop/CStructVar { // platform.AudioKit.OHMIDI/OH_MIDIPortInformation|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val name // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.name|{}name[100]
+        final fun <get-name>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.name.<get-name>|<get-name>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=20) */
+
+    final var deviceId // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.deviceId|{}deviceId[100]
+        final fun <get-deviceId>(): kotlin/Long // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.deviceId.<get-deviceId>|<get-deviceId>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-deviceId>(kotlin/Long) // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.deviceId.<set-deviceId>|<set-deviceId>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var direction // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.direction|{}direction[100]
+        final fun <get-direction>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.direction.<get-direction>|<get-direction>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-direction>(kotlin/UInt) // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.direction.<set-direction>|<set-direction>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var portIndex // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.portIndex|{}portIndex[100]
+        final fun <get-portIndex>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.portIndex.<get-portIndex>|<get-portIndex>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-portIndex>(kotlin/UInt) // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.portIndex.<set-portIndex>|<set-portIndex>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.AudioKit.OHMIDI/OH_MIDIPortInformation.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=88) */
+}
+
+final const val platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_CHANGE_ACTION_CONNECTED // platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_CHANGE_ACTION_CONNECTED|{}OH_MIDI_DEVICE_CHANGE_ACTION_CONNECTED[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_DEVICE_CHANGE_ACTION_CONNECTED>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_CHANGE_ACTION_CONNECTED.<get-OH_MIDI_DEVICE_CHANGE_ACTION_CONNECTED>|<get-OH_MIDI_DEVICE_CHANGE_ACTION_CONNECTED>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_CHANGE_ACTION_DISCONNECTED // platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_CHANGE_ACTION_DISCONNECTED|{}OH_MIDI_DEVICE_CHANGE_ACTION_DISCONNECTED[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_DEVICE_CHANGE_ACTION_DISCONNECTED>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_CHANGE_ACTION_DISCONNECTED.<get-OH_MIDI_DEVICE_CHANGE_ACTION_DISCONNECTED>|<get-OH_MIDI_DEVICE_CHANGE_ACTION_DISCONNECTED>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_TYPE_BLE // platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_TYPE_BLE|{}OH_MIDI_DEVICE_TYPE_BLE[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_DEVICE_TYPE_BLE>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_TYPE_BLE.<get-OH_MIDI_DEVICE_TYPE_BLE>|<get-OH_MIDI_DEVICE_TYPE_BLE>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_TYPE_USB // platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_TYPE_USB|{}OH_MIDI_DEVICE_TYPE_USB[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_DEVICE_TYPE_USB>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_DEVICE_TYPE_USB.<get-OH_MIDI_DEVICE_TYPE_USB>|<get-OH_MIDI_DEVICE_TYPE_USB>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_PORT_DIRECTION_INPUT // platform.AudioKit.OHMIDI/OH_MIDI_PORT_DIRECTION_INPUT|{}OH_MIDI_PORT_DIRECTION_INPUT[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_PORT_DIRECTION_INPUT>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_PORT_DIRECTION_INPUT.<get-OH_MIDI_PORT_DIRECTION_INPUT>|<get-OH_MIDI_PORT_DIRECTION_INPUT>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_PORT_DIRECTION_OUTPUT // platform.AudioKit.OHMIDI/OH_MIDI_PORT_DIRECTION_OUTPUT|{}OH_MIDI_PORT_DIRECTION_OUTPUT[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_PORT_DIRECTION_OUTPUT>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_PORT_DIRECTION_OUTPUT.<get-OH_MIDI_PORT_DIRECTION_OUTPUT>|<get-OH_MIDI_PORT_DIRECTION_OUTPUT>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_PROTOCOL_1_0 // platform.AudioKit.OHMIDI/OH_MIDI_PROTOCOL_1_0|{}OH_MIDI_PROTOCOL_1_0[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_PROTOCOL_1_0>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_PROTOCOL_1_0.<get-OH_MIDI_PROTOCOL_1_0>|<get-OH_MIDI_PROTOCOL_1_0>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_PROTOCOL_2_0 // platform.AudioKit.OHMIDI/OH_MIDI_PROTOCOL_2_0|{}OH_MIDI_PROTOCOL_2_0[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_PROTOCOL_2_0>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_PROTOCOL_2_0.<get-OH_MIDI_PROTOCOL_2_0>|<get-OH_MIDI_PROTOCOL_2_0>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_DEVICE_ALREADY_OPEN // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_DEVICE_ALREADY_OPEN|{}OH_MIDI_STATUS_DEVICE_ALREADY_OPEN[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_DEVICE_ALREADY_OPEN>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_DEVICE_ALREADY_OPEN.<get-OH_MIDI_STATUS_DEVICE_ALREADY_OPEN>|<get-OH_MIDI_STATUS_DEVICE_ALREADY_OPEN>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT|{}OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT.<get-OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT>|<get-OH_MIDI_STATUS_GENERIC_INVALID_ARGUMENT>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_GENERIC_IPC_FAILURE // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_GENERIC_IPC_FAILURE|{}OH_MIDI_STATUS_GENERIC_IPC_FAILURE[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_GENERIC_IPC_FAILURE>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_GENERIC_IPC_FAILURE.<get-OH_MIDI_STATUS_GENERIC_IPC_FAILURE>|<get-OH_MIDI_STATUS_GENERIC_IPC_FAILURE>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_CLIENT // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_CLIENT|{}OH_MIDI_STATUS_INVALID_CLIENT[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_INVALID_CLIENT>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_CLIENT.<get-OH_MIDI_STATUS_INVALID_CLIENT>|<get-OH_MIDI_STATUS_INVALID_CLIENT>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_DEVICE_HANDLE // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_DEVICE_HANDLE|{}OH_MIDI_STATUS_INVALID_DEVICE_HANDLE[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_INVALID_DEVICE_HANDLE>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_DEVICE_HANDLE.<get-OH_MIDI_STATUS_INVALID_DEVICE_HANDLE>|<get-OH_MIDI_STATUS_INVALID_DEVICE_HANDLE>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_PORT // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_PORT|{}OH_MIDI_STATUS_INVALID_PORT[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_INVALID_PORT>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_INVALID_PORT.<get-OH_MIDI_STATUS_INVALID_PORT>|<get-OH_MIDI_STATUS_INVALID_PORT>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_OK // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_OK|{}OH_MIDI_STATUS_OK[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_OK>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_OK.<get-OH_MIDI_STATUS_OK>|<get-OH_MIDI_STATUS_OK>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_PERMISSION_DENIED // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_PERMISSION_DENIED|{}OH_MIDI_STATUS_PERMISSION_DENIED[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_PERMISSION_DENIED>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_PERMISSION_DENIED.<get-OH_MIDI_STATUS_PERMISSION_DENIED>|<get-OH_MIDI_STATUS_PERMISSION_DENIED>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_PORT_ALREADY_OPEN // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_PORT_ALREADY_OPEN|{}OH_MIDI_STATUS_PORT_ALREADY_OPEN[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_PORT_ALREADY_OPEN>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_PORT_ALREADY_OPEN.<get-OH_MIDI_STATUS_PORT_ALREADY_OPEN>|<get-OH_MIDI_STATUS_PORT_ALREADY_OPEN>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_SERVICE_DIED // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_SERVICE_DIED|{}OH_MIDI_STATUS_SERVICE_DIED[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_SERVICE_DIED>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_SERVICE_DIED.<get-OH_MIDI_STATUS_SERVICE_DIED>|<get-OH_MIDI_STATUS_SERVICE_DIED>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_SYSTEM_ERROR // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_SYSTEM_ERROR|{}OH_MIDI_STATUS_SYSTEM_ERROR[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_SYSTEM_ERROR>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_SYSTEM_ERROR.<get-OH_MIDI_STATUS_SYSTEM_ERROR>|<get-OH_MIDI_STATUS_SYSTEM_ERROR>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TIMEOUT // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TIMEOUT|{}OH_MIDI_STATUS_TIMEOUT[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_TIMEOUT>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TIMEOUT.<get-OH_MIDI_STATUS_TIMEOUT>|<get-OH_MIDI_STATUS_TIMEOUT>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_CLIENTS // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_CLIENTS|{}OH_MIDI_STATUS_TOO_MANY_CLIENTS[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_TOO_MANY_CLIENTS>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_CLIENTS.<get-OH_MIDI_STATUS_TOO_MANY_CLIENTS>|<get-OH_MIDI_STATUS_TOO_MANY_CLIENTS>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_OPEN_DEVICES // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_OPEN_DEVICES|{}OH_MIDI_STATUS_TOO_MANY_OPEN_DEVICES[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_TOO_MANY_OPEN_DEVICES>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_OPEN_DEVICES.<get-OH_MIDI_STATUS_TOO_MANY_OPEN_DEVICES>|<get-OH_MIDI_STATUS_TOO_MANY_OPEN_DEVICES>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_OPEN_PORTS // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_OPEN_PORTS|{}OH_MIDI_STATUS_TOO_MANY_OPEN_PORTS[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_TOO_MANY_OPEN_PORTS>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_TOO_MANY_OPEN_PORTS.<get-OH_MIDI_STATUS_TOO_MANY_OPEN_PORTS>|<get-OH_MIDI_STATUS_TOO_MANY_OPEN_PORTS>(){}[100]
+final const val platform.AudioKit.OHMIDI/OH_MIDI_STATUS_WOULD_BLOCK // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_WOULD_BLOCK|{}OH_MIDI_STATUS_WOULD_BLOCK[100]
+    final fun platform.AudioKit.OHMIDI/<get-OH_MIDI_STATUS_WOULD_BLOCK>(): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDI_STATUS_WOULD_BLOCK.<get-OH_MIDI_STATUS_WOULD_BLOCK>|<get-OH_MIDI_STATUS_WOULD_BLOCK>(){}[100]
+
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_CloseDevice(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIDeviceStruct>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_CloseDevice|OH_MIDIClient_CloseDevice(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIDeviceStruct>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_Create(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_MIDIClientStruct>>>?, kotlinx.cinterop/CValue<platform.AudioKit.OHMIDI/OH_MIDICallbacks>, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_Create|OH_MIDIClient_Create(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_MIDIClientStruct>>>?;kotlinx.cinterop.CValue<platform.AudioKit.OHMIDI.OH_MIDICallbacks>;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_Destroy|OH_MIDIClient_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_GetDeviceCount(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_GetDeviceCount|OH_MIDIClient_GetDeviceCount(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_GetDeviceInfos(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?, kotlinx.cinterop/CValuesRef<platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_GetDeviceInfos|OH_MIDIClient_GetDeviceInfos(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?;kotlinx.cinterop.CValuesRef<platform.AudioKit.OHMIDI.OH_MIDIDeviceInformation>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_GetPortCount(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?, kotlin/Long, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_GetPortCount|OH_MIDIClient_GetPortCount(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?;kotlin.Long;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_GetPortInfos(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?, kotlin/Long, kotlinx.cinterop/CValuesRef<platform.AudioKit.OHMIDI/OH_MIDIPortInformation>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_GetPortInfos|OH_MIDIClient_GetPortInfos(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?;kotlin.Long;kotlinx.cinterop.CValuesRef<platform.AudioKit.OHMIDI.OH_MIDIPortInformation>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_OpenBLEDevice(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?, kotlin/String?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Boolean, kotlinx.cinterop/CPointer<cnames.structs/OH_MIDIDeviceStruct>?, kotlinx.cinterop/CValue<platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation>, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_OpenBLEDevice|OH_MIDIClient_OpenBLEDevice(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?;kotlin.String?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Boolean,kotlinx.cinterop.CPointer<cnames.structs.OH_MIDIDeviceStruct>?,kotlinx.cinterop.CValue<platform.AudioKit.OHMIDI.OH_MIDIDeviceInformation>,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_OpenBLEDevice(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function4<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Boolean, kotlinx.cinterop/CPointer<cnames.structs/OH_MIDIDeviceStruct>?, kotlinx.cinterop/CValue<platform.AudioKit.OHMIDI/OH_MIDIDeviceInformation>, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_OpenBLEDevice|OH_MIDIClient_OpenBLEDevice(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function4<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Boolean,kotlinx.cinterop.CPointer<cnames.structs.OH_MIDIDeviceStruct>?,kotlinx.cinterop.CValue<platform.AudioKit.OHMIDI.OH_MIDIDeviceInformation>,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIClient_OpenDevice(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIClientStruct>?, kotlin/Long, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_MIDIDeviceStruct>>>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIClient_OpenDevice|OH_MIDIClient_OpenDevice(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIClientStruct>?;kotlin.Long;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_MIDIDeviceStruct>>>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIDevice_CloseInputPort(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIDeviceStruct>?, kotlin/UInt): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDevice_CloseInputPort|OH_MIDIDevice_CloseInputPort(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIDeviceStruct>?;kotlin.UInt){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIDevice_CloseOutputPort(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIDeviceStruct>?, kotlin/UInt): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDevice_CloseOutputPort|OH_MIDIDevice_CloseOutputPort(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIDeviceStruct>?;kotlin.UInt){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIDevice_FlushOutputPort(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIDeviceStruct>?, kotlin/UInt): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDevice_FlushOutputPort|OH_MIDIDevice_FlushOutputPort(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIDeviceStruct>?;kotlin.UInt){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIDevice_OpenInputPort(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIDeviceStruct>?, kotlinx.cinterop/CValue<platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor>, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<platform.AudioKit.OHMIDI/OH_MIDIEvent>?, kotlin/ULong, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDevice_OpenInputPort|OH_MIDIDevice_OpenInputPort(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIDeviceStruct>?;kotlinx.cinterop.CValue<platform.AudioKit.OHMIDI.OH_MIDIPortDescriptor>;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CPointer<platform.AudioKit.OHMIDI.OH_MIDIEvent>?,kotlin.ULong,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIDevice_OpenOutputPort(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIDeviceStruct>?, kotlinx.cinterop/CValue<platform.AudioKit.OHMIDI/OH_MIDIPortDescriptor>): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDevice_OpenOutputPort|OH_MIDIDevice_OpenOutputPort(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIDeviceStruct>?;kotlinx.cinterop.CValue<platform.AudioKit.OHMIDI.OH_MIDIPortDescriptor>){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIDevice_Send(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIDeviceStruct>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<platform.AudioKit.OHMIDI/OH_MIDIEvent>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDevice_Send|OH_MIDIDevice_Send(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIDeviceStruct>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<platform.AudioKit.OHMIDI.OH_MIDIEvent>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.AudioKit.OHMIDI/OH_MIDIDevice_SendSysEx(kotlinx.cinterop/CValuesRef<cnames.structs/OH_MIDIDeviceStruct>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt): kotlin/UInt // platform.AudioKit.OHMIDI/OH_MIDIDevice_SendSysEx|OH_MIDIDevice_SendSysEx(kotlinx.cinterop.CValuesRef<cnames.structs.OH_MIDIDeviceStruct>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UInt){}[100]

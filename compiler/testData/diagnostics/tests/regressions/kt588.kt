@@ -1,4 +1,5 @@
 // RUN_PIPELINE_TILL: BACKEND
+// JAVAC_EXPECTED_FILE
 // KT-588 Unresolved static method
 
 class Test() : Thread("Test") {

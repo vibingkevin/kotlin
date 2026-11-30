@@ -5,25 +5,19 @@
 
 package org.jetbrains.kotlin.js.tsexport
 
+import org.jetbrains.kotlin.analysis.api.analyze
 import org.jetbrains.kotlin.analysis.api.klib.reader.createKaModulesForStandaloneAnalysis
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaLibraryModule
-import org.jetbrains.kotlin.analysis.api.session.analyze
 import org.jetbrains.kotlin.ir.backend.js.tsexport.ExportedDeclaration
 import org.jetbrains.kotlin.ir.backend.js.tsexport.toTypeScript
 import org.jetbrains.kotlin.ir.backend.js.tsexport.toTypeScriptFragment
 import org.jetbrains.kotlin.js.config.JsGenerationGranularity
 import org.jetbrains.kotlin.js.config.TsCompilationStrategy
 import org.jetbrains.kotlin.js.config.WebArtifactConfiguration
-import org.jetbrains.kotlin.library.jsOutputName
-import org.jetbrains.kotlin.library.loader.KlibLoader
-import org.jetbrains.kotlin.library.loader.KlibLoaderErrorReporterCallback
-import org.jetbrains.kotlin.library.loader.reportLoadingProblemsIfAny
 import org.jetbrains.kotlin.library.metadata.KlibInputModule
-import org.jetbrains.kotlin.library.uniqueName
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.platform.TargetPlatform
 import java.io.File
-import java.nio.file.Path
 
 public data class TypeScriptExportConfig(
     public val targetPlatform: TargetPlatform,
@@ -32,8 +26,6 @@ public data class TypeScriptExportConfig(
     public val implementableInterfaces: Boolean,
     public val exportableSuspendLambdas: Boolean,
     public val dataClassCopyRespectsConstructorVisibility: Boolean,
-    public val useUnknownInsteadAny: Boolean,
-    public val additionalExportedDeclarationNames: Set<FqName> = emptySet(),
 )
 
 public typealias InputModule = KlibInputModule<TypeScriptModuleConfig>
@@ -52,13 +44,10 @@ public fun runTypeScriptExport(klibs: List<KlibInputModule<TypeScriptModuleConfi
     }
 
     val kaModules = createKaModulesForStandaloneAnalysis(klibs, config.targetPlatform)
-    val exportModel = kaModules.use { kaModules ->
-        val generator = ExportModelGenerator(config)
-        analyze(kaModules.useSiteModule) {
-            generator.generateExport(kaModules)
-        }
+    val generator = ExportModelGenerator(config)
+    val exportModel = analyze(kaModules.useSiteModule) {
+        generator.generateExport(kaModules)
     }
-
     val artifacts = TsArtifactProducer.generateArtifacts(exportModel, config.artifactConfiguration.granularity)
     config.artifactConfiguration.outputDirectory.normalizedAbsoluteFile.mkdirs()
     return when (config.artifactConfiguration.tsCompilationStrategy) {
@@ -84,16 +73,6 @@ public fun runTypeScriptExport(klibs: List<KlibInputModule<TypeScriptModuleConfi
             }
         }
     }
-}
-
-public fun createTypeScriptExportInputModule(
-    klibPath: Path,
-    errorReporter: KlibLoaderErrorReporterCallback,
-): KlibInputModule<TypeScriptModuleConfig> {
-    val result = KlibLoader { libraryPaths(klibPath.toString()) }.load()
-    result.reportLoadingProblemsIfAny(errorReporter)
-    val library = result.librariesStdlibFirst.single()
-    return KlibInputModule(library.uniqueName, klibPath, TypeScriptModuleConfig(outputName = library.jsOutputName))
 }
 
 private fun writeMergedTsFile(
@@ -127,3 +106,4 @@ internal data class FileArtifactKey(
     val packageFqName: FqName,
     val fileName: String,
 )
+

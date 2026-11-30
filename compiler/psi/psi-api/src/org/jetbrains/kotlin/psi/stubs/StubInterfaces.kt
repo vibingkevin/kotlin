@@ -10,7 +10,6 @@ package org.jetbrains.kotlin.psi.stubs
 import com.intellij.psi.stubs.NamedStub
 import com.intellij.psi.stubs.PsiFileStub
 import com.intellij.psi.stubs.StubElement
-import com.intellij.psi.tree.IElementType
 import org.jetbrains.kotlin.lexer.KtModifierKeywordToken
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.FqName
@@ -110,6 +109,9 @@ interface KotlinValueArgumentStub<T : KtValueArgument> : KotlinPlaceHolderStub<T
 }
 
 @SubclassOptInRequired(KtImplementationDetail::class)
+interface KotlinContractEffectStub : KotlinPlaceHolderStub<KtContractEffect>
+
+@SubclassOptInRequired(KtImplementationDetail::class)
 interface KotlinAnnotationEntryStub : KotlinStubElement<KtAnnotationEntry> {
     val shortName: String?
     val hasValueArguments: Boolean
@@ -126,8 +128,9 @@ interface KotlinAnnotationUseSiteTargetStub : KotlinStubElement<KtAnnotationUseS
 @SubclassOptInRequired(KtImplementationDetail::class)
 interface KotlinDeclarationWithBodyStub<T : KtDeclarationWithBody> : KotlinStubElement<T> {
     /**
-     * Whether the declaration may have a contract. **false** means that the declaration definitely has no contract, but **true** doesn't
-     * guarantee that the declaration has a contract.
+     * Whether the declaration may have a contract.
+     * **false** means that the declaration is definitely having no contract,
+     * but **true** doesn't guarantee that the declaration has a contract.
      */
     val mayHaveContract: Boolean
 
@@ -199,29 +202,6 @@ interface KotlinModifierListStub : KotlinStubElement<KtDeclarationModifierList> 
 @SubclassOptInRequired(KtImplementationDetail::class)
 interface KotlinNameReferenceExpressionStub : KotlinStubElement<KtNameReferenceExpression> {
     val referencedName: String
-}
-
-@KtImplementationDetail
-@SubclassOptInRequired(KtImplementationDetail::class)
-interface KotlinOperationReferenceExpressionStub : KotlinStubElement<KtOperationReferenceExpression> {
-    /**
-     * The name of the referenced operation.
-     *
-     * For operator symbols, this is the symbol itself (e.g., `-` for [org.jetbrains.kotlin.lexer.KtTokens.MINUS]).
-     * For infix function calls, this is the function name (e.g., `shl`).
-     *
-     * @see org.jetbrains.kotlin.psi.KtOperationReferenceExpression.getReferencedName
-     */
-    val referencedName: String
-
-    /**
-     * The token type of the referenced operation.
-     *
-     * For infix function calls, this is [org.jetbrains.kotlin.lexer.KtTokens.IDENTIFIER].
-     *
-     * @see org.jetbrains.kotlin.psi.KtOperationReferenceExpression.getReferencedNameElementType
-     */
-    val operationToken: IElementType
 }
 
 @SubclassOptInRequired(KtImplementationDetail::class)
@@ -299,6 +279,9 @@ interface KotlinConstantExpressionStub : KotlinStubElement<KtConstantExpression>
     val kind: ConstantValueKind
     val value: String
 }
+
+@SubclassOptInRequired(KtImplementationDetail::class)
+interface KotlinClassLiteralExpressionStub : KotlinStubElement<KtClassLiteralExpression>
 
 @SubclassOptInRequired(KtImplementationDetail::class)
 interface KotlinCollectionLiteralExpressionStub : KotlinStubElement<KtCollectionLiteralExpression> {

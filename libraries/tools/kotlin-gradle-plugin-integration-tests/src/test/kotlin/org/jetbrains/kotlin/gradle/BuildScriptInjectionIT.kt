@@ -118,7 +118,10 @@ class BuildScriptInjectionIT : KGPBaseTest() {
             build(":consumer:assemble")
 
             assertEquals(
-                "public final fun consumeInCommon(common: Common): kotlin/Unit",
+                """
+                /consumeInCommon|consumeInCommon(Common){}[0]
+                
+                """.trimIndent(),
                 dumpKlibMetadataSignatures(
                     consumer.buildScriptReturn {
                         kotlinMultiplatform.metadata().compilations.getByName("commonMain").output.classesDirs.singleFile
@@ -128,8 +131,9 @@ class BuildScriptInjectionIT : KGPBaseTest() {
 
             assertEquals(
                 """
-                public final fun consumeInCommon(common: Common): kotlin/Unit
-                public final fun consumeInLinuxArm64Main(common: Common, linuxArm64: LinuxArm64): kotlin/Unit
+                /consumeInCommon|consumeInCommon(Common){}[0]
+                /consumeInLinuxArm64Main|consumeInLinuxArm64Main(Common;LinuxArm64){}[0]
+                
                 """.trimIndent(),
                 dumpKlibMetadataSignatures(
                     consumer.buildScriptReturn {
@@ -140,6 +144,9 @@ class BuildScriptInjectionIT : KGPBaseTest() {
         }
     }
 
+    @GradleTestVersions(
+        minVersion = TestVersions.Gradle.G_8_1,
+    )
     @GradleTest
     fun buildScriptReturnIsCCFriendly(version: GradleVersion) {
         // Sanity check that enabling CC produces CC serialization errors with inappropriately constructed providers in providerBuildScriptReturn
@@ -159,7 +166,9 @@ class BuildScriptInjectionIT : KGPBaseTest() {
         project("empty", version) {
             buildScriptReturn {
                 project.layout.projectDirectory.file("foo").asFile
-            }.buildAndReturn()
+            }.buildAndReturn(
+                configurationCache = BuildOptions.ConfigurationCacheValue.ENABLED,
+            )
         }
 
         // Make sure delayed task providers (e.g. mapped from a task) get queried at the correct time even in runs with CC
@@ -196,7 +205,9 @@ class BuildScriptInjectionIT : KGPBaseTest() {
 
             providerBuildScriptReturn {
                 mappedTaskOutputProvider()
-            }.buildAndReturn()
+            }.buildAndReturn(
+                configurationCache = BuildOptions.ConfigurationCacheValue.ENABLED,
+            )
         }
     }
 
@@ -268,6 +279,11 @@ class BuildScriptInjectionIT : KGPBaseTest() {
     }
 
     @GradleTest
+    @GradleTestVersions(
+        // org.gradle.api.plugins.UnknownPluginException serialVersionUID has changed between 9.6.0 and 9.7.0 causing serialization exception
+        // Re-check this test on updating Gradle version in the repo to 9.7.0
+        maxVersion = TestVersions.Gradle.G_9_6
+    )
     fun buildscriptBlockInjection(version: GradleVersion) {
         testBuildscriptBlockInjection(
             "emptyKts",
@@ -276,6 +292,11 @@ class BuildScriptInjectionIT : KGPBaseTest() {
     }
 
     @GradleTest
+    @GradleTestVersions(
+        // org.gradle.api.plugins.UnknownPluginException serialVersionUID has changed between 9.6.0 and 9.7.0 causing serialization exception
+        // Re-check this test on updating Gradle version in the repo to 9.7.0
+        maxVersion = TestVersions.Gradle.G_9_6
+    )
     fun buildscriptBlockInjectionGroovy(version: GradleVersion) {
         testBuildscriptBlockInjection(
             "empty",
@@ -561,9 +582,7 @@ class BuildScriptInjectionIT : KGPBaseTest() {
                     this.javaClass.classLoader.loadClass(LibraryExtension::class.java.name).isInstance(
                         project.extensions.getByName("android")
                     )
-                }.buildAndReturn(
-                    deriveBuildOptions = { buildOptions.suppressAgpWarningIsProperty(gradleVersion) }
-                ),
+                }.buildAndReturn(),
                 "At this point the plugin is expected to be applied and the extension must inherit from the relevant class",
             )
         }
@@ -602,21 +621,16 @@ class BuildScriptInjectionIT : KGPBaseTest() {
         version: GradleVersion,
     ) {
         // Bare template build script should not see KGP
-        // UnknownPluginException serialVersionUID has changed in Gradle 9.7 causing 'local class incompatible' error on older
-        // Gradle versions
-        if (version >= GradleVersion.version(TestVersions.Gradle.G_9_7)) {
-            project(bareTemplate, version) {
-                buildScriptInjection {
-                    project.plugins.apply("org.jetbrains.kotlin.multiplatform")
-                }
-                assertIsInstance<UnknownPluginException>(
-                    catchBuildFailures<UnknownPluginException>().buildAndReturn(
-                        "help",
-                    ).unwrap().single()
-                )
+        project(bareTemplate, version) {
+            buildScriptInjection {
+                project.plugins.apply("org.jetbrains.kotlin.multiplatform")
             }
+            assertIsInstance<UnknownPluginException>(
+                catchBuildFailures<UnknownPluginException>().buildAndReturn(
+                    "help",
+                ).unwrap().single()
+            )
         }
-
         // But if we inject KGP everything should work
         project(bareTemplate, version) {
             addKgpToBuildScriptCompilationClasspath()

@@ -24,19 +24,7 @@ class AbiValidationAndroidIT : KGPBaseTest() {
     ) {
         androidProject(gradleVersion, agpVersion, jdkVersion) {
             // skip lint as it shows the deprecation warning
-            // Skip test due to the bug in 8.8: https://issuetracker.google.com/issues/363264994
-            val tasks = buildList {
-                add("check")
-                addAll(listOf("-x", "lintDebug"))
-                addAll(listOf("-x", "testDebugUnitTest"))
-                if (TestVersions.AgpCompatibilityMatrix.fromVersion(agpVersion) < TestVersions.AgpCompatibilityMatrix.AGP_90) {
-                    addAll(listOf("-x", "testReleaseUnitTest"))
-                }
-            }
-            build(
-                *tasks.toTypedArray(),
-                buildOptions = buildOptions.suppressAgpWarningIsProperty(gradleVersion),
-            ) {
+            build("check", "-x", "lintDebug") {
                 assertTasksAreNotInTaskGraph(":checkKotlinAbi")
             }
         }
@@ -52,19 +40,10 @@ class AbiValidationAndroidIT : KGPBaseTest() {
             abiValidation()
 
             // create the reference dumps to check
-            build("updateKotlinAbi", buildOptions = buildOptions.suppressAgpWarningIsProperty(gradleVersion))
+            build("updateKotlinAbi")
 
             // skip lint as it shows the deprecation warning
-            // Skip test due to the bug in 8.8: https://issuetracker.google.com/issues/363264994
-            val tasks = buildList {
-                add("check")
-                addAll(listOf("-x", "lintDebug"))
-                addAll(listOf("-x", "testDebugUnitTest"))
-                if (TestVersions.AgpCompatibilityMatrix.fromVersion(agpVersion) < TestVersions.AgpCompatibilityMatrix.AGP_90) {
-                    addAll(listOf("-x", "testReleaseUnitTest"))
-                }
-            }
-            build(*tasks.toTypedArray()) {
+            build("check", "-x", "lintDebug") {
                 assertTasksExecuted(":checkKotlinAbi")
             }
         }
@@ -80,7 +59,7 @@ class AbiValidationAndroidIT : KGPBaseTest() {
         androidProject(gradleVersion, agpVersion, jdkVersion, applyBcvPlugin = true) {
             abiValidation { }
 
-            build("updateKotlinAbi", buildOptions = buildOptions.suppressAgpWarningIsProperty(gradleVersion))
+            build("updateKotlinAbi")
             assertFileExists(referenceJvmDumpFile())
             assertTrue(referenceJvmDumpFile().length() > 0)
 
@@ -105,7 +84,7 @@ class AbiValidationAndroidIT : KGPBaseTest() {
                 }
             }
 
-            build("updateKotlinAbi", buildOptions = buildOptions.suppressAgpWarningIsProperty(gradleVersion))
+            build("updateKotlinAbi")
 
             val referenceMixedJvmDumpFile = referenceMixedJvmDumpFile()
             assertFileExists(referenceMixedJvmDumpFile)

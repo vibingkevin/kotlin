@@ -85,7 +85,9 @@ class TypeCheckersDiagnosticComponent(
     ) {
         for (checker in this) {
             try {
-                checker.check(element, context = context, reporter = reporter)
+                context(context, reporter) {
+                    checker.check(element)
+                }
             } catch (e: Exception) {
                 rethrowExceptionWithDetails("Exception in type checkers", e) {
                     withFirEntry("element", element)

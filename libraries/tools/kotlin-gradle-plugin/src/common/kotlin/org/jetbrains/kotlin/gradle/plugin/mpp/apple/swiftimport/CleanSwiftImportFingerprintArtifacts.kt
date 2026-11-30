@@ -36,16 +36,20 @@ internal abstract class CleanSwiftImportFingerprintArtifacts : DefaultTask() {
         val pathsToDelete = mutableSetOf<File>()
         val coordinationService = coordinationService.get()
 
-        readIncrementalFingerprint(syntheticPackageFingerprint.asFile.orNull)?.let { fingerprint ->
+        readIncrementalFingerprint(
+            syntheticPackageFingerprint.asFile.orNull
+        )?.let { fingerprint ->
             pathsToDelete += coordinationService.sharedPackageGenerationRoot(fingerprint)
             pathsToDelete += coordinationService.sharedCheckoutDir(fingerprint)
         }
 
-        xcodebuildFingerprints.files.forEach { fingerprintFile ->
-            readIncrementalFingerprint(fingerprintFile)?.let { fingerprint ->
-                pathsToDelete += coordinationService.sharedXcodeDumpBucketRoot(fingerprint)
+        xcodebuildFingerprints.files
+            .filter(File::isFile)
+            .forEach { fingerprintFile ->
+                readIncrementalFingerprint(fingerprintFile)?.let { fingerprint ->
+                    pathsToDelete += coordinationService.sharedXcodeDumpBucketRoot(fingerprint)
+                }
             }
-        }
 
         if (pathsToDelete.isNotEmpty()) {
             fileSystemOperations.delete {
@@ -57,8 +61,10 @@ internal abstract class CleanSwiftImportFingerprintArtifacts : DefaultTask() {
     private fun readIncrementalFingerprint(fingerprintFile: File?): String? =
         fingerprintFile
             ?.takeIf(File::isFile)
-            ?.readSwiftImportFingerprint()
-            ?.incrementalFingerprint
+            ?.readLines()
+            ?.getOrNull(1)
+            ?.trim()
+            ?.takeIf(String::isNotEmpty)
 
     companion object {
         const val TASK_NAME = "cleanSwiftImportFingerprintArtifacts"

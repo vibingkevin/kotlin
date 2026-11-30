@@ -14,7 +14,6 @@ import org.jetbrains.kotlin.analysis.api.renderer.types.impl.KaTypeRendererForSo
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.symbols.markers.KaNamedSymbol
 import org.jetbrains.kotlin.analysis.api.types.builtinTypes
-import org.jetbrains.kotlin.name.render
 import org.jetbrains.kotlin.sir.*
 import org.jetbrains.kotlin.sir.builder.buildFunctionCopy
 import org.jetbrains.kotlin.sir.providers.*
@@ -23,18 +22,17 @@ import org.jetbrains.kotlin.sir.providers.impl.BridgeProvider.BridgeFunctionProx
 import org.jetbrains.kotlin.sir.providers.source.KotlinSource
 import org.jetbrains.kotlin.sir.providers.source.kaSymbolOrNull
 import org.jetbrains.kotlin.sir.providers.utils.allRequiredOptIns
-import org.jetbrains.kotlin.sir.providers.utils.resolveUpperBound
 import org.jetbrains.kotlin.sir.providers.utils.throwsAnnotation
 import org.jetbrains.kotlin.sir.util.isUnavailable
 import org.jetbrains.kotlin.sir.util.replaceOrAddPropagatedUnavailability
 import org.jetbrains.kotlin.sir.util.swiftFqName
 import org.jetbrains.kotlin.sir.util.swiftName
 import org.jetbrains.kotlin.sir.util.unavailableTypes
-import org.jetbrains.kotlin.utils.addIfNotNull
 import org.jetbrains.kotlin.types.Variance
 import org.jetbrains.kotlin.utils.addToStdlib.firstIsInstanceOrNull
 import org.jetbrains.kotlin.utils.addToStdlib.ifTrue
 import org.jetbrains.sir.lightclasses.SirFromKtSymbol
+import org.jetbrains.sir.lightclasses.extensions.documentation
 import org.jetbrains.sir.lightclasses.extensions.lazyWithSessions
 import org.jetbrains.sir.lightclasses.extensions.sirModality
 import org.jetbrains.sir.lightclasses.extensions.withSessions
@@ -52,7 +50,7 @@ internal open class SirFunctionFromKtSymbol(
     override val name: String by lazyWithSessions {
         ktSymbol.sirDeclarationName()
     }
-    internal val contextParameters: Pair<SirParameter, List<SirParameter>>? by lazy {
+    private val contextParameters: Pair<SirParameter, List<SirParameter>>? by lazy {
         translateContextParameters()
     }
     override val contextParameter: SirParameter? get() = contextParameters?.first
@@ -65,11 +63,8 @@ internal open class SirFunctionFromKtSymbol(
     override val returnType: SirType by lazy {
         translateReturnType()
     }
-    private val kdocElements: KDocElements? by lazyWithSessions {
-        KDocElements(this)
-    }
     override val documentation: String? by lazyWithSessions {
-        translateDocumentation(kdocElements)
+        ktSymbol.documentation()
     }
 
     override var parent: SirDeclarationParent
@@ -105,7 +100,6 @@ internal open class SirFunctionFromKtSymbol(
                     add(returnType)
                 }.flatMap { it.unavailableTypes }
             }
-            addDocumentationVisibility(kdocElements)
         }
     }
 
@@ -148,7 +142,7 @@ internal open class SirFunctionFromKtSymbol(
 
     context(_: KaSession, _: SirSession)
     private fun buildForwardKotlinCall(): BridgeFunctionBuilder.() -> String = {
-        val typeArgs = ktSymbol.typeParameters.map { it.resolveUpperBound() ?: builtinTypes.nullableAny }
+        val typeArgs = ktSymbol.typeParameters.map { it.upperBounds.singleOrNull() ?: builtinTypes.nullableAny }
         val renderer = KaTypeRendererForSource.UPPER_BOUNDS_WITH_QUALIFIED_NAMES
         val typesAsString = typeArgs.takeIf { it.isNotEmpty() }?.joinToString(prefix = "<", postfix = ">") {
             it.render(renderer, position = Variance.INVARIANT)
@@ -162,7 +156,7 @@ internal open class SirFunctionFromKtSymbol(
 
         val forwardBridges = bridgeProxy?.let { proxy ->
             buildList {
-                addAll(proxy.createSirBridges(nonVirtualTargetMethod = null, forwardKotlinCall))
+                addAll(proxy.createSirBridges(forwardKotlinCall))
                 val ktSymbol = this@SirFunctionFromKtSymbol.ktSymbol
                 if (needsNonVirtualForwardBridge() && !isAbstractKotlinMethod && ktSymbol is KaNamedSymbol) {
                     add(proxy.createDirectDispatchForwardBridge(ktSymbol.name.asString(), forwardKotlinCall))
@@ -171,22 +165,17 @@ internal open class SirFunctionFromKtSymbol(
         }.orEmpty()
 
         val reverseBridges = if (needsReverseBridge()) {
-            val params = buildList {
-                addIfNotNull(contextParameter)
-                addIfNotNull(extensionReceiverParameter)
-                addAll(parameters)
-            }
             bridgeProxy?.createReverseSirBridges(
                 targetClassFqName = (ktSymbol as? KaNamedFunctionSymbol)
-                    ?.containingSymbol?.let { (it as? KaNamedClassSymbol)?.classId?.asSingleFqName()?.render() }
+                    ?.containingSymbol?.let { (it as? KaNamedClassSymbol)?.classId?.asSingleFqName()?.asString() }
                     ?: "",
                 targetMethodName = ktSymbol.name?.asString() ?: "",
                 swiftDynamicCall = { selfExpr, paramExprs ->
-                    check(paramExprs.size == params.size) { "Parameter expression count doesn't match parameter count" }
                     val methodName = this@SirFunctionFromKtSymbol.name
+                    val params = this@SirFunctionFromKtSymbol.parameters
                     val tryPrefix = when {
                         isAsync -> "try await "
-                        errorType != SirType.never -> "try "
+                        errorType != SirType.never -> "try! "
                         else -> ""
                     }
                     if (params.any { it.isVariadic }) {
@@ -252,7 +241,7 @@ internal open class SirFunctionFromKtSymbol(
      * Computes the self SirType for interface methods (covering both direct protocol parents
      * and F-bounded class methods overriding interface methods). Returns `SirExistentialType(proto)`
      * so that the bridge uses `AsExistential` — whose kotlinToSwift conversion produces
-     * `KotlinBase.__createProtocolWrapper(externalRCRef: ptr, conformsTo: Foo.Type.self)`, required for reverse bridges
+     * `KotlinBase.__createProtocolWrapper(externalRCRef:) as! Foo`, required for reverse bridges
      * where the concrete Swift conformer is unknown at compile time.
      *
      * Returns null if not applicable (e.g., plain class method with no interface origin).

@@ -22,6 +22,8 @@ package org.jetbrains.kotlin.backend.konan.llvm
 object NativeRuntimeConstants {
     const val NEED_DEBUG_INFO: String = "Kotlin_needDebugInfo"
     const val RUNTIME_ASSERTS_MODE: String = "Kotlin_runtimeAssertsMode"
+    const val MEMORY_MANAGER_MODE: String = "Kotlin_memoryManagerMode"
+    const val IS_HWASAN_ENABLED: String = "Kotlin_isHwasanEnabled"
     const val DISABLE_MMAP: String = "Kotlin_disableMmap"
     const val RUNTIME_LOGS_ENABLED: String = "Kotlin_runtimeLogsEnabled"
     const val CONCURRENT_WEAK_SWEEP: String = "Kotlin_concurrentWeakSweep"

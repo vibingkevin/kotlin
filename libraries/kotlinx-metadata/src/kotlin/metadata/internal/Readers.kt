@@ -24,7 +24,7 @@ public class ReadContext(
     @get:IgnoreInApiDump internal val versionRequirements: VersionRequirementTable,
     internal val ignoreUnknownVersionRequirements: Boolean,
     private val parent: ReadContext? = null,
-    public val contextExtensions: List<ReadContextExtension> = emptyList()
+    internal val contextExtensions: List<ReadContextExtension> = emptyList()
 ) {
     private val typeParameterNameToId = mutableMapOf<Int, Int>()
 
@@ -193,14 +193,13 @@ private fun ProtoBuf.Constructor.toKmConstructor(c: ReadContext): KmConstructor 
     return v
 }
 
-@OptIn(ExperimentalContextParameters::class, ExperimentalCompanionBlocksAndExtensions::class)
+@OptIn(ExperimentalContextParameters::class)
 private fun ProtoBuf.Function.toKmFunction(outer: ReadContext): KmFunction {
     val v = KmFunction(flags, outer[name])
     val c = outer.withTypeParameters(typeParameterList)
 
     typeParameterList.mapTo(v.typeParameters) { it.toKmTypeParameter(c) }
     v.receiverParameterType = receiverType(c.types)?.toKmType(c)
-    v.companionExtensionReceiverType = companionExtensionReceiverType(c.types)?.toKmType(c)
     contextParameterList.mapTo(v.contextParameters) { it.toKmValueParameter(c) }
     if (contextParameterList.isEmpty() && contextReceiverTypeList.isNotEmpty()) {
         contextReceiverTypes(c.types).mapTo(v.contextParameters) { legacyCtxReceiverToParameter(it.toKmType(c)) }
@@ -225,14 +224,13 @@ private fun ProtoBuf.Function.toKmFunction(outer: ReadContext): KmFunction {
 }
 
 
-@OptIn(ExperimentalContextParameters::class, ExperimentalCompanionBlocksAndExtensions::class)
+@OptIn(ExperimentalContextParameters::class)
 public fun ProtoBuf.Property.toKmProperty(outer: ReadContext): KmProperty {
     val v = KmProperty(flags, outer[name], getPropertyGetterFlags(), getPropertySetterFlags())
     val c = outer.withTypeParameters(typeParameterList)
 
     typeParameterList.mapTo(v.typeParameters) { it.toKmTypeParameter(c) }
     v.receiverParameterType = receiverType(c.types)?.toKmType(c)
-    v.companionExtensionReceiverType = companionExtensionReceiverType(c.types)?.toKmType(c)
     contextParameterList.mapTo(v.contextParameters) { it.toKmValueParameter(c) }
     if (contextParameterList.isEmpty() && contextReceiverTypeList.isNotEmpty()) {
         contextReceiverTypes(c.types).mapTo(v.contextParameters) { legacyCtxReceiverToParameter(it.toKmType(c)) }
@@ -396,7 +394,6 @@ private fun ProtoBuf.Contract.toKmContract(c: ReadContext): KmContract {
             ProtoBuf.Effect.EffectType.CALLS -> KmEffectType.CALLS
             ProtoBuf.Effect.EffectType.RETURNS_NOT_NULL -> KmEffectType.RETURNS_NOT_NULL
             ProtoBuf.Effect.EffectType.RETURNS_RESULT_OF -> KmEffectType.RETURNS_RESULT_OF
-            ProtoBuf.Effect.EffectType.RETURNS_PARAMETER -> KmEffectType.RETURNS_PARAMETER
         }
 
         val effectKind = if (!effect.hasKind()) null else when (requireNotNull(effect.kind)) {

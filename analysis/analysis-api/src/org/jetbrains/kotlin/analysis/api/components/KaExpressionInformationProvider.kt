@@ -244,10 +244,7 @@ public sealed class KaWhenMissingCase {
 /**
  * The [symbol][KaCallableSymbol] of the callable which the given [KtReturnExpression] returns from.
  */
-@Deprecated(
-    "The API is obsolete. Use `resolveSuccessfulSymbol()` instead.",
-    ReplaceWith("resolveSuccessfulSymbol()", "org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"),
-)
+@Deprecated("The API is obsolete. Use `resolveSymbol()` instead.", ReplaceWith("resolveSymbol()"))
 @KaIdeApi
 @KaContextParameterApi
 context(session: KaSession)
@@ -321,7 +318,6 @@ public fun KtWhenExpression.computeMissingCases(): List<KaWhenMissingCase> {
         "this.isUsedAsExpression",
         "org.jetbrains.kotlin.analysis.api.expressions.isUsedAsExpression",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -355,7 +351,6 @@ public val KtExpression.isUsedAsExpression: Boolean
         "this.isUsedAsResultOfLambda",
         "org.jetbrains.kotlin.analysis.api.expressions.isUsedAsResultOfLambda",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaExperimentalApi
 @KaContextParameterApi
@@ -421,7 +416,6 @@ public val KtExpression.isUsedAsResultOfLambda: Boolean
         "this.isStableForSmartCasting",
         "org.jetbrains.kotlin.analysis.api.expressions.isStableForSmartCasting",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaExperimentalApi
 @KaContextParameterApi

@@ -1,9 +1,11 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("test-inputs-check-v2")
+    id("project-tests-convention")
 }
 
 dependencies {
@@ -29,7 +31,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         filter {
             excludeTestsMatching("org.jetbrains.kotlin.analysis.test.data.manager.fakes.*")
         }

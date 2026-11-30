@@ -2,7 +2,8 @@
 // CHECK_BYTECODE_LISTING
 // WITH_STDLIB
 
-@file:OptIn(ExperimentalStdlibApi::class)
+
+@file:OptIn(ExperimentalVersionOverloading::class, ExperimentalStdlibApi::class)
 
 class ExposedC {
     @Suppress("CONFLICT_VERSION_AND_JVM_OVERLOADS_ANNOTATION", "NON_ASCENDING_VERSION_ANNOTATION")

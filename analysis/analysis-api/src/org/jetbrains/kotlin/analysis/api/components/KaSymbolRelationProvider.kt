@@ -9,6 +9,7 @@ import org.jetbrains.kotlin.analysis.api.*
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.platform.TargetPlatform
+import org.jetbrains.kotlin.util.ImplementationStatus
 
 @KaSessionComponentImplementationDetail
 @SubclassOptInRequired(KaSessionComponentImplementationDetail::class)
@@ -28,7 +29,6 @@ public interface KaSymbolRelationProvider : KaSessionComponent {
      *
      *  - For top-level declarations, a containing [KaScriptSymbol], or `null` for non-script declarations.
      *  - For class members, the containing class symbol.
-     *  - For property members, the corresponding property.
      *  - For local declarations, the symbol of the containing declaration.
      */
     public val KaSymbol.containingDeclaration: KaDeclarationSymbol?
@@ -156,7 +156,7 @@ public interface KaSymbolRelationProvider : KaSessionComponent {
      * - [KaPropertySymbol], including [KaSyntheticJavaPropertySymbol]: overridden property symbols.
      * - [KaPropertyGetterSymbol]: overridden properties of the containing property, not getter symbols.
      * - [KaPropertySetterSymbol]: overridden mutable properties whose setters are overridden by this setter.
-     * - [KaValueParameterSymbol] with [KaValueParameterSymbol.primaryConstructorProperty]: overridden symbols of that generated
+     * - [KaValueParameterSymbol] with [KaValueParameterSymbol.generatedPrimaryConstructorProperty]: overridden symbols of that generated
      *   property.
      * - Other callable kinds: an empty sequence.
      *
@@ -262,6 +262,15 @@ public interface KaSymbolRelationProvider : KaSessionComponent {
      * @see KaSymbolOrigin.INTERSECTION_OVERRIDE
      */
     public val KaCallableSymbol.intersectionOverriddenSymbols: List<KaCallableSymbol>
+
+    /**
+     * Returns the [ImplementationStatus] of the given [KaCallableSymbol] in the given [parentClassSymbol], or `null` if this symbol is not
+     * a member.
+     */
+    @KaExperimentalApi
+    @Deprecated("Use 'implementationState()' instead", level = DeprecationLevel.HIDDEN)
+    @KaNoContextParameterBridgeRequired
+    public fun KaCallableSymbol.getImplementationStatus(parentClassSymbol: KaClassSymbol): ImplementationStatus?
 
     /**
      * Returns the [KaCallableImplementationState] of the given [KaCallableSymbol] in the context of [implementerClassSymbol].
@@ -447,7 +456,6 @@ public sealed interface KaCallableImplementationState {
         "this.containingSymbol",
         "org.jetbrains.kotlin.analysis.api.symbols.containingSymbol",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -467,7 +475,6 @@ public val KaSymbol.containingSymbol: KaSymbol?
         "this.containingDeclaration",
         "org.jetbrains.kotlin.analysis.api.symbols.containingDeclaration",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -484,7 +491,6 @@ public val KaSymbol.containingDeclaration: KaDeclarationSymbol?
         "this.containingFile",
         "org.jetbrains.kotlin.analysis.api.symbols.containingFile",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -494,13 +500,6 @@ public val KaSymbol.containingFile: KaFileSymbol?
 /**
  * The [KaModule] which contains this symbol.
  */
-@Deprecated(
-    message = "Use the 'org.jetbrains.kotlin.analysis.api.symbols' endpoint instead.",
-    replaceWith = ReplaceWith(
-        "this.containingModule",
-        "org.jetbrains.kotlin.analysis.api.symbols.containingModule",
-    ),
-)
 context(session: KaSession)
 public val KaSymbol.containingModule: KaModule
     get() = with(session) { containingModule }
@@ -528,7 +527,6 @@ public val KaSymbol.containingModule: KaModule
         "this.samConstructor",
         "org.jetbrains.kotlin.analysis.api.symbols.samConstructor",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -562,7 +560,6 @@ public val KaClassLikeSymbol.samConstructor: KaSamConstructorSymbol?
         "this.functionalInterfaceFunction",
         "org.jetbrains.kotlin.analysis.api.symbols.functionalInterfaceFunction",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -590,7 +587,6 @@ public val KaClassLikeSymbol.functionalInterfaceFunction: KaNamedFunctionSymbol?
         "this.functionalInterface",
         "org.jetbrains.kotlin.analysis.api.symbols.functionalInterface",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -632,7 +628,6 @@ public val KaSamConstructorSymbol.constructedClass: KaClassLikeSymbol
         "this.functionalInterfaceFunction",
         "org.jetbrains.kotlin.analysis.api.symbols.functionalInterfaceFunction",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -651,7 +646,6 @@ public val KaSamConstructorSymbol.functionalInterfaceFunction: KaNamedFunctionSy
         "this.originalConstructorIfTypeAliased",
         "org.jetbrains.kotlin.analysis.api.symbols.originalConstructorIfTypeAliased",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -675,7 +669,7 @@ public val KaConstructorSymbol.originalConstructorIfTypeAliased: KaConstructorSy
  * - [KaPropertySymbol], including [KaSyntheticJavaPropertySymbol]: overridden property symbols.
  * - [KaPropertyGetterSymbol]: overridden properties of the containing property, not getter symbols.
  * - [KaPropertySetterSymbol]: overridden mutable properties whose setters are overridden by this setter.
- * - [KaValueParameterSymbol] with [KaValueParameterSymbol.primaryConstructorProperty]: overridden symbols of that generated
+ * - [KaValueParameterSymbol] with [KaValueParameterSymbol.generatedPrimaryConstructorProperty]: overridden symbols of that generated
  *   property.
  * - Other callable kinds: an empty sequence.
  *
@@ -708,7 +702,6 @@ public val KaConstructorSymbol.originalConstructorIfTypeAliased: KaConstructorSy
         "this.allOverriddenSymbols",
         "org.jetbrains.kotlin.analysis.api.symbols.allOverriddenSymbols",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -755,7 +748,6 @@ public val KaCallableSymbol.allOverriddenSymbols: Sequence<KaCallableSymbol>
         "this.directlyOverriddenSymbols",
         "org.jetbrains.kotlin.analysis.api.symbols.directlyOverriddenSymbols",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -773,7 +765,6 @@ public val KaCallableSymbol.directlyOverriddenSymbols: Sequence<KaCallableSymbol
         "this.isSubClassOf(superClass)",
         "org.jetbrains.kotlin.analysis.api.symbols.isSubClassOf",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -796,7 +787,6 @@ public fun KaClassSymbol.isSubClassOf(superClass: KaClassSymbol): Boolean {
         "this.isDirectSubClassOf(superClass)",
         "org.jetbrains.kotlin.analysis.api.symbols.isDirectSubClassOf",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -840,7 +830,6 @@ public fun KaClassSymbol.isDirectSubClassOf(superClass: KaClassSymbol): Boolean 
         "this.intersectionOverriddenSymbols",
         "org.jetbrains.kotlin.analysis.api.symbols.intersectionOverriddenSymbols",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -867,7 +856,6 @@ public val KaCallableSymbol.intersectionOverriddenSymbols: List<KaCallableSymbol
         "this.implementationState(implementerClassSymbol)",
         "org.jetbrains.kotlin.analysis.api.symbols.implementationState",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -910,7 +898,6 @@ public fun KaCallableSymbol.implementationState(implementerClassSymbol: KaClassS
         "this.fakeOverrideOriginal",
         "org.jetbrains.kotlin.analysis.api.symbols.fakeOverrideOriginal",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -928,7 +915,6 @@ public val KaCallableSymbol.fakeOverrideOriginal: KaCallableSymbol
         "this.getExpectsForActual()",
         "org.jetbrains.kotlin.analysis.api.symbols.getExpectsForActual",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -954,7 +940,6 @@ public fun KaDeclarationSymbol.getExpectsForActual(): List<KaDeclarationSymbol> 
         "this.sealedClassInheritors",
         "org.jetbrains.kotlin.analysis.api.symbols.sealedClassInheritors",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)
@@ -994,7 +979,6 @@ public val KaNamedClassSymbol.sealedClassInheritors: List<KaNamedClassSymbol>
         "this.hasConflictingSignatureWith(other, targetPlatform)",
         "org.jetbrains.kotlin.analysis.api.symbols.hasConflictingSignatureWith",
     ),
-    level = DeprecationLevel.ERROR,
 )
 @KaContextParameterApi
 context(session: KaSession)

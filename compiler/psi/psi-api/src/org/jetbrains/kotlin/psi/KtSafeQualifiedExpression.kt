@@ -17,11 +17,7 @@ import com.intellij.lang.ASTNode
  * //        ^_________^
  * ```
  */
-@OptIn(KtImplementationDetail::class)
-class KtSafeQualifiedExpression : KtExpressionImpl, KtQualifiedExpression {
-    @KtImplementationDetail
-    constructor(node: ASTNode) : super(node)
-
+class KtSafeQualifiedExpression(node: ASTNode) : KtExpressionImpl(node), KtQualifiedExpression {
     override fun <R, D> accept(visitor: KtVisitor<R, D>, data: D): R {
         return visitor.visitSafeQualifiedExpression(this, data)
     }

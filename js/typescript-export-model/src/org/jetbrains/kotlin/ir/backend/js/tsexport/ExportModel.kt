@@ -40,13 +40,8 @@ public sealed interface ExportedMember {
 }
 
 public sealed interface ExportedMemberName {
-    public class Identifier(override val value: String) : ExportedMemberName {
-        override fun toString(): String = value
-    }
-
-    public class SymbolReference(override val value: String) : ExportedMemberName {
-        override fun toString(): String = "[$value]"
-    }
+    public class Identifier(override val value: String) : ExportedMemberName
+    public class SymbolReference(override val value: String) : ExportedMemberName
 
     public val value: String
 
@@ -124,23 +119,13 @@ public data class ExportedPropertySetter(
 // TODO: Cover all cases with frontend and disable error declarations
 public class ErrorDeclaration(public val message: String) : ExportedDeclaration()
 
-public data class ExportedTypeAlias(
-    override val name: String,
-    val typeParameters: List<ExportedTypeParameter>,
-    val aliasedType: ExportedType,
-    val originalClassId: ClassId? = null,
-) : ExportedClassLikeDeclaration()
 
-
-public sealed class ExportedClassLikeDeclaration : ExportedDeclaration() {
+public sealed class ExportedClass : ExportedDeclaration() {
     public abstract val name: String
-}
-
-public sealed class ExportedClass : ExportedClassLikeDeclaration() {
     public abstract val members: List<ExportedDeclaration>
     public abstract val superClasses: List<ExportedType>
     public abstract val superInterfaces: List<ExportedType>
-    public abstract val nestedClasses: List<ExportedClassLikeDeclaration>
+    public abstract val nestedClasses: List<ExportedClass>
     public abstract val originalClassId: ClassId?
     public abstract val isCompanion: Boolean
     public abstract val isExternal: Boolean
@@ -155,7 +140,7 @@ public data class ExportedRegularClass(
     override val superInterfaces: List<ExportedType> = emptyList(),
     val typeParameters: List<ExportedTypeParameter>,
     override val members: List<ExportedDeclaration>,
-    override val nestedClasses: List<ExportedClassLikeDeclaration>,
+    override val nestedClasses: List<ExportedClass>,
     override val originalClassId: ClassId?,
     override val isExternal: Boolean,
 ) : ExportedClass() {
@@ -168,7 +153,7 @@ public data class ExportedObject(
     override val superClasses: List<ExportedType> = emptyList(),
     override val superInterfaces: List<ExportedType> = emptyList(),
     override val members: List<ExportedDeclaration>,
-    override val nestedClasses: List<ExportedClassLikeDeclaration>,
+    override val nestedClasses: List<ExportedClass>,
     val typeParameters: List<ExportedTypeParameter> = emptyList(),
     override val originalClassId: ClassId?,
     override val isExternal: Boolean,

@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
+ * Copyright 2010-2018 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
  * that can be found in the LICENSE file.
  */
 
@@ -46,16 +46,39 @@ internal class ConstArray(elementType: LLVMTypeRef?, val elements: List<ConstVal
     init {
         elements.forEach {
             assert(it.llvmType == elementType) {
-                "Expected element type: ${elementType.toTypeString()}, actual: ${it.llvmType.toTypeString()}"
+                "Expected element type: ${llvmtype2string(elementType)}, actual: ${llvmtype2string(it.llvmType)}"
             }
         }
     }
     override val llvm = LLVMConstArray(elementType, elements.map { it.llvm }.toCValues(), elements.size)!!
 }
 
+private fun checkType(type: LLVMTypeRef?, elements1: List<ConstValue?>) : List<ConstValue?> {
+    if (type == null) return elements1;
+
+    var newelements = elements1.toMutableList()
+    for (i in 0 until newelements.size) {
+        val expectedType = LLVMStructGetTypeAtIndex(type, i)
+        val expectedTypeKind = LLVMGetTypeKind(expectedType)
+
+        val element = newelements[i]
+        if (element == null) continue
+        val elementTypeKind = LLVMGetTypeKind(element.llvmType)
+
+        if (elementTypeKind == LLVMTypeKind.LLVMPointerTypeKind && expectedTypeKind == LLVMTypeKind.LLVMPointerTypeKind) {
+            val expectedTypeKindAddrspace = LLVMGetPointerAddressSpace(expectedType)
+            val elementTypeKindAddrspace = LLVMGetPointerAddressSpace(element.llvmType)
+            if (expectedTypeKindAddrspace != elementTypeKindAddrspace) {
+                newelements[i] = constPointer(LLVMConstAddrSpaceCast(element.llvm, expectedType)!!)
+            }
+        }
+    }
+    return newelements
+}
+
 internal open class Struct(val type: LLVMTypeRef?, val elements: List<ConstValue?>) : ConstValue {
 
-    constructor(type: LLVMTypeRef?, vararg elements: ConstValue?) : this(type, elements.toList())
+    constructor(type: LLVMTypeRef?, vararg elements: ConstValue?) : this(type, checkType(type, elements.toList()))
 
     override val llvm = LLVMConstNamedStruct(type, elements.mapIndexed { index, element ->
         val expectedType = LLVMStructGetTypeAtIndex(type, index)
@@ -64,8 +87,8 @@ internal open class Struct(val type: LLVMTypeRef?, val elements: List<ConstValue
         } else {
             element.llvm.also {
                 assert(it.type == expectedType) {
-                    "Unexpected type at $index: expected ${expectedType.toTypeString()}, " +
-                            "got ${it.type.toTypeString()} in ${type.toTypeString()}"
+                    "Unexpected type at $index: expected ${LLVMPrintTypeToString(expectedType)!!.toKString()}, " +
+                            "got ${LLVMPrintTypeToString(it.type)!!.toKString()} in ${LLVMPrintTypeToString(type)!!.toKString()}"
                 }
             }
         }
@@ -74,7 +97,7 @@ internal open class Struct(val type: LLVMTypeRef?, val elements: List<ConstValue
     init {
         assert(elements.size == LLVMCountStructElementTypes(type)) {
             "Should have ${LLVMCountStructElementTypes(type)} elements, have ${elements.size} " +
-                    "for type ${type.toTypeString()}"
+                    "for type ${LLVMPrintTypeToString(type)!!.toKString()}"
         }
     }
 }
@@ -95,14 +118,29 @@ internal val RuntimeAware.kTypeInfo: LLVMTypeRef
     get() = runtime.typeInfoType
 internal val RuntimeAware.kObjHeader: LLVMTypeRef
     get() = runtime.objHeaderType
+/**
+ * Retains the CPF 2.2 name for runtime.objectPointerType without creating a separate LLVM type.
+ * The StackMap-dependent AS1/AS0 choice is made in Runtime, not in this getter.
+ */
+internal val RuntimeAware.kObjHeaderRef: LLVMTypeRef
+    get() = runtime.objectPointerType
 internal val RuntimeAware.kObjHeaderPtrReturnType: LlvmRetType
-    get() = LlvmRetType(runtime.pointerType, isObjectType = true)
+    get() = LlvmRetType(kObjHeaderRef, isObjectType = true)
 internal val RuntimeAware.kArrayHeader: LLVMTypeRef
     get() = runtime.arrayHeaderType
+/**
+ * Null of the object-reference type: AS1 with StackMap enabled, AS0 otherwise.
+ * CodegenLlvmHelpers.kNull is always AS0; the two are different LLVM constants in precise-stack mode.
+ * Callers and owner-sentinel comparisons must use the same typed null.
+ */
+internal val RuntimeAware.kNullObjHeaderRef: LLVMValueRef
+    get() = LLVMConstNull(kObjHeaderRef)!!
 
 // Nothing type has no values, but we do generate unreachable code and thus need some fake value:
 internal val RuntimeAware.kNothingFakeValue: LLVMValueRef
-    get() = LLVMGetUndef(runtime.pointerType)!!
+    get() = LLVMGetUndef(kObjHeaderRef)!!
+
+internal fun pointerType(pointeeType: LLVMTypeRef) = LLVMPointerType(pointeeType, 0)!!
 
 fun extractConstUnsignedInt(value: LLVMValueRef): Long {
     assert(LLVMIsConstant(value) != 0)
@@ -223,7 +261,7 @@ internal fun ContextUtils.addKotlinThreadLocal(name: String, type: LLVMTypeRef, 
         // TODO: This will break if Workers get decoupled from host threads.
         GlobalAddressAccess(LLVMAddGlobal(llvm.module, type, name)!!.also {
             LLVMSetThreadLocalMode(it, LLVMThreadLocalMode.LLVMGeneralDynamicTLSModel)
-            LLVMSetLinkage(it, LLVMLinkage.LLVMInternalLinkage)
+            LLVMSetLinkage(it, if (context.config.moduleIncludeOnly.isNotEmpty()) LLVMLinkage.LLVMExternalLinkage else LLVMLinkage.LLVMInternalLinkage)
             LLVMSetAlignment(it, alignment)
         })
     }
@@ -248,27 +286,15 @@ internal fun functionType(returnType: LLVMTypeRef, isVarArg: Boolean = false, pa
         functionType(returnType, isVarArg, *paramTypes.toTypedArray())
 
 
-fun LLVMValueRef?.toValueString(): String {
-    if (this == null) return "<null>"
-    return LLVMPrintValueToString(this)!!.toKString()
+fun llvm2string(value: LLVMValueRef?): String {
+  if (value == null) return "<null>"
+  return LLVMPrintValueToString(value)!!.toKString()
 }
 
-fun LLVMTypeRef?.toTypeString(): String {
-    if (this == null) return "<null type>"
-    return LLVMPrintTypeToString(this)!!.toKString()
+fun llvmtype2string(type: LLVMTypeRef?): String {
+    if (type == null) return "<null type>"
+    return LLVMPrintTypeToString(type)!!.toKString()
 }
-
-val LLVMValueRef.valueName: String?
-    get() = LLVMGetValueName(this)?.toKString()
-
-val LLVMValueRef.isConst: Boolean
-    get() = (LLVMIsConstant(this) == 1)
-
-val LLVMValueRef.isLLVMBuiltin: Boolean
-    get() {
-        val name = valueName ?: return false
-        return name.startsWith("llvm.")
-    }
 
 fun getStructElements(type: LLVMTypeRef): List<LLVMTypeRef> {
     val count = LLVMCountStructElementTypes(type)
@@ -337,6 +363,8 @@ fun setFunctionNoInline(function: LLVMValueRef) {
 }
 
 fun setFunctionAlwaysInline(function: LLVMValueRef) {
+    LLVMRemoveEnumAttributeAtIndex(function, LLVMAttributeFunctionIndex, LlvmFunctionAttribute.NoInline.asAttributeKindId().value)
+    LLVMRemoveEnumAttributeAtIndex(function, LLVMAttributeFunctionIndex, LlvmFunctionAttribute.OptimizeNone.asAttributeKindId().value)
     addLlvmFunctionEnumAttribute(function, LlvmFunctionAttribute.AlwaysInline)
 }
 

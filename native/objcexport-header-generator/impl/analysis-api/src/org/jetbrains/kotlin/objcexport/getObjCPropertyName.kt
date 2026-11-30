@@ -10,13 +10,10 @@ import org.jetbrains.kotlin.backend.konan.mangleIfStdMacro
 import org.jetbrains.kotlin.backend.konan.objcexport.ObjCExportPropertyName
 
 
-
-fun ObjCExportContext.getObjCPropertyName(symbol: KaVariableSymbol): ObjCExportPropertyName = getObjCPropertyName(symbol) { it }
-
-fun ObjCExportContext.getObjCPropertyName(symbol: KaVariableSymbol, transform: (String) -> String): ObjCExportPropertyName {
+fun ObjCExportContext.getObjCPropertyName(symbol: KaVariableSymbol): ObjCExportPropertyName {
     val resolveObjCNameAnnotation = symbol.resolveObjCNameAnnotation()
     val stringName = exportSession.overrideObjCNameOrSymbolName(symbol)
-    val propertyName = transform(stringName.mangleIfReservedPropertyName())
+    val propertyName = stringName.mangleIfReservedObjCName()
 
     return ObjCExportPropertyName(
         objCName = (resolveObjCNameAnnotation?.objCName ?: propertyName).mangleIfStdMacro(),

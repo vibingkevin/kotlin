@@ -37,6 +37,12 @@ class InteropConfiguration(
         val target: KonanTarget,
         val cCallMode: CCallMode,
         val headerMode: Boolean = false,
+
+        /**
+         * When true, use fallback wrapper loads the SO at first call,
+         * Controlled by `enableUndefinedApiProtection` in the .def file.
+         */
+        val enableUndefinedApiProtection: Boolean = false,
 )
 
 enum class KotlinPlatform {

@@ -17,7 +17,7 @@
 package androidx.compose.compiler.plugins.kotlin.analysis
 
 import androidx.compose.compiler.plugins.kotlin.AbstractComposeDiagnosticsTest
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class FcsTypeResolutionTests : AbstractComposeDiagnosticsTest() {
     @Test

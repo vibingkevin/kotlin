@@ -100,7 +100,7 @@ internal fun Type.toKType(
     val withMutableFlexibility =
         if (howThisTypeIsUsed == TypeUsage.SUPERTYPE || argumentsMakeSenseOnlyForMutableContainer(mutableType)) mutableType ?: base
         else mutableType?.let {
-            FlexibleKType.create(it, base, isRawType = false, lazyOf(this))
+            FlexibleKType.create(it, base, isRawType = false) { this }
         } ?: base
 
     return when (nullability) {
@@ -113,8 +113,7 @@ internal fun Type.toKType(
                 upperBound = (withMutableFlexibility.upperBoundIfFlexible()
                     ?: withMutableFlexibility).makeNullableAsSpecified(nullable = true),
                 isRawType = false,
-                computeJavaType = lazyOf(this),
-            )
+            ) { this }
     }
 }
 
@@ -143,7 +142,7 @@ private fun createJavaSimpleType(
     isNothingType = false,
     isSuspendFunctionType = false,
     mutableCollectionClass = mutableCollectionClass,
-    computeJavaType = lazyOf(type),
+    computeJavaType = { type },
 )
 
 private fun createRawJavaType(
@@ -182,11 +181,11 @@ private fun createRawJavaType(
     val upperBound = createJavaSimpleType(
         jClass, kClass, jClass.allTypeParameters().map { KTypeProjection.STAR }, isMarkedNullable = true,
     )
-    return FlexibleKType.create(lowerBound, upperBound, isRawType = true, lazyOf(jClass))
+    return FlexibleKType.create(lowerBound, upperBound, isRawType = true) { jClass }
 }
 
 internal val KClass<*>.isMappedBuiltin: Boolean
-    get() = qualifiedName.let { it != null && java.canonicalName != it && it.startsWith("kotlin") }
+    get() = java.canonicalName != qualifiedName
 
 private fun SimpleKType.createMutableCollectionType(javaType: Type): SimpleKType? {
     val klass = classifier as? KClass<*> ?: return null
@@ -285,11 +284,11 @@ private fun SimpleKType.toFlexibleArrayType(
             isMarkedNullable = nullability != TypeNullability.NOT_NULL,
         ),
         isRawType = false,
-        computeJavaType = lazyOf(javaType),
+        computeJavaType = { javaType },
     ) as FlexibleKType
 
 private fun Type.argumentsMakeSenseOnlyForMutableContainer(mutableType: SimpleKType?): Boolean =
-    this is ParameterizedType && actualTypeArguments.last().let {
+    this is ParameterizedType && actualTypeArguments.lastOrNull().let {
         it is WildcardType && it.lowerBounds.size == 1
     } && mutableType != null && (mutableType.classifier as KClass<*>).typeParameters.last().variance == KVariance.OUT
 

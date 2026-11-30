@@ -36,6 +36,16 @@
 #define NO_INLINE __attribute__((noinline))
 #define PERFORMANCE_INLINE __attribute__((annotate("performance_inline")))
 
+// C++ declarations of Kotlin @ExportForCppRuntime callees. KotlinStubGenerator
+// lowers this annotation to the real C-to-Kotlin boundary stub when precise
+// stack maps are enabled. Keep it on declarations that have a Kotlin
+// definition in the runtime; declaration-only helpers must remain untagged.
+#ifdef ENABLE_STACKMAP
+#define EXPORT_FOR_CPP_RUNTIME_DECL __attribute__((annotate("export_for_cpp_runtime_k"), used))
+#else
+#define EXPORT_FOR_CPP_RUNTIME_DECL
+#endif
+
 #define OPTNONE __attribute__((optnone))
 
 #define THREAD_LOCAL_VARIABLE __thread
@@ -44,6 +54,12 @@
 
 #if KONAN_OBJC_INTEROP
 #define KONAN_TYPE_INFO_HAS_WRITABLE_PART 1
+#endif
+
+#ifndef KONAN_COMPILER_INTERFACE
+#define AS1
+#else
+#define AS1 __attribute__((address_space(1)))
 #endif
 
 

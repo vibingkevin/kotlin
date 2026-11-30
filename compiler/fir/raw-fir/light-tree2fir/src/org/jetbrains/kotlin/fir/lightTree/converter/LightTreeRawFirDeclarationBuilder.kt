@@ -45,12 +45,14 @@ import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.types.*
 import org.jetbrains.kotlin.fir.types.builder.*
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
 import org.jetbrains.kotlin.fir.types.impl.FirImplicitTypeRefImplWithoutSource
 import org.jetbrains.kotlin.fir.types.impl.FirQualifierPartImpl
 import org.jetbrains.kotlin.fir.types.impl.FirTypeArgumentListImpl
 import org.jetbrains.kotlin.lexer.KtModifierKeywordToken
 import org.jetbrains.kotlin.lexer.KtTokens.*
 import org.jetbrains.kotlin.name.*
+import org.jetbrains.kotlin.psi.stubs.elements.KtStubElementTypes
 import org.jetbrains.kotlin.util.getChildren
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 import org.jetbrains.kotlin.utils.addToStdlib.runUnless
@@ -71,7 +73,7 @@ class LightTreeRawFirDeclarationBuilder(
      * [org.jetbrains.kotlin.parsing.KotlinParsing.parsePreamble]
      */
     fun convertFile(file: LighterASTNode, sourceFile: KtSourceFile, linesMapping: KtSourceFileLinesMapping): FirFile {
-        if (file.tokenType != KtNodeTypes.FILE) {
+        if (file.tokenType != KT_FILE) {
             //TODO throw error
             throw Exception()
         }
@@ -166,9 +168,7 @@ class LightTreeRawFirDeclarationBuilder(
             source = block.toFirSourceElement(kind)
             firStatements.forEach { firStatement ->
                 val isForLoopBlock = firStatement is FirBlock && firStatement.source?.kind == KtFakeSourceElementKind.DesugaredForLoop
-                val isIncrementOrDecrement = firStatement is FirBlock
-                        && firStatement.source?.kind is KtFakeSourceElementKind.DesugaredIncrementOrDecrement
-                if (firStatement !is FirBlock || isForLoopBlock || firStatement.annotations.isNotEmpty() || isIncrementOrDecrement) {
+                if (firStatement !is FirBlock || isForLoopBlock || firStatement.annotations.isNotEmpty()) {
                     statements += firStatement
                 } else {
                     statements += firStatement.statements
@@ -703,7 +703,7 @@ class LightTreeRawFirDeclarationBuilder(
                 }
             }
         }.also {
-            if (classNode.getParent()?.elementType == CLASS_BODY) {
+            if (classNode.getParent()?.elementType == KtStubElementTypes.CLASS_BODY) {
                 it.initContainingClassForLocalAttr()
             }
             it.initContainingScriptOrReplAttr()
@@ -764,7 +764,7 @@ class LightTreeRawFirDeclarationBuilder(
                     val delegatedSelfType = objectDeclaration.toDelegatedSelfType(this)
                     registerSelfType(delegatedSelfType)
 
-                    if (superTypeRefs.isEmpty()) {
+                    superTypeRefs.ifEmpty {
                         superTypeRefs += implicitAnyType
                         delegatedSuperTypeRef = implicitAnyType
                     }
@@ -1403,7 +1403,7 @@ class LightTreeRawFirDeclarationBuilder(
                 }
             }
         }.also {
-            if (typeAlias.getParent()?.elementType == CLASS_BODY) {
+            if (typeAlias.getParent()?.elementType == KtStubElementTypes.CLASS_BODY) {
                 it.initContainingClassForLocalAttr()
             }
             if (isDirectlyInsideCompanionBlock) {
@@ -1508,11 +1508,7 @@ class LightTreeRawFirDeclarationBuilder(
                     },
                     property,
                     isStatic,
-                ).also {
-                    if (!isLocal) {
-                        it.initContainingClassAttr()
-                    }
-                }
+                )
 
                 if (isLocal) {
                     val delegateBuilder = delegate?.let {

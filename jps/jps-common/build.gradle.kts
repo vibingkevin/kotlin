@@ -1,18 +1,27 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
+
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
 
 dependencies {
     implementation(kotlinStdlib("jdk8"))
+    @Suppress("UNCHECKED_CAST")
     CompilerModules.kotlinJpsPluginEmbeddedDependencies
         .forEach { implementation(project(it)) }
 
+    @Suppress("UNCHECKED_CAST")
     CompilerModules.kotlinJpsPluginMavenDependencies
         .forEach { implementation(project(it)) }
 
-    implementation(commonDependency("org.jetbrains.kotlin:kotlin-reflect")) { isTransitive = false }
+    @Suppress("UNCHECKED_CAST")
+    rootProject.extra["kotlinJpsPluginMavenDependenciesNonTransitiveLibs"]
+        .let { it as List<String> }
+        .forEach { implementation(it) { isTransitive = false } }
 
     compileOnly(intellijUtilRt())
     compileOnly(intellijPlatformUtil())
@@ -24,10 +33,8 @@ dependencies {
 
     testImplementation(project(":compiler:cli-base"))
     testImplementation(jpsModelSerialization())
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter.api)
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
+    testImplementation(libs.junit4)
+    testImplementation(kotlin("test-junit"))
 }
 
 sourceSets {

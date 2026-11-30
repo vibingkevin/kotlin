@@ -176,7 +176,7 @@ abstract class Kotlinp(protected val settings: Settings) {
         )
     }
 
-    @OptIn(ExperimentalContextParameters::class, ExperimentalContracts::class, ExperimentalMustUseStatus::class, ExperimentalCompanionBlocksAndExtensions::class)
+    @OptIn(ExperimentalContextParameters::class, ExperimentalContracts::class, ExperimentalMustUseStatus::class)
     fun renderFunction(function: KmFunction, printer: Printer): Unit = with(printer) {
         appendLine()
         appendOrigin(function)
@@ -190,7 +190,7 @@ abstract class Kotlinp(protected val settings: Settings) {
         renderFunctionModifiers(function, printer)
         append("fun ")
         appendTypeParameters(function.typeParameters, postfix = " ")
-        appendReceiverParameterType(function.receiverParameterType ?: function.companionExtensionReceiverType)
+        appendReceiverParameterType(function.receiverParameterType)
         appendName(function)
         appendValueParameters(function.valueParameters)
         append(": ").appendType(function.returnType)
@@ -217,7 +217,6 @@ abstract class Kotlinp(protected val settings: Settings) {
             function.isSuspend to "suspend",
             function.isExpect to "expect",
             function.isStatic to "static",
-            (function.companionExtensionReceiverType != null) to "companion",
             function.hasNonStableParameterNames to "/* non-stable parameter names */"
         )
     }
@@ -261,10 +260,6 @@ abstract class Kotlinp(protected val settings: Settings) {
 
             KmEffectType.RETURNS_RESULT_OF -> {
                 printer.append("returnsResultOf(").appendMeaningfulConstructorArgument(effect).append(")")
-            }
-
-            KmEffectType.RETURNS_PARAMETER -> {
-                printer.append("returnsParameter(").appendMeaningfulConstructorArgument(effect).append(")")
             }
         }
         effect.conclusion?.let {
@@ -324,7 +319,7 @@ abstract class Kotlinp(protected val settings: Settings) {
         appendLine("}")
     }
 
-    @OptIn(ExperimentalContextParameters::class, ExperimentalMustUseStatus::class, ExperimentalCompanionBlocksAndExtensions::class)
+    @OptIn(ExperimentalContextParameters::class, ExperimentalMustUseStatus::class)
     fun renderProperty(property: KmProperty, printer: Printer): Unit = with(printer) {
         appendLine()
         appendVersionRequirements(property.versionRequirements)
@@ -340,7 +335,7 @@ abstract class Kotlinp(protected val settings: Settings) {
         renderPropertyModifiers(property, printer)
         append(if (property.isVar) "var " else "val ")
         appendTypeParameters(property.typeParameters, postfix = " ")
-        appendReceiverParameterType(property.receiverParameterType ?: property.companionExtensionReceiverType)
+        appendReceiverParameterType(property.receiverParameterType)
         appendName(property)
         append(": ").appendType(property.returnType)
         if (property.hasConstant) {
@@ -377,8 +372,7 @@ abstract class Kotlinp(protected val settings: Settings) {
             property.isExternal to "external",
             property.isDelegated to "/* delegated */",
             property.isExpect to "expect",
-            property.isStatic to "static",
-            (property.companionExtensionReceiverType != null) to "companion"
+            property.isStatic to "static"
         )
     }
 

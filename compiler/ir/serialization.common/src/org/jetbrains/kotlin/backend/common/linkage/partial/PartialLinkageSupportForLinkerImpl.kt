@@ -54,6 +54,10 @@ internal class PartialLinkageSupportForLinkerImpl(
         stubGenerator,
         logger
     )
+    private var patchedSuperTypes = false
+
+    override val hasPatchedIr: Boolean
+        get() = patchedSuperTypes || patcher.hasPatchedIr || patcher.linkageIssuesLogged > 0
 
     /**
      * The queue of IR files to remove unusable annotations.
@@ -122,7 +126,11 @@ internal class PartialLinkageSupportForLinkerImpl(
                     }
                     is DueToOtherClassifier, is InvalidInheritance -> {
                         // these usecases are tested by `js/js.translator/testData/incremental/invalidationWithPL/interfaceBecomeClass/`
-                        candidateClass.superTypes = listOf(anyClass.owner.defaultType)
+                        val superTypes = listOf(anyClass.owner.defaultType)
+                        if (candidateClass.superTypes != superTypes) {
+                            candidateClass.superTypes = superTypes
+                            patchedSuperTypes = true
+                        }
                     }
                 }
             }

@@ -37,7 +37,7 @@ class SnapshotPathSmokeTest : BaseCompilationTest() {
 
             module1.compile(
                 compilationConfigAction = { compilationOperation ->
-                    @Suppress("DEPRECATION_ERROR")
+                    @Suppress("DEPRECATION")
                     val icConfig = compilationOperation.snapshotBasedIcConfiguration(
                         workingDirectory = module1.icCachesDir,
                         sourcesChanges = SourcesChanges.Unknown,

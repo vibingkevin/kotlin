@@ -9,8 +9,10 @@ package org.jetbrains.kotlin.native.executors.cli
 import org.jetbrains.kotlin.konan.target.*
 import org.jetbrains.kotlin.native.executors.ExecuteRequest
 import org.jetbrains.kotlin.native.executors.HostExecutor
+import org.jetbrains.kotlin.native.executors.OhosExecutor
 import org.jetbrains.kotlin.native.executors.RosettaExecutor
 import org.jetbrains.kotlin.native.executors.XcodeSimulatorExecutor
+import java.io.File
 import kotlin.system.exitProcess
 import kotlin.time.Duration
 
@@ -19,6 +21,8 @@ private data class Args(
     val dataDir: String?,
     val target: String?,
     val timeout: String?,
+    val libCrt: File?,
+    val deviceId: String?,
     val executable: String,
     val args: List<String>,
 )
@@ -31,6 +35,8 @@ private fun usage() {
         |            [--data-dir=<path to data directory>]
         |            [--target=<target for which to run executable>]
         |            [--timeout=<max time allowed to run executable>]
+        |            [--libcrt=<path to the OHOS CRT library>]
+        |            [--device-id=<hdc device id>]
         |            --
         |            <path to executable>
         |            [<additional argument for the executable>]*
@@ -43,6 +49,8 @@ private fun Array<String>.parse(): Args {
     var dataDir: String? = null
     var target: String? = null
     var timeout: String? = null
+    var libCrt: File? = null
+    var deviceId: String? = null
     var executable: String? = null
     var args: List<String>? = null
     for ([index, arg] in withIndex()) {
@@ -56,6 +64,8 @@ private fun Array<String>.parse(): Args {
             arg.startsWith("--data-dir") -> dataDir = arg.replace("--data-dir=", "")
             arg.startsWith("--target") -> target = arg.replace("--target=", "")
             arg.startsWith("--timeout") -> timeout = arg.replace("--timeout=", "")
+            arg.startsWith("--libcrt=") -> libCrt = File(arg.removePrefix("--libcrt="))
+            arg.startsWith("--device-id=") -> deviceId = arg.removePrefix("--device-id=")
             else -> {
                 error("Unknown argument `$arg`.")
             }
@@ -66,6 +76,8 @@ private fun Array<String>.parse(): Args {
         dataDir,
         target,
         timeout,
+        libCrt,
+        deviceId,
         executable ?: error("executable must be specified after --"),
         args!!, // if executable is not null, args cannot be null
     )
@@ -79,6 +91,10 @@ private fun run(args: Args): Nothing {
     val configurables = platformManager.platform(target).configurables
     val executor = when {
         target == hostTarget -> HostExecutor()
+        target.family == Family.OHOS -> {
+            args.libCrt?.let { require(it.isFile) { "libcrt.so not found at ${it.absolutePath}" } }
+            OhosExecutor(libCrtSo = args.libCrt, deviceId = args.deviceId)
+        }
         configurables is AppleConfigurables && configurables.targetTriple.isSimulator -> XcodeSimulatorExecutor(configurables)
         configurables is AppleConfigurables && RosettaExecutor.availableFor(configurables) -> RosettaExecutor(configurables)
         else -> error("Cannot run for target $target")

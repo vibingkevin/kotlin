@@ -7,8 +7,7 @@ KtPackageDirective(0,11): 'package bar'
 KtNameReferenceExpression(8,11): 'bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       bar
     ]
@@ -26,13 +25,13 @@ KtTypeParameter(27,37): 'T : Number'
   null
 
 KtTypeReference(31,37): 'Number'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Number
     ]
 
 KtUserType(31,37): 'Number'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Number
     ]
@@ -40,8 +39,7 @@ KtUserType(31,37): 'Number'
 KtNameReferenceExpression(31,37): 'Number'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Number
     ]
@@ -59,24 +57,24 @@ KtSuperTypeList(64,67): 'T()'
   null
 
 KtSuperTypeCallEntry(64,67): 'T()'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<OTHER_ERROR: Erroneous delegated constructor call>
 
 KtConstructorCalleeExpression(64,65): 'T'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<OTHER_ERROR: Erroneous delegated constructor call>
 
 KtTypeReference(64,65): 'T'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       T
     ]
     diagnostic = ERROR<SUPERTYPE_NOT_A_CLASS_OR_INTERFACE: Supertype is not a class or interface.>
 
 KtUserType(64,65): 'T'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       T
     ]
@@ -85,8 +83,7 @@ KtUserType(64,65): 'T'
 KtNameReferenceExpression(64,65): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       T
     ]

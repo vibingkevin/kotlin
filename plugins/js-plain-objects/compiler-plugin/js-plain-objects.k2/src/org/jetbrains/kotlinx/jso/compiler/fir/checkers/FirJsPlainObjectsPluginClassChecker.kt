@@ -18,7 +18,7 @@ import org.jetbrains.kotlin.fir.declarations.hasAnnotation
 import org.jetbrains.kotlin.fir.declarations.utils.isEffectivelyExternal
 import org.jetbrains.kotlin.fir.declarations.utils.isInline
 import org.jetbrains.kotlin.fir.declarations.utils.isInterface
-import org.jetbrains.kotlin.fir.declarations.isMethodOfAny
+import org.jetbrains.kotlin.fir.declarations.utils.isMethodOfAny
 import org.jetbrains.kotlin.fir.resolve.fullyExpandedType
 import org.jetbrains.kotlin.fir.scopes.impl.declaredMemberScope
 import org.jetbrains.kotlin.fir.scopes.processAllFunctions
@@ -26,6 +26,7 @@ import org.jetbrains.kotlin.fir.symbols.SymbolInternals
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.UnexpandedTypeCheck
+import org.jetbrains.kotlin.fir.types.coneType
 import org.jetbrains.kotlin.fir.types.isAny
 import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
 import org.jetbrains.kotlinx.jspo.compiler.resolve.JsPlainObjectsAnnotations
@@ -37,18 +38,19 @@ object FirJsPlainObjectsPluginClassChecker : FirClassChecker(MppCheckerKind.Plat
             val classSymbol = declaration.symbol as? FirRegularClassSymbol ?: return
 
             if (classSymbol.hasAnnotation(JsPlainObjectsAnnotations.jsPlainObjectAnnotationClassId, session)) {
-                checkJsPlainObjectAnnotationTargets(classSymbol)
-                checkJsPlainObjectSuperTypes(classSymbol)
-                checkJsPlainObjectMembers(classSymbol)
+                checkJsPlainObjectAnnotationTargets(classSymbol, context, reporter)
+                checkJsPlainObjectSuperTypes(classSymbol, context, reporter)
+                checkJsPlainObjectMembers(classSymbol, context, reporter)
             } else {
-                checkJsPlainObjectAsSuperInterface(classSymbol)
+                checkJsPlainObjectAsSuperInterface(classSymbol, context, reporter)
             }
         }
     }
 
-    context(context: CheckerContext, reporter: DiagnosticReporter)
     private fun checkJsPlainObjectAnnotationTargets(
         classSymbol: FirClassSymbol<FirClass>,
+        context: CheckerContext,
+        reporter: DiagnosticReporter,
     ) {
         val classKind = classSymbol.classKind.codeRepresentation ?: error("Unexpected enum entry")
 
@@ -62,9 +64,10 @@ object FirJsPlainObjectsPluginClassChecker : FirClassChecker(MppCheckerKind.Plat
         }
     }
 
-    context(context: CheckerContext, reporter: DiagnosticReporter)
     private fun checkJsPlainObjectMembers(
         classSymbol: FirClassSymbol<FirClass>,
+        context: CheckerContext,
+        reporter: DiagnosticReporter,
     ) {
         if (!classSymbol.isEffectivelyExternal(context.session) || !classSymbol.isInterface) return
         classSymbol
@@ -76,16 +79,17 @@ object FirJsPlainObjectsPluginClassChecker : FirClassChecker(MppCheckerKind.Plat
             }
     }
 
-    context(context: CheckerContext, reporter: DiagnosticReporter)
     private fun checkJsPlainObjectSuperTypes(
         classSymbol: FirClassSymbol<FirClass>,
+        context: CheckerContext,
+        reporter: DiagnosticReporter,
     ) {
         val session = context.session
         if (!classSymbol.isEffectivelyExternal(session) || !classSymbol.isInterface) return
         classSymbol.resolvedSuperTypeRefs.forEach { superType ->
             val superInterface = superType.coneType
                 .takeIf { !it.isAny }
-                ?.fullyExpandedType()
+                ?.fullyExpandedType(session)
                 ?.toRegularClassSymbol(session) ?: return@forEach
 
             if (!superInterface.isAllowedToUseAsSuperType(session)) {
@@ -104,13 +108,14 @@ object FirJsPlainObjectsPluginClassChecker : FirClassChecker(MppCheckerKind.Plat
         hasAnnotation(JsPlainObjectsAnnotations.jsPlainObjectAnnotationClassId, session) ||
                 resolvedSuperTypeRefs.singleOrNull()?.isAny == true && fir.declarations.isEmpty()
 
-    context(context: CheckerContext, reporter: DiagnosticReporter)
     private fun checkJsPlainObjectAsSuperInterface(
         classSymbol: FirClassSymbol<FirClass>,
+        context: CheckerContext,
+        reporter: DiagnosticReporter,
     ) {
         val session = context.session
         classSymbol.resolvedSuperTypeRefs.forEach {
-            val superInterface = it.coneType.fullyExpandedType()
+            val superInterface = it.coneType.fullyExpandedType(session)
                 .toRegularClassSymbol(session)
                 ?.takeIf { it.classKind == ClassKind.INTERFACE } ?: return@forEach
 

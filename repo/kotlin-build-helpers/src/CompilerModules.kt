@@ -9,20 +9,15 @@ object CompilerModules {
     )
 
     /**
-     * Modules of the Kotlin PSI
+     * Common modules, used by K1 frontend, K2 frontend, backends, AA and CLI
      */
-    val psiModules = arrayOf(
+    val commonCompilerModules = descriptorsCompilerModules + arrayOf(
+        ":analysis:light-classes-base",
         ":compiler:psi:psi-api",
         ":compiler:psi:psi-impl",
         ":compiler:psi:psi-utils",
         ":compiler:psi:psi-frontend-utils",
         ":compiler:psi:parser",
-    )
-
-    /**
-     * Common modules, used by K1 frontend, K2 frontend, backends, AA and CLI
-     */
-    val commonCompilerModules = descriptorsCompilerModules + psiModules + arrayOf(
         ":compiler:frontend.common-psi",
         ":compiler:frontend.common",
         ":compiler:util",
@@ -94,8 +89,6 @@ object CompilerModules {
         ":compiler:fir:entrypoint", // TODO should not be in core modules but FIR IDE uses DependencyListForCliModule from this module
         ":compiler:fir:fir2ir:jvm-backend",  // TODO should not be in core modules but FIR IDE uses Fir2IrSignatureComposer from this module
         ":compiler:fir:fir2ir", // TODO should not be in core modules but FIR IDE uses Fir2IrSignatureComposer from this module
-        ":compiler:java-direct",
-        ":compiler:multiplatform-parsing",
     )
 
     /**
@@ -113,6 +106,7 @@ object CompilerModules {
         ":core:deserialization",
         ":compiler:frontend:cfg",
         ":compiler:ir.psi2ir",
+        ":compiler:javac-wrapper",
         ":js:js.frontend",
         ":native:frontend.native",
         ":wasm:wasm.frontend",
@@ -126,6 +120,7 @@ object CompilerModules {
         ":compiler:ir.serialization.common",
         ":compiler:ir.backend.common",
         ":compiler:ir.actualization",
+        ":compiler:ir.interpreter",
         ":compiler:ir.inline",
         ":compiler:ir.validation",
     )
@@ -186,6 +181,7 @@ object CompilerModules {
         ":compiler:ir.backend.common",
         ":compiler:ir.backend.native",
         ":compiler:ir.actualization",
+        ":compiler:ir.interpreter",
         ":compiler:ir.inline",
         ":compiler:ir.validation",
     )
@@ -212,41 +208,29 @@ object CompilerModules {
 
     val analysisApiSurfaceModules = arrayOf(
         ":analysis:analysis-api",
-    )
-
-    val analysisApiStandaloneSurfaceModules = arrayOf(
         ":analysis:analysis-api-standalone",
     )
 
     /**
-     * The array of modules shipped in the 'kotlin-analysis-api-platform-interface' artifact.
-     */
-    val analysisApiPlatformInterfaceModules = arrayOf(
-        ":analysis:analysis-api-platform-interface",
-    )
-
-    val analysisApiStandaloneModules = arrayOf(
-        *analysisApiStandaloneSurfaceModules,
-        ":analysis:analysis-api-standalone:analysis-api-standalone-fir",
-    )
-
-    /**
      * The array of Analysis API modules that aren't part of [commonCompilerModules] (e.g., `:compiler:psi:psi-api`).
-     * It only covers production modules, so modules that hold nothing but tests have to be listed separately.
+     * It only covers production modules and is used only as a part of [projectsDependingOnStableStdlib].
      */
     val analysisApiModules = arrayOf(
         *analysisApiSurfaceModules,
-        *analysisApiPlatformInterfaceModules,
-        *analysisApiStandaloneModules,
         ":analysis:analysis-api-fir",
-        ":analysis:analysis-api-fir-diagnostics",
         ":analysis:analysis-api-impl-base",
+        ":analysis:analysis-api-platform-interface",
+        ":analysis:analysis-api-standalone:analysis-api-fir-standalone-base",
+        ":analysis:analysis-api-standalone:analysis-api-standalone-base",
         ":analysis:analysis-internal-utils",
-        ":analysis:decompiled:decompiler",
+        ":analysis:decompiled:decompiler-js",
+        ":analysis:decompiled:decompiler-native",
+        ":analysis:decompiled:decompiler-to-file-stubs",
+        ":analysis:decompiled:decompiler-to-psi",
+        ":analysis:decompiled:decompiler-to-stubs",
         ":analysis:decompiled:light-classes-for-decompiled",
         ":analysis:low-level-api-fir",
         ":analysis:stubs",
-        ":analysis:light-classes-base",
         ":analysis:symbol-light-classes",
     )
 
@@ -265,9 +249,6 @@ object CompilerModules {
         ":prepare:analysis-api:kotlin-analysis-api-surface",
         ":prepare:analysis-api:kotlin-analysis-api-platform-interface",
         ":prepare:analysis-api:kotlin-analysis-api-implementation",
-        ":prepare:analysis-api:kotlin-analysis-api-fir-diagnostics",
-        ":prepare:analysis-api:kotlin-analysis-api-standalone-surface",
-        ":prepare:analysis-api:kotlin-analysis-api-standalone-implementation",
         ":prepare:analysis-api:kotlin-analysis-api-intellij-api-surface-components",
         ":prepare:analysis-api:kotlin-analysis-api-intellij-implementation-components",
         ":prepare:analysis-api:kotlin-analysis-api-allopen-compiler-plugin-support",
@@ -457,10 +438,10 @@ object CompilerModules {
         ":prepare:ide-plugin-dependencies:analysis-api-for-ide",
         ":prepare:ide-plugin-dependencies:analysis-api-impl-base-for-ide",
         ":prepare:ide-plugin-dependencies:analysis-api-k2-for-ide",
+        ":prepare:ide-plugin-dependencies:analysis-api-fe10-for-ide",
         ":prepare:ide-plugin-dependencies:analysis-api-platform-interface-for-ide",
         ":prepare:ide-plugin-dependencies:symbol-light-classes-for-ide",
         ":prepare:ide-plugin-dependencies:analysis-api-standalone-for-ide",
-        ":prepare:ide-plugin-dependencies:analysis-api-test-framework-for-ide",
         ":prepare:ide-plugin-dependencies:kotlin-compiler-ir-for-ide",
         ":prepare:ide-plugin-dependencies:kotlin-compiler-common-for-ide",
         ":prepare:ide-plugin-dependencies:kotlin-compiler-fe10-for-ide",

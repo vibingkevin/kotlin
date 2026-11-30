@@ -22,7 +22,7 @@ try {
         throw Error("Expected instance of Error, but '" + e.name +"' ('" + e.constructor.name + "') was received")
     }
 
-    if (e.name !== "kotlin.AssertionError" ) {
+    if (e.name !== "AssertionError" ) {
         throw Error("Wrong e.name = '" + e.name + "'")
     }
 }

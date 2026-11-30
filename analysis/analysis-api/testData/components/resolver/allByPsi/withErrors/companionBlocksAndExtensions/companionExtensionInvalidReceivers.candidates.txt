@@ -1,151 +1,151 @@
 KtFile: 'companionExtensionInvalidReceivers.kt'
   NO_CANDIDATES
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   NO_CANDIDATES
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   NO_CANDIDATES
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   NO_CANDIDATES
 
-KtClass(65,72): 'class C'
+KtClass(57,64): 'class C'
   NO_CANDIDATES
 
-KtClass(73,83): 'class G<T>'
+KtClass(65,75): 'class G<T>'
   NO_CANDIDATES
 
-KtTypeParameterList(80,83): '<T>'
+KtTypeParameterList(72,75): '<T>'
   NO_CANDIDATES
 
-KtTypeParameter(81,82): 'T'
+KtTypeParameter(73,74): 'T'
   NO_CANDIDATES
 
-KtObjectDeclaration(84,92): 'object O'
+KtObjectDeclaration(76,84): 'object O'
   NO_CANDIDATES
 
-KtNamedFunction(94,132): 'companion fun C?.nullableReceiver() {}'
+KtNamedFunction(86,124): 'companion fun C?.nullableReceiver() {}'
   NO_CANDIDATES
 
-KtDeclarationModifierList(94,103): 'companion'
+KtDeclarationModifierList(86,95): 'companion'
   NO_CANDIDATES
 
-KtTypeReference(108,110): 'C?'
+KtTypeReference(100,102): 'C?'
   NO_CANDIDATES
 
-KtNullableType(108,110): 'C?'
+KtNullableType(100,102): 'C?'
   NO_CANDIDATES
 
-KtUserType(108,109): 'C'
+KtUserType(100,101): 'C'
   NO_CANDIDATES
 
-KtNameReferenceExpression(108,109): 'C'
+KtNameReferenceExpression(100,101): 'C'
   NO_CANDIDATES
 
-KtParameterList(127,129): '()'
+KtParameterList(119,121): '()'
   NO_CANDIDATES
 
-KtBlockExpression(130,132): '{}'
+KtBlockExpression(122,124): '{}'
   NO_CANDIDATES
 
-KtNamedFunction(133,168): 'companion fun O.objectReceiver() {}'
+KtNamedFunction(125,160): 'companion fun O.objectReceiver() {}'
   NO_CANDIDATES
 
-KtDeclarationModifierList(133,142): 'companion'
+KtDeclarationModifierList(125,134): 'companion'
   NO_CANDIDATES
 
-KtTypeReference(147,148): 'O'
+KtTypeReference(139,140): 'O'
   NO_CANDIDATES
 
-KtUserType(147,148): 'O'
+KtUserType(139,140): 'O'
   NO_CANDIDATES
 
-KtNameReferenceExpression(147,148): 'O'
+KtNameReferenceExpression(139,140): 'O'
   NO_CANDIDATES
 
-KtParameterList(163,165): '()'
+KtParameterList(155,157): '()'
   NO_CANDIDATES
 
-KtBlockExpression(166,168): '{}'
+KtBlockExpression(158,160): '{}'
   NO_CANDIDATES
 
-KtNamedFunction(169,230): 'companion inline fun <reified T> T.typeParameterReceiver() {}'
+KtNamedFunction(161,222): 'companion inline fun <reified T> T.typeParameterReceiver() {}'
   NO_CANDIDATES
 
-KtDeclarationModifierList(169,185): 'companion inline'
+KtDeclarationModifierList(161,177): 'companion inline'
   NO_CANDIDATES
 
-KtTypeParameterList(190,201): '<reified T>'
+KtTypeParameterList(182,193): '<reified T>'
   NO_CANDIDATES
 
-KtTypeParameter(191,200): 'reified T'
+KtTypeParameter(183,192): 'reified T'
   NO_CANDIDATES
 
-KtDeclarationModifierList(191,198): 'reified'
+KtDeclarationModifierList(183,190): 'reified'
   NO_CANDIDATES
 
-KtTypeReference(202,203): 'T'
+KtTypeReference(194,195): 'T'
   NO_CANDIDATES
 
-KtUserType(202,203): 'T'
+KtUserType(194,195): 'T'
   NO_CANDIDATES
 
-KtNameReferenceExpression(202,203): 'T'
+KtNameReferenceExpression(194,195): 'T'
   NO_CANDIDATES
 
-KtParameterList(225,227): '()'
+KtParameterList(217,219): '()'
   NO_CANDIDATES
 
-KtBlockExpression(228,230): '{}'
+KtBlockExpression(220,222): '{}'
   NO_CANDIDATES
 
-KtNamedFunction(231,281): 'companion fun G<String>.typeArgumentsReceiver() {}'
+KtNamedFunction(223,273): 'companion fun G<String>.typeArgumentsReceiver() {}'
   NO_CANDIDATES
 
-KtDeclarationModifierList(231,240): 'companion'
+KtDeclarationModifierList(223,232): 'companion'
   NO_CANDIDATES
 
-KtTypeReference(245,254): 'G<String>'
+KtTypeReference(237,246): 'G<String>'
   NO_CANDIDATES
 
-KtUserType(245,254): 'G<String>'
+KtUserType(237,246): 'G<String>'
   NO_CANDIDATES
 
-KtNameReferenceExpression(245,246): 'G'
+KtNameReferenceExpression(237,238): 'G'
   NO_CANDIDATES
 
-KtTypeArgumentList(246,254): '<String>'
+KtTypeArgumentList(238,246): '<String>'
   NO_CANDIDATES
 
-KtTypeProjection(247,253): 'String'
+KtTypeProjection(239,245): 'String'
   NO_CANDIDATES
 
-KtTypeReference(247,253): 'String'
+KtTypeReference(239,245): 'String'
   NO_CANDIDATES
 
-KtUserType(247,253): 'String'
+KtUserType(239,245): 'String'
   NO_CANDIDATES
 
-KtNameReferenceExpression(247,253): 'String'
+KtNameReferenceExpression(239,245): 'String'
   NO_CANDIDATES
 
-KtParameterList(276,278): '()'
+KtParameterList(268,270): '()'
   NO_CANDIDATES
 
-KtBlockExpression(279,281): '{}'
+KtBlockExpression(271,273): '{}'
   NO_CANDIDATES
 
-KtNamedFunction(283,376): 'fun usage() {'
+KtNamedFunction(275,368): 'fun usage() {'
   NO_CANDIDATES
 
-KtParameterList(292,294): '()'
+KtParameterList(284,286): '()'
   NO_CANDIDATES
 
-KtBlockExpression(295,376): '{'
+KtBlockExpression(287,368): '{'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(301,321): 'C.nullableReceiver()'
+KtDotQualifiedExpression(293,313): 'C.nullableReceiver()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -166,7 +166,7 @@ KtDotQualifiedExpression(301,321): 'C.nullableReceiver()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(301,302): 'C'
+KtNameReferenceExpression(293,294): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -185,7 +185,7 @@ KtNameReferenceExpression(301,302): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(303,321): 'nullableReceiver()'
+KtCallExpression(295,313): 'nullableReceiver()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -206,7 +206,7 @@ KtCallExpression(303,321): 'nullableReceiver()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(303,319): 'nullableReceiver'
+KtNameReferenceExpression(295,311): 'nullableReceiver'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -227,13 +227,13 @@ KtNameReferenceExpression(303,319): 'nullableReceiver'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(319,321): '()'
+KtValueArgumentList(311,313): '()'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(326,344): 'O.objectReceiver()'
+KtDotQualifiedExpression(318,336): 'O.objectReceiver()'
   NO_CANDIDATES
 
-KtNameReferenceExpression(326,327): 'O'
+KtNameReferenceExpression(318,319): 'O'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -252,16 +252,16 @@ KtNameReferenceExpression(326,327): 'O'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(328,344): 'objectReceiver()'
+KtCallExpression(320,336): 'objectReceiver()'
   NO_CANDIDATES
 
-KtNameReferenceExpression(328,342): 'objectReceiver'
+KtNameReferenceExpression(320,334): 'objectReceiver'
   NO_CANDIDATES
 
-KtValueArgumentList(342,344): '()'
+KtValueArgumentList(334,336): '()'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(349,374): 'G.typeArgumentsReceiver()'
+KtDotQualifiedExpression(341,366): 'G.typeArgumentsReceiver()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -282,7 +282,7 @@ KtDotQualifiedExpression(349,374): 'G.typeArgumentsReceiver()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(349,350): 'G'
+KtNameReferenceExpression(341,342): 'G'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -301,7 +301,7 @@ KtNameReferenceExpression(349,350): 'G'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(351,374): 'typeArgumentsReceiver()'
+KtCallExpression(343,366): 'typeArgumentsReceiver()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -322,7 +322,7 @@ KtCallExpression(351,374): 'typeArgumentsReceiver()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(351,372): 'typeArgumentsReceiver'
+KtNameReferenceExpression(343,364): 'typeArgumentsReceiver'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -343,5 +343,5 @@ KtNameReferenceExpression(351,372): 'typeArgumentsReceiver'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(372,374): '()'
+KtValueArgumentList(364,366): '()'
   NO_CANDIDATES

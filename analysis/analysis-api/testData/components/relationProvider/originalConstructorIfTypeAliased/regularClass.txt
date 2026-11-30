@@ -1,6 +1,5 @@
 Resolved constructor:
   KaConstructorSymbol:
-    anchorPsi: KtClass
     annotations: []
     callableId: null
     containingClassId: test/MyClass
@@ -16,8 +15,6 @@ Resolved constructor:
     location: CLASS
     modality: FINAL
     origin: SOURCE_MEMBER_GENERATED
-    psi: KtClass
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -30,7 +27,6 @@ Resolved constructor:
     getContainingJvmClassName: test.MyClass
     getContainingModule: KaSourceModule "Sources of main"
     deprecation: null
-    javaMethodName: null
     importableFqName: test.MyClass
 
 Original constructor if type aliased:

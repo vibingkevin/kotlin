@@ -1,0 +1,17 @@
+# P0 ABI whitelist: publicly visible symbols that are not guaranteed stable for apps.
+# Used for baseline check (and filtering dumps before merge). Put known cross-arch forks in merge-whitelist.txt.
+# Plain internal / private never enter the dump; @PublishedApi still does.
+# Do not use exclude-package kotlin.native.internal.** — that package has NativePtr / boxing and other
+# @PublishedApi contracts; excluding the whole package would miss checks. Use keep-class / keep-signature for exceptions.
+#
+# Syntax (supports ** * ?, same as abi-tools):
+#   exclude-package <pkg>        Top-level declarations in this package and subpackages do not fail the gate
+#   exclude-class <name>         Fully qualified top-level class or top-level function/property does not fail
+#   ignore-signature <sig>       Signatures matching the // suffix on dump lines do not fail
+#   keep-class / keep-signature  Override exclusions above (e.g. after exclude-package, still enforce @PublishedApi / public symbols)
+
+# Runtime debugging / GC configuration (typical noise in notes)
+
+
+# Compiler / bridge annotations — not an app-stable surface
+

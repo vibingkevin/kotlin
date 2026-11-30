@@ -1,8 +1,6 @@
 // TARGET_BACKEND: NATIVE
 // FILECHECK_STAGE: CStubs
 // FREE_COMPILER_ARGS: -Xbinary=genericSafeCasts=true
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_ONLY_DIST
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_EVERYWHERE
 
 // KT-86959: OptimizeCasts must not share a "complex" term (here, the result of bar())
 // between different loop iterations. `previousBar` holds the previous iteration's bar()
@@ -36,7 +34,8 @@ fun foo(x: Any): Boolean {
 // CHECK-LABEL: epilogue:
 }
 
-// CHECK-LABEL: define ptr @"kfun:#box(){}kotlin.String"
+// CHECK-STACKMAP-LABEL: define ptr addrspace(1) @"kfun:#box(){}kotlin.String"
+// CHECK-NOSTACKMAP-LABEL: define ptr @"kfun:#box(){}kotlin.String"
 fun box(): String {
     return if (foo(Any())) "fail" else "OK"
 }

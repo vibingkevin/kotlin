@@ -2,7 +2,6 @@ depends = AVFAudio CFCGTypes CoreAudio CoreAudioTypes CoreFoundation CoreFoundat
 language = Objective-C
 package = platform.SoundAnalysis
 modules = SoundAnalysis
-apiNotesSwiftName = true
 
 compilerOpts = -framework SoundAnalysis
 linkerOpts = -framework SoundAnalysis

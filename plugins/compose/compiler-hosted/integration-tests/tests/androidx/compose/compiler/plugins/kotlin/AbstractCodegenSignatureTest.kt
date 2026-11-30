@@ -18,7 +18,7 @@ package androidx.compose.compiler.plugins.kotlin
 
 import org.intellij.lang.annotations.Language
 import org.jetbrains.kotlin.backend.common.output.OutputFile
-import org.junit.jupiter.api.extension.RegisterExtension
+import org.junit.Rule
 import java.io.File
 
 abstract class AbstractCodegenSignatureTest : AbstractCodegenTest() {
@@ -26,7 +26,8 @@ abstract class AbstractCodegenSignatureTest : AbstractCodegenTest() {
         return printPublicApi(asText(), relativePath)
     }
 
-    @RegisterExtension
+    @JvmField
+    @Rule
     val goldenTransformRule = GoldenTransformRule()
 
     protected fun checkApi(

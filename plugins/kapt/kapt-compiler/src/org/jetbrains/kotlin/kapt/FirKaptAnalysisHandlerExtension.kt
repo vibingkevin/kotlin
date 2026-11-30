@@ -9,6 +9,7 @@ import com.intellij.openapi.Disposable
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Disposer
 import com.sun.tools.javac.tree.JCTree
+import org.jetbrains.kotlin.cli.reportOutput
 import org.jetbrains.kotlin.cli.common.*
 import org.jetbrains.kotlin.cli.common.fir.FirDiagnosticsCompilerResultsReporter
 import org.jetbrains.kotlin.cli.common.messages.OutputMessageUtil
@@ -16,10 +17,16 @@ import org.jetbrains.kotlin.cli.common.modules.ModuleChunk
 import org.jetbrains.kotlin.cli.common.output.writeAll
 import org.jetbrains.kotlin.cli.jvm.config.JavaSourceRoot
 import org.jetbrains.kotlin.cli.jvm.config.JvmClasspathRoot
+import org.jetbrains.kotlin.cli.pipeline.ConfigurationPipelineArtifact
+import org.jetbrains.kotlin.cli.pipeline.PipelineArtifact
+import org.jetbrains.kotlin.cli.pipeline.jvm.JvmBackendPipelinePhase
+import org.jetbrains.kotlin.cli.pipeline.jvm.JvmFir2IrPipelinePhase
 import org.jetbrains.kotlin.cli.pipeline.jvm.JvmFrontendPipelineArtifact
+import org.jetbrains.kotlin.cli.pipeline.jvm.JvmFrontendPipelinePhase
 import org.jetbrains.kotlin.cli.registerExtensionStorage
-import org.jetbrains.kotlin.cli.reportOutput
+import org.jetbrains.kotlin.codegen.ClassBuilderMode
 import org.jetbrains.kotlin.config.*
+import org.jetbrains.kotlin.diagnostics.impl.DiagnosticsCollectorImpl
 import org.jetbrains.kotlin.fir.builder.FirSyntaxErrors
 import org.jetbrains.kotlin.fir.extensions.FirAnalysisHandlerExtension
 import org.jetbrains.kotlin.kapt.base.*
@@ -29,9 +36,11 @@ import org.jetbrains.kotlin.kapt.base.util.getPackageNameJava9Aware
 import org.jetbrains.kotlin.kapt.base.util.info
 import org.jetbrains.kotlin.kapt.stubs.KaptStubConverter
 import org.jetbrains.kotlin.kapt.stubs.KaptStubConverter.KaptStub
+import org.jetbrains.kotlin.kapt.stubs.OriginCollectingClassBuilderFactory
 import org.jetbrains.kotlin.kapt.util.CompilerConfigurationBackedKaptLogger
 import org.jetbrains.kotlin.kapt.util.prettyPrint
 import org.jetbrains.kotlin.kapt3.diagnostic.KaptError
+import org.jetbrains.kotlin.util.PhaseType
 import org.jetbrains.kotlin.utils.kapt.MemoryLeakDetector
 import java.io.File
 
@@ -56,6 +65,11 @@ open class FirKaptAnalysisHandlerExtension(
             KaptFlag.INFO_AS_WARNINGS in optionsBuilder.flags,
             configuration,
         )
+
+        if (optionsBuilder.mode == AptMode.WITH_COMPILATION) {
+            logger.error("KAPT \"compile\" mode is not supported in Kotlin 2.x. Run kapt with -Kapt-mode=stubsAndApt and use kotlinc for the final compilation step.")
+            return false
+        }
 
         optionsBuilder.apply {
             projectBaseDir = projectBaseDir ?: project.basePath?.let(::File)
@@ -162,16 +176,54 @@ open class FirKaptAnalysisHandlerExtension(
         }
     }
 
+    protected open fun updateConfiguration(configuration: CompilerConfiguration) {
+    }
+
+    @OptIn(PipelineArtifact.CliPipelineInternals::class)
     private fun contextForStubGeneration(disposable: Disposable, configuration: CompilerConfiguration): KaptContextForStubGeneration? {
+        updateConfiguration(configuration)
         configuration.moduleChunk = ModuleChunk(configuration.modules)
 
-        return compileForStubGeneration(
-            disposable,
-            configuration,
-            options,
-            logger,
-            withJdk = false,
-            onFrontendOutput = ::checkForSyntaxErrorsAndReport,
+        // We want to ignore all diagnostics except syntax one, which will be checked manually.
+        // So we need to create a new configuration with a separate diagnostics collector, to avoid
+        // reporting any errors into the diagnostics collector of the root configuration, which would be
+        // checked by the main CLI pipeline upon finishing the KAPT stage.
+        val configurationForFrontend = configuration.copy().apply {
+            diagnosticsCollector = DiagnosticsCollectorImpl()
+        }
+
+        val frontendInput = ConfigurationPipelineArtifact(configurationForFrontend, disposable)
+        val frontendOutput = JvmFrontendPipelinePhase.executePhase(frontendInput) ?: return null
+
+        if (checkForSyntaxErrorsAndReport(frontendOutput)) return null
+
+        configuration.perfManager?.notifyPhaseFinished(PhaseType.Analysis)
+
+        // FIR2IR checks for diagnostics in the collector after the main transformation and before const and plugin transformation,
+        // and early returns if there are any errors, so we need to create an empty diagnostics collector once again
+        val configurationForFir2Ir = configuration.copy().apply {
+            diagnosticsCollector = DiagnosticsCollectorImpl()
+        }
+        val fir2IrOutput = JvmFir2IrPipelinePhase.executePhase(
+            frontendOutput.withCompilerConfiguration(configurationForFir2Ir),
+            irGenerationExtensions = emptyList()
+        ) ?: return null
+
+        val builderFactory = OriginCollectingClassBuilderFactory(ClassBuilderMode.KAPT3)
+
+        // JVM backend checks for diagnostics in the collector and early returns if there are any errors
+        // so we need to create an empty diagnostics collector once again
+        val configurationForBackend = configuration.copy().apply {
+            diagnosticsCollector = DiagnosticsCollectorImpl()
+            put(JvmBackendPipelinePhase.customClassBuilderFactory, builderFactory)
+        }
+        val backendOutput = JvmBackendPipelinePhase.executePhase(fir2IrOutput.withCompilerConfiguration(configurationForBackend))
+        val generationState = backendOutput.outputs.singleOrNull() ?: return null
+
+        return KaptContextForStubGeneration(
+            options, false, logger, builderFactory.compiledClasses, builderFactory.origins, generationState,
+            frontendOutput.frontendOutput.outputs.flatMap { it.fir },
+            fir2IrOutput.result.irBuiltIns,
         )
     }
 
@@ -196,58 +248,38 @@ open class FirKaptAnalysisHandlerExtension(
         }
 
         logger.info { "Java stub generation took $stubGenerationTime ms" }
-        logger.info {
-            "Stubs for Kotlin classes: " + kaptStubs.joinToString {
-                if (options.stubGenerationScheme == StubGenerationScheme.DIRECT)
-                    it.directClassFilePathWithoutExtension + ".java"
-                else
-                    it.jtreeFile.sourcefile.name
-            }
-        }
+        logger.info { "Stubs for Kotlin classes: " + kaptStubs.joinToString { it.file.sourcefile.name } }
 
-        val [saveStubsTime] = measureTimeMillis { saveStubs(kaptContext, kaptStubs) }
-        logger.info { "Java stub saving took $saveStubsTime ms" }
-
-        val [saveIncrementalDataTime] = measureTimeMillis { saveIncrementalData(kaptContext) }
-        logger.info { "Incremental data saving took $saveIncrementalDataTime ms" }
+        saveStubs(kaptContext, kaptStubs)
+        saveIncrementalData(kaptContext, converter)
     }
 
     protected open fun saveStubs(
         kaptContext: KaptContextForStubGeneration,
         stubs: List<KaptStub>,
     ) {
-        val reportOutputFiles = kaptContext.configuration.reportOutputFiles
-        val outputFiles = if (reportOutputFiles) kaptContext.classFileFactory.asList().associateBy {
+        val reportOutputFiles = kaptContext.generationState.configuration.reportOutputFiles
+        val outputFiles = if (reportOutputFiles) kaptContext.generationState.factory.asList().associateBy {
             it.relativePath.substringBeforeLast(".class", missingDelimiterValue = "")
         } else null
 
         val sourceFiles = mutableListOf<String>()
 
-        val packagePaths = HashMap<String, String>()
-        val packageDirs = HashMap<String, File>()
-
         for (kaptStub in stubs) {
-            val stubFile = kaptStub.jtreeFile
-            val className: String
-            val packageName: String
-            if (options.stubGenerationScheme == StubGenerationScheme.DIRECT) {
-                className = kaptStub.directSimpleClassName
-                packageName = kaptStub.directPackageName
-            } else {
-                className = (stubFile.defs.first { it is JCTree.JCClassDecl } as JCTree.JCClassDecl).simpleName.toString()
-                packageName = stubFile.getPackageNameJava9Aware()?.toString() ?: ""
-            }
+            val stub = kaptStub.file
+            val className = (stub.defs.first { it is JCTree.JCClassDecl } as JCTree.JCClassDecl).simpleName.toString()
 
-            val packagePath = packagePaths.getOrPut(packageName) { packageName.replace('.', '/') }
-            val classFilePathWithoutExtension = if (packageName.isEmpty()) className else "$packagePath/$className"
-
-            val packageDir = packageDirs.getOrPut(packageName) {
-                val dir = if (packageName.isEmpty()) options.stubsOutputDir else File(options.stubsOutputDir, packagePath)
-                dir.mkdirs()
-                dir
-            }
+            val packageName = stub.getPackageNameJava9Aware()?.toString() ?: ""
+            val packageDir =
+                if (packageName.isEmpty()) options.stubsOutputDir else File(options.stubsOutputDir, packageName.replace('.', '/'))
+            packageDir.mkdirs()
 
             val sourceFile = File(packageDir, "$className.java")
+            val classFilePathWithoutExtension = if (packageName.isEmpty()) {
+                className
+            } else {
+                "${packageName.replace('.', '/')}/$className"
+            }
 
             sourceFiles += classFilePathWithoutExtension
 
@@ -256,17 +288,15 @@ open class FirKaptAnalysisHandlerExtension(
                 if (classFilePathWithoutExtension == "error/NonExistentClass") return
                 val sourceFiles = (outputFiles?.get(classFilePathWithoutExtension)
                     ?: error("The `outputFiles` map is not properly initialized (key = $classFilePathWithoutExtension)")).sourceFiles
-                kaptContext.configuration.fileMappingTracker?.recordSourceFilesToOutputFileMapping(sourceFiles, generatedFile)
+                kaptContext.generationState.configuration.fileMappingTracker?.recordSourceFilesToOutputFileMapping(
+                    sourceFiles,
+                    generatedFile
+                )
                 logger.configuration.reportOutput(OutputMessageUtil.formatOutputMessage(sourceFiles, generatedFile))
             }
 
             reportStubsOutputForIC(sourceFile)
-            sourceFile.writeText(
-                if (options.stubGenerationScheme == StubGenerationScheme.DIRECT)
-                    kaptStub.directFileContent
-                else
-                    kaptStub.jtreeFile.prettyPrint(kaptContext.context)
-            )
+            sourceFile.writeText(stub.prettyPrint(kaptContext.context))
 
             kaptStub.writeMetadataIfNeeded(forSource = sourceFile, ::reportStubsOutputForIC)
         }
@@ -274,12 +304,15 @@ open class FirKaptAnalysisHandlerExtension(
         logger.info { "Source files: ${sourceFiles}" }
     }
 
-    protected open fun saveIncrementalData(kaptContext: KaptContextForStubGeneration) {
+    protected open fun saveIncrementalData(
+        kaptContext: KaptContextForStubGeneration,
+        converter: KaptStubConverter,
+    ) {
         val incrementalDataOutputDir = options.incrementalDataOutputDir ?: return
 
-        val reportOutputFiles = kaptContext.configuration.reportOutputFiles
-        kaptContext.classFileFactory.writeAll(incrementalDataOutputDir) { outputInfo, output ->
-            kaptContext.configuration.fileMappingTracker?.let {
+        val reportOutputFiles = kaptContext.generationState.configuration.reportOutputFiles
+        kaptContext.generationState.factory.writeAll(incrementalDataOutputDir) { outputInfo, output ->
+            kaptContext.generationState.configuration.fileMappingTracker?.let {
                 when (outputInfo.generatedForCompilerPlugin) {
                     false -> it.recordSourceFilesToOutputFileMapping(
                         outputInfo.sourceFiles,
@@ -296,7 +329,7 @@ open class FirKaptAnalysisHandlerExtension(
     }
 
     protected open fun createProcessorLoader(): ProcessorLoader =
-        ProcessorLoaderImpl(options, logger)
+        EfficientProcessorLoader(options, logger)
 
     private fun KaptOptions.Builder.checkOptions(logger: KaptLogger, configuration: CompilerConfiguration): Boolean? {
         if (classesOutputDir == null && configuration.outputJar != null) {

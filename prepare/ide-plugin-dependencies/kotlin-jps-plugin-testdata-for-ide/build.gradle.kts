@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
 }
 
@@ -8,7 +9,7 @@ idePluginPublishingLatch {
 
     publish()
 
-    val jar = tasks.getByName<Jar>("jar")
+    val jar: Jar by tasks
 
     jar.apply {
         listOf("jps/jps-plugin/testData").forEach {

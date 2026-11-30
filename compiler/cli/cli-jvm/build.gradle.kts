@@ -1,9 +1,11 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("gradle-plugin-compiler-dependency-configuration")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -30,9 +32,8 @@ dependencies {
     implementation(project(":compiler:fir:fir2ir:jvm-backend"))
     implementation(project(":kotlin-util-io"))
     implementation(project(":kotlin-build-common"))
+    implementation(project(":compiler:javac-wrapper"))
     implementation(project(":kotlin-util-klib-metadata"))
-    implementation(project(":compiler:fir:fir-serialization"))
-    implementation(project(":compiler:java-direct"))
 
     compileOnly(toolsJarApi())
     compileOnly(intellijCore())
@@ -51,7 +52,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 }
 
 optInToExperimentalCompilerApi()

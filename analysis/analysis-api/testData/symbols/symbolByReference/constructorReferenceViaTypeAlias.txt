@@ -1,5 +1,4 @@
 KaConstructorSymbol:
-  anchorPsi: KtTypeAlias
   annotations: []
   callableId: null
   containingClassId: test/MyAlias
@@ -15,8 +14,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: TYPEALIASED_CONSTRUCTOR
-  psi: KtTypeAlias
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -29,5 +26,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: null
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
-  javaMethodName: null
   importableFqName: test.MyAlias

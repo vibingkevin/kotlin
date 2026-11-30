@@ -2,9 +2,9 @@ package samples.collections
 
 import samples.*
 
+@RunWith(Enclosed::class)
 class Builders {
-    @Nested
-    inner class Lists {
+    class Lists {
         @Sample
         fun buildListSample() {
             val x = listOf('b', 'c')
@@ -32,8 +32,7 @@ class Builders {
         }
     }
 
-    @Nested
-    inner class Sets {
+    class Sets {
         @Sample
         fun buildSetSample() {
             val x = setOf('a', 'b')
@@ -61,8 +60,7 @@ class Builders {
         }
     }
 
-    @Nested
-    inner class Maps {
+    class Maps {
         @Sample
         fun buildMapSample() {
             val x = mapOf('b' to 2, 'c' to 3)

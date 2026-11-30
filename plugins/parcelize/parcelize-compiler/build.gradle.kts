@@ -1,4 +1,3 @@
-import TestCompilePaths.PARCELIZE_COMPILER_PLUGIN_CLASSPATH
 import org.jetbrains.kotlin.build.androidsdkprovisioner.ProvisioningType
 import java.util.zip.ZipFile
 
@@ -6,11 +5,13 @@ description = "Parcelize compiler plugin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("android-sdk-provisioner")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 /**
@@ -40,7 +41,7 @@ abstract class AarToJarTransform : TransformAction<TransformParameters.None> {
     }
 }
 
-val robolectricClasspath = configurations.create("robolectricClasspath") {
+val robolectricClasspath by configurations.creating {
     attributes {
         attribute(Attribute.of("artifactType", String::class.java), "jar")
     }
@@ -48,11 +49,11 @@ val robolectricClasspath = configurations.create("robolectricClasspath") {
         checkAndOverrideBouncyCastleVersion(project)
     }
 }
-val robolectricDependency = configurations.create("robolectricDependency")
+val robolectricDependency by configurations.creating
 
-val parcelizeRuntimeForTests = configurations.create("parcelizeRuntimeForTests")
-val layoutLib = configurations.create("layoutLib")
-val layoutLibApi = configurations.create("layoutLibApi")
+val parcelizeRuntimeForTests by configurations.creating
+val layoutLib by configurations.creating
+val layoutLibApi by configurations.creating
 
 dependencies {
     registerTransform(AarToJarTransform::class.java) {
@@ -67,6 +68,7 @@ dependencies {
     testFixturesApi(platform(libs.junit.bom))
     testFixturesApi(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.vintage.engine)
 
     testFixturesApi(project(":plugins:parcelize:parcelize-compiler:parcelize.cli"))
 
@@ -79,8 +81,7 @@ dependencies {
     testRuntimeOnly(commonDependency("com.fasterxml:aalto-xml"))
     testRuntimeOnly("com.jetbrains.intellij.platform:util-xml-dom:$intellijVersion") { isTransitive = false }
     testRuntimeOnly(toolsJar())
-    testImplementation(project(":compiler:cli-base"))
-    testFixturesImplementation(libs.junit4) // needed for runtime of box tests, see `ParcelizeMainClassProvider`
+    testFixturesApi(libs.junit4)
 
     // Must be kept in sync with ANDROID_API_VERSION in ParcelizeRuntimeClasspathProvider.
     // The dependency version defined here determines the Android API version.
@@ -115,15 +116,14 @@ testsJar()
 
 val projectDir = layout.projectDirectory
 val robolectricDependencyDir = layout.buildDirectory.dir("robolectricDependencies")
-val prepareRobolectricDependencies = tasks.register("prepareRobolectricDependencies", Copy::class) {
+val prepareRobolectricDependencies by tasks.registering(Copy::class) {
     from(robolectricDependency)
     into(robolectricDependencyDir)
 }
 
 projectTests {
-    testTask(defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_21_0)) {
-        val robolectricDependencies = prepareRobolectricDependencies.map { it.destinationDir }
-        inputs.files(robolectricDependencies)
+    testTask(jUnitMode = JUnitMode.JUnit5, defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_21_0)) {
+        inputs.files(prepareRobolectricDependencies.map { it.outputs })
             .withNormalizer(ClasspathNormalizer::class)
             .withPropertyName("prepareRobolectricDependenciesOutput")
 
@@ -131,7 +131,7 @@ projectTests {
             provideToThisTaskAsSystemProperty(ProvisioningType.PLATFORM_JAR)
         }
 
-        addClasspathProperty(parcelizeRuntimeForTests, PARCELIZE_COMPILER_PLUGIN_CLASSPATH)
+        addClasspathProperty(parcelizeRuntimeForTests, "parcelizeRuntime.classpath")
         addClasspathProperty(robolectricClasspath, "robolectric.classpath")
         addClasspathProperty(layoutLib, "layoutLib.path")
         addClasspathProperty(layoutLibApi, "layoutLibApi.path")

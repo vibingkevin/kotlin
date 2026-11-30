@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: kotlin/Any
   classKind: CLASS
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: OPEN
   name: Any
   origin: LIBRARY
-  psi: KtClass
-  realPsi: KtClass
   superTypes: []
   typeParameters: []
   visibility: PUBLIC

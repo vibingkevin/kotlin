@@ -5,18 +5,18 @@
 
 #pragma once
 
-#include "gcScheduler/GCScheduler.hpp"
+#include "GCScheduler.hpp"
 
 #include <functional>
 
-#include "gcScheduler/GCSchedulerConfig.hpp"
-#include "gcScheduler/HeapGrowthController.hpp"
+#include "GCSchedulerConfig.hpp"
+#include "HeapGrowthController.hpp"
 #include "Logging.hpp"
-#include "gcScheduler/MutatorAssists.hpp"
-#include "mm/SafePoint.hpp"
+#include "MutatorAssists.hpp"
+#include "SafePoint.hpp"
 #include "SafePointTracker.hpp"
-#include "gcScheduler/EpochScheduler.hpp"
-#include "mm/ThreadData.hpp"
+#include "EpochScheduler.hpp"
+#include "ThreadData.hpp"
 
 namespace kotlin::gcScheduler {
 

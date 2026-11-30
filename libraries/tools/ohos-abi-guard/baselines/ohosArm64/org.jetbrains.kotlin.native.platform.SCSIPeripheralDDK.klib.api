@@ -1,0 +1,336 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.SCSIPeripheralDDK>
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var commandSpecific // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.commandSpecific|{}commandSpecific[100]
+        final fun <get-commandSpecific>(): kotlin/ULong // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.commandSpecific.<get-commandSpecific>|<get-commandSpecific>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-commandSpecific>(kotlin/ULong) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.commandSpecific.<set-commandSpecific>|<set-commandSpecific>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var information // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.information|{}information[100]
+        final fun <get-information>(): kotlin/ULong // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.information.<get-information>|<get-information>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-information>(kotlin/ULong) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.information.<set-information>|<set-information>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var responseCode // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.responseCode|{}responseCode[100]
+        final fun <get-responseCode>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.responseCode.<get-responseCode>|<get-responseCode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-responseCode>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.responseCode.<set-responseCode>|<set-responseCode>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var senseKeySpecific // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.senseKeySpecific|{}senseKeySpecific[100]
+        final fun <get-senseKeySpecific>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.senseKeySpecific.<get-senseKeySpecific>|<get-senseKeySpecific>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-senseKeySpecific>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.senseKeySpecific.<set-senseKeySpecific>|<set-senseKeySpecific>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final var sksv // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.sksv|{}sksv[100]
+        final fun <get-sksv>(): kotlin/Boolean // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.sksv.<get-sksv>|<get-sksv>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-sksv>(kotlin/Boolean) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.sksv.<set-sksv>|<set-sksv>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var valid // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.valid|{}valid[100]
+        final fun <get-valid>(): kotlin/Boolean // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.valid.<get-valid>|<get-valid>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-valid>(kotlin/Boolean) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.valid.<set-valid>|<set-valid>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var lbAddress // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo.lbAddress|{}lbAddress[100]
+        final fun <get-lbAddress>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo.lbAddress.<get-lbAddress>|<get-lbAddress>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-lbAddress>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo.lbAddress.<set-lbAddress>|<set-lbAddress>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var lbLength // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo.lbLength|{}lbLength[100]
+        final fun <get-lbLength>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo.lbLength.<get-lbLength>|<get-lbLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-lbLength>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo.lbLength.<set-lbLength>|<set-lbLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var address // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.address|{}address[100]
+        final fun <get-address>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.address.<get-address>|<get-address>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-address>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.address.<set-address>|<set-address>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bufferLength // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.bufferLength|{}bufferLength[100]
+        final fun <get-bufferLength>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.bufferLength.<get-bufferLength>|<get-bufferLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-bufferLength>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.bufferLength.<set-bufferLength>|<set-bufferLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var offset // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-offset>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var size // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/ULong) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var transferredLength // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.transferredLength|{}transferredLength[100]
+        final fun <get-transferredLength>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.transferredLength.<get-transferredLength>|<get-transferredLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-transferredLength>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.transferredLength.<set-transferredLength>|<set-transferredLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var byte1 // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.byte1|{}byte1[100]
+        final fun <get-byte1>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.byte1.<get-byte1>|<get-byte1>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-byte1>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.byte1.<set-byte1>|<set-byte1>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+    final var byte6 // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.byte6|{}byte6[100]
+        final fun <get-byte6>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.byte6.<get-byte6>|<get-byte6>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-byte6>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.byte6.<set-byte6>|<set-byte6>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var control // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.control|{}control[100]
+        final fun <get-control>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.control.<get-control>|<get-control>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-control>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.control.<set-control>|<set-control>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var data // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap>? // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap>?) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_DeviceMemMap>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var lbAddress // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.lbAddress|{}lbAddress[100]
+        final fun <get-lbAddress>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.lbAddress.<get-lbAddress>|<get-lbAddress>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-lbAddress>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.lbAddress.<set-lbAddress>|<set-lbAddress>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var timeout // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-timeout>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var transferLength // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.transferLength|{}transferLength[100]
+        final fun <get-transferLength>(): kotlin/UShort // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.transferLength.<get-transferLength>|<get-transferLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-transferLength>(kotlin/UShort) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.transferLength.<set-transferLength>|<set-transferLength>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val idProduct // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.idProduct|{}idProduct[100]
+        final fun <get-idProduct>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.idProduct.<get-idProduct>|<get-idProduct>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=10) */
+    final val idVendor // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.idVendor|{}idVendor[100]
+        final fun <get-idVendor>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.idVendor.<get-idVendor>|<get-idVendor>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=1) */
+    final val revProduct // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.revProduct|{}revProduct[100]
+        final fun <get-revProduct>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.revProduct.<get-revProduct>|<get-revProduct>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=27) */
+
+    final var data // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap>? // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap>?) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_DeviceMemMap>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var deviceType // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.deviceType|{}deviceType[100]
+        final fun <get-deviceType>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.deviceType.<get-deviceType>|<get-deviceType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-deviceType>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.deviceType.<set-deviceType>|<set-deviceType>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var allocationLength // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.allocationLength|{}allocationLength[100]
+        final fun <get-allocationLength>(): kotlin/UShort // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.allocationLength.<get-allocationLength>|<get-allocationLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-allocationLength>(kotlin/UShort) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.allocationLength.<set-allocationLength>|<set-allocationLength>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var byte1 // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.byte1|{}byte1[100]
+        final fun <get-byte1>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.byte1.<get-byte1>|<get-byte1>(){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+        final fun <set-byte1>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.byte1.<set-byte1>|<set-byte1>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+    final var control // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.control|{}control[100]
+        final fun <get-control>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.control.<get-control>|<get-control>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-control>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.control.<set-control>|<set-control>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var pageCode // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.pageCode|{}pageCode[100]
+        final fun <get-pageCode>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.pageCode.<get-pageCode>|<get-pageCode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-pageCode>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.pageCode.<set-pageCode>|<set-pageCode>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var timeout // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-timeout>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var byte8 // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.byte8|{}byte8[100]
+        final fun <get-byte8>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.byte8.<get-byte8>|<get-byte8>(){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+        final fun <set-byte8>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.byte8.<set-byte8>|<set-byte8>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+    final var control // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.control|{}control[100]
+        final fun <get-control>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.control.<get-control>|<get-control>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-control>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.control.<set-control>|<set-control>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var lbAddress // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.lbAddress|{}lbAddress[100]
+        final fun <get-lbAddress>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.lbAddress.<get-lbAddress>|<get-lbAddress>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-lbAddress>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.lbAddress.<set-lbAddress>|<set-lbAddress>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var timeout // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-timeout>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val commandDescriptorBlock // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.commandDescriptorBlock|{}commandDescriptorBlock[100]
+        final fun <get-commandDescriptorBlock>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.commandDescriptorBlock.<get-commandDescriptorBlock>|<get-commandDescriptorBlock>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var cdbLength // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.cdbLength|{}cdbLength[100]
+        final fun <get-cdbLength>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.cdbLength.<get-cdbLength>|<get-cdbLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-cdbLength>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.cdbLength.<set-cdbLength>|<set-cdbLength>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var data // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap>? // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-data>(kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap>?) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.data.<set-data>|<set-data>(kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_DeviceMemMap>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var dataTransferDirection // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.dataTransferDirection|{}dataTransferDirection[100]
+        final fun <get-dataTransferDirection>(): kotlin/Byte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.dataTransferDirection.<get-dataTransferDirection>|<get-dataTransferDirection>(){}[100] /* native-layout: CStruct.MemberAt(offset=17) */
+        final fun <set-dataTransferDirection>(kotlin/Byte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.dataTransferDirection.<set-dataTransferDirection>|<set-dataTransferDirection>(kotlin.Byte){}[100] /* native-layout: CStruct.MemberAt(offset=17) */
+    final var timeout // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-timeout>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var allocationLength // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.allocationLength|{}allocationLength[100]
+        final fun <get-allocationLength>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.allocationLength.<get-allocationLength>|<get-allocationLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-allocationLength>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.allocationLength.<set-allocationLength>|<set-allocationLength>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var byte1 // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.byte1|{}byte1[100]
+        final fun <get-byte1>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.byte1.<get-byte1>|<get-byte1>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-byte1>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.byte1.<set-byte1>|<set-byte1>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var control // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.control|{}control[100]
+        final fun <get-control>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.control.<get-control>|<get-control>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-control>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.control.<set-control>|<set-control>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+    final var timeout // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-timeout>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val senseData // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.senseData|{}senseData[100]
+        final fun <get-senseData>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.senseData.<get-senseData>|<get-senseData>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var driverStatus // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.driverStatus|{}driverStatus[100]
+        final fun <get-driverStatus>(): kotlin/UShort // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.driverStatus.<get-driverStatus>|<get-driverStatus>(){}[100] /* native-layout: CStruct.MemberAt(offset=262) */
+        final fun <set-driverStatus>(kotlin/UShort) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.driverStatus.<set-driverStatus>|<set-driverStatus>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=262) */
+    final var duration // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.duration|{}duration[100]
+        final fun <get-duration>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.duration.<get-duration>|<get-duration>(){}[100] /* native-layout: CStruct.MemberAt(offset=268) */
+        final fun <set-duration>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.duration.<set-duration>|<set-duration>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=268) */
+    final var hostStatus // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.hostStatus|{}hostStatus[100]
+        final fun <get-hostStatus>(): kotlin/UShort // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.hostStatus.<get-hostStatus>|<get-hostStatus>(){}[100] /* native-layout: CStruct.MemberAt(offset=260) */
+        final fun <set-hostStatus>(kotlin/UShort) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.hostStatus.<set-hostStatus>|<set-hostStatus>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=260) */
+    final var maskedStatus // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.maskedStatus|{}maskedStatus[100]
+        final fun <get-maskedStatus>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.maskedStatus.<get-maskedStatus>|<get-maskedStatus>(){}[100] /* native-layout: CStruct.MemberAt(offset=256) */
+        final fun <set-maskedStatus>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.maskedStatus.<set-maskedStatus>|<set-maskedStatus>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=256) */
+    final var msgStatus // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.msgStatus|{}msgStatus[100]
+        final fun <get-msgStatus>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.msgStatus.<get-msgStatus>|<get-msgStatus>(){}[100] /* native-layout: CStruct.MemberAt(offset=257) */
+        final fun <set-msgStatus>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.msgStatus.<set-msgStatus>|<set-msgStatus>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=257) */
+    final var resId // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.resId|{}resId[100]
+        final fun <get-resId>(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.resId.<get-resId>|<get-resId>(){}[100] /* native-layout: CStruct.MemberAt(offset=264) */
+        final fun <set-resId>(kotlin/Int) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.resId.<set-resId>|<set-resId>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=264) */
+    final var sbLenWr // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.sbLenWr|{}sbLenWr[100]
+        final fun <get-sbLenWr>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.sbLenWr.<get-sbLenWr>|<get-sbLenWr>(){}[100] /* native-layout: CStruct.MemberAt(offset=258) */
+        final fun <set-sbLenWr>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.sbLenWr.<set-sbLenWr>|<set-sbLenWr>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=258) */
+    final var status // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.status|{}status[100]
+        final fun <get-status>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.status.<get-status>|<get-status>(){}[100] /* native-layout: CStruct.MemberAt(offset=252) */
+        final fun <set-status>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.status.<set-status>|<set-status>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=252) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=272) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var control // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest.control|{}control[100]
+        final fun <get-control>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest.control.<get-control>|<get-control>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-control>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest.control.<set-control>|<set-control>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var timeout // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-timeout>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var byte1 // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.byte1|{}byte1[100]
+        final fun <get-byte1>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.byte1.<get-byte1>|<get-byte1>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-byte1>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.byte1.<set-byte1>|<set-byte1>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+    final var byte6 // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.byte6|{}byte6[100]
+        final fun <get-byte6>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.byte6.<get-byte6>|<get-byte6>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-byte6>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.byte6.<set-byte6>|<set-byte6>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var control // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.control|{}control[100]
+        final fun <get-control>(): kotlin/UByte // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.control.<get-control>|<get-control>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-control>(kotlin/UByte) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.control.<set-control>|<set-control>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var lbAddress // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.lbAddress|{}lbAddress[100]
+        final fun <get-lbAddress>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.lbAddress.<get-lbAddress>|<get-lbAddress>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-lbAddress>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.lbAddress.<set-lbAddress>|<set-lbAddress>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var timeout // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-timeout>(kotlin/UInt) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var verificationLength // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.verificationLength|{}verificationLength[100]
+        final fun <get-verificationLength>(): kotlin/UShort // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.verificationLength.<get-verificationLength>|<get-verificationLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-verificationLength>(kotlin/UShort) // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.verificationLength.<set-verificationLength>|<set-verificationLength>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND|{}SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND.<get-SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND>|<get-SCSIPERIPHERAL_DDK_DEVICE_NOT_FOUND>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INIT_ERROR // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INIT_ERROR|{}SCSIPERIPHERAL_DDK_INIT_ERROR[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_INIT_ERROR>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INIT_ERROR.<get-SCSIPERIPHERAL_DDK_INIT_ERROR>|<get-SCSIPERIPHERAL_DDK_INIT_ERROR>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INVALID_OPERATION // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INVALID_OPERATION|{}SCSIPERIPHERAL_DDK_INVALID_OPERATION[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_INVALID_OPERATION>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INVALID_OPERATION.<get-SCSIPERIPHERAL_DDK_INVALID_OPERATION>|<get-SCSIPERIPHERAL_DDK_INVALID_OPERATION>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INVALID_PARAMETER // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INVALID_PARAMETER|{}SCSIPERIPHERAL_DDK_INVALID_PARAMETER[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_INVALID_PARAMETER>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_INVALID_PARAMETER.<get-SCSIPERIPHERAL_DDK_INVALID_PARAMETER>|<get-SCSIPERIPHERAL_DDK_INVALID_PARAMETER>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_IO_ERROR // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_IO_ERROR|{}SCSIPERIPHERAL_DDK_IO_ERROR[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_IO_ERROR>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_IO_ERROR.<get-SCSIPERIPHERAL_DDK_IO_ERROR>|<get-SCSIPERIPHERAL_DDK_IO_ERROR>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_MEMORY_ERROR // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_MEMORY_ERROR|{}SCSIPERIPHERAL_DDK_MEMORY_ERROR[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_MEMORY_ERROR>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_MEMORY_ERROR.<get-SCSIPERIPHERAL_DDK_MEMORY_ERROR>|<get-SCSIPERIPHERAL_DDK_MEMORY_ERROR>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_NO_PERM // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_NO_PERM|{}SCSIPERIPHERAL_DDK_NO_PERM[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_NO_PERM>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_NO_PERM.<get-SCSIPERIPHERAL_DDK_NO_PERM>|<get-SCSIPERIPHERAL_DDK_NO_PERM>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_SERVICE_ERROR // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_SERVICE_ERROR|{}SCSIPERIPHERAL_DDK_SERVICE_ERROR[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_SERVICE_ERROR>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_SERVICE_ERROR.<get-SCSIPERIPHERAL_DDK_SERVICE_ERROR>|<get-SCSIPERIPHERAL_DDK_SERVICE_ERROR>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_SUCCESS // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_SUCCESS|{}SCSIPERIPHERAL_DDK_SUCCESS[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_SUCCESS>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_SUCCESS.<get-SCSIPERIPHERAL_DDK_SUCCESS>|<get-SCSIPERIPHERAL_DDK_SUCCESS>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_TIMEOUT // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_TIMEOUT|{}SCSIPERIPHERAL_DDK_TIMEOUT[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_DDK_TIMEOUT>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_DDK_TIMEOUT.<get-SCSIPERIPHERAL_DDK_TIMEOUT>|<get-SCSIPERIPHERAL_DDK_TIMEOUT>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN|{}SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN>(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN.<get-SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN>|<get-SCSIPERIPHERAL_MAX_CMD_DESC_BLOCK_LEN>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MAX_SENSE_DATA_LEN // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MAX_SENSE_DATA_LEN|{}SCSIPERIPHERAL_MAX_SENSE_DATA_LEN[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_MAX_SENSE_DATA_LEN>(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MAX_SENSE_DATA_LEN.<get-SCSIPERIPHERAL_MAX_SENSE_DATA_LEN>|<get-SCSIPERIPHERAL_MAX_SENSE_DATA_LEN>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE|{}SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE>(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE.<get-SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE>|<get-SCSIPERIPHERAL_MIN_DESCRIPTOR_FORMAT_SENSE>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE|{}SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE>(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE.<get-SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE>|<get-SCSIPERIPHERAL_MIN_FIXED_FORMAT_SENSE>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_PRODUCT_ID_LEN // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_PRODUCT_ID_LEN|{}SCSIPERIPHERAL_PRODUCT_ID_LEN[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_PRODUCT_ID_LEN>(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_PRODUCT_ID_LEN.<get-SCSIPERIPHERAL_PRODUCT_ID_LEN>|<get-SCSIPERIPHERAL_PRODUCT_ID_LEN>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_PRODUCT_REV_LEN // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_PRODUCT_REV_LEN|{}SCSIPERIPHERAL_PRODUCT_REV_LEN[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_PRODUCT_REV_LEN>(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_PRODUCT_REV_LEN.<get-SCSIPERIPHERAL_PRODUCT_REV_LEN>|<get-SCSIPERIPHERAL_PRODUCT_REV_LEN>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_ACA_ACTIVE // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_ACA_ACTIVE|{}SCSIPERIPHERAL_STATUS_ACA_ACTIVE[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_STATUS_ACA_ACTIVE>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_ACA_ACTIVE.<get-SCSIPERIPHERAL_STATUS_ACA_ACTIVE>|<get-SCSIPERIPHERAL_STATUS_ACA_ACTIVE>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_BUSY // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_BUSY|{}SCSIPERIPHERAL_STATUS_BUSY[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_STATUS_BUSY>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_BUSY.<get-SCSIPERIPHERAL_STATUS_BUSY>|<get-SCSIPERIPHERAL_STATUS_BUSY>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_CHECK_CONDITION_NEEDED // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_CHECK_CONDITION_NEEDED|{}SCSIPERIPHERAL_STATUS_CHECK_CONDITION_NEEDED[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_STATUS_CHECK_CONDITION_NEEDED>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_CHECK_CONDITION_NEEDED.<get-SCSIPERIPHERAL_STATUS_CHECK_CONDITION_NEEDED>|<get-SCSIPERIPHERAL_STATUS_CHECK_CONDITION_NEEDED>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_CONDITION_MET // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_CONDITION_MET|{}SCSIPERIPHERAL_STATUS_CONDITION_MET[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_STATUS_CONDITION_MET>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_CONDITION_MET.<get-SCSIPERIPHERAL_STATUS_CONDITION_MET>|<get-SCSIPERIPHERAL_STATUS_CONDITION_MET>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_GOOD // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_GOOD|{}SCSIPERIPHERAL_STATUS_GOOD[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_STATUS_GOOD>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_GOOD.<get-SCSIPERIPHERAL_STATUS_GOOD>|<get-SCSIPERIPHERAL_STATUS_GOOD>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_RESERVATION_CONFLICT // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_RESERVATION_CONFLICT|{}SCSIPERIPHERAL_STATUS_RESERVATION_CONFLICT[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_STATUS_RESERVATION_CONFLICT>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_RESERVATION_CONFLICT.<get-SCSIPERIPHERAL_STATUS_RESERVATION_CONFLICT>|<get-SCSIPERIPHERAL_STATUS_RESERVATION_CONFLICT>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_TASK_ABORTED // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_TASK_ABORTED|{}SCSIPERIPHERAL_STATUS_TASK_ABORTED[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_STATUS_TASK_ABORTED>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_TASK_ABORTED.<get-SCSIPERIPHERAL_STATUS_TASK_ABORTED>|<get-SCSIPERIPHERAL_STATUS_TASK_ABORTED>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_TASK_SET_FULL // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_TASK_SET_FULL|{}SCSIPERIPHERAL_STATUS_TASK_SET_FULL[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_STATUS_TASK_SET_FULL>(): kotlin/UInt // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_STATUS_TASK_SET_FULL.<get-SCSIPERIPHERAL_STATUS_TASK_SET_FULL>|<get-SCSIPERIPHERAL_STATUS_TASK_SET_FULL>(){}[100]
+final const val platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_VENDOR_ID_LEN // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_VENDOR_ID_LEN|{}SCSIPERIPHERAL_VENDOR_ID_LEN[100]
+    final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/<get-SCSIPERIPHERAL_VENDOR_ID_LEN>(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/SCSIPERIPHERAL_VENDOR_ID_LEN.<get-SCSIPERIPHERAL_VENDOR_ID_LEN>|<get-SCSIPERIPHERAL_VENDOR_ID_LEN>(){}[100]
+
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Close(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/ScsiPeripheral_Device>>>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Close|OH_ScsiPeripheral_Close(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.ScsiPeripheral_Device>>>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_CreateDeviceMemMap(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap>>>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_CreateDeviceMemMap|OH_ScsiPeripheral_CreateDeviceMemMap(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_DeviceMemMap>>>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_DestroyDeviceMemMap(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_DeviceMemMap>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_DestroyDeviceMemMap|OH_ScsiPeripheral_DestroyDeviceMemMap(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_DeviceMemMap>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Init(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Init|OH_ScsiPeripheral_Init(){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Inquiry(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryRequest>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_InquiryInfo>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Inquiry|OH_ScsiPeripheral_Inquiry(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_InquiryRequest>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_InquiryInfo>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Response>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Open(kotlin/ULong, kotlin/UByte, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/ScsiPeripheral_Device>>>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Open|OH_ScsiPeripheral_Open(kotlin.ULong;kotlin.UByte;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.ScsiPeripheral_Device>>>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_ParseBasicSenseInfo(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UByte, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_BasicSenseInfo>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_ParseBasicSenseInfo|OH_ScsiPeripheral_ParseBasicSenseInfo(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UByte;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_BasicSenseInfo>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Read10(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Read10|OH_ScsiPeripheral_Read10(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_IORequest>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Response>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_ReadCapacity10(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_ReadCapacityRequest>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_CapacityInfo>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_ReadCapacity10|OH_ScsiPeripheral_ReadCapacity10(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_ReadCapacityRequest>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_CapacityInfo>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Response>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Release(): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Release|OH_ScsiPeripheral_Release(){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_RequestSense(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_RequestSenseRequest>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_RequestSense|OH_ScsiPeripheral_RequestSense(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_RequestSenseRequest>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Response>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_SendRequestByCdb(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Request>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_SendRequestByCdb|OH_ScsiPeripheral_SendRequestByCdb(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Request>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Response>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_TestUnitReady(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_TestUnitReadyRequest>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_TestUnitReady|OH_ScsiPeripheral_TestUnitReady(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_TestUnitReadyRequest>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Response>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Verify10(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_VerifyRequest>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Verify10|OH_ScsiPeripheral_Verify10(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_VerifyRequest>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Response>?){}[100]
+final fun platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Write10(kotlinx.cinterop/CValuesRef<cnames.structs/ScsiPeripheral_Device>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_IORequest>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK/ScsiPeripheral_Response>?): kotlin/Int // platform.DriverDevelopmentKit.SCSIPeripheralDDK/OH_ScsiPeripheral_Write10|OH_ScsiPeripheral_Write10(kotlinx.cinterop.CValuesRef<cnames.structs.ScsiPeripheral_Device>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_IORequest>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.SCSIPeripheralDDK.ScsiPeripheral_Response>?){}[100]

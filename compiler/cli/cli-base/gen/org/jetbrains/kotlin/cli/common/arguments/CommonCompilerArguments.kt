@@ -75,7 +75,7 @@ Warning: this flag is not intended for production use. If you want to configure 
     @Argument(
         value = "-XXexplicit-return-types",
         valueDescription = "{strict|warning|disable}",
-        description = """Force the compiler to report errors on all public API declarations and non-local functions without an explicit return type.
+        description = """Force the compiler to report errors on all public API declarations without an explicit return type.
 Use the 'warning' level to issue warnings instead of errors.
 This flag partially enables functionality of `-Xexplicit-api` flag, so please don't use them altogether""",
     )
@@ -151,16 +151,6 @@ This flag partially enables functionality of `-Xexplicit-api` flag, so please do
         }
 
     @Argument(
-        value = "-Xallow-pre-17-runtime-jdk",
-        description = "Temporarily allow running Kotlin compiler with JDK older than JDK 17. This option will not work starting Kotlin 2.5.20-Beta1. See https://jb.gg/kotlin-compiler-jdk-17-migration for more details.",
-    )
-    var allowPre17RuntimeJdk: Boolean = false
-        set(value) {
-            checkFrozen()
-            field = value
-        }
-
-    @Argument(
         value = "-Xallow-reified-type-in-catch",
         description = "Allow 'catch' parameters to have reified types.",
     )
@@ -214,17 +204,6 @@ default: 'param-property' in language version 2.4+, 'first-only-warn' in languag
         }
 
     @Argument(
-        value = "-Xcallable-references-to-contextual",
-        description = "Enable callable references to contextual declarations.",
-    )
-    @Enables(LanguageFeature.CallableReferencesToContextual)
-    var callableReferencesToContextual: Boolean = false
-        set(value) {
-            checkFrozen()
-            field = value
-        }
-
-    @Argument(
         value = "-Xcheck-phase-conditions",
         description = "Check pre- and postconditions of IR lowering phases.",
     )
@@ -258,22 +237,10 @@ They should be a subset of sources passed as free arguments.""",
         }
 
     @Argument(
-        value = "-Xcompanion-blocks",
-        description = "Enables companion blocks.",
-    )
-    @Enables(LanguageFeature.CompanionBlocks)
-    var companionBlocks: Boolean = false
-        set(value) {
-            checkFrozen()
-            field = value
-        }
-
-    @Argument(
         value = "-Xcompanion-blocks-and-extensions",
         description = "Enables companion blocks and extensions.",
     )
-    @Enables(LanguageFeature.CompanionBlocks)
-    @Enables(LanguageFeature.CompanionExtensions)
+    @Enables(LanguageFeature.CompanionBlocksAndExtensions)
     var companionBlocksAndExtensions: Boolean = false
         set(value) {
             checkFrozen()
@@ -330,6 +297,17 @@ Multiple constraints can be specified by repeating this option. Cycles in constr
         }
 
     @Argument(
+        value = "-Xcontext-receivers",
+        description = "Enable experimental context receivers.",
+    )
+    @Enables(LanguageFeature.ContextReceivers)
+    var contextReceivers: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
         value = "-Xcontext-sensitive-resolution",
         description = "Enable experimental context-sensitive resolution.",
     )
@@ -360,6 +338,17 @@ Additionally enables measurements for User and CPU time for all targets. Note th
   machines, so use this mode with caution.""",
     )
     var detailedPerf: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xdirect-java-actualization",
+        description = "Enable experimental direct Java actualization support.",
+    )
+    @Enables(LanguageFeature.DirectJavaActualization)
+    var directJavaActualization: Boolean = false
         set(value) {
             checkFrozen()
             field = value
@@ -580,6 +569,20 @@ The argument should be used only if the new compilation scheme is enabled with -
         }
 
     @Argument(
+        value = "-Xfragment-incremental-classpath",
+        valueDescription = "<fragment name>:<path>",
+        description = """Declare common klib incremental dependencies (results from the previous compilation) for the specific fragment.    
+This argument can be specified for any HMPP module except the platform leaf module: it takes incremental
+  dependencies from the platform specific incremental service.""",
+        delimiter = Argument.Delimiters.none,
+    )
+    var fragmentIncrementalClasspath: Array<String> = emptyArray()
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
         value = "-Xfragment-refines",
         valueDescription = "<fromModuleName>:<onModuleName>",
         description = "Declare that <fromModuleName> refines <onModuleName> with the dependsOn/refines relation.",
@@ -638,6 +641,40 @@ with bodies.""",
         set(value) {
             checkFrozen()
             field = value
+        }
+
+    @Argument(
+        value = "-Xignore-const-optimization-errors",
+        description = "Ignore all compilation exceptions while optimizing some constant expressions.",
+    )
+    var ignoreConstOptimizationErrors: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xinline-classes",
+        description = "Enable experimental inline classes.",
+    )
+    @Enables(LanguageFeature.InlineClasses)
+    var inlineClasses: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @all:Deprecated("")
+    @Argument(
+        value = "-Xintellij-plugin-root",
+        valueDescription = "<path>",
+        description = "Path to 'kotlin-compiler.jar' or the directory where the IntelliJ IDEA configuration files can be found.",
+        deprecatedVersion = "2.4.20",
+    )
+    var intellijPluginRoot: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
         }
 
     @Argument(
@@ -744,6 +781,30 @@ with bodies.""",
     )
     @Enables(LanguageFeature.NestedTypeAliases)
     var nestedTypeAliases: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xnew-inference",
+        description = "Enable the new experimental generic type inference algorithm.",
+    )
+    @Enables(LanguageFeature.NewInference)
+    @Enables(LanguageFeature.SamConversionPerArgument)
+    @Enables(LanguageFeature.FunctionReferenceWithDefaultValueAsOtherType)
+    @Enables(LanguageFeature.DisableCompatibilityModeForNewInference)
+    var newInference: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xno-check-actual",
+        description = "Do not check for the presence of the 'actual' modifier in multiplatform projects.",
+    )
+    var noCheckActual: Boolean = false
         set(value) {
             checkFrozen()
             field = value
@@ -871,11 +932,9 @@ with bodies.""",
             field = value
         }
 
-    @all:Deprecated("REPL is deprecated.")
     @Argument(
         value = "-Xrepl",
-        description = "Run Kotlin REPL.",
-        deprecatedVersion = "2.2.0",
+        description = "Run Kotlin REPL (deprecated)",
     )
     var repl: Boolean = false
         set(value) {
@@ -965,6 +1024,17 @@ with bodies.""",
         }
 
     @Argument(
+        value = "-Xsuppress-api-version-greater-than-language-version-error",
+        description = """Suppress error about API version greater than language version.
+Warning: This is temporary solution (see KT-63712) intended to be used only for stdlib build.""",
+    )
+    var suppressApiVersionGreaterThanLanguageVersionError: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
         value = "-Xsuppress-version-warnings",
         description = "Suppress warnings about outdated, inconsistent, or experimental language or API versions.",
     )
@@ -974,11 +1044,44 @@ with bodies.""",
             field = value
         }
 
+    @Argument(
+        value = "-Xsuppress-warning",
+        valueDescription = "<WARNING_NAME>",
+        description = "Suppress specified warning module-wide. This option is deprecated in favor of \"-Xwarning-level\" flag",
+    )
+    var suppressedDiagnostics: Array<String> = emptyArray()
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xunrestricted-builder-inference",
+        description = "Eliminate builder inference restrictions, for example by allowing type variables to be returned from builder inference calls.",
+    )
+    @Enables(LanguageFeature.UnrestrictedBuilderInference)
+    var unrestrictedBuilderInference: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
     @all:Deprecated("")
     @Argument(
+        value = "-Xuse-fir-experimental-checkers",
+        description = "Enable experimental frontend IR checkers that are not yet ready for production.",
+        deprecatedVersion = "2.2.20",
+    )
+    var useFirExperimentalCheckers: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
         value = "-Xuse-fir-ic",
-        description = "Compile using frontend IR internal incremental compilation.",
-        deprecatedVersion = "2.5.0",
+        description = """Compile using frontend IR internal incremental compilation.
+Warning: This feature is not yet production-ready.""",
     )
     var useFirIC: Boolean = false
         set(value) {

@@ -10,13 +10,14 @@ import org.jetbrains.kotlin.cli.metadata.AbstractMetadataSerializer.OutputInfo
 import org.jetbrains.kotlin.cli.pipeline.CheckCompilationErrors
 import org.jetbrains.kotlin.cli.pipeline.PerformanceNotifications
 import org.jetbrains.kotlin.cli.pipeline.PipelinePhase
-import org.jetbrains.kotlin.codegen.ModuleNameUtil
+import org.jetbrains.kotlin.codegen.JvmCodegenUtil
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.comparators.FirMemberDeclarationComparator
 import org.jetbrains.kotlin.fir.declarations.utils.classId
 import org.jetbrains.kotlin.fir.pipeline.SingleModuleFrontendOutput
 import org.jetbrains.kotlin.fir.resolve.ScopeSession
+import org.jetbrains.kotlin.fir.resolve.providers.firProvider
 import org.jetbrains.kotlin.fir.serialization.FirAdditionalMetadataProvider
 import org.jetbrains.kotlin.fir.serialization.FirElementSerializer
 import org.jetbrains.kotlin.fir.serialization.FirSerializerExtensionBase
@@ -72,7 +73,7 @@ object MetadataLegacySerializerPhase : MetadataLegacySerializerPhaseBase(name = 
                 }.addMetadataPart(destFile.nameWithoutExtension)
             }
         }
-        val kotlinModuleFile = File(destDir, ModuleNameUtil.getMappingFileName(ModuleNameUtil.prepareModuleName(session.moduleData.name)))
+        val kotlinModuleFile = File(destDir, JvmCodegenUtil.getMappingFileName(JvmCodegenUtil.prepareModuleName(session.moduleData.name)))
         val packageTableBytes = JvmModuleProtoBuf.Module.newBuilder().apply {
             for (table in packageTable.values) {
                 table.addTo(this)
@@ -184,7 +185,8 @@ abstract class MetadataLegacySerializerPhaseBase(
                     serializeClasses(nestedClasses, classSerializer)
                 }
 
-                val classProto = classSerializer.classProto(klass)
+                val file = session.firProvider.getFirClassifierContainerFileIfAny(klass.symbol)
+                val classProto = classSerializer.classProto(klass, file)
                 proto.addClass_(classProto.build())
             }
         }

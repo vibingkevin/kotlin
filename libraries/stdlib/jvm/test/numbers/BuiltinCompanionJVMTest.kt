@@ -67,6 +67,6 @@ class BuiltinCompanionJVMTest {
 
     @Test fun stringTest() {
         val s = String
-        val _ = s.CASE_INSENSITIVE_ORDER
+        s.CASE_INSENSITIVE_ORDER
     }
 }

@@ -14,7 +14,6 @@ import org.jetbrains.kotlin.konan.target.Distribution
 import org.jetbrains.kotlin.swiftexport.standalone.*
 import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftExportConfig
 import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftModuleConfig
-import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftModuleExportMode
 import java.time.Instant
 import java.util.logging.Level
 import java.util.logging.Logger
@@ -44,8 +43,8 @@ internal abstract class SwiftExportAction : WorkAction<SwiftExportAction.SwiftEx
             modules.map { module ->
                 module.toInputModule(
                     createModuleConfig(
-                        module.rootPackage,
-                        module.exportMode,
+                        module.flattenPackage,
+                        module.shouldBeFullyExported,
                         settings
                     )
                 )
@@ -63,18 +62,14 @@ internal abstract class SwiftExportAction : WorkAction<SwiftExportAction.SwiftEx
 
     private fun createModuleConfig(
         flattenPackage: String?,
-        exportMode: SwiftExportedModuleMode,
+        shouldBeFullyExported: Boolean,
         settings: Map<String, String>,
     ): SwiftModuleConfig {
         return SwiftModuleConfig(
             bridgeModuleName = parameters.bridgeModuleName.getOrElse(SwiftModuleConfig.DEFAULT_BRIDGE_MODULE_NAME),
             rootPackage = flattenPackage,
             experimentalFeatures = settings,
-            exportMode = when (exportMode) {
-                SwiftExportedModuleMode.FULL -> SwiftModuleExportMode.Full
-                SwiftExportedModuleMode.TRANSITIVE -> SwiftModuleExportMode.Transitive
-                SwiftExportedModuleMode.HIDDEN -> SwiftModuleExportMode.Excluded
-            },
+            shouldBeFullyExported = shouldBeFullyExported,
         )
     }
 
@@ -83,6 +78,7 @@ internal abstract class SwiftExportAction : WorkAction<SwiftExportAction.SwiftEx
             outputPath = parameters.outputPath.getFile().toPath(),
             stableDeclarationsOrder = parameters.stableDeclarationsOrder.getOrElse(true),
             distribution = parameters.konanDistribution.get(),
+            renderDocComments = parameters.renderDocComments.getOrElse(false),
             logger = swiftExportLogger,
             konanTarget = parameters.konanTarget.get(),
         )

@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.backend.wasm.ic.WasmIrProgramFragmentsMultimodule
 import org.jetbrains.kotlin.backend.wasm.ic.WasmIrProgramFragmentsSingleModule
 import org.jetbrains.kotlin.backend.wasm.ic.overrideBuiltInsSignatures
 import org.jetbrains.kotlin.backend.wasm.ir2wasm.*
+import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
 import org.jetbrains.kotlin.ir.backend.js.WholeWorldStageController
 import org.jetbrains.kotlin.ir.backend.js.ic.IrCompilerICInterface
 import org.jetbrains.kotlin.ir.backend.js.ic.IrICProgramFragments
@@ -18,16 +19,17 @@ import org.jetbrains.kotlin.ir.declarations.IrFile
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
 import org.jetbrains.kotlin.wasm.config.wasmDisableCrossFileOptimisations
 
-abstract class WasmCompilerWithIC<TProgramFragments : IrICProgramFragments>(
+@OptIn(ObsoleteDescriptorBasedAPI::class)
+abstract class WasmCompilerWithIC(
     val mainModule: IrModuleFragment,
     val context: WasmBackendContext,
-) : IrCompilerICInterface<TProgramFragments> {
+) : IrCompilerICInterface {
     protected val idSignatureRetriever = context.irFactory as IdSignatureRetriever
     protected val wasmModuleMetadataCache: WasmModuleMetadataCache = WasmModuleMetadataCache(context)
 
-    abstract fun compileFile(irFile: IrFile): TProgramFragments
+    abstract fun compileFile(irFile: IrFile): IrICProgramFragments
 
-    override fun compile(allModules: Collection<IrModuleFragment>, dirtyFiles: Collection<IrFile>): List<() -> TProgramFragments> {
+    override fun compile(allModules: Collection<IrModuleFragment>, dirtyFiles: Collection<IrFile>): List<() -> IrICProgramFragments> {
         //TODO: Lower only needed files but not all loaded by IrLoader KT-71041
 
         context.configuration.wasmDisableCrossFileOptimisations = true
@@ -43,13 +45,14 @@ abstract class WasmCompilerWithIC<TProgramFragments : IrICProgramFragments>(
     }
 }
 
+@OptIn(ObsoleteDescriptorBasedAPI::class)
 open class WasmCompilerWithICMultimodule(
     mainModule: IrModuleFragment,
     private val allowIncompleteImplementations: Boolean,
     private val skipCommentInstructions: Boolean,
     private val skipLocations: Boolean,
     context: WasmBackendContext,
-) : WasmCompilerWithIC<WasmIrProgramFragmentsMultimodule>(
+) : WasmCompilerWithIC(
     mainModule = mainModule,
     context = context,
 ) {
@@ -121,13 +124,14 @@ open class WasmCompilerWithICMultimodule(
     }
 }
 
+@OptIn(ObsoleteDescriptorBasedAPI::class)
 open class WasmCompilerWithICSingleModule(
     mainModule: IrModuleFragment,
     private val allowIncompleteImplementations: Boolean,
     private val skipCommentInstructions: Boolean,
     private val skipLocations: Boolean,
     context: WasmBackendContext,
-) : WasmCompilerWithIC<WasmIrProgramFragmentsSingleModule>(
+) : WasmCompilerWithIC(
     mainModule = mainModule,
     context = context,
 ) {
@@ -233,13 +237,14 @@ open class WasmCompilerWithICSingleModule(
 }
 
 
+@OptIn(ObsoleteDescriptorBasedAPI::class)
 open class WasmCompilerWithICWholeWorld(
     mainModule: IrModuleFragment,
     private val allowIncompleteImplementations: Boolean,
     private val skipCommentInstructions: Boolean,
     private val skipLocations: Boolean,
     context: WasmBackendContext,
-) : WasmCompilerWithIC<WasmIrProgramFragments>(
+) : WasmCompilerWithIC(
     mainModule = mainModule,
     context = context,
 ) {

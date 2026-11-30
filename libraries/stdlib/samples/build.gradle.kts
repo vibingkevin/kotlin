@@ -1,22 +1,19 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
 
 dependencies {
     api(project(":kotlin-stdlib-jdk8"))
-    testImplementation(kotlinTest("junit5"))
+    testImplementation(kotlinTest("junit"))
 }
 
 sourceSets {
     "test" {
         kotlin.srcDir("test")
     }
-}
-
-tasks.test.configure {
-    useJUnitPlatform()
 }
 
 tasks.compileTestKotlin {

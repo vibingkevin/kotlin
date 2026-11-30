@@ -29,17 +29,24 @@ RUNTIME_WEAK int32_t Kotlin_CoreSymbolication_useOnlyKotlinImage = 0;
 #ifdef KONAN_ANDROID
 RUNTIME_WEAK int32_t Kotlin_printToAndroidLogcat = 1;
 #endif
+#ifdef KONAN_OHOS
+RUNTIME_WEAK int32_t Kotlin_printToOhosHiLog = 1;
+#endif
 // Keep it 0 even when the compiler defaults to 1: if the overriding mechanism breaks, keeping it disabled is safer.
 RUNTIME_WEAK int32_t Kotlin_appStateTracking = 0;
 RUNTIME_WEAK int32_t Kotlin_objcDisposeOnMain = 0;
 RUNTIME_WEAK int32_t Kotlin_objcDisposeWithRunLoop = 1;
 RUNTIME_WEAK int32_t Kotlin_enableSafepointSignposts = 0;
+RUNTIME_WEAK int32_t Kotlin_globalDataLazyInit = 1;
+RUNTIME_WEAK int32_t Kotlin_verifyKotlinStack = 0;
 RUNTIME_WEAK int32_t Kotlin_swiftExport = 0;
 RUNTIME_WEAK int32_t Kotlin_latin1Strings = 0;
 RUNTIME_WEAK uint8_t Kotlin_mmapTag = 0;
 RUNTIME_WEAK const char* Kotlin_minidumpLocation = nullptr;
 RUNTIME_WEAK int32_t Kotlin_minidumpOnSIGTERM = 0;
 RUNTIME_WEAK int32_t Kotlin_runtimeLogs[static_cast<size_t>(logging::Tag::kEnumSize)] = {0};
+// Keep 0 unless the app passes -Xbinary=lockRegistry=true.
+RUNTIME_WEAK int32_t Kotlin_lockRegistry = 0;
 
 ALWAYS_INLINE bool compiler::gcMutatorsCooperate() noexcept {
     return Kotlin_gcMutatorsCooperate != 0;
@@ -67,6 +74,12 @@ ALWAYS_INLINE bool compiler::printToAndroidLogcat() noexcept {
 }
 #endif
 
+#ifdef KONAN_OHOS
+ALWAYS_INLINE bool compiler::printToOhosHiLog() noexcept {
+    return Kotlin_printToOhosHiLog != 0;
+}
+#endif
+
 ALWAYS_INLINE int compiler::getSourceInfo(void* addr, SourceInfo *result, int result_size) noexcept {
     if (Kotlin_getSourceInfo_Function == nullptr) {
         return 0;
@@ -91,6 +104,14 @@ ALWAYS_INLINE bool compiler::enableSafepointSignposts() noexcept {
     return Kotlin_enableSafepointSignposts != 0;
 }
 
+ALWAYS_INLINE bool compiler::globalDataLazyInit() noexcept {
+    return Kotlin_globalDataLazyInit != 0;
+}
+
+ALWAYS_INLINE bool compiler::verifyKotlinStackCompileTime() noexcept {
+    return Kotlin_verifyKotlinStack != 0;
+}
+
 ALWAYS_INLINE bool compiler::swiftExport() noexcept {
     return Kotlin_swiftExport != 0;
 }
@@ -113,4 +134,8 @@ ALWAYS_INLINE bool compiler::minidumpOnSIGTERM() noexcept {
 
 ALWAYS_INLINE const int32_t* compiler::runtimeLogs() noexcept {
     return Kotlin_runtimeLogs;
+}
+
+ALWAYS_INLINE bool compiler::lockRegistry() noexcept {
+    return Kotlin_lockRegistry != 0;
 }

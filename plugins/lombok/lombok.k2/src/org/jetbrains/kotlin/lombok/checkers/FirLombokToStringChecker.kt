@@ -13,12 +13,14 @@ import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
 import org.jetbrains.kotlin.fir.analysis.checkers.declaration.FirRegularClassChecker
 import org.jetbrains.kotlin.fir.declarations.FirRegularClass
 import org.jetbrains.kotlin.fir.scopes.impl.declaredMemberScope
-import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
+import org.jetbrains.kotlin.fir.scopes.processAllProperties
+import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
 import org.jetbrains.kotlin.lombok.LombokFirDiagnostics
 import org.jetbrains.kotlin.lombok.LombokNames
 import org.jetbrains.kotlin.lombok.config.lombokService
 import org.jetbrains.kotlin.lombok.generators.isToString
-import org.jetbrains.kotlin.lombok.generators.hasReceiverOrContextParameters
+import org.jetbrains.kotlin.lombok.generators.kotlin.findAnnotationOnPropertyOrField
+import org.jetbrains.kotlin.lombok.generators.kotlin.isRelevantForConflictsCheck
 
 object FirLombokToStringChecker : FirRegularClassChecker(MppCheckerKind.Platform) {
     private val functionNames = setOf(TO_STRING_NAME)
@@ -31,27 +33,13 @@ object FirLombokToStringChecker : FirRegularClassChecker(MppCheckerKind.Platform
         val declaredMemberScope = context.session.declaredMemberScope(declaration.symbol, memberRequiredPhase = null)
         var hasConflict = false
         declaredMemberScope.processFunctionsByName(TO_STRING_NAME) {
-            hasConflict = hasConflict || !it.hasReceiverOrContextParameters && !it.origin.isToString && it.valueParameterSymbols.isEmpty()
+            hasConflict = hasConflict || it.isRelevantForConflictsCheck && !it.origin.isToString && it.valueParameterSymbols.isEmpty()
         }
         if (hasConflict) {
             /**
              * Mirrors the Java Lombok behavior: "Not generating toString(): A method with that name already exists"
              */
             reporter.reportOn(source, LombokFirDiagnostics.TO_STRING_FUNCTION_ALREADY_EXISTS, context)
-        } else {
-            /**
-             * Mirrors javac's reaction to the `toString()` Lombok generates in this case:
-             * "toString() in Child cannot override toString() in Parent; overridden method is final".
-             * Only relevant when no conflicting `toString()` is declared, otherwise nothing is generated at all.
-             */
-            declaration.findSuperclassWithFinalToString()?.let { superClassSymbol ->
-                reporter.reportOn(
-                    source,
-                    LombokFirDiagnostics.TO_STRING_FUNCTION_IS_FINAL_IN_SUPERCLASS,
-                    superClassSymbol.name,
-                    context,
-                )
-            }
         }
 
         checkCallSuper(
@@ -61,17 +49,19 @@ object FirLombokToStringChecker : FirRegularClassChecker(MppCheckerKind.Platform
             functionNames,
         )
 
-        checkIncludeAndExcludeAnnotations(
-            declaredMemberScope,
-            LombokNames.TO_STRING_ID,
-            toStringAnnInfo.onlyExplicitlyIncluded ?: context.session.lombokService.config.toStringOnlyExplicitlyIncluded,
-        )
-    }
+        /**
+         * Mirrors Lombok Java behaviour: "Having both @ToString.Exclude and @ToString.Include on a member
+         * generates a warning; the member will be excluded in this case."
+         */
+        declaredMemberScope.processAllProperties { variableSymbol ->
+            val property = variableSymbol as? FirPropertySymbol ?: return@processAllProperties
+            val includeAnnotation = property.findAnnotationOnPropertyOrField(LombokNames.TO_STRING_INCLUDE_ID, context.session)
+                ?: return@processAllProperties
+            property.findAnnotationOnPropertyOrField(LombokNames.TO_STRING_EXCLUDE_ID, context.session)
+                ?: return@processAllProperties
+            val includeSource = includeAnnotation.source ?: return@processAllProperties
 
-    /** The closest superclass declaring a final parameterless `toString()`, if any. */
-    context(context: CheckerContext)
-    private fun FirRegularClass.findSuperclassWithFinalToString(): FirRegularClassSymbol? =
-        findSuperclassWithFinalFunction(functionNames) {
-            it.valueParameterSymbols.isEmpty() && !it.hasReceiverOrContextParameters
+            reporter.reportOn(includeSource, LombokFirDiagnostics.EXCLUDE_AND_INCLUDE_MUTUALLY_EXCLUSIVE, LombokNames.TO_STRING.shortName(), context)
         }
+    }
 }

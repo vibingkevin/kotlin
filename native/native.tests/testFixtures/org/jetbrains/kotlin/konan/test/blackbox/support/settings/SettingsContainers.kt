@@ -99,3 +99,4 @@ val Settings.configurables: Configurables
  */
 val Settings.withPlatformLibs: Boolean
     get() = get<XCTestRunner>().isEnabled // XCTest depends on platform libraries, so platform libraries must be available.
+            || get<PlatformLibs>() == PlatformLibs.DEFAULT // the dependOnPlatformLibs test property / requirePlatformLibs task flag.

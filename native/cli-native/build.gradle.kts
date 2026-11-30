@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
@@ -16,6 +17,7 @@ dependencies {
     implementation(project(":kotlin-native:backend.native"))
     implementation(project(":native:frontend.native"))
     implementation(project(":native:native.config"))
+    implementation(project(":kotlin-build-common"))
 }
 
 sourceSets {

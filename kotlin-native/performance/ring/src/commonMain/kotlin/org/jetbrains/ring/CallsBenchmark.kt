@@ -176,8 +176,7 @@ class Calls : SkipWhenBaseOnly() {
         bh.consume(x)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun openMethodMonomorphic(bh: Blackhole) {
         var x = 0
         // TODO: optimize fields accesses
@@ -216,8 +215,7 @@ class Calls : SkipWhenBaseOnly() {
         bh.consume(x)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun interfaceMethodMonomorphic(bh: Blackhole) {
         var x = 0
         // TODO: optimize fields accesses

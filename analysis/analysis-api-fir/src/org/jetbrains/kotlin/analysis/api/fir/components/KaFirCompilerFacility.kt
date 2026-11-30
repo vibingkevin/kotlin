@@ -58,7 +58,6 @@ import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.analysis.diagnostics.FirErrors
 import org.jetbrains.kotlin.fir.analysis.diagnostics.toFirDiagnostics
 import org.jetbrains.kotlin.fir.backend.*
-import org.jetbrains.kotlin.fir.backend.jvm.FirJvmBackendClassResolver
 import org.jetbrains.kotlin.fir.backend.jvm.FirJvmBackendExtension
 import org.jetbrains.kotlin.fir.backend.jvm.FirJvmVisibilityConverter
 import org.jetbrains.kotlin.fir.backend.jvm.JvmFir2IrExtensions
@@ -278,13 +277,7 @@ internal class KaFirCompilerFacility(
                 // Do not check dependency files – even though there might be errors, it's OK as long as they don't affect the main file.
                 // This is important for the code evaluation scenario, as people may modify code while debugging.
                 // The downside is that we can get unexpected exceptions from the backend (that we wrap into KaCompilationResult.Failure).
-                //
-                // The chunk file might belong to another module than the use-site one (e.g., a code fragment which was moved to a different
-                // dangling file module), so the module-agnostic 'LLResolutionFacade' is used here instead of the Analysis API endpoints.
                 val diagnostics = mainFile.diagnostics(resolutionFacade, DiagnosticCheckerFilter.ONLY_DEFAULT_CHECKERS)
-                    .filter { !it.isSuppressed }
-                    .map { it.diagnostic }
-
                 val errors = computeErrors(diagnostics.filterIsInstance<KtDiagnostic>().toList(), options.allowedErrorFilter)
                 if (errors.isNotEmpty()) {
                     return KaCompilationResult.Failure(errors)
@@ -444,7 +437,7 @@ internal class KaFirCompilerFacility(
      *
      * @param originalMainFile The unmodified [KtFile] for the main file.
      * @param originalMainFirFile The [FirFile] representing the [originalMainFile].
-     * @param actualizer The provider of implementation counterparts for common modules.
+     * @param target The compilation target.
      */
     private inner class CompilationChunkRegistrar(
         private val originalMainFile: KtFile,
@@ -899,7 +892,6 @@ internal class KaFirCompilerFacility(
             configuration,
             classBuilderFactory,
             generateDeclaredClassFilter = generateClassFilter,
-            jvmBackendClassResolver = FirJvmBackendClassResolver(fir2IrResult.components),
             diagnosticReporter = diagnosticsCollector,
             compiledCodeProvider = compiledCodeProvider
         )
@@ -1101,7 +1093,7 @@ internal class KaFirCompilerFacility(
             visibilityConverter = FirJvmVisibilityConverter,
             kotlinBuiltIns = DefaultBuiltIns.Instance,
             typeSystemContextProvider = ::JvmIrTypeSystemContext,
-            createSpecialAnnotationsProvider = ::JvmIrSpecialAnnotationSymbolProvider,
+            specialAnnotationsProvider = JvmIrSpecialAnnotationSymbolProvider,
             extraActualDeclarationExtractorsInitializer = {
                 error(
                     "extraActualDeclarationExtractorsInitializer should never be called, because outputs is a list of a single element. " +
@@ -1195,7 +1187,7 @@ internal class KaFirCompilerFacility(
             for (diagnostic in diagnostics) {
                 if (diagnostic.severity == Severity.ERROR) {
                     val ktDiagnostic = when (diagnostic) {
-                        is KtDiagnosticWithSource -> diagnostic.asKaDiagnostic()
+                        is KtPsiDiagnostic -> diagnostic.asKaDiagnostic()
                         else -> {
                             val message = diagnostic.renderMessage()
                             KaNonBoundToPsiErrorDiagnostic(diagnostic.factoryName, message, analysisSession.token)
@@ -1382,6 +1374,10 @@ internal class KaFirCompilerFacility(
         val ideCodegenSettings = JvmIrCodegenFactory.IdeCodegenSettings(
             shouldStubAndNotLinkUnboundSymbols = true,
 
+            // Because the file to compile may be contained in a "common" multiplatform module, an `expect` declaration doesn't necessarily
+            // have an obvious associated `actual` symbol. `shouldStubOrphanedExpectSymbols` generates stubs for such `expect` declarations.
+            shouldStubOrphanedExpectSymbols = true,
+
             // Compilation state acts as an in-out container for captured type parameter and local function mappings
             evaluatorData = evaluatorData
         )
@@ -1433,7 +1429,7 @@ private class KaFirDirectoryBasedCompiledCodeProvider(private val outputDirector
 
 private class SyntaxErrorReportingVisitor(
     private val useSiteSession: FirSession,
-    private val diagnosticConverter: (KtDiagnosticWithSource) -> KaDiagnosticWithPsi<*>
+    private val diagnosticConverter: (KtPsiDiagnostic) -> KaDiagnosticWithPsi<*>
 ) : KtTreeVisitorVoid() {
     private val collectedDiagnostics = mutableListOf<KaDiagnostic>()
 
@@ -1443,7 +1439,7 @@ private class SyntaxErrorReportingVisitor(
     override fun visitErrorElement(element: PsiErrorElement) {
         collectedDiagnostics += ConeSyntaxDiagnostic(element.errorDescription)
             .toFirDiagnostics(useSiteSession, KtRealPsiSourceElement(element), callOrAssignmentSource = null)
-            .map { diagnosticConverter(it as KtDiagnosticWithSource) }
+            .map { diagnosticConverter(it as KtPsiDiagnostic) }
 
         super.visitErrorElement(element)
     }

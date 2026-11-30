@@ -21,6 +21,7 @@ import org.gradle.workers.WorkerExecutor
 import org.jetbrains.kotlin.bitcode.CompileToBitcodePlugin
 import org.jetbrains.kotlin.clangArgs
 import org.jetbrains.kotlin.execLlvmUtility
+import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.target.PlatformManager
 import org.jetbrains.kotlin.platformManagerProvider
 import org.jetbrains.kotlin.utils.reproducibilityCompilerFlags
@@ -40,24 +41,19 @@ private abstract class ClangFrontendJob : WorkAction<ClangFrontendJob.Parameters
     }
 
     @get:Inject
+    abstract val objects: ObjectFactory
+
+    @get:Inject
     abstract val execOperations: ExecOperations
 
     override fun execute() {
-        val execWorkingDir = parameters.workingDirectory.asFile.get()
-        val output = parameters.outputFile.get().asFile
-        val commandLineArgs = parameters.arguments.get() +
-                listOf(
-                        parameters.inputPathRelativeToWorkingDir.get(),
-                        "-o",
-                        output.absolutePath
-                )
-        val extraPaths = parameters.clangPaths.get()
-
-        output.parentFile.mkdirs()
-        execOperations.execLlvmUtility(parameters.platformManager.get(), parameters.compilerExecutable.get()) {
-            workingDir = execWorkingDir
-            args = commandLineArgs
-            environment["PATH"] = extraPaths + File.pathSeparator + environment["PATH"]
+        with(parameters) {
+            outputFile.get().asFile.parentFile.mkdirs()
+            execOperations.execLlvmUtility(platformManager.get(), compilerExecutable.get(), platformManager.get().targetByName(targetName.get())) {
+                workingDir = workingDirectory.asFile.get()
+                args = arguments.get() + listOf(inputPathRelativeToWorkingDir.get(), "-o", outputFile.get().asFile.absolutePath)
+                environment["PATH"] = clangPaths.get() + File.pathSeparator + environment["PATH"]
+            }
         }
     }
 }
@@ -152,7 +148,12 @@ open class ClangFrontend @Inject constructor(
         val platformManager = platformManagerProvider.platformManager.get()
         val target = platformManager.targetByName(targetName.get())
         val compilerSpecificArgs = platformManager.clangArgs(target, compiler.get())
-        val clangPaths = fileOperations.configurableFiles(platformManager.hostPlatform.clang.clangPaths).asPath
+        val clangPathList = if (target.family == Family.OHOS) {
+            platformManager.platform(target).clang.clangPaths
+        } else {
+            platformManager.hostPlatform.clang.clangPaths
+        }
+        val clangPaths = fileOperations.configurableFiles(clangPathList).asPath
 
         inputFilesRelativePaths.get().forEach { inputPathRelativeToWorkingDir ->
             val outputFile = outputDirectory.get().file(inputPathRelativeToWorkingDir.replace("..", "PARENT_DIR").replaceAfterLast(".", "bc"))

@@ -1,0 +1,381 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.UsbDDK>
+final class platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var address // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.address|{}address[100]
+        final fun <get-address>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.address.<get-address>|<get-address>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-address>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.address.<set-address>|<set-address>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var ashmemFd // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.ashmemFd|{}ashmemFd[100]
+        final fun <get-ashmemFd>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.ashmemFd.<get-ashmemFd>|<get-ashmemFd>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-ashmemFd>(kotlin/Int) // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.ashmemFd.<set-ashmemFd>|<set-ashmemFd>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bufferLength // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.bufferLength|{}bufferLength[100]
+        final fun <get-bufferLength>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.bufferLength.<get-bufferLength>|<get-bufferLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-bufferLength>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.bufferLength.<set-bufferLength>|<set-bufferLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var offset // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-offset>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var size // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-size>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var transferredLength // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.transferredLength|{}transferredLength[100]
+        final fun <get-transferredLength>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.transferredLength.<get-transferredLength>|<get-transferredLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-transferredLength>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.transferredLength.<set-transferredLength>|<set-transferredLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var bConfigurationValue // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bConfigurationValue|{}bConfigurationValue[100]
+        final fun <get-bConfigurationValue>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bConfigurationValue.<get-bConfigurationValue>|<get-bConfigurationValue>(){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+        final fun <set-bConfigurationValue>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bConfigurationValue.<set-bConfigurationValue>|<set-bConfigurationValue>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+    final var bDescriptorType // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bDescriptorType|{}bDescriptorType[100]
+        final fun <get-bDescriptorType>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bDescriptorType.<get-bDescriptorType>|<get-bDescriptorType>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-bDescriptorType>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bDescriptorType.<set-bDescriptorType>|<set-bDescriptorType>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+    final var bLength // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bLength|{}bLength[100]
+        final fun <get-bLength>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bLength.<get-bLength>|<get-bLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-bLength>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bLength.<set-bLength>|<set-bLength>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bMaxPower // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bMaxPower|{}bMaxPower[100]
+        final fun <get-bMaxPower>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bMaxPower.<get-bMaxPower>|<get-bMaxPower>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-bMaxPower>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bMaxPower.<set-bMaxPower>|<set-bMaxPower>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var bNumInterfaces // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bNumInterfaces|{}bNumInterfaces[100]
+        final fun <get-bNumInterfaces>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bNumInterfaces.<get-bNumInterfaces>|<get-bNumInterfaces>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-bNumInterfaces>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bNumInterfaces.<set-bNumInterfaces>|<set-bNumInterfaces>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var bmAttributes // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bmAttributes|{}bmAttributes[100]
+        final fun <get-bmAttributes>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bmAttributes.<get-bmAttributes>|<get-bmAttributes>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-bmAttributes>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.bmAttributes.<set-bmAttributes>|<set-bmAttributes>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+    final var iConfiguration // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.iConfiguration|{}iConfiguration[100]
+        final fun <get-iConfiguration>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.iConfiguration.<get-iConfiguration>|<get-iConfiguration>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-iConfiguration>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.iConfiguration.<set-iConfiguration>|<set-iConfiguration>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var wTotalLength // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.wTotalLength|{}wTotalLength[100]
+        final fun <get-wTotalLength>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.wTotalLength.<get-wTotalLength>|<get-wTotalLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-wTotalLength>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.wTotalLength.<set-wTotalLength>|<set-wTotalLength>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=9) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var bRequest // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.bRequest|{}bRequest[100]
+        final fun <get-bRequest>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.bRequest.<get-bRequest>|<get-bRequest>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-bRequest>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.bRequest.<set-bRequest>|<set-bRequest>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+    final var bmRequestType // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.bmRequestType|{}bmRequestType[100]
+        final fun <get-bmRequestType>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.bmRequestType.<get-bmRequestType>|<get-bmRequestType>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-bmRequestType>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.bmRequestType.<set-bmRequestType>|<set-bmRequestType>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var wIndex // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wIndex|{}wIndex[100]
+        final fun <get-wIndex>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wIndex.<get-wIndex>|<get-wIndex>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-wIndex>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wIndex.<set-wIndex>|<set-wIndex>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var wLength // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wLength|{}wLength[100]
+        final fun <get-wLength>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wLength.<get-wLength>|<get-wLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-wLength>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wLength.<set-wLength>|<set-wLength>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var wValue // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wValue|{}wValue[100]
+        final fun <get-wValue>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wValue.<get-wValue>|<get-wValue>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-wValue>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.wValue.<set-wValue>|<set-wValue>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val configDescriptor // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.configDescriptor|{}configDescriptor[100]
+        final fun <get-configDescriptor>(): platform.DriverDevelopmentKit.UsbDDK/UsbConfigDescriptor // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.configDescriptor.<get-configDescriptor>|<get-configDescriptor>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var extra // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.extra|{}extra[100]
+        final fun <get-extra>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.extra.<get-extra>|<get-extra>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-extra>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.extra.<set-extra>|<set-extra>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var extraLength // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.extraLength|{}extraLength[100]
+        final fun <get-extraLength>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.extraLength.<get-extraLength>|<get-extraLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-extraLength>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.extraLength.<set-extraLength>|<set-extraLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var interface // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.interface|{}interface[100]
+        final fun <get-interface>(): kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface>? // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.interface.<get-interface>|<get-interface>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-interface>(kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface>?) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.interface.<set-interface>|<set-interface>(kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.UsbDDK.UsbDdkInterface>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val endpointDescriptor // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.endpointDescriptor|{}endpointDescriptor[100]
+        final fun <get-endpointDescriptor>(): platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.endpointDescriptor.<get-endpointDescriptor>|<get-endpointDescriptor>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var extra // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.extra|{}extra[100]
+        final fun <get-extra>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.extra.<get-extra>|<get-extra>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-extra>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.extra.<set-extra>|<set-extra>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var extraLength // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.extraLength|{}extraLength[100]
+        final fun <get-extraLength>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.extraLength.<get-extraLength>|<get-extraLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-extraLength>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.extraLength.<set-extraLength>|<set-extraLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var altsetting // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface.altsetting|{}altsetting[100]
+        final fun <get-altsetting>(): kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor>? // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface.altsetting.<get-altsetting>|<get-altsetting>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-altsetting>(kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor>?) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface.altsetting.<set-altsetting>|<set-altsetting>(kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.UsbDDK.UsbDdkInterfaceDescriptor>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var numAltsetting // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface.numAltsetting|{}numAltsetting[100]
+        final fun <get-numAltsetting>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface.numAltsetting.<get-numAltsetting>|<get-numAltsetting>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-numAltsetting>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface.numAltsetting.<set-numAltsetting>|<set-numAltsetting>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterface.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val interfaceDescriptor // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.interfaceDescriptor|{}interfaceDescriptor[100]
+        final fun <get-interfaceDescriptor>(): platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.interfaceDescriptor.<get-interfaceDescriptor>|<get-interfaceDescriptor>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var endPoint // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.endPoint|{}endPoint[100]
+        final fun <get-endPoint>(): kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor>? // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.endPoint.<get-endPoint>|<get-endPoint>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-endPoint>(kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.UsbDDK/UsbDdkEndpointDescriptor>?) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.endPoint.<set-endPoint>|<set-endPoint>(kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.UsbDDK.UsbDdkEndpointDescriptor>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var extra // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.extra|{}extra[100]
+        final fun <get-extra>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.extra.<get-extra>|<get-extra>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-extra>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.extra.<set-extra>|<set-extra>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var extraLength // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.extraLength|{}extraLength[100]
+        final fun <get-extraLength>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.extraLength.<get-extraLength>|<get-extraLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-extraLength>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.extraLength.<set-extraLength>|<set-extraLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbDdkInterfaceDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var bDescriptorType // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDescriptorType|{}bDescriptorType[100]
+        final fun <get-bDescriptorType>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDescriptorType.<get-bDescriptorType>|<get-bDescriptorType>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-bDescriptorType>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDescriptorType.<set-bDescriptorType>|<set-bDescriptorType>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+    final var bDeviceClass // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceClass|{}bDeviceClass[100]
+        final fun <get-bDeviceClass>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceClass.<get-bDeviceClass>|<get-bDeviceClass>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-bDeviceClass>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceClass.<set-bDeviceClass>|<set-bDeviceClass>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var bDeviceProtocol // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceProtocol|{}bDeviceProtocol[100]
+        final fun <get-bDeviceProtocol>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceProtocol.<get-bDeviceProtocol>|<get-bDeviceProtocol>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-bDeviceProtocol>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceProtocol.<set-bDeviceProtocol>|<set-bDeviceProtocol>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var bDeviceSubClass // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceSubClass|{}bDeviceSubClass[100]
+        final fun <get-bDeviceSubClass>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceSubClass.<get-bDeviceSubClass>|<get-bDeviceSubClass>(){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+        final fun <set-bDeviceSubClass>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bDeviceSubClass.<set-bDeviceSubClass>|<set-bDeviceSubClass>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+    final var bLength // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bLength|{}bLength[100]
+        final fun <get-bLength>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bLength.<get-bLength>|<get-bLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-bLength>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bLength.<set-bLength>|<set-bLength>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bMaxPacketSize0 // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bMaxPacketSize0|{}bMaxPacketSize0[100]
+        final fun <get-bMaxPacketSize0>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bMaxPacketSize0.<get-bMaxPacketSize0>|<get-bMaxPacketSize0>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-bMaxPacketSize0>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bMaxPacketSize0.<set-bMaxPacketSize0>|<set-bMaxPacketSize0>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+    final var bNumConfigurations // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bNumConfigurations|{}bNumConfigurations[100]
+        final fun <get-bNumConfigurations>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bNumConfigurations.<get-bNumConfigurations>|<get-bNumConfigurations>(){}[100] /* native-layout: CStruct.MemberAt(offset=17) */
+        final fun <set-bNumConfigurations>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bNumConfigurations.<set-bNumConfigurations>|<set-bNumConfigurations>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=17) */
+    final var bcdDevice // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bcdDevice|{}bcdDevice[100]
+        final fun <get-bcdDevice>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bcdDevice.<get-bcdDevice>|<get-bcdDevice>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-bcdDevice>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bcdDevice.<set-bcdDevice>|<set-bcdDevice>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var bcdUSB // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bcdUSB|{}bcdUSB[100]
+        final fun <get-bcdUSB>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bcdUSB.<get-bcdUSB>|<get-bcdUSB>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-bcdUSB>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.bcdUSB.<set-bcdUSB>|<set-bcdUSB>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var iManufacturer // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iManufacturer|{}iManufacturer[100]
+        final fun <get-iManufacturer>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iManufacturer.<get-iManufacturer>|<get-iManufacturer>(){}[100] /* native-layout: CStruct.MemberAt(offset=14) */
+        final fun <set-iManufacturer>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iManufacturer.<set-iManufacturer>|<set-iManufacturer>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=14) */
+    final var iProduct // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iProduct|{}iProduct[100]
+        final fun <get-iProduct>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iProduct.<get-iProduct>|<get-iProduct>(){}[100] /* native-layout: CStruct.MemberAt(offset=15) */
+        final fun <set-iProduct>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iProduct.<set-iProduct>|<set-iProduct>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=15) */
+    final var iSerialNumber // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iSerialNumber|{}iSerialNumber[100]
+        final fun <get-iSerialNumber>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iSerialNumber.<get-iSerialNumber>|<get-iSerialNumber>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-iSerialNumber>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.iSerialNumber.<set-iSerialNumber>|<set-iSerialNumber>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var idProduct // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.idProduct|{}idProduct[100]
+        final fun <get-idProduct>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.idProduct.<get-idProduct>|<get-idProduct>(){}[100] /* native-layout: CStruct.MemberAt(offset=10) */
+        final fun <set-idProduct>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.idProduct.<set-idProduct>|<set-idProduct>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=10) */
+    final var idVendor // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.idVendor|{}idVendor[100]
+        final fun <get-idVendor>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.idVendor.<get-idVendor>|<get-idVendor>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-idVendor>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.idVendor.<set-idVendor>|<set-idVendor>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var address // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.address|{}address[100]
+        final fun <get-address>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.address.<get-address>|<get-address>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-address>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.address.<set-address>|<set-address>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bufferLength // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.bufferLength|{}bufferLength[100]
+        final fun <get-bufferLength>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.bufferLength.<get-bufferLength>|<get-bufferLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-bufferLength>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.bufferLength.<set-bufferLength>|<set-bufferLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var offset // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-offset>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var size // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-size>(kotlin/ULong) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var transferedLength // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.transferedLength|{}transferedLength[100]
+        final fun <get-transferedLength>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.transferedLength.<get-transferedLength>|<get-transferedLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-transferedLength>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.transferedLength.<set-transferedLength>|<set-transferedLength>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var bDescriptorType // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bDescriptorType|{}bDescriptorType[100]
+        final fun <get-bDescriptorType>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bDescriptorType.<get-bDescriptorType>|<get-bDescriptorType>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-bDescriptorType>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bDescriptorType.<set-bDescriptorType>|<set-bDescriptorType>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+    final var bEndpointAddress // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bEndpointAddress|{}bEndpointAddress[100]
+        final fun <get-bEndpointAddress>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bEndpointAddress.<get-bEndpointAddress>|<get-bEndpointAddress>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-bEndpointAddress>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bEndpointAddress.<set-bEndpointAddress>|<set-bEndpointAddress>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var bInterval // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bInterval|{}bInterval[100]
+        final fun <get-bInterval>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bInterval.<get-bInterval>|<get-bInterval>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-bInterval>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bInterval.<set-bInterval>|<set-bInterval>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var bLength // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bLength|{}bLength[100]
+        final fun <get-bLength>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bLength.<get-bLength>|<get-bLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-bLength>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bLength.<set-bLength>|<set-bLength>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bRefresh // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bRefresh|{}bRefresh[100]
+        final fun <get-bRefresh>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bRefresh.<get-bRefresh>|<get-bRefresh>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-bRefresh>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bRefresh.<set-bRefresh>|<set-bRefresh>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+    final var bSynchAddress // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bSynchAddress|{}bSynchAddress[100]
+        final fun <get-bSynchAddress>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bSynchAddress.<get-bSynchAddress>|<get-bSynchAddress>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-bSynchAddress>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bSynchAddress.<set-bSynchAddress>|<set-bSynchAddress>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var bmAttributes // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bmAttributes|{}bmAttributes[100]
+        final fun <get-bmAttributes>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bmAttributes.<get-bmAttributes>|<get-bmAttributes>(){}[100] /* native-layout: CStruct.MemberAt(offset=3) */
+        final fun <set-bmAttributes>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.bmAttributes.<set-bmAttributes>|<set-bmAttributes>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=3) */
+    final var wMaxPacketSize // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.wMaxPacketSize|{}wMaxPacketSize[100]
+        final fun <get-wMaxPacketSize>(): kotlin/UShort // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.wMaxPacketSize.<get-wMaxPacketSize>|<get-wMaxPacketSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-wMaxPacketSize>(kotlin/UShort) // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.wMaxPacketSize.<set-wMaxPacketSize>|<set-wMaxPacketSize>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbEndpointDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=9) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var bAlternateSetting // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bAlternateSetting|{}bAlternateSetting[100]
+        final fun <get-bAlternateSetting>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bAlternateSetting.<get-bAlternateSetting>|<get-bAlternateSetting>(){}[100] /* native-layout: CStruct.MemberAt(offset=3) */
+        final fun <set-bAlternateSetting>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bAlternateSetting.<set-bAlternateSetting>|<set-bAlternateSetting>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=3) */
+    final var bDescriptorType // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bDescriptorType|{}bDescriptorType[100]
+        final fun <get-bDescriptorType>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bDescriptorType.<get-bDescriptorType>|<get-bDescriptorType>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-bDescriptorType>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bDescriptorType.<set-bDescriptorType>|<set-bDescriptorType>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+    final var bInterfaceClass // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceClass|{}bInterfaceClass[100]
+        final fun <get-bInterfaceClass>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceClass.<get-bInterfaceClass>|<get-bInterfaceClass>(){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+        final fun <set-bInterfaceClass>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceClass.<set-bInterfaceClass>|<set-bInterfaceClass>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+    final var bInterfaceNumber // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceNumber|{}bInterfaceNumber[100]
+        final fun <get-bInterfaceNumber>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceNumber.<get-bInterfaceNumber>|<get-bInterfaceNumber>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-bInterfaceNumber>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceNumber.<set-bInterfaceNumber>|<set-bInterfaceNumber>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var bInterfaceProtocol // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceProtocol|{}bInterfaceProtocol[100]
+        final fun <get-bInterfaceProtocol>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceProtocol.<get-bInterfaceProtocol>|<get-bInterfaceProtocol>(){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+        final fun <set-bInterfaceProtocol>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceProtocol.<set-bInterfaceProtocol>|<set-bInterfaceProtocol>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=7) */
+    final var bInterfaceSubClass // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceSubClass|{}bInterfaceSubClass[100]
+        final fun <get-bInterfaceSubClass>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceSubClass.<get-bInterfaceSubClass>|<get-bInterfaceSubClass>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-bInterfaceSubClass>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bInterfaceSubClass.<set-bInterfaceSubClass>|<set-bInterfaceSubClass>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var bLength // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bLength|{}bLength[100]
+        final fun <get-bLength>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bLength.<get-bLength>|<get-bLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-bLength>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bLength.<set-bLength>|<set-bLength>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var bNumEndpoints // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bNumEndpoints|{}bNumEndpoints[100]
+        final fun <get-bNumEndpoints>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bNumEndpoints.<get-bNumEndpoints>|<get-bNumEndpoints>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-bNumEndpoints>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.bNumEndpoints.<set-bNumEndpoints>|<set-bNumEndpoints>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var iInterface // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.iInterface|{}iInterface[100]
+        final fun <get-iInterface>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.iInterface.<get-iInterface>|<get-iInterface>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-iInterface>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.iInterface.<set-iInterface>|<set-iInterface>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbInterfaceDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=9) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var endpoint // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.endpoint|{}endpoint[100]
+        final fun <get-endpoint>(): kotlin/UByte // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.endpoint.<get-endpoint>|<get-endpoint>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-endpoint>(kotlin/UByte) // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.endpoint.<set-endpoint>|<set-endpoint>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var interfaceHandle // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.interfaceHandle|{}interfaceHandle[100]
+        final fun <get-interfaceHandle>(): kotlin/ULong // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.interfaceHandle.<get-interfaceHandle>|<get-interfaceHandle>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-interfaceHandle>(kotlin/ULong) // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.interfaceHandle.<set-interfaceHandle>|<set-interfaceHandle>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var timeout // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-timeout>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var deviceIds // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray.deviceIds|{}deviceIds[100]
+        final fun <get-deviceIds>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>? // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray.deviceIds.<get-deviceIds>|<get-deviceIds>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-deviceIds>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?) // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray.deviceIds.<set-deviceIds>|<set-deviceIds>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var num // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray.num|{}num[100]
+        final fun <get-num>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray.num.<get-num>|<get-num>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-num>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray.num.<set-num>|<set-num>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray : kotlinx.cinterop/CStructVar { // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var nonRootHubIds // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray.nonRootHubIds|{}nonRootHubIds[100]
+        final fun <get-nonRootHubIds>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>? // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray.nonRootHubIds.<get-nonRootHubIds>|<get-nonRootHubIds>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-nonRootHubIds>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?) // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray.nonRootHubIds.<set-nonRootHubIds>|<set-nonRootHubIds>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var num // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray.num|{}num[100]
+        final fun <get-num>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray.num.<get-num>|<get-num>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-num>(kotlin/UInt) // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray.num.<set-num>|<set-num>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final const val platform.DriverDevelopmentKit.UsbDDK/DDK_FAILURE // platform.DriverDevelopmentKit.UsbDDK/DDK_FAILURE|{}DDK_FAILURE[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-DDK_FAILURE>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_FAILURE.<get-DDK_FAILURE>|<get-DDK_FAILURE>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/DDK_INVALID_OPERATION // platform.DriverDevelopmentKit.UsbDDK/DDK_INVALID_OPERATION|{}DDK_INVALID_OPERATION[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-DDK_INVALID_OPERATION>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_INVALID_OPERATION.<get-DDK_INVALID_OPERATION>|<get-DDK_INVALID_OPERATION>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/DDK_INVALID_PARAMETER // platform.DriverDevelopmentKit.UsbDDK/DDK_INVALID_PARAMETER|{}DDK_INVALID_PARAMETER[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-DDK_INVALID_PARAMETER>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_INVALID_PARAMETER.<get-DDK_INVALID_PARAMETER>|<get-DDK_INVALID_PARAMETER>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/DDK_NULL_PTR // platform.DriverDevelopmentKit.UsbDDK/DDK_NULL_PTR|{}DDK_NULL_PTR[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-DDK_NULL_PTR>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_NULL_PTR.<get-DDK_NULL_PTR>|<get-DDK_NULL_PTR>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/DDK_SUCCESS // platform.DriverDevelopmentKit.UsbDDK/DDK_SUCCESS|{}DDK_SUCCESS[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-DDK_SUCCESS>(): kotlin/UInt // platform.DriverDevelopmentKit.UsbDDK/DDK_SUCCESS.<get-DDK_SUCCESS>|<get-DDK_SUCCESS>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_DEVICE_BUSY // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_DEVICE_BUSY|{}USB_DDK_DEVICE_BUSY[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_DEVICE_BUSY>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_DEVICE_BUSY.<get-USB_DDK_DEVICE_BUSY>|<get-USB_DDK_DEVICE_BUSY>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_FAILED // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_FAILED|{}USB_DDK_FAILED[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_FAILED>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_FAILED.<get-USB_DDK_FAILED>|<get-USB_DDK_FAILED>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_INVALID_OPERATION // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_INVALID_OPERATION|{}USB_DDK_INVALID_OPERATION[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_INVALID_OPERATION>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_INVALID_OPERATION.<get-USB_DDK_INVALID_OPERATION>|<get-USB_DDK_INVALID_OPERATION>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_INVALID_PARAMETER // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_INVALID_PARAMETER|{}USB_DDK_INVALID_PARAMETER[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_INVALID_PARAMETER>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_INVALID_PARAMETER.<get-USB_DDK_INVALID_PARAMETER>|<get-USB_DDK_INVALID_PARAMETER>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_IO_FAILED // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_IO_FAILED|{}USB_DDK_IO_FAILED[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_IO_FAILED>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_IO_FAILED.<get-USB_DDK_IO_FAILED>|<get-USB_DDK_IO_FAILED>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_MEMORY_ERROR // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_MEMORY_ERROR|{}USB_DDK_MEMORY_ERROR[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_MEMORY_ERROR>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_MEMORY_ERROR.<get-USB_DDK_MEMORY_ERROR>|<get-USB_DDK_MEMORY_ERROR>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_NO_PERM // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_NO_PERM|{}USB_DDK_NO_PERM[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_NO_PERM>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_NO_PERM.<get-USB_DDK_NO_PERM>|<get-USB_DDK_NO_PERM>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_NULL_PTR // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_NULL_PTR|{}USB_DDK_NULL_PTR[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_NULL_PTR>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_NULL_PTR.<get-USB_DDK_NULL_PTR>|<get-USB_DDK_NULL_PTR>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_SUCCESS // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_SUCCESS|{}USB_DDK_SUCCESS[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_SUCCESS>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_SUCCESS.<get-USB_DDK_SUCCESS>|<get-USB_DDK_SUCCESS>(){}[100]
+final const val platform.DriverDevelopmentKit.UsbDDK/USB_DDK_TIMEOUT // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_TIMEOUT|{}USB_DDK_TIMEOUT[100]
+    final fun platform.DriverDevelopmentKit.UsbDDK/<get-USB_DDK_TIMEOUT>(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/USB_DDK_TIMEOUT.<get-USB_DDK_TIMEOUT>|<get-USB_DDK_TIMEOUT>(){}[100]
+
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_ClaimInterface(kotlin/ULong, kotlin/UByte, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_ClaimInterface|OH_Usb_ClaimInterface(kotlin.ULong;kotlin.UByte;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_ControlTransfer(kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_ControlTransfer|OH_Usb_ControlTransfer(kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbControlRequestSetup>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UInt){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_CreateDeviceMemMap(kotlin/ULong, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap>>>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_CreateDeviceMemMap|OH_Usb_CreateDeviceMemMap(kotlin.ULong;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.UsbDDK.UsbDeviceMemMap>>>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_DestroyDeviceMemMap(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap>?) // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_DestroyDeviceMemMap|OH_Usb_DestroyDeviceMemMap(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbDeviceMemMap>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_FreeConfigDescriptor(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor>?) // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_FreeConfigDescriptor|OH_Usb_FreeConfigDescriptor(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbDdkConfigDescriptor>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetConfigDescriptor(kotlin/ULong, kotlin/UByte, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.DriverDevelopmentKit.UsbDDK/UsbDdkConfigDescriptor>>>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetConfigDescriptor|OH_Usb_GetConfigDescriptor(kotlin.ULong;kotlin.UByte;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.DriverDevelopmentKit.UsbDDK.UsbDdkConfigDescriptor>>>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetCurrentInterfaceSetting(kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetCurrentInterfaceSetting|OH_Usb_GetCurrentInterfaceSetting(kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetDeviceDescriptor(kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbDeviceDescriptor>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetDeviceDescriptor|OH_Usb_GetDeviceDescriptor(kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbDeviceDescriptor>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetDevices(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/Usb_DeviceArray>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetDevices|OH_Usb_GetDevices(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.Usb_DeviceArray>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetNonRootHubs(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/Usb_NonRootHubArray>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_GetNonRootHubs|OH_Usb_GetNonRootHubs(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.Usb_NonRootHubArray>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_Init(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_Init|OH_Usb_Init(){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_Release() // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_Release|OH_Usb_Release(){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_ReleaseInterface(kotlin/ULong): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_ReleaseInterface|OH_Usb_ReleaseInterface(kotlin.ULong){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_ReleaseResource(): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_ReleaseResource|OH_Usb_ReleaseResource(){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SelectInterfaceSetting(kotlin/ULong, kotlin/UByte): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SelectInterfaceSetting|OH_Usb_SelectInterfaceSetting(kotlin.ULong;kotlin.UByte){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SendControlReadRequest(kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SendControlReadRequest|OH_Usb_SendControlReadRequest(kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbControlRequestSetup>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SendControlWriteRequest(kotlin/ULong, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbControlRequestSetup>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?, kotlin/UInt): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SendControlWriteRequest|OH_Usb_SendControlWriteRequest(kotlin.ULong;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbControlRequestSetup>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?;kotlin.UInt){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SendPipeRequest(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbDeviceMemMap>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SendPipeRequest|OH_Usb_SendPipeRequest(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbRequestPipe>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbDeviceMemMap>?){}[100]
+final fun platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SendPipeRequestWithAshmem(kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/UsbRequestPipe>?, kotlinx.cinterop/CValuesRef<platform.DriverDevelopmentKit.UsbDDK/DDK_Ashmem>?): kotlin/Int // platform.DriverDevelopmentKit.UsbDDK/OH_Usb_SendPipeRequestWithAshmem|OH_Usb_SendPipeRequestWithAshmem(kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.UsbRequestPipe>?;kotlinx.cinterop.CValuesRef<platform.DriverDevelopmentKit.UsbDDK.DDK_Ashmem>?){}[100]

@@ -42,7 +42,6 @@ import org.jetbrains.kotlin.types.AbstractTypeChecker
 import org.jetbrains.kotlin.types.model.fastCorrespondingSupertypes
 import org.jetbrains.kotlin.types.model.isUnit
 import org.jetbrains.kotlin.types.model.typeConstructor
-import org.jetbrains.kotlin.util.ArrayLiteralResolution
 import org.jetbrains.kotlin.utils.addToStdlib.applyIf
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 
@@ -281,7 +280,7 @@ internal object ArgumentCheckingProcessor {
             // For latest LV it's equal to `return false`
             return LanguageFeature.DoNotRunSuspendConversionForLambdaReturnStatements.isDisabled()
         }
-        return !isReceiver
+        return true
     }
 
     private fun ArgumentContext.checkApplicabilityForArgumentType(
@@ -463,7 +462,7 @@ internal object ArgumentCheckingProcessor {
     ): Boolean {
         if (expectedType == null || !csBuilder.isTypeVariable(expectedType)) return false
         val expectedTypeVariableWithConstraints = csBuilder.currentStorage()
-            .notFixedTypeVariables[expectedType.typeConstructor(c = context.typeContext)]
+            .notFixedTypeVariables[expectedType.typeConstructor(context.typeContext)]
             ?: return false
 
         val explicitTypeArgument = expectedTypeVariableWithConstraints.constraints.find {
@@ -661,7 +660,7 @@ internal object ArgumentCheckingProcessor {
 
         val argumentAsFunctionType = AbstractTypeChecker.findCorrespondingSupertypes(
             c.session.typeContext.newTypeCheckerState(errorTypesEqualToAnything = false, stubTypesEqualToAnything = false),
-            argumentType.unwrapLowerBound(), expectedClassLikeType.typeConstructor(c = c.session.typeContext)
+            argumentType.unwrapLowerBound(), expectedClassLikeType.typeConstructor()
         ).singleOrNull() as? ConeClassLikeType ?: return null
 
         check(argumentAsFunctionType.functionTypeKind(c.session) == expectedTypeKind)

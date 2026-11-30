@@ -23,13 +23,13 @@ KtParameter(54,71): 'val first: String'
   null
 
 KtTypeReference(65,71): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(65,71): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -37,8 +37,7 @@ KtUserType(65,71): 'String'
 KtNameReferenceExpression(65,71): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -47,13 +46,13 @@ KtParameter(73,88): 'val second: Int'
   null
 
 KtTypeReference(85,88): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(85,88): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -61,8 +60,7 @@ KtUserType(85,88): 'Int'
 KtNameReferenceExpression(85,88): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -77,13 +75,13 @@ KtParameter(107,115): 'x: Tuple'
   null
 
 KtTypeReference(110,115): 'Tuple'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
 
 KtUserType(110,115): 'Tuple'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
@@ -91,8 +89,7 @@ KtUserType(110,115): 'Tuple'
 KtNameReferenceExpression(110,115): 'Tuple'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
@@ -119,13 +116,13 @@ KtDestructuringDeclaration(135,163): '[val first, var second,] = x'
   null
 
 KtDestructuringDeclarationEntry(136,145): 'val first'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
 
 KtDestructuringDeclarationEntry(147,157): 'var second'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component2(<dispatch receiver>: Tuple): kotlin.Int
     ]
@@ -133,8 +130,7 @@ KtDestructuringDeclarationEntry(147,157): 'var second'
 KtNameReferenceExpression(162,163): 'x'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       x: Tuple
     ]
@@ -158,7 +154,7 @@ KtDestructuringDeclaration(182,197): '[var first] = x'
   null
 
 KtDestructuringDeclarationEntry(183,192): 'var first'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
@@ -166,8 +162,7 @@ KtDestructuringDeclarationEntry(183,192): 'var first'
 KtNameReferenceExpression(196,197): 'x'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       x: Tuple
     ]
@@ -191,19 +186,19 @@ KtDestructuringDeclaration(216,239): '[val first: String] = x'
   null
 
 KtDestructuringDeclarationEntry(217,234): 'val first: String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
 
 KtTypeReference(228,234): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(228,234): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -211,8 +206,7 @@ KtUserType(228,234): 'String'
 KtNameReferenceExpression(228,234): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -220,8 +214,7 @@ KtNameReferenceExpression(228,234): 'String'
 KtNameReferenceExpression(238,239): 'x'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       x: Tuple
     ]
@@ -236,13 +229,13 @@ KtParameter(254,268): 'x: List<Tuple>'
   null
 
 KtTypeReference(257,268): 'List<Tuple>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
 
 KtUserType(257,268): 'List<Tuple>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
@@ -250,8 +243,7 @@ KtUserType(257,268): 'List<Tuple>'
 KtNameReferenceExpression(257,261): 'List'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List
     ]
@@ -263,13 +255,13 @@ KtTypeProjection(262,267): 'Tuple'
   null
 
 KtTypeReference(262,267): 'Tuple'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
 
 KtUserType(262,267): 'Tuple'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
@@ -277,8 +269,7 @@ KtUserType(262,267): 'Tuple'
 KtNameReferenceExpression(262,267): 'Tuple'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
@@ -287,7 +278,7 @@ KtBlockExpression(270,384): '{'
   null
 
 KtForExpression(276,314): 'for ([val first, val second,] in x) {}'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List.iterator(<dispatch receiver>: kotlin.collections.List<E>): kotlin.collections.Iterator<E>,
       kotlin/collections/Iterator.hasNext(<dispatch receiver>: kotlin.collections.Iterator<T>): kotlin.Boolean,
@@ -301,13 +292,13 @@ KtDestructuringDeclaration(281,305): '[val first, val second,]'
   null
 
 KtDestructuringDeclarationEntry(282,291): 'val first'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
 
 KtDestructuringDeclarationEntry(293,303): 'val second'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component2(<dispatch receiver>: Tuple): kotlin.Int
     ]
@@ -318,8 +309,7 @@ KtContainerNode(309,310): 'x'
 KtNameReferenceExpression(309,310): 'x'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       x: kotlin.collections.List<Tuple>
     ]
@@ -331,7 +321,7 @@ KtBlockExpression(312,314): '{}'
   null
 
 KtForExpression(319,344): 'for ([val first] in x) {}'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List.iterator(<dispatch receiver>: kotlin.collections.List<E>): kotlin.collections.Iterator<E>,
       kotlin/collections/Iterator.hasNext(<dispatch receiver>: kotlin.collections.Iterator<T>): kotlin.Boolean,
@@ -345,7 +335,7 @@ KtDestructuringDeclaration(324,335): '[val first]'
   null
 
 KtDestructuringDeclarationEntry(325,334): 'val first'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
@@ -356,8 +346,7 @@ KtContainerNode(339,340): 'x'
 KtNameReferenceExpression(339,340): 'x'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       x: kotlin.collections.List<Tuple>
     ]
@@ -369,7 +358,7 @@ KtBlockExpression(342,344): '{}'
   null
 
 KtForExpression(349,382): 'for ([val first: String] in x) {}'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/List.iterator(<dispatch receiver>: kotlin.collections.List<E>): kotlin.collections.Iterator<E>,
       kotlin/collections/Iterator.hasNext(<dispatch receiver>: kotlin.collections.Iterator<T>): kotlin.Boolean,
@@ -383,19 +372,19 @@ KtDestructuringDeclaration(354,373): '[val first: String]'
   null
 
 KtDestructuringDeclarationEntry(355,372): 'val first: String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
 
 KtTypeReference(366,372): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(366,372): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -403,8 +392,7 @@ KtUserType(366,372): 'String'
 KtNameReferenceExpression(366,372): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -415,8 +403,7 @@ KtContainerNode(377,378): 'x'
 KtNameReferenceExpression(377,378): 'x'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       x: kotlin.collections.List<Tuple>
     ]
@@ -446,13 +433,13 @@ KtParameter(413,431): 'f: (Tuple) -> Unit'
   null
 
 KtTypeReference(416,431): '(Tuple) -> Unit'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function1
     ]
 
 KtFunctionType(416,431): '(Tuple) -> Unit'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function1
     ]
@@ -464,13 +451,13 @@ KtParameter(417,422): 'Tuple'
   null
 
 KtTypeReference(417,422): 'Tuple'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
 
 KtUserType(417,422): 'Tuple'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
@@ -478,20 +465,19 @@ KtUserType(417,422): 'Tuple'
 KtNameReferenceExpression(417,422): 'Tuple'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple
     ]
 
 KtTypeReference(427,431): 'Unit'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Unit
     ]
 
 KtUserType(427,431): 'Unit'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Unit
     ]
@@ -499,8 +485,7 @@ KtUserType(427,431): 'Unit'
 KtNameReferenceExpression(427,431): 'Unit'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Unit
     ]
@@ -509,7 +494,7 @@ KtBlockExpression(433,435): '{}'
   null
 
 KtCallExpression(441,476): 'foo { [val first, val second,] -> }'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo(f: (Tuple) -> kotlin.Unit): kotlin.Unit
     ]
@@ -517,8 +502,7 @@ KtCallExpression(441,476): 'foo { [val first, val second,] -> }'
 KtNameReferenceExpression(441,444): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo(f: (Tuple) -> kotlin.Unit): kotlin.Unit
     ]
@@ -542,13 +526,13 @@ KtDestructuringDeclaration(447,471): '[val first, val second,]'
   null
 
 KtDestructuringDeclarationEntry(448,457): 'val first'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
 
 KtDestructuringDeclarationEntry(459,469): 'val second'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component2(<dispatch receiver>: Tuple): kotlin.Int
     ]
@@ -557,7 +541,7 @@ KtBlockExpression(475,475): ''
   null
 
 KtCallExpression(481,503): 'foo { [val first] -> }'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo(f: (Tuple) -> kotlin.Unit): kotlin.Unit
     ]
@@ -565,8 +549,7 @@ KtCallExpression(481,503): 'foo { [val first] -> }'
 KtNameReferenceExpression(481,484): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo(f: (Tuple) -> kotlin.Unit): kotlin.Unit
     ]
@@ -590,7 +573,7 @@ KtDestructuringDeclaration(487,498): '[val first]'
   null
 
 KtDestructuringDeclarationEntry(488,497): 'val first'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
@@ -599,7 +582,7 @@ KtBlockExpression(502,502): ''
   null
 
 KtCallExpression(508,538): 'foo { [val first: String] -> }'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo(f: (Tuple) -> kotlin.Unit): kotlin.Unit
     ]
@@ -607,8 +590,7 @@ KtCallExpression(508,538): 'foo { [val first: String] -> }'
 KtNameReferenceExpression(508,511): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       foo(f: (Tuple) -> kotlin.Unit): kotlin.Unit
     ]
@@ -632,19 +614,19 @@ KtDestructuringDeclaration(514,533): '[val first: String]'
   null
 
 KtDestructuringDeclarationEntry(515,532): 'val first: String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Tuple.component1(<dispatch receiver>: Tuple): kotlin.String
     ]
 
 KtTypeReference(526,532): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(526,532): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -652,8 +634,7 @@ KtUserType(526,532): 'String'
 KtNameReferenceExpression(526,532): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]

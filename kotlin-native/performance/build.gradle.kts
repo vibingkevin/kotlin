@@ -5,7 +5,7 @@ plugins {
     `lifecycle-base`
 }
 
-val benchmarksAnalyzer = configurations.create("benchmarksAnalyzer") {
+val benchmarksAnalyzer by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
     attributes {
@@ -19,12 +19,12 @@ dependencies {
 }
 
 // CI also calls this task to check that the benchmarks analyzer builds in Performance Tests
-val buildAnalyzer = tasks.register("buildAnalyzer", Sync::class) {
+val buildAnalyzer by tasks.registering(Sync::class) {
     from(benchmarksAnalyzer)
     into(layout.buildDirectory)
 }
 
-val nativeReports = configurations.create("nativeReports") {
+val nativeReports by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
     attributes {
@@ -38,7 +38,7 @@ dependencies {
     }
 }
 
-val konanRun = tasks.register("konanRun", MergeNativeReportsTask::class) {
+val konanRun by tasks.registering(MergeNativeReportsTask::class) {
     outputReport = layout.buildDirectory.file(nativeJson)
     inputReports.from(nativeReports)
 }

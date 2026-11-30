@@ -38,9 +38,11 @@ class ResolutionStageRunner {
                 else it.resolutionSequence
             }
             while (candidate.passedStages < resolutionSequence.size) {
-                val nextStage = resolutionSequence[candidate.passedStages++]
-                inferenceLogger?.logStage("Resolution Stages > ${nextStage::class.simpleName}", candidate.system)
-                nextStage.check(candidate, sink = sink, context = context)
+                context(context, sink) {
+                    val nextStage = resolutionSequence[candidate.passedStages++]
+                    inferenceLogger?.logStage("Resolution Stages > ${nextStage::class.simpleName}", candidate.system)
+                    nextStage.check(candidate)
+                }
             }
         }.createCoroutineUnintercepted(completion = object : Continuation<Unit> {
             override val context: CoroutineContext

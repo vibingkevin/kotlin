@@ -20,6 +20,7 @@ import org.jetbrains.kotlin.compilerRunner.KotlinCompilerArgumentsLogLevel
 import org.jetbrains.kotlin.gradle.dsl.NativeCacheKind
 import org.jetbrains.kotlin.gradle.internal.ClassLoadersCachingBuildService
 import org.jetbrains.kotlin.gradle.targets.native.KonanPropertiesBuildService
+import org.jetbrains.kotlin.gradle.targets.native.appendDependenciesUrlOverride
 import org.jetbrains.kotlin.gradle.targets.native.toolchain.NativeVersionValueSource
 import org.jetbrains.kotlin.gradle.tasks.addArg
 import org.jetbrains.kotlin.gradle.utils.lifecycleWithDuration
@@ -50,6 +51,7 @@ internal class PlatformLibrariesGenerator(
     val actualNativeHomeDirectory: Provider<File>,
     val konanDataDir: Provider<String?>,
     nativeCacheKind: Provider<NativeCacheKind>,
+    private val dependenciesUrl: String?,
 ) {
 
     private val logger = Logging.getLogger(this::class.java)
@@ -146,6 +148,10 @@ internal class PlatformLibrariesGenerator(
         konanDataDir.orNull?.let {
             args.addAll(listOf("-Xkonan-data-dir", it))
         }
+        // Keep the LIGHT-distribution generator aligned with the regular
+        // kotlin-native/platformLibs producer: platform libraries are not yet
+        // compatible with CCallMode.BOTH (KT-82062).
+        args += platformLibrariesCInteropArguments()
 
         // We can generate caches using either [CacheBuilder] or the library generator. Using CacheBuilder allows
         // keeping all the caching logic in one place while the library generator speeds up building caches because
@@ -172,6 +178,7 @@ internal class PlatformLibrariesGenerator(
                 args.addArg("-cache-arg", it)
             }
         }
+        args.appendDependenciesUrlOverride(dependenciesUrl)
         libraryGenerationRunner.runTool(
             KotlinNativeToolRunner.ToolArguments(
                 shouldRunInProcessMode = false,
@@ -295,3 +302,8 @@ internal class PlatformLibrariesGenerator(
         private val commonizerLockForDirectory = ConcurrentHashMap<File, KotlinInterprocessDirectoryLock>()
     }
 }
+
+internal fun platformLibrariesCInteropArguments(): List<String> = listOf(
+    "-cinterop-arg", "-Xccall-mode",
+    "-cinterop-arg", "indirect",
+)

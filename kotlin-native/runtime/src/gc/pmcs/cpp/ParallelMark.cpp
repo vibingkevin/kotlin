@@ -5,10 +5,10 @@
 
 #include "ParallelMark.hpp"
 
-#include "gc/MarkAndSweepUtils.hpp"
+#include "MarkAndSweepUtils.hpp"
 #include "GCImpl.hpp"
-#include "gc/GCStatistics.hpp"
-#include "mm/ThreadData.hpp"
+#include "GCStatistics.hpp"
+#include "ThreadData.hpp"
 
 using namespace kotlin;
 

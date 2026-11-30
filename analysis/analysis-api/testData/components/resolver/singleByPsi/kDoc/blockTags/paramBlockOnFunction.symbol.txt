@@ -1,6 +1,6 @@
 <caret_1>:
   KDocName(8,11): 'abc'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /abc(abc: kotlin.Int): kotlin.Unit,
         abc: kotlin.Int
@@ -8,14 +8,14 @@
 
 <caret_2>:
   KDocName(41,44): 'abc'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         abc: kotlin.Int
       ]
 
 <caret_3>:
   KDocName(46,49): 'abc'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /abc(abc: kotlin.Int): kotlin.Unit,
         abc: kotlin.Int

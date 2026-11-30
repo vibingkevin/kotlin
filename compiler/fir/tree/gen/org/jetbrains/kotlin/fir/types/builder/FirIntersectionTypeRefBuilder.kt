@@ -22,7 +22,7 @@ import org.jetbrains.kotlin.fir.types.impl.FirIntersectionTypeRefImpl
 
 @FirBuilderDsl
 class FirIntersectionTypeRefBuilder : FirAnnotationContainerBuilder {
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
     lateinit var source: KtSourceElement
     var isMarkedNullable: Boolean by kotlin.properties.Delegates.notNull<Boolean>()
     lateinit var leftType: FirTypeRef

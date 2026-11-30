@@ -1,6 +1,6 @@
 // MODULE: lib
 // MODULE_KIND: LibrarySource
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions +CollectionLiterals
 // RUN_PIPELINE_TILL: BACKEND
 
 // FILE: MyCollection.kt
@@ -18,7 +18,7 @@ fun testInLib() {
 }
 
 // MODULE: main(lib)
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions +CollectionLiterals
 // WITH_STDLIB
 // RUN_PIPELINE_TILL: FRONTEND
 

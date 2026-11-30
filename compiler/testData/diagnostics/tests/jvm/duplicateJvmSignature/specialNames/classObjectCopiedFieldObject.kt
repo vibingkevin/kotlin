@@ -15,10 +15,10 @@ class C {
     }
 }
 
-class <!CONFLICTING_JVM_DECLARATIONS!>D<!> {
+<!CONFLICTING_JVM_DECLARATIONS!>class D {
     companion object A {
-        <!CONFLICTING_JVM_DECLARATIONS!>lateinit var A: A<!>
+        lateinit <!CONFLICTING_JVM_DECLARATIONS!>var A: A<!>
     }
-}
+}<!>
 
 /* GENERATED_FIR_TAGS: classDeclaration, companionObject, lateinit, objectDeclaration, propertyDeclaration */

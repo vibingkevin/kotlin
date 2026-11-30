@@ -18,6 +18,7 @@ package androidx.compose.compiler.plugins.kotlin.debug
 
 import com.sun.jdi.Location
 import com.sun.jdi.event.LocatableEvent
+import junit.framework.TestCase
 import kotlin.test.assertEquals
 
 fun List<LocatableEvent>.assertTrace(expected: String) {
@@ -28,7 +29,7 @@ fun List<LocatableEvent>.assertTrace(expected: String) {
     val lines = expected.lines()
     assertEquals(expected.lines().size, actual.size)
     lines.forEachIndexed { index, expectedLine ->
-        assertEquals(expectedLine, actual[index])
+        TestCase.assertEquals(expectedLine, actual[index])
     }
 }
 

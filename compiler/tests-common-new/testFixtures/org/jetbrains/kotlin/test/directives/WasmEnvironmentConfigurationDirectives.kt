@@ -1,12 +1,11 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2020 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.test.directives
 
 import org.jetbrains.kotlin.test.directives.model.DirectiveApplicability
-import org.jetbrains.kotlin.test.directives.model.SensitiveDirectiveAPI
 import org.jetbrains.kotlin.test.directives.model.SimpleDirectivesContainer
 import org.jetbrains.kotlin.test.utils.wasmIgnoreForParser
 
@@ -29,10 +28,6 @@ object WasmEnvironmentConfigurationDirectives : SimpleDirectivesContainer() {
 
     val USE_STACK_SWITCHING_PROPOSAL by directive(
         description = "Use WebAssembly Stack Switching proposal for compiling Kotlin Coroutines"
-    )
-
-    val ENABLE_TAIL_CALLS by directive(
-        description = "Emit WebAssembly tail call instructions (return_call / return_call_indirect)"
     )
 
     @OptIn(SensitiveDirectiveAPI::class)
@@ -121,9 +116,5 @@ object WasmEnvironmentConfigurationDirectives : SimpleDirectivesContainer() {
             Don't added helper files to prevent linking issues.
         """.trimIndent(),
         applicability = DirectiveApplicability.Global,
-    )
-
-    val WASM_STANDALONE by directive(
-        description = "Don't group this test with any other"
     )
 }

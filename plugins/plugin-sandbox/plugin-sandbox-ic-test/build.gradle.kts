@@ -1,11 +1,13 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("d8-configuration")
     id("nodejs-configuration")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -27,22 +29,19 @@ dependencies {
     testRuntimeOnly(libs.intellij.fastutil)
 
     testRuntimeOnly(toolsJar())
+    testRuntimeOnly(libs.junit.vintage.engine)
     testRuntimeOnly(libs.junit.jupiter.engine)
     testRuntimeOnly(libs.junit.platform.launcher)
-    testImplementation(project(":compiler:cli-base"))
 }
 
 sourceSets {
     main { none() }
-    test {
-        projectDefault()
-        generatedTestDir()
-    }
+    test { generatedTestDir() }
     testFixtures { projectDefault() }
 }
 
 projectTests {
-    testTask(maxHeapSize = testMaxHeapSizeLarge) {
+    testTask(jUnitMode = JUnitMode.JUnit5, maxHeapSizeMb = 3072) {
         useJsIrBoxTests(buildDir = layout.buildDirectory)
         wasmNodeJsKotlinBuild {
             setupNodeJs(nodejsVersion)

@@ -24,7 +24,8 @@ fun startTest() {
         }
     } catch (e: Throwable) {
         println("Failed with exception!")
-        println(e)
+        println(e.message)
+        println(e.printStackTrace())
         wasiProcExit(1)
     }
 }

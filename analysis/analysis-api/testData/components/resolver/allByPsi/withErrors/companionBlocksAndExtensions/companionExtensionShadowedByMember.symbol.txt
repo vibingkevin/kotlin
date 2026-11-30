@@ -1,116 +1,112 @@
 KtFile: 'companionExtensionShadowedByMember.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test
     ]
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtClass(65,119): 'class C {'
+KtClass(57,111): 'class C {'
   null
 
-KtClassBody(73,119): '{'
+KtClassBody(65,111): '{'
   null
 
-KtCompanionBlock(79,117): 'companion {'
+KtCompanionBlock(71,109): 'companion {'
   null
 
-KtDeclarationModifierList(79,88): 'companion'
+KtDeclarationModifierList(71,80): 'companion'
   null
 
-KtClassBody(89,117): '{'
+KtClassBody(81,109): '{'
   null
 
-KtNamedFunction(99,111): 'fun foo() {}'
+KtNamedFunction(91,103): 'fun foo() {}'
   null
 
-KtParameterList(106,108): '()'
+KtParameterList(98,100): '()'
   null
 
-KtBlockExpression(109,111): '{}'
+KtBlockExpression(101,103): '{}'
   null
 
-KtNamedFunction(121,145): 'companion fun C.foo() {}'
+KtNamedFunction(113,137): 'companion fun C.foo() {}'
   null
 
-KtDeclarationModifierList(121,130): 'companion'
+KtDeclarationModifierList(113,122): 'companion'
   null
 
-KtTypeReference(135,136): 'C'
-  KaSimpleSymbolResolutionSuccess:
+KtTypeReference(127,128): 'C'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtUserType(135,136): 'C'
-  KaSimpleSymbolResolutionSuccess:
+KtUserType(127,128): 'C'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtNameReferenceExpression(135,136): 'C'
+KtNameReferenceExpression(127,128): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtParameterList(140,142): '()'
+KtParameterList(132,134): '()'
   null
 
-KtBlockExpression(143,145): '{}'
+KtBlockExpression(135,137): '{}'
   null
 
-KtNamedFunction(147,174): 'fun usage() {'
+KtNamedFunction(139,166): 'fun usage() {'
   null
 
-KtParameterList(156,158): '()'
+KtParameterList(148,150): '()'
   null
 
-KtBlockExpression(159,174): '{'
+KtBlockExpression(151,166): '{'
   null
 
-KtDotQualifiedExpression(165,172): 'C.foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtDotQualifiedExpression(157,164): 'C.foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(165,166): 'C'
+KtNameReferenceExpression(157,158): 'C'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C
     ]
 
-KtCallExpression(167,172): 'foo()'
-  KaSimpleSymbolResolutionSuccess:
+KtCallExpression(159,164): 'foo()'
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtNameReferenceExpression(167,170): 'foo'
+KtNameReferenceExpression(159,162): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       test/C.foo(): kotlin.Unit
     ]
 
-KtValueArgumentList(170,172): '()'
+KtValueArgumentList(162,164): '()'
   null

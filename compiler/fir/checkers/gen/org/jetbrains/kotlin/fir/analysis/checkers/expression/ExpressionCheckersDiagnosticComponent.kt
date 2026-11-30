@@ -239,10 +239,6 @@ class ExpressionCheckersDiagnosticComponent(
         checkers.allBasicExpressionCheckers.check(qualifiedErrorAccessExpression, data)
     }
 
-    override fun visitNumericClassConversion(numericClassConversion: FirNumericClassConversion, data: CheckerContext) {
-        checkers.allBasicExpressionCheckers.check(numericClassConversion, data)
-    }
-
     override fun visitDelegatedConstructorCall(delegatedConstructorCall: FirDelegatedConstructorCall, data: CheckerContext) {
         checkers.allCallCheckers.check(delegatedConstructorCall, data)
     }
@@ -285,7 +281,9 @@ class ExpressionCheckersDiagnosticComponent(
     ) {
         for (checker in this) {
             try {
-                checker.check(element, context = context, reporter = reporter)
+                context(context, reporter) {
+                    checker.check(element)
+                }
             } catch (e: Exception) {
                 rethrowExceptionWithDetails("Exception in expression checkers", e) {
                     withFirEntry("element", element)

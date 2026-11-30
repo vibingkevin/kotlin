@@ -19,10 +19,11 @@
 @file:kotlin.native.internal.objc.BindClassToObjCName(Object_without_package::class, "4main22Object_without_packageC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(Object_without_package.INNER_CLASS::class, "4main22Object_without_packageC11INNER_CLASSC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(Object_without_package.INNER_OBJECT::class, "4main22Object_without_packageC12INNER_OBJECTC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(INTERFACE::class, "_main_INTERFACE")
+@file:kotlin.native.internal.objc.BindClassToObjCName(INTERFACE::class, "_INTERFACE")
 
 import kotlin.native.internal.ExportedBridge
 import kotlinx.cinterop.*
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ExportedBridge("Class_without_package_INNER_CLASS_init_allocate")
 public fun Class_without_package_INNER_CLASS_init_allocate(): kotlin.native.internal.NativePtr {
@@ -237,13 +238,6 @@ public fun Object_without_package_INNER_CLASS_init_initialize__TypesOfArguments_
 public fun Object_without_package_INNER_OBJECT_get(): kotlin.native.internal.NativePtr {
     val _result = run { Object_without_package.INNER_OBJECT }
     return kotlin.native.internal.ref.createRetainedExternalRCRef(_result)
-}
-
-@ExportedBridge("__root___ABSTRACT_CLASS_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer__", nonVirtualTargetMethod = "<init>")
-public fun __root___ABSTRACT_CLASS_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer__(__kt: kotlin.native.internal.NativePtr): Boolean {
-    val ____kt = kotlin.native.internal.ref.dereferenceExternalRCRef(__kt)!!
-    val _result = run { kotlin.native.internal.initInstance(____kt, ABSTRACT_CLASS()) }
-    return run { _result; true }
 }
 
 @ExportedBridge("__root___Class_without_package_init_allocate")

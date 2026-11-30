@@ -13,7 +13,7 @@
 #include "AnyPage.hpp"
 #include "AllocationSize.hpp"
 #include "AtomicStack.hpp"
-#include "gc/GCStatistics.hpp"
+#include "GCStatistics.hpp"
 #include "CustomLogging.hpp"
 #include "CustomFinalizerProcessor.hpp"
 

@@ -1,9 +1,9 @@
 KtForExpression(23,37): 'for(i in f) {}'
   KaForLoopCallResolutionAttempt:
-    hasNextCallAttempt = KaSimpleCallResolutionError:
+    hasNextCallAttempt = KaCallResolutionError:
       candidateCalls = []
       diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'hasNext' on receiver of type 'Iterator'.>
-    iteratorCallAttempt = KaSimpleCallResolutionSuccess:
+    iteratorCallAttempt = KaCallResolutionSuccess:
       call = KaSimpleFunctionCall:
         contextArgumentMapping = {}
         contextArguments = []
@@ -21,6 +21,6 @@ KtForExpression(23,37): 'for(i in f) {}'
           callableId = /Foo.iterator
         typeArgumentsMapping = {}
         valueArgumentMapping = {}
-    nextCallAttempt = KaSimpleCallResolutionError:
+    nextCallAttempt = KaCallResolutionError:
       candidateCalls = []
       diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'next' on receiver of type 'Iterator'.>

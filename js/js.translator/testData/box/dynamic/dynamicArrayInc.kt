@@ -1,18 +1,9 @@
-// ISSUE: KT-65195, KT-87887
-// DUMP_IR
-
-fun jso(): dynamic = js("{}")
+// WITH_STDLIB
+fun <T> jso(): T = mutableMapOf<String, Int>() as T
 
 fun box(): String {
-    val obj = jso()
+    val obj = jso<dynamic>()
     obj["a"] = 2
     ++obj["a"]
-    if (obj["a"] != 3) return "Fail: prefix increment: ${obj["a"]}"
-    obj["a"]++
-    if (obj["a"] != 4) return "Fail: postfix increment: ${obj["a"]}"
-    --obj["a"]
-    if (obj["a"] != 3) return "Fail: prefix decrement: ${obj["a"]}"
-    obj["a"]--
-    if (obj["a"] != 2) return "Fail: postfix decrement: ${obj["a"]}"
     return "OK"
 }

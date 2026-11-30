@@ -17,8 +17,11 @@
 package androidx.compose.compiler.plugins.kotlin.analysis
 
 import androidx.compose.compiler.plugins.kotlin.AbstractComposeDiagnosticsTest
-import org.junit.jupiter.api.Test
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.JUnit4
 
+@RunWith(JUnit4::class)
 class RunCatchingComposableCheckerTests : AbstractComposeDiagnosticsTest() {
     @Test
     fun testTryCatchReporting001() {

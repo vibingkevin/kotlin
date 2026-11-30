@@ -14,22 +14,19 @@ import org.jetbrains.kotlin.cli.CliDiagnostics
 import org.jetbrains.kotlin.cli.report
 import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.io.canonicalPathString
-import org.jetbrains.kotlin.io.listDirectoryEntriesIfDirectoryExists
 import org.jetbrains.kotlin.konan.config.filesToCache
+import org.jetbrains.kotlin.konan.encodeKlibUniqueNameForCachePath
+import org.jetbrains.kotlin.konan.file.File
+import org.jetbrains.kotlin.konan.monolithicCacheDirectoryName
+import org.jetbrains.kotlin.konan.perFileCacheDirectoryName
 import org.jetbrains.kotlin.konan.target.CompilerOutputKind
 import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.library.KotlinLibrary
 import org.jetbrains.kotlin.library.isNativeStdlib
 import org.jetbrains.kotlin.library.uniqueName
+import java.nio.file.Files
 import java.nio.file.Path
-import kotlin.io.path.Path
-import kotlin.io.path.absolute
-import kotlin.io.path.absolutePathString
-import kotlin.io.path.bufferedReader
-import kotlin.io.path.exists
-import kotlin.io.path.name
-import kotlin.io.path.readBytes
-import kotlin.io.path.readLines
+import java.nio.file.Paths
 
 private class LibraryHashComputer {
     private val hashes = mutableListOf<FingerprintHash>()
@@ -52,9 +49,9 @@ class CachedLibraries(
         private val target: KonanTarget,
         allLibraries: List<KotlinLibrary>,
         explicitCaches: Map<KotlinLibrary, String>,
-        implicitCacheDirectories: List<Path>,
-        autoCacheDirectory: Path,
-        autoCacheableFrom: List<Path>,
+        implicitCacheDirectories: List<File>,
+        autoCacheDirectory: File,
+        autoCacheableFrom: List<File>,
         private val libraryToCache: KotlinLibrary?,
 ) {
     enum class Kind { DYNAMIC, STATIC, HEADER }
@@ -81,131 +78,144 @@ class CachedLibraries(
         }
 
         // Returns null when the metadata file is absent, which is the case for caches produced by compilers older than 2.2.20 (KT-87202).
-        protected fun readMetadataOrNull(directory: Path): CacheMetadata? {
-            val metadataFile = directory.resolve(METADATA_FILE_NAME)
-            if (!metadataFile.exists()) return null
+        protected fun readMetadataOrNull(directory: File): CacheMetadata? {
+            val metadataFile = directory.child(METADATA_FILE_NAME)
+            if (!metadataFile.exists) return null
             return metadataFile.bufferedReader().use {
                 CacheMetadataSerializer.deserialize(it)
             }
         }
 
         class Monolithic(target: KonanTarget, kind: Kind, path: String)
-            : Cache(target, kind, path, Path(path).parent.parent.absolutePathString())
+            : Cache(target, kind, path, File(path).parentFile.parentFile.absolutePath)
         {
-            fun getMetadataOrNull(): CacheMetadata? = readMetadataOrNull(Path(rootDirectory))
+            fun getMetadataOrNull(): CacheMetadata? = readMetadataOrNull(File(rootDirectory))
 
             override fun computeBitcodeDependencies(): List<DependenciesTracker.UnresolvedDependency> {
-                val directory = Path(path).absolute().parent
-                val data = directory.resolve(BITCODE_DEPENDENCIES_FILE_NAME).readLines()
+                val directory = File(path).absoluteFile.parentFile
+                val data = directory.child(BITCODE_DEPENDENCIES_FILE_NAME).readStrings()
                 return DependenciesSerializer.deserialize(path, data)
             }
 
             override fun computeBinariesPaths() = listOf(path)
 
             override fun computeSerializedInlineFunctionBodies() = mutableListOf<SerializedInlineFunctionReference>().also {
-                val directory = Path(path).absolute().parent.parent
-                val data = directory.resolve(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).resolve(INLINE_FUNCTION_BODIES_FILE_NAME).readBytes()
+                val directory = File(path).absoluteFile.parentFile.parentFile
+                val data = directory.child(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).child(INLINE_FUNCTION_BODIES_FILE_NAME).readBytes()
                 InlineFunctionBodyReferenceSerializer.deserializeTo(data, it)
             }
 
             override fun computeSerializedClassFields() = mutableListOf<SerializedClassFields>().also {
-                val directory = Path(path).absolute().parent.parent
-                val data = directory.resolve(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).resolve(CLASS_FIELDS_FILE_NAME).readBytes()
+                val directory = File(path).absoluteFile.parentFile.parentFile
+                val data = directory.child(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).child(CLASS_FIELDS_FILE_NAME).readBytes()
                 ClassFieldsSerializer.deserializeTo(data, it)
             }
 
             override fun computeSerializedEagerInitializedFiles() = mutableListOf<SerializedEagerInitializedFile>().also {
-                val directory = Path(path).absolute().parent.parent
-                val data = directory.resolve(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).resolve(EAGER_INITIALIZED_PROPERTIES_FILE_NAME).readBytes()
+                val directory = File(path).absoluteFile.parentFile.parentFile
+                val data = directory.child(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).child(EAGER_INITIALIZED_PROPERTIES_FILE_NAME).readBytes()
                 EagerInitializedPropertySerializer.deserializeTo(data, it)
             }
 
             override fun computeSerializedTrivialGetters() = mutableListOf<SerializedTrivialGetter>().also {
-                val directory = Path(path).absolute().parent.parent
-                val data = directory.resolve(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).resolve(TRIVIAL_GETTERS_FILE_NAME).readBytes()
+                val directory = File(path).absoluteFile.parentFile.parentFile
+                val data = directory.child(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).child(TRIVIAL_GETTERS_FILE_NAME).readBytes()
                 TrivialGettersSerializer.deserializeTo(data, it)
             }
         }
 
-        class PerFile(target: KonanTarget, kind: Kind, path: String, fileDirs: List<Path>, val complete: Boolean)
-            : Cache(target, kind, path, Path(path).absolutePathString())
+        class PerFile(target: KonanTarget, kind: Kind, path: String, fileDirs: List<File>, val complete: Boolean)
+            : Cache(target, kind, path, File(path).absolutePath)
         {
-            private val existingFileDirs = if (complete) fileDirs else fileDirs.filter { it.exists() }
+            private val existingFileDirs = if (complete) fileDirs else fileDirs.filter { it.exists }
 
             val fileIds: List<String> get() = existingFileDirs.map { it.name }
 
             private val perFileBitcodeDependencies by lazy {
                 existingFileDirs.associate {
-                    val data = it.resolve(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME).resolve(BITCODE_DEPENDENCIES_FILE_NAME).readLines()
-                    it.name to DependenciesSerializer.deserialize(it.absolutePathString(), data)
+                    val data = it.child(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME).child(BITCODE_DEPENDENCIES_FILE_NAME).readStrings()
+                    it.name to DependenciesSerializer.deserialize(it.absolutePath, data)
                 }
             }
+
+            /** Per-link lazy cache; [CacheBuilder] uses this from a single thread. */
+            private val symbolSnapshots = mutableMapOf<String, CacheSymbolDependencies.Snapshot?>()
+
+            internal fun symbolDepsPath(file: String): Path =
+                    Paths.get(path, file, PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME, CacheSymbolDependencies.FILE_NAME)
 
             fun getFileDependencies(file: String) =
                     perFileBitcodeDependencies[file] ?: error("File $file is not found in cache $path")
 
+            internal fun getSymbolSnapshot(file: String): CacheSymbolDependencies.Snapshot? {
+                if (file !in symbolSnapshots) {
+                    symbolSnapshots[file] = CacheSymbolDependencies.read(symbolDepsPath(file))
+                }
+                return symbolSnapshots[file]
+            }
+
             fun getFileBinaryPath(file: String) =
-                    Path(path).resolve(file).resolve(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME).resolve(getArtifactName(target, file, kind.toCompilerOutputKind())).let {
-                        require(it.exists()) { "File $file is not found in cache $path" }
-                        it.absolutePathString()
+                    File(path).child(file).child(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME).child(getArtifactName(target, file, kind.toCompilerOutputKind())).let {
+                        require(it.exists) { "File $file is not found in cache $path" }
+                        it.absolutePath
                     }
 
-            fun getMetadataOrNull(file: String): CacheMetadata? = readMetadataOrNull(Path(path).resolve(file))
+            fun getMetadataOrNull(file: String): CacheMetadata? = readMetadataOrNull(File(path).child(file))
 
             override fun computeBitcodeDependencies() = perFileBitcodeDependencies.values.flatten()
 
             override fun computeBinariesPaths() = existingFileDirs.map {
-                it.resolve(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME).resolve(getArtifactName(target, it.name, kind.toCompilerOutputKind())).absolutePathString()
+                it.child(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME).child(getArtifactName(target, it.name, kind.toCompilerOutputKind())).absolutePath
             }
 
             override fun computeSerializedInlineFunctionBodies() = mutableListOf<SerializedInlineFunctionReference>().also {
                 existingFileDirs.forEach { fileDir ->
-                    val data = fileDir.resolve(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).resolve(INLINE_FUNCTION_BODIES_FILE_NAME).readBytes()
+                    val data = fileDir.child(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).child(INLINE_FUNCTION_BODIES_FILE_NAME).readBytes()
                     InlineFunctionBodyReferenceSerializer.deserializeTo(data, it)
                 }
             }
 
             override fun computeSerializedClassFields() = mutableListOf<SerializedClassFields>().also {
                 existingFileDirs.forEach { fileDir ->
-                    val data = fileDir.resolve(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).resolve(CLASS_FIELDS_FILE_NAME).readBytes()
+                    val data = fileDir.child(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).child(CLASS_FIELDS_FILE_NAME).readBytes()
                     ClassFieldsSerializer.deserializeTo(data, it)
                 }
             }
 
             override fun computeSerializedEagerInitializedFiles() = mutableListOf<SerializedEagerInitializedFile>().also {
                 existingFileDirs.forEach { fileDir ->
-                    val data = fileDir.resolve(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).resolve(EAGER_INITIALIZED_PROPERTIES_FILE_NAME).readBytes()
+                    val data = fileDir.child(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).child(EAGER_INITIALIZED_PROPERTIES_FILE_NAME).readBytes()
                     EagerInitializedPropertySerializer.deserializeTo(data, it)
                 }
             }
 
             override fun computeSerializedTrivialGetters() = mutableListOf<SerializedTrivialGetter>().also {
                 existingFileDirs.forEach { fileDir ->
-                    val data = fileDir.resolve(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).resolve(TRIVIAL_GETTERS_FILE_NAME).readBytes()
+                    val data = fileDir.child(PER_FILE_CACHE_IR_LEVEL_DIR_NAME).child(TRIVIAL_GETTERS_FILE_NAME).readBytes()
                     TrivialGettersSerializer.deserializeTo(data, it)
                 }
             }
         }
     }
 
-    private fun Path.trySelectCacheFor(library: KotlinLibrary): Cache? {
+    private fun File.trySelectCacheFor(library: KotlinLibrary): Cache? {
         // See Linker.renameOutput why is it ok to have an empty cache directory.
-        val cacheDirContents = listDirectoryEntriesIfDirectoryExists().map { it.absolutePathString() }.toSet()
+        val cacheDirContents = listFilesOrEmpty.map { it.absolutePath }.toSet()
         if (cacheDirContents.isEmpty()) return null
-        val cacheBinaryPartDir = resolve(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME)
-        val cacheBinaryPartDirContents = cacheBinaryPartDir.listDirectoryEntriesIfDirectoryExists().map { it.absolutePathString() }.toSet()
+        val cacheBinaryPartDir = child(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME)
+        val cacheBinaryPartDirContents = cacheBinaryPartDir.listFilesOrEmpty.map { it.absolutePath }.toSet()
         val baseName = getCachedLibraryName(library)
-        val dynamicFile = cacheBinaryPartDir.resolve(getArtifactName(target, baseName, CompilerOutputKind.DYNAMIC_CACHE))
-        val staticFile = cacheBinaryPartDir.resolve(getArtifactName(target, baseName, CompilerOutputKind.STATIC_CACHE))
-        val headerFile = cacheBinaryPartDir.resolve(getArtifactName(target, baseName, CompilerOutputKind.HEADER_CACHE))
+        val dynamicFile = cacheBinaryPartDir.child(getArtifactName(target, baseName, CompilerOutputKind.DYNAMIC_CACHE))
+        val staticFile = cacheBinaryPartDir.child(getArtifactName(target, baseName, CompilerOutputKind.STATIC_CACHE))
+        val headerFile = cacheBinaryPartDir.child(getArtifactName(target, baseName, CompilerOutputKind.HEADER_CACHE))
 
-        if (dynamicFile.absolutePathString() in cacheBinaryPartDirContents && staticFile.absolutePathString() in cacheBinaryPartDirContents)
+        if (dynamicFile.absolutePath in cacheBinaryPartDirContents && staticFile.absolutePath in cacheBinaryPartDirContents)
             error("Both dynamic and static caches files cannot be in the same directory." +
-                    " Library: ${library.path}, path to cache: ${absolutePathString()}")
+                    " Library: ${library.path}, path to cache: $absolutePath")
         return when {
-            dynamicFile.absolutePathString() in cacheBinaryPartDirContents -> Cache.Monolithic(target, Kind.DYNAMIC, dynamicFile.absolutePathString())
-            staticFile.absolutePathString() in cacheBinaryPartDirContents -> Cache.Monolithic(target, Kind.STATIC, staticFile.absolutePathString())
-            headerFile.absolutePathString() in cacheBinaryPartDirContents -> Cache.Monolithic(target, Kind.HEADER, headerFile.absolutePathString())
+            dynamicFile.absolutePath in cacheBinaryPartDirContents -> Cache.Monolithic(target, Kind.DYNAMIC, dynamicFile.absolutePath)
+            staticFile.absolutePath in cacheBinaryPartDirContents -> Cache.Monolithic(target, Kind.STATIC, staticFile.absolutePath)
+            headerFile.absolutePath in cacheBinaryPartDirContents -> Cache.Monolithic(target, Kind.HEADER, headerFile.absolutePath)
             else -> {
                 // When the per-file cache of a library is being rebuilt in parallel (one fragment per dirty file),
                 // FinalizeCachePhase renames each file dir atomically over the old one, producing a brief window
@@ -217,11 +227,11 @@ class CachedLibraries(
                     filesToCache.zip(fqNames) { filePath, fqName -> cacheFileId(fqName, filePath) }.toSet()
                 } ?: emptySet()
                 val libraryFileDirs = library.getFilesWithFqNames().map { (filePath, fqName) ->
-                    resolve(cacheFileId(fqName, filePath))
+                    child(cacheFileId(fqName, filePath))
                 }
-                Cache.PerFile(target, Kind.STATIC, absolutePathString(),
+                Cache.PerFile(target, Kind.STATIC, absolutePath,
                         libraryFileDirs.filterNot { it.name in fileIdsToCache },
-                        complete = cacheDirContents.containsAll(libraryFileDirs.map { it.absolutePathString() }))
+                        complete = cacheDirContents.containsAll(libraryFileDirs.map { it.absolutePath }))
             }
         }
     }
@@ -229,11 +239,11 @@ class CachedLibraries(
     private val uniqueNameToLibrary = allLibraries.associateBy { it.uniqueName }
     private val uniqueNameToHash = mutableMapOf<String, FingerprintHash>()
 
-    private val cacheNameToImplicitDirMapping: Map<String, Path> =
-            implicitCacheDirectories.flatMap { dir -> dir.listDirectoryEntriesIfDirectoryExists().map { it.name to it } }
+    private val cacheNameToImplicitDirMapping: Map<String, File> =
+            implicitCacheDirectories.flatMap { dir -> dir.listFilesOrEmpty.map { it.name to it } }
                     .toMap()
 
-    private fun KotlinLibrary.trySelectCacheAt(dirBuilder: (String) -> Path?) =
+    private fun KotlinLibrary.trySelectCacheAt(dirBuilder: (String) -> File?) =
             sequenceOf(getPerFileCachedLibraryName(this), getCachedLibraryName(this))
                     .map(dirBuilder)
                     .mapNotNull { it?.trySelectCacheFor(this) }
@@ -243,15 +253,15 @@ class CachedLibraries(
         val explicitPath = explicitCaches[library]
 
         val cache = if (explicitPath != null) {
-            Path(explicitPath).trySelectCacheFor(library)
+            File(explicitPath).trySelectCacheFor(library)
                     ?: error("No cache found for library ${library.path} at $explicitPath")
         } else {
             val libraryPath = library.path.canonicalPathString()
             library.trySelectCacheAt { cacheNameToImplicitDirMapping[it] }
-                    ?: autoCacheDirectory.takeIf { autoCacheableFrom.any { libraryPath.startsWith(it.canonicalPathString()) } }
+                    ?: autoCacheDirectory.takeIf { autoCacheableFrom.any { libraryPath.startsWith(it.canonicalPath) } }
                             ?.let {
                                 val dir = computeLibraryCacheDirectory(it, library, uniqueNameToLibrary, uniqueNameToHash)
-                                library.trySelectCacheAt { cacheName -> dir.resolve(cacheName) }
+                                library.trySelectCacheAt { cacheName -> dir.child(cacheName) }
                             }
         }
 
@@ -290,9 +300,12 @@ class CachedLibraries(
     }
 
     companion object {
-        fun getPerFileCachedLibraryName(library: KotlinLibrary): String = "${library.uniqueName}-per-file-cache"
+        /** `com.example:kotlinApp-per-file-cache` → `com.example@kotlinApp-per-file-cache` (see CachePathSanitize). */
+        fun getPerFileCachedLibraryName(library: KotlinLibrary): String =
+                perFileCacheDirectoryName(library.uniqueName)
+
         fun getCachedLibraryName(library: KotlinLibrary): String = getCachedLibraryName(library.uniqueName)
-        fun getCachedLibraryName(libraryName: String): String = "$libraryName-cache"
+        fun getCachedLibraryName(libraryName: String): String = monolithicCacheDirectoryName(libraryName)
 
         private fun computeLibraryHash(library: KotlinLibrary, librariesHashes: MutableMap<String, FingerprintHash>) =
                 librariesHashes.getOrPut(library.uniqueName) {
@@ -313,14 +326,51 @@ class CachedLibraries(
         }
 
         fun computeLibraryCacheDirectory(
-                baseCacheDirectory: Path,
+                baseCacheDirectory: File,
                 library: KotlinLibrary,
                 allLibraries: Map<String, KotlinLibrary>,
                 librariesHashes: MutableMap<String, FingerprintHash>,
-        ): Path {
+        ): File {
             val dependencies = library.getAllTransitiveDependencies(allLibraries)
             val fingerprintHash = computeDependenciesFingerprint(listOf(library) + dependencies, librariesHashes)
-            return baseCacheDirectory.resolve(library.uniqueName).resolve(fingerprintHash.toString())
+            return baseCacheDirectory.child(encodeKlibUniqueNameForCachePath(library.uniqueName)).child(fingerprintHash.toString())
+        }
+
+        /**
+         * Open a cache directory that was just materialized (e.g. by remote IC pull).
+         * Unlike the constructor scan, this does not filter out in-progress [filesToCache] units.
+         */
+        fun openCacheDirectory(target: KonanTarget, library: KotlinLibrary, directory: File): Cache? {
+            if (!directory.exists) return null
+            val cacheDirContents = directory.listFilesOrEmpty.map { it.absolutePath }.toSet()
+            if (cacheDirContents.isEmpty()) return null
+            val cacheBinaryPartDir = directory.child(PER_FILE_CACHE_BINARY_LEVEL_DIR_NAME)
+            val cacheBinaryPartDirContents = cacheBinaryPartDir.listFilesOrEmpty.map { it.absolutePath }.toSet()
+            val baseName = getCachedLibraryName(library)
+            val dynamicFile = cacheBinaryPartDir.child(getArtifactName(target, baseName, CompilerOutputKind.DYNAMIC_CACHE))
+            val staticFile = cacheBinaryPartDir.child(getArtifactName(target, baseName, CompilerOutputKind.STATIC_CACHE))
+            val headerFile = cacheBinaryPartDir.child(getArtifactName(target, baseName, CompilerOutputKind.HEADER_CACHE))
+            return when {
+                dynamicFile.absolutePath in cacheBinaryPartDirContents ->
+                    Cache.Monolithic(target, Kind.DYNAMIC, dynamicFile.absolutePath)
+                staticFile.absolutePath in cacheBinaryPartDirContents ->
+                    Cache.Monolithic(target, Kind.STATIC, staticFile.absolutePath)
+                headerFile.absolutePath in cacheBinaryPartDirContents ->
+                    Cache.Monolithic(target, Kind.HEADER, headerFile.absolutePath)
+                else -> {
+                    val libraryFileDirs = library.getFilesWithFqNames().map { (filePath, fqName) ->
+                        directory.child(cacheFileId(fqName, filePath))
+                    }
+                    if (libraryFileDirs.none { it.exists }) return null
+                    Cache.PerFile(
+                            target,
+                            Kind.STATIC,
+                            directory.absolutePath,
+                            libraryFileDirs,
+                            complete = cacheDirContents.containsAll(libraryFileDirs.map { it.absolutePath }),
+                    )
+                }
+            }
         }
 
         const val PER_FILE_CACHE_IR_LEVEL_DIR_NAME = "ir"

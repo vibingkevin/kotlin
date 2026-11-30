@@ -143,7 +143,7 @@ class NonBackingFieldUnstableVarProp {
     get() {
       TODO()
     }
-    set(value: Unstable) {
+    set(value) {
     }
   val %stable: Int = 0
     get() {
@@ -154,25 +154,10 @@ class NonBackingFieldUnstableVarProp {
 class StableDelegateProp {
   var p1: StableDelegate = StableDelegate()
     get() {
-      return field.getValue(<this>, ::p1 {
-        fun p1(p0: StableDelegateProp): Int {
-          return p0.p1
-        }
-        fun p1(p0: StableDelegateProp, value: Int) {
-          return p0.p1 = value
-        }
-      }
-      )
+      return field.getValue(<this>, ::p1)
     }
-    set(<set-?>: Int) {
-      return field.setValue(<this>, ::p1 {
-        fun p1(p0: StableDelegateProp): Int {
-          return p0.p1
-        }
-        fun p1(p0: StableDelegateProp, value: Int) {
-          return p0.p1 = value
-        }
-      }, <set-?>)
+    set(value) {
+      return field.setValue(<this>, ::p1, <set-?>)
     }
   val %stable: Int = 0
     get() {
@@ -183,25 +168,10 @@ class StableDelegateProp {
 class UnstableDelegateProp {
   var p1: UnstableDelegate = UnstableDelegate()
     get() {
-      return field.getValue(<this>, ::p1 {
-        fun p1(p0: UnstableDelegateProp): Int {
-          return p0.p1
-        }
-        fun p1(p0: UnstableDelegateProp, value: Int) {
-          return p0.p1 = value
-        }
-      }
-      )
+      return field.getValue(<this>, ::p1)
     }
-    set(<set-?>: Int) {
-      return field.setValue(<this>, ::p1 {
-        fun p1(p0: UnstableDelegateProp): Int {
-          return p0.p1
-        }
-        fun p1(p0: UnstableDelegateProp, value: Int) {
-          return p0.p1 = value
-        }
-      }, <set-?>)
+    set(value) {
+      return field.setValue(<this>, ::p1, <set-?>)
     }
   val %stable: Int = 8
     get() {

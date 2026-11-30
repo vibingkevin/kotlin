@@ -1,13 +1,10 @@
 // RUN_PIPELINE_TILL: BACKEND
-// ISSUE: KT-81816
+// DIAGNOSTICS: -DEBUG_INFO_SMARTCAST
 
 val nullableInt: Int? get() = null
-fun error(msg: String): Nothing = null!!
-fun unreachable() {}
 
 fun test1(): Int {
     return nullableInt?.let { return it } ?: 0
-    <!UNREACHABLE_CODE!>unreachable()<!>
 }
 
 fun test2(): Int {
@@ -17,21 +14,6 @@ fun test2(): Int {
     } else {
         0
     }
-    <!UNREACHABLE_CODE!>unreachable()<!>
-}
-
-fun test3(a: Int?): Any? {
-    a?.let {
-        return a
-    } ?: return null
-    <!UNREACHABLE_CODE!>unreachable()<!>
-}
-
-fun test4(a: Int?) {
-    a?.let {
-        return
-    } ?: error("null a")
-    <!UNREACHABLE_CODE!>unreachable()<!>
 }
 
 /* GENERATED_FIR_TAGS: elvisExpression, equalityExpression, functionDeclaration, getter, ifExpression, integerLiteral,

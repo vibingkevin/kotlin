@@ -1,8 +1,6 @@
 KaKotlinPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: KaBackingFieldSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -20,14 +18,11 @@ KaKotlinPropertySymbol:
     name: field
     origin: PROPERTY_BACKING_FIELD
     owningProperty: KaKotlinPropertySymbol(<local>/column)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     visibility: PRIVATE
     getDispatchReceiver(): KaUsualClassType:
       annotations: []
@@ -42,7 +37,6 @@ KaKotlinPropertySymbol:
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -59,10 +53,7 @@ KaKotlinPropertySymbol:
     location: PROPERTY
     modality: FINAL
     origin: PLUGIN
-    psi: null
-    realPsi: null
     receiverParameter: KaReceiverParameterSymbol:
-      anchorPsi: null
       annotations: []
       callableId: null
       contextParameters: []
@@ -79,8 +70,6 @@ KaKotlinPropertySymbol:
       name: <receiver>
       origin: PLUGIN
       owningCallableSymbol: KaKotlinPropertySymbol(<local>/column)
-      psi: null
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
@@ -91,7 +80,6 @@ KaKotlinPropertySymbol:
             type: <local>/Schema1
         ]
         type: DataFrame<<local>/Schema1>
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: null
@@ -102,7 +90,6 @@ KaKotlinPropertySymbol:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: LOCAL
     getDispatchReceiver(): KaUsualClassType:
@@ -113,7 +100,6 @@ KaKotlinPropertySymbol:
     getContainingJvmClassName: null
     getContainingModule: KaScriptModule "Script generatedScriptLocalClass.kts"
     deprecation: null
-    javaMethodName: getColumn
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -126,6 +112,7 @@ KaKotlinPropertySymbol:
   isExpect: false
   isExtension: true
   isExternal: false
+  isFromPrimaryConstructor: false
   isLateInit: false
   isOverride: false
   isStatic: false
@@ -134,11 +121,7 @@ KaKotlinPropertySymbol:
   modality: FINAL
   name: column
   origin: PLUGIN
-  primaryConstructorParameter: null
-  psi: null
-  realPsi: null
   receiverParameter: KaReceiverParameterSymbol:
-    anchorPsi: null
     annotations: []
     callableId: null
     contextParameters: []
@@ -155,8 +138,6 @@ KaKotlinPropertySymbol:
     name: <receiver>
     origin: PLUGIN
     owningCallableSymbol: KaKotlinPropertySymbol(<local>/column)
-    psi: null
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
@@ -167,7 +148,6 @@ KaKotlinPropertySymbol:
           type: <local>/Schema1
       ]
       type: DataFrame<<local>/Schema1>
-    typeParameters: []
     visibility: PUBLIC
     getContainingFileSymbol: null
     getContainingJvmClassName: null
@@ -189,5 +169,7 @@ KaKotlinPropertySymbol:
   getContainingJvmClassName: null
   getContainingModule: KaScriptModule "Script generatedScriptLocalClass.kts"
   deprecation: null
+  javaGetterName: getColumn
+  javaSetterName: null
   isInline: false
   importableFqName: null

@@ -4,13 +4,15 @@ description = "kotlinp-jvm"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
     id("java-test-fixtures")
 }
 
-val shadows = configurations.create("shadows")
+val shadows by configurations.creating
 
 dependencies {
     compileOnly(project(":kotlin-metadata"))
@@ -47,7 +49,7 @@ projectTests {
     testData(project(":compiler").isolated, "testData/loadJava")
     testData(project(":compiler").isolated, "testData/serialization")
 
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 
     testGenerator("org.jetbrains.kotlin.kotlinp.jvm.test.GenerateKotlinpTestsKt", generateTestsInBuildDirectory = true)
 
@@ -60,7 +62,7 @@ projectTests {
     withScriptingPlugin()
 }
 
-val shadowJar = tasks.register<ShadowJar>("shadowJar") {
+val shadowJar by task<ShadowJar> {
     archiveClassifier.set("shadow")
     archiveVersion.set("")
     configurations = listOf(shadows)

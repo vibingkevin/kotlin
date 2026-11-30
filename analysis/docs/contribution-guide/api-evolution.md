@@ -11,8 +11,7 @@ The Analysis API consists of several interconnected components, each serving a s
     - Foundation layer providing syntax tree representation through [`KtElement`](../../../compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtElement.kt)
     hierarchy
     - Uses `Kt` prefix (compared to `Ka` for Analysis API)
-    - Has own stability annotations mirroring the Analysis API ones: `@KtExperimentalApi`, `@KtImplementationDetail`, `@KtNonPublicApi`,
-    `@KtIdeApi`, `@KtPlatformInterface`, `@KtSpi`, and `@KtSpiExtensionPoint`
+    - Has own stability annotations: `@KtExperimentalApi`, `@KtImplementationDetail`, `@KtNonPublicApi`
     - Key entities: [`KtFile`](../../../compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtFile.kt),
     [`KtDeclaration`](../../../compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtDeclaration.java),
     and [`KtExpression`](../../../compiler/psi/psi-api/src/org/jetbrains/kotlin/psi/KtExpression.java)
@@ -73,7 +72,7 @@ Every part of the Analysis API falls under one of these stability categories:
     - No compatibility guarantees between versions
     - Reserved for internal use only
     - Applies to
-        - Implementation of the Analysis API
+        - *K1* and *K2* implementations of the Analysis API
         - *Platform Interface* implementations
         - *Low-level API*
         - *Light Classes* (unless explicitly exposed in the *Analysis API Surface*)
@@ -81,12 +80,8 @@ Every part of the Analysis API falls under one of these stability categories:
         - Declarations annotated with `@KaImplementationDetail`
 
 > [!NOTE]
-> PSI uses parallel annotations: `@KtExperimentalApi`, `@KtImplementationDetail`, `@KtNonPublicApi`, `@KtIdeApi`, `@KtSpi`, and
-> `@KtSpiExtensionPoint`.
-> `@KtPlatformInterface` is parallel in name only: since the Kotlin PSI has no platform layer of its own, it marks the contract with the
-> Analysis API engine and its platform implementations.
+> PSI uses parallel annotations: `@KtExperimentalApi`, `@KtImplementationDetail`, `@KtNonPublicApi`.
 > The `@KtPsiInconsistencyHandling` annotation marks code handling inconsistent PSI states (no Analysis API equivalent).
-> See [Kotlin PSI Markers](api-development.md#kotlin-psi-markers) for the full mapping.
 
 ## Adding New APIs
 
@@ -100,6 +95,9 @@ This process protects both API designers and users from the cost of breaking cha
 - **Mark with `@KaExperimentalApi`**  
   This annotation serves as both a compiler warning and documentation that the API may change.
   Users must explicitly opt-in, ensuring they understand the risks.
+
+- **Choose whether to implement for both K1 and K2**  
+  If K1 support is impractical, use `@KaK1Unsupported` with clear documentation.
 
 - **Provide comprehensive documentation and tests**  
   Experimental doesn't mean untested. Include edge cases, error conditions, and usage examples.

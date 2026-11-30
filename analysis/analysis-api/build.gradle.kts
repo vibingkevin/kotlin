@@ -1,12 +1,14 @@
-import org.jetbrains.kotlin.build.foreign.registerForeignClassUsageTasks
+import org.jetbrains.kotlin.build.foreign.CheckForeignClassUsageTask
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("kotlin-git.gradle-build-conventions.foreign-class-usage-checker")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 kotlin {
@@ -22,10 +24,12 @@ dependencies {
     compileOnly(project(":compiler:psi:psi-api"))
     compileOnly(project(":core:compiler.common"))
     compileOnly(project(":core:compiler.common.jvm"))
+    compileOnly(project(":core:compiler.common.js"))
     implementation(kotlinxCollectionsImmutable())
 
     api(intellijCore())
-    implementation(libs.intellij.asm)
+    api(libs.intellij.asm)
+    api(libs.guava)
 
     testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter.api)
@@ -69,12 +73,12 @@ projectTests {
     testCodebaseTask()
 }
 
-registerForeignClassUsageTasks {
+val checkForeignClassUsage by tasks.registering(CheckForeignClassUsageTask::class) {
     outputFile = file("api/analysis-api.foreign")
     nonPublicMarkers.addAll(stableNonPublicMarkers)
 }
 
-registerForeignClassUsageTasks(nameSuffix = "Unstable") {
+val checkForeignClassUsageUnstable by tasks.registering(CheckForeignClassUsageTask::class) {
     outputFile = file("api-unstable/analysis-api.foreign")
     nonPublicMarkers.addAll(unstableNonPublicMarkers)
 }

@@ -2,8 +2,7 @@
   KtNameReferenceExpression(192,195): 'foo'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var foo: @EnhancedNullability Foo<kotlin.String!>
       ]
@@ -12,8 +11,7 @@
   KtNameReferenceExpression(211,214): 'foo'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var foo: @EnhancedNullability Foo<kotlin.String!>
       ]
@@ -22,8 +20,7 @@
   KtNameReferenceExpression(329,332): 'foo'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var foo: @EnhancedNullability Foo<kotlin.String!>
       ]

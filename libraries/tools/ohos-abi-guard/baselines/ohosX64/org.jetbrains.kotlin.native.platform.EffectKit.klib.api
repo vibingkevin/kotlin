@@ -1,0 +1,43 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.EffectKit>
+final class platform.ArkGraphics2D.EffectKit/OH_Filter_ColorMatrix : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.EffectKit/OH_Filter_ColorMatrix|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.EffectKit/OH_Filter_ColorMatrix.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val val // platform.ArkGraphics2D.EffectKit/OH_Filter_ColorMatrix.val|{}val[100]
+        final fun <get-val>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.ArkGraphics2D.EffectKit/OH_Filter_ColorMatrix.val.<get-val>|<get-val>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.EffectKit/OH_Filter_ColorMatrix.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=80) */
+}
+
+final const val platform.ArkGraphics2D.EffectKit/CLAMP // platform.ArkGraphics2D.EffectKit/CLAMP|{}CLAMP[100]
+    final fun platform.ArkGraphics2D.EffectKit/<get-CLAMP>(): kotlin/UInt // platform.ArkGraphics2D.EffectKit/CLAMP.<get-CLAMP>|<get-CLAMP>(){}[100]
+final const val platform.ArkGraphics2D.EffectKit/DECAL // platform.ArkGraphics2D.EffectKit/DECAL|{}DECAL[100]
+    final fun platform.ArkGraphics2D.EffectKit/<get-DECAL>(): kotlin/UInt // platform.ArkGraphics2D.EffectKit/DECAL.<get-DECAL>|<get-DECAL>(){}[100]
+final const val platform.ArkGraphics2D.EffectKit/EFFECT_BAD_PARAMETER // platform.ArkGraphics2D.EffectKit/EFFECT_BAD_PARAMETER|{}EFFECT_BAD_PARAMETER[100]
+    final fun platform.ArkGraphics2D.EffectKit/<get-EFFECT_BAD_PARAMETER>(): kotlin/UInt // platform.ArkGraphics2D.EffectKit/EFFECT_BAD_PARAMETER.<get-EFFECT_BAD_PARAMETER>|<get-EFFECT_BAD_PARAMETER>(){}[100]
+final const val platform.ArkGraphics2D.EffectKit/EFFECT_SUCCESS // platform.ArkGraphics2D.EffectKit/EFFECT_SUCCESS|{}EFFECT_SUCCESS[100]
+    final fun platform.ArkGraphics2D.EffectKit/<get-EFFECT_SUCCESS>(): kotlin/UInt // platform.ArkGraphics2D.EffectKit/EFFECT_SUCCESS.<get-EFFECT_SUCCESS>|<get-EFFECT_SUCCESS>(){}[100]
+final const val platform.ArkGraphics2D.EffectKit/EFFECT_UNKNOWN_ERROR // platform.ArkGraphics2D.EffectKit/EFFECT_UNKNOWN_ERROR|{}EFFECT_UNKNOWN_ERROR[100]
+    final fun platform.ArkGraphics2D.EffectKit/<get-EFFECT_UNKNOWN_ERROR>(): kotlin/UInt // platform.ArkGraphics2D.EffectKit/EFFECT_UNKNOWN_ERROR.<get-EFFECT_UNKNOWN_ERROR>|<get-EFFECT_UNKNOWN_ERROR>(){}[100]
+final const val platform.ArkGraphics2D.EffectKit/EFFECT_UNSUPPORTED_OPERATION // platform.ArkGraphics2D.EffectKit/EFFECT_UNSUPPORTED_OPERATION|{}EFFECT_UNSUPPORTED_OPERATION[100]
+    final fun platform.ArkGraphics2D.EffectKit/<get-EFFECT_UNSUPPORTED_OPERATION>(): kotlin/UInt // platform.ArkGraphics2D.EffectKit/EFFECT_UNSUPPORTED_OPERATION.<get-EFFECT_UNSUPPORTED_OPERATION>|<get-EFFECT_UNSUPPORTED_OPERATION>(){}[100]
+final const val platform.ArkGraphics2D.EffectKit/MIRROR // platform.ArkGraphics2D.EffectKit/MIRROR|{}MIRROR[100]
+    final fun platform.ArkGraphics2D.EffectKit/<get-MIRROR>(): kotlin/UInt // platform.ArkGraphics2D.EffectKit/MIRROR.<get-MIRROR>|<get-MIRROR>(){}[100]
+final const val platform.ArkGraphics2D.EffectKit/REPEAT // platform.ArkGraphics2D.EffectKit/REPEAT|{}REPEAT[100]
+    final fun platform.ArkGraphics2D.EffectKit/<get-REPEAT>(): kotlin/UInt // platform.ArkGraphics2D.EffectKit/REPEAT.<get-REPEAT>|<get-REPEAT>(){}[100]
+
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_Blur(kotlinx.cinterop/CValuesRef<cnames.structs/OH_Filter>?, kotlin/Float): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_Blur|OH_Filter_Blur(kotlinx.cinterop.CValuesRef<cnames.structs.OH_Filter>?;kotlin.Float){}[100]
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_BlurWithTileMode(kotlinx.cinterop/CValuesRef<cnames.structs/OH_Filter>?, kotlin/Float, kotlin/UInt): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_BlurWithTileMode|OH_Filter_BlurWithTileMode(kotlinx.cinterop.CValuesRef<cnames.structs.OH_Filter>?;kotlin.Float;kotlin.UInt){}[100]
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_Brighten(kotlinx.cinterop/CValuesRef<cnames.structs/OH_Filter>?, kotlin/Float): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_Brighten|OH_Filter_Brighten(kotlinx.cinterop.CValuesRef<cnames.structs.OH_Filter>?;kotlin.Float){}[100]
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_CreateEffect(kotlinx.cinterop/CValuesRef<cnames.structs/OH_PixelmapNative>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_Filter>>>?): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_CreateEffect|OH_Filter_CreateEffect(kotlinx.cinterop.CValuesRef<cnames.structs.OH_PixelmapNative>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_Filter>>>?){}[100]
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_GetEffectPixelMap(kotlinx.cinterop/CValuesRef<cnames.structs/OH_Filter>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OH_PixelmapNative>>>?): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_GetEffectPixelMap|OH_Filter_GetEffectPixelMap(kotlinx.cinterop.CValuesRef<cnames.structs.OH_Filter>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OH_PixelmapNative>>>?){}[100]
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_GrayScale(kotlinx.cinterop/CValuesRef<cnames.structs/OH_Filter>?): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_GrayScale|OH_Filter_GrayScale(kotlinx.cinterop.CValuesRef<cnames.structs.OH_Filter>?){}[100]
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_Invert(kotlinx.cinterop/CValuesRef<cnames.structs/OH_Filter>?): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_Invert|OH_Filter_Invert(kotlinx.cinterop.CValuesRef<cnames.structs.OH_Filter>?){}[100]
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_Release(kotlinx.cinterop/CValuesRef<cnames.structs/OH_Filter>?): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_Release|OH_Filter_Release(kotlinx.cinterop.CValuesRef<cnames.structs.OH_Filter>?){}[100]
+final fun platform.ArkGraphics2D.EffectKit/OH_Filter_SetColorMatrix(kotlinx.cinterop/CValuesRef<cnames.structs/OH_Filter>?, kotlinx.cinterop/CValuesRef<platform.ArkGraphics2D.EffectKit/OH_Filter_ColorMatrix>?): kotlin/UInt // platform.ArkGraphics2D.EffectKit/OH_Filter_SetColorMatrix|OH_Filter_SetColorMatrix(kotlinx.cinterop.CValuesRef<cnames.structs.OH_Filter>?;kotlinx.cinterop.CValuesRef<platform.ArkGraphics2D.EffectKit.OH_Filter_ColorMatrix>?){}[100]

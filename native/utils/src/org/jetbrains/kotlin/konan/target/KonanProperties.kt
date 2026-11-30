@@ -22,7 +22,6 @@ import org.jetbrains.kotlin.konan.target.Configurables
 import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.kotlin.konan.util.*
 import java.io.File
-import java.util.Properties
 
 interface TargetableExternalStorage {
     fun targetString(key: String): String?
@@ -38,7 +37,7 @@ interface TargetableExternalStorage {
 abstract class KonanPropertiesLoader(
     override val target: KonanTarget,
     val properties: Properties,
-    protected val dependenciesRoot: String?,
+    private val dependenciesRoot: String?,
     private val host: KonanTarget = HostManager.host,
     private val progressCallback: ProgressCallback,
 ) : Configurables {
@@ -66,6 +65,7 @@ abstract class KonanPropertiesLoader(
 
     private fun compilerDependencies(): List<String> = listOfNotNull(
         getPredefinedDependencyOrNull("LLVM home", this::llvmHome, predefinedLlvmDistributions),
+        getPredefinedDependencyOrNull("Host LLVM home",{ hostString("llvmHome") },predefinedLlvmDistributions,),
         getPredefinedDependencyOrNull("libffi version", this::libffiDir, predefinedLibffiVersions)
     )
 

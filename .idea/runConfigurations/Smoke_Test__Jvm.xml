@@ -16,7 +16,7 @@
       </option>
       <option name="taskNames">
         <list>
-          <option value=":jvmCodegenTest" />
+          <option value=":compilerTest" />
           <option value=":jvmCompilerIntegrationTest" />
         </list>
       </option>

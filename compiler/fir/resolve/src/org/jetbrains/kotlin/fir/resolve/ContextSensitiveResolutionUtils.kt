@@ -6,7 +6,7 @@
 package org.jetbrains.kotlin.fir.resolve
 
 import org.jetbrains.kotlin.KtFakeSourceElementKind
-import org.jetbrains.kotlin.fir.declarations.utils.isCompanion
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.diagnostics.ConeDiagnostic
 import org.jetbrains.kotlin.fir.expressions.*
 import org.jetbrains.kotlin.fir.expressions.builder.buildPropertyAccessExpression
@@ -14,14 +14,11 @@ import org.jetbrains.kotlin.fir.references.FirErrorNamedReference
 import org.jetbrains.kotlin.fir.references.FirResolvedErrorReference
 import org.jetbrains.kotlin.fir.references.FirResolvedNamedReference
 import org.jetbrains.kotlin.fir.references.builder.buildSimpleNamedReference
-import org.jetbrains.kotlin.fir.references.symbol
 import org.jetbrains.kotlin.fir.resolve.calls.candidate.FirErrorReferenceWithCandidate
 import org.jetbrains.kotlin.fir.resolve.diagnostics.*
 import org.jetbrains.kotlin.fir.resolve.transformers.appendNonFatalDiagnostics
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirCallableSymbol
-import org.jetbrains.kotlin.fir.symbols.impl.FirPropertySymbol
-import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.resolve.calls.tower.CandidateApplicability
 
@@ -62,15 +59,6 @@ fun BodyResolveComponents.runContextSensitiveResolutionForPropertyAccess(
                 val newCalleeReference = newExpression.calleeReference
                 val shouldTake = newCalleeReference is FirResolvedNamedReference && newCalleeReference !is FirResolvedErrorReference
                 if (shouldTake) {
-                    if (newExpression.extensionReceiver === additionalQualifier) {
-                        // By KEEP, we have to filter here properties with extension receiver
-                        if (!isValidContextSensitiveResolutionToExtension(
-                                newCalleeReference, newExpression.dispatchReceiver, representativeClass
-                            )
-                        ) {
-                            return null
-                        }
-                    }
                     newCalleeReference.replaceResolvedSymbolOrigin(FirResolvedSymbolOrigin.ContextSensitive)
                 }
                 shouldTake
@@ -90,25 +78,6 @@ fun BodyResolveComponents.runContextSensitiveResolutionForPropertyAccess(
     }
 
     return null
-}
-
-fun BodyResolveComponents.isValidContextSensitiveResolutionToExtension(
-    calleeReference: FirResolvedNamedReference,
-    calleeDispatchReceiver: FirExpression?,
-    contextRepresentativeClass: FirRegularClassSymbol,
-): Boolean {
-    val newResolvedSymbol = calleeReference.symbol as? FirPropertySymbol
-    // We shouldn't have declaration-site dispatch receiver matched with use-site resolved qualifier
-    // (imported from object seems the only case here)
-    if (newResolvedSymbol?.dispatchReceiverType != null && calleeDispatchReceiver is FirResolvedQualifier) {
-        return false
-    }
-    // Only properties extending the static and companion object scopes of the contextual types are included
-    val receiverOfNewResolvedSymbol =
-        (newResolvedSymbol?.receiverParameterSymbol?.resolvedType?.toSymbol() as? FirRegularClassSymbol)?.let {
-            if (it.isCompanion) it.getContainingClassSymbol() as? FirRegularClassSymbol else it
-        }
-    return receiverOfNewResolvedSymbol === contextRepresentativeClass
 }
 
 fun FirPropertyAccessExpression.shouldBeResolvedInContextSensitiveMode(): Boolean {
@@ -131,7 +100,6 @@ private fun ConeDiagnostic.meansNoAvailableCandidate(): Boolean =
         is ConeAmbiguityError -> candidates.all {
             it.applicability == CandidateApplicability.HIDDEN || it.applicability == CandidateApplicability.K2_VISIBILITY_ERROR
         }
-        is ConeInapplicableWrongReceiver -> true
         else -> false
     }
 

@@ -14,7 +14,6 @@ import org.jetbrains.kotlin.metadata.jvm.deserialization.JvmProtoBufUtil
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.NameUtils
-import org.jetbrains.kotlin.types.model.TypeConstructorMarker
 import java.lang.reflect.GenericArrayType
 import java.lang.reflect.ParameterizedType
 import java.lang.reflect.Type
@@ -85,15 +84,11 @@ internal class TypeParameterTable private constructor(
                 KTypeParameterImpl(unbound, km.name, km.variance.toKVariance(), km.isReified)
             }
             val map = kmTypeParameters.withIndex().associate { (index, km) -> km.id to kTypeParameters[index] }
-            // If we're creating type parameters of a callable that is a fake override, their upper bounds should be substituted with the
-            // callable's type substitutor.
-            val substitutor = (container as? ReflectKCallable<*>)?.overriddenStorage?.getTypeSubstitutor(kTypeParameters, container.name)
             return TypeParameterTable(kTypeParameters, map, parent).also { table ->
                 for ((i, typeParameter) in kTypeParameters.withIndex()) {
                     typeParameter.upperBounds = kmTypeParameters[i].upperBounds.map {
                         // Upper bounds of type parameters should always have underlying wrapper (not primitive) classes.
-                        val type = it.toKType(classLoader, table, forceWrapperClass = true)
-                        substitutor?.substituteTopLevelType(type) ?: type
+                        it.toKType(classLoader, table, forceWrapperClass = true)
                     }.ifEmpty { listOf(StandardKTypes.NULLABLE_ANY) }
                 }
             }
@@ -144,18 +139,16 @@ internal fun KmType.toKType(
         (classifier as? KmClassifier.Class)?.name == "kotlin/Nothing",
         isSuspend,
         classifier.toMutableCollectionKClass(kClassifier),
-        computeJavaType?.let { lazy(PUBLICATION, it) },
+        computeJavaType,
     )
     if (isSuspend) {
         // Suspend function types are represented in metadata in a non-trivial way, see kdoc on [KmType.isSuspend].
         result = unwrapSuspendFunctionType(result, computeJavaType)
             ?: throw KotlinReflectionInternalError("Invalid suspend function type: $result")
     }
-    flexibleTypeUpperBound?.let { upperBound ->
-        if (upperBound.typeFlexibilityId == JvmProtoBufUtil.PLATFORM_TYPE_ID) {
-            return FlexibleKType.create(
-                result, upperBound.type.toKType(classLoader, typeParameterTable), isRaw, computeJavaType?.let { lazy(PUBLICATION, it) },
-            )
+    flexibleTypeUpperBound?.let {
+        if (it.typeFlexibilityId == JvmProtoBufUtil.PLATFORM_TYPE_ID) {
+            return FlexibleKType.create(result, it.type.toKType(classLoader, typeParameterTable), isRaw, computeJavaType)
         }
     }
     return result
@@ -176,7 +169,7 @@ private fun unwrapSuspendFunctionType(type: SimpleKType, computeJavaType: (() ->
         type.isNothingType,
         isSuspendFunctionType = true,
         type.mutableCollectionClass,
-        computeJavaType?.let { lazy(PUBLICATION, it) },
+        computeJavaType,
     )
 }
 
@@ -224,7 +217,7 @@ private fun KmClassifier.toClassifier(
         }
 }
 
-internal class ErrorTypeParameter(private val id: Int) : KClassifier, TypeConstructorMarker {
+internal class ErrorTypeParameter(private val id: Int) : KClassifier {
     override fun toString(): String = "[Error type parameter $id]"
 }
 
@@ -300,13 +293,10 @@ internal fun Visibility.toKVisibility(): KVisibility? = when (this) {
     Visibility.LOCAL -> null
 }
 
-internal fun KmProperty.computeJvmSignature(container: KDeclarationContainerImpl): JvmMethodSignature {
-    getterSignature?.let { return it }
-    val fieldSignature = mapSignature((container as? KClassImpl<*>)?.kmClass)
-    val getterName = getBuiltinSpecialPropertyGetterName(name, container)
-        ?: (JvmAbi.getterName(fieldSignature.name) + getManglingSuffix(container))
-    return JvmMethodSignature(getterName, "()" + fieldSignature.descriptor)
-}
+internal fun KmProperty.computeJvmSignature(container: KDeclarationContainerImpl): String? =
+    getterSignature?.toString() ?: fieldSignature?.let { fieldSignature ->
+        JvmAbi.getterName(fieldSignature.name) + getManglingSuffix(container) + "()" + fieldSignature.descriptor
+    }
 
 // For the complete set of mangling required to compute JVM signatures correctly, see the JVM backend implementation in
 // `MethodSignatureMapper.mapFunctionName`. However, note that there are cases which are not applicable to kotlin-reflect.
@@ -324,29 +314,25 @@ private fun KmProperty.getManglingSuffix(container: KDeclarationContainerImpl): 
 }
 
 internal fun createUnboundProperty(property: KmProperty, container: KDeclarationContainerImpl): KotlinKProperty<*> {
-    @OptIn(ExperimentalCompanionBlocksAndExtensions::class)
     val receiverCount = when {
         property.contextParameters.isNotEmpty() -> -1
-        property.isStatic -> 0
-        else ->
-            (if (property.receiverParameterType != null) 1 else 0) +
-                    (if (container is KClassImpl<*>) 1 else 0)
+        property.receiverParameterType != null -> 1
+        else -> 0
     }
-    val signature = property.computeJvmSignature(container).toString()
+    val signature = property.computeJvmSignature(container)
+        ?: throw KotlinReflectionInternalError("No field or getter signature for property: ${property.name}")
     val boundReceiver = CallableReference.NO_RECEIVER
     return when {
         !property.isVar -> when (receiverCount) {
             -1 -> KotlinKPropertyN(container, signature, boundReceiver, property, KCallableOverriddenStorage.EMPTY)
             0 -> KotlinKProperty0(container, signature, boundReceiver, property, KCallableOverriddenStorage.EMPTY)
             1 -> KotlinKProperty1<Any?, Any?>(container, signature, boundReceiver, property, KCallableOverriddenStorage.EMPTY)
-            2 -> KotlinKProperty2<Any?, Any?, Any?>(container, signature, boundReceiver, property, KCallableOverriddenStorage.EMPTY)
             else -> null
         }
         else -> when (receiverCount) {
             -1 -> KotlinKMutablePropertyN(container, signature, boundReceiver, property, KCallableOverriddenStorage.EMPTY)
             0 -> KotlinKMutableProperty0(container, signature, boundReceiver, property, KCallableOverriddenStorage.EMPTY)
             1 -> KotlinKMutableProperty1<Any?, Any?>(container, signature, boundReceiver, property, KCallableOverriddenStorage.EMPTY)
-            2 -> KotlinKMutableProperty2<Any?, Any?, Any?>(container, signature, boundReceiver, property, KCallableOverriddenStorage.EMPTY)
             else -> null
         }
     } ?: throw KotlinReflectionInternalError(
@@ -355,12 +341,9 @@ internal fun createUnboundProperty(property: KmProperty, container: KDeclaration
 }
 
 internal fun createUnboundFunction(function: KmFunction, container: KDeclarationContainerImpl): KotlinKFunction {
-    // In JVM metadata, functions always have `signature`. In builtins metadata, they don't (*), so we compute it manually. In JVM metadata,
-    // this might also help in cases when metadata was corrupted or generated incorrectly for some reason and lacks the signature.
-    // (*) Actually, when builtins metadata is read by kotlin-metadata-jvm, JVM signatures are computed and stored by
-    // `JvmMetadataExtensions.readFunctionExtensions` in case they can be easily computed (see `JvmProtoBufUtil.getJvmMethodSignature`).
-    val signature = function.mapSignature((container as? KClassImpl<*>)?.kmClass)
-    return KotlinKNamedFunction(container, signature.toString(), CallableReference.NO_RECEIVER, function, KCallableOverriddenStorage.EMPTY)
+    val signature = function.signature?.toString()
+        ?: throw KotlinReflectionInternalError("No signature for function: ${function.name}")
+    return KotlinKNamedFunction(container, signature, CallableReference.NO_RECEIVER, function, KCallableOverriddenStorage.EMPTY)
 }
 
 internal fun createUnboundConstructor(constructor: KmConstructor, container: KDeclarationContainerImpl): KotlinKFunction {

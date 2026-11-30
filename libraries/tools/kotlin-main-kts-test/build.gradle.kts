@@ -3,23 +3,23 @@ description = "Kotlin \"main\" script definition tests"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
+    id("project-tests-convention")
 }
 
-val kotlinxSerializationGradlePluginClasspath = configurations.create("kotlinxSerializationGradlePluginClasspath")
+val kotlinxSerializationGradlePluginClasspath by configurations.creating
 
 dependencies {
     testImplementation(project(":kotlin-main-kts"))
     testCompileOnly(project(":compiler:cli"))
     testCompileOnly(project(":kotlin-scripting-jvm-host-unshaded"))
     testImplementation(kotlinStdlib("jdk8"))
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter.api)
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
+    testImplementation(libs.junit4)
+    testImplementation(kotlinTest("junit"))
     testImplementation(testFixtures(project(":compiler:test-infrastructure-utils")))
-    testImplementation(testFixtures(project(":plugins:scripting:scripting-tests")))
+    testImplementation(projectTests(":kotlin-scripting-compiler"))
     testImplementation(project(":kotlin-scripting-common"))
     testImplementation(project(":kotlin-scripting-jvm"))
     testRuntimeOnly(project(":kotlin-scripting-compiler"))
@@ -33,7 +33,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask {
+    testTask(parallel = true, jUnitMode = JUnitMode.JUnit4) {
         dependsOn(":dist", ":kotlinx-serialization-compiler-plugin.embeddable:embeddable")
         workingDir = rootDir
         val localKotlinxSerializationPluginClasspath: FileCollection = kotlinxSerializationGradlePluginClasspath

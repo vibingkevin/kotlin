@@ -1,0 +1,7 @@
+package = platform.DriverDevelopmentKit.UsbDDK
+headers = ddk/ddk_types.h usb/usb_ddk_api.h usb/usb_ddk_types.h
+headerFilter = usb/** ddk/ddk_types.h
+linkerOpts = -lusb_ndk.z -lddk_base.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

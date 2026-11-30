@@ -19,10 +19,10 @@ class SirEnumBuilder {
     var origin: SirOrigin = SirOrigin.Unknown
     var visibility: SirVisibility = SirVisibility.PUBLIC
     var documentation: String? = null
-    val attributes: MutableList<SirAttribute> = []
+    val attributes: MutableList<SirAttribute> = mutableListOf()
     lateinit var name: String
-    val declarations: MutableList<SirDeclaration> = []
-    val protocols: MutableList<SirProtocol> = []
+    val declarations: MutableList<SirDeclaration> = mutableListOf()
+    val protocols: MutableList<SirProtocol> = mutableListOf()
 
     fun build(): SirEnum {
         return SirEnumImpl(

@@ -1,5 +1,5 @@
 KtDotQualifiedExpression(53,61): 's.action'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = [
       KaImplicitInvokeCall:
         contextArgumentMapping = {}

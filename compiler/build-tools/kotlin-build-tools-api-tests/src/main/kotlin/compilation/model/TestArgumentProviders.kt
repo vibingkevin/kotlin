@@ -12,8 +12,6 @@ import org.jetbrains.kotlin.buildtools.tests.compilation.scenario.jsScenario
 import org.jetbrains.kotlin.buildtools.tests.compilation.scenario.jvmScenario
 import org.jetbrains.kotlin.buildtools.tests.compilation.scenario.wasmScenario
 import org.jetbrains.kotlin.buildtools.tests.compilation.util.btaClassloader
-import org.jetbrains.kotlin.testFederation.TestFederationMode
-import org.jetbrains.kotlin.testFederation.testFederationMode
 import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
 import org.jetbrains.kotlin.tooling.core.toKotlinVersion
 import org.junit.jupiter.api.Named
@@ -21,11 +19,10 @@ import org.junit.jupiter.api.Named.named
 import org.junit.jupiter.api.extension.ExtensionContext
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.ArgumentsProvider
-import org.junit.jupiter.params.support.ParameterDeclarations
 import java.util.stream.Stream
 
 class BtaV2StrategyAgnosticCompilationTestArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedStrategyArguments().map { Arguments.of(it) }.stream()
     }
 
@@ -48,7 +45,7 @@ class BtaV2StrategyAgnosticCompilationTestArgumentProvider : ArgumentsProvider {
 }
 
 class BtaV2StrategyAndPlatformAgnosticCompilationTestArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         return namedStrategyArguments().map { Arguments.of(it) }.stream()
     }
 
@@ -69,26 +66,17 @@ class BtaV2StrategyAndPlatformAgnosticCompilationTestArgumentProvider : Argument
 }
 
 class DefaultStrategyAgnosticCompilationTestArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<Arguments> =
-        namedStrategyProviders().map { Arguments.of(named(it.name, it.payload())) }.stream()
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
+        return namedStrategyArguments().map { Arguments.of(it) }.stream()
+    }
 
     companion object {
-        fun namedStrategyProviders(): List<Named<() -> Pair<KotlinToolchains, ExecutionPolicy>>> {
-            return BtaVersionsCompilationTestArgumentProvider.namedToolchainProviders().flatMap { namedArgument ->
-                listOfNotNull(
+        fun namedStrategyArguments(): List<Named<Pair<KotlinToolchains, ExecutionPolicy>>> {
+            return BtaVersionsCompilationTestArgumentProvider.namedStrategyArguments().flatMap { namedArgument ->
+                listOf(
                     named(
-                        "${namedArgument.name}[in-process]"
-                    ) {
-                        namedArgument.payload().let { it to it.createInProcessExecutionPolicy() }
-                    },
-                    // We do not test the daemon when running in Smoke test mode
-                    if (testFederationMode != TestFederationMode.Smoke) {
-                        named(
-                            "${namedArgument.name}[daemon]"
-                        ) {
-                            namedArgument.payload().let { it to it.daemonExecutionPolicy() }
-                        }
-                    } else null
+                        "${namedArgument.name}[in-process]", namedArgument.payload to namedArgument.payload.createInProcessExecutionPolicy()
+                    ), named("${namedArgument.name}[daemon]", namedArgument.payload to namedArgument.payload.daemonExecutionPolicy())
                 )
             }
         }
@@ -101,7 +89,7 @@ class DefaultStrategyAgnosticCompilationTestArgumentProvider : ArgumentsProvider
  * itself (e.g. in-process) via the toolchain and passes it to the opener.
  */
 class BtaV2PlatformAgnosticCompilationTestArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> {
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
         val toolchain = KotlinToolchains.loadImplementation(btaClassloader)
         return projectWithPolicyCreators(toolchain, "[v2][${toolchain.getCompilerVersion()}]")
             .map { Arguments.of(it, toolchain) }.stream()
@@ -128,47 +116,39 @@ class BtaV2PlatformAgnosticCompilationTestArgumentProvider : ArgumentsProvider {
 }
 
 class DefaultStrategyAndPlatformAgnosticProjectTestArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<Arguments> =
-        namedProjectProviders().map { Arguments.of(named(it.name, it.payload())) }.stream()
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
+        return namedStrategyArguments().map { Arguments.of(it) }.stream()
+    }
 
     companion object {
-        fun namedProjectProviders(): List<Named<() -> ProjectCreator>> {
-            return DefaultStrategyAgnosticCompilationTestArgumentProvider.namedStrategyProviders()
+        fun namedStrategyArguments(): List<Named<ProjectCreator>> {
+            return DefaultStrategyAgnosticCompilationTestArgumentProvider.namedStrategyArguments()
                 .flatMap { executionStrategyConfiguration ->
-                    val temporaryKotlinToolchains = executionStrategyConfiguration.payload().first
                     listOfNotNull(
                         named(
                             "${executionStrategyConfiguration.name}[JVM]"
-                        ) {
-                            { baseTest: BaseCompilationTest, testAction: ProjectAction ->
-                                baseTest.jvmProject(executionStrategyConfiguration.payload(), testAction)
-                            }
+                        ) { baseTest: BaseCompilationTest, testAction: ProjectAction ->
+                            baseTest.jvmProject(executionStrategyConfiguration.payload, testAction)
                         },
-                        if (temporaryKotlinToolchains.supportsJs()) {
+                        if (executionStrategyConfiguration.payload.first.supportsJs()) {
                             named(
                                 "${executionStrategyConfiguration.name}[JS]"
-                            ) {
-                                { baseTest: BaseCompilationTest, testAction: ProjectAction ->
-                                    baseTest.jsProject(executionStrategyConfiguration.payload(), testAction)
-                                }
+                            ) { baseTest: BaseCompilationTest, testAction: ProjectAction ->
+                                baseTest.jsProject(executionStrategyConfiguration.payload, testAction)
                             }
                         } else null,
-                        if (temporaryKotlinToolchains.supportsWasm()) {
+                        if (executionStrategyConfiguration.payload.first.supportsWasm()) {
                             named(
                                 "${executionStrategyConfiguration.name}[Wasm]"
-                            ) {
-                                { baseTest: BaseCompilationTest, testAction: ProjectAction ->
-                                    baseTest.wasmProject(executionStrategyConfiguration.payload(), testAction)
-                                }
+                            ) { baseTest: BaseCompilationTest, testAction: ProjectAction ->
+                                baseTest.wasmProject(executionStrategyConfiguration.payload, testAction)
                             }
                         } else null,
-                        if (temporaryKotlinToolchains.supportsMetadata()) {
+                        if (executionStrategyConfiguration.payload.first.supportsMetadata()) {
                             named(
                                 "${executionStrategyConfiguration.name}[Metadata]"
-                            ) {
-                                { baseTest: BaseCompilationTest, testAction: ProjectAction ->
-                                    baseTest.metadataProject(executionStrategyConfiguration.payload(), testAction)
-                                }
+                            ) { baseTest: BaseCompilationTest, testAction: ProjectAction ->
+                                baseTest.metadataProject(executionStrategyConfiguration.payload, testAction)
                             }
                         } else null,
                     )
@@ -178,38 +158,31 @@ class DefaultStrategyAndPlatformAgnosticProjectTestArgumentProvider : ArgumentsP
 }
 
 class DefaultStrategyAndPlatformAgnosticScenarioTestArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<out Arguments> =
-        namedScenarioProviders().map { Arguments.of(named(it.name, it.payload())) }.stream()
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
+        return namedStrategyArguments().map { Arguments.of(it) }.stream()
+    }
 
     companion object {
-        fun namedScenarioProviders(): List<Named<() -> ScenarioCreator>> {
-            return DefaultStrategyAgnosticCompilationTestArgumentProvider.namedStrategyProviders()
+        fun namedStrategyArguments(): List<Named<ScenarioCreator>> {
+            return DefaultStrategyAgnosticCompilationTestArgumentProvider.namedStrategyArguments()
                 .flatMap { executionStrategyConfiguration ->
-                    val temporaryKotlinToolchains = executionStrategyConfiguration.payload().first
-
                     listOfNotNull(
                         named(
                             "${executionStrategyConfiguration.name}[JVM]"
-                        ) {
-                            { baseTest: BaseCompilationTest, testAction: ScenarioAction ->
-                                baseTest.jvmScenario(executionStrategyConfiguration.payload(), testAction)
-                            }
-                        }, if (temporaryKotlinToolchains.supportsJs()) {
+                        ) { baseTest: BaseCompilationTest, testAction: ScenarioAction ->
+                            baseTest.jvmScenario(executionStrategyConfiguration.payload, testAction)
+                        }, if (executionStrategyConfiguration.payload.first.supportsJs()) {
                             named(
                                 "${executionStrategyConfiguration.name}[JS]"
-                            ) {
-                                { baseTest: BaseCompilationTest, testAction: ScenarioAction ->
-                                    baseTest.jsScenario(executionStrategyConfiguration.payload(), testAction)
-                                }
+                            ) { baseTest: BaseCompilationTest, testAction: ScenarioAction ->
+                                baseTest.jsScenario(executionStrategyConfiguration.payload, testAction)
                             }
                         } else null,
-                        if (temporaryKotlinToolchains.supportsWasm()) {
+                        if (executionStrategyConfiguration.payload.first.supportsWasm()) {
                             named(
                                 "${executionStrategyConfiguration.name}[Wasm]"
-                            ) {
-                                { baseTest: BaseCompilationTest, testAction: ScenarioAction ->
-                                    baseTest.wasmScenario(executionStrategyConfiguration.payload(), testAction)
-                                }
+                            ) { baseTest: BaseCompilationTest, testAction: ScenarioAction ->
+                                baseTest.wasmScenario(executionStrategyConfiguration.payload, testAction)
                             }
                         } else null
                     )
@@ -218,38 +191,36 @@ class DefaultStrategyAndPlatformAgnosticScenarioTestArgumentProvider : Arguments
     }
 }
 
+
 class BtaVersionsCompilationTestArgumentProvider : ArgumentsProvider {
-    override fun provideArguments(parameters: ParameterDeclarations, context: ExtensionContext): Stream<Arguments> =
-        namedToolchainProviders().map { Arguments.of(named(it.name, it.payload())) }.stream()
+    override fun provideArguments(context: ExtensionContext): Stream<out Arguments> {
+        return namedStrategyArguments().map { Arguments.of(it) }.stream()
+    }
 
     companion object {
-        fun namedToolchainProviders(): List<Named<() -> KotlinToolchains>> {
+        fun namedStrategyArguments(): List<Named<KotlinToolchains>> {
             return buildList {
-                val kotlinToolchainsProvider = { KotlinToolchains.loadImplementation(btaClassloader) }
-                val temporaryKotlinToolchains = kotlinToolchainsProvider()
-                val version = temporaryKotlinToolchains.getCompilerVersion()
+                val kotlinToolchains = KotlinToolchains.loadImplementation(btaClassloader)
 
                 @Suppress("DEPRECATION_ERROR") val kotlinToolchainV1Adapter =
-                    if (KotlinToolingVersion(version) < KotlinToolingVersion(2, 4, 0, null)) {
-                        {
-                            val asKotlinToolchainsMethod =
-                                btaClassloader.loadClass("org.jetbrains.kotlin.buildtools.internal.compat.KotlinToolchainsV1AdapterKt")
-                                    .getDeclaredMethod("asKotlinToolchains", CompilationService::class.java)
-                            asKotlinToolchainsMethod.invoke(
-                                null, CompilationService.loadImplementation(
-                                    btaClassloader
-                                )
-                            ) as KotlinToolchains
-                        }
+                    if (KotlinToolingVersion(kotlinToolchains.getCompilerVersion()) < KotlinToolingVersion(2, 4, 0, null)) {
+                        val asKotlinToolchainsMethod =
+                            btaClassloader.loadClass("org.jetbrains.kotlin.buildtools.internal.compat.KotlinToolchainsV1AdapterKt")
+                                .getDeclaredMethod("asKotlinToolchains", CompilationService::class.java)
+                        asKotlinToolchainsMethod.invoke(
+                            null, CompilationService.loadImplementation(
+                                btaClassloader
+                            )
+                        ) as KotlinToolchains
                     } else null
                 if (kotlinToolchainV1Adapter != null) {
                     add(
-                        named("[v1][$version]", kotlinToolchainV1Adapter)
+                        named("[v1][${kotlinToolchainV1Adapter.getCompilerVersion()}]", kotlinToolchainV1Adapter)
                     )
                 }
-                if (kotlinToolchainV1Adapter == null || kotlinToolchainV1Adapter()::class != temporaryKotlinToolchains::class) {
+                if (kotlinToolchainV1Adapter == null || kotlinToolchainV1Adapter::class != kotlinToolchains::class) {
                     add(
-                        named("[v2][$version]", kotlinToolchainsProvider)
+                        named("[v2][${kotlinToolchains.getCompilerVersion()}]", kotlinToolchains)
                     )
                 }
             }

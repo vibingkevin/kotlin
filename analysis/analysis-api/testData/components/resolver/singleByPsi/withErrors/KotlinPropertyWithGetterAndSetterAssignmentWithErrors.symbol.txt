@@ -2,8 +2,7 @@
   KtNameReferenceExpression(100,109): 'something'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var something: kotlin.Int
       ]
@@ -12,8 +11,7 @@
   KtNameReferenceExpression(118,127): 'something'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var something: kotlin.Int
       ]
@@ -22,8 +20,7 @@
   KtNameReferenceExpression(140,149): 'something'
     isImplicitReferenceToCompanion: false
     contextSensitiveResolutionStatus: NotAvailable
-    lookupLocally: false
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         var something: kotlin.Int
       ]

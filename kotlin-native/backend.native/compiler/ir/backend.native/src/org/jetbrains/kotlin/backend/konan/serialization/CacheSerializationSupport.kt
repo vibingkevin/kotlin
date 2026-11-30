@@ -106,6 +106,7 @@ internal class InlineFunctionDeserializer(
         }
     }
 
+    @OptIn(ObsoleteDescriptorBasedAPI::class)
     fun deserializeInlineFunction(function: IrFunction) {
         val packageFragment = function.getPackageFragment()
         if (function.parents.any { (it as? IrFunction)?.isInline == true }) {
@@ -114,6 +115,7 @@ internal class InlineFunctionDeserializer(
         }
 
         val signature = function.symbol.signature
+                ?: deserializer.getIdSignature(function.descriptor)
                 ?: error("No signature for ${function.render()}")
         val inlineFunctionReference = inlineFunctionReferences[signature]
                 ?: error("No inline function reference for ${function.render()}, sig = ${signature.render()}")
@@ -425,6 +427,7 @@ internal abstract class IdSignatureAwareSerializer<T : FileAwareSerializedData> 
             ::serializeString,
             protoIdSignatureMap,
             protoIdSignatureArray,
+            serializeForKlibAbi_2_3 = false,
         )
         items.forEach { idSignatureSerializer.protoIdSignature(signatureOf(it)) }
 
@@ -600,6 +603,8 @@ class CacheMetadata(
         // Combined fingerprint of the monolithically cached dependencies (auto-cached external libraries
         // and IC'ed cinterop libraries) the cache was built against.
         val dependenciesFingerprint: FingerprintHash?,
+        val exportsFingerprint: String? = null,
+        val icSymbolCache: Boolean? = null,
 )
 
 object CacheMetadataSerializer {
@@ -613,6 +618,8 @@ object CacheMetadataSerializer {
                 "compilerFingerprint" to metadata.compilerFingerprint,
                 metadata.runtimeFingerprint?.let { "runtimeFingerprint" to it },
                 metadata.dependenciesFingerprint?.let { "dependenciesFingerprint" to it.toString() },
+                metadata.exportsFingerprint?.let { "exportsFingerprint" to it },
+                metadata.icSymbolCache?.let { "icSymbolCache" to it.toString() },
         ).forEach { [key, value] ->
             writer.appendLine("$key=$value")
         }
@@ -628,6 +635,8 @@ object CacheMetadataSerializer {
                     compilerFingerprint = this["compilerFingerprint"] as String,
                     runtimeFingerprint = this["runtimeFingerprint"] as String?,
                     dependenciesFingerprint = (this["dependenciesFingerprint"] as String?)?.let { FingerprintHash.fromString(it) },
+                    exportsFingerprint = this["exportsFingerprint"] as? String,
+                    icSymbolCache = (this["icSymbolCache"] as? String)?.toBooleanStrictOrNull(),
             )
         }
     }

@@ -1,3 +1,0 @@
-package com.example.api
-
-fun keptApi(): String = "kept"

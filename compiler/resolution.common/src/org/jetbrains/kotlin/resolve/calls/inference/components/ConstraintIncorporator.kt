@@ -14,7 +14,8 @@ import org.jetbrains.kotlin.types.AbstractTypeApproximator
 import org.jetbrains.kotlin.types.TypeApproximatorCachesPerConfiguration
 import org.jetbrains.kotlin.types.TypeApproximatorConfiguration
 import org.jetbrains.kotlin.types.model.*
-import org.jetbrains.kotlin.util.OnlyForDefaultLanguageFeatureDisabled
+import org.jetbrains.kotlin.types.model.contains
+import org.jetbrains.kotlin.types.model.typeConstructor
 import org.jetbrains.kotlin.utils.SmartSet
 import java.util.*
 
@@ -34,19 +35,13 @@ class ConstraintIncorporator(
     @OptIn(AllowedToUsedOnlyInK1::class)
     val inferenceLogger = inferenceLoggerParameter.takeIf { it !is InferenceLogger.Dummy }
 
-    // Superseded by EliminateSecondKindIncorporation: with that feature enabled, insideOtherConstraint
-    // (the second incorporation kind) is not invoked at all, so this flag is never read.
     private val enhancementOfSecondIncorporationKindEnabled =
         languageVersionSettings.supportsFeature(LanguageFeature.EnhancementsOfSecondIncorporationKind25)
-
-    private val eliminateSecondKindIncorporation =
-        languageVersionSettings.supportsFeature(LanguageFeature.EliminateSecondKindIncorporation)
 
     interface Context : TypeSystemInferenceExtensionContext {
         val allTypeVariablesWithConstraints: Collection<VariableWithConstraints>
         val notFixedTypeVariables: Map<TypeConstructorMarker, VariableWithConstraints>
 
-        @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
         fun getVariablesWithConstraintsContainingGivenTypeVariable(
             variableConstructorMarker: TypeConstructorMarker,
         ): Collection<VariableWithConstraints>
@@ -84,11 +79,7 @@ class ConstraintIncorporator(
         if (constraint.areThereRecursiveConstraints(typeVariable)) return
 
         directWithVariable(typeVariable, constraint)
-
-        if (!eliminateSecondKindIncorporation) {
-            @OptIn(OnlyForDefaultLanguageFeatureDisabled::class) // EliminateSecondKindIncorporation
-            insideOtherConstraint(typeVariable, constraint, isCausedByFixation)
-        }
+        insideOtherConstraint(typeVariable, constraint, isCausedByFixation)
     }
 
     context(c: Context)
@@ -100,12 +91,6 @@ class ConstraintIncorporator(
     private fun directWithVariable(typeVariable: TypeVariableMarker, constraint: Constraint) {
         val shouldBeTypeVariableFlexible = with(utilContext) { typeVariable.shouldBeFlexible() }
 
-        val isThereFlexibleEquality by lazy(LazyThreadSafetyMode.NONE) {
-            c.getConstraintsForVariable(typeVariable).any {
-                it.kind == ConstraintKind.EQUALITY && it.type.hasFlexibleNullability()
-            }
-        }
-
         // \alpha <: constraint.type
         if (constraint.kind != ConstraintKind.LOWER) {
             typeVariable.forEachConstraint {
@@ -114,13 +99,10 @@ class ConstraintIncorporator(
                         typeVariable, it,
                         typeVariable, constraint,
                     ) {
-                        val forceInflexibilityForUpperType =
-                            constraint.forceInflexibilityForUpperTypeAtDirectIncorporation && !isThereFlexibleEquality
-
                         c.processNewInitialConstraintFromIncorporation(
                             lowerType = it.type,
-                            upperType = constraint.type.lowerFlexibleBoundIfTrue(forceInflexibilityForUpperType),
-                            shouldTryUseDifferentFlexibilityForUpperType = shouldBeTypeVariableFlexible && !forceInflexibilityForUpperType,
+                            upperType = constraint.type,
+                            shouldTryUseDifferentFlexibilityForUpperType = shouldBeTypeVariableFlexible,
                             newDerivedFrom = constraint.computeNewDerivedFrom(it),
                             isFromNullabilityConstraint = it.isNullabilityConstraint,
                             isFromDeclaredUpperBound = false,
@@ -142,16 +124,13 @@ class ConstraintIncorporator(
                         typeVariable, constraint,
                         typeVariable, it,
                     ) {
-                        val forceInflexibilityForUpperType =
-                            it.forceInflexibilityForUpperTypeAtDirectIncorporation && !isThereFlexibleEquality
-
                         c.processNewInitialConstraintFromIncorporation(
                             lowerType = constraint.type,
-                            upperType = it.type.lowerFlexibleBoundIfTrue(forceInflexibilityForUpperType),
-                            shouldTryUseDifferentFlexibilityForUpperType = shouldBeTypeVariableFlexible && !forceInflexibilityForUpperType,
+                            upperType = it.type,
+                            shouldTryUseDifferentFlexibilityForUpperType = shouldBeTypeVariableFlexible,
                             newDerivedFrom = constraint.computeNewDerivedFrom(it),
-                            isFromNullabilityConstraint = false,
                             isFromDeclaredUpperBound = isFromDeclaredUpperBound,
+                            isFromNullabilityConstraint = false,
                             isNoInfer = constraint.isNoInfer || it.isNoInfer,
                         )
                     }
@@ -159,10 +138,6 @@ class ConstraintIncorporator(
             }
         }
     }
-
-    context(c: Context)
-    private fun KotlinTypeMarker.lowerFlexibleBoundIfTrue(b: Boolean): KotlinTypeMarker =
-        if (b) lowerBoundIfFlexible() else this
 
     // NB: The result is reflexive
     private fun Constraint.computeNewDerivedFrom(other: Constraint): Set<TypeVariableMarker> =
@@ -185,7 +160,6 @@ class ConstraintIncorporator(
     }
 
     // \alpha <: Number, \beta <: Inv<\alpha> => \beta <: Inv<out Number>
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun insideOtherConstraint(
         typeVariable: TypeVariableMarker,
@@ -215,7 +189,6 @@ class ConstraintIncorporator(
 
     // By "Second" we mean `insideOtherConstraint` here
     // \alpha <: Number, \beta <: Inv<\alpha> => \beta <: Inv<out Number>
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun generateNewConstraintForSecondIncorporationKind(
         // \alpha
@@ -260,8 +233,7 @@ class ConstraintIncorporator(
                 otherVariable,
                 otherConstraint,
                 prepareType(true),
-                isSubtype = false,
-                isCausedByFixation = isCausedByFixation,
+                isSubtype = false
             )
         }
 
@@ -272,8 +244,7 @@ class ConstraintIncorporator(
                 otherVariable,
                 otherConstraint,
                 prepareType(false),
-                isSubtype = true,
-                isCausedByFixation = isCausedByFixation,
+                isSubtype = true
             )
         }
     }
@@ -285,7 +256,6 @@ class ConstraintIncorporator(
      *
      *  @return `Pair(Inv<Captured(out Number)>, true)`
      */
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun computeConstraintTypeForSecondIncorporationKind(
         // \alpha
@@ -351,7 +321,6 @@ class ConstraintIncorporator(
 
     // By "Second" we mean `insideOtherConstraint` here
     // \alpha <: Number, \beta <: Inv<\alpha> => \beta <: Inv<out Number>
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun addNewConstraintForSecondIncorporationKind(
         // \alpha
@@ -365,11 +334,8 @@ class ConstraintIncorporator(
         // Inv<out Number>
         newConstraintType: KotlinTypeMarker,
         isSubtype: Boolean,
-        isCausedByFixation: Boolean,
     ) {
-        val preserveConstraintsWithNestedTypeVariables = isCausedByFixation
-                && languageVersionSettings.supportsFeature(LanguageFeature.DontIgnoreUpperBoundViolatedOnImplicitArguments)
-        if (!preserveConstraintsWithNestedTypeVariables && newConstraintType.containsNestedTypeVariable(targetVariable)) return
+        if (newConstraintType.containsNestedTypeVariable(targetVariable)) return
 
         val isUsefulForNullabilityConstraint =
             newConstraintType.isPotentialUsefulNullabilityConstraint(
@@ -414,7 +380,6 @@ class ConstraintIncorporator(
         c.addNewIncorporatedConstraint(targetVariable, newConstraintType, constraintContext)
     }
 
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun KotlinTypeMarker.containsConstrainingTypeWithoutProjection(otherConstraint: Constraint): Boolean {
         return anyNestedArgument {
@@ -422,7 +387,6 @@ class ConstraintIncorporator(
         }
     }
 
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun KotlinTypeMarker.isPotentialUsefulNullabilityConstraint(otherConstraint: KotlinTypeMarker, kind: ConstraintKind): Boolean {
         if (trivialConstraintTypeInferenceOracle.isSuitableResultedType(this)) return false
@@ -435,7 +399,6 @@ class ConstraintIncorporator(
         return otherConstraintCanAddNullabilityToNewOne || newConstraintCanAddNullabilityToOtherOne
     }
 
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun KotlinTypeMarker.containsNestedTypeVariable(targetVariable: TypeVariableMarker): Boolean {
         return anyNestedArgument { typeArgument ->
@@ -443,14 +406,12 @@ class ConstraintIncorporator(
         }
     }
 
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun KotlinTypeMarker.substitute(typeVariable: TypeVariableMarker, value: KotlinTypeMarker): KotlinTypeMarker {
         val substitutor = c.typeSubstitutorByTypeConstructor(mapOf(typeVariable.freshTypeConstructor(c) to value))
         return substitutor.safeSubstitute(c, this)
     }
 
-    @OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
     context(c: Context)
     private fun approximateCapturedTypes(type: KotlinTypeMarker, toSuper: Boolean): KotlinTypeMarker =
         when {
@@ -465,7 +426,6 @@ class ConstraintIncorporator(
         }
 }
 
-@OnlyForDefaultLanguageFeatureDisabled(LanguageFeature.EliminateSecondKindIncorporation)
 context(c: TypeSystemInferenceExtensionContext)
 private inline fun KotlinTypeMarker.anyNestedArgument(predicate: (TypeArgumentMarker) -> Boolean): Boolean {
     val stack = ArrayDeque<TypeArgumentMarker>()

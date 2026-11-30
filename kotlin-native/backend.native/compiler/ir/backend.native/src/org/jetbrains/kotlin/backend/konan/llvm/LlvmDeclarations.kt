@@ -8,12 +8,14 @@ package org.jetbrains.kotlin.backend.konan.llvm
 import kotlinx.cinterop.toCValues
 import llvm.*
 import org.jetbrains.kotlin.backend.konan.*
+import org.jetbrains.kotlin.backend.konan.cgen.CBridgeOrigin
 import org.jetbrains.kotlin.backend.konan.cgen.isCFunctionOrGlobalAccessor
 import org.jetbrains.kotlin.backend.konan.ir.*
 import org.jetbrains.kotlin.backend.konan.llvm.objcexport.WritableTypeInfoPointer
 import org.jetbrains.kotlin.backend.konan.llvm.objcexport.generateWritableTypeInfoForClass
 import org.jetbrains.kotlin.backend.konan.serialization.CacheDeserializationStrategy
 import org.jetbrains.kotlin.backend.konan.serialization.isFromCInteropLibrary
+import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.objcinterop.*
@@ -22,6 +24,7 @@ import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
 import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
 import org.jetbrains.kotlin.library.KotlinLibrary
+import org.jetbrains.kotlin.library.uniqueName
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.utils.addToStdlib.runUnless
@@ -40,8 +43,12 @@ enum class UniqueKind(val llvmName: String) {
 }
 
 internal class LlvmDeclarations(private val unique: Map<UniqueKind, UniqueLlvmDeclarations>) {
+    fun forFunction(function: IrSimpleFunction): LlvmCallable =
+            forFunctionOrNull(function) ?: with(function) {
+                error("$name in $file/${parent.fqNameForIrSerialization}")
+            }
 
-    fun forFunctionOrNull(function: IrSimpleFunction) =
+    fun forFunctionOrNull(function: IrSimpleFunction): LlvmCallable? =
             (function.metadata as? KonanMetadata.Function)?.llvm
 
     fun forClass(irClass: IrClass) =
@@ -120,12 +127,12 @@ private fun ContextUtils.createClassBody(name: String, fields: List<ClassLayoutB
     context.logMultiple {
         +"$name has following fields:"
         for (i in fieldTypes.indices) {
-            +"  $i: ${fieldTypes[i].toTypeString()} at offset ${LLVMOffsetOfElement(runtime.targetData, classType, i)}"
+            +"  $i: ${llvmtype2string(fieldTypes[i])} at offset ${LLVMOffsetOfElement(runtime.targetData, classType, i)}"
         }
         +"  Overall llvm alignment is ${LLVMABIAlignmentOfType(runtime.targetData, classType)}"
         +"  Overall required alignment is ${alignment}"
         +"  Overall size is ${LLVMABISizeOfType(runtime.targetData, classType)}"
-        +"  Resulting type is ${classType.toTypeString()}"
+        +"  Resulting type is ${llvmtype2string(classType)}"
     }
 
     return ClassBodyAndAlignmentInfo(classType, alignment, indices)
@@ -135,6 +142,21 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
     : IrVisitorVoid(), ContextUtils {
 
     val uniques = mutableMapOf<UniqueKind, UniqueLlvmDeclarations>()
+    private val nonExportedTypeInfoSymbolOwners = mutableMapOf<String, IrClass>()
+
+    private fun shouldExcludeFromCodegen(declaration: IrDeclaration): Boolean {
+        val library = declaration.konanLibrary ?: return false
+        return !context.config.isIncludedLibrary(library.uniqueName)
+    }
+
+    private fun shouldForceExternalLinkage(declaration: IrDeclaration): Boolean {
+        if (context.config.moduleIncludeOnly.isEmpty()) return false
+        if (declaration is IrFunction && declaration.annotations.hasAnnotation(KonanFqNames.gcUnsafeCall)) return false
+        if (declaration is IrDeclarationWithVisibility && !declaration.visibility.isPublicAPI) return false
+
+        val libraryName = declaration.konanLibrary?.uniqueName ?: return false
+        return context.config.isIncludedLibrary(libraryName)
+    }
 
     class Namer(val prefix: String) {
         private val names = mutableMapOf<IrDeclaration, Name>()
@@ -249,6 +271,8 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
 
     private fun createClassDeclarations(declaration: IrClass): ClassLlvmDeclarations {
         val internalName = qualifyInternalName(declaration)
+        val excludedFromCodegen = shouldExcludeFromCodegen(declaration)
+        val isSplitSoMode = context.config.moduleIncludeOnly.isNotEmpty()
 
         val fields =
             if (context.config.packFields)
@@ -284,6 +308,16 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
             }
         }
 
+        val hasNonExportedTypeInfoNameCollision =
+                isSplitSoMode &&
+                        !declaration.isExported() &&
+                        !excludedFromCodegen &&
+                        nonExportedTypeInfoSymbolOwners
+                                .putIfAbsent(typeInfoSymbolName, declaration)
+                                ?.let { it !== declaration } == true
+
+        val useGetOrCreateExternal = isSplitSoMode && !declaration.isExported() && !hasNonExportedTypeInfoNameCollision
+
         if (declaration.typeInfoHasVtableAttached) {
             // Create the special global consisting of TypeInfo and vtable.
 
@@ -292,16 +326,11 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
                     LLVMArrayType(llvm.pointerType, context.getLayoutBuilder(declaration).vtableEntries.size)!!
             )
 
-            typeInfoGlobal = staticData.createGlobal(
-                    typeInfoWithVtableType, typeInfoSymbolName,
-                    declaration.isExported()
-                            // This is required because internal inline functions can access private classes.
-                            // So, in the generated code, the class type info can be accessed outside the file.
-                            // With per-file caches involved, this can mean accessing from a different object file.
-                            // Therefore, the class type info has to have external linkage in that case.
-                            // Hopefully, this can be removed after fixing KT-69666.
-                            || context.config.producePerFileCache && declaration.isConstructedFromExportedInlineFunctions
-            )
+            typeInfoGlobal = if (useGetOrCreateExternal) {
+                staticData.getOrCreateExternalGlobal(typeInfoWithVtableType, typeInfoSymbolName)
+            } else {
+                staticData.createGlobal(typeInfoWithVtableType, typeInfoSymbolName, declaration.isExported())
+            }
 
             // Other LLVM modules might import this global as a TypeInfo global.
             // This works only if there is no gap between the beginning of the global and the TypeInfo part,
@@ -310,12 +339,28 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
             val typeInfoOffsetInGlobal = LLVMOffsetOfElement(llvmTargetData, typeInfoWithVtableType, 0)
             check(typeInfoOffsetInGlobal == 0L) { "Offset for $typeInfoSymbolName TypeInfo is $typeInfoOffsetInGlobal" }
 
+            if (context.config.producePerFileCache && declaration.isConstructedFromExportedInlineFunctions) {
+                // This is required because internal inline functions can access private classes.
+                // So, in the generated code, the class type info can be accessed outside the file.
+                // With per-file caches involved, this can mean accessing from a different object file.
+                // Therefore, the class type info has to have external linkage in that case.
+                // Check e.g. `nestedInPrivateClass2.kt` test (it should fail if you remove setting linkage to external).
+                //
+                // This case should be reflected in the `isExported` parameter of `createGlobal` above, instead of
+                // patching the linkage ad hoc.
+                // The problem is: such globals in fact can have clashing names, which makes createGlobal fail.
+                // See https://youtrack.jetbrains.com/issue/KT-61428.
+                typeInfoGlobal.setLinkage(LLVMLinkage.LLVMExternalLinkage)
+            }
+
             typeInfoPtr = typeInfoGlobal.pointer.getElementPtr(llvm, typeInfoWithVtableType, 0)
 
         } else {
-            typeInfoGlobal = staticData.createGlobal(runtime.typeInfoType,
-                    typeInfoSymbolName,
-                    isExported = declaration.isExported())
+            typeInfoGlobal = if (useGetOrCreateExternal) {
+                staticData.getOrCreateExternalGlobal(runtime.typeInfoType, typeInfoSymbolName)
+            } else {
+                staticData.createGlobal(runtime.typeInfoType, typeInfoSymbolName, isExported = declaration.isExported())
+            }
 
             typeInfoPtr = typeInfoGlobal.pointer
         }
@@ -330,6 +375,22 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
         }
 
         val writableTypeInfoGlobal = generateWritableTypeInfoForClass(declaration)
+
+        val needsExport = !context.config.codesizeOpt ||
+                generationState.klibCrossReferenceRegistry.isSymbolReferencedByOtherModules(
+                        declaration.symbol, declaration.konanLibrary?.uniqueName)
+
+        if (isSplitSoMode &&
+                (context.config.emitStdlib || needsExport) &&
+                !hasNonExportedTypeInfoNameCollision) {
+            typeInfoGlobal.setLinkage(LLVMLinkage.LLVMExternalLinkage)
+            if (!excludedFromCodegen) {
+                llvm.splitSoTypeInfoUsedGlobals += typeInfoGlobal.pointer.llvm
+                if (writableTypeInfoGlobal != null) {
+                    llvm.splitSoTypeInfoUsedGlobals += writableTypeInfoGlobal.llvm
+                }
+            }
+        }
 
         return ClassLlvmDeclarations(
                 ObjectBodyType(bodyType, objectFieldIndices),
@@ -390,6 +451,7 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
     override fun visitField(declaration: IrField) {
         super.visitField(declaration)
 
+        val moduleIncludeOnly = context.config.moduleIncludeOnly
         val containingClass = declaration.parent as? IrClass
         if (containingClass != null && !declaration.isStatic) {
             if (!containingClass.requiresRtti()) return
@@ -412,7 +474,15 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
             val storage = if (declaration.storageKind == FieldStorageKind.THREAD_LOCAL) {
                 addKotlinThreadLocal(name, declaration.type.toLLVMType(llvm), alignmnet, declaration.type.binaryTypeIsReference())
             } else {
-                addKotlinGlobal(name, declaration.type.toLLVMType(llvm), alignmnet, isExported = false)
+                if (moduleIncludeOnly.isEmpty()) {
+                    addKotlinGlobal(name, declaration.type.toLLVMType(llvm), alignmnet, isExported = false)
+                } else {
+                    addKotlinGlobal(name, declaration.type.toLLVMType(llvm), alignmnet, isExported = true).also { globalStorage ->
+                        if (!shouldExcludeFromCodegen(declaration)) {
+                            llvm.usedGlobals += (globalStorage as GlobalAddressAccess).getAddress(null)
+                        }
+                    }
+                }
             }
 
             declaration.metadata = KonanMetadata.StaticField(declaration, StaticFieldLlvmDeclarations(storage, alignmnet))
@@ -423,15 +493,35 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
         super.visitSimpleFunction(declaration)
 
         if (!declaration.isReal) return
+        var generatedSymbolName: String? = null
+
+        val isSplitSoMode = context.config.moduleIncludeOnly.isNotEmpty()
+        val isCrossModuleReferenced = context.config.codesizeOpt && isSplitSoMode &&
+            generationState.klibCrossReferenceRegistry.isSymbolReferencedByOtherModules(
+                declaration.symbol, declaration.konanLibrary?.uniqueName)
+
+        // K2N/N2K cinterop bridges ("knbridgeN"): the K2N half is a pure prototype whose
+        // real body is C text compiled by clang and merged in later via llvm-link, so it's
+        // never an IrSymbol the klibCrossReferenceRegistry above can see. Always export this
+        // whole symbol class rather than relying on that (blind, for this case) analysis.
+        val isInteropBridge = declaration.origin == CBridgeOrigin.KOTLIN_TO_C_BRIDGE ||
+                declaration.origin == CBridgeOrigin.C_TO_KOTLIN_BRIDGE
+
+        val needsExport = if (context.config.codesizeOpt) {
+            isCrossModuleReferenced || isInteropBridge
+        } else {
+            shouldForceExternalLinkage(declaration) || isInteropBridge
+        }
 
         val llvmFunction = if (declaration.isExternal) {
             if (declaration.isTypedIntrinsic || declaration.isObjCBridgeBased()
                     // All call-sites to external accessors to interop properties
                     // are lowered by InteropLowering.
                     || (declaration.isAccessor && declaration.isFromCInteropLibrary())
-                    || declaration.isCFunctionOrGlobalAccessor()) return
+                    || declaration.annotations.hasAnnotation(RuntimeNames.cCall)) return
 
-            val symbolName = declaration.computeSymbolName(context, forImplementation = true)
+            val symbolName = llvmSymbolNameForGcUnsafeCallOrNull(declaration)
+                    ?: declaration.computeSymbolName(context, forImplementation = true)
             val proto = LlvmFunctionProto(declaration, symbolName, this, LLVMLinkage.LLVMExternalLinkage)
             llvm.externalFunction(proto)
         } else {
@@ -454,11 +544,28 @@ private class DeclarationsGeneratorVisitor(override val generationState: NativeG
                 }
             }
 
-            val proto = LlvmFunctionProto(declaration, symbolName, this, linkageOf(declaration))
+            generatedSymbolName = symbolName
+            val linkage = if (shouldExcludeFromCodegen(declaration) || needsExport) {
+                LLVMLinkage.LLVMExternalLinkage
+            } else {
+                linkageOf(declaration)
+            }
+            val proto = LlvmFunctionProto(declaration, symbolName, this, linkage)
             context.log {
                 "Creating llvm function $symbolName for ${declaration.render()}"
             }
             proto.createLlvmFunction(context, llvm.module)
+        }
+
+        // Under emitStdlib, only pin real runtime exports from included libs (stdlib / platform.*).
+        val shouldPreserveExportForCppRuntime = context.config.emitStdlib &&
+                declaration.annotations.hasAnnotation(RuntimeNames.exportForCppRuntime) &&
+                context.config.isIncludedLibrary(declaration.konanLibrary?.uniqueName)
+        val shouldPreserveInLlvmUsedForSplit = ((!context.config.codesizeOpt && isSplitSoMode) || needsExport ||
+                shouldPreserveExportForCppRuntime) &&
+                !(generatedSymbolName?.contains('@') ?: true)
+        if (shouldPreserveInLlvmUsedForSplit) {
+            llvm.usedFunctions.add(llvmFunction)
         }
 
         declaration.metadata = KonanMetadata.Function(declaration, llvmFunction)
@@ -471,10 +578,9 @@ internal sealed class KonanMetadata(override val name: Name?, val konanLibrary: 
 
     class Class(irClass: IrClass, val llvm: ClassLlvmDeclarations, val layoutBuilder: ClassLayoutBuilder) : Declaration<IrClass>(irClass)
 
-    class Function(irFunction: IrSimpleFunction, val llvm: LlvmFunction) : Declaration<IrSimpleFunction>(irFunction)
+    class Function(irFunction: IrSimpleFunction, val llvm: LlvmCallable) : Declaration<IrSimpleFunction>(irFunction)
 
     class InstanceField(irField: IrField, val llvm: FieldLlvmDeclarations) : Declaration<IrField>(irField)
 
     class StaticField(irField: IrField, val llvm: StaticFieldLlvmDeclarations) : Declaration<IrField>(irField)
 }
-

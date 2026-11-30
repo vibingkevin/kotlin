@@ -96,7 +96,7 @@ Use other similar tools only if it is not possible to use the JetBrains IDE MCP,
 - MCP changes integrate with IDE's undo history
 
 **IDE capabilities:**
-- `search_text` uses IntelliJ indexes — faster than grep on large codebases
+- `search_in_files_by_text` uses IntelliJ indexes — faster than grep on large codebases
 - `rename_refactoring` understands code structure and updates all references correctly
 - `get_symbol_info` provides type info, documentation, and declarations
 - `get_file_problems` runs IntelliJ inspections beyond syntax checking
@@ -108,13 +108,13 @@ If there are many options for the JetBrains IDE MCP server, ask the user what MC
 
 ### Tool mapping
 
-| Instead of      | Use JetBrains MCP                    |
-|-----------------|--------------------------------------|
-| `Read`          | `read_file`                          |
-| `Edit`, `Write` | `apply_patch`, `create_new_file`     |
-| `Grep`          | `search_text`, `search_regex`        |
-| `Glob`          | `search_file`                        |
-| `Task(Explore)` | `list_directory_tree`, `search_text` |
+| Instead of      | Use JetBrains MCP                                     |
+|-----------------|-------------------------------------------------------|
+| `Read`          | `get_file_text_by_path`                               |
+| `Edit`, `Write` | `replace_text_in_file`, `create_new_file`             |
+| `Grep`          | `search_in_files_by_text`, `search_in_files_by_regex` |
+| `Glob`          | `find_files_by_name_keyword`, `find_files_by_glob`    |
+| `Task(Explore)` | `list_directory_tree`, `search_in_files_by_text`      |
 
 ### Additional MCP tools
 
@@ -133,9 +133,7 @@ Run the relevant tests after making changes. Slowness is never a reason to skip.
 "KT-XXXXX", where XXXXX is the issue number, is an issue in https://youtrack.jetbrains.com/.
 The direct URL for an issue is `https://youtrack.jetbrains.com/issue/KT-XXXXX`.
 When accessing youtrack.jetbrains.com, never fetch web pages from such URLs directly.
-Use YouTrack MCP if configured.
-Otherwise, use `youtrack-cli` skill if configured.
-Otherwise, use YouTrack REST API, e.g. with a GET request to
+Use YouTrack MCP if configured. Otherwise, use YouTrack REST API, e.g. with a GET request to
 ```text
 https://youtrack.jetbrains.com/api/issues/KT-XXXXX?fields=fields=summary,description,customFields(name,value(name,login,text))
 ```

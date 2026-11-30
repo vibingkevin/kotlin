@@ -1,11 +1,9 @@
 interface A {
-    context(c: T)
-    fun <T> Int.foo(x: T)
+    fun <T>foo()
 }
 
 interface B {
-    context(c: T)
-    fun <T> Int.foo(x: T)
+    fun <T>foo() {}
 }
 
-class Y<caret> : A, B
+>class Y<caret> : A, B

@@ -38,8 +38,8 @@ enum class KaptCliOption(
     val cliToolOption: CliToolOption? = null
 ) : AbstractCliOption {
     APT_MODE_OPTION(
-        "aptMode", "<apt|stubs|stubsAndApt>",
-        "Annotation processing mode: only apt, only stub generation, or both",
+        "aptMode", "<apt|stubs|stubsAndApt|compile>",
+        "Annotation processing mode: only apt, only stub generation, both, or with the subsequent compilation",
         cliToolOption = CliToolOption("-Kapt-mode", VALUE)
     ),
 
@@ -199,14 +199,6 @@ enum class KaptCliOption(
         "true | false",
         "Strip @Metadata annotations from stubs",
         cliToolOption = CliToolOption("-Kapt-strip-metadata", FLAG)
-    ),
-
-    STUB_GENERATION_SCHEME_OPTION(
-        "stubGenerationScheme",
-        "<direct|jtree>",
-        "Stub generation scheme: 'jtree' (default) is the historical scheme that uses javac AST; " +
-                "'direct' is a new experimental scheme that generates Java text directly.",
-        cliToolOption = CliToolOption("-Kapt-stub-generation-scheme", VALUE)
     ),
 
     DETECT_MEMORY_LEAKS_OPTION("detectMemoryLeaks", "true | false", "Detect memory leaks in annotation processors"),

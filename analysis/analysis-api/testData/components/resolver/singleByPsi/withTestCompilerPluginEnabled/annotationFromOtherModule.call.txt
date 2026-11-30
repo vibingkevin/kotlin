@@ -1,5 +1,5 @@
 KtNameReferenceExpression(140,151): 'materialize'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

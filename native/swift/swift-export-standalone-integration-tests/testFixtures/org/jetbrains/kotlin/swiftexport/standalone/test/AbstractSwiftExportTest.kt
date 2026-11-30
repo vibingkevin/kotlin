@@ -7,7 +7,6 @@ package org.jetbrains.kotlin.swiftexport.standalone.test
 
 import com.intellij.testFramework.TestDataFile
 import org.jetbrains.kotlin.konan.target.Distribution
-import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.konan.test.blackbox.support.*
 import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.SwiftCompilation
 import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.TestCompilationArtifact
@@ -23,12 +22,8 @@ import org.jetbrains.kotlin.konan.test.blackbox.support.util.*
 import org.jetbrains.kotlin.swiftexport.standalone.*
 import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftExportConfig
 import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftModuleConfig
-import org.jetbrains.kotlin.swiftexport.standalone.config.SwiftModuleExportMode
 import org.jetbrains.kotlin.test.services.JUnit5Assertions.assertTrue
 import org.jetbrains.kotlin.utils.KotlinNativePaths
-import org.junit.jupiter.api.Assumptions
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.TestInfo
 import org.junit.jupiter.api.extension.ExtendWith
 import java.io.File
 import java.nio.file.Path
@@ -51,26 +46,6 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
     var minOSVersion: String? = null
 
     /**
-     * Single target gate for all Swift Export suites: skips (does not fail) the test when its `testTarget`
-     * is not allowed by the [EnabledOnNativeTargets] annotation on the test class. Suites with no annotation
-     * are unconstrained.
-     */
-    @BeforeEach
-    fun assumeTestTargetEnabled(testInfo: TestInfo) {
-        val annotation = testInfo.testClass.get().getAnnotation(EnabledOnNativeTargets::class.java) ?: return
-        val unknownTargets = annotation.targets.filterNot(KonanTarget.predefinedTargets::containsKey)
-        check(unknownTargets.isEmpty()) {
-            "Unknown native targets in ${annotation.annotationClass.simpleName}: $unknownTargets"
-        }
-
-        val testTarget = targets.testTarget
-        val enabled = testTarget.family in annotation.families || testTarget.name in annotation.targets
-        Assumptions.assumeTrue(enabled) {
-            "Ignored: test target '${testTarget.name}' is not enabled by ${annotation.annotationClass.simpleName}"
-        }
-    }
-
-    /**
      * Additional options appended verbatim to every `swiftc` invocation made by the test harness. Tests that
      * bring their own ObjC modules need to pass `-Xcc -fmodule-map-file=<path>` here so that `import <Foo>`
      * in the generated Swift resolves through the supplied modulemap.
@@ -78,8 +53,7 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
     var extraSwiftCompilerOptions: List<String> = emptyList()
 
     private val binariesDir get() = testRunSettings.get<Binaries>().testBinariesDir
-    private val testDataBaseDir get() = testRunSettings.get<TestRoots>().baseDir
-    protected fun buildDir(testPathFull: File) = binariesDir.resolve(testPathFull.relativeTo(testDataBaseDir))
+    protected fun buildDir(testName: String) = binariesDir.resolve(testName)
     protected val targets: KotlinNativeTargets get() = testRunSettings.get()
     protected val testCompilationFactory = TestCompilationFactory()
     private val compiledSwiftCache = ThreadSafeCache<SwiftExportModule, TestCompilationArtifact.Swift.Module>()
@@ -110,34 +84,22 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
         extraSwiftCompilerOptions = extraSwiftCompilerOptions +
             discoveredModuleMaps.flatMap { listOf("-Xcc", "-fmodule-map-file=${it.absolutePath}") }
 
-        val hiddenModules = (originalTestCase.rootModules + originalTestCase.modules).filter { it.hiddenFromSwiftExport() }
-        assertTrue(hiddenModules.none { it in originalTestCase.rootModules }) {
-            "A root module cannot be hidden from Swift Export: " +
-                    hiddenModules.filter { it in originalTestCase.rootModules }.map { it.name }
-        }
-        assertTrue(hiddenModules.none { it.shouldBeExportedToSwift() }) {
-            "Module is marked both EXPORT_TO_SWIFT and HIDE_FROM_SWIFT_EXPORT: " +
-                    hiddenModules.filter { it.shouldBeExportedToSwift() }.map { it.name }
-        }
-
         val inputModuleByTestModule = (originalTestCase.rootModules + originalTestCase.modules + givenModules).associateWith {
             createInputModule(
                 testModule = it,
                 originalTestCase = originalTestCase,
-                exportMode = when {
-                    it.hiddenFromSwiftExport() -> SwiftModuleExportMode.Excluded
-                    it.shouldBeExportedToSwift() || originalTestCase.rootModules.contains(it) -> SwiftModuleExportMode.Full
-                    else -> SwiftModuleExportMode.Transitive
-                }
+                shouldBeFullyExported = it.shouldBeExportedToSwift() || originalTestCase.rootModules.contains(it)
             )
         }
         val modulesToExport = inputModuleByTestModule.values.toSet()
 
         val config = SwiftExportConfig(
-            outputPath = buildDir(testPathFull).resolve("swift_export_results").toPath(),
+            outputPath = buildDir(testPathFull.name).resolve(testDir).toPath(),
             stableDeclarationsOrder = true,
             distribution = Distribution(KonanHome.konanHomePath),
             konanTarget = targets.testTarget,
+            errorTypeStrategy = ErrorTypeStrategy.Fail,
+            unsupportedTypeStrategy = ErrorTypeStrategy.SpecialType,
         )
 
         // run swift export
@@ -151,7 +113,7 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
             .apply { swiftExportOutputs.collectKotlinBridgeFilesRecursively(into = this) }
 
         val kotlinFiles = originalTestCase.rootModules.flatMapToSet { module -> module.files.map { file -> file.location } }
-        val kotlinBinaryLibraryName = computePackageName(testDataBaseDir, testPathFull).toString() + "Kotlin"
+        val kotlinBinaryLibraryName = testPathFull.name + "Kotlin"
 
         // Inline cinterop modules flagged for reexport cannot be passed with -Xinclude to
         // binary compilation (the compiler rejects interop klibs via that flag). Expose their
@@ -181,7 +143,7 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
     private fun createInputModule(
         testModule: TestModule,
         originalTestCase: TestCase,
-        exportMode: SwiftModuleExportMode,
+        shouldBeFullyExported: Boolean
     ): InputModule {
         val config = (testModule as? TestModule.Exclusive)?.swiftExportConfigMap()
         // Whether a module is a cinterop re-export container is detected by Swift Export from the klib
@@ -191,7 +153,7 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
             SwiftModuleConfig(
                 rootPackage = config?.get(SwiftModuleConfig.ROOT_PACKAGE),
                 unsupportedDeclarationReporterKind = getUnsupportedDeclarationsReporterKind(config),
-                exportMode = exportMode,
+                shouldBeFullyExported = shouldBeFullyExported,
             )
         )
     }
@@ -246,7 +208,7 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
         testPathFull: File,
     ): Set<TestCompilationArtifact.Swift.Module> {
         val compiledSwiftModule = compiledSwiftCache.computeIfAbsent(this) {
-            val swiftModuleDir = buildDir(testPathFull).resolve("SwiftModules").also { it.mkdirs() }
+            val swiftModuleDir = buildDir(testPathFull.name).resolve("SwiftModules").also { it.mkdirs() }
             return@computeIfAbsent compileSwiftModule(
                 swiftModuleDir = swiftModuleDir,
                 swiftModuleName = name,
@@ -265,7 +227,7 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
         val deps = resolvedDependencies(allModules).flatMapToSet { it.compile(testPathFull, allModules) }
         val compiledSwiftModule = compiledSwiftCache.computeIfAbsent(this) {
             it as SwiftExportModule.BridgesToKotlin
-            val swiftModuleDir = buildDir(testPathFull).resolve("SwiftModules").also { it.mkdirs() }
+            val swiftModuleDir = buildDir(testPathFull.name).resolve("SwiftModules").also { it.mkdirs() }
             val umbrellaHeader = files.cHeaderBridges.toFile()
             val bridgeModuleFile = createModuleMap(
                 moduleName = it.bridgeName,
@@ -347,9 +309,7 @@ abstract class AbstractSwiftExportTest : ExternalSourceTransformersProvider {
                     "-opt-in",
                     "kotlin.native.internal.InternalForKotlinNative", // for uninitialized object instance manipulation, and ExternalRCRef.
                     "-Xbinary=swiftExport=true",
-                    "-Xdisable-ir-checkers=IrFieldVisibilityChecker,IrTypeParameterScopeChecker", // triggered by kotlinx.coroutines 1.9.0
-                    "-XXLanguage:+CompanionBlocks", // needed by companionBlocksAndExtensions test
-                    "-XXLanguage:+CompanionExtensions", // needed by companionBlocksAndExtensions test
+                    "-Xdisable-ir-checkers=IrFieldVisibilityChecker", // triggered by kotlinx.coroutines 1.9.0
                 )
             ),
             nominalPackageName = PackageName(testName),

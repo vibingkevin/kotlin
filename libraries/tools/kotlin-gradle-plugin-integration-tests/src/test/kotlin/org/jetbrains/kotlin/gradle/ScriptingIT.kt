@@ -10,9 +10,7 @@ import org.gradle.api.logging.LogLevel
 import org.gradle.util.GradleVersion
 import org.jetbrains.kotlin.gradle.plugin.diagnostics.KotlinToolingDiagnostics
 import org.jetbrains.kotlin.gradle.testbase.*
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInBuildToolsApi
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInCompilerInfrastructure
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInCompilerPlugins
+import org.jetbrains.kotlin.testFederation.AffectedByCompiler
 import org.junit.jupiter.api.Disabled
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.condition.OS
@@ -23,9 +21,7 @@ import kotlin.io.path.relativeTo
     enabledOnCI = [OS.LINUX], // Compiler plugin is leaking file descriptor preventing cleaning the project on Windows
 )
 @DisplayName("Scripting plugin")
-@MustRunOnChangesInCompilerInfrastructure
-@MustRunOnChangesInCompilerPlugins
-@MustRunOnChangesInBuildToolsApi
+@AffectedByCompiler
 @OtherGradlePluginTests
 abstract class ScriptingIT : KGPBaseTest() {
 
@@ -122,11 +118,13 @@ abstract class ScriptingIT : KGPBaseTest() {
 
     // Compose only works on JDK 11+
     @DisplayName("Compose compiler plugin should work with scripting")
-    @GradleTest
-    fun testComposeInterop(gradleVersion: GradleVersion) {
+    @JdkVersions(versions = [JavaVersion.VERSION_11])
+    @GradleWithJdkTest
+    fun testComposeInterop(gradleVersion: GradleVersion, jdk: JdkVersions.ProvidedJdk) {
         project(
             projectName = "scriptingComposeInterop",
             gradleVersion = gradleVersion,
+            buildJdk = jdk.location
         ) {
             val appSubProject = subProject("app")
             build(":app:test", buildOptions = defaultBuildOptions.copy(

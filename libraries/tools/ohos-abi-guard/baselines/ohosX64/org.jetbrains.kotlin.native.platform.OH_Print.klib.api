@@ -1,0 +1,526 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.OH_Print>
+final enum class platform.BasicServicesKit.OH_Print/Print_DocumentFormat : kotlin/Enum<platform.BasicServicesKit.OH_Print/Print_DocumentFormat>, kotlinx.cinterop/CEnum { // platform.BasicServicesKit.OH_Print/Print_DocumentFormat|null[100]
+    enum entry DOCUMENT_FORMAT_AUTO // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.DOCUMENT_FORMAT_AUTO|null[100]
+    enum entry DOCUMENT_FORMAT_JPEG // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.DOCUMENT_FORMAT_JPEG|null[100]
+    enum entry DOCUMENT_FORMAT_PDF // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.DOCUMENT_FORMAT_PDF|null[100]
+    enum entry DOCUMENT_FORMAT_POSTSCRIPT // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.DOCUMENT_FORMAT_POSTSCRIPT|null[100]
+    enum entry DOCUMENT_FORMAT_TEXT // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.DOCUMENT_FORMAT_TEXT|null[100]
+
+    final val entries // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.BasicServicesKit.OH_Print/Print_DocumentFormat> // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.BasicServicesKit.OH_Print/Print_DocumentFormat // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.BasicServicesKit.OH_Print/Print_DocumentFormat> // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.Var.value|{}value[100]
+            final fun <get-value>(): platform.BasicServicesKit.OH_Print/Print_DocumentFormat // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.BasicServicesKit.OH_Print/Print_DocumentFormat) // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.Var.value.<set-value>|<set-value>(platform.BasicServicesKit.OH_Print.Print_DocumentFormat){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.BasicServicesKit.OH_Print/Print_DocumentFormat // platform.BasicServicesKit.OH_Print/Print_DocumentFormat.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.BasicServicesKit.OH_Print/Print_PrinterState : kotlin/Enum<platform.BasicServicesKit.OH_Print/Print_PrinterState>, kotlinx.cinterop/CEnum { // platform.BasicServicesKit.OH_Print/Print_PrinterState|null[100]
+    enum entry PRINTER_BUSY // platform.BasicServicesKit.OH_Print/Print_PrinterState.PRINTER_BUSY|null[100]
+    enum entry PRINTER_IDLE // platform.BasicServicesKit.OH_Print/Print_PrinterState.PRINTER_IDLE|null[100]
+    enum entry PRINTER_UNAVAILABLE // platform.BasicServicesKit.OH_Print/Print_PrinterState.PRINTER_UNAVAILABLE|null[100]
+
+    final val entries // platform.BasicServicesKit.OH_Print/Print_PrinterState.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.BasicServicesKit.OH_Print/Print_PrinterState> // platform.BasicServicesKit.OH_Print/Print_PrinterState.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.BasicServicesKit.OH_Print/Print_PrinterState.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrinterState.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.BasicServicesKit.OH_Print/Print_PrinterState // platform.BasicServicesKit.OH_Print/Print_PrinterState.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.BasicServicesKit.OH_Print/Print_PrinterState> // platform.BasicServicesKit.OH_Print/Print_PrinterState.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.BasicServicesKit.OH_Print/Print_PrinterState.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_PrinterState.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.BasicServicesKit.OH_Print/Print_PrinterState.Var.value|{}value[100]
+            final fun <get-value>(): platform.BasicServicesKit.OH_Print/Print_PrinterState // platform.BasicServicesKit.OH_Print/Print_PrinterState.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.BasicServicesKit.OH_Print/Print_PrinterState) // platform.BasicServicesKit.OH_Print/Print_PrinterState.Var.value.<set-value>|<set-value>(platform.BasicServicesKit.OH_Print.Print_PrinterState){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.BasicServicesKit.OH_Print/Print_PrinterState.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.BasicServicesKit.OH_Print/Print_PrinterState.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.BasicServicesKit.OH_Print/Print_PrinterState // platform.BasicServicesKit.OH_Print/Print_PrinterState.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_DefaultValue : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_DefaultValue|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val defaultMargin // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultMargin|{}defaultMargin[100]
+        final fun <get-defaultMargin>(): platform.BasicServicesKit.OH_Print/Print_Margin // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultMargin.<get-defaultMargin>|<get-defaultMargin>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final val defaultResolution // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultResolution|{}defaultResolution[100]
+        final fun <get-defaultResolution>(): platform.BasicServicesKit.OH_Print/Print_Resolution // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultResolution.<get-defaultResolution>|<get-defaultResolution>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+
+    final var defaultColorMode // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultColorMode|{}defaultColorMode[100]
+        final fun <get-defaultColorMode>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultColorMode.<get-defaultColorMode>|<get-defaultColorMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-defaultColorMode>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultColorMode.<set-defaultColorMode>|<set-defaultColorMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var defaultCopies // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultCopies|{}defaultCopies[100]
+        final fun <get-defaultCopies>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultCopies.<get-defaultCopies>|<get-defaultCopies>(){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+        final fun <set-defaultCopies>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultCopies.<set-defaultCopies>|<set-defaultCopies>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+    final var defaultDuplexMode // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultDuplexMode|{}defaultDuplexMode[100]
+        final fun <get-defaultDuplexMode>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultDuplexMode.<get-defaultDuplexMode>|<get-defaultDuplexMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-defaultDuplexMode>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultDuplexMode.<set-defaultDuplexMode>|<set-defaultDuplexMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var defaultMediaType // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultMediaType|{}defaultMediaType[100]
+        final fun <get-defaultMediaType>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultMediaType.<get-defaultMediaType>|<get-defaultMediaType>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-defaultMediaType>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultMediaType.<set-defaultMediaType>|<set-defaultMediaType>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var defaultOrientation // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultOrientation|{}defaultOrientation[100]
+        final fun <get-defaultOrientation>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultOrientation.<get-defaultOrientation>|<get-defaultOrientation>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-defaultOrientation>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultOrientation.<set-defaultOrientation>|<set-defaultOrientation>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var defaultPageSizeId // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPageSizeId|{}defaultPageSizeId[100]
+        final fun <get-defaultPageSizeId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPageSizeId.<get-defaultPageSizeId>|<get-defaultPageSizeId>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-defaultPageSizeId>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPageSizeId.<set-defaultPageSizeId>|<set-defaultPageSizeId>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var defaultPaperSource // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPaperSource|{}defaultPaperSource[100]
+        final fun <get-defaultPaperSource>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPaperSource.<get-defaultPaperSource>|<get-defaultPaperSource>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-defaultPaperSource>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPaperSource.<set-defaultPaperSource>|<set-defaultPaperSource>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var defaultPrintQuality // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPrintQuality|{}defaultPrintQuality[100]
+        final fun <get-defaultPrintQuality>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPrintQuality.<get-defaultPrintQuality>|<get-defaultPrintQuality>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-defaultPrintQuality>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.defaultPrintQuality.<set-defaultPrintQuality>|<set-defaultPrintQuality>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var otherDefaultValues // platform.BasicServicesKit.OH_Print/Print_DefaultValue.otherDefaultValues|{}otherDefaultValues[100]
+        final fun <get-otherDefaultValues>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_DefaultValue.otherDefaultValues.<get-otherDefaultValues>|<get-otherDefaultValues>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-otherDefaultValues>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_DefaultValue.otherDefaultValues.<set-otherDefaultValues>|<set-otherDefaultValues>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_DefaultValue.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=80) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_Margin : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_Margin|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_Margin.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var bottomMargin // platform.BasicServicesKit.OH_Print/Print_Margin.bottomMargin|{}bottomMargin[100]
+        final fun <get-bottomMargin>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Margin.bottomMargin.<get-bottomMargin>|<get-bottomMargin>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-bottomMargin>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Margin.bottomMargin.<set-bottomMargin>|<set-bottomMargin>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var leftMargin // platform.BasicServicesKit.OH_Print/Print_Margin.leftMargin|{}leftMargin[100]
+        final fun <get-leftMargin>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Margin.leftMargin.<get-leftMargin>|<get-leftMargin>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-leftMargin>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Margin.leftMargin.<set-leftMargin>|<set-leftMargin>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var rightMargin // platform.BasicServicesKit.OH_Print/Print_Margin.rightMargin|{}rightMargin[100]
+        final fun <get-rightMargin>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Margin.rightMargin.<get-rightMargin>|<get-rightMargin>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-rightMargin>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Margin.rightMargin.<set-rightMargin>|<set-rightMargin>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var topMargin // platform.BasicServicesKit.OH_Print/Print_Margin.topMargin|{}topMargin[100]
+        final fun <get-topMargin>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Margin.topMargin.<get-topMargin>|<get-topMargin>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-topMargin>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Margin.topMargin.<set-topMargin>|<set-topMargin>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_Margin.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_PageSize : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_PageSize|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_PageSize.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var height // platform.BasicServicesKit.OH_Print/Print_PageSize.height|{}height[100]
+        final fun <get-height>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PageSize.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-height>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PageSize.height.<set-height>|<set-height>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var id // platform.BasicServicesKit.OH_Print/Print_PageSize.id|{}id[100]
+        final fun <get-id>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PageSize.id.<get-id>|<get-id>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-id>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PageSize.id.<set-id>|<set-id>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var name // platform.BasicServicesKit.OH_Print/Print_PageSize.name|{}name[100]
+        final fun <get-name>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PageSize.name.<get-name>|<get-name>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-name>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PageSize.name.<set-name>|<set-name>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var width // platform.BasicServicesKit.OH_Print/Print_PageSize.width|{}width[100]
+        final fun <get-width>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PageSize.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-width>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PageSize.width.<set-width>|<set-width>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_PageSize.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_PrintAttributes : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_PrintAttributes|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val options // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.options|{}options[100]
+        final fun <get-options>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.options.<get-options>|<get-options>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=79) */
+    final val pageMargin // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.pageMargin|{}pageMargin[100]
+        final fun <get-pageMargin>(): platform.BasicServicesKit.OH_Print/Print_Margin // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.pageMargin.<get-pageMargin>|<get-pageMargin>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final val pageRange // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.pageRange|{}pageRange[100]
+        final fun <get-pageRange>(): platform.BasicServicesKit.OH_Print/Print_Range // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.pageRange.<get-pageRange>|<get-pageRange>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val pageSize // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.pageSize|{}pageSize[100]
+        final fun <get-pageSize>(): platform.BasicServicesKit.OH_Print/Print_PageSize // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.pageSize.<get-pageSize>|<get-pageSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final var colorMode // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.colorMode|{}colorMode[100]
+        final fun <get-colorMode>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.colorMode.<get-colorMode>|<get-colorMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-colorMode>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.colorMode.<set-colorMode>|<set-colorMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var copyNumber // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.copyNumber|{}copyNumber[100]
+        final fun <get-copyNumber>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.copyNumber.<get-copyNumber>|<get-copyNumber>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-copyNumber>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.copyNumber.<set-copyNumber>|<set-copyNumber>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var duplexMode // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.duplexMode|{}duplexMode[100]
+        final fun <get-duplexMode>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.duplexMode.<get-duplexMode>|<get-duplexMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+        final fun <set-duplexMode>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.duplexMode.<set-duplexMode>|<set-duplexMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+    final var hasOption // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.hasOption|{}hasOption[100]
+        final fun <get-hasOption>(): kotlin/Boolean // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.hasOption.<get-hasOption>|<get-hasOption>(){}[100] /* native-layout: CStruct.MemberAt(offset=78) */
+        final fun <set-hasOption>(kotlin/Boolean) // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.hasOption.<set-hasOption>|<set-hasOption>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=78) */
+    final var isLandscape // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.isLandscape|{}isLandscape[100]
+        final fun <get-isLandscape>(): kotlin/Boolean // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.isLandscape.<get-isLandscape>|<get-isLandscape>(){}[100] /* native-layout: CStruct.MemberAt(offset=77) */
+        final fun <set-isLandscape>(kotlin/Boolean) // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.isLandscape.<set-isLandscape>|<set-isLandscape>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=77) */
+    final var isSequential // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.isSequential|{}isSequential[100]
+        final fun <get-isSequential>(): kotlin/Boolean // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.isSequential.<get-isSequential>|<get-isSequential>(){}[100] /* native-layout: CStruct.MemberAt(offset=76) */
+        final fun <set-isSequential>(kotlin/Boolean) // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.isSequential.<set-isSequential>|<set-isSequential>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=76) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_PrintAttributes.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=336) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_PrintDocCallback : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var jobStateChangedCb // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback.jobStateChangedCb|{}jobStateChangedCb[100]
+        final fun <get-jobStateChangedCb>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlin/Unit>>>? // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback.jobStateChangedCb.<get-jobStateChangedCb>|<get-jobStateChangedCb>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-jobStateChangedCb>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlin/Unit>>>?) // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback.jobStateChangedCb.<set-jobStateChangedCb>|<set-jobStateChangedCb>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var startLayoutWriteCb // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback.startLayoutWriteCb|{}startLayoutWriteCb[100]
+        final fun <get-startLayoutWriteCb>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function5<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PrintAttributes>?, kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PrintAttributes>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlin/Unit>>>?, kotlin/Unit>>>? // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback.startLayoutWriteCb.<get-startLayoutWriteCb>|<get-startLayoutWriteCb>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-startLayoutWriteCb>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function5<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PrintAttributes>?, kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PrintAttributes>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlin/Unit>>>?, kotlin/Unit>>>?) // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback.startLayoutWriteCb.<set-startLayoutWriteCb>|<set-startLayoutWriteCb>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function5<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt,kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_PrintAttributes>?,kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_PrintAttributes>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt,kotlin.Unit>>>?,kotlin.Unit>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_PrintDocCallback.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_PrintJob : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_PrintJob|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_PrintJob.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val printMargin // platform.BasicServicesKit.OH_Print/Print_PrintJob.printMargin|{}printMargin[100]
+        final fun <get-printMargin>(): platform.BasicServicesKit.OH_Print/Print_Margin // platform.BasicServicesKit.OH_Print/Print_PrintJob.printMargin.<get-printMargin>|<get-printMargin>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final val resolution // platform.BasicServicesKit.OH_Print/Print_PrintJob.resolution|{}resolution[100]
+        final fun <get-resolution>(): platform.BasicServicesKit.OH_Print/Print_Resolution // platform.BasicServicesKit.OH_Print/Print_PrintJob.resolution.<get-resolution>|<get-resolution>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+
+    final var advancedOptions // platform.BasicServicesKit.OH_Print/Print_PrintJob.advancedOptions|{}advancedOptions[100]
+        final fun <get-advancedOptions>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrintJob.advancedOptions.<get-advancedOptions>|<get-advancedOptions>(){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+        final fun <set-advancedOptions>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrintJob.advancedOptions.<set-advancedOptions>|<set-advancedOptions>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+    final var borderless // platform.BasicServicesKit.OH_Print/Print_PrintJob.borderless|{}borderless[100]
+        final fun <get-borderless>(): kotlin/Boolean // platform.BasicServicesKit.OH_Print/Print_PrintJob.borderless.<get-borderless>|<get-borderless>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+        final fun <set-borderless>(kotlin/Boolean) // platform.BasicServicesKit.OH_Print/Print_PrintJob.borderless.<set-borderless>|<set-borderless>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+    final var colorMode // platform.BasicServicesKit.OH_Print/Print_PrintJob.colorMode|{}colorMode[100]
+        final fun <get-colorMode>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintJob.colorMode.<get-colorMode>|<get-colorMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-colorMode>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintJob.colorMode.<set-colorMode>|<set-colorMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var copyNumber // platform.BasicServicesKit.OH_Print/Print_PrintJob.copyNumber|{}copyNumber[100]
+        final fun <get-copyNumber>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintJob.copyNumber.<get-copyNumber>|<get-copyNumber>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-copyNumber>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintJob.copyNumber.<set-copyNumber>|<set-copyNumber>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var documentFormat // platform.BasicServicesKit.OH_Print/Print_PrintJob.documentFormat|{}documentFormat[100]
+        final fun <get-documentFormat>(): platform.BasicServicesKit.OH_Print/Print_DocumentFormat // platform.BasicServicesKit.OH_Print/Print_PrintJob.documentFormat.<get-documentFormat>|<get-documentFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=108) */
+        final fun <set-documentFormat>(platform.BasicServicesKit.OH_Print/Print_DocumentFormat) // platform.BasicServicesKit.OH_Print/Print_PrintJob.documentFormat.<set-documentFormat>|<set-documentFormat>(platform.BasicServicesKit.OH_Print.Print_DocumentFormat){}[100] /* native-layout: CStruct.MemberAt(offset=108) */
+    final var duplexMode // platform.BasicServicesKit.OH_Print/Print_PrintJob.duplexMode|{}duplexMode[100]
+        final fun <get-duplexMode>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintJob.duplexMode.<get-duplexMode>|<get-duplexMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+        final fun <set-duplexMode>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintJob.duplexMode.<set-duplexMode>|<set-duplexMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+    final var fdList // platform.BasicServicesKit.OH_Print/Print_PrintJob.fdList|{}fdList[100]
+        final fun <get-fdList>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.BasicServicesKit.OH_Print/Print_PrintJob.fdList.<get-fdList>|<get-fdList>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-fdList>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.BasicServicesKit.OH_Print/Print_PrintJob.fdList.<set-fdList>|<set-fdList>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var fdListCount // platform.BasicServicesKit.OH_Print/Print_PrintJob.fdListCount|{}fdListCount[100]
+        final fun <get-fdListCount>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintJob.fdListCount.<get-fdListCount>|<get-fdListCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-fdListCount>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintJob.fdListCount.<set-fdListCount>|<set-fdListCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var jobName // platform.BasicServicesKit.OH_Print/Print_PrintJob.jobName|{}jobName[100]
+        final fun <get-jobName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrintJob.jobName.<get-jobName>|<get-jobName>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-jobName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrintJob.jobName.<set-jobName>|<set-jobName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var mediaType // platform.BasicServicesKit.OH_Print/Print_PrintJob.mediaType|{}mediaType[100]
+        final fun <get-mediaType>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrintJob.mediaType.<get-mediaType>|<get-mediaType>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-mediaType>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrintJob.mediaType.<set-mediaType>|<set-mediaType>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var orientationMode // platform.BasicServicesKit.OH_Print/Print_PrintJob.orientationMode|{}orientationMode[100]
+        final fun <get-orientationMode>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintJob.orientationMode.<get-orientationMode>|<get-orientationMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=100) */
+        final fun <set-orientationMode>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintJob.orientationMode.<set-orientationMode>|<set-orientationMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=100) */
+    final var pageSizeId // platform.BasicServicesKit.OH_Print/Print_PrintJob.pageSizeId|{}pageSizeId[100]
+        final fun <get-pageSizeId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrintJob.pageSizeId.<get-pageSizeId>|<get-pageSizeId>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-pageSizeId>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrintJob.pageSizeId.<set-pageSizeId>|<set-pageSizeId>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var paperSource // platform.BasicServicesKit.OH_Print/Print_PrintJob.paperSource|{}paperSource[100]
+        final fun <get-paperSource>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrintJob.paperSource.<get-paperSource>|<get-paperSource>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-paperSource>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrintJob.paperSource.<set-paperSource>|<set-paperSource>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var printQuality // platform.BasicServicesKit.OH_Print/Print_PrintJob.printQuality|{}printQuality[100]
+        final fun <get-printQuality>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrintJob.printQuality.<get-printQuality>|<get-printQuality>(){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+        final fun <set-printQuality>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrintJob.printQuality.<set-printQuality>|<set-printQuality>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+    final var printerId // platform.BasicServicesKit.OH_Print/Print_PrintJob.printerId|{}printerId[100]
+        final fun <get-printerId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrintJob.printerId.<get-printerId>|<get-printerId>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-printerId>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrintJob.printerId.<set-printerId>|<set-printerId>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_PrintJob.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=120) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_PrinterCapability : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_PrinterCapability|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var advancedCapability // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.advancedCapability|{}advancedCapability[100]
+        final fun <get-advancedCapability>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.advancedCapability.<get-advancedCapability>|<get-advancedCapability>(){}[100] /* native-layout: CStruct.MemberAt(offset=120) */
+        final fun <set-advancedCapability>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.advancedCapability.<set-advancedCapability>|<set-advancedCapability>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=120) */
+    final var supportedColorModes // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedColorModes|{}supportedColorModes[100]
+        final fun <get-supportedColorModes>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedColorModes.<get-supportedColorModes>|<get-supportedColorModes>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-supportedColorModes>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedColorModes.<set-supportedColorModes>|<set-supportedColorModes>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var supportedColorModesCount // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedColorModesCount|{}supportedColorModesCount[100]
+        final fun <get-supportedColorModesCount>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedColorModesCount.<get-supportedColorModesCount>|<get-supportedColorModesCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-supportedColorModesCount>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedColorModesCount.<set-supportedColorModesCount>|<set-supportedColorModesCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var supportedCopies // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedCopies|{}supportedCopies[100]
+        final fun <get-supportedCopies>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedCopies.<get-supportedCopies>|<get-supportedCopies>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-supportedCopies>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedCopies.<set-supportedCopies>|<set-supportedCopies>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var supportedDuplexModes // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedDuplexModes|{}supportedDuplexModes[100]
+        final fun <get-supportedDuplexModes>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedDuplexModes.<get-supportedDuplexModes>|<get-supportedDuplexModes>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-supportedDuplexModes>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedDuplexModes.<set-supportedDuplexModes>|<set-supportedDuplexModes>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var supportedDuplexModesCount // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedDuplexModesCount|{}supportedDuplexModesCount[100]
+        final fun <get-supportedDuplexModesCount>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedDuplexModesCount.<get-supportedDuplexModesCount>|<get-supportedDuplexModesCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-supportedDuplexModesCount>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedDuplexModesCount.<set-supportedDuplexModesCount>|<set-supportedDuplexModesCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var supportedMediaTypes // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedMediaTypes|{}supportedMediaTypes[100]
+        final fun <get-supportedMediaTypes>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedMediaTypes.<get-supportedMediaTypes>|<get-supportedMediaTypes>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-supportedMediaTypes>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedMediaTypes.<set-supportedMediaTypes>|<set-supportedMediaTypes>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var supportedOrientations // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedOrientations|{}supportedOrientations[100]
+        final fun <get-supportedOrientations>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedOrientations.<get-supportedOrientations>|<get-supportedOrientations>(){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+        final fun <set-supportedOrientations>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedOrientations.<set-supportedOrientations>|<set-supportedOrientations>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+    final var supportedOrientationsCount // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedOrientationsCount|{}supportedOrientationsCount[100]
+        final fun <get-supportedOrientationsCount>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedOrientationsCount.<get-supportedOrientationsCount>|<get-supportedOrientationsCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+        final fun <set-supportedOrientationsCount>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedOrientationsCount.<set-supportedOrientationsCount>|<set-supportedOrientationsCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+    final var supportedPageSizes // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPageSizes|{}supportedPageSizes[100]
+        final fun <get-supportedPageSizes>(): kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PageSize>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPageSizes.<get-supportedPageSizes>|<get-supportedPageSizes>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-supportedPageSizes>(kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PageSize>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPageSizes.<set-supportedPageSizes>|<set-supportedPageSizes>(kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_PageSize>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var supportedPageSizesCount // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPageSizesCount|{}supportedPageSizesCount[100]
+        final fun <get-supportedPageSizesCount>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPageSizesCount.<get-supportedPageSizesCount>|<get-supportedPageSizesCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-supportedPageSizesCount>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPageSizesCount.<set-supportedPageSizesCount>|<set-supportedPageSizesCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var supportedPaperSources // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPaperSources|{}supportedPaperSources[100]
+        final fun <get-supportedPaperSources>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPaperSources.<get-supportedPaperSources>|<get-supportedPaperSources>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-supportedPaperSources>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedPaperSources.<set-supportedPaperSources>|<set-supportedPaperSources>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var supportedQualities // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedQualities|{}supportedQualities[100]
+        final fun <get-supportedQualities>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedQualities.<get-supportedQualities>|<get-supportedQualities>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-supportedQualities>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedQualities.<set-supportedQualities>|<set-supportedQualities>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var supportedQualitiesCount // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedQualitiesCount|{}supportedQualitiesCount[100]
+        final fun <get-supportedQualitiesCount>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedQualitiesCount.<get-supportedQualitiesCount>|<get-supportedQualitiesCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-supportedQualitiesCount>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedQualitiesCount.<set-supportedQualitiesCount>|<set-supportedQualitiesCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var supportedResolutions // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedResolutions|{}supportedResolutions[100]
+        final fun <get-supportedResolutions>(): kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_Resolution>? // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedResolutions.<get-supportedResolutions>|<get-supportedResolutions>(){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+        final fun <set-supportedResolutions>(kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_Resolution>?) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedResolutions.<set-supportedResolutions>|<set-supportedResolutions>(kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_Resolution>?){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+    final var supportedResolutionsCount // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedResolutionsCount|{}supportedResolutionsCount[100]
+        final fun <get-supportedResolutionsCount>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedResolutionsCount.<get-supportedResolutionsCount>|<get-supportedResolutionsCount>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+        final fun <set-supportedResolutionsCount>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.supportedResolutionsCount.<set-supportedResolutionsCount>|<set-supportedResolutionsCount>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_PrinterCapability.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=128) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_PrinterInfo : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_PrinterInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val capability // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.capability|{}capability[100]
+        final fun <get-capability>(): platform.BasicServicesKit.OH_Print/Print_PrinterCapability // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.capability.<get-capability>|<get-capability>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final val defaultValue // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.defaultValue|{}defaultValue[100]
+        final fun <get-defaultValue>(): platform.BasicServicesKit.OH_Print/Print_DefaultValue // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.defaultValue.<get-defaultValue>|<get-defaultValue>(){}[100] /* native-layout: CStruct.MemberAt(offset=136) */
+
+    final var description // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.description|{}description[100]
+        final fun <get-description>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.description.<get-description>|<get-description>(){}[100] /* native-layout: CStruct.MemberAt(offset=240) */
+        final fun <set-description>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.description.<set-description>|<set-description>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=240) */
+    final var detailInfo // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.detailInfo|{}detailInfo[100]
+        final fun <get-detailInfo>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.detailInfo.<get-detailInfo>|<get-detailInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=272) */
+        final fun <set-detailInfo>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.detailInfo.<set-detailInfo>|<set-detailInfo>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=272) */
+    final var isDefaultPrinter // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.isDefaultPrinter|{}isDefaultPrinter[100]
+        final fun <get-isDefaultPrinter>(): kotlin/Boolean // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.isDefaultPrinter.<get-isDefaultPrinter>|<get-isDefaultPrinter>(){}[100] /* native-layout: CStruct.MemberAt(offset=216) */
+        final fun <set-isDefaultPrinter>(kotlin/Boolean) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.isDefaultPrinter.<set-isDefaultPrinter>|<set-isDefaultPrinter>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=216) */
+    final var location // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.location|{}location[100]
+        final fun <get-location>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.location.<get-location>|<get-location>(){}[100] /* native-layout: CStruct.MemberAt(offset=248) */
+        final fun <set-location>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.location.<set-location>|<set-location>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=248) */
+    final var makeAndModel // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.makeAndModel|{}makeAndModel[100]
+        final fun <get-makeAndModel>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.makeAndModel.<get-makeAndModel>|<get-makeAndModel>(){}[100] /* native-layout: CStruct.MemberAt(offset=256) */
+        final fun <set-makeAndModel>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.makeAndModel.<set-makeAndModel>|<set-makeAndModel>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=256) */
+    final var printerId // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerId|{}printerId[100]
+        final fun <get-printerId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerId.<get-printerId>|<get-printerId>(){}[100] /* native-layout: CStruct.MemberAt(offset=224) */
+        final fun <set-printerId>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerId.<set-printerId>|<set-printerId>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=224) */
+    final var printerName // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerName|{}printerName[100]
+        final fun <get-printerName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerName.<get-printerName>|<get-printerName>(){}[100] /* native-layout: CStruct.MemberAt(offset=232) */
+        final fun <set-printerName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerName.<set-printerName>|<set-printerName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=232) */
+    final var printerState // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerState|{}printerState[100]
+        final fun <get-printerState>(): platform.BasicServicesKit.OH_Print/Print_PrinterState // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerState.<get-printerState>|<get-printerState>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-printerState>(platform.BasicServicesKit.OH_Print/Print_PrinterState) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerState.<set-printerState>|<set-printerState>(platform.BasicServicesKit.OH_Print.Print_PrinterState){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var printerUri // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerUri|{}printerUri[100]
+        final fun <get-printerUri>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerUri.<get-printerUri>|<get-printerUri>(){}[100] /* native-layout: CStruct.MemberAt(offset=264) */
+        final fun <set-printerUri>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.printerUri.<set-printerUri>|<set-printerUri>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=264) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_PrinterInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=280) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_Property : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_Property|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_Property.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var key // platform.BasicServicesKit.OH_Print/Print_Property.key|{}key[100]
+        final fun <get-key>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_Property.key.<get-key>|<get-key>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-key>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_Property.key.<set-key>|<set-key>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var value // platform.BasicServicesKit.OH_Print/Print_Property.value|{}value[100]
+        final fun <get-value>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_Print/Print_Property.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-value>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_Print/Print_Property.value.<set-value>|<set-value>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_Property.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_PropertyList : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_PropertyList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_PropertyList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var count // platform.BasicServicesKit.OH_Print/Print_PropertyList.count|{}count[100]
+        final fun <get-count>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_PropertyList.count.<get-count>|<get-count>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-count>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_PropertyList.count.<set-count>|<set-count>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var list // platform.BasicServicesKit.OH_Print/Print_PropertyList.list|{}list[100]
+        final fun <get-list>(): kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_Property>? // platform.BasicServicesKit.OH_Print/Print_PropertyList.list.<get-list>|<get-list>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-list>(kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_Property>?) // platform.BasicServicesKit.OH_Print/Print_PropertyList.list.<set-list>|<set-list>(kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_Property>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_PropertyList.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_Range : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_Range|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_Range.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var endPage // platform.BasicServicesKit.OH_Print/Print_Range.endPage|{}endPage[100]
+        final fun <get-endPage>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Range.endPage.<get-endPage>|<get-endPage>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-endPage>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Range.endPage.<set-endPage>|<set-endPage>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var pagesArray // platform.BasicServicesKit.OH_Print/Print_Range.pagesArray|{}pagesArray[100]
+        final fun <get-pagesArray>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.BasicServicesKit.OH_Print/Print_Range.pagesArray.<get-pagesArray>|<get-pagesArray>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-pagesArray>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.BasicServicesKit.OH_Print/Print_Range.pagesArray.<set-pagesArray>|<set-pagesArray>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var pagesArrayLen // platform.BasicServicesKit.OH_Print/Print_Range.pagesArrayLen|{}pagesArrayLen[100]
+        final fun <get-pagesArrayLen>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Range.pagesArrayLen.<get-pagesArrayLen>|<get-pagesArrayLen>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pagesArrayLen>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Range.pagesArrayLen.<set-pagesArrayLen>|<set-pagesArrayLen>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var startPage // platform.BasicServicesKit.OH_Print/Print_Range.startPage|{}startPage[100]
+        final fun <get-startPage>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Range.startPage.<get-startPage>|<get-startPage>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-startPage>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Range.startPage.<set-startPage>|<set-startPage>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_Range.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_Resolution : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_Resolution|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_Resolution.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var horizontalDpi // platform.BasicServicesKit.OH_Print/Print_Resolution.horizontalDpi|{}horizontalDpi[100]
+        final fun <get-horizontalDpi>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Resolution.horizontalDpi.<get-horizontalDpi>|<get-horizontalDpi>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-horizontalDpi>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Resolution.horizontalDpi.<set-horizontalDpi>|<set-horizontalDpi>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var verticalDpi // platform.BasicServicesKit.OH_Print/Print_Resolution.verticalDpi|{}verticalDpi[100]
+        final fun <get-verticalDpi>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_Resolution.verticalDpi.<get-verticalDpi>|<get-verticalDpi>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-verticalDpi>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_Resolution.verticalDpi.<set-verticalDpi>|<set-verticalDpi>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_Resolution.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.BasicServicesKit.OH_Print/Print_StringList : kotlinx.cinterop/CStructVar { // platform.BasicServicesKit.OH_Print/Print_StringList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_Print/Print_StringList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var count // platform.BasicServicesKit.OH_Print/Print_StringList.count|{}count[100]
+        final fun <get-count>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/Print_StringList.count.<get-count>|<get-count>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-count>(kotlin/UInt) // platform.BasicServicesKit.OH_Print/Print_StringList.count.<set-count>|<set-count>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var list // platform.BasicServicesKit.OH_Print/Print_StringList.list|{}list[100]
+        final fun <get-list>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>? // platform.BasicServicesKit.OH_Print/Print_StringList.list.<get-list>|<get-list>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-list>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?) // platform.BasicServicesKit.OH_Print/Print_StringList.list.<set-list>|<set-list>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BasicServicesKit.OH_Print/Print_StringList.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final const val platform.BasicServicesKit.OH_Print/COLOR_MODE_AUTO // platform.BasicServicesKit.OH_Print/COLOR_MODE_AUTO|{}COLOR_MODE_AUTO[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-COLOR_MODE_AUTO>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/COLOR_MODE_AUTO.<get-COLOR_MODE_AUTO>|<get-COLOR_MODE_AUTO>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/COLOR_MODE_COLOR // platform.BasicServicesKit.OH_Print/COLOR_MODE_COLOR|{}COLOR_MODE_COLOR[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-COLOR_MODE_COLOR>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/COLOR_MODE_COLOR.<get-COLOR_MODE_COLOR>|<get-COLOR_MODE_COLOR>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/COLOR_MODE_MONOCHROME // platform.BasicServicesKit.OH_Print/COLOR_MODE_MONOCHROME|{}COLOR_MODE_MONOCHROME[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-COLOR_MODE_MONOCHROME>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/COLOR_MODE_MONOCHROME.<get-COLOR_MODE_MONOCHROME>|<get-COLOR_MODE_MONOCHROME>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/DUPLEX_MODE_ONE_SIDED // platform.BasicServicesKit.OH_Print/DUPLEX_MODE_ONE_SIDED|{}DUPLEX_MODE_ONE_SIDED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-DUPLEX_MODE_ONE_SIDED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/DUPLEX_MODE_ONE_SIDED.<get-DUPLEX_MODE_ONE_SIDED>|<get-DUPLEX_MODE_ONE_SIDED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/DUPLEX_MODE_TWO_SIDED_LONG_EDGE // platform.BasicServicesKit.OH_Print/DUPLEX_MODE_TWO_SIDED_LONG_EDGE|{}DUPLEX_MODE_TWO_SIDED_LONG_EDGE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-DUPLEX_MODE_TWO_SIDED_LONG_EDGE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/DUPLEX_MODE_TWO_SIDED_LONG_EDGE.<get-DUPLEX_MODE_TWO_SIDED_LONG_EDGE>|<get-DUPLEX_MODE_TWO_SIDED_LONG_EDGE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/DUPLEX_MODE_TWO_SIDED_SHORT_EDGE // platform.BasicServicesKit.OH_Print/DUPLEX_MODE_TWO_SIDED_SHORT_EDGE|{}DUPLEX_MODE_TWO_SIDED_SHORT_EDGE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-DUPLEX_MODE_TWO_SIDED_SHORT_EDGE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/DUPLEX_MODE_TWO_SIDED_SHORT_EDGE.<get-DUPLEX_MODE_TWO_SIDED_SHORT_EDGE>|<get-DUPLEX_MODE_TWO_SIDED_SHORT_EDGE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_BLOCK // platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_BLOCK|{}OH_PRINT_JOB_BLOCK[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-OH_PRINT_JOB_BLOCK>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_BLOCK.<get-OH_PRINT_JOB_BLOCK>|<get-OH_PRINT_JOB_BLOCK>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_CANCEL // platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_CANCEL|{}OH_PRINT_JOB_CANCEL[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-OH_PRINT_JOB_CANCEL>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_CANCEL.<get-OH_PRINT_JOB_CANCEL>|<get-OH_PRINT_JOB_CANCEL>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_FAIL // platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_FAIL|{}OH_PRINT_JOB_FAIL[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-OH_PRINT_JOB_FAIL>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_FAIL.<get-OH_PRINT_JOB_FAIL>|<get-OH_PRINT_JOB_FAIL>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_SUCCEED // platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_SUCCEED|{}OH_PRINT_JOB_SUCCEED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-OH_PRINT_JOB_SUCCEED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_PRINT_JOB_SUCCEED.<get-OH_PRINT_JOB_SUCCEED>|<get-OH_PRINT_JOB_SUCCEED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_LANDSCAPE // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_LANDSCAPE|{}ORIENTATION_MODE_LANDSCAPE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-ORIENTATION_MODE_LANDSCAPE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_LANDSCAPE.<get-ORIENTATION_MODE_LANDSCAPE>|<get-ORIENTATION_MODE_LANDSCAPE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_NONE // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_NONE|{}ORIENTATION_MODE_NONE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-ORIENTATION_MODE_NONE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_NONE.<get-ORIENTATION_MODE_NONE>|<get-ORIENTATION_MODE_NONE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_PORTRAIT // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_PORTRAIT|{}ORIENTATION_MODE_PORTRAIT[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-ORIENTATION_MODE_PORTRAIT>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_PORTRAIT.<get-ORIENTATION_MODE_PORTRAIT>|<get-ORIENTATION_MODE_PORTRAIT>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_REVERSE_LANDSCAPE // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_REVERSE_LANDSCAPE|{}ORIENTATION_MODE_REVERSE_LANDSCAPE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-ORIENTATION_MODE_REVERSE_LANDSCAPE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_REVERSE_LANDSCAPE.<get-ORIENTATION_MODE_REVERSE_LANDSCAPE>|<get-ORIENTATION_MODE_REVERSE_LANDSCAPE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_REVERSE_PORTRAIT // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_REVERSE_PORTRAIT|{}ORIENTATION_MODE_REVERSE_PORTRAIT[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-ORIENTATION_MODE_REVERSE_PORTRAIT>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/ORIENTATION_MODE_REVERSE_PORTRAIT.<get-ORIENTATION_MODE_REVERSE_PORTRAIT>|<get-ORIENTATION_MODE_REVERSE_PORTRAIT>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINTER_ADDED // platform.BasicServicesKit.OH_Print/PRINTER_ADDED|{}PRINTER_ADDED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINTER_ADDED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINTER_ADDED.<get-PRINTER_ADDED>|<get-PRINTER_ADDED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINTER_CONNECTED // platform.BasicServicesKit.OH_Print/PRINTER_CONNECTED|{}PRINTER_CONNECTED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINTER_CONNECTED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINTER_CONNECTED.<get-PRINTER_CONNECTED>|<get-PRINTER_CONNECTED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINTER_CONNECTING // platform.BasicServicesKit.OH_Print/PRINTER_CONNECTING|{}PRINTER_CONNECTING[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINTER_CONNECTING>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINTER_CONNECTING.<get-PRINTER_CONNECTING>|<get-PRINTER_CONNECTING>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINTER_DELETED // platform.BasicServicesKit.OH_Print/PRINTER_DELETED|{}PRINTER_DELETED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINTER_DELETED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINTER_DELETED.<get-PRINTER_DELETED>|<get-PRINTER_DELETED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINTER_DISCOVERED // platform.BasicServicesKit.OH_Print/PRINTER_DISCOVERED|{}PRINTER_DISCOVERED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINTER_DISCOVERED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINTER_DISCOVERED.<get-PRINTER_DISCOVERED>|<get-PRINTER_DISCOVERED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINTER_INFO_CHANGED // platform.BasicServicesKit.OH_Print/PRINTER_INFO_CHANGED|{}PRINTER_INFO_CHANGED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINTER_INFO_CHANGED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINTER_INFO_CHANGED.<get-PRINTER_INFO_CHANGED>|<get-PRINTER_INFO_CHANGED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINTER_LOST // platform.BasicServicesKit.OH_Print/PRINTER_LOST|{}PRINTER_LOST[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINTER_LOST>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINTER_LOST.<get-PRINTER_LOST>|<get-PRINTER_LOST>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINTER_STATE_CHANGED // platform.BasicServicesKit.OH_Print/PRINTER_STATE_CHANGED|{}PRINTER_STATE_CHANGED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINTER_STATE_CHANGED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINTER_STATE_CHANGED.<get-PRINTER_STATE_CHANGED>|<get-PRINTER_STATE_CHANGED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY|{}PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY.<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY>|<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_CANCELED // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_CANCELED|{}PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_CANCELED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_CANCELED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_CANCELED.<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_CANCELED>|<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_CANCELED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_STARTED // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_STARTED|{}PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_STARTED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_STARTED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_STARTED.<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_STARTED>|<get-PRINT_DOC_ADAPTER_PREVIEW_ABILITY_DESTROY_FOR_STARTED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_BLOCK // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_BLOCK|{}PRINT_DOC_ADAPTER_PRINT_TASK_BLOCK[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_DOC_ADAPTER_PRINT_TASK_BLOCK>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_BLOCK.<get-PRINT_DOC_ADAPTER_PRINT_TASK_BLOCK>|<get-PRINT_DOC_ADAPTER_PRINT_TASK_BLOCK>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_CANCEL // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_CANCEL|{}PRINT_DOC_ADAPTER_PRINT_TASK_CANCEL[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_DOC_ADAPTER_PRINT_TASK_CANCEL>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_CANCEL.<get-PRINT_DOC_ADAPTER_PRINT_TASK_CANCEL>|<get-PRINT_DOC_ADAPTER_PRINT_TASK_CANCEL>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_FAIL // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_FAIL|{}PRINT_DOC_ADAPTER_PRINT_TASK_FAIL[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_DOC_ADAPTER_PRINT_TASK_FAIL>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_FAIL.<get-PRINT_DOC_ADAPTER_PRINT_TASK_FAIL>|<get-PRINT_DOC_ADAPTER_PRINT_TASK_FAIL>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_SUCCEED // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_SUCCEED|{}PRINT_DOC_ADAPTER_PRINT_TASK_SUCCEED[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_DOC_ADAPTER_PRINT_TASK_SUCCEED>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_DOC_ADAPTER_PRINT_TASK_SUCCEED.<get-PRINT_DOC_ADAPTER_PRINT_TASK_SUCCEED>|<get-PRINT_DOC_ADAPTER_PRINT_TASK_SUCCEED>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_FILE_IO // platform.BasicServicesKit.OH_Print/PRINT_ERROR_FILE_IO|{}PRINT_ERROR_FILE_IO[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_FILE_IO>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_FILE_IO.<get-PRINT_ERROR_FILE_IO>|<get-PRINT_ERROR_FILE_IO>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_GENERIC_FAILURE // platform.BasicServicesKit.OH_Print/PRINT_ERROR_GENERIC_FAILURE|{}PRINT_ERROR_GENERIC_FAILURE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_GENERIC_FAILURE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_GENERIC_FAILURE.<get-PRINT_ERROR_GENERIC_FAILURE>|<get-PRINT_ERROR_GENERIC_FAILURE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_EXTENSION // platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_EXTENSION|{}PRINT_ERROR_INVALID_EXTENSION[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_INVALID_EXTENSION>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_EXTENSION.<get-PRINT_ERROR_INVALID_EXTENSION>|<get-PRINT_ERROR_INVALID_EXTENSION>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PARAMETER // platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PARAMETER|{}PRINT_ERROR_INVALID_PARAMETER[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_INVALID_PARAMETER>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PARAMETER.<get-PRINT_ERROR_INVALID_PARAMETER>|<get-PRINT_ERROR_INVALID_PARAMETER>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PRINTER // platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PRINTER|{}PRINT_ERROR_INVALID_PRINTER[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_INVALID_PRINTER>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PRINTER.<get-PRINT_ERROR_INVALID_PRINTER>|<get-PRINT_ERROR_INVALID_PRINTER>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PRINT_JOB // platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PRINT_JOB|{}PRINT_ERROR_INVALID_PRINT_JOB[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_INVALID_PRINT_JOB>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_INVALID_PRINT_JOB.<get-PRINT_ERROR_INVALID_PRINT_JOB>|<get-PRINT_ERROR_INVALID_PRINT_JOB>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_NONE // platform.BasicServicesKit.OH_Print/PRINT_ERROR_NONE|{}PRINT_ERROR_NONE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_NONE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_NONE.<get-PRINT_ERROR_NONE>|<get-PRINT_ERROR_NONE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_NO_PERMISSION // platform.BasicServicesKit.OH_Print/PRINT_ERROR_NO_PERMISSION|{}PRINT_ERROR_NO_PERMISSION[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_NO_PERMISSION>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_NO_PERMISSION.<get-PRINT_ERROR_NO_PERMISSION>|<get-PRINT_ERROR_NO_PERMISSION>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_RPC_FAILURE // platform.BasicServicesKit.OH_Print/PRINT_ERROR_RPC_FAILURE|{}PRINT_ERROR_RPC_FAILURE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_RPC_FAILURE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_RPC_FAILURE.<get-PRINT_ERROR_RPC_FAILURE>|<get-PRINT_ERROR_RPC_FAILURE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_SERVER_FAILURE // platform.BasicServicesKit.OH_Print/PRINT_ERROR_SERVER_FAILURE|{}PRINT_ERROR_SERVER_FAILURE[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_SERVER_FAILURE>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_SERVER_FAILURE.<get-PRINT_ERROR_SERVER_FAILURE>|<get-PRINT_ERROR_SERVER_FAILURE>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_ERROR_UNKNOWN // platform.BasicServicesKit.OH_Print/PRINT_ERROR_UNKNOWN|{}PRINT_ERROR_UNKNOWN[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_ERROR_UNKNOWN>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_ERROR_UNKNOWN.<get-PRINT_ERROR_UNKNOWN>|<get-PRINT_ERROR_UNKNOWN>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_QUALITY_DRAFT // platform.BasicServicesKit.OH_Print/PRINT_QUALITY_DRAFT|{}PRINT_QUALITY_DRAFT[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_QUALITY_DRAFT>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_QUALITY_DRAFT.<get-PRINT_QUALITY_DRAFT>|<get-PRINT_QUALITY_DRAFT>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_QUALITY_HIGH // platform.BasicServicesKit.OH_Print/PRINT_QUALITY_HIGH|{}PRINT_QUALITY_HIGH[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_QUALITY_HIGH>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_QUALITY_HIGH.<get-PRINT_QUALITY_HIGH>|<get-PRINT_QUALITY_HIGH>(){}[100]
+final const val platform.BasicServicesKit.OH_Print/PRINT_QUALITY_NORMAL // platform.BasicServicesKit.OH_Print/PRINT_QUALITY_NORMAL|{}PRINT_QUALITY_NORMAL[100]
+    final fun platform.BasicServicesKit.OH_Print/<get-PRINT_QUALITY_NORMAL>(): kotlin/UInt // platform.BasicServicesKit.OH_Print/PRINT_QUALITY_NORMAL.<get-PRINT_QUALITY_NORMAL>|<get-PRINT_QUALITY_NORMAL>(){}[100]
+
+final fun platform.BasicServicesKit.OH_Print/OH_Print_ConnectPrinter(kotlin/String?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_ConnectPrinter|OH_Print_ConnectPrinter(kotlin.String?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_ConnectPrinter(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_ConnectPrinter|OH_Print_ConnectPrinter(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_Init(): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_Init|OH_Print_Init(){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_LaunchPrinterManager(): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_LaunchPrinterManager|OH_Print_LaunchPrinterManager(){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterInfo(kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PrinterInfo>>>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterInfo|OH_Print_QueryPrinterInfo(kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_PrinterInfo>>>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterInfo(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PrinterInfo>>>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterInfo|OH_Print_QueryPrinterInfo(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_PrinterInfo>>>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterList(kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_StringList>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterList|OH_Print_QueryPrinterList(kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_StringList>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterProperties(kotlin/String?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_StringList>?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_PropertyList>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterProperties|OH_Print_QueryPrinterProperties(kotlin.String?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_StringList>?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_PropertyList>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterProperties(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_StringList>?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_PropertyList>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_QueryPrinterProperties|OH_Print_QueryPrinterProperties(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_StringList>?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_PropertyList>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_RegisterPrinterChangeListener(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/UInt, kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PrinterInfo>?, kotlin/Unit>>>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_RegisterPrinterChangeListener|OH_Print_RegisterPrinterChangeListener(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.UInt,kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_PrinterInfo>?,kotlin.Unit>>>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_Release(): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_Release|OH_Print_Release(){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_ReleasePrinterInfo(kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_PrinterInfo>?) // platform.BasicServicesKit.OH_Print/OH_Print_ReleasePrinterInfo|OH_Print_ReleasePrinterInfo(kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_PrinterInfo>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_ReleasePrinterList(kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_StringList>?) // platform.BasicServicesKit.OH_Print/OH_Print_ReleasePrinterList|OH_Print_ReleasePrinterList(kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_StringList>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_ReleasePrinterProperties(kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_PropertyList>?) // platform.BasicServicesKit.OH_Print/OH_Print_ReleasePrinterProperties|OH_Print_ReleasePrinterProperties(kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_PropertyList>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_RestorePrinterProperties(kotlin/String?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_StringList>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_RestorePrinterProperties|OH_Print_RestorePrinterProperties(kotlin.String?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_StringList>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_RestorePrinterProperties(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_StringList>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_RestorePrinterProperties|OH_Print_RestorePrinterProperties(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_StringList>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_StartPrintByNative(kotlin/String?, kotlinx.cinterop/CValue<platform.BasicServicesKit.OH_Print/Print_PrintDocCallback>, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_StartPrintByNative|OH_Print_StartPrintByNative(kotlin.String?;kotlinx.cinterop.CValue<platform.BasicServicesKit.OH_Print.Print_PrintDocCallback>;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_StartPrintByNative(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValue<platform.BasicServicesKit.OH_Print/Print_PrintDocCallback>, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_StartPrintByNative|OH_Print_StartPrintByNative(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValue<platform.BasicServicesKit.OH_Print.Print_PrintDocCallback>;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_StartPrintJob(kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_PrintJob>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_StartPrintJob|OH_Print_StartPrintJob(kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_PrintJob>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_StartPrintWithJobStateCallback(kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_PrintJob>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt, kotlin/Unit>>>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_StartPrintWithJobStateCallback|OH_Print_StartPrintWithJobStateCallback(kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_PrintJob>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.UInt,kotlin.Unit>>>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_StartPrinterDiscovery(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/UInt, kotlinx.cinterop/CPointer<platform.BasicServicesKit.OH_Print/Print_PrinterInfo>?, kotlin/Unit>>>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_StartPrinterDiscovery|OH_Print_StartPrinterDiscovery(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.UInt,kotlinx.cinterop.CPointer<platform.BasicServicesKit.OH_Print.Print_PrinterInfo>?,kotlin.Unit>>>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_StopPrinterDiscovery(): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_StopPrinterDiscovery|OH_Print_StopPrinterDiscovery(){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_UnregisterPrinterChangeListener() // platform.BasicServicesKit.OH_Print/OH_Print_UnregisterPrinterChangeListener|OH_Print_UnregisterPrinterChangeListener(){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_UpdatePrinterProperties(kotlin/String?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_PropertyList>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_UpdatePrinterProperties|OH_Print_UpdatePrinterProperties(kotlin.String?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_PropertyList>?){}[100]
+final fun platform.BasicServicesKit.OH_Print/OH_Print_UpdatePrinterProperties(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<platform.BasicServicesKit.OH_Print/Print_PropertyList>?): kotlin/UInt // platform.BasicServicesKit.OH_Print/OH_Print_UpdatePrinterProperties|OH_Print_UpdatePrinterProperties(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<platform.BasicServicesKit.OH_Print.Print_PropertyList>?){}[100]

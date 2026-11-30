@@ -1,0 +1,232 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.CloudDisk>
+final class platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val fileId // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.fileId|{}fileId[100]
+        final fun <get-fileId>(): platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.fileId.<get-fileId>|<get-fileId>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final val parentFileId // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.parentFileId|{}parentFileId[100]
+        final fun <get-parentFileId>(): platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.parentFileId.<get-parentFileId>|<get-parentFileId>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final val relativePathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.relativePathInfo|{}relativePathInfo[100]
+        final fun <get-relativePathInfo>(): platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.relativePathInfo.<get-relativePathInfo>|<get-relativePathInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+
+    final var mtime // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.mtime|{}mtime[100]
+        final fun <get-mtime>(): kotlin/ULong // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.mtime.<get-mtime>|<get-mtime>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-mtime>(kotlin/ULong) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.mtime.<set-mtime>|<set-mtime>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var operationType // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.operationType|{}operationType[100]
+        final fun <get-operationType>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.operationType.<get-operationType>|<get-operationType>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-operationType>(kotlin/UInt) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.operationType.<set-operationType>|<set-operationType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var size // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-size>(kotlin/ULong) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var timeStamp // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.timeStamp|{}timeStamp[100]
+        final fun <get-timeStamp>(): kotlin/ULong // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.timeStamp.<get-timeStamp>|<get-timeStamp>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-timeStamp>(kotlin/ULong) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.timeStamp.<set-timeStamp>|<set-timeStamp>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var updateSequenceNumber // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.updateSequenceNumber|{}updateSequenceNumber[100]
+        final fun <get-updateSequenceNumber>(): kotlin/ULong // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.updateSequenceNumber.<get-updateSequenceNumber>|<get-updateSequenceNumber>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-updateSequenceNumber>(kotlin/ULong) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.updateSequenceNumber.<set-updateSequenceNumber>|<set-updateSequenceNumber>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=88) */
+}
+
+final class platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val changeDatas // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.changeDatas|{}changeDatas[100]
+        final fun <get-changeDatas>(): kotlinx.cinterop/CPointer<platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData> // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.changeDatas.<get-changeDatas>|<get-changeDatas>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=24) */
+
+    final var bufferLength // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.bufferLength|{}bufferLength[100]
+        final fun <get-bufferLength>(): kotlin/ULong // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.bufferLength.<get-bufferLength>|<get-bufferLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-bufferLength>(kotlin/ULong) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.bufferLength.<set-bufferLength>|<set-bufferLength>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var isEof // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.isEof|{}isEof[100]
+        final fun <get-isEof>(): kotlin/Boolean // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.isEof.<get-isEof>|<get-isEof>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-isEof>(kotlin/Boolean) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.isEof.<set-isEof>|<set-isEof>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var nextUsn // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.nextUsn|{}nextUsn[100]
+        final fun <get-nextUsn>(): kotlin/ULong // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.nextUsn.<get-nextUsn>|<get-nextUsn>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-nextUsn>(kotlin/ULong) // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.nextUsn.<set-nextUsn>|<set-nextUsn>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var customAlias // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.customAlias|{}customAlias[100]
+        final fun <get-customAlias>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.customAlias.<get-customAlias>|<get-customAlias>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-customAlias>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.customAlias.<set-customAlias>|<set-customAlias>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var customAliasLength // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.customAliasLength|{}customAliasLength[100]
+        final fun <get-customAliasLength>(): kotlin/ULong // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.customAliasLength.<get-customAliasLength>|<get-customAliasLength>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-customAliasLength>(kotlin/ULong) // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.customAliasLength.<set-customAliasLength>|<set-customAliasLength>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var displayNameResId // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.displayNameResId|{}displayNameResId[100]
+        final fun <get-displayNameResId>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.displayNameResId.<get-displayNameResId>|<get-displayNameResId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-displayNameResId>(kotlin/UInt) // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.displayNameResId.<set-displayNameResId>|<set-displayNameResId>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.CoreFileKit.CloudDisk/CloudDisk_FailedList : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.CloudDisk/CloudDisk_FailedList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.CloudDisk/CloudDisk_FailedList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val pathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_FailedList.pathInfo|{}pathInfo[100]
+        final fun <get-pathInfo>(): platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_FailedList.pathInfo.<get-pathInfo>|<get-pathInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var errorReason // platform.CoreFileKit.CloudDisk/CloudDisk_FailedList.errorReason|{}errorReason[100]
+        final fun <get-errorReason>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CloudDisk_FailedList.errorReason.<get-errorReason>|<get-errorReason>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-errorReason>(kotlin/UInt) // platform.CoreFileKit.CloudDisk/CloudDisk_FailedList.errorReason.<set-errorReason>|<set-errorReason>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.CloudDisk/CloudDisk_FailedList.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val filePathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState.filePathInfo|{}filePathInfo[100]
+        final fun <get-filePathInfo>(): platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState.filePathInfo.<get-filePathInfo>|<get-filePathInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var syncState // platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState.syncState|{}syncState[100]
+        final fun <get-syncState>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState.syncState.<get-syncState>|<get-syncState>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-syncState>(kotlin/UInt) // platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState.syncState.<set-syncState>|<set-syncState>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo.length|{}length[100]
+        final fun <get-length>(): kotlin/ULong // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-length>(kotlin/ULong) // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo.length.<set-length>|<set-length>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var value // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo.value|{}value[100]
+        final fun <get-value>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo.value.<get-value>|<get-value>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-value>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo.value.<set-value>|<set-value>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.CoreFileKit.CloudDisk/CloudDisk_ResultList : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val pathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.pathInfo|{}pathInfo[100]
+        final fun <get-pathInfo>(): platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.pathInfo.<get-pathInfo>|<get-pathInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var errorReason // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.errorReason|{}errorReason[100]
+        final fun <get-errorReason>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.errorReason.<get-errorReason>|<get-errorReason>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-errorReason>(kotlin/UInt) // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.errorReason.<set-errorReason>|<set-errorReason>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var isSuccess // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.isSuccess|{}isSuccess[100]
+        final fun <get-isSuccess>(): kotlin/Boolean // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.isSuccess.<get-isSuccess>|<get-isSuccess>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-isSuccess>(kotlin/Boolean) // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.isSuccess.<set-isSuccess>|<set-isSuccess>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var syncState // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.syncState|{}syncState[100]
+        final fun <get-syncState>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.syncState.<get-syncState>|<get-syncState>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-syncState>(kotlin/UInt) // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.syncState.<set-syncState>|<set-syncState>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.CloudDisk/CloudDisk_ResultList.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val displayNameInfo // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.displayNameInfo|{}displayNameInfo[100]
+        final fun <get-displayNameInfo>(): platform.CoreFileKit.CloudDisk/CloudDisk_DisplayNameInfo // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.displayNameInfo.<get-displayNameInfo>|<get-displayNameInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final val path // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.path|{}path[100]
+        final fun <get-path>(): platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.path.<get-path>|<get-path>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var state // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.state|{}state[100]
+        final fun <get-state>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.state.<get-state>|<get-state>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-state>(kotlin/UInt) // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.state.<set-state>|<set-state>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=48) */
+}
+
+final const val platform.CoreFileKit.CloudDisk/ACTIVE // platform.CoreFileKit.CloudDisk/ACTIVE|{}ACTIVE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-ACTIVE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/ACTIVE.<get-ACTIVE>|<get-ACTIVE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOSE_WRITE // platform.CoreFileKit.CloudDisk/CLOSE_WRITE|{}CLOSE_WRITE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOSE_WRITE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOSE_WRITE.<get-CLOSE_WRITE>|<get-CLOSE_WRITE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_CONFLICT_OTHER_APP // platform.CoreFileKit.CloudDisk/CLOUD_DISK_CONFLICT_OTHER_APP|{}CLOUD_DISK_CONFLICT_OTHER_APP[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_CONFLICT_OTHER_APP>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_CONFLICT_OTHER_APP.<get-CLOUD_DISK_CONFLICT_OTHER_APP>|<get-CLOUD_DISK_CONFLICT_OTHER_APP>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_CONFLICT_THIS_APP // platform.CoreFileKit.CloudDisk/CLOUD_DISK_CONFLICT_THIS_APP|{}CLOUD_DISK_CONFLICT_THIS_APP[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_CONFLICT_THIS_APP>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_CONFLICT_THIS_APP.<get-CLOUD_DISK_CONFLICT_THIS_APP>|<get-CLOUD_DISK_CONFLICT_THIS_APP>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_INVALID_ARG // platform.CoreFileKit.CloudDisk/CLOUD_DISK_INVALID_ARG|{}CLOUD_DISK_INVALID_ARG[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_INVALID_ARG>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_INVALID_ARG.<get-CLOUD_DISK_INVALID_ARG>|<get-CLOUD_DISK_INVALID_ARG>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_INVALID_CHANGE_SEQUENCE // platform.CoreFileKit.CloudDisk/CLOUD_DISK_INVALID_CHANGE_SEQUENCE|{}CLOUD_DISK_INVALID_CHANGE_SEQUENCE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_INVALID_CHANGE_SEQUENCE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_INVALID_CHANGE_SEQUENCE.<get-CLOUD_DISK_INVALID_CHANGE_SEQUENCE>|<get-CLOUD_DISK_INVALID_CHANGE_SEQUENCE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_IPC_FAILED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_IPC_FAILED|{}CLOUD_DISK_IPC_FAILED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_IPC_FAILED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_IPC_FAILED.<get-CLOUD_DISK_IPC_FAILED>|<get-CLOUD_DISK_IPC_FAILED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_LISTENER_ALREADY_REGISTERED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_LISTENER_ALREADY_REGISTERED|{}CLOUD_DISK_LISTENER_ALREADY_REGISTERED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_LISTENER_ALREADY_REGISTERED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_LISTENER_ALREADY_REGISTERED.<get-CLOUD_DISK_LISTENER_ALREADY_REGISTERED>|<get-CLOUD_DISK_LISTENER_ALREADY_REGISTERED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_LISTENER_NOT_REGISTERED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_LISTENER_NOT_REGISTERED|{}CLOUD_DISK_LISTENER_NOT_REGISTERED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_LISTENER_NOT_REGISTERED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_LISTENER_NOT_REGISTERED.<get-CLOUD_DISK_LISTENER_NOT_REGISTERED>|<get-CLOUD_DISK_LISTENER_NOT_REGISTERED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_NOT_ALLOWED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_NOT_ALLOWED|{}CLOUD_DISK_NOT_ALLOWED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_NOT_ALLOWED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_NOT_ALLOWED.<get-CLOUD_DISK_NOT_ALLOWED>|<get-CLOUD_DISK_NOT_ALLOWED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_NOT_SUPPORTED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_NOT_SUPPORTED|{}CLOUD_DISK_NOT_SUPPORTED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_NOT_SUPPORTED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_NOT_SUPPORTED.<get-CLOUD_DISK_NOT_SUPPORTED>|<get-CLOUD_DISK_NOT_SUPPORTED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_OK // platform.CoreFileKit.CloudDisk/CLOUD_DISK_OK|{}CLOUD_DISK_OK[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_OK>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_OK.<get-CLOUD_DISK_OK>|<get-CLOUD_DISK_OK>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_PERMISSION_DENIED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_PERMISSION_DENIED|{}CLOUD_DISK_PERMISSION_DENIED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_PERMISSION_DENIED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_PERMISSION_DENIED.<get-CLOUD_DISK_PERMISSION_DENIED>|<get-CLOUD_DISK_PERMISSION_DENIED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_REGISTER_SYNC_FOLDER_FAILED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_REGISTER_SYNC_FOLDER_FAILED|{}CLOUD_DISK_REGISTER_SYNC_FOLDER_FAILED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_REGISTER_SYNC_FOLDER_FAILED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_REGISTER_SYNC_FOLDER_FAILED.<get-CLOUD_DISK_REGISTER_SYNC_FOLDER_FAILED>|<get-CLOUD_DISK_REGISTER_SYNC_FOLDER_FAILED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_LIMIT_EXCEEDED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_LIMIT_EXCEEDED|{}CLOUD_DISK_SYNC_FOLDER_LIMIT_EXCEEDED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_SYNC_FOLDER_LIMIT_EXCEEDED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_LIMIT_EXCEEDED.<get-CLOUD_DISK_SYNC_FOLDER_LIMIT_EXCEEDED>|<get-CLOUD_DISK_SYNC_FOLDER_LIMIT_EXCEEDED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED|{}CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED.<get-CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED>|<get-CLOUD_DISK_SYNC_FOLDER_NOT_REGISTERED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST // platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST|{}CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST.<get-CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST>|<get-CLOUD_DISK_SYNC_FOLDER_PATH_NOT_EXIST>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED|{}CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED.<get-CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED>|<get-CLOUD_DISK_SYNC_FOLDER_PATH_UNAUTHORIZED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_TRY_AGAIN // platform.CoreFileKit.CloudDisk/CLOUD_DISK_TRY_AGAIN|{}CLOUD_DISK_TRY_AGAIN[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_TRY_AGAIN>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_TRY_AGAIN.<get-CLOUD_DISK_TRY_AGAIN>|<get-CLOUD_DISK_TRY_AGAIN>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CLOUD_DISK_UNREGISTER_SYNC_FOLDER_FAILED // platform.CoreFileKit.CloudDisk/CLOUD_DISK_UNREGISTER_SYNC_FOLDER_FAILED|{}CLOUD_DISK_UNREGISTER_SYNC_FOLDER_FAILED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CLOUD_DISK_UNREGISTER_SYNC_FOLDER_FAILED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CLOUD_DISK_UNREGISTER_SYNC_FOLDER_FAILED.<get-CLOUD_DISK_UNREGISTER_SYNC_FOLDER_FAILED>|<get-CLOUD_DISK_UNREGISTER_SYNC_FOLDER_FAILED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/CREATE // platform.CoreFileKit.CloudDisk/CREATE|{}CREATE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-CREATE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/CREATE.<get-CREATE>|<get-CREATE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/DELETE // platform.CoreFileKit.CloudDisk/DELETE|{}DELETE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-DELETE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/DELETE.<get-DELETE>|<get-DELETE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/IDLE // platform.CoreFileKit.CloudDisk/IDLE|{}IDLE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-IDLE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/IDLE.<get-IDLE>|<get-IDLE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/INACTIVE // platform.CoreFileKit.CloudDisk/INACTIVE|{}INACTIVE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-INACTIVE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/INACTIVE.<get-INACTIVE>|<get-INACTIVE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/INVALID_ARGUMENT // platform.CoreFileKit.CloudDisk/INVALID_ARGUMENT|{}INVALID_ARGUMENT[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-INVALID_ARGUMENT>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/INVALID_ARGUMENT.<get-INVALID_ARGUMENT>|<get-INVALID_ARGUMENT>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/MOVE_FROM // platform.CoreFileKit.CloudDisk/MOVE_FROM|{}MOVE_FROM[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-MOVE_FROM>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/MOVE_FROM.<get-MOVE_FROM>|<get-MOVE_FROM>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/MOVE_TO // platform.CoreFileKit.CloudDisk/MOVE_TO|{}MOVE_TO[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-MOVE_TO>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/MOVE_TO.<get-MOVE_TO>|<get-MOVE_TO>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/NO_SPACE_LEFT // platform.CoreFileKit.CloudDisk/NO_SPACE_LEFT|{}NO_SPACE_LEFT[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-NO_SPACE_LEFT>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/NO_SPACE_LEFT.<get-NO_SPACE_LEFT>|<get-NO_SPACE_LEFT>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/NO_SUCH_FILE // platform.CoreFileKit.CloudDisk/NO_SUCH_FILE|{}NO_SUCH_FILE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-NO_SUCH_FILE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/NO_SUCH_FILE.<get-NO_SUCH_FILE>|<get-NO_SUCH_FILE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/NO_SYNC_STATE // platform.CoreFileKit.CloudDisk/NO_SYNC_STATE|{}NO_SYNC_STATE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-NO_SYNC_STATE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/NO_SYNC_STATE.<get-NO_SYNC_STATE>|<get-NO_SYNC_STATE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/OUT_OF_RANGE // platform.CoreFileKit.CloudDisk/OUT_OF_RANGE|{}OUT_OF_RANGE[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-OUT_OF_RANGE>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/OUT_OF_RANGE.<get-OUT_OF_RANGE>|<get-OUT_OF_RANGE>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/SYNCING // platform.CoreFileKit.CloudDisk/SYNCING|{}SYNCING[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-SYNCING>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/SYNCING.<get-SYNCING>|<get-SYNCING>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/SYNC_CANCELED // platform.CoreFileKit.CloudDisk/SYNC_CANCELED|{}SYNC_CANCELED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-SYNC_CANCELED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/SYNC_CANCELED.<get-SYNC_CANCELED>|<get-SYNC_CANCELED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/SYNC_CONFLICTED // platform.CoreFileKit.CloudDisk/SYNC_CONFLICTED|{}SYNC_CONFLICTED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-SYNC_CONFLICTED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/SYNC_CONFLICTED.<get-SYNC_CONFLICTED>|<get-SYNC_CONFLICTED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/SYNC_FAILED // platform.CoreFileKit.CloudDisk/SYNC_FAILED|{}SYNC_FAILED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-SYNC_FAILED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/SYNC_FAILED.<get-SYNC_FAILED>|<get-SYNC_FAILED>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/SYNC_FOLDER_INVALID // platform.CoreFileKit.CloudDisk/SYNC_FOLDER_INVALID|{}SYNC_FOLDER_INVALID[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-SYNC_FOLDER_INVALID>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/SYNC_FOLDER_INVALID.<get-SYNC_FOLDER_INVALID>|<get-SYNC_FOLDER_INVALID>(){}[100]
+final const val platform.CoreFileKit.CloudDisk/SYNC_SUCCEEDED // platform.CoreFileKit.CloudDisk/SYNC_SUCCEEDED|{}SYNC_SUCCEEDED[100]
+    final fun platform.CoreFileKit.CloudDisk/<get-SYNC_SUCCEEDED>(): kotlin/UInt // platform.CoreFileKit.CloudDisk/SYNC_SUCCEEDED.<get-SYNC_SUCCEEDED>|<get-SYNC_SUCCEEDED>(){}[100]
+
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_ActiveSyncFolder(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_ActiveSyncFolder|OH_CloudDisk_ActiveSyncFolder(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_DeactiveSyncFolder(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_DeactiveSyncFolder|OH_CloudDisk_DeactiveSyncFolder(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_GetFileSyncStates(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>, kotlinx.cinterop/CValuesRef<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.CoreFileKit.CloudDisk/CloudDisk_ResultList>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_GetFileSyncStates|OH_CloudDisk_GetFileSyncStates(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>;kotlinx.cinterop.CValuesRef<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.CoreFileKit.CloudDisk.CloudDisk_ResultList>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_GetSyncFolderChanges(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>, kotlin/ULong, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.CoreFileKit.CloudDisk/CloudDisk_ChangesResult>>>?): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_GetSyncFolderChanges|OH_CloudDisk_GetSyncFolderChanges(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>;kotlin.ULong;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.CoreFileKit.CloudDisk.CloudDisk_ChangesResult>>>?){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_GetSyncFolders(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_GetSyncFolders|OH_CloudDisk_GetSyncFolders(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.CoreFileKit.CloudDisk.CloudDisk_SyncFolder>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_RegisterSyncFolder(kotlinx.cinterop/CValuesRef<platform.CoreFileKit.CloudDisk/CloudDisk_SyncFolder>?): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_RegisterSyncFolder|OH_CloudDisk_RegisterSyncFolder(kotlinx.cinterop.CValuesRef<platform.CoreFileKit.CloudDisk.CloudDisk_SyncFolder>?){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_RegisterSyncFolderChanges(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function3<kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>, kotlinx.cinterop/CPointer<platform.CoreFileKit.CloudDisk/CloudDisk_ChangeData>?, kotlin/ULong, kotlin/Unit>>>?): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_RegisterSyncFolderChanges|OH_CloudDisk_RegisterSyncFolderChanges(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function3<kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>,kotlinx.cinterop.CPointer<platform.CoreFileKit.CloudDisk.CloudDisk_ChangeData>?,kotlin.ULong,kotlin.Unit>>>?){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_SetFileSyncStates(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>, kotlinx.cinterop/CValuesRef<platform.CoreFileKit.CloudDisk/CloudDisk_FileSyncState>?, kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.CoreFileKit.CloudDisk/CloudDisk_FailedList>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ULongVarOf<kotlin/ULong>>?): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_SetFileSyncStates|OH_CloudDisk_SetFileSyncStates(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>;kotlinx.cinterop.CValuesRef<platform.CoreFileKit.CloudDisk.CloudDisk_FileSyncState>?;kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.CoreFileKit.CloudDisk.CloudDisk_FailedList>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ULongVarOf<kotlin.ULong>>?){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_UnregisterSyncFolder(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_UnregisterSyncFolder|OH_CloudDisk_UnregisterSyncFolder(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_UnregisterSyncFolderChanges(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_UnregisterSyncFolderChanges|OH_CloudDisk_UnregisterSyncFolderChanges(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_UpdateCustomAlias(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>, kotlin/String?, kotlin/ULong): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_UpdateCustomAlias|OH_CloudDisk_UpdateCustomAlias(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>;kotlin.String?;kotlin.ULong){}[100]
+final fun platform.CoreFileKit.CloudDisk/OH_CloudDisk_UpdateCustomAlias(kotlinx.cinterop/CValue<platform.CoreFileKit.CloudDisk/CloudDisk_PathInfo>, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/ULong): kotlin/UInt // platform.CoreFileKit.CloudDisk/OH_CloudDisk_UpdateCustomAlias|OH_CloudDisk_UpdateCustomAlias(kotlinx.cinterop.CValue<platform.CoreFileKit.CloudDisk.CloudDisk_PathInfo>;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.ULong){}[100]

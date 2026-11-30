@@ -8,6 +8,7 @@ package org.jetbrains.kotlin.fir.analysis.checkers.expression
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
 import org.jetbrains.kotlin.diagnostics.KtDiagnosticWithSource
+import org.jetbrains.kotlin.diagnostics.chooseFactory
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.analysis.checkers.*
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
@@ -166,7 +167,7 @@ object FirCastOperatorsChecker : FirTypeOperatorCallChecker(MppCheckerKind.Commo
         rUserType: ConeKotlinType,
         forceWarning: Boolean = false,
     ) {
-        val areBothTypesNullable = l.smartCastType.canBeNull() && r.canBeNull()
+        val areBothTypesNullable = l.smartCastType.canBeNull(context.session) && r.canBeNull(context.session)
 
         val diagnostic = when (applicability) {
             Applicability.IMPOSSIBLE_CAST -> getImpossibilityDiagnostic(l, r, areBothTypesNullable, expression)
@@ -247,24 +248,14 @@ object FirCastOperatorsChecker : FirTypeOperatorCallChecker(MppCheckerKind.Commo
     ): KtDiagnosticWithSource? {
         val isAlwaysTrue = expression.operation != FirOperation.IS
 
-        val valueToWarnAbout = when {
-            areBothTypesNullable -> !isAlwaysTrue
-            else -> isAlwaysTrue
+        val [factoryForDeprecation, valueToWarnAbout] = when {
+            areBothTypesNullable -> FirErrors.IMPOSSIBLE_IS_CHECK_RELYING_ON_NULL to !isAlwaysTrue
+            else -> FirErrors.IMPOSSIBLE_IS_CHECK to isAlwaysTrue
         }
 
         val factory = when {
-            forceWarning -> when {
-                areBothTypesNullable -> FirErrors.IMPOSSIBLE_IS_CHECK_RELYING_ON_NULL_WARNING
-                else -> FirErrors.IMPOSSIBLE_IS_CHECK_WARNING
-            }
-            context.languageVersionSettings.supportsFeature(LanguageFeature.TurnTypeCheckWarningsIntoErrors) -> when {
-                areBothTypesNullable -> FirErrors.IMPOSSIBLE_IS_CHECK_RELYING_ON_NULL_ERROR
-                else -> FirErrors.IMPOSSIBLE_IS_CHECK_ERROR
-            }
-            else -> when {
-                areBothTypesNullable -> FirErrors.IMPOSSIBLE_IS_CHECK_RELYING_ON_NULL_DEPRECATION.warningFactory
-                else -> FirErrors.IMPOSSIBLE_IS_CHECK_DEPRECATION.warningFactory
-            }
+            forceWarning -> factoryForDeprecation.warningFactory
+            else -> factoryForDeprecation.chooseFactory()
         }
 
         return factory.createOn(expression.source, valueToWarnAbout, context.session)

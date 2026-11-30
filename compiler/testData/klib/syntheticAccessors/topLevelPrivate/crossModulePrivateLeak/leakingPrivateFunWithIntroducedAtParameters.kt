@@ -1,5 +1,7 @@
 // MODULE: lib
 // FILE: A.kt
+@file:OptIn(ExperimentalVersionOverloading::class)
+
 private fun privateFun(
     @IntroducedAt("1") ok1: String = "OK",
     @IntroducedAt("2") ok2: String = ok1

@@ -6,14 +6,12 @@
 package org.jetbrains.kotlin.sir.providers.impl.BridgeProvider
 
 import org.jetbrains.kotlin.analysis.api.KaSession
+import org.jetbrains.kotlin.analysis.api.components.isClassType
 import org.jetbrains.kotlin.analysis.api.types.*
-import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds.BOOLEAN
 import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds.BYTE
-import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds.CHAR
 import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds.INT
 import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds.LONG
 import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds.SHORT
-import org.jetbrains.kotlin.analysis.api.types.KaStandardTypeClassIds.STRING
 import org.jetbrains.kotlin.builtins.StandardNames.FqNames
 import org.jetbrains.kotlin.builtins.StandardNames.RANGES_PACKAGE_FQ_NAME
 import org.jetbrains.kotlin.name.ClassId
@@ -45,11 +43,11 @@ public class SirCustomTypeTranslatorImpl(
         var swiftType: SirNominalType
         return context(session) {
             when {
-                classId == STRING -> {
+                isStringType -> {
                     swiftType = SirNominalType(SirSwiftModule.string)
                     AsObjCBridged(swiftType, CType.NSString).wrapper()
                 }
-                classId == StandardClassIds.List -> {
+                isClassType(StandardClassIds.List) -> {
                     val swiftArgumentType = typeArguments.single().sirType(ctx)
                     if (!swiftArgumentType.isBridgeableCollectionElement()) return null
                     swiftType = SirArrayType(
@@ -58,7 +56,7 @@ public class SirCustomTypeTranslatorImpl(
                     AsNSArray(swiftType, bridgeAsNSCollectionElement(swiftArgumentType)).wrapper()
                 }
 
-                classId == StandardClassIds.Set -> {
+                isClassType(StandardClassIds.Set) -> {
                     val swiftArgumentType = typeArguments.single().sirType(ctx.copy(requiresHashableAsAny = true))
                     if (swiftArgumentType.containsExistential()) return null
                     if (!swiftArgumentType.isBridgeableCollectionElement()) return null
@@ -69,7 +67,7 @@ public class SirCustomTypeTranslatorImpl(
                     AsNSSet(swiftType, bridgeAsNSCollectionElement(swiftArgumentType)).wrapper()
                 }
 
-                classId == StandardClassIds.Map -> {
+                isClassType(StandardClassIds.Map) -> {
                     val swiftKeyType = typeArguments.first().sirType(ctx.copy(requiresHashableAsAny = true))
                     if (swiftKeyType.containsExistential()) return null
                     val swiftValueType = typeArguments.last().sirType(ctx)
@@ -82,11 +80,11 @@ public class SirCustomTypeTranslatorImpl(
                     ).wrapper()
                 }
 
-                classId == ClassId.topLevel(openEndRangeFqName) || classId == ClassId.topLevel(closedRangeFqName) -> {
+                isClassType(ClassId.topLevel(openEndRangeFqName)) || isClassType(ClassId.topLevel(closedRangeFqName)) -> {
                     val argumentType = typeArguments.single()
                     if (argumentType is KaTypeArgumentWithVariance && !argumentType.type.isNumber) return null
                     val swiftArgumentType = argumentType.sirType(ctx)
-                    val inclusive = classId != ClassId.topLevel(openEndRangeFqName)
+                    val inclusive = !isClassType(ClassId.topLevel(openEndRangeFqName))
                     swiftType = SirNominalType(
                         typeDeclaration = if (inclusive) SirSwiftModule.closedRange else SirSwiftModule.range,
                         typeArguments = listOf(swiftArgumentType)
@@ -99,7 +97,7 @@ public class SirCustomTypeTranslatorImpl(
                     ).wrapper()
                 }
 
-                classId == StandardClassIds.IntRange -> {
+                isClassType(StandardClassIds.IntRange) -> {
                     val swiftArgumentType = SirNominalType(SirSwiftModule.int32)
                     swiftType = SirNominalType(
                         SirSwiftModule.closedRange,
@@ -113,7 +111,7 @@ public class SirCustomTypeTranslatorImpl(
                     ).wrapper()
                 }
 
-                classId == StandardClassIds.LongRange -> {
+                isClassType(StandardClassIds.LongRange) -> {
                     val swiftArgumentType = SirNominalType(SirSwiftModule.int64)
                     swiftType = SirNominalType(
                         SirSwiftModule.closedRange,
@@ -139,24 +137,24 @@ public class SirCustomTypeTranslatorImpl(
     context(kaSession: KaSession)
     private fun KaUsualClassType.toPrimitiveTypeBridge(): SirCustomTypeTranslator.BridgeWrapper? {
         val declaration = when {
-            classId == CHAR -> SirSwiftModule.utf16CodeUnit
+            isCharType -> SirSwiftModule.utf16CodeUnit
 
-            classId == BYTE -> SirSwiftModule.int8
-            classId == SHORT -> SirSwiftModule.int16
-            classId == INT -> SirSwiftModule.int32
-            classId == LONG -> SirSwiftModule.int64
+            isByteType -> SirSwiftModule.int8
+            isShortType -> SirSwiftModule.int16
+            isIntType -> SirSwiftModule.int32
+            isLongType -> SirSwiftModule.int64
 
-            classId == StandardClassIds.UByte -> SirSwiftModule.uint8
-            classId == StandardClassIds.UShort -> SirSwiftModule.uint16
-            classId == StandardClassIds.UInt -> SirSwiftModule.uint32
-            classId == StandardClassIds.ULong -> SirSwiftModule.uint64
+            isUByteType -> SirSwiftModule.uint8
+            isUShortType -> SirSwiftModule.uint16
+            isUIntType -> SirSwiftModule.uint32
+            isULongType -> SirSwiftModule.uint64
 
-            classId == BOOLEAN -> SirSwiftModule.bool
+            isBooleanType -> SirSwiftModule.bool
 
-            classId == KaStandardTypeClassIds.DOUBLE -> SirSwiftModule.double
-            classId == KaStandardTypeClassIds.FLOAT -> SirSwiftModule.float
+            isDoubleType -> SirSwiftModule.double
+            isFloatType -> SirSwiftModule.float
 
-            classId == KaStandardTypeClassIds.UNIT -> SirSwiftModule.void
+            isUnitType -> SirSwiftModule.void
             else -> return null
         }
         return SirNominalType(declaration).toBridge()
@@ -251,7 +249,7 @@ public class SirCustomTypeTranslatorImpl(
         }
 
         context(sir: SirSession)
-        override fun helperBridges(typeNamer: SirTypeNamer, position: SirTypeVariance): List<SirBridge> =
+        override fun helperBridges(typeNamer: SirTypeNamer): List<SirBridge> =
             listOf(constructorBridge(), getterBridge(0), getterBridge(1))
 
         private fun constructorBridge(): SirFunctionBridge {
@@ -317,11 +315,8 @@ public class SirCustomTypeTranslatorImpl(
         private val supportedFqNames: List<FqName> =
             listOf(
                 FqNames.set,
-                FqNames.mutableSet,
                 FqNames.map,
-                FqNames.mutableMap,
                 FqNames.list,
-                FqNames.mutableList,
                 FqNames.string.toSafe(),
                 openEndRangeFqName,
                 closedRangeFqName,

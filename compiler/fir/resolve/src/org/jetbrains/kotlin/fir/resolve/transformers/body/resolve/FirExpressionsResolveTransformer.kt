@@ -8,12 +8,15 @@ package org.jetbrains.kotlin.fir.resolve.transformers.body.resolve
 import org.jetbrains.kotlin.*
 import org.jetbrains.kotlin.config.AnalysisFlags
 import org.jetbrains.kotlin.config.LanguageFeature
+import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.utils.isExternal
 import org.jetbrains.kotlin.fir.declarations.utils.replSnippetDelegatedPropertyCopies
 import org.jetbrains.kotlin.fir.diagnostics.*
 import org.jetbrains.kotlin.fir.expressions.*
+import org.jetbrains.kotlin.fir.expressions.FirOperation.*
+import org.jetbrains.kotlin.fir.expressions.InaccessibleReceiverKind.*
 import org.jetbrains.kotlin.fir.expressions.builder.*
 import org.jetbrains.kotlin.fir.expressions.impl.FirContractCallBlock
 import org.jetbrains.kotlin.fir.expressions.impl.FirResolvedArgumentList
@@ -23,9 +26,12 @@ import org.jetbrains.kotlin.fir.references.*
 import org.jetbrains.kotlin.fir.references.builder.*
 import org.jetbrains.kotlin.fir.references.impl.FirSimpleNamedReference
 import org.jetbrains.kotlin.fir.resolve.*
+import org.jetbrains.kotlin.fir.resolve.ResolutionMode.ArrayLiteralPosition
+import org.jetbrains.kotlin.fir.resolve.ResolutionMode.ContextIndependent
 import org.jetbrains.kotlin.fir.resolve.calls.ConeResolutionAtom
 import org.jetbrains.kotlin.fir.resolve.calls.ImplicitDispatchReceiverValue
 import org.jetbrains.kotlin.fir.resolve.calls.InaccessibleImplicitReceiverValue
+import org.jetbrains.kotlin.fir.resolve.calls.ResolvedCallArgument.VarargArgument
 import org.jetbrains.kotlin.fir.resolve.calls.candidate.Candidate
 import org.jetbrains.kotlin.fir.resolve.calls.candidate.FirErrorReferenceWithCandidate
 import org.jetbrains.kotlin.fir.resolve.calls.candidate.FirNamedReferenceWithCandidate
@@ -34,6 +40,7 @@ import org.jetbrains.kotlin.fir.resolve.calls.findTypesForSuperCandidates
 import org.jetbrains.kotlin.fir.resolve.calls.stages.mapArguments
 import org.jetbrains.kotlin.fir.resolve.diagnostics.*
 import org.jetbrains.kotlin.fir.resolve.substitution.asCone
+import org.jetbrains.kotlin.fir.resolve.transformers.ReturnTypeCalculator
 import org.jetbrains.kotlin.fir.resolve.transformers.unwrapAtoms
 import org.jetbrains.kotlin.fir.scopes.impl.isWrappedIntegerOperator
 import org.jetbrains.kotlin.fir.scopes.impl.isWrappedIntegerOperatorForUnsignedType
@@ -53,9 +60,8 @@ import org.jetbrains.kotlin.resolve.calls.tower.ApplicabilityDetail
 import org.jetbrains.kotlin.resolve.calls.tower.isSuccess
 import org.jetbrains.kotlin.types.AbstractTypeChecker
 import org.jetbrains.kotlin.types.ConstantValueKind
+import org.jetbrains.kotlin.types.TypeApproximatorConfiguration
 import org.jetbrains.kotlin.types.model.anySuperTypeConstructor
-import org.jetbrains.kotlin.util.ArrayLiteralResolution
-import org.jetbrains.kotlin.util.OnlyForDefaultLanguageFeatureDisabled
 import org.jetbrains.kotlin.util.OperatorNameConventions
 import org.jetbrains.kotlin.util.PrivateForInline
 import org.jetbrains.kotlin.utils.addToStdlib.applyIf
@@ -65,10 +71,7 @@ import kotlin.contracts.contract
 open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveTransformerDispatcher) :
     FirPartialBodyResolveTransformer(transformer) {
     private inline val builtinTypes: BuiltinTypes get() = session.builtinTypes
-
-    @ArrayLiteralResolution
     private val arrayOfCallTransformer = FirArrayOfCallTransformer()
-
     var containingSafeCallExpression: FirSafeCallExpression? = null
 
     private val assignAltererExtensions = session.extensionService.assignAltererExtensions.takeIf { it.isNotEmpty() }
@@ -86,7 +89,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             expression.resultType = ConeErrorType(
                 ConeSimpleDiagnostic(
                     "Type calculating for ${expression::class} is not supported",
-                    kind = InferenceError,
+                    DiagnosticKind.InferenceError
                 )
             )
         }
@@ -132,7 +135,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                     qualifiedAccessExpression.resultType = ConeErrorType(diagnostic)
                     callee.replaceDiagnostic(diagnostic)
 
-                    if (diagnostic.kind == AmbiguousLabel) {
+                    if (diagnostic.kind == DiagnosticKind.AmbiguousLabel) {
                         return qualifiedAccessExpression
                     } else {
                         allMatchingImplicitReceivers.lastOrNull()
@@ -153,8 +156,8 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                         }
                     )
                     implicitType != null -> implicitType
-                    labelName != null -> ConeErrorType(ConeSimpleDiagnostic("Unresolved this@$labelName", kind = UnresolvedLabel))
-                    else -> ConeErrorType(ConeSimpleDiagnostic("'this' is not defined in this context", kind = NoThis))
+                    labelName != null -> ConeErrorType(ConeSimpleDiagnostic("Unresolved this@$labelName", DiagnosticKind.UnresolvedLabel))
+                    else -> ConeErrorType(ConeSimpleDiagnostic("'this' is not defined in this context", DiagnosticKind.NoThis))
                 }
                 (resultType as? ConeErrorType)?.diagnostic?.let {
                     callee.replaceDiagnostic(it)
@@ -202,7 +205,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                     isUsedAsGetClassReceiver,
                     // Set the correct call site. For assignment LHSs, it's the assignment, otherwise it's the qualified access itself.
                     callSite = when (data) {
-                        is AssignmentLValue -> data.variableAssignment
+                        is ResolutionMode.AssignmentLValue -> data.variableAssignment
                         else -> qualifiedAccessExpression
                     },
                     data,
@@ -280,14 +283,14 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         if (this !is FirResolvedQualifier && this !is FirPropertyAccessExpression) return
 
         when (mode) {
-            is AssignmentLValue, is ContextIndependent,
-            is ReceiverResolution, is Delegate
+            is ResolutionMode.AssignmentLValue, is ContextIndependent,
+            is ResolutionMode.ReceiverResolution, is ResolutionMode.Delegate
                 -> return
 
             // Only two modes for which CSR might be applied, but we keep the `when` exhaustive not to miss anything
-            is ContextDependent, is WithExpectedType -> {}
+            is ResolutionMode.ContextDependent, is ResolutionMode.WithExpectedType -> {}
 
-            is UpdateImplicitTypeRef, is WithStatus -> error("Unexpected mode for expression: $mode")
+            is ResolutionMode.UpdateImplicitTypeRef, is ResolutionMode.WithStatus -> error("Unexpected mode for expression: $mode")
         }
 
         if (original.explicitReceiver == null) {
@@ -302,7 +305,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         val simpleNameAlternative = buildSimpleNameAlternative(name)
 
         val resolvedAlternative =
-            context.withReturnTypeCalculator(AlreadyComputedOrError) {
+            context.withReturnTypeCalculator(ReturnTypeCalculator.AlreadyComputedOrError) {
                 transformQualifiedAccessExpression(
                     simpleNameAlternative, mode,
                     isUsedAsReceiver = false,
@@ -315,14 +318,14 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         if (resolvedAlternative !is FirPropertyAccessExpression || !resolvedAlternative.shouldBeResolvedInContextSensitiveMode()) return
 
         when {
-            mode is WithExpectedType || mode.hintForContextSensitiveResolution != null ->
-                context.withReturnTypeCalculator(AlreadyComputedOrError) {
+            mode is ResolutionMode.WithExpectedType || mode.hintForContextSensitiveResolution != null ->
+                context.withReturnTypeCalculator(ReturnTypeCalculator.AlreadyComputedOrError) {
                     runContextSensitiveResolutionIfNeeded(resolvedAlternative, mode, forceResolutionInIdeMode = true)
                 }?.let { resolvedCSR ->
                     this.appendCSRAlternativeDiagnosticIfNeeded(resolvedCSR)
                 }
 
-            mode is ContextDependent ->
+            mode is ResolutionMode.ContextDependent ->
                 // For context-dependent leave it for call completer to proceed with
                 replaceContextSensitiveAlternative(resolvedAlternative)
 
@@ -362,22 +365,22 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             else -> return
         }
 
-        if (origin != StarImport && origin != ExplicitImport) return
+        if (origin != FirResolvedSymbolOrigin.StarImport && origin != FirResolvedSymbolOrigin.ExplicitImport) return
 
         val freshSimpleNamePropertyAccess = buildSimpleNameAlternative(original.calleeReference.name)
 
         when {
-            mode is WithExpectedType || mode.hintForContextSensitiveResolution != null -> {
+            mode is ResolutionMode.WithExpectedType || mode.hintForContextSensitiveResolution != null -> {
                 val expectedType = mode.hintForContextSensitiveResolution ?: mode.expectedType ?: return
 
-                context.withReturnTypeCalculator(AlreadyComputedOrError) {
+                context.withReturnTypeCalculator(ReturnTypeCalculator.AlreadyComputedOrError) {
                     components.runContextSensitiveResolutionForPropertyAccess(freshSimpleNamePropertyAccess, expectedType)
                 }?.let { resolvedCSR ->
                     appendCSRAlternativeDiagnosticIfNeeded(resolvedCSR)
                 }
             }
 
-            mode is ContextDependent ->
+            mode is ResolutionMode.ContextDependent ->
                 // For context-dependent leave it for call completer: a fresh simple-name copy avoids a self-cycle in the FIR tree.
                 replaceContextSensitiveAlternative(freshSimpleNamePropertyAccess)
 
@@ -388,17 +391,18 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
     private fun FirExpression.buildSimpleNameAlternative(name: Name): FirPropertyAccessExpression =
         buildPropertyAccessExpression {
             explicitReceiver = null
-            source = this@buildSimpleNameAlternative.source?.fakeElement(ContextSensitiveAlternative)
+            source = this@buildSimpleNameAlternative.source?.fakeElement(KtFakeSourceElementKind.ContextSensitiveAlternative)
             calleeReference = buildSimpleNamedReference {
                 this.name = name
-                source = this@buildSimpleNameAlternative.source?.fakeElement(ReferenceForContextSensitiveAlternative)
+                source = this@buildSimpleNameAlternative.source
+                    ?.fakeElement(KtFakeSourceElementKind.ReferenceForContextSensitiveAlternative)
             }
         }
 
     private fun FirExpression.addSmartcastIfNeeded(resolutionMode: ResolutionMode): FirExpression {
         // If we're resolving the LHS of an assignment, skip DFA to prevent the access being treated as a variable read and
         // smart-casts being applied.
-        if (resolutionMode !is AssignmentLValue) {
+        if (resolutionMode !is ResolutionMode.AssignmentLValue) {
             return transformExpressionUsingSmartcastInfo(this)
         }
         return this
@@ -439,11 +443,11 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         qualifiedErrorAccessExpression: FirQualifiedErrorAccessExpression,
         data: ResolutionMode,
     ): FirStatement {
-        qualifiedErrorAccessExpression.transformAnnotations(this, ContextIndependent)
-        qualifiedErrorAccessExpression.transformSelector(this, ContextIndependent)
+        qualifiedErrorAccessExpression.transformAnnotations(this, data)
+        qualifiedErrorAccessExpression.transformSelector(this, data)
         qualifiedErrorAccessExpression.replaceReceiver(
             qualifiedErrorAccessExpression.receiver.transformAsExplicitReceiver(
-                ReceiverResolution,
+                ResolutionMode.ReceiverResolution,
                 isUsedAsGetClassReceiver = false
             )
         )
@@ -459,7 +463,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
 
         if (explicitReceiver != null) {
             qualifiedAccessExpression.replaceExplicitReceiver(
-                explicitReceiver.transformAsExplicitReceiver(ReceiverResolution, isUsedAsGetClassReceiver = false)
+                explicitReceiver.transformAsExplicitReceiver(ResolutionMode.ReceiverResolution, isUsedAsGetClassReceiver = false)
             )
         }
 
@@ -520,9 +524,9 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 val labeledReceiver = possibleImplicitReceivers.singleOrNull() as? ImplicitDispatchReceiverValue
                 labeledReceiver ?: run {
                     val diagnostic = if (possibleImplicitReceivers.size >= 2) {
-                        ConeSimpleDiagnostic("Ambiguous label", kind = AmbiguousLabel)
+                        ConeSimpleDiagnostic("Ambiguous label", DiagnosticKind.AmbiguousLabel)
                     } else {
-                        ConeSimpleDiagnostic("Unresolved label", kind = UnresolvedLabel)
+                        ConeSimpleDiagnostic("Unresolved label", DiagnosticKind.UnresolvedLabel)
                     }
                     return markSuperReferenceError(diagnostic, superReferenceContainer, superReference)
                 }
@@ -536,7 +540,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         val superTypeRef = superReference.superTypeRef
         when {
             containingCall == null -> {
-                val superNotAllowedDiagnostic = ConeSimpleDiagnostic("Super not allowed", kind = SuperNotAllowed)
+                val superNotAllowedDiagnostic = ConeSimpleDiagnostic("Super not allowed", DiagnosticKind.SuperNotAllowed)
                 return markSuperReferenceError(superNotAllowedDiagnostic, superReferenceContainer, superReference)
             }
             implicitReceiver == null || superTypeRefs.isNullOrEmpty() -> {
@@ -544,7 +548,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                     if (implicitValueStorage.implicitReceivers.lastOrNull() is InaccessibleImplicitReceiverValue) {
                         ConeInstanceAccessBeforeSuperCall("<super>")
                     } else {
-                        ConeSimpleDiagnostic("Super not available", kind = SuperNotAvailable)
+                        ConeSimpleDiagnostic("Super not available", DiagnosticKind.SuperNotAvailable)
                     }
                 return markSuperReferenceError(diagnostic, superReferenceContainer, superReference)
             }
@@ -578,7 +582,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                  */
                 val actualSuperTypeRef = actualSuperType?.toFirResolvedTypeRef(superTypeRef.source, superTypeRef) ?: buildErrorTypeRef {
                     source = superTypeRef.source
-                    diagnostic = ConeSimpleDiagnostic("Not a super type", kind = NotASupertype)
+                    diagnostic = ConeSimpleDiagnostic("Not a super type", DiagnosticKind.NotASupertype)
                     annotations = superTypeRef.annotations.toMutableList()
                 }
                 superReferenceContainer.resultType = actualSuperTypeRef.coneType
@@ -591,10 +595,10 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                         source = superReferenceContainer.source
                         // Errors on the callee will be reported, no reason to also report on the error type ref.
                         diagnostic =
-                            ConeUnreportedDuplicateDiagnostic(ConeSimpleDiagnostic("Unresolved super method", kind = Other))
+                            ConeUnreportedDuplicateDiagnostic(ConeSimpleDiagnostic("Unresolved super method", DiagnosticKind.Other))
                     }
                     1 -> types.single().toFirResolvedTypeRef(
-                        superReferenceContainer.source?.fakeElement(SuperCallImplicitType)
+                        superReferenceContainer.source?.fakeElement(KtFakeSourceElementKind.SuperCallImplicitType)
                     )
                     else -> buildErrorTypeRef {
                         source = superReferenceContainer.source
@@ -620,7 +624,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         superReference.replaceSuperTypeRef(resultType)
         superReferenceContainer.replaceCalleeReference(
             buildErrorSuperReference {
-                source = superReferenceContainer.source?.fakeElement(ReferenceInAtomicQualifiedAccess)
+                source = superReferenceContainer.source?.fakeElement(KtFakeSourceElementKind.ReferenceInAtomicQualifiedAccess)
                 diagnostic = superNotAvailableDiagnostic
                 superTypeRef = superReference.superTypeRef
             }
@@ -647,7 +651,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             withContainingSafeCallExpression(safeCallExpression) {
                 safeCallExpression.transformAnnotations(this, ContextIndependent)
 
-                safeCallExpression.transformReceiver(this, ReceiverResolution)
+                safeCallExpression.transformReceiver(this, ResolutionMode.ReceiverResolution)
                 safeCallExpression.transformReceiver(components.integerLiteralAndOperatorApproximationTransformer, null)
 
                 val receiver = safeCallExpression.receiver
@@ -699,9 +703,11 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         // If yes, convert it to name-based destructuring.
         if (!componentCall.isShortFormWithParentheses || skipComponentCallValueClassCheck) return super.transformComponentCall(componentCall, data)
 
-        // We need to resolve the receiver first to get its type.
-        componentCall.transformExplicitReceiver(this, data)
-        val initializerType = componentCall.explicitReceiver.resolvedType
+        // The type of the initializer is not set because it wasn't resolved yet.
+        // But the callee reference is initialized with a symbol pointing to the tmp variable which is already resolved at this point,
+        // so we can grab the type from it.
+        val initializerType = componentCall.explicitReceiver.toResolvedCallableSymbol(session)?.resolvedReturnType
+            ?: return super.transformComponentCall(componentCall, data)
 
         // We just use anySuperTypeConstructor to handle flexible types, DNNs, type variables with value bounds, captured types,
         // and intersections types.
@@ -712,10 +718,10 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         if (!shouldUseNbd) return super.transformComponentCall(componentCall, data)
 
         return transformPropertyAccessExpression(buildPropertyAccessExpression {
-            source = componentCall.source?.fakeElement(DesugaredNameBasedDestructuring)
+            source = componentCall.source
             explicitReceiver = componentCall.explicitReceiver
             calleeReference = buildSimpleNamedReference {
-                this.source = componentCall.calleeReference.source?.fakeElement(DesugaredNameBasedDestructuring)
+                this.source = componentCall.calleeReference.source
                 name = componentCall.initializerName
             }
             annotations.addAll(componentCall.annotations)
@@ -723,7 +729,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
     }
 
     override fun transformFunctionCall(functionCall: FirFunctionCall, data: ResolutionMode): FirStatement =
-        transformFunctionCallInternal(functionCall, data, callResolutionMode = REGULAR)
+        transformFunctionCallInternal(functionCall, data, CallResolutionMode.REGULAR)
 
     internal enum class CallResolutionMode {
         REGULAR,
@@ -767,7 +773,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             }
             functionCall.transformAnnotations(transformer, data)
             functionCall.transformTypeArguments(transformer, ContextIndependent)
-            val choosingOptionForAugmentedAssignment = callResolutionMode == OPTION_FOR_AUGMENTED_ASSIGNMENT
+            val choosingOptionForAugmentedAssignment = callResolutionMode == CallResolutionMode.OPTION_FOR_AUGMENTED_ASSIGNMENT
             val withTransformedArguments = if (!choosingOptionForAugmentedAssignment) {
                 dataFlowAnalyzer.enterCallArguments(functionCall, functionCall.arguments)
                 // In provideDelegate mode the explicitReceiver is already resolved
@@ -777,7 +783,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 // and 'someDelegate' explicit receiver is resolved at 1st stage
                 // See also FirDeclarationsResolveTransformer.transformWrappedDelegateExpression
                 val withResolvedExplicitReceiver = when (callResolutionMode) {
-                    PROVIDE_DELEGATE -> functionCall
+                    CallResolutionMode.PROVIDE_DELEGATE -> functionCall
                     else -> transformExplicitReceiverOf(functionCall)
                 }
                 withResolvedExplicitReceiver.also {
@@ -785,12 +791,12 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
 
                     if (useArrayLiteralResolution() &&
                         @OptIn(ArrayLiteralResolution::class) context.isInsideAnnotationContext &&
-                        data is WithExpectedType
+                        data is ResolutionMode.WithExpectedType
                     ) {
                         @OptIn(ArrayLiteralResolution::class)
                         transformCallArgumentsInsideAnnotationContext(functionCall, data)
                     } else {
-                        transformCallArguments(it, ContextDependent)
+                        transformCallArguments(it, ResolutionMode.ContextDependent)
                     }
                     dataFlowAnalyzer.exitCallArguments()
                 }
@@ -824,11 +830,18 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
 
             context.addReceiversFromExtensions(result, components)
 
-            if (useArrayLiteralResolution()) {
-                @OptIn(ArrayLiteralResolution::class)
-                if (context.isInsideAnnotationContext) {
-                    return arrayOfCallTransformer.transformFunctionCall(result, session)
+            val arrayOfCallsNeedToBeTransformed = when {
+                useArrayLiteralResolution() -> {
+                    @OptIn(ArrayLiteralResolution::class)
+                    context.isInsideAnnotationContext
                 }
+                else -> {
+                    data is ResolutionMode.WithExpectedType && data.arrayLiteralPosition == ArrayLiteralPosition.AnnotationParameter
+                }
+            }
+
+            if (arrayOfCallsNeedToBeTransformed) {
+                return arrayOfCallTransformer.transformFunctionCall(result, session)
             }
             return result.addSmartcastIfNeeded(data)
         }
@@ -841,7 +854,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
     private fun transformCallArgumentsInsideAnnotationContext(call: FirFunctionCall, data: ResolutionMode.WithExpectedType) {
         // Special handling of nested calls inside annotation calls/default values.
         val expectedType = data.expectedType
-        if (expectedType.fullyExpandedType().toClassSymbol()?.classKind == ANNOTATION_CLASS) {
+        if (expectedType.fullyExpandedType().toClassSymbol()?.classKind == ClassKind.ANNOTATION_CLASS) {
             // Annotation calls inside annotation calls are treated similar to regular annotation calls,
             // mainly so that array literals are resolved with the correct expected type.
             val constructorSymbol = callResolver.getAnnotationConstructorSymbol(expectedType, null)
@@ -888,7 +901,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                         ResolutionMode.WithExpectedType(
                             it.toFirResolvedTypeRef(),
                             forceFullCompletion = false,
-                            arrayLiteralPosition = AnnotationArgument,
+                            arrayLiteralPosition = ArrayLiteralPosition.AnnotationArgument,
                         )
                     } ?: ResolutionMode.ContextDependent
 
@@ -896,7 +909,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 }
             })
         } else {
-            transformCallArguments(call, ContextDependent)
+            transformCallArguments(call, ResolutionMode.ContextDependent)
         }
     }
 
@@ -920,11 +933,8 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             isMarkedNullable = false
         )
 
-        val approximationIsNeeded = when (resolutionMode) {
-            is ReceiverResolution -> resolutionMode.forCallableReference
-            is ContextDependent -> false
-            else -> true
-        }
+        val approximationIsNeeded =
+            resolutionMode !is ResolutionMode.ReceiverResolution && resolutionMode !is ResolutionMode.ContextDependent
 
         val integerOperatorCall = buildIntegerLiteralOperatorCall {
             source = originalCall.source
@@ -963,7 +973,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         block.transformStatementsIndexed(transformer) { index ->
             val value =
                 if (index == numberOfStatements - 1)
-                    if (data is WithExpectedType)
+                    if (data is ResolutionMode.WithExpectedType)
                         data.copy(lastStatementInBlock = true)
                     else
                         data
@@ -993,7 +1003,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             })
         }
 
-        if (data is WithExpectedType && data.expectedType.isUnitOrFlexibleUnit) {
+        if (data is ResolutionMode.WithExpectedType && data.expectedType.isUnitOrFlexibleUnit) {
             // Unit-coercion
             block.resultType = data.expectedType
             block.replaceIsUnitCoerced(true)
@@ -1034,8 +1044,8 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         augmentedAssignment.transformAnnotations(transformer, ContextIndependent)
         dataFlowAnalyzer.enterCallArguments(augmentedAssignment, listOf(augmentedAssignment.rightArgument))
         val leftArgument = augmentedAssignment.leftArgument
-            .transformAsExplicitReceiver(ReceiverResolution, isUsedAsGetClassReceiver = false)
-        val rightArgument = augmentedAssignment.rightArgument.transformSingle(transformer, ContextDependent)
+            .transformAsExplicitReceiver(ResolutionMode.ReceiverResolution, isUsedAsGetClassReceiver = false)
+        val rightArgument = augmentedAssignment.rightArgument.transformSingle(transformer, ResolutionMode.ContextDependent)
         dataFlowAnalyzer.exitCallArguments()
 
         val generator = GeneratorOfPlusAssignCalls(
@@ -1096,7 +1106,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 resolvedOperatorCall,
                 (lhsVariable?.returnTypeRef as? FirResolvedTypeRef)?.let {
                     ResolutionMode.WithExpectedType(it)
-                } ?: ResolutionMode.ContextIndependent,
+                } ?: ContextIndependent,
             )
             dataFlowAnalyzer.exitFunctionCall(resolvedOperatorCall, callCompleted = true)
 
@@ -1108,7 +1118,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             val assignmentLeftArgument = buildDesugaredAssignmentValueReferenceExpression {
                 expressionRef = FirExpressionRef<FirExpression>().apply { bind(unwrappedLeftArgument) }
                 source = leftArgumentDesugaredSource
-                    ?: assignmentSource?.fakeElement(DesugaredAssignmentLValueSourceIsNull)
+                    ?: assignmentSource?.fakeElement(KtFakeSourceElementKind.DesugaredAssignmentLValueSourceIsNull)
             }
 
             val assignment =
@@ -1179,7 +1189,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         val expression = incrementDecrementExpression.expression.transformSingle(transformer, ContextIndependent)
 
         @OptIn(FirImplementationDetail::class)
-        if (expression is FirQualifiedAccessExpression) expression.replaceSource(expression.source?.fakeElement(fakeSourceKind.forPrimaryReceiver))
+        if (expression is FirQualifiedAccessExpression) expression.replaceSource(expression.source?.fakeElement(fakeSourceKind))
 
         val desugaredSource = incrementDecrementExpression.source?.fakeElement(fakeSourceKind)
         val receiverVariableSource = incrementDecrementExpression.source?.fakeElement(fakeSourceKind.forReceiverVariable)
@@ -1204,7 +1214,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 source = incrementDecrementExpression.operationSource?.fakeElement(fakeSourceKind)
                 name = incrementDecrementExpression.operationName
             }
-            origin = Operator
+            origin = FirFunctionCallOrigin.Operator
         }.transformSingle(transformer, ContextIndependent)
 
         fun buildAndResolveVariableAssignment(rValue: FirExpression): FirVariableAssignment = buildVariableAssignment {
@@ -1212,7 +1222,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             lValue = buildDesugaredAssignmentValueReferenceExpression {
                 source = ((expression as? FirErrorExpression)?.expression ?: expression).source
                     ?.fakeElement(fakeSourceKind)
-                    ?: desugaredSource?.fakeElement(DesugaredAssignmentLValueSourceIsNull)
+                    ?: desugaredSource?.fakeElement(KtFakeSourceElementKind.DesugaredAssignmentLValueSourceIsNull)
                 expressionRef = FirExpressionRef<FirExpression>().apply { bind(expression.unwrapSmartcastExpression()) }
             }
             this.rValue = rValue
@@ -1232,7 +1242,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 statements += buildDesugaredAssignmentValueReferenceExpression {
                     source = ((expression as? FirErrorExpression)?.expression ?: expression).source
                         ?.fakeElement(fakeSourceKind)
-                        ?: desugaredSource?.fakeElement(DesugaredAssignmentLValueSourceIsNull)
+                        ?: desugaredSource?.fakeElement(KtFakeSourceElementKind.DesugaredAssignmentLValueSourceIsNull)
                     expressionRef = FirExpressionRef<FirExpression>().apply { bind(expression.unwrapSmartcastExpression()) }
                 }.let {
                     it.transformSingle(transformer, ContextIndependent)
@@ -1320,8 +1330,8 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
     private fun FirFunctionCall.resolveCandidateForAssignmentOperatorCall(): FirFunctionCall {
         return transformFunctionCallInternal(
             this,
-            ContextDependent,
-            callResolutionMode = OPTION_FOR_AUGMENTED_ASSIGNMENT
+            ResolutionMode.ContextDependent,
+            CallResolutionMode.OPTION_FOR_AUGMENTED_ASSIGNMENT
         ) as FirFunctionCall
     }
 
@@ -1470,7 +1480,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         // Only applicable when the type was resolved normally (not via CSR)
         val resolvedTypeRef = conversionTypeRef as? FirResolvedTypeRef ?: return
         if (resolvedTypeRef is FirErrorTypeRef) return
-        if (resolvedTypeRef.resolvedSymbolOrigin == ContextSensitive) return
+        if (resolvedTypeRef.resolvedSymbolOrigin == FirResolvedSymbolOrigin.ContextSensitive) return
 
         // Skip non-class-contained declarations
         if (resolvedTypeRef.coneType.toSymbol()?.getContainingClassSymbol() == null) return
@@ -1505,8 +1515,8 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
 
             // Simple name resolved via a star or explicit import (e.g., `import A.X` + `is X`): the import is the only
             // reason the simple name resolves; CSR would resolve it without the import. Reuse `userTypeRef` directly.
-            resolvedTypeRef.resolvedSymbolOrigin == StarImport ||
-                    resolvedTypeRef.resolvedSymbolOrigin == ExplicitImport -> userTypeRef
+            resolvedTypeRef.resolvedSymbolOrigin == FirResolvedSymbolOrigin.StarImport ||
+                    resolvedTypeRef.resolvedSymbolOrigin == FirResolvedSymbolOrigin.ExplicitImport -> userTypeRef
 
             else -> return
         }
@@ -1568,7 +1578,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
 
         checkNotNullCall
             .transformAnnotations(transformer, ContextIndependent)
-            .replaceArgumentList(checkNotNullCall.argumentList.transform(transformer, ContextDependent))
+            .replaceArgumentList(checkNotNullCall.argumentList.transform(transformer, ResolutionMode.ContextDependent))
 
         val result = callCompleter.completeCall(
             components.syntheticCallGenerator.generateCalleeForCheckNotNullCall(checkNotNullCall, resolutionContext, data), data
@@ -1637,7 +1647,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                     val extensionNames = alteredAssignments.map { it.second::class.qualifiedName }
                     val errorLValue = buildErrorExpression {
                         expression = variableAssignment.lValue
-                        source = variableAssignment.lValue.source?.fakeElement(AssignmentLValueError)
+                        source = variableAssignment.lValue.source?.fakeElement(KtFakeSourceElementKind.AssignmentLValueError)
                         diagnostic = ConeAmbiguousAlteredAssign(extensionNames)
                     }
                     variableAssignment.replaceLValue(errorLValue)
@@ -1651,9 +1661,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 withExpectedType(
                     variableAssignment.lValue.resolvedType.toFirResolvedTypeRef(),
                 ),
-            ).also {
-                it.replaceRValue(it.rValue.wrapIntoNumericClassConversionIfNeeded(it.lValue.resolvedType, session))
-            }
+            )
         }
 
         // for cases like
@@ -1690,7 +1698,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
 
         transformedLhs?.let { callableReferenceAccess.replaceExplicitReceiver(transformedLhs) }
 
-        return if (data is ContextDependent) {
+        return if (data is ResolutionMode.ContextDependent) {
             context.storeCallableReferenceContext(callableReferenceAccess)
             callableReferenceAccess
         } else {
@@ -1757,11 +1765,10 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             }
             is FirResolvedReifiedParameterReference -> {
                 val symbol = lhs.symbol
-                symbol.constructType().applyIf(LanguageFeature.DnnTypeForUnboundedReifiedTypeParameters.isEnabled()) {
-                    makeConeTypeDefinitelyNotNullOrNotNull(session.typeContext)
-                }
+                symbol.constructType()
             }
             else -> {
+                if (!shouldComputeTypeOfGetClassCallWithNotQualifierInLhs(getClassCall)) return transformedGetClassCall
                 val resultType = lhs.resolvedType
                 if (resultType is ConeErrorType) {
                     resultType
@@ -1776,6 +1783,10 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         return transformedGetClassCall
     }
 
+    protected open fun shouldComputeTypeOfGetClassCallWithNotQualifierInLhs(getClassCall: FirGetClassCall): Boolean {
+        return true
+    }
+
     override fun transformLiteralExpression(
         literalExpression: FirLiteralExpression,
         data: ResolutionMode,
@@ -1783,11 +1794,11 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         literalExpression.transformAnnotations(transformer, ContextIndependent)
 
         val type = when (val kind = literalExpression.kind) {
-            IntegerLiteral, UnsignedIntegerLiteral -> {
+            ConstantValueKind.IntegerLiteral, ConstantValueKind.UnsignedIntegerLiteral -> {
                 val expressionType = ConeIntegerLiteralConstantTypeImpl.create(
                     literalExpression.value as Long,
                     isTypePresent = { it.lookupTag.toSymbol() != null },
-                    isUnsigned = kind == UnsignedIntegerLiteral
+                    isUnsigned = kind == ConstantValueKind.UnsignedIntegerLiteral
                 )
                 val expectedType = data.expectedType
                 when {
@@ -1798,14 +1809,14 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                         literalExpression.replaceKind(expressionType.toConstKind() as ConstantValueKind)
                         expressionType
                     }
-                    data is ReceiverResolution && !data.forCallableReference -> {
+                    data is ResolutionMode.ReceiverResolution && !data.forCallableReference -> {
                         require(expressionType is ConeIntegerLiteralConstantTypeImpl)
                         ConeIntegerConstantOperatorTypeImpl(expressionType.isUnsigned, isMarkedNullable = false)
                     }
-                    data is WithExpectedType ||
+                    data is ResolutionMode.WithExpectedType ||
                             data is ContextIndependent ||
-                            data is AssignmentLValue ||
-                            data is ReceiverResolution -> {
+                            data is ResolutionMode.AssignmentLValue ||
+                            data is ResolutionMode.ReceiverResolution -> {
                         require(expressionType is ConeIntegerLiteralConstantTypeImpl)
                         val coneType = expectedType?.fullyExpandedType()
                         val approximatedType = expressionType.getApproximatedType(coneType)
@@ -1847,7 +1858,10 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             val result = callResolver.resolveAnnotationCall(annotationCall)
             dataFlowAnalyzer.exitAnnotation()
             callCompleter.completeCall(result, ContextIndependent)
-            replaceAndEvaluateArgumentMapping(annotationCall, result.argumentList as FirResolvedArgumentList)
+            (result.argumentList as FirResolvedArgumentList).let {
+                annotationCall.replaceArgumentMapping(it.toAnnotationArgumentMapping())
+                evaluateAndReplaceArgumentMapping(annotationCall)
+            }
             annotationCall
         }
     }
@@ -1868,69 +1882,18 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
 
         dataFlowAnalyzer.enterAnnotationCall()
         dataFlowAnalyzer.enterCallArguments(annotationCall, annotationCall.arguments)
-        transformCallArguments(annotationCall, ContextDependent)
+        transformCallArguments(annotationCall, ResolutionMode.ContextDependent)
         dataFlowAnalyzer.exitCallArguments() // annotationCall
         val result = callResolver.resolveAnnotationCall(annotationCall)
 
         callCompleter.completeCall(result, ContextIndependent)
-        replaceAndEvaluateArgumentMapping(annotationCall, result.argumentList as FirResolvedArgumentList)
+        result.transformSingle(arrayOfCallTransformer, session)
+        (result.argumentList as FirResolvedArgumentList).let {
+            annotationCall.replaceArgumentMapping(it.toAnnotationArgumentMapping())
+            evaluateAndReplaceArgumentMapping(annotationCall)
+        }
         dataFlowAnalyzer.exitAnnotationCall()
         annotationCall
-    }
-
-    private fun replaceAndEvaluateArgumentMapping(annotationCall: FirAnnotationCall, argumentList: FirResolvedArgumentList) {
-        val mappingFromCompilerRequiredPhase = annotationCall.argumentMapping.mapping
-        annotationCall.replaceArgumentMapping(argumentList.toAnnotationArgumentMapping())
-        reportAmbiguouslyResolvedCompilerRequiredArguments(annotationCall, mappingFromCompilerRequiredPhase)
-        evaluateAndReplaceArgumentMapping(annotationCall)
-    }
-
-    /**
-     * Likely, [ConeAmbiguouslyResolvedAnnotationArgument] is not really needed: it is always accompanied by another diagnostic.
-     * TODO(KT-88979): Consider removing this logic and the diagnostic.
-     */
-    private fun reportAmbiguouslyResolvedCompilerRequiredArguments(
-        annotationCall: FirAnnotationCall,
-        mappingFromCompilerRequiredPhase: Map<Name, FirExpression>,
-    ) {
-        val annotationClassId = annotationCall.toAnnotationClassId(session) ?: return
-        val parameters = session.annotationPlatformSupport.requiredAnnotationsWithArguments[annotationClassId] ?: return
-
-        for ((name, kind) in parameters) {
-            // non-literal arguments are reported in the checker
-            if (kind !is EnumParameter) continue
-
-            val fromCompilerRequiredPhase = mappingFromCompilerRequiredPhase[name] ?: continue
-            val fromArgumentsPhase = annotationCall.argumentMapping.mapping[name] ?: continue
-
-            val guessedArguments = fromCompilerRequiredPhase.unwrapAndFlattenArgument(flattenArrays = true)
-            val resolvedArguments = fromArgumentsPhase.unwrapAndFlattenArgument(flattenArrays = true)
-            // Something else should be reported
-            if (guessedArguments.size != resolvedArguments.size) continue
-
-            for ([guessedArgument, resolvedArgument] in guessedArguments.zip(resolvedArguments)) {
-                // Something else should be reported
-                if (resolvedArgument !is FirPropertyAccessExpression) continue
-                val calleeReference = resolvedArgument.calleeReference
-                if (calleeReference.isError()) continue
-                val symbolFromArgumentsPhase = calleeReference.toResolvedBaseSymbol() ?: continue
-
-                val symbolFromCompilerPhase =
-                    (guessedArgument as? FirPropertyAccessExpression)?.calleeReference?.toResolvedEnumEntrySymbol()
-
-                if (symbolFromCompilerPhase != symbolFromArgumentsPhase) {
-                    resolvedArgument.replaceCalleeReference(
-                        buildResolvedErrorReference {
-                            resolvedSymbol = symbolFromArgumentsPhase
-                            resolvedSymbolOrigin = calleeReference.resolvedSymbolOrigin
-                            source = calleeReference.source
-                            this.name = calleeReference.name
-                            diagnostic = ConeAmbiguouslyResolvedAnnotationArgument(symbolFromCompilerPhase, symbolFromArgumentsPhase)
-                        }
-                    )
-                }
-            }
-        }
     }
 
     private fun evaluateAndReplaceArgumentMapping(annotationCall: FirAnnotationCall) {
@@ -1967,7 +1930,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 val declaration = extractSuperTypeDeclaration(it) ?: return@firstOrNull false
                 val isExternalConstructorWithoutArguments = declaration.isExternal
                         && delegatedConstructorCall.isCallToDelegatedConstructorWithoutArguments
-                declaration.classKind == CLASS && !isExternalConstructorWithoutArguments
+                declaration.classKind == ClassKind.CLASS && !isExternalConstructorWithoutArguments
 
             } as FirResolvedTypeRef? ?: session.builtinTypes.anyType
             delegatedConstructorCall.replaceConstructedTypeRef(superClass)
@@ -1978,8 +1941,8 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         }
 
         dataFlowAnalyzer.enterCallArguments(delegatedConstructorCall, delegatedConstructorCall.arguments)
-        context.forDelegatedConstructorCallChildren(containingConstructor, containingClass as? FirRegularClass) {
-            delegatedConstructorCall.transformChildren(transformer, ContextDependent)
+        context.forDelegatedConstructorCallChildren(containingConstructor, containingClass as? FirRegularClass, components) {
+            delegatedConstructorCall.transformChildren(transformer, ResolutionMode.ContextDependent)
         }
         dataFlowAnalyzer.exitCallArguments()
 
@@ -2024,7 +1987,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             }
             @OptIn(FirImplementationDetail::class)
             if (superTypeRef?.source?.kind is KtRealSourceElementKind) {
-                result.replaceSource(superTypeRef.source?.fakeElement(DelegatingConstructorCall))
+                result.replaceSource(superTypeRef.source?.fakeElement(KtFakeSourceElementKind.DelegatingConstructorCall))
             }
         }
 
@@ -2080,7 +2043,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                     this.source = referenceSource ?: source
                     this.name = name
                 }
-                origin = Operator
+                origin = FirFunctionCallOrigin.Operator
                 this.annotations.addAll(annotations)
             }
         }
@@ -2128,7 +2091,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
         // transformedLhsCall: a.get(index)
         val transformedLhsCall = indexedAccessAugmentedAssignment.lhsGetCall.transformSingle(transformer, ContextIndependent)
             .also { it.setIndexedAccessAugmentedAssignSource(fakeSourceElementKind) }
-        val transformedRhs = indexedAccessAugmentedAssignment.rhs.transformSingle(transformer, ContextDependent)
+        val transformedRhs = indexedAccessAugmentedAssignment.rhs.transformSingle(transformer, ResolutionMode.ContextDependent)
         dataFlowAnalyzer.exitCallArguments()
 
         val generator = GeneratorOfPlusAssignCalls(
@@ -2290,7 +2253,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 name = SpecialNames.subscribeOperatorIndex(i),
                 initializer = unwrappedSamIndex,
                 typeRef = unwrappedSamIndex.resolvedType.toFirResolvedTypeRef(
-                    source = unwrappedSamIndex.source?.fakeElement(ImplicitTypeRef)
+                    source = unwrappedSamIndex.source?.fakeElement(KtFakeSourceElementKind.ImplicitTypeRef)
                 ),
             ).apply {
                 // See compiler/testData/codegen/boxInline/reified/kt28234.kt
@@ -2338,7 +2301,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                     indicesQualifiedAccessForGet[i++]
                 }
             }
-            origin = Operator
+            origin = FirFunctionCallOrigin.Operator
             coneTypeOrNull = lhsGetCall.resolvedType
         }
 
@@ -2391,9 +2354,9 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
     private val ResolutionMode.forCollectionLiteralInAnnotationResolution: Boolean
         get() {
             contract {
-                returns(true) implies (this@forCollectionLiteralInAnnotationResolution is WithExpectedType)
+                returns(true) implies (this@forCollectionLiteralInAnnotationResolution is ResolutionMode.WithExpectedType)
             }
-            return (this as? WithExpectedType)?.arrayLiteralPosition != null
+            return (this as? ResolutionMode.WithExpectedType)?.arrayLiteralPosition != null
         }
 
     private inline fun FirArgumentList.mapArguments(transform: (FirExpression) -> FirExpression): FirArgumentList =
@@ -2415,26 +2378,28 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                     transformCollectionLiteralInAnnotation(collectionLiteral, data)
                 }
                 else -> {
-                    if (data !is ContextDependent && data !is WithExpectedType) {
+                    if (data !is ResolutionMode.ContextDependent && data !is ResolutionMode.WithExpectedType) {
                         return transformFunctionCallInternal(
                             context(resolutionContext) {
                                 buildCollectionLiteralCallForFallback(collectionLiteral)
                             },
                             data,
-                            callResolutionMode = REGULAR,
+                            CallResolutionMode.REGULAR,
                         )
                     }
                     collectionLiteral.transformAnnotations(transformer, data)
                     dataFlowAnalyzer.enterCallArguments(collectionLiteral, collectionLiteral.arguments)
-                    transformCallArguments(collectionLiteral, ContextDependent)
+                    transformCallArguments(collectionLiteral, ResolutionMode.ContextDependent)
                     dataFlowAnalyzer.exitCallArguments() // collectionLiteral
                     when (data) {
-                        is WithExpectedType -> {
+                        is ResolutionMode.WithExpectedType -> {
                             components.syntheticCallGenerator.resolveCollectionLiteralExpressionWithSyntheticOuterCall(
                                 collectionLiteral, data, resolutionContext,
-                            )
+                            ).applyIf(data.arrayLiteralPosition == ArrayLiteralPosition.AnnotationParameter) {
+                                transformSingle<FirExpression, _>(arrayOfCallTransformer, session)
+                            }
                         }
-                        is ContextDependent -> {
+                        is ResolutionMode.ContextDependent -> {
                             collectionLiteral.also {
                                 dataFlowAnalyzer.enterFunctionCall(it)
                                 dataFlowAnalyzer.exitFunctionCall(it, callCompleted = false)
@@ -2456,7 +2421,7 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
                 collectionLiteral.transformChildren(
                     transformer,
                     data.expectedType.arrayElementType()?.let { withExpectedType(it) }
-                        ?: ContextDependent,
+                        ?: ResolutionMode.ContextDependent,
                 )
 
                 val call = components.syntheticCallGenerator.generateSyntheticArrayOfCall(
@@ -2470,12 +2435,12 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             }
             else -> {
                 // Other unsupported usage.
-                collectionLiteral.transformChildren(transformer, ContextDependent)
+                collectionLiteral.transformChildren(transformer, ResolutionMode.ContextDependent)
                 // We set the arrayLiteral's type to the expect type or Array<Any>
                 // because arguments need to have a type during resolution of the synthetic call.
                 // We remove the type so that it will be set during completion to the CST of the arguments.
                 collectionLiteral.replaceConeTypeOrNull(
-                    (data as? WithExpectedType)?.expectedType
+                    (data as? ResolutionMode.WithExpectedType)?.expectedType
                         ?: StandardClassIds.Array.constructClassLikeType(arrayOf(StandardTypes.Any))
                 )
                 val syntheticIdCall = components.syntheticCallGenerator.generateSyntheticIdCall(
@@ -2590,11 +2555,11 @@ open class FirExpressionsResolveTransformer(transformer: FirAbstractBodyResolveT
             // Attempt to use the same TypeApproximatorConfiguration.IntermediateApproximationToSupertypeAfterCompletionInK2
             // in this branch provokes questionable red-to-green change in KT-51045 test (assignToStarProjectedType.kt)
             session.typeApproximator.approximateToSubType(
-                typeFromCallee, conf = FinalApproximationAfterResolutionAndInference
+                typeFromCallee, TypeApproximatorConfiguration.FinalApproximationAfterResolutionAndInference
             )
         } else {
             session.typeApproximator.approximateToSuperType(
-                typeFromCallee, conf = IntermediateApproximationToSupertypeAfterCompletionInK2
+                typeFromCallee, TypeApproximatorConfiguration.IntermediateApproximationToSupertypeAfterCompletionInK2
             )
         } ?: typeFromCallee
     }

@@ -1,6 +1,5 @@
-// RUN_PIPELINE_TILL: BACKEND
-// LANGUAGE: -ForbidImplicitTypeAnnotationWithMissingDependency
-// RENDER_DIAGNOSTICS_FULL_TEXT
+// RUN_PIPELINE_TILL: FRONTEND
+// LANGUAGE: +ForbidImplicitTypeAnnotationWithMissingDependency
 // ISSUE: KT-80247
 // MODULE: a
 // FILE: a.kt
@@ -17,14 +16,14 @@ fun interface Sam {
 
 // MODULE: c(b)
 // FILE: c.kt
-fun g() = <!MISSING_DEPENDENCY_IN_INFERRED_TYPE_ANNOTATION_WARNING!>f<!>()
+fun g() = <!MISSING_DEPENDENCY_IN_INFERRED_TYPE_ANNOTATION_ERROR!>f<!>()
 
-val sam = Sam <!MISSING_DEPENDENCY_IN_INFERRED_TYPE_ANNOTATION_WARNING!>{}<!>
+val sam = Sam <!MISSING_DEPENDENCY_IN_INFERRED_TYPE_ANNOTATION_ERROR!>{}<!>
 
 fun local() {
     val x = f()
 
-    val sam = Sam <!MISSING_DEPENDENCY_IN_INFERRED_TYPE_ANNOTATION_WARNING!>{}<!>
+    val sam = Sam <!MISSING_DEPENDENCY_IN_INFERRED_TYPE_ANNOTATION_ERROR!>{}<!>
 }
 
 /* GENERATED_FIR_TAGS: annotationDeclaration, functionDeclaration, stringLiteral */

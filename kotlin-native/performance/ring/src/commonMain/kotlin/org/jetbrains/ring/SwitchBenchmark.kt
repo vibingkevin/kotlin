@@ -484,8 +484,7 @@ class Switch : SkipWhenBaseOnly() {
 
 
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark 
     fun testSparseIntSwitch(bh: Blackhole) {
         skipWhenBaseOnly()
         var result = 0
@@ -525,8 +524,7 @@ class Switch : SkipWhenBaseOnly() {
         bh.consume(result)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark 
     fun testVarSwitch(bh: Blackhole) {
         skipWhenBaseOnly()
         var result = 0
@@ -695,8 +693,7 @@ class Switch : SkipWhenBaseOnly() {
         }
 
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark 
     fun testSealedWhenSwitch(bh: Blackhole) {
         val n = sealedClassData.size -1
         var result = 0

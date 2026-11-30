@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -8,9 +8,6 @@ package org.jetbrains.kotlin.analysis.api.impl.base.test.cases.components.typeIn
 import com.intellij.psi.PsiElement
 import com.intellij.psi.impl.source.tree.LeafPsiElement
 import com.intellij.psi.util.parentOfType
-import org.jetbrains.kotlin.analysis.api.expressions.expressionType
-import org.jetbrains.kotlin.analysis.api.renderer.render
-import org.jetbrains.kotlin.analysis.api.types.isDenotable
 import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
 import org.jetbrains.kotlin.name.Name
@@ -57,7 +54,20 @@ abstract class AbstractIsDenotableTest : AbstractAnalysisApiBasedTest() {
                             return
                         }
 
-                        val ktType = expression.expressionType
+                        val parent = expression.parentOfType<KtQualifiedExpression>()
+                        // Try locating the containing PSI that is a receiver of a qualified expression because the smart cast information
+                        // is only available at that level for FE1.0. For example, consider
+                        // ```
+                        // if (a is String) {
+                        //   (@Denotable("...") a).length
+                        // }
+                        // ```
+                        // smart cast is available for `(@Denotable("...") a)` and not for `a` or `@Denotable("...") a`.
+                        val ktType = if (parent != null && deparenthesize(parent.receiverExpression) == deparenthesize(base)) {
+                            parent.receiverExpression.expressionType
+                        } else {
+                            expression.expressionType
+                        }
                         val actualHasDenotableType = ktType?.isDenotable ?: error("${base.text} does not have a type.")
                         when (actualHasDenotableType) {
                             true -> append("@Denotable")

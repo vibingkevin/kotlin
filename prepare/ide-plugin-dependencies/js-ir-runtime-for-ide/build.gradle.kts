@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     java
 }
@@ -7,7 +8,7 @@ plugins {
 idePluginPublishingLatch {
     publish()
 
-    val jar = tasks.getByName<Jar>("jar")
+    val jar: Jar by tasks
 
     jar.apply {
         archiveExtension.set("klib")

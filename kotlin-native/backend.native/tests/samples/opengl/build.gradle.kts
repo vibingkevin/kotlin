@@ -3,7 +3,7 @@ plugins {
 }
 
 kotlin {
-    macosArm64("opengl") {
+    macosX64("opengl") {
         binaries {
             executable {
                 entryPoint = "sample.opengl.main"

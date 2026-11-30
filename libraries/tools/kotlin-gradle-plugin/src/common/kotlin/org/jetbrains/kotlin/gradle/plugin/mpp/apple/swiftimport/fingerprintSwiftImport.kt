@@ -6,7 +6,6 @@
 package org.jetbrains.kotlin.gradle.plugin.mpp.apple.swiftimport
 
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.gradle.api.DefaultTask
@@ -19,7 +18,6 @@ import org.gradle.api.provider.SetProperty
 import org.gradle.api.tasks.*
 import org.gradle.work.DisableCachingByDefault
 import org.gradle.workers.WorkerExecutor
-import org.jetbrains.kotlin.gradle.internal.json.KgpJson
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.AppleArchitecture
 import java.io.File
 import java.security.MessageDigest
@@ -71,7 +69,7 @@ internal abstract class FingerprintSyntheticPackage : DefaultTask() {
     abstract val packageResolvedSynchronizationFingerprint: Property<PackageResolvedSynchronization>
 
     @get:OutputFile
-    val syntheticPackageFingerprintFile: Provider<RegularFile> =
+    val syntheticPackageFingerprint: Provider<RegularFile> =
         project.objects.fileProperty().convention(
             project.layout.buildDirectory.file(
                 SYNTHETIC_PACKAGE_FINGERPRINT_PATH
@@ -98,15 +96,7 @@ internal abstract class FingerprintSyntheticPackage : DefaultTask() {
             fingerprintedDependencyGraph = withoutVersions
         )
 
-        val syntheticPackageFingerprint = SwiftImportFingerprint(
-            taskInvalidationFingerprint = calculatedSyntheticPackageFingerprintWithVersions,
-            incrementalFingerprint = calculatedSyntheticPackageFingerprintWithoutVersions
-        )
-
-        dumpFingerprint(
-            fingerprintJson.encodeToString(syntheticPackageFingerprint),
-            syntheticPackageFingerprintFile.get().asFile
-        )
+        dumpFingerprint(calculatedSyntheticPackageFingerprintWithVersions + "\n" + calculatedSyntheticPackageFingerprintWithoutVersions, syntheticPackageFingerprint.get().asFile)
     }
 
     companion object {
@@ -116,15 +106,7 @@ internal abstract class FingerprintSyntheticPackage : DefaultTask() {
             allowStructuredMapKeys = true
         }
     }
-
 }
-
-@Serializable
-internal data class SwiftImportFingerprint(
-    val taskInvalidationFingerprint: String,
-    val incrementalFingerprint: String,
-)
-
 
 /**
  * Prepares the execution-time sharing keys for [DumpXcodeBuildArgs].
@@ -144,13 +126,14 @@ internal abstract class FingerprintXcodeBuild : DefaultTask() {
     @get:Input
     val additionalXcodeArgs: ListProperty<String> = project.objects.listProperty(String::class.java).convention(emptyList())
 
-    @get:Nested
-    abstract val syntheticPackageFingerprint: SwiftImportFingerprintInput
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val syntheticPackageFingerprint: RegularFileProperty
 
     private val layout = project.layout
 
     @get:OutputFile
-    val xcodebuildFingerprintFile: Provider<RegularFile> =
+    val xcodebuildFingerprint: Provider<RegularFile> =
         xcodebuildSdk.map { sdk ->
             layout.buildDirectory.file(
                 xcodebuildFingerprintPathForSdk(sdk)
@@ -162,34 +145,23 @@ internal abstract class FingerprintXcodeBuild : DefaultTask() {
 
     @TaskAction
     fun fingerprint() {
-
-        val packageFingerprint =
-            if (syntheticPackageFingerprint.fingerprintFile.isPresent) {
-                syntheticPackageFingerprint.readFingerprint()
-            } else {
-                null
-            }
+        val packageFingerprint = syntheticPackageFingerprint.get().asFile.readText().trim().split("\n")
+        val withVersion = packageFingerprint[0]
+        val withoutVersion = packageFingerprint[1]
 
         val fingerprintWithVersion = fingerprintXcodebuildFingerprintInput(
             architectures = architectures.get(),
             additionalXcodeArgs = additionalXcodeArgs.get(),
-            syntheticPackageFingerprint = packageFingerprint?.taskInvalidationFingerprint,
+            syntheticPackageFingerprint = withVersion,
         )
         val fingerprintWithoutVersion = fingerprintXcodebuildFingerprintInput(
             architectures = architectures.get(),
             additionalXcodeArgs = additionalXcodeArgs.get(),
-            syntheticPackageFingerprint = packageFingerprint?.incrementalFingerprint,
-        )
-
-        val xcodebuildFingerprint = SwiftImportFingerprint(
-            taskInvalidationFingerprint = fingerprintWithVersion,
-            incrementalFingerprint = fingerprintWithoutVersion,
+            syntheticPackageFingerprint = withoutVersion,
         )
 
         // The dump task reads this hash during its own execution and performs the build-service claim/join step.
-        dumpFingerprint(
-            fingerprintJson.encodeToString(xcodebuildFingerprint), xcodebuildFingerprintFile.get().asFile
-        )
+        dumpFingerprint(fingerprintWithVersion + "\n" + fingerprintWithoutVersion, xcodebuildFingerprint.get().asFile)
     }
 
     companion object {
@@ -202,9 +174,9 @@ internal abstract class FingerprintXcodeBuild : DefaultTask() {
 internal fun fingerprintXcodebuildFingerprintInput(
     architectures: Set<AppleArchitecture>,
     additionalXcodeArgs: List<String>,
-    syntheticPackageFingerprint: String?,
+    syntheticPackageFingerprint: String,
 ): String {
-    val payload = fingerprintJson.encodeToString(
+    val payload = dumpTaskFingerprintJson.encodeToString(
         XcodebuildFingerprintInput(
             architectures = architectures.map { it.name }.sorted(),
             syntheticPackageFingerprint = syntheticPackageFingerprint,
@@ -222,8 +194,9 @@ private fun dumpFingerprint(fingerprint: String, outputFile: File) {
 
 @Serializable
 private data class XcodebuildFingerprintInput(
+//    val packageResolvedSynchronization: String,
     val architectures: List<String>,
-    val syntheticPackageFingerprint: String?,
+    val syntheticPackageFingerprint: String,
     val additionalXcodeArgs: List<String>,
 )
 
@@ -237,7 +210,7 @@ internal fun fingerprintSyntheticPackage(
     packageResolvedSynchronizationFingerprint: SerializablePackageResolvedSynchronization,
     fingerprintedDependencyGraph: TransitiveSwiftPMMetadata,
 ): String {
-    val payload = fingerprintJson.encodeToString(
+    val payload = dumpTaskFingerprintJson.encodeToString(
         SyntheticPackageFingerprintInput(
             packageResolvedSynchronizationFingerprint = packageResolvedSynchronizationFingerprint,
             dependencyGraphFingerprints = fingerprintedDependencyGraph.metadataByDependencyIdentifier.keys
@@ -289,7 +262,7 @@ internal fun fingerprintSwiftPMImportMetadata(
     metadata: SwiftPMImportMetadata,
     normalizeVersions: Boolean,
 ): String {
-    val payload = fingerprintJson.encodeToString(
+    val payload = dumpTaskFingerprintJson.encodeToString(
         SwiftPMImportMetadataFingerprintInput(
             konanTargets = metadata.konanTargets.sorted(),
             iosDeploymentVersion = metadata.iosDeploymentVersion,
@@ -320,7 +293,39 @@ private fun sha256(bytes: ByteArray): String {
 private fun ByteArray.toHexString(): String =
     joinToString("") { "%02x".format(it) }
 
-internal val fingerprintJson = KgpJson.default
+private val dumpTaskFingerprintJson = Json {
+    encodeDefaults = true
+    ignoreUnknownKeys = true
+}
+
+
+internal fun fingerprintLocalPackageSources(
+    files: List<File>,
+): String {
+    val digest = MessageDigest.getInstance(SWIFT_IMPORT_HASH_ALGORITHM)
+    files
+        // The tracking file can contain both individual files and source directories. Directories are expanded here so
+        // source edits, additions, and removals change the dump sharing key.
+        .flatMap { trackedFile ->
+            when {
+                trackedFile.isFile -> listOf(trackedFile to trackedFile.name)
+                trackedFile.isDirectory -> trackedFile.walkTopDown().filter { it.isFile }
+                    .map { file -> file to file.relativeTo(trackedFile).invariantSeparatorsPath }.toList()
+                else -> emptyList()
+            }
+        }
+        // Stable ordering keeps the hash independent of filesystem traversal order.
+        .sortedBy { (_, relativePath) -> relativePath }.forEach { (file, relativePath) ->
+            // Include both relative path and content. The zero byte separators avoid accidental concatenation
+            // collisions between neighboring entries.
+            digest.update(relativePath.toByteArray())
+            digest.update(0.toByte())
+            digest.update(file.readBytes())
+            digest.update(0.toByte())
+        }
+
+    return digest.digest().toHexString()
+}
 
 @Serializable
 private data class SwiftPMImportMetadataFingerprintInput(
@@ -331,6 +336,15 @@ private data class SwiftPMImportMetadataFingerprintInput(
     val tvosDeploymentVersion: String?,
     val isModulesDiscoveryEnabled: Boolean,
     val dependencies: List<SwiftPMDependency>,
+)
+
+
+internal fun fingerprintPackageResolvedSynchronization(
+    packageResolvedSynchronization: SerializablePackageResolvedSynchronization,
+): String = sha256(
+    dumpTaskFingerprintJson.encodeToString(
+        packageResolvedSynchronization
+    )
 )
 
 private fun SwiftPMDependency.normalizedForFingerprint(normalizeVersions: Boolean): SwiftPMDependency = when (this) {

@@ -16,17 +16,12 @@
 
 package org.jetbrains.kotlin.gradle.plugin
 
-import org.gradle.api.model.ObjectFactory
-import org.gradle.api.provider.Property
 import org.jetbrains.kotlin.gradle.dsl.KaptArguments
 import org.jetbrains.kotlin.gradle.dsl.KaptExtensionConfig
 import org.jetbrains.kotlin.gradle.dsl.KaptJavacOption
-import org.jetbrains.kotlin.gradle.dsl.KaptStubGenerationScheme
-import org.jetbrains.kotlin.gradle.utils.propertyWithConvention
 import java.util.*
-import javax.inject.Inject
 
-open class KaptExtension @Inject constructor(objectFactory: ObjectFactory) : KaptExtensionConfig {
+open class KaptExtension : KaptExtensionConfig {
     open var generateStubs: Boolean = false
 
     override var useLightAnalysis: Boolean = true
@@ -40,9 +35,6 @@ open class KaptExtension @Inject constructor(objectFactory: ObjectFactory) : Kap
     override var strictMode: Boolean = false
 
     override var stripMetadata: Boolean = false
-
-    override val stubGenerationScheme: Property<KaptStubGenerationScheme> =
-        objectFactory.propertyWithConvention(KaptStubGenerationScheme.JTREE)
 
     override var showProcessorStats: Boolean = false
 

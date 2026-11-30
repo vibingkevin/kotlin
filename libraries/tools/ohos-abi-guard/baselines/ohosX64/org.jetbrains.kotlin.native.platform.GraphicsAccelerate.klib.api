@@ -1,0 +1,575 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.GraphicsAccelerate>
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val position // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData.position|{}position[100]
+        final fun <get-position>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3 // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData.position.<get-position>|<get-position>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final val rotation // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData.rotation|{}rotation[100]
+        final fun <get-rotation>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3 // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData.rotation.<get-rotation>|<get-rotation>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=24) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3 : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var x // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.x|{}x[100]
+        final fun <get-x>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.x.<get-x>|<get-x>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-x>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.x.<set-x>|<set-x>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var y // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.y|{}y[100]
+        final fun <get-y>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.y.<get-y>|<get-y>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-y>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.y.<set-y>|<set-y>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var z // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.z|{}z[100]
+        final fun <get-z>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.z.<get-z>|<get-z>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-z>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.z.<set-z>|<set-z>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_Vector3.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var meMode // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo.meMode|{}meMode[100]
+        final fun <get-meMode>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo.meMode.<get-meMode>|<get-meMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-meMode>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo.meMode.<set-meMode>|<set-meMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var predictionMode // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo.predictionMode|{}predictionMode[100]
+        final fun <get-predictionMode>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo.predictionMode.<get-predictionMode>|<get-predictionMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-predictionMode>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo.predictionMode.<set-predictionMode>|<set-predictionMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var fnVulkanLoaderFunction // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.fnVulkanLoaderFunction|{}fnVulkanLoaderFunction[100]
+        final fun <get-fnVulkanLoaderFunction>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<cnames.structs/VkInstance_T>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>?>>>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.fnVulkanLoaderFunction.<get-fnVulkanLoaderFunction>|<get-fnVulkanLoaderFunction>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-fnVulkanLoaderFunction>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<cnames.structs/VkInstance_T>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>?>>>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.fnVulkanLoaderFunction.<set-fnVulkanLoaderFunction>|<set-fnVulkanLoaderFunction>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<cnames.structs.VkInstance_T>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function0<kotlin.Unit>>>?>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var framesInFlight // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.framesInFlight|{}framesInFlight[100]
+        final fun <get-framesInFlight>(): kotlin/UByte // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.framesInFlight.<get-framesInFlight>|<get-framesInFlight>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-framesInFlight>(kotlin/UByte) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.framesInFlight.<set-framesInFlight>|<set-framesInFlight>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var vkDevice // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkDevice|{}vkDevice[100]
+        final fun <get-vkDevice>(): kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkDevice.<get-vkDevice>|<get-vkDevice>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-vkDevice>(kotlinx.cinterop/CPointer<cnames.structs/VkDevice_T>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkDevice.<set-vkDevice>|<set-vkDevice>(kotlinx.cinterop.CPointer<cnames.structs.VkDevice_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var vkInstance // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkInstance|{}vkInstance[100]
+        final fun <get-vkInstance>(): kotlinx.cinterop/CPointer<cnames.structs/VkInstance_T>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkInstance.<get-vkInstance>|<get-vkInstance>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-vkInstance>(kotlinx.cinterop/CPointer<cnames.structs/VkInstance_T>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkInstance.<set-vkInstance>|<set-vkInstance>(kotlinx.cinterop.CPointer<cnames.structs.VkInstance_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var vkPhysicalDevice // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkPhysicalDevice|{}vkPhysicalDevice[100]
+        final fun <get-vkPhysicalDevice>(): kotlinx.cinterop/CPointer<cnames.structs/VkPhysicalDevice_T>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkPhysicalDevice.<get-vkPhysicalDevice>|<get-vkPhysicalDevice>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-vkPhysicalDevice>(kotlinx.cinterop/CPointer<cnames.structs/VkPhysicalDevice_T>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.vkPhysicalDevice.<set-vkPhysicalDevice>|<set-vkPhysicalDevice>(kotlinx.cinterop.CPointer<cnames.structs.VkPhysicalDevice_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var height // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D.height|{}height[100]
+        final fun <get-height>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-height>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D.height.<set-height>|<set-height>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var width // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D.width|{}width[100]
+        final fun <get-width>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-width>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D.width.<set-width>|<set-width>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val invViewProj // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.invViewProj|{}invViewProj[100]
+        final fun <get-invViewProj>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.invViewProj.<get-invViewProj>|<get-invViewProj>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final val viewProj // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.viewProj|{}viewProj[100]
+        final fun <get-viewProj>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.viewProj.<get-viewProj>|<get-viewProj>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var inputColor // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.inputColor|{}inputColor[100]
+        final fun <get-inputColor>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.inputColor.<get-inputColor>|<get-inputColor>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-inputColor>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.inputColor.<set-inputColor>|<set-inputColor>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var inputDepthStencil // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.inputDepthStencil|{}inputDepthStencil[100]
+        final fun <get-inputDepthStencil>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.inputDepthStencil.<get-inputDepthStencil>|<get-inputDepthStencil>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-inputDepthStencil>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.inputDepthStencil.<set-inputDepthStencil>|<set-inputDepthStencil>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var outputColor // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.outputColor|{}outputColor[100]
+        final fun <get-outputColor>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.outputColor.<get-outputColor>|<get-outputColor>(){}[100] /* native-layout: CStruct.MemberAt(offset=136) */
+        final fun <set-outputColor>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.outputColor.<set-outputColor>|<set-outputColor>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=136) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=140) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val inputColorInfo // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.inputColorInfo|{}inputColorInfo[100]
+        final fun <get-inputColorInfo>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.inputColorInfo.<get-inputColorInfo>|<get-inputColorInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val inputDepthStencilInfo // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.inputDepthStencilInfo|{}inputDepthStencilInfo[100]
+        final fun <get-inputDepthStencilInfo>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.inputDepthStencilInfo.<get-inputDepthStencilInfo>|<get-inputDepthStencilInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final val invViewProj // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.invViewProj|{}invViewProj[100]
+        final fun <get-invViewProj>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.invViewProj.<get-invViewProj>|<get-invViewProj>(){}[100] /* native-layout: CStruct.MemberAt(offset=160) */
+    final val outputColorInfo // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.outputColorInfo|{}outputColorInfo[100]
+        final fun <get-outputColorInfo>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.outputColorInfo.<get-outputColorInfo>|<get-outputColorInfo>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final val viewProj // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.viewProj|{}viewProj[100]
+        final fun <get-viewProj>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.viewProj.<get-viewProj>|<get-viewProj>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+
+    final var frameIdx // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.frameIdx|{}frameIdx[100]
+        final fun <get-frameIdx>(): kotlin/UByte // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.frameIdx.<get-frameIdx>|<get-frameIdx>(){}[100] /* native-layout: CStruct.MemberAt(offset=232) */
+        final fun <set-frameIdx>(kotlin/UByte) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.frameIdx.<set-frameIdx>|<set-frameIdx>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=232) */
+    final var vkCommandBuffer // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.vkCommandBuffer|{}vkCommandBuffer[100]
+        final fun <get-vkCommandBuffer>(): kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.vkCommandBuffer.<get-vkCommandBuffer>|<get-vkCommandBuffer>(){}[100] /* native-layout: CStruct.MemberAt(offset=224) */
+        final fun <set-vkCommandBuffer>(kotlinx.cinterop/CPointer<cnames.structs/VkCommandBuffer_T>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.vkCommandBuffer.<set-vkCommandBuffer>|<set-vkCommandBuffer>(kotlinx.cinterop.CPointer<cnames.structs.VkCommandBuffer_T>?){}[100] /* native-layout: CStruct.MemberAt(offset=224) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=240) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var inputColorFormat // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.inputColorFormat|{}inputColorFormat[100]
+        final fun <get-inputColorFormat>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.inputColorFormat.<get-inputColorFormat>|<get-inputColorFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-inputColorFormat>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.inputColorFormat.<set-inputColorFormat>|<set-inputColorFormat>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var inputDepthStencilFormat // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.inputDepthStencilFormat|{}inputDepthStencilFormat[100]
+        final fun <get-inputDepthStencilFormat>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.inputDepthStencilFormat.<get-inputDepthStencilFormat>|<get-inputDepthStencilFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-inputDepthStencilFormat>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.inputDepthStencilFormat.<set-inputDepthStencilFormat>|<set-inputDepthStencilFormat>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var outputColorFormat // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.outputColorFormat|{}outputColorFormat[100]
+        final fun <get-outputColorFormat>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.outputColorFormat.<get-outputColorFormat>|<get-outputColorFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-outputColorFormat>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.outputColorFormat.<set-outputColorFormat>|<set-outputColorFormat>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val finalSync // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.finalSync|{}finalSync[100]
+        final fun <get-finalSync>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.finalSync.<get-finalSync>|<get-finalSync>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final val initialSync // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.initialSync|{}initialSync[100]
+        final fun <get-initialSync>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.initialSync.<get-initialSync>|<get-initialSync>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var image // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.image|{}image[100]
+        final fun <get-image>(): kotlinx.cinterop/CPointer<cnames.structs/FG_Image_VK>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.image.<get-image>|<get-image>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-image>(kotlinx.cinterop/CPointer<cnames.structs/FG_Image_VK>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.image.<set-image>|<set-image>(kotlinx.cinterop.CPointer<cnames.structs.FG_Image_VK>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageInfo_VK.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var accessMask // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.accessMask|{}accessMask[100]
+        final fun <get-accessMask>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.accessMask.<get-accessMask>|<get-accessMask>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-accessMask>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.accessMask.<set-accessMask>|<set-accessMask>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var layout // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.layout|{}layout[100]
+        final fun <get-layout>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.layout.<get-layout>|<get-layout>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-layout>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.layout.<set-layout>|<set-layout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var stages // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.stages|{}stages[100]
+        final fun <get-stages>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.stages.<get-stages>|<get-stages>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-stages>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.stages.<set-stages>|<set-stages>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageSync_VK.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var needFlipInputColor // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.needFlipInputColor|{}needFlipInputColor[100]
+        final fun <get-needFlipInputColor>(): kotlin/Boolean // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.needFlipInputColor.<get-needFlipInputColor>|<get-needFlipInputColor>(){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+        final fun <set-needFlipInputColor>(kotlin/Boolean) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.needFlipInputColor.<set-needFlipInputColor>|<set-needFlipInputColor>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=5) */
+    final var needFlipOutputColor // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.needFlipOutputColor|{}needFlipOutputColor[100]
+        final fun <get-needFlipOutputColor>(): kotlin/Boolean // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.needFlipOutputColor.<get-needFlipOutputColor>|<get-needFlipOutputColor>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-needFlipOutputColor>(kotlin/Boolean) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.needFlipOutputColor.<set-needFlipOutputColor>|<set-needFlipOutputColor>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var presentMode // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.presentMode|{}presentMode[100]
+        final fun <get-presentMode>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.presentMode.<get-presentMode>|<get-presentMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-presentMode>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.presentMode.<set-presentMode>|<set-presentMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var textureCachedByGame // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.textureCachedByGame|{}textureCachedByGame[100]
+        final fun <get-textureCachedByGame>(): kotlin/Boolean // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.textureCachedByGame.<get-textureCachedByGame>|<get-textureCachedByGame>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-textureCachedByGame>(kotlin/Boolean) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.textureCachedByGame.<set-textureCachedByGame>|<set-textureCachedByGame>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val data // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4.data|{}data[100]
+        final fun <get-data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4.data.<get-data>|<get-data>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=64) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val proj // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.proj|{}proj[100]
+        final fun <get-proj>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.proj.<get-proj>|<get-proj>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val translatedInvViewProj // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.translatedInvViewProj|{}translatedInvViewProj[100]
+        final fun <get-translatedInvViewProj>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.translatedInvViewProj.<get-translatedInvViewProj>|<get-translatedInvViewProj>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final val translatedView // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.translatedView|{}translatedView[100]
+        final fun <get-translatedView>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.translatedView.<get-translatedView>|<get-translatedView>(){}[100] /* native-layout: CStruct.MemberAt(offset=128) */
+    final val translatedViewProj // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.translatedViewProj|{}translatedViewProj[100]
+        final fun <get-translatedViewProj>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Mat4x4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.translatedViewProj.<get-translatedViewProj>|<get-translatedViewProj>(){}[100] /* native-layout: CStruct.MemberAt(offset=192) */
+    final val worldPosition // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.worldPosition|{}worldPosition[100]
+        final fun <get-worldPosition>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.worldPosition.<get-worldPosition>|<get-worldPosition>(){}[100] /* native-layout: CStruct.MemberAt(offset=256) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=268) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val inputColorResolution // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo.inputColorResolution|{}inputColorResolution[100]
+        final fun <get-inputColorResolution>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo.inputColorResolution.<get-inputColorResolution>|<get-inputColorResolution>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val inputDepthStencilResolution // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo.inputDepthStencilResolution|{}inputDepthStencilResolution[100]
+        final fun <get-inputDepthStencilResolution>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo.inputDepthStencilResolution.<get-inputDepthStencilResolution>|<get-inputDepthStencilResolution>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final val outputColorResolution // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo.outputColorResolution|{}outputColorResolution[100]
+        final fun <get-outputColorResolution>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Dimension2D // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo.outputColorResolution.<get-outputColorResolution>|<get-outputColorResolution>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=24) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var x // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.x|{}x[100]
+        final fun <get-x>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.x.<get-x>|<get-x>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-x>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.x.<set-x>|<set-x>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var y // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.y|{}y[100]
+        final fun <get-y>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.y.<get-y>|<get-y>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-y>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.y.<set-y>|<set-y>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var z // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.z|{}z[100]
+        final fun <get-z>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.z.<get-z>|<get-z>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-z>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.z.<set-z>|<set-z>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_Vec3D.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val gameKeyThreadIds // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameKeyThreadIds|{}gameKeyThreadIds[100]
+        final fun <get-gameKeyThreadIds>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/IntVarOf<kotlin/Int>> // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameKeyThreadIds.<get-gameKeyThreadIds>|<get-gameKeyThreadIds>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=64) */
+    final val resolutionMaxValue // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.resolutionMaxValue|{}resolutionMaxValue[100]
+        final fun <get-resolutionMaxValue>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.resolutionMaxValue.<get-resolutionMaxValue>|<get-resolutionMaxValue>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+
+    final var appVersion // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.appVersion|{}appVersion[100]
+        final fun <get-appVersion>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.appVersion.<get-appVersion>|<get-appVersion>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-appVersion>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.appVersion.<set-appVersion>|<set-appVersion>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var engineType // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.engineType|{}engineType[100]
+        final fun <get-engineType>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.engineType.<get-engineType>|<get-engineType>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-engineType>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.engineType.<set-engineType>|<set-engineType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var engineVersion // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.engineVersion|{}engineVersion[100]
+        final fun <get-engineVersion>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.engineVersion.<get-engineVersion>|<get-engineVersion>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-engineVersion>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.engineVersion.<set-engineVersion>|<set-engineVersion>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var gameMainThreadId // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameMainThreadId|{}gameMainThreadId[100]
+        final fun <get-gameMainThreadId>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameMainThreadId.<get-gameMainThreadId>|<get-gameMainThreadId>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-gameMainThreadId>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameMainThreadId.<set-gameMainThreadId>|<set-gameMainThreadId>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var gameRenderThreadId // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameRenderThreadId|{}gameRenderThreadId[100]
+        final fun <get-gameRenderThreadId>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameRenderThreadId.<get-gameRenderThreadId>|<get-gameRenderThreadId>(){}[100] /* native-layout: CStruct.MemberAt(offset=60) */
+        final fun <set-gameRenderThreadId>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameRenderThreadId.<set-gameRenderThreadId>|<set-gameRenderThreadId>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=60) */
+    final var gameType // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameType|{}gameType[100]
+        final fun <get-gameType>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameType.<get-gameType>|<get-gameType>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-gameType>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.gameType.<set-gameType>|<set-gameType>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var mode // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.mode|{}mode[100]
+        final fun <get-mode>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.mode.<get-mode>|<get-mode>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-mode>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.mode.<set-mode>|<set-mode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var packageName // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.packageName|{}packageName[100]
+        final fun <get-packageName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.packageName.<get-packageName>|<get-packageName>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-packageName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.packageName.<set-packageName>|<set-packageName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var pictureQualityMaxLevel // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.pictureQualityMaxLevel|{}pictureQualityMaxLevel[100]
+        final fun <get-pictureQualityMaxLevel>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.pictureQualityMaxLevel.<get-pictureQualityMaxLevel>|<get-pictureQualityMaxLevel>(){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+        final fun <set-pictureQualityMaxLevel>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.pictureQualityMaxLevel.<set-pictureQualityMaxLevel>|<set-pictureQualityMaxLevel>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+    final var targetFPS // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.targetFPS|{}targetFPS[100]
+        final fun <get-targetFPS>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.targetFPS.<get-targetFPS>|<get-targetFPS>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-targetFPS>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.targetFPS.<set-targetFPS>|<set-targetFPS>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var vulkanSupport // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.vulkanSupport|{}vulkanSupport[100]
+        final fun <get-vulkanSupport>(): kotlin/Boolean // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.vulkanSupport.<get-vulkanSupport>|<get-vulkanSupport>(){}[100] /* native-layout: CStruct.MemberAt(offset=84) */
+        final fun <set-vulkanSupport>(kotlin/Boolean) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.vulkanSupport.<set-vulkanSupport>|<set-vulkanSupport>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=84) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=88) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val mainCameraPosition // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo.mainCameraPosition|{}mainCameraPosition[100]
+        final fun <get-mainCameraPosition>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3 // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo.mainCameraPosition.<get-mainCameraPosition>|<get-mainCameraPosition>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val mainCameraRotate // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo.mainCameraRotate|{}mainCameraRotate[100]
+        final fun <get-mainCameraRotate>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3 // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo.mainCameraRotate.<get-mainCameraRotate>|<get-mainCameraRotate>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=24) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val resolutionCurValue // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.resolutionCurValue|{}resolutionCurValue[100]
+        final fun <get-resolutionCurValue>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.resolutionCurValue.<get-resolutionCurValue>|<get-resolutionCurValue>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+
+    final var description // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.description|{}description[100]
+        final fun <get-description>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.description.<get-description>|<get-description>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-description>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.description.<set-description>|<set-description>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var maxFPS // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.maxFPS|{}maxFPS[100]
+        final fun <get-maxFPS>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.maxFPS.<get-maxFPS>|<get-maxFPS>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-maxFPS>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.maxFPS.<set-maxFPS>|<set-maxFPS>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var minFPS // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.minFPS|{}minFPS[100]
+        final fun <get-minFPS>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.minFPS.<get-minFPS>|<get-minFPS>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-minFPS>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.minFPS.<set-minFPS>|<set-minFPS>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var recommendFPS // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.recommendFPS|{}recommendFPS[100]
+        final fun <get-recommendFPS>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.recommendFPS.<get-recommendFPS>|<get-recommendFPS>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-recommendFPS>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.recommendFPS.<set-recommendFPS>|<set-recommendFPS>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var sceneID // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.sceneID|{}sceneID[100]
+        final fun <get-sceneID>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.sceneID.<get-sceneID>|<get-sceneID>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sceneID>(kotlin/UInt) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.sceneID.<set-sceneID>|<set-sceneID>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val networkLatency // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo.networkLatency|{}networkLatency[100]
+        final fun <get-networkLatency>(): platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo.networkLatency.<get-networkLatency>|<get-networkLatency>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var networkServerIP // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo.networkServerIP|{}networkServerIP[100]
+        final fun <get-networkServerIP>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo.networkServerIP.<get-networkServerIP>|<get-networkServerIP>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-networkServerIP>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo.networkServerIP.<set-networkServerIP>|<set-networkServerIP>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var down // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.down|{}down[100]
+        final fun <get-down>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.down.<get-down>|<get-down>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-down>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.down.<set-down>|<set-down>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var total // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.total|{}total[100]
+        final fun <get-total>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.total.<get-total>|<get-total>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-total>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.total.<set-total>|<set-total>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var up // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.up|{}up[100]
+        final fun <get-up>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.up.<get-up>|<get-up>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-up>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.up.<set-up>|<set-up>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkLatency.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var height // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue.height|{}height[100]
+        final fun <get-height>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue.height.<get-height>|<get-height>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-height>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue.height.<set-height>|<set-height>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var width // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue.width|{}width[100]
+        final fun <get-width>(): kotlin/Int // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue.width.<get-width>|<get-width>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-width>(kotlin/Int) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue.width.<set-width>|<set-width>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ResolutionValue.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3 : kotlinx.cinterop/CStructVar { // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var x // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.x|{}x[100]
+        final fun <get-x>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.x.<get-x>|<get-x>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-x>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.x.<set-x>|<set-x>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var y // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.y|{}y[100]
+        final fun <get-y>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.y.<get-y>|<get-y>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-y>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.y.<set-y>|<set-y>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var z // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.z|{}z[100]
+        final fun <get-z>(): kotlin/Float // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.z.<get-z>|<get-z>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-z>(kotlin/Float) // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.z.<set-z>|<set-z>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_Vector3.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_CONFIG_AFTER_ACTIVE // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_CONFIG_AFTER_ACTIVE|{}ABR_CONTEXT_CONFIG_AFTER_ACTIVE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-ABR_CONTEXT_CONFIG_AFTER_ACTIVE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_CONFIG_AFTER_ACTIVE.<get-ABR_CONTEXT_CONFIG_AFTER_ACTIVE>|<get-ABR_CONTEXT_CONFIG_AFTER_ACTIVE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_NOT_ACTIVE // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_NOT_ACTIVE|{}ABR_CONTEXT_NOT_ACTIVE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-ABR_CONTEXT_NOT_ACTIVE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_NOT_ACTIVE.<get-ABR_CONTEXT_NOT_ACTIVE>|<get-ABR_CONTEXT_NOT_ACTIVE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_NOT_CONFIG // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_NOT_CONFIG|{}ABR_CONTEXT_NOT_CONFIG[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-ABR_CONTEXT_NOT_CONFIG>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CONTEXT_NOT_CONFIG.<get-ABR_CONTEXT_NOT_CONFIG>|<get-ABR_CONTEXT_NOT_CONFIG>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_FRAMEBUFFER_INVALID // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_FRAMEBUFFER_INVALID|{}ABR_FRAMEBUFFER_INVALID[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-ABR_FRAMEBUFFER_INVALID>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_FRAMEBUFFER_INVALID.<get-ABR_FRAMEBUFFER_INVALID>|<get-ABR_FRAMEBUFFER_INVALID>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_INVALID_PARAMETER // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_INVALID_PARAMETER|{}ABR_INVALID_PARAMETER[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-ABR_INVALID_PARAMETER>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_INVALID_PARAMETER.<get-ABR_INVALID_PARAMETER>|<get-ABR_INVALID_PARAMETER>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_METADATA_INVALID // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_METADATA_INVALID|{}ABR_METADATA_INVALID[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-ABR_METADATA_INVALID>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_METADATA_INVALID.<get-ABR_METADATA_INVALID>|<get-ABR_METADATA_INVALID>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_SUCCESS // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_SUCCESS|{}ABR_SUCCESS[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-ABR_SUCCESS>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_SUCCESS.<get-ABR_SUCCESS>|<get-ABR_SUCCESS>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/ADAPTIVE_MODE // platform.GraphicsAccelerateKit.GraphicsAccelerate/ADAPTIVE_MODE|{}ADAPTIVE_MODE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-ADAPTIVE_MODE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/ADAPTIVE_MODE.<get-ADAPTIVE_MODE>|<get-ADAPTIVE_MODE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/COCOS // platform.GraphicsAccelerateKit.GraphicsAccelerate/COCOS|{}COCOS[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-COCOS>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/COCOS.<get-COCOS>|<get-COCOS>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/DEATH // platform.GraphicsAccelerateKit.GraphicsAccelerate/DEATH|{}DEATH[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-DEATH>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/DEATH.<get-DEATH>|<get-DEATH>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/EXTRAPOLATION_GPU_GLES // platform.GraphicsAccelerateKit.GraphicsAccelerate/EXTRAPOLATION_GPU_GLES|{}EXTRAPOLATION_GPU_GLES[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-EXTRAPOLATION_GPU_GLES>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/EXTRAPOLATION_GPU_GLES.<get-EXTRAPOLATION_GPU_GLES>|<get-EXTRAPOLATION_GPU_GLES>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/EXTRAPOLATION_GPU_VULKAN // platform.GraphicsAccelerateKit.GraphicsAccelerate/EXTRAPOLATION_GPU_VULKAN|{}EXTRAPOLATION_GPU_VULKAN[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-EXTRAPOLATION_GPU_VULKAN>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/EXTRAPOLATION_GPU_VULKAN.<get-EXTRAPOLATION_GPU_VULKAN>|<get-EXTRAPOLATION_GPU_VULKAN>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_COLLECTING_PREVIOUS_FRAMES // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_COLLECTING_PREVIOUS_FRAMES|{}FG_COLLECTING_PREVIOUS_FRAMES[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_COLLECTING_PREVIOUS_FRAMES>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_COLLECTING_PREVIOUS_FRAMES.<get-FG_COLLECTING_PREVIOUS_FRAMES>|<get-FG_COLLECTING_PREVIOUS_FRAMES>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CONTEXT_NOT_ACTIVE // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CONTEXT_NOT_ACTIVE|{}FG_CONTEXT_NOT_ACTIVE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_CONTEXT_NOT_ACTIVE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CONTEXT_NOT_ACTIVE.<get-FG_CONTEXT_NOT_ACTIVE>|<get-FG_CONTEXT_NOT_ACTIVE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CONTEXT_NOT_CONFIG // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CONTEXT_NOT_CONFIG|{}FG_CONTEXT_NOT_CONFIG[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_CONTEXT_NOT_CONFIG>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CONTEXT_NOT_CONFIG.<get-FG_CONTEXT_NOT_CONFIG>|<get-FG_CONTEXT_NOT_CONFIG>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_FORWARD_Z // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_FORWARD_Z|{}FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_FORWARD_Z[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_FORWARD_Z>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_FORWARD_Z.<get-FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_FORWARD_Z>|<get-FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_FORWARD_Z>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_REVERSE_Z // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_REVERSE_Z|{}FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_REVERSE_Z[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_REVERSE_Z>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_REVERSE_Z.<get-FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_REVERSE_Z>|<get-FG_CVV_Z_SEMANTIC_MINUS_ONE_TO_ONE_REVERSE_Z>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_FORWARD_Z // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_FORWARD_Z|{}FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_FORWARD_Z[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_FORWARD_Z>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_FORWARD_Z.<get-FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_FORWARD_Z>|<get-FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_FORWARD_Z>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_REVERSE_Z // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_REVERSE_Z|{}FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_REVERSE_Z[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_REVERSE_Z>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_REVERSE_Z.<get-FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_REVERSE_Z>|<get-FG_CVV_Z_SEMANTIC_ZERO_TO_ONE_REVERSE_Z>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R11G11B10_SFLOAT // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R11G11B10_SFLOAT|{}FG_FORMAT_R11G11B10_SFLOAT[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_FORMAT_R11G11B10_SFLOAT>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R11G11B10_SFLOAT.<get-FG_FORMAT_R11G11B10_SFLOAT>|<get-FG_FORMAT_R11G11B10_SFLOAT>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R16G16B16A16_SFLOAT // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R16G16B16A16_SFLOAT|{}FG_FORMAT_R16G16B16A16_SFLOAT[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_FORMAT_R16G16B16A16_SFLOAT>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R16G16B16A16_SFLOAT.<get-FG_FORMAT_R16G16B16A16_SFLOAT>|<get-FG_FORMAT_R16G16B16A16_SFLOAT>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R8G8B8A8_UNORM // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R8G8B8A8_UNORM|{}FG_FORMAT_R8G8B8A8_UNORM[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_FORMAT_R8G8B8A8_UNORM>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_FORMAT_R8G8B8A8_UNORM.<get-FG_FORMAT_R8G8B8A8_UNORM>|<get-FG_FORMAT_R8G8B8A8_UNORM>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_INVALID_PARAMETER // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_INVALID_PARAMETER|{}FG_INVALID_PARAMETER[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_INVALID_PARAMETER>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_INVALID_PARAMETER.<get-FG_INVALID_PARAMETER>|<get-FG_INVALID_PARAMETER>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ME_MODE_BASIC // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ME_MODE_BASIC|{}FG_ME_MODE_BASIC[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_ME_MODE_BASIC>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ME_MODE_BASIC.<get-FG_ME_MODE_BASIC>|<get-FG_ME_MODE_BASIC>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ME_MODE_ENHANCED // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ME_MODE_ENHANCED|{}FG_ME_MODE_ENHANCED[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_ME_MODE_ENHANCED>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ME_MODE_ENHANCED.<get-FG_ME_MODE_ENHANCED>|<get-FG_ME_MODE_ENHANCED>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PREDICTION_MODE_EXTRAPOLATION // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PREDICTION_MODE_EXTRAPOLATION|{}FG_PREDICTION_MODE_EXTRAPOLATION[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_PREDICTION_MODE_EXTRAPOLATION>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PREDICTION_MODE_EXTRAPOLATION.<get-FG_PREDICTION_MODE_EXTRAPOLATION>|<get-FG_PREDICTION_MODE_EXTRAPOLATION>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PREDICTION_MODE_INTERPOLATION // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PREDICTION_MODE_INTERPOLATION|{}FG_PREDICTION_MODE_INTERPOLATION[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_PREDICTION_MODE_INTERPOLATION>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PREDICTION_MODE_INTERPOLATION.<get-FG_PREDICTION_MODE_INTERPOLATION>|<get-FG_PREDICTION_MODE_INTERPOLATION>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PRESENT_BY_GAME // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PRESENT_BY_GAME|{}FG_PRESENT_BY_GAME[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_PRESENT_BY_GAME>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PRESENT_BY_GAME.<get-FG_PRESENT_BY_GAME>|<get-FG_PRESENT_BY_GAME>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PRESENT_BY_SYSTEM // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PRESENT_BY_SYSTEM|{}FG_PRESENT_BY_SYSTEM[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_PRESENT_BY_SYSTEM>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PRESENT_BY_SYSTEM.<get-FG_PRESENT_BY_SYSTEM>|<get-FG_PRESENT_BY_SYSTEM>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_SUCCESS // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_SUCCESS|{}FG_SUCCESS[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FG_SUCCESS>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_SUCCESS.<get-FG_SUCCESS>|<get-FG_SUCCESS>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FHD // platform.GraphicsAccelerateKit.GraphicsAccelerate/FHD|{}FHD[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FHD>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FHD.<get-FHD>|<get-FHD>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/FPS // platform.GraphicsAccelerateKit.GraphicsAccelerate/FPS|{}FPS[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-FPS>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/FPS.<get-FPS>|<get-FPS>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/GAME_INTERFACE // platform.GraphicsAccelerateKit.GraphicsAccelerate/GAME_INTERFACE|{}GAME_INTERFACE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-GAME_INTERFACE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/GAME_INTERFACE.<get-GAME_INTERFACE>|<get-GAME_INTERFACE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/HD // platform.GraphicsAccelerateKit.GraphicsAccelerate/HD|{}HD[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-HD>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HD.<get-HD>|<get-HD>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/HEAVY_LOAD // platform.GraphicsAccelerateKit.GraphicsAccelerate/HEAVY_LOAD|{}HEAVY_LOAD[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-HEAVY_LOAD>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HEAVY_LOAD.<get-HEAVY_LOAD>|<get-HEAVY_LOAD>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_AI_VULKAN // platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_AI_VULKAN|{}INTERPOLATION_AI_VULKAN[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-INTERPOLATION_AI_VULKAN>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_AI_VULKAN.<get-INTERPOLATION_AI_VULKAN>|<get-INTERPOLATION_AI_VULKAN>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_GPU_GLES // platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_GPU_GLES|{}INTERPOLATION_GPU_GLES[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-INTERPOLATION_GPU_GLES>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_GPU_GLES.<get-INTERPOLATION_GPU_GLES>|<get-INTERPOLATION_GPU_GLES>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_GPU_VULKAN // platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_GPU_VULKAN|{}INTERPOLATION_GPU_VULKAN[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-INTERPOLATION_GPU_VULKAN>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/INTERPOLATION_GPU_VULKAN.<get-INTERPOLATION_GPU_VULKAN>|<get-INTERPOLATION_GPU_VULKAN>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/LOADING // platform.GraphicsAccelerateKit.GraphicsAccelerate/LOADING|{}LOADING[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-LOADING>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/LOADING.<get-LOADING>|<get-LOADING>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/LOGIN // platform.GraphicsAccelerateKit.GraphicsAccelerate/LOGIN|{}LOGIN[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-LOGIN>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/LOGIN.<get-LOGIN>|<get-LOGIN>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/MESSIAH // platform.GraphicsAccelerateKit.GraphicsAccelerate/MESSIAH|{}MESSIAH[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-MESSIAH>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/MESSIAH.<get-MESSIAH>|<get-MESSIAH>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/MOBA // platform.GraphicsAccelerateKit.GraphicsAccelerate/MOBA|{}MOBA[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-MOBA>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/MOBA.<get-MOBA>|<get-MOBA>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_CONTEXT_NOT_ACTIVE // platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_CONTEXT_NOT_ACTIVE|{}OPENGTX_CONTEXT_NOT_ACTIVE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-OPENGTX_CONTEXT_NOT_ACTIVE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_CONTEXT_NOT_ACTIVE.<get-OPENGTX_CONTEXT_NOT_ACTIVE>|<get-OPENGTX_CONTEXT_NOT_ACTIVE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_CONTEXT_NOT_CONFIG // platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_CONTEXT_NOT_CONFIG|{}OPENGTX_CONTEXT_NOT_CONFIG[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-OPENGTX_CONTEXT_NOT_CONFIG>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_CONTEXT_NOT_CONFIG.<get-OPENGTX_CONTEXT_NOT_CONFIG>|<get-OPENGTX_CONTEXT_NOT_CONFIG>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_INVALID_PARAMETER // platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_INVALID_PARAMETER|{}OPENGTX_INVALID_PARAMETER[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-OPENGTX_INVALID_PARAMETER>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_INVALID_PARAMETER.<get-OPENGTX_INVALID_PARAMETER>|<get-OPENGTX_INVALID_PARAMETER>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_SUCCESS // platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_SUCCESS|{}OPENGTX_SUCCESS[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-OPENGTX_SUCCESS>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OPENGTX_SUCCESS.<get-OPENGTX_SUCCESS>|<get-OPENGTX_SUCCESS>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_ENGINE // platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_ENGINE|{}OTHERS_ENGINE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-OTHERS_ENGINE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_ENGINE.<get-OTHERS_ENGINE>|<get-OTHERS_ENGINE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_SCENE // platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_SCENE|{}OTHERS_SCENE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-OTHERS_SCENE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_SCENE.<get-OTHERS_SCENE>|<get-OTHERS_SCENE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_TYPE // platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_TYPE|{}OTHERS_TYPE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-OTHERS_TYPE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/OTHERS_TYPE.<get-OTHERS_TYPE>|<get-OTHERS_TYPE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/PLAYING // platform.GraphicsAccelerateKit.GraphicsAccelerate/PLAYING|{}PLAYING[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-PLAYING>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/PLAYING.<get-PLAYING>|<get-PLAYING>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/QHD // platform.GraphicsAccelerateKit.GraphicsAccelerate/QHD|{}QHD[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-QHD>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/QHD.<get-QHD>|<get-QHD>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/RAC // platform.GraphicsAccelerateKit.GraphicsAccelerate/RAC|{}RAC[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-RAC>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/RAC.<get-RAC>|<get-RAC>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/RENDER_API_GLES // platform.GraphicsAccelerateKit.GraphicsAccelerate/RENDER_API_GLES|{}RENDER_API_GLES[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-RENDER_API_GLES>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/RENDER_API_GLES.<get-RENDER_API_GLES>|<get-RENDER_API_GLES>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/RPG // platform.GraphicsAccelerateKit.GraphicsAccelerate/RPG|{}RPG[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-RPG>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/RPG.<get-RPG>|<get-RPG>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/SCENE_MODE // platform.GraphicsAccelerateKit.GraphicsAccelerate/SCENE_MODE|{}SCENE_MODE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-SCENE_MODE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/SCENE_MODE.<get-SCENE_MODE>|<get-SCENE_MODE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/SD // platform.GraphicsAccelerateKit.GraphicsAccelerate/SD|{}SD[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-SD>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/SD.<get-SD>|<get-SD>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/SPECTATOR // platform.GraphicsAccelerateKit.GraphicsAccelerate/SPECTATOR|{}SPECTATOR[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-SPECTATOR>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/SPECTATOR.<get-SPECTATOR>|<get-SPECTATOR>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL1 // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL1|{}TEMP_LEVEL1[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-TEMP_LEVEL1>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL1.<get-TEMP_LEVEL1>|<get-TEMP_LEVEL1>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL2 // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL2|{}TEMP_LEVEL2[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-TEMP_LEVEL2>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL2.<get-TEMP_LEVEL2>|<get-TEMP_LEVEL2>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL3 // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL3|{}TEMP_LEVEL3[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-TEMP_LEVEL3>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL3.<get-TEMP_LEVEL3>|<get-TEMP_LEVEL3>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL4 // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL4|{}TEMP_LEVEL4[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-TEMP_LEVEL4>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL4.<get-TEMP_LEVEL4>|<get-TEMP_LEVEL4>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL5 // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL5|{}TEMP_LEVEL5[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-TEMP_LEVEL5>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL5.<get-TEMP_LEVEL5>|<get-TEMP_LEVEL5>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL6 // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL6|{}TEMP_LEVEL6[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-TEMP_LEVEL6>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/TEMP_LEVEL6.<get-TEMP_LEVEL6>|<get-TEMP_LEVEL6>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/TOUCH_MODE // platform.GraphicsAccelerateKit.GraphicsAccelerate/TOUCH_MODE|{}TOUCH_MODE[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-TOUCH_MODE>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/TOUCH_MODE.<get-TOUCH_MODE>|<get-TOUCH_MODE>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/UHD // platform.GraphicsAccelerateKit.GraphicsAccelerate/UHD|{}UHD[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-UHD>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/UHD.<get-UHD>|<get-UHD>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/UNITY // platform.GraphicsAccelerateKit.GraphicsAccelerate/UNITY|{}UNITY[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-UNITY>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/UNITY.<get-UNITY>|<get-UNITY>(){}[100]
+final const val platform.GraphicsAccelerateKit.GraphicsAccelerate/UNREAL // platform.GraphicsAccelerateKit.GraphicsAccelerate/UNREAL|{}UNREAL[100]
+    final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/<get-UNREAL>(): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/UNREAL.<get-UNREAL>|<get-UNREAL>(){}[100]
+
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_Activate(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_Activate|HMS_ABR_Activate(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_CreateContext(kotlin/UInt): kotlinx.cinterop/CPointer<cnames.structs/ABR_Context>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_CreateContext|HMS_ABR_CreateContext(kotlin.UInt){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_Deactivate(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_Deactivate|HMS_ABR_Deactivate(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_DestroyContext(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/ABR_Context>>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_DestroyContext|HMS_ABR_DestroyContext(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.ABR_Context>>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_GetNextScale(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/FloatVarOf<kotlin/Float>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_GetNextScale|HMS_ABR_GetNextScale(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.FloatVarOf<kotlin.Float>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_GetScale(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/FloatVarOf<kotlin/Float>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_GetScale|HMS_ABR_GetScale(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.FloatVarOf<kotlin.Float>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_GetScaledTexture_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_GetScaledTexture_GLES|HMS_ABR_GetScaledTexture_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_IsActive(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_IsActive|HMS_ABR_IsActive(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_MarkFrameBuffer_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_MarkFrameBuffer_GLES|HMS_ABR_MarkFrameBuffer_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_SetScaleRange(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?, kotlin/Float, kotlin/Float): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_SetScaleRange|HMS_ABR_SetScaleRange(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?;kotlin.Float;kotlin.Float){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_SetTargetFps(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?, kotlin/UInt): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_SetTargetFps|HMS_ABR_SetTargetFps(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?;kotlin.UInt){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_UpdateCameraData(kotlinx.cinterop/CValuesRef<cnames.structs/ABR_Context>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/ABR_CameraData>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_ABR_UpdateCameraData|HMS_ABR_UpdateCameraData(kotlinx.cinterop.CValuesRef<cnames.structs.ABR_Context>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.ABR_CameraData>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Activate_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Activate_GLES|HMS_FG_Activate_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Activate_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Activate_VK|HMS_FG_Activate_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_CreateContext_GLES(): kotlinx.cinterop/CPointer<cnames.structs/FG_Context_GLES>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_CreateContext_GLES|HMS_FG_CreateContext_GLES(){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_CreateContext_VK(kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ContextDescription_VK>?): kotlinx.cinterop/CPointer<cnames.structs/FG_Context_VK>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_CreateContext_VK|HMS_FG_CreateContext_VK(kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_ContextDescription_VK>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_CreateImage_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlinx.cinterop/CPointer<cnames.structs/VkImage_T>?, kotlinx.cinterop/CPointer<cnames.structs/VkImageView_T>?): kotlinx.cinterop/CPointer<cnames.structs/FG_Image_VK>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_CreateImage_VK|HMS_FG_CreateImage_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlinx.cinterop.CPointer<cnames.structs.VkImage_T>?;kotlinx.cinterop.CPointer<cnames.structs.VkImageView_T>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Deactivate_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Deactivate_GLES|HMS_FG_Deactivate_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Deactivate_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Deactivate_VK|HMS_FG_Deactivate_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_DestroyContext_GLES(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/FG_Context_GLES>>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_DestroyContext_GLES|HMS_FG_DestroyContext_GLES(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.FG_Context_GLES>>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_DestroyContext_VK(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/FG_Context_VK>>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_DestroyContext_VK|HMS_FG_DestroyContext_VK(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.FG_Context_VK>>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_DestroyImage_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlinx.cinterop/CValuesRef<cnames.structs/FG_Image_VK>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_DestroyImage_VK|HMS_FG_DestroyImage_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlinx.cinterop.CValuesRef<cnames.structs.FG_Image_VK>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Dispatch_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_GLES>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Dispatch_GLES|HMS_FG_Dispatch_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_DispatchDescription_GLES>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Dispatch_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_DispatchDescription_VK>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_Dispatch_VK|HMS_FG_Dispatch_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_DispatchDescription_VK>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_IsActive_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_IsActive_GLES|HMS_FG_IsActive_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_IsActive_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_IsActive_VK|HMS_FG_IsActive_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_IsFrameGenerationSupported(kotlin/UInt): kotlin/Boolean // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_IsFrameGenerationSupported|HMS_FG_IsFrameGenerationSupported(kotlin.UInt){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetAlgorithmMode_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetAlgorithmMode_GLES|HMS_FG_SetAlgorithmMode_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_AlgorithmModeInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetAlgorithmMode_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_AlgorithmModeInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetAlgorithmMode_VK|HMS_FG_SetAlgorithmMode_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_AlgorithmModeInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetCvvZSemantic_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlin/UInt): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetCvvZSemantic_GLES|HMS_FG_SetCvvZSemantic_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlin.UInt){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetCvvZSemantic_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlin/UInt): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetCvvZSemantic_VK|HMS_FG_SetCvvZSemantic_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlin.UInt){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetDepthStencilYDirectionInverted_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlin/Boolean): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetDepthStencilYDirectionInverted_GLES|HMS_FG_SetDepthStencilYDirectionInverted_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlin.Boolean){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetDepthStencilYDirectionInverted_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlin/Boolean): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetDepthStencilYDirectionInverted_VK|HMS_FG_SetDepthStencilYDirectionInverted_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlin.Boolean){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetExtendedCameraInfo_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_PerFrameExtendedCameraInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetExtendedCameraInfo_GLES|HMS_FG_SetExtendedCameraInfo_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_PerFrameExtendedCameraInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetImageFormat_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlin/UInt): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetImageFormat_GLES|HMS_FG_SetImageFormat_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlin.UInt){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetImageFormat_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ImageFormat_VK>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetImageFormat_VK|HMS_FG_SetImageFormat_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_ImageFormat_VK>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetIntegrationMode_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetIntegrationMode_GLES|HMS_FG_SetIntegrationMode_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_IntegrationInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetIntegrationMode_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_IntegrationInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetIntegrationMode_VK|HMS_FG_SetIntegrationMode_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_IntegrationInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetResolution_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetResolution_GLES|HMS_FG_SetResolution_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_ResolutionInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetResolution_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/FG_ResolutionInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetResolution_VK|HMS_FG_SetResolution_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.FG_ResolutionInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetTargetFps_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlin/Int): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetTargetFps_GLES|HMS_FG_SetTargetFps_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlin.Int){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetTargetFps_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlin/Int): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetTargetFps_VK|HMS_FG_SetTargetFps_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlin.Int){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetUiPredictionEnabled_GLES(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_GLES>?, kotlin/Boolean): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetUiPredictionEnabled_GLES|HMS_FG_SetUiPredictionEnabled_GLES(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_GLES>?;kotlin.Boolean){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetUiPredictionEnabled_VK(kotlinx.cinterop/CValuesRef<cnames.structs/FG_Context_VK>?, kotlin/Boolean): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_FG_SetUiPredictionEnabled_VK|HMS_FG_SetUiPredictionEnabled_VK(kotlinx.cinterop.CValuesRef<cnames.structs.FG_Context_VK>?;kotlin.Boolean){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_Activate(kotlinx.cinterop/CValuesRef<cnames.structs/OpenGTX_Context>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_Activate|HMS_OpenGTX_Activate(kotlinx.cinterop.CValuesRef<cnames.structs.OpenGTX_Context>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_CreateContext(kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlin/UInt, kotlin/Unit>>>?): kotlinx.cinterop/CPointer<cnames.structs/OpenGTX_Context>? // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_CreateContext|HMS_OpenGTX_CreateContext(kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlin.UInt,kotlin.Unit>>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_Deactivate(kotlinx.cinterop/CValuesRef<cnames.structs/OpenGTX_Context>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_Deactivate|HMS_OpenGTX_Deactivate(kotlinx.cinterop.CValuesRef<cnames.structs.OpenGTX_Context>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_DestroyContext(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/OpenGTX_Context>>>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_DestroyContext|HMS_OpenGTX_DestroyContext(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.OpenGTX_Context>>>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_DispatchFrameRenderInfo(kotlinx.cinterop/CValuesRef<cnames.structs/OpenGTX_Context>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_FrameRenderInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_DispatchFrameRenderInfo|HMS_OpenGTX_DispatchFrameRenderInfo(kotlinx.cinterop.CValuesRef<cnames.structs.OpenGTX_Context>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.OpenGTX_FrameRenderInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_DispatchGameSceneInfo(kotlinx.cinterop/CValuesRef<cnames.structs/OpenGTX_Context>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_GameSceneInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_DispatchGameSceneInfo|HMS_OpenGTX_DispatchGameSceneInfo(kotlinx.cinterop.CValuesRef<cnames.structs.OpenGTX_Context>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.OpenGTX_GameSceneInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_DispatchNetworkInfo(kotlinx.cinterop/CValuesRef<cnames.structs/OpenGTX_Context>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_NetworkInfo>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_DispatchNetworkInfo|HMS_OpenGTX_DispatchNetworkInfo(kotlinx.cinterop.CValuesRef<cnames.structs.OpenGTX_Context>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.OpenGTX_NetworkInfo>?){}[100]
+final fun platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_SetConfiguration(kotlinx.cinterop/CValuesRef<cnames.structs/OpenGTX_Context>?, kotlinx.cinterop/CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate/OpenGTX_ConfigDescription>?): kotlin/UInt // platform.GraphicsAccelerateKit.GraphicsAccelerate/HMS_OpenGTX_SetConfiguration|HMS_OpenGTX_SetConfiguration(kotlinx.cinterop.CValuesRef<cnames.structs.OpenGTX_Context>?;kotlinx.cinterop.CValuesRef<platform.GraphicsAccelerateKit.GraphicsAccelerate.OpenGTX_ConfigDescription>?){}[100]

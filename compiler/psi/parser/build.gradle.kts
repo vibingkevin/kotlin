@@ -1,10 +1,11 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
 
-val jflexPath = configurations.create("jflexPath")
+val jflexPath by configurations.creating
 
 dependencies {
     api(project(":compiler:util"))

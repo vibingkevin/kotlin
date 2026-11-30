@@ -1,14 +1,14 @@
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
-import org.jetbrains.kotlin.testFederation.SmokeTestConfig
-import org.jetbrains.kotlin.testFederation.smokeTestConfig
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
+    id("project-tests-convention")
     id("test-data-manager")
-    id("test-inputs-check")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
@@ -24,14 +24,15 @@ dependencies {
     api(project(":analysis:low-level-api-fir"))
     api(project(":analysis:symbol-light-classes"))
     api(project(":analysis:decompiled:light-classes-for-decompiled"))
-    api(project(":analysis:analysis-api-standalone:analysis-api-standalone-fir"))
+    api(project(":analysis:analysis-api-standalone:analysis-api-standalone-base"))
+    implementation(project(":analysis:analysis-api-standalone:analysis-api-fir-standalone-base"))
     testFixturesApi(testFixtures(project(":analysis:analysis-api-fir")))
     testFixturesApi(testFixtures(project(":analysis:analysis-api-impl-base")))
     testFixturesApi(testFixtures(project(":analysis:analysis-test-framework")))
     testFixturesApi(testFixtures(project(":analysis:low-level-api-fir")))
     testImplementation(testFixtures(project(":compiler:psi:psi-api")))
 
-    testFixturesApi(kotlinTest("junit5"))
+    testFixturesApi(kotlinTest("junit"))
     testCompileOnly(toolsJarApi())
     testRuntimeOnly(toolsJar())
     testFixturesApi(platform(libs.junit.bom))
@@ -71,13 +72,11 @@ sourceSets {
 }
 
 projectTests {
-    testTask(defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_11_0, JdkMajorVersion.JDK_21_0)) {
+    testTask(jUnitMode = JUnitMode.JUnit5, defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_11_0, JdkMajorVersion.JDK_21_0)) {
         if (!kotlinBuildProperties.isTeamcityBuild.get()) {
             // Ensure golden tests run first
             mustRunAfter(":analysis:analysis-api-fir:test")
         }
-
-        smokeTestConfig = SmokeTestConfig.Enabled(autoSmokeTestPercentage = 1)
     }
 
     testCodebaseTask(dumpDirs = listOf("api", "api-unstable"))
@@ -92,7 +91,6 @@ projectTests {
     withMockJdkAnnotationsJar()
     withScriptRuntime()
     withPluginSandboxAnnotations()
-    withPluginSandboxJar()
     withWasmRuntime()
 
     @OptIn(KotlinCompilerDistUsage::class)

@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: [
     kotlin/OptIn(markerClass = [kotlin.contracts.ExperimentalContracts::class])
       psi: KtAnnotationEntry
@@ -17,7 +16,6 @@ KaNamedFunctionSymbol:
             KaContractOwnerParameterValue:
               symbol:
                 KaNamedClassSymbol:
-                  anchorPsi: KtClass
                   annotations: []
                   classId: Result
                   classKind: CLASS
@@ -34,8 +32,6 @@ KaNamedFunctionSymbol:
                   modality: SEALED
                   name: Result
                   origin: SOURCE
-                  psi: KtClass
-                  realPsi: KtClass
                   superTypes: [
                     KaUsualClassType:
                       annotations: []
@@ -74,8 +70,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: isFailure
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -94,5 +88,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: isFailure
   importableFqName: null

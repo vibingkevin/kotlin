@@ -6,7 +6,7 @@
 package org.jetbrains.kotlin.backend.konan.llvm
 
 import org.jetbrains.kotlin.backend.common.serialization.mangle.SpecialDeclarationType
-import org.jetbrains.kotlin.backend.konan.NativeBackendContext
+import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.backend.konan.RuntimeNames
 import org.jetbrains.kotlin.backend.konan.ir.externalSymbolOrThrow
 import org.jetbrains.kotlin.backend.konan.ir.isAbstract
@@ -17,10 +17,8 @@ import org.jetbrains.kotlin.ir.declarations.IrDeclaration
 import org.jetbrains.kotlin.ir.declarations.IrField
 import org.jetbrains.kotlin.ir.declarations.IrFunction
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
-import org.jetbrains.kotlin.ir.declarations.path
 import org.jetbrains.kotlin.ir.objcinterop.isExternalObjCClass
 import org.jetbrains.kotlin.ir.objcinterop.isKotlinObjCClass
-import org.jetbrains.kotlin.ir.util.file
 import org.jetbrains.kotlin.ir.util.findAnnotation
 import org.jetbrains.kotlin.ir.util.fqNameForIrSerialization
 import org.jetbrains.kotlin.ir.util.getConstArgument
@@ -156,7 +154,7 @@ fun IrClass.computePrivateTypeInfoSymbolName(containerName: String) = with(Konan
  * through the vtable/itable (via the trampoline) or directly for super calls and devirtualized calls.
  */
 internal fun IrSimpleFunction.computeSymbolName(
-        context: NativeBackendContext,
+        context: Context,
         forImplementation: Boolean,
         internalSymbolNameBuilder: () -> String? = { -> null },
 ): String = with(KonanBinaryInterface) {
@@ -165,7 +163,7 @@ internal fun IrSimpleFunction.computeSymbolName(
     else {
         internalSymbolNameBuilder() ?: run {
             val containerName = parentClassOrNull?.fqNameForIrSerialization?.asString()
-                ?: this@computeSymbolName.file.path
+                    ?: context.externalDeclarationFileNameProvider.getExternalDeclarationFileName(this@computeSymbolName)
             computePrivateSymbolName(containerName)
         }
     }

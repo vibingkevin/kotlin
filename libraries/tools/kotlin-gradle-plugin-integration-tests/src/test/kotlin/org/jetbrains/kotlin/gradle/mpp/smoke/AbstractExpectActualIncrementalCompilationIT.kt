@@ -10,8 +10,7 @@ import org.gradle.util.GradleVersion
 import org.jetbrains.kotlin.gradle.testbase.*
 import org.jetbrains.kotlin.gradle.util.replaceWithVersion
 import org.jetbrains.kotlin.test.TestMetadata
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInBuildToolsApi
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInFrontend
+import org.jetbrains.kotlin.testFederation.AffectedByCompiler
 import org.junit.jupiter.api.DisplayName
 import kotlin.io.path.writeText
 
@@ -26,9 +25,7 @@ abstract class AbstractExpectActualIncrementalCompilationIT : KGPBaseTest() {
     override val defaultBuildOptions: BuildOptions
         get() = super.defaultBuildOptions.copyEnsuringK2().copy(
             // disable IC-breaking feature; it's tested separately in [org.jetbrains.kotlin.gradle.mpp.CommonCodeWithPlatformSymbolsITBase]
-            enableJvmIncrementalCompilationOfCommonSources = true,
-            enableJsUnsafeIncrementalCompilationForMultiplatform = true,
-            enableWasmUnsafeIncrementalCompilationForMultiplatform = true,
+            enableUnsafeIncrementalCompilationForMultiplatform = true,
             logLevel = LogLevel.DEBUG,
         )
 
@@ -122,8 +119,7 @@ abstract class AbstractExpectActualIncrementalCompilationIT : KGPBaseTest() {
 }
 
 @DisplayName("Incremental scenarios with expect/actual - K2")
-@MustRunOnChangesInFrontend
-@MustRunOnChangesInBuildToolsApi
+@AffectedByCompiler
 class ExpectActualIncrementalCompilationK2IT : AbstractExpectActualIncrementalCompilationIT() {
 
     @DisplayName("Incremental compilation with lenient mode")

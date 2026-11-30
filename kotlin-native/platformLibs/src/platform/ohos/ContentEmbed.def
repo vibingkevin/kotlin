@@ -1,0 +1,8 @@
+package = platform.ContentEmbedKit.ContentEmbed
+headers = ContentEmbedKit/content_embed/content_embed_common.h ContentEmbedKit/content_embed/content_embed_document.h ContentEmbedKit/content_embed/content_embed_extension.h ContentEmbedKit/content_embed/content_embed_proxy.h
+headerFilter = ContentEmbedKit/content_embed/**
+depends = AbilityBase AbilityRuntime Image_NativeModule
+linkerOpts = -lcontent_embed_ndk
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

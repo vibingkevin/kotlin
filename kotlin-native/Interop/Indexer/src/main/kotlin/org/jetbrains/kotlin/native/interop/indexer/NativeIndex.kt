@@ -126,7 +126,6 @@ data class NativeLibrary(
         val headerExclusionPolicy: HeaderExclusionPolicy,
         val headerFilter: NativeLibraryHeaderFilter,
         val objCClassesIncludingCategories: Set<String>,
-        val apiNotesSwiftName: Boolean,
         val allowIncludingObjCCategoriesFromDefFile: Boolean,
 ) : Compilation
 
@@ -410,7 +409,8 @@ class FunctionDecl(
 
         val directAccess: DirectAccess,
 
-        val parentName: String? = null
+        val parentName: String? = null,
+        val declarationSpelling: String? = null
 ) {
 
     val fullName: String = parentName?.let { "$parentName::$name" } ?: name
@@ -437,7 +437,7 @@ class StringConstantDef(name: String, type: Type, override val value: String) : 
 
 class WrappedMacroDef(name: String, val type: Type) : MacroDef(name)
 
-class GlobalDecl(val name: String, val type: Type, val isConst: Boolean, val directAccess: DirectAccess, val parentName: String? = null) {
+class GlobalDecl(val name: String, val type: Type, val isConst: Boolean, val directAccess: DirectAccess, val parentName: String? = null, val declarationSpelling: String? = null, val isDeclarationOnly: Boolean = false) {
     val fullName: String get() = parentName?.let { "$it::$name" } ?: name
 }
 
@@ -453,6 +453,8 @@ object CharType : PrimitiveType
 open class BoolType : PrimitiveType
 
 object CBoolType : BoolType()
+
+object CPPBoolType : BoolType()
 
 object ObjCBoolType : BoolType()
 // We omit `const` qualifier for IntegerType and FloatingType to make `CBridgeGen` simpler.

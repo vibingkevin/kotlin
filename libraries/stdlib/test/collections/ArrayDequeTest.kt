@@ -584,11 +584,11 @@ class ArrayDequeTest {
 
             repeat(times = 2) {
                 if (expectedIterator.hasNext()) {
-                    val _ = expectedIterator.next()
-                    val _ = actualIterator.next()
+                    expectedIterator.next()
+                    actualIterator.next()
                 } else if (expectedIterator.hasPrevious()) {
-                    val _ = expectedIterator.previous()
-                    val _ = actualIterator.previous()
+                    expectedIterator.previous()
+                    actualIterator.previous()
                 }
                 if (dequeSize > it) {
                     expectedIterator.remove()

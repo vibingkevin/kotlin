@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.js.backend.ast.metadata.HasMetadata
 import org.jetbrains.kotlin.js.backend.ast.metadata.synthetic
 import org.jetbrains.kotlin.js.backend.ast.metadata.wasMovedFromItsDeclarationPlace
 import org.jetbrains.kotlin.js.translate.utils.JsAstUtils
+import java.util.LinkedHashSet
 
 /**
  * Moving a declaration of the temporary variable without an initializer to the closest assignment.
@@ -28,7 +29,8 @@ import org.jetbrains.kotlin.js.translate.utils.JsAstUtils
  * 5) Searches for the Lowest Common Ancestor (LCA) among all JsBlocks where the temporary variables are assigned or used.
  * 6) If the LCA is found in the set of JsBlocks where the temporary variable is assigned, we can move the declaration to the assignment.
  */
-internal class MoveTemporaryVariableDeclarationToAssignment(private val body: JsBlock) : FunctionPostProcessorStep() {
+class MoveTemporaryVariableDeclarationToAssignment(private val body: JsBlock) {
+    private var hasChanges = false
 
     private val varUsedInBlocks = hashMapOf<JsName, HashSet<JsBlock>>()
     private val varAssignedInBlocks = hashMapOf<JsName, HashSet<JsBlock>>()
@@ -43,11 +45,13 @@ internal class MoveTemporaryVariableDeclarationToAssignment(private val body: Js
         get() = synthetic || wasMovedFromItsDeclarationPlace
 
 
-    override fun apply() {
+    fun apply(): Boolean {
         analyze()
         perform()
 
         require(removedVarDeclarations.isEmpty())
+
+        return hasChanges
     }
 
     private fun analyze() {

@@ -9,11 +9,11 @@
 #include <condition_variable>
 #include <mutex>
 
-#include "gc/GCStatistics.hpp"
+#include "GCStatistics.hpp"
 #include "ManuallyScoped.hpp"
 #include "ObjectData.hpp"
 #include "concurrent/ParallelProcessor.hpp"
-#include "mm/ThreadRegistry.hpp"
+#include "ThreadRegistry.hpp"
 #include "Utils.hpp"
 
 namespace kotlin::gc::mark {

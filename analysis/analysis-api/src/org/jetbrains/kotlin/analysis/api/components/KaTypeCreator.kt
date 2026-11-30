@@ -8,7 +8,6 @@ package org.jetbrains.kotlin.analysis.api.components
 import org.jetbrains.kotlin.analysis.api.KaContextParameterApi
 import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.KaImplementationDetail
-import org.jetbrains.kotlin.analysis.api.KaObsoleteComponentApi
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.lifetime.KaLifetimeOwner
 import org.jetbrains.kotlin.analysis.api.symbols.KaClassLikeSymbol
@@ -78,7 +77,6 @@ public interface KaTypeCreator : KaSessionComponent {
     public fun buildStarTypeProjection(): KaStarTypeProjection
 }
 
-@KaObsoleteComponentApi
 @SubclassOptInRequired(KaImplementationDetail::class)
 public interface KaTypeBuilder : KaLifetimeOwner
 
@@ -87,7 +85,6 @@ public interface KaTypeBuilder : KaLifetimeOwner
  *
  * @see KaTypeCreator.buildClassType
  */
-@KaObsoleteComponentApi
 @SubclassOptInRequired(KaImplementationDetail::class)
 public interface KaClassTypeBuilder : KaTypeBuilder {
     /**
@@ -96,7 +93,7 @@ public interface KaClassTypeBuilder : KaTypeBuilder {
     @Deprecated(
         "Use `isMarkedNullable` instead.",
         ReplaceWith("isMarkedNullable"),
-        level = DeprecationLevel.HIDDEN
+        level = DeprecationLevel.ERROR
     )
     @Suppress("DEPRECATION_ERROR")
     public var nullability: KaTypeNullability
@@ -128,7 +125,6 @@ public interface KaClassTypeBuilder : KaTypeBuilder {
  *
  * @see KaTypeCreator.buildTypeParameterType
  */
-@KaObsoleteComponentApi
 @SubclassOptInRequired(KaImplementationDetail::class)
 public interface KaTypeParameterTypeBuilder : KaTypeBuilder {
     /**
@@ -137,7 +133,7 @@ public interface KaTypeParameterTypeBuilder : KaTypeBuilder {
     @Deprecated(
         "Use `isMarkedNullable` instead.",
         ReplaceWith("isMarkedNullable"),
-        level = DeprecationLevel.HIDDEN
+        level = DeprecationLevel.ERROR
     )
     @Suppress("DEPRECATION_ERROR")
     public var nullability: KaTypeNullability
@@ -157,7 +153,6 @@ public interface KaTypeParameterTypeBuilder : KaTypeBuilder {
  *
  * @see KaTypeCreator.buildTypeParameterType
  */
-@KaObsoleteComponentApi
 @KaExperimentalApi
 @SubclassOptInRequired(KaImplementationDetail::class)
 public interface KaArrayTypeBuilder : KaTypeBuilder {
@@ -207,7 +202,6 @@ public interface KaArrayTypeBuilder : KaTypeBuilder {
  * }
  * ```
  */
-@KaObsoleteComponentApi
 context(session: KaSession)
 public fun buildClassType(classId: ClassId, init: KaClassTypeBuilder.() -> Unit = {}): KaType {
     return with(session) {
@@ -230,7 +224,6 @@ public fun buildClassType(classId: ClassId, init: KaClassTypeBuilder.() -> Unit 
  * buildClassType(builtinTypes.string)
  * ```
  */
-@KaObsoleteComponentApi
 context(session: KaSession)
 public fun buildClassType(symbol: KaClassLikeSymbol, init: KaClassTypeBuilder.() -> Unit = {}): KaType {
     return with(session) {
@@ -244,7 +237,6 @@ public fun buildClassType(symbol: KaClassLikeSymbol, init: KaClassTypeBuilder.()
 /**
  * Builds a boxed / primitive (depending on the [init] block) array type from the given [elementType].
  */
-@KaObsoleteComponentApi
 @KaExperimentalApi
 context(session: KaSession)
 public fun buildArrayType(elementType: KaType, init: KaArrayTypeBuilder.() -> Unit = {}): KaType {
@@ -260,7 +252,6 @@ public fun buildArrayType(elementType: KaType, init: KaArrayTypeBuilder.() -> Un
  * Builds the underlying array type of [vararg](https://kotlinlang.org/docs/functions.html#variable-number-of-arguments-varargs)
  * function parameter with the given [elementType].
  */
-@KaObsoleteComponentApi
 @KaExperimentalApi
 context(session: KaSession)
 public fun buildVarargArrayType(elementType: KaType): KaType {
@@ -274,7 +265,6 @@ public fun buildVarargArrayType(elementType: KaType): KaType {
 /**
  * Builds a [KaTypeParameterType] with the given type parameter symbol.
  */
-@KaObsoleteComponentApi
 context(session: KaSession)
 public fun buildTypeParameterType(symbol: KaTypeParameterSymbol, init: KaTypeParameterTypeBuilder.() -> Unit = {}): KaTypeParameterType {
     return with(session) {
@@ -288,7 +278,6 @@ public fun buildTypeParameterType(symbol: KaTypeParameterSymbol, init: KaTypePar
 /**
  * Builds a [KaStarTypeProjection] (`*`).
  */
-@KaObsoleteComponentApi
 @KaExperimentalApi
 context(session: KaSession)
 public fun buildStarTypeProjection(): KaStarTypeProjection {

@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     kotlin("jvm")
     id("generated-sources")
 }
@@ -10,7 +11,7 @@ dependencies {
     implementation(project(":kotlin-tooling-core")) // to reuse `KotlinToolingVersion`
 
     testCompileOnly(project(":compiler:build-tools:kotlin-build-tools-api"))
-    testImplementation(kotlinTest("junit5"))
+    testImplementation(kotlinTest("junit"))
 }
 
 publish()

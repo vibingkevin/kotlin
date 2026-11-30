@@ -47,6 +47,7 @@ object NativeRuntimeNames {
         val exportForCompilerClassId = ClassId(kotlinNativeInternalPackage, Name.identifier("ExportForCompiler"))
         val exportTypeInfoClassId = ClassId(kotlinNativeInternalPackage, Name.identifier("ExportTypeInfo"))
         val gcUnsafeCallClassId = ClassId(kotlinNativeInternalPackage, Name.identifier("GCUnsafeCall"))
+        val gcSafeCallClassId = ClassId(kotlinNativeInternalPackage, Name.identifier("GCSafeCall"))
         val Throws = ClassId(StandardClassIds.BASE_KOTLIN_PACKAGE, Name.identifier("Throws"))
         val ThrowsAlias = ClassId(kotlinNativePackage, Name.identifier("Throws"))
         val SharedImmutable = ClassId(kotlinNativePackage.child(Name.identifier("concurrent")), Name.identifier("SharedImmutable"))
@@ -59,6 +60,8 @@ object NativeRuntimeNames {
         val HasFinalizer = ClassId(kotlinNativeInternalPackage, Name.identifier("HasFinalizer"))
         val BindClassToObjCName = ClassId(kotlinNativeInternalPackage.child(Name.identifier("objc")), Name.identifier("BindClassToObjCName"))
         val BindReverseBridgeToMethod = ClassId(kotlinNativeInternalPackage.child(Name.identifier("objc")), Name.identifier("BindReverseBridgeToMethod"))
+        val hidesFromCClassId = ClassId(kotlinNativePackage, Name.identifier("HidesFromC"))
+        val hiddenFromCClassId = ClassId(kotlinNativePackage, Name.identifier("HiddenFromC"))
     }
 }
 

@@ -32,11 +32,6 @@ open class Command(
      * See [ProcessBuilder.directory].
      */
     val workingDirectory: File? = null,
-    /**
-     * Extra environment variables for the spawned process, merged into the inherited environment (values here win).
-     * See [ProcessBuilder.environment].
-     */
-    val environment: Map<String, String> = emptyMap(),
 ) {
 
     constructor(tool: String) : this(listOf(tool)) 
@@ -72,7 +67,6 @@ open class Command(
         val builder = ProcessBuilder(command)
 
         workingDirectory?.let { builder.directory(it) }
-        builder.environment().putAll(environment)
         builder.redirectOutput(Redirect.INHERIT)
         if (redirectInputFile == null) {
             builder.redirectInput(Redirect.INHERIT)
@@ -111,7 +105,6 @@ open class Command(
             val builder = ProcessBuilder(command)
 
             workingDirectory?.let { builder.directory(it) }
-            builder.environment().putAll(environment)
             if (redirectInputFile == null) {
                 builder.redirectInput(Redirect.INHERIT)
             } else {
@@ -137,10 +130,29 @@ open class Command(
     class Result(val exitCode: Int, val outputLines: List<String>)
 
     private fun handleExitCode(code: Int, output: List<String> = emptyList()) {
+        val memoryFailure = when {
+            output.any { it.contains("KONAN_THINLTO_MEMORY_FAILURE") } ->
+                "ThinLTO reported an allocation failure or possible OOM; see worker diagnostics below."
+            output.any { line ->
+                line.contains("out of memory", ignoreCase = true) ||
+                        line.contains("cannot allocate memory", ignoreCase = true) ||
+                        line.contains("std::bad_alloc") ||
+                        (line.contains("LLVM ERROR:") && line.contains("allocation failed", ignoreCase = true))
+            } -> "Memory allocation failed."
+            code == 137 -> "The process was killed (SIGKILL), possibly due to insufficient memory. " +
+                    "The exit code alone does not confirm an out-of-memory condition."
+            else -> null
+        }
+        val memoryHint = memoryFailure?.let {
+            "\n$it Increase memory available to the build host/container/WSL, or reduce compilation parallelism. " +
+                    "For ThinLTO, lower concurrency with -Xbinary=thinLtoJobs=<N> " +
+                    "(Gradle: kotlin.native.binary.thinLtoJobs=<N>); with a distributor, also lower local_jobs=<N> " +
+                    "in the scheduler JSON. To disable this path, set -Xbinary=enableThinLTO=false.\n"
+        }.orEmpty()
         if (code != 0) throw KonanExternalToolFailure("""
             The ${command[0]} command returned non-zero exit code: $code.
             output:
-            """.trimIndent() + "\n${output.joinToString("\n")}", command[0])
+            """.trimIndent() + memoryHint + "\n${output.joinToString("\n")}", command[0])
         // Show warnings in case of success linkage.
         if (stdError.isNotEmpty()) {
             stdError.joinToString("\n").also { message ->

@@ -1,5 +1,5 @@
 library {
-  // module name: <main>
+  // module name: <property_accessors.kt>
 
   library fragment {
     // package name: test

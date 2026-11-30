@@ -18,6 +18,7 @@ package org.jetbrains.kotlin.jps.build
 
 import com.intellij.testFramework.RunAll
 import com.intellij.testFramework.UsefulTestCase
+import com.intellij.util.ThrowableRunnable
 import org.jetbrains.jps.builders.BuildTarget
 import org.jetbrains.jps.builders.storage.BuildDataPaths
 import org.jetbrains.kotlin.config.IncrementalCompilation
@@ -28,10 +29,7 @@ import org.jetbrains.kotlin.incremental.testingUtils.ModifyContent
 import org.jetbrains.kotlin.jps.build.fixtures.EnableICFixture
 import org.jetbrains.kotlin.jps.incremental.KotlinDataContainerTarget
 import org.jetbrains.kotlin.jps.targets.KotlinModuleBuildTarget
-import org.jetbrains.kotlin.test.testFramework.KtUsefulTestCase.assertSameLinesWithFile
 import org.jetbrains.kotlin.utils.Printer
-import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.BeforeEach
 import java.io.File
 
 abstract class AbstractIncrementalLazyCachesTest : AbstractIncrementalJpsTest() {
@@ -40,26 +38,24 @@ abstract class AbstractIncrementalLazyCachesTest : AbstractIncrementalJpsTest() 
 
     private val enableICFixture = EnableICFixture()
 
-    @BeforeEach
     override fun setUp() {
         super.setUp()
         enableICFixture.setUp()
     }
 
-    @AfterEach
     override fun tearDown() {
         RunAll(
-            { enableICFixture.tearDown() },
-            { super.tearDown() }
+            ThrowableRunnable { enableICFixture.tearDown() },
+            ThrowableRunnable { super.tearDown() }
         ).run()
     }
 
-    override fun runTest(testDataPath: String) {
-        super.runTest(testDataPath)
+    override fun doTest(testDataPath: String) {
+        super.doTest(testDataPath)
 
         val actual = dumpKotlinCachesFileNames()
         val expectedFile = File(testDataPath, expectedCachesFileName)
-        assertSameLinesWithFile(expectedFile.canonicalPath, actual)
+        UsefulTestCase.assertSameLinesWithFile(expectedFile.canonicalPath, actual)
     }
 
     override fun performAdditionalModifications(modifications: List<Modification>) {

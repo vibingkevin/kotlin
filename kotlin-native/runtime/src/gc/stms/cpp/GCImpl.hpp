@@ -5,9 +5,9 @@
 
 #pragma once
 
-#include "gc/GC.hpp"
-#include "gc/GCState.hpp"
-#include "gc/MainGCThread.hpp"
+#include "GC.hpp"
+#include "GCState.hpp"
+#include "MainGCThread.hpp"
 #include "StwmsGCTraits.hpp"
 
 namespace kotlin::gc {

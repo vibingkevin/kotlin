@@ -7,8 +7,7 @@ package org.jetbrains.kotlin.backend.common.lower
 
 import org.jetbrains.kotlin.backend.common.FileLoweringPass
 import org.jetbrains.kotlin.backend.common.LoweringContext
-import org.jetbrains.kotlin.ir.declarations.IrFile
-import org.jetbrains.kotlin.ir.util.isExpect
+import org.jetbrains.kotlin.ir.declarations.*
 
 /**
  * This pass removes all declarations with `isExpect == true`, which usually come as unactualized optional expectations, like
@@ -21,6 +20,14 @@ import org.jetbrains.kotlin.ir.util.isExpect
  */
 class ExpectDeclarationsRemoveLowering(val context: LoweringContext) : FileLoweringPass {
     override fun lower(irFile: IrFile) {
-        irFile.declarations.removeIf { it.isExpect }
+        // All declarations with `isExpect == true` are nested into a top-level declaration with `isExpect == true`.
+        irFile.declarations.removeAll {
+            when (it) {
+                is IrClass -> it.isExpect
+                is IrFunction -> it.isExpect
+                is IrProperty -> it.isExpect
+                else -> false
+            }
+        }
     }
 }

@@ -73,7 +73,6 @@ class FirRenderer(
             propertyAccessorRenderer = null,
             callArgumentsRenderer = FirCallNoArgumentsRenderer(),
             lineBreakAfterContextParameters = false,
-            declarationRenderer = FirDeclarationRendererWithSpecificAttributes(setOf("EqualityBoundType"))
         )
 
         fun withResolvePhase(): FirRenderer = FirRenderer(
@@ -621,15 +620,6 @@ class FirRenderer(
             }
             print(" ")
             returnExpression.result.accept(this)
-        }
-
-        override fun visitNumericClassConversion(numericClassConversion: FirNumericClassConversion) {
-            annotationRenderer?.render(numericClassConversion)
-            print("NumericConversion<")
-            print(numericClassConversion.resolvedType)
-            print(">(")
-            numericClassConversion.originalExpression.accept(this)
-            print(")")
         }
 
         override fun visitWhenBranch(whenBranch: FirWhenBranch) {

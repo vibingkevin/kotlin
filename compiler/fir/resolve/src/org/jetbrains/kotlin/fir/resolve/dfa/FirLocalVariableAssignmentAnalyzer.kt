@@ -484,7 +484,7 @@ class FirLocalVariableAssignmentAnalyzer private constructor(
         fun fork(): MiniFlow = MiniFlow(setOf(this))
 
         companion object {
-            fun start(): MiniFlow = MiniFlow(emptySet())
+            fun start() = MiniFlow(emptySet())
         }
     }
 
@@ -506,16 +506,16 @@ class FirLocalVariableAssignmentAnalyzer private constructor(
             visitLocalDeclaration(anonymousInitializer, data)
         }
 
-        override fun visitAnonymousFunction(anonymousFunction: FirAnonymousFunction, data: MiniCfgData): Unit =
+        override fun visitAnonymousFunction(anonymousFunction: FirAnonymousFunction, data: MiniCfgData) =
             visitLocalDeclaration(anonymousFunction, data)
 
-        override fun visitNamedFunction(namedFunction: FirNamedFunction, data: MiniCfgData): Unit =
+        override fun visitNamedFunction(namedFunction: FirNamedFunction, data: MiniCfgData) =
             visitLocalDeclaration(namedFunction, data)
 
-        override fun visitRegularClass(regularClass: FirRegularClass, data: MiniCfgData): Unit =
+        override fun visitRegularClass(regularClass: FirRegularClass, data: MiniCfgData) =
             visitLocalDeclaration(regularClass, data)
 
-        override fun visitAnonymousObject(anonymousObject: FirAnonymousObject, data: MiniCfgData): Unit =
+        override fun visitAnonymousObject(anonymousObject: FirAnonymousObject, data: MiniCfgData) =
             visitLocalDeclaration(anonymousObject, data)
 
         private fun visitLocalDeclaration(declaration: FirDeclaration, data: MiniCfgData) {
@@ -567,10 +567,10 @@ class FirLocalVariableAssignmentAnalyzer private constructor(
             data.forks[loop] = Fork(data.flow.assignedLater, assignedInside)
         }
 
-        override fun visitWhileLoop(whileLoop: FirWhileLoop, data: MiniCfgData): Unit =
+        override fun visitWhileLoop(whileLoop: FirWhileLoop, data: MiniCfgData) =
             visitLoop(whileLoop, data)
 
-        override fun visitDoWhileLoop(doWhileLoop: FirDoWhileLoop, data: MiniCfgData): Unit =
+        override fun visitDoWhileLoop(doWhileLoop: FirDoWhileLoop, data: MiniCfgData) =
             visitLoop(doWhileLoop, data)
 
         // TODO: liveness analysis - return/throw/break/continue terminate the flow.

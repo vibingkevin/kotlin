@@ -17,8 +17,8 @@ import org.jetbrains.kotlin.backend.common.lower.VersionOverloadsLowering
 import org.jetbrains.kotlin.backend.common.lower.inline.AvoidLocalFOsInInlineFunctionsLowering
 import org.jetbrains.kotlin.backend.common.lower.inline.InlineCallCycleCheckerLowering
 import org.jetbrains.kotlin.backend.common.lower.inline.LocalClassesInInlineLambdasLowering
-import org.jetbrains.kotlin.backend.common.phaser.IrValidationAfterInliningAllFunctionsKlibFirstStagePhase
-import org.jetbrains.kotlin.backend.common.phaser.IrValidationAfterInliningPrivateFunctionsKlibPhase
+import org.jetbrains.kotlin.backend.common.phaser.IrValidationAfterInliningAllFunctionsOnTheFirstStagePhase
+import org.jetbrains.kotlin.backend.common.phaser.IrValidationAfterInliningOnlyPrivateFunctionsPhase
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.config.LanguageVersionSettings
 import org.jetbrains.kotlin.utils.addToStdlib.runUnless
@@ -29,6 +29,16 @@ private fun createSharedVariablesLoweringPhase(context: LoweringContext): Shared
 
 private fun createSyntheticAccessorGeneration(context: LoweringContext): SyntheticAccessorLowering {
     return SyntheticAccessorLowering(context, isExecutedOnFirstPhase = true)
+}
+
+private fun createValidateIrAfterInliningOnlyPrivateFunctions(context: LoweringContext): IrValidationAfterInliningOnlyPrivateFunctionsPhase<LoweringContext> {
+    return IrValidationAfterInliningOnlyPrivateFunctionsPhase(
+        context,
+        checkInlineFunctionCallSites = { inlineFunctionUseSite ->
+            // Call sites of only non-private functions are allowed at this stage.
+            !inlineFunctionUseSite.symbol.isConsideredAsPrivateForInlining()
+        }
+    )
 }
 
 fun loweringsOfTheFirstPhase(
@@ -52,9 +62,9 @@ fun loweringsOfTheFirstPhase(
         return InlineFunctionSerializationPreProcessing(crossModuleFunctionInliner = inliner)
     }
 
-    fun createIrValidationAfterInliningAllFunctionsKlibFirstStagePhase(context: PreSerializationLoweringContext): IrValidationAfterInliningAllFunctionsKlibFirstStagePhase<LoweringContext> {
+    fun createValidateIrAfterInliningAllFunctionsPhase(context: PreSerializationLoweringContext): IrValidationAfterInliningAllFunctionsOnTheFirstStagePhase<LoweringContext> {
         val resolver = PreSerializationNonPrivateInlineFunctionResolver(context, inlineCrossModuleFunctions)
-        return IrValidationAfterInliningAllFunctionsKlibFirstStagePhase(
+        return IrValidationAfterInliningAllFunctionsOnTheFirstStagePhase(
             context,
             checkInlineFunctionCallSites = check@{ inlineFunctionUseSite ->
                 // No inline function call sites should remain at this stage.
@@ -82,11 +92,11 @@ fun loweringsOfTheFirstPhase(
             this += ::InlineDeclarationCheckerLowering
             this += ::OuterThisInInlineFunctionsSpecialAccessorLowering
             this += ::createSyntheticAccessorGeneration
-            this += ::IrValidationAfterInliningPrivateFunctionsKlibPhase
+            this += ::createValidateIrAfterInliningOnlyPrivateFunctions
             this += ::createInlineAllFunctionsPhase
             this += ::createInlineFunctionSerializationPreProcessing
             this += ::RedundantCastsRemoverLowering
-            this += ::createIrValidationAfterInliningAllFunctionsKlibFirstStagePhase
+            this += ::createValidateIrAfterInliningAllFunctionsPhase
         } else {
             // Drawback: without IR Inliner, no invocation of PreSerializationPrivateFunctionInlining happens,
             //           so InlineDeclarationCheckerLowering won't report any *CASCADING* diagnostics.

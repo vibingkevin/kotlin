@@ -20,7 +20,7 @@ internal abstract class BaseContinuationImpl(
     // This implementation is final. This fact is used to unroll resumeWith recursion.
     public final override fun resumeWith(result: Result<Any?>) {
         // Invoke "resume" debug probe only once, even if previous frames are "resumed" in the loop below, too
-        probeCoroutineResumed(this)
+        val activation = beginCoroutineProbeActivation(this)
         // This loop unrolls recursion in current.resumeWith(param) to make saner and shorter stack traces on resume
         var current = this
         var param = result
@@ -29,7 +29,7 @@ internal abstract class BaseContinuationImpl(
                 val completion = completion!! // fail fast when trying to resume continuation without completion
                 val outcome: Result<Any?> =
                     try {
-                        val outcome = invokeSuspend(param)
+                        val outcome = invokeSuspendWithProbe(param, activation)
                         if (outcome === COROUTINE_SUSPENDED) return
                         Result.success(outcome)
                     } catch (exception: Throwable) {
@@ -46,6 +46,17 @@ internal abstract class BaseContinuationImpl(
                     return
                 }
             }
+        }
+    }
+
+    private fun invokeSuspendWithProbe(result: Result<Any?>, activation: CoroutineProbeActivation?): Any? {
+        if (activation == null) return invokeSuspend(result)
+        val previous = CoroutineProbeActivationHolder.current
+        return try {
+            CoroutineProbeActivationHolder.current = activation
+            invokeSuspend(result)
+        } finally {
+            CoroutineProbeActivationHolder.current = previous
         }
     }
 

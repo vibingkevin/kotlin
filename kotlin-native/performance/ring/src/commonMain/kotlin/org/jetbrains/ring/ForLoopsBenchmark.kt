@@ -52,8 +52,7 @@ class ForLoops : SkipWhenBaseOnly() {
         bh.consume(sum)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun intArrayLoop(bh: Blackhole) {
         skipWhenBaseOnly()
         var sum = 0L
@@ -63,8 +62,7 @@ class ForLoops : SkipWhenBaseOnly() {
         bh.consume(sum)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun charArrayLoop(bh: Blackhole) {
         skipWhenBaseOnly()
         var sum = 0L

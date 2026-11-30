@@ -3,6 +3,5 @@ language = Objective-C
 package = platform.NetworkExtension
 
 modules = NetworkExtension
-apiNotesSwiftName = true
 compilerOpts = -framework NetworkExtension
 linkerOpts = -framework NetworkExtension

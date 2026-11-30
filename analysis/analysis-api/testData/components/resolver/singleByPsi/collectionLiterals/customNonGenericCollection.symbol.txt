@@ -1,5 +1,5 @@
 KtCollectionLiteralExpression(173,188): '["1", "2", "3"]'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyList.Companion.of(<dispatch receiver>: MyList.Companion, vararg vals: kotlin.String): MyList
     ]

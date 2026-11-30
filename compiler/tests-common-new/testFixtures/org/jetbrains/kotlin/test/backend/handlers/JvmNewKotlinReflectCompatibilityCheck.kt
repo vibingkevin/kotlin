@@ -11,7 +11,6 @@ import org.jetbrains.kotlin.test.directives.CodegenTestDirectives.KOTLIN_REFLECT
 import org.jetbrains.kotlin.test.directives.CodegenTestDirectives.SKIP_NEW_KOTLIN_REFLECT_COMPATIBILITY_CHECK
 import org.jetbrains.kotlin.test.directives.FirDiagnosticsDirectives.DISABLE_JAVA_FACADE
 import org.jetbrains.kotlin.test.directives.JvmEnvironmentConfigurationDirectives
-import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives.HEADER_MODE
 import org.jetbrains.kotlin.test.directives.TestDumpDirectives
 import org.jetbrains.kotlin.test.directives.getDefaultDumpFile
 import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
@@ -50,12 +49,11 @@ class JvmNewKotlinReflectCompatibilityCheck(testServices: TestServices) : JvmBin
 
     override fun processModule(module: TestModule, info: BinaryArtifacts.Jvm) {
         // Running the test is impossible if there are errors in Java code
-        if (DISABLE_JAVA_FACADE in module.directives || HEADER_MODE in module.directives) return
+        if (DISABLE_JAVA_FACADE in module.directives) return
         when (module.directives.singleOrZeroValue(JvmEnvironmentConfigurationDirectives.JDK_KIND)) {
             TestJdkKind.MOCK_JDK, TestJdkKind.MODIFIED_MOCK_JDK, TestJdkKind.FULL_JDK, TestJdkKind.FULL_JDK_8, null -> {}
             // Classes for newer JDK can't be loaded into the current old Java runtime (Java 8)
-            TestJdkKind.FULL_JDK_11, TestJdkKind.FULL_JDK_17, TestJdkKind.FULL_JDK_21, TestJdkKind.FULL_JDK_25,
-            TestJdkKind.FULL_JDK_VALHALLA -> return
+            TestJdkKind.FULL_JDK_11, TestJdkKind.FULL_JDK_17, TestJdkKind.FULL_JDK_21 -> return
         }
         val classPathFiles = computeTestRuntimeClasspath(testServices, module)
         val (k1ReflectDumpResult, newReflectDumpResult) = dumpK1AndNewReflect(
@@ -182,7 +180,7 @@ class JvmNewKotlinReflectCompatibilityCheck(testServices: TestServices) : JvmBin
         private fun getNewKotlinReflectDumper(stdlibPathProvider: KotlinStandardLibrariesPathProvider): AlienInstance {
             newKotlinReflectDumper.get()?.let { return it }
             return RunInAlienClassLoader::class.java
-                .newInstanceInNewClassloader(stdlibPathProvider.getRuntimeAndReflectJarClassLoader())
+                .newInstanceInNewClassloader(stdlibPathProvider.getRuntimeAndReflectWithNewFakeOverrridesJarClassLoader())
                 .also { newKotlinReflectDumper = SoftReference(it) }
         }
     }
@@ -195,12 +193,13 @@ private fun Class<*>.newInstanceInNewClassloader(parentClassLoader: ClassLoader?
 
 class AlienInstance(private val alien: Any) {
     val classLoader: ClassLoader get() = alien.javaClass.classLoader
-    private val method = alien::class.java.getMethod("dumpKClasses", *::dumpKClasses.javaMethod!!.parameterTypes)
+    private val method = alien::class.java.getMethod(dumpKClasses, *::dumpKClasses.javaMethod!!.parameterTypes)
 
     fun dumpKClasses(classLoader: ClassLoader, fqNames: List<String>): String =
         method.invoke(alien, classLoader, fqNames) as String
 }
 
+private const val dumpKClasses = "dumpKClasses"
 private const val indentLiteral = "  "
 
 // This class is run inside an ad-hoc classloader so that we can work with KClass conveniently statically
@@ -209,7 +208,7 @@ class RunInAlienClassLoader {
     annotation class PrivateVisibility
 
     @PrivateVisibility // Emulate private visibility
-    @JvmName("dumpKClasses")
+    @JvmName(dumpKClasses)
     // The function name doesn't matter in compile time since it's always called with reflection
     fun `_`(loader: ClassLoader, fqNames: List<String>): String {
         val out = IndentedStringBuilder()

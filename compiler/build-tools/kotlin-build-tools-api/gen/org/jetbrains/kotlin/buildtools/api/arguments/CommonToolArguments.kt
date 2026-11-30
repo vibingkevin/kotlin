@@ -6,11 +6,9 @@ package org.jetbrains.kotlin.buildtools.api.arguments
 import kotlin.Boolean
 import kotlin.Deprecated
 import kotlin.DeprecationLevel
-import kotlin.ReplaceWith
 import kotlin.String
 import kotlin.collections.List
 import kotlin.jvm.JvmField
-import org.jetbrains.kotlin.buildtools.api.DelicateBuildToolsApi
 import org.jetbrains.kotlin.buildtools.api.KotlinReleaseVersion
 
 /**
@@ -39,7 +37,7 @@ public interface CommonToolArguments {
    */
   @Deprecated(
     message = "This method is no longer useful when compiling with Kotlin compiler 2.3.20 and above, as the arguments instance now contains default values for all arguments.",
-    level = DeprecationLevel.ERROR,
+    level = DeprecationLevel.WARNING,
   )
   public operator fun contains(key: CommonToolArgument<*>): Boolean
 
@@ -82,7 +80,7 @@ public interface CommonToolArguments {
      */
     @Deprecated(
       message = "This method is no longer useful when compiling with Kotlin compiler 2.3.20 and above, as the arguments instance now contains default values for all arguments.",
-      level = DeprecationLevel.ERROR,
+      level = DeprecationLevel.WARNING,
     )
     public operator fun contains(key: CommonToolArgument<*>): Boolean
 
@@ -94,51 +92,14 @@ public interface CommonToolArguments {
     public fun build(): CommonToolArguments
 
     /**
-     * Deprecated. Use applyCommandLineArguments instead. This will become an error in Kotlin 2.6.0, and will be removed in 2.7.0.
-     *
-     * This method is unsafe to use - it wipes all options previously set on this instance to defaults before applying the passed [arguments].
-     *
      * Takes a list of string arguments in the format recognized by the Kotlin CLI compiler and applies the options parsed from them into this instance.
      *
      * When compiling with Kotlin compiler 2.4.20 and above, parsing errors are collected on this instance and reported as compilation errors when the compilation is executed.
-     * @throws org.jetbrains.kotlin.buildtools.api.CompilerArgumentsParseException when compiling with Kotlin compiler below 2.4.20 and the `arguments` contain errors and cannot be parsed, or when an unsupported argument has become an error
-     *
-     * @param arguments a list of arguments for the Kotlin CLI compiler
-     */
-    @Deprecated(
-      message = "This method is deprecated. Use applyCommandLineArguments instead. This will become an error in Kotlin 2.6.0, and will be removed in 2.7.0.",
-      level = DeprecationLevel.WARNING,
-      replaceWith = ReplaceWith("applyCommandLineArguments(arguments)"),
-    )
-    public fun applyArgumentStrings(arguments: List<String>)
-
-    /**
-     * Takes a list of string arguments in the format recognized by the Kotlin CLI compiler and applies the options parsed from them into this instance.
-     *
-     * Arguments passed into this function will replace existing values for these arguments that were previously set.
-     *
-     * In case of arguments with array type, it's allowed to pass the argument multiple times. In that case, the passed arguments will be
-     * gathered into a new array, and the new array will replace the previous array contents, if any were set on this object.
-     *
-     * In general, using this method should be avoided if possible, and the type-safe [set] method should be used instead. It is provided 
-     * only to make migration from previous non-BTA integrations to BTA easier. 
-     *
-     * Please note that after calling this method, some BTA type-safe synthetic arguments might be lost (though their values will still 
-     * be accessible through string arguments). 
-     * Currently, [CommonCompilerArguments.COMPILER_PLUGINS] is one such example where its contents may be translated to related string arguments (-P, -Xplugin and
-     *  -Xcompiler-plugin-order) and the original `COMPILER_PLUGINS` value will be cleared.
-     *
-     * When compiling with Kotlin compiler 2.4.20 and above, parsing errors are collected on this instance and reported as compilation errors when the compilation is executed.
-     *
-     * Even though this method was introduced in Build Tools API 2.5.0, it's usable when compiling with all supported Kotlin compiler versions.
-     *
      * @throws org.jetbrains.kotlin.buildtools.api.CompilerArgumentsParseException when compiling with Kotlin compiler below 2.4.20 and the `arguments` contain errors and cannot be parsed
-     * @since 2.5.0
      *
      * @param arguments a list of arguments for the Kotlin CLI compiler
      */
-    @DelicateBuildToolsApi
-    public fun applyCommandLineArguments(arguments: List<String>)
+    public fun applyArgumentStrings(arguments: List<String>)
   }
 
   public companion object {

@@ -1,6 +1,6 @@
 <caret_1>:
   KDocName(104,112): 'AInt.foo'
-    KaSimpleSymbolResolutionSuccess:
+    KaSymbolResolutionSuccess:
       symbols = [
         /foo(<extension receiver>: A<kotlin.Number>): kotlin.Unit
       ]

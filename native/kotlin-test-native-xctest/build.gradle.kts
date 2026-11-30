@@ -9,6 +9,7 @@ description = "XCTest wrapper of Native kotlin.test"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("multiplatform")
 }
@@ -106,7 +107,7 @@ fun MutableList<KotlinNativeTarget>.addIfEnabledOnHost(target: KotlinNativeTarge
 
 kotlin {
     with(nativeTargets) {
-        @Suppress("DEPRECATION_ERROR", "DEPRECATION")
+        @Suppress("DEPRECATION")
         addIfEnabledOnHost(macosX64())
         addIfEnabledOnHost(macosArm64())
         @Suppress("DEPRECATION")

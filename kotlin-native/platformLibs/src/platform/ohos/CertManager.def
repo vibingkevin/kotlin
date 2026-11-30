@@ -1,0 +1,8 @@
+package = platform.DeviceCertificateKit.CertManager
+headers = device_certificate/certmanager/cm_native_api.h
+headerFilter = device_certificate/certmanager/cm_native_api.h
+depends = CertManagerType
+linkerOpts = -lohcert_manager.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

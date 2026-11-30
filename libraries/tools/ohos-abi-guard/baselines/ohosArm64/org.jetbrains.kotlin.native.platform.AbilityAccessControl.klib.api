@@ -1,0 +1,10 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.AbilityAccessControl>
+final fun platform.AbilityKit.AbilityAccessControl/OH_AT_CheckSelfPermission(kotlin/String?): kotlin/Boolean // platform.AbilityKit.AbilityAccessControl/OH_AT_CheckSelfPermission|OH_AT_CheckSelfPermission(kotlin.String?){}[100]
+final fun platform.AbilityKit.AbilityAccessControl/OH_AT_CheckSelfPermission(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Boolean // platform.AbilityKit.AbilityAccessControl/OH_AT_CheckSelfPermission|OH_AT_CheckSelfPermission(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]

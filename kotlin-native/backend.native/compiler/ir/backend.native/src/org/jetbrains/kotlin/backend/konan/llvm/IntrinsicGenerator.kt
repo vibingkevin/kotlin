@@ -1,8 +1,3 @@
-/*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
- */
-
 package org.jetbrains.kotlin.backend.konan.llvm
 
 import llvm.*
@@ -228,13 +223,25 @@ internal class IntrinsicGenerator(private val environment: IntrinsicGeneratorEnv
         SET(1)
     }
 
-    private fun FunctionGenerationContext.emitCmpExchange(callSite: IrCall, args: List<LLVMValueRef>, mode: CmpExchangeMode, resultSlot: LLVMValueRef?): LLVMValueRef {
-        require(args.size == 3) { "The call to ${callSite.symbol.owner.name.asString()} expects 3 value arguments." }
+    private fun FunctionGenerationContext.emitCmpExchange(callSite: IrCall, args: List<LLVMValueRef>, mode: CmpExchangeMode, resultSlot: LLVMValueRef?, isStatic: Boolean = false): LLVMValueRef {
+        // CPF 2.2 (source comment references 33af2848b3c): static-field intrinsics dispatch to *StaticRef variants and drop the
+        // trailing thisPtr arg (3 args vs heap's 4 args). Without this split, static volatile
+        // CAS/getAndSet went through *HeapRef with thisPtr==null and crashed UpdateRememberSet.
+        val expectedArgsCount = if (isStatic) 3 else 4
+        require(args.size == expectedArgsCount) { "The call to ${callSite.symbol.owner.name.asString()} expects $expectedArgsCount value arguments." }
+        val newargs = listOf(args[0]) + args.drop(1).map { bitcast(pointerType(codegen.intPtrType), it) }
         return if (callSite.symbol.owner.parameters.last().type.binaryTypeIsReference()) {
             when (mode) {
-                CmpExchangeMode.SET -> call(llvm.CompareAndSetVolatileHeapRef, args)
-                CmpExchangeMode.SWAP -> call(llvm.CompareAndSwapVolatileHeapRef, args,
+                CmpExchangeMode.SET -> {
+                    val target = if (isStatic) llvm.CompareAndSetVolatileStaticRef else llvm.CompareAndSetVolatileHeapRef
+                    call(target, newargs)
+                }
+                CmpExchangeMode.SWAP -> {
+                    val target = if (isStatic) llvm.CompareAndSwapVolatileStaticRef else llvm.CompareAndSwapVolatileHeapRef
+                    val rst = call(target, newargs,
                         environment.calculateLifetime(callSite), resultSlot = resultSlot)
+                    bitcast(llvm.kObjHeaderRef, rst)
+                }
             }
         } else {
             val cmp = LLVMBuildAtomicCmpXchg(builder, args[0], args[1], args[2],
@@ -247,12 +254,17 @@ internal class IntrinsicGenerator(private val environment: IntrinsicGeneratorEnv
         }
     }
 
-    private fun FunctionGenerationContext.emitAtomicRMW(callSite: IrCall, args: List<LLVMValueRef>, op: LLVMAtomicRMWBinOp, resultSlot: LLVMValueRef?): LLVMValueRef {
-        require(args.size == 2) { "The call to ${callSite.symbol.owner.name.asString()} expects 2 value arguments." }
+    private fun FunctionGenerationContext.emitAtomicRMW(callSite: IrCall, args: List<LLVMValueRef>, op: LLVMAtomicRMWBinOp, resultSlot: LLVMValueRef?, isStatic: Boolean = false): LLVMValueRef {
+        // CPF 2.2 (source comment references 33af2848b3c): static getAndSet drops the trailing thisPtr arg (2 vs 3).
+        val expectedArgsCount = if (isStatic) 2 else 3
+        require(args.size == expectedArgsCount) { "The call to ${callSite.symbol.owner.name.asString()} expects $expectedArgsCount value arguments but got $args." }
         return if (callSite.symbol.owner.parameters.last().type.binaryTypeIsReference()) {
             require(op == LLVMAtomicRMWBinOp.LLVMAtomicRMWBinOpXchg)
-            call(llvm.GetAndSetVolatileHeapRef, args,
+            val newargs = listOf(args[0]) + args.drop(1).map { bitcast(pointerType(codegen.intPtrType), it) }
+            val target = if (isStatic) llvm.GetAndSetVolatileStaticRef else llvm.GetAndSetVolatileHeapRef
+            val rst = call(target, newargs,
                     environment.calculateLifetime(callSite), resultSlot = resultSlot)
+            bitcast(llvm.kObjHeaderRef, rst)
         } else {
             LLVMBuildAtomicRMW(builder, op, args[0], args[1],
                     LLVMAtomicOrdering.LLVMAtomicOrderingSequentiallyConsistent,
@@ -261,37 +273,46 @@ internal class IntrinsicGenerator(private val environment: IntrinsicGeneratorEnv
         }
     }
 
+    @Suppress("DEPRECATION")
     private fun FunctionGenerationContext.transformArgsForVolatile(callSite: IrCall, args: List<LLVMValueRef>): List<LLVMValueRef> {
         val field = callSite.symbol.owner.volatileField!!
         return if (callSite.dispatchReceiver != null) {
             require(!field.isStatic)
-            listOf(environment.getObjectFieldPointer(args[0], field)) + args.drop(1)
+            listOf(environment.getObjectFieldPointer(args[0], field)) + args.drop(1) + args[0]
         } else {
             require(field.isStatic)
+            // CPF 2.2 (source comment references 33af2848b3c): static refs no longer pad with a null thisPtr — they're routed
+            // through CompareAndSetVolatileStaticRef etc. which have a 3-arg signature.
             listOf(environment.getStaticFieldPointer(field)) + args
         }
     }
 
     private fun FunctionGenerationContext.emitCompareAndSet(callSite: IrCall, args: List<LLVMValueRef>): LLVMValueRef {
-        return emitCmpExchange(callSite, transformArgsForVolatile(callSite, args), CmpExchangeMode.SET, null)
+        val field = callSite.symbol.owner.volatileField!!
+        return emitCmpExchange(callSite, transformArgsForVolatile(callSite, args), CmpExchangeMode.SET, null, field.isStatic)
     }
     private fun FunctionGenerationContext.emitCompareAndSwap(callSite: IrCall, args: List<LLVMValueRef>, resultSlot: LLVMValueRef?): LLVMValueRef {
-        return emitCmpExchange(callSite, transformArgsForVolatile(callSite, args), CmpExchangeMode.SWAP, resultSlot)
+        val field = callSite.symbol.owner.volatileField!!
+        return emitCmpExchange(callSite, transformArgsForVolatile(callSite, args), CmpExchangeMode.SWAP, resultSlot, field.isStatic)
     }
     private fun FunctionGenerationContext.emitGetAndSet(callSite: IrCall, args: List<LLVMValueRef>, resultSlot: LLVMValueRef?): LLVMValueRef {
-        return emitAtomicRMW(callSite, transformArgsForVolatile(callSite, args), LLVMAtomicRMWBinOp.LLVMAtomicRMWBinOpXchg, resultSlot)
+        val field = callSite.symbol.owner.volatileField!!
+        return emitAtomicRMW(callSite, transformArgsForVolatile(callSite, args), LLVMAtomicRMWBinOp.LLVMAtomicRMWBinOpXchg, resultSlot, field.isStatic)
     }
     private fun FunctionGenerationContext.emitGetAndAdd(callSite: IrCall, args: List<LLVMValueRef>): LLVMValueRef {
-        return emitAtomicRMW(callSite, transformArgsForVolatile(callSite, args), LLVMAtomicRMWBinOp.LLVMAtomicRMWBinOpAdd, null)
+        val field = callSite.symbol.owner.volatileField!!
+        return emitAtomicRMW(callSite, transformArgsForVolatile(callSite, args), LLVMAtomicRMWBinOp.LLVMAtomicRMWBinOpAdd, null, field.isStatic)
     }
 
+    @Suppress("DEPRECATION")
     private fun FunctionGenerationContext.arrayGetElementAddress(callSite: IrCall, array: LLVMValueRef, index: LLVMValueRef): LLVMValueRef {
         val receiver = callSite.arguments[0]
         require(receiver != null)
+        val typeInfoOrMetaPtrRaw = bitcast(pointerType(codegen.intPtrType), array)
         return when {
-            receiver.type.isIntArray() -> call(llvm.Kotlin_intArrayGetElementAddress, listOf(array, index))
-            receiver.type.isLongArray() -> call(llvm.Kotlin_longArrayGetElementAddress, listOf(array, index))
-            receiver.type.isArray() -> call(llvm.Kotlin_arrayGetElementAddress, listOf(array, index), environment.calculateLifetime(callSite))
+            receiver.type.isIntArray() -> call(llvm.Kotlin_intArrayGetElementAddress, listOf(typeInfoOrMetaPtrRaw, index))
+            receiver.type.isLongArray() -> call(llvm.Kotlin_longArrayGetElementAddress, listOf(typeInfoOrMetaPtrRaw, index))
+            receiver.type.isArray() -> call(llvm.Kotlin_arrayGetElementAddress, listOf(typeInfoOrMetaPtrRaw, index), environment.calculateLifetime(callSite))
             else -> error("Only IntArray, LongArray and Array<T> are supported for atomic array intrinsics.")
         }
     }
@@ -300,19 +321,27 @@ internal class IntrinsicGenerator(private val environment: IntrinsicGeneratorEnv
         require(args.size == 3) { "The call to ${callSite.symbol.owner.name.asString()} expects 3 value arguments." }
         val address = arrayGetElementAddress(callSite, args[0], args[1])
         val isObjectType = callSite.symbol.owner.parameters.last().type.binaryTypeIsReference()
-        storeAny(args[2], address, isObjectRef = isObjectType, onStack = false, isVolatile = true)
+        storeAny(args[2], address, isObjectRef = isObjectType, onStack = false, isVolatile = true, thisPtr = args[0])
         return theUnitInstanceRef.llvm
     }
 
     private fun FunctionGenerationContext.emitAtomicGetArrayElement(callSite: IrCall, args: List<LLVMValueRef>, resultSlot: LLVMValueRef?): LLVMValueRef {
         require(args.size == 2) { "The call to ${callSite.symbol.owner.name.asString()} expects 2 value arguments." }
         val address = arrayGetElementAddress(callSite, args[0], args[1])
-        return loadSlot(callSite.llvmReturnType, callSite.symbol.owner.returnType.binaryTypeIsReference(), address, isVar = true, resultSlot, memoryOrder = LLVMAtomicOrdering.LLVMAtomicOrderingSequentiallyConsistent)
+        return loadSlot(
+                callSite.llvmReturnType,
+                callSite.symbol.owner.returnType.binaryTypeIsReference(),
+                address,
+                isVar = true,
+                resultSlot,
+                memoryOrder = LLVMAtomicOrdering.LLVMAtomicOrderingSequentiallyConsistent,
+                thisPtr = args[0]
+        )
     }
 
     private fun FunctionGenerationContext.transformArgsForAtomicArray(callSite: IrCall, args: List<LLVMValueRef>): List<LLVMValueRef> {
         val address = arrayGetElementAddress(callSite, args[0], args[1])
-        return listOf(address) + args.drop(2)
+        return listOf(address) + args.drop(2) + args[0]
     }
 
     private fun FunctionGenerationContext.emitGetAndSetArrayElement(callSite: IrCall, args: List<LLVMValueRef>, resultSlot: LLVMValueRef?): LLVMValueRef {
@@ -509,7 +538,7 @@ internal class IntrinsicGenerator(private val environment: IntrinsicGeneratorEnv
 
     private fun FunctionGenerationContext.emitAreEqualByValue(args: List<LLVMValueRef>): LLVMValueRef {
         val [first, second] = args
-        assert (first.type == second.type) { "Types are different: '${first.type.toTypeString()}' and '${second.type.toTypeString()}'" }
+        assert (first.type == second.type) { "Types are different: '${llvmtype2string(first.type)}' and '${llvmtype2string(second.type)}'" }
 
         return when (val typeKind = LLVMGetTypeKind(first.type)) {
             LLVMTypeKind.LLVMFloatTypeKind, LLVMTypeKind.LLVMDoubleTypeKind,
@@ -526,10 +555,10 @@ internal class IntrinsicGenerator(private val environment: IntrinsicGeneratorEnv
     private fun FunctionGenerationContext.emitIeee754Equals(args: List<LLVMValueRef>): LLVMValueRef {
         val [first, second] = args
         assert (first.type == second.type)
-                { "Types are different: '${first.type.toTypeString()}' and '${second.type.toTypeString()}'" }
+                { "Types are different: '${llvmtype2string(first.type)}' and '${llvmtype2string(second.type)}'" }
         val type = LLVMGetTypeKind(first.type)
         assert (type == LLVMTypeKind.LLVMFloatTypeKind || type == LLVMTypeKind.LLVMDoubleTypeKind)
-                { "Should be of floating point kind, not: '${first.type.toTypeString()}'"}
+                { "Should be of floating point kind, not: '${llvmtype2string(first.type)}'"}
         return fcmpEq(first, second)
     }
 
@@ -648,7 +677,7 @@ internal class IntrinsicGenerator(private val environment: IntrinsicGeneratorEnv
 
     private fun FunctionGenerationContext.emitThrowIfZero(divider: LLVMValueRef) {
         ifThen(icmpEq(divider, Zero(divider.type).llvm)) {
-            val throwArithExc = codegen.getLlvmFunctionFrom(context.symbols.throwArithmeticException.owner)
+            val throwArithExc = codegen.llvmFunction(context.symbols.throwArithmeticException.owner)
             call(throwArithExc, emptyList(), Lifetime.GLOBAL, environment.exceptionHandler)
             unreachable()
         }
@@ -656,7 +685,7 @@ internal class IntrinsicGenerator(private val environment: IntrinsicGeneratorEnv
 
     private fun FunctionGenerationContext.emitThrowIfOOB(index: LLVMValueRef, size: LLVMValueRef) {
         ifThen(icmpUGe(index, size)) {
-            val throwIndexOutOfBoundsException = codegen.getLlvmFunctionFrom(context.symbols.throwIndexOutOfBoundsException.owner)
+            val throwIndexOutOfBoundsException = codegen.llvmFunction(context.symbols.throwIndexOutOfBoundsException.owner)
             call(throwIndexOutOfBoundsException, emptyList(), Lifetime.GLOBAL, environment.exceptionHandler)
             unreachable()
         }

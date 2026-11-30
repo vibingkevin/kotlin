@@ -1,7 +1,9 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     kotlin("jvm")
     application
+    id("project-tests-convention")
 }
 
 dependencies {
@@ -29,5 +31,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5) {
+        useJUnitPlatform()
+    }
 }

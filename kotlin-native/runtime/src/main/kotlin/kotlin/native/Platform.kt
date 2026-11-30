@@ -21,7 +21,8 @@ public enum class OsFamily {
     ANDROID,
     WASM,
     TVOS,
-    WATCHOS
+    WATCHOS,
+    OHOS
 }
 
 /**
@@ -88,7 +89,17 @@ public object Platform {
      * Operating system family program executes upon.
      */
     public val osFamily: OsFamily
-        get() = OsFamily.values()[Platform_getOsFamily()]
+        get() {
+            val family = OsFamily.values()[Platform_getOsFamily()]
+            // OHOS compatibility layer: prebuilt klibs from the upstream ecosystem (skiko /
+            // Compose Multiplatform) only recognize LINUX / MACOSX / WINDOWS / IOS / TVOS in
+            // their hostOs checks and take the else branch with "Unsupported OS OHOS" on OHOS,
+            // which aborts the application right at startup.
+            // OHOS is musl/Linux based, so it keeps reporting LINUX externally to stay
+            // compatible with those prebuilt libraries; OsFamily.OHOS remains in the enum for
+            // source references and runtime-internal checks.
+            return if (family == OsFamily.OHOS) OsFamily.LINUX else family
+        }
 
     /**
      * Architecture of the CPU program executes upon.

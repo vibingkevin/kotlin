@@ -1,6 +1,6 @@
 KtFile: fragment.kt
   BLOCK
-    FUNCTION
+    FUN
       PsiElement(fun)('fun')
       PsiWhiteSpace(' ')
       PsiElement(IDENTIFIER)('foo')

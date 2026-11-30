@@ -12,15 +12,17 @@ public final class A /* A*/ {
       @org.jetbrains.annotations.NotNull()
       public static final @org.jetbrains.annotations.NotNull() A.I.C INSTANCE;
 
-      private  C();//  .ctor()
-
+      @<error>()
       public final void i();//  i()
+
+      private  C();//  .ctor()
     }
 
     public static final class Companion /* A.I.Companion*/ {
-      private  Companion();//  .ctor()
-
+      @<error>()
       public final void h();//  h()
+
+      private  Companion();//  .ctor()
     }
   }
 
@@ -28,14 +30,16 @@ public final class A /* A*/ {
     @org.jetbrains.annotations.NotNull()
     public static final @org.jetbrains.annotations.NotNull() A.B INSTANCE;
 
-    private  B();//  .ctor()
-
+    @<error>()
     public final void g();//  g()
+
+    private  B();//  .ctor()
   }
 
   public static final class Companion /* A.Companion*/ {
-    private  Companion();//  .ctor()
-
+    @<error>()
     public final void f();//  f()
+
+    private  Companion();//  .ctor()
   }
 }

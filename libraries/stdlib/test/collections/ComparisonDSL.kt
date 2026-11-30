@@ -27,11 +27,11 @@ public class CompareContext<out T>(public val expected: T, public val actual: T)
         assertEquals(expected.getter(), actual.getter(), message)
     }
 
-    public fun propertyFails(getter: T.() -> Any?) {
+    public fun propertyFails(getter: T.() -> Unit) {
         assertFailEquals({ expected.getter() }, { actual.getter() })
     }
 
-    public inline fun <reified E : Throwable> propertyFailsWith(crossinline getter: T.() -> Any?) {
+    public inline fun <reified E : Throwable> propertyFailsWith(crossinline getter: T.() -> Unit) {
         assertFailsWith<E> { expected.getter() }
         assertFailsWith<E> { actual.getter() }
     }
@@ -40,7 +40,7 @@ public class CompareContext<out T>(public val expected: T, public val actual: T)
         compare(expected.getter(), actual.getter(), block)
     }
 
-    private fun assertFailEquals(expected: () -> Any?, actual: () -> Any?) {
+    private fun assertFailEquals(expected: () -> Unit, actual: () -> Unit) {
         val expectedFail = assertFails(expected)
         val actualFail = assertFails(actual)
         //assertEquals(expectedFail != null, actualFail != null)

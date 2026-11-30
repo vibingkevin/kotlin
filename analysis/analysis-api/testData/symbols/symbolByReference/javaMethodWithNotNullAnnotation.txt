@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: PsiMethodImpl
   annotations: [
     org/jetbrains/annotations/NotNull()
       psi: null
@@ -26,8 +25,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: foo
   origin: JAVA_SOURCE
-  psi: PsiMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -46,5 +43,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: foo
   importableFqName: null

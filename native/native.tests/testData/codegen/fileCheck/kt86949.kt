@@ -1,12 +1,10 @@
 // TARGET_BACKEND: NATIVE
 // FILECHECK_STAGE: CStubs
-// FREE_COMPILER_ARGS: -Xbinary=genericSafeCasts=true -Xdisable-phases=CastsOptimization
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_ONLY_DIST
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_EVERYWHERE
+// FREE_COMPILER_ARGS: -Xbinary=genericSafeCasts=true -Xdisable-phases=OptimizeCasts
 
 // KT-86949: ComputeTypesPass must not narrow a control flow merge point's type to a
 // final class across loop iterations as if a node reached on one iteration is reached
-// on every one. CastsOptimization is disabled so that ComputeTypesPass is
+// on every one. OptimizeCasts is disabled so that ComputeTypesPass is
 // tested in isolation (it mishandles the same case, see KT-86948).
 
 class A
@@ -33,7 +31,8 @@ fun foo(): Boolean {
 // CHECK-LABEL: epilogue:
 }
 
-// CHECK-LABEL: define ptr @"kfun:#box(){}kotlin.String"
+// CHECK-STACKMAP-LABEL: define ptr addrspace(1) @"kfun:#box(){}kotlin.String"
+// CHECK-NOSTACKMAP-LABEL: define ptr @"kfun:#box(){}kotlin.String"
 fun box(): String {
     return if (foo()) "fail" else "OK"
 }

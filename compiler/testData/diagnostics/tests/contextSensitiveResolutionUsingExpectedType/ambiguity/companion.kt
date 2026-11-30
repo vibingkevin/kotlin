@@ -1,4 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
+// LANGUAGE: +ContextSensitiveResolutionUsingExpectedType
 // RENDER_DIAGNOSTICS_FULL_TEXT
 
 package foo

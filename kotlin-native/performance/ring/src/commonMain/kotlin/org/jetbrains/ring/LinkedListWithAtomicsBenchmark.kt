@@ -106,8 +106,7 @@ class LinkedListWithAtomicsBenchmarkHideName {
         }
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun LinkedListWithAtomicsBenchmark(bh: Blackhole) {
         bh.consume(ensureNext())
     }

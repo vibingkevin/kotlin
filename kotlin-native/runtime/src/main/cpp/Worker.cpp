@@ -16,10 +16,12 @@
 
 #include <cstdint>
 #include <cstdlib>
+#include <chrono>
 #include <deque>
 #include <set>
 #include <string.h>
 #include <stdio.h>
+#include <thread>
 #include <unordered_map>
 #include <vector>
 
@@ -29,24 +31,33 @@
 #include "Exceptions.h"
 #include "ExternalRCRef.hpp"
 #include "KAssert.h"
+#include "DisallowSafepointScope.h"
+#include "EnterKotlinFromCpp.h"
 #include "Memory.h"
 #include "Natives.h"
 #include "Runtime.h"
 #include "Types.h"
 #include "Worker.h"
 #include "objc_support/AutoreleasePool.hpp"
+#include "LockRegistry.hpp"
+#include "Logging.hpp"
+#include "KString.h"
+#include "concurrent/ScopedThread.hpp"
 
 using namespace kotlin;
 
 using ExecuteJob = KRef (*)(KRef, ObjHeader**);
 
+// Kotlin definitions use @ExportForCppRuntime in concurrent/Internal.kt.
+// Preserve the N2K boundary when runtime and Kotlin code are cached separately.
 extern "C" {
 
-RUNTIME_NORETURN void ThrowWorkerAlreadyTerminated();
-RUNTIME_NORETURN void ThrowWrongWorkerOrAlreadyTerminated();
-RUNTIME_NORETURN void ThrowFutureInvalidState();
-mm::RawExternalRCRef* WorkerExecuteLaunchpad(ExecuteJob job, mm::RawExternalRCRef* jobArgument);
-void WorkerExecuteAfterLaunchpad(mm::RawExternalRCRef* job);
+EXPORT_FOR_CPP_RUNTIME_DECL RUNTIME_NORETURN void ThrowWorkerAlreadyTerminated();
+EXPORT_FOR_CPP_RUNTIME_DECL RUNTIME_NORETURN void ThrowWrongWorkerOrAlreadyTerminated();
+EXPORT_FOR_CPP_RUNTIME_DECL RUNTIME_NORETURN void ThrowFutureInvalidState();
+EXPORT_FOR_CPP_RUNTIME_DECL mm::RawExternalRCRef* WorkerExecuteLaunchpad(
+    ExecuteJob job, mm::RawExternalRCRef* jobArgument);
+EXPORT_FOR_CPP_RUNTIME_DECL void WorkerExecuteAfterLaunchpad(mm::RawExternalRCRef* job);
 
 }  // extern "C"
 
@@ -201,9 +212,29 @@ namespace {
 
 THREAD_LOCAL_VARIABLE Worker* g_worker = nullptr;
 
+#if ENABLE_LOCK_REGISTRY
+// pthread_cond_wait drops the mutex while blocked. Keep LockRegistry in sync so a
+// worker parked on its queue is not reported as still holding the lock.
+void notifyRegistryReleased(pthread_mutex_t* mutex) {
+    kotlin::lock_registry::notifyLockReleased(mutex);
+}
+
+void notifyRegistryAcquired(pthread_mutex_t* mutex) {
+    if (kotlin::lock_registry::hotPathEnabled()) {
+        kotlin::lock_registry::notifyLockAcquired(mutex, "pthread_mutex@Worker");
+    }
+}
+#endif
+
 void waitInNativeState(pthread_cond_t* cond, pthread_mutex_t* mutex) {
     kotlin::compactObjectPoolInCurrentThread();
+#if ENABLE_LOCK_REGISTRY
+    notifyRegistryReleased(mutex);
+#endif
     CallWithThreadState<ThreadState::kNative>(pthread_cond_wait, cond, mutex);
+#if ENABLE_LOCK_REGISTRY
+    notifyRegistryAcquired(mutex);
+#endif
 }
 
 void waitInNativeState(pthread_cond_t* cond,
@@ -211,7 +242,13 @@ void waitInNativeState(pthread_cond_t* cond,
           uint64_t timeoutNanoseconds,
           uint64_t* microsecondsPassed = nullptr) {
     kotlin::compactObjectPoolInCurrentThread();
+#if ENABLE_LOCK_REGISTRY
+    notifyRegistryReleased(mutex);
+#endif
     CallWithThreadState<ThreadState::kNative>(WaitOnCondVar, cond, mutex, timeoutNanoseconds, microsecondsPassed);
+#if ENABLE_LOCK_REGISTRY
+    notifyRegistryAcquired(mutex);
+#endif
 }
 
 KULong pthreadToNumber(pthread_t thread) {
@@ -227,16 +264,16 @@ public:
     explicit Locker(pthread_mutex_t* lock, bool switchThreadState = true) : lock_(lock), switchThreadState_(switchThreadState) {
         if (switchThreadState) {
             kotlin::ThreadStateGuard guard(kotlin::ThreadState::kNative, true);
-            pthread_mutex_lock(lock_);
+            lockWithRegistry();
         } else {
             // We may need to create a locker when the current thread is already unregistered in the memory subsystem.
             // For such cases we allow locking without switching or checking the thread state.
-            pthread_mutex_lock(lock_);
+            lockWithRegistry();
         }
     }
     Locker(pthread_mutex_t* lock, MemoryState* memoryState) : lock_(lock), memoryState_(memoryState) {
         kotlin::ThreadStateGuard guard(memoryState, kotlin::ThreadState::kNative, true);
-        pthread_mutex_lock(lock_);
+        lockWithRegistry();
     }
 
     ~Locker() {
@@ -248,10 +285,28 @@ public:
                 guard = kotlin::ThreadStateGuard(ThreadState::kNative, true);
             }
         }
+        if (kotlin::lock_registry::hotPathEnabled()) {
+            kotlin::lock_registry::notifyLockReleased(lock_);
+        }
         pthread_mutex_unlock(lock_);
     }
 
 private:
+    // No waiter on the uncontended path; run in Native to avoid long Runnable critical sections.
+    void lockWithRegistry() {
+        if (kotlin::lock_registry::hotPathEnabled()) {
+            if (pthread_mutex_trylock(lock_) == 0) {
+                kotlin::lock_registry::notifyLockAcquired(lock_, "pthread_mutex@Worker");
+                return;
+            }
+            kotlin::lock_registry::notifyBeforeLock(lock_, "pthread_mutex@Worker");
+            pthread_mutex_lock(lock_);
+            kotlin::lock_registry::notifyLockAcquired(lock_, "pthread_mutex@Worker");
+            return;
+        }
+        pthread_mutex_lock(lock_);
+    }
+
     pthread_mutex_t* lock_;
     bool switchThreadState_ = true;
     MemoryState* memoryState_ = nullptr;
@@ -328,6 +383,7 @@ class State {
     pthread_cond_destroy(&cond_);
   }
 
+  HAS_SAFEPOINT
   Worker* addWorkerUnlocked(WorkerExceptionHandling exceptionHandling, mm::OwningExternalRCRef name, WorkerKind kind) {
     Worker* worker = nullptr;
     {
@@ -631,8 +687,9 @@ void Future::cancelUnlocked(MemoryState* memoryState) {
 }
 
 // Defined in RuntimeUtils.kt.
-extern "C" void ReportUnhandledException(KRef e);
+extern "C" EXPORT_FOR_CPP_RUNTIME_DECL void ReportUnhandledException(KRef e);
 
+HAS_SAFEPOINT
 KInt startWorker(WorkerExceptionHandling exceptionHandling, mm::OwningExternalRCRef name) {
   Worker* worker = theState()->addWorkerUnlocked(exceptionHandling, std::move(name), WorkerKind::kNative);
   if (worker == nullptr) return -1;
@@ -640,26 +697,31 @@ KInt startWorker(WorkerExceptionHandling exceptionHandling, mm::OwningExternalRC
   return worker->id();
 }
 
+HAS_SAFEPOINT
 KInt currentWorker() {
   if (g_worker == nullptr) ThrowWorkerAlreadyTerminated();
   return ::g_worker->id();
 }
 
+HAS_SAFEPOINT
 KInt execute(KInt id, mm::OwningExternalRCRef jobArgument, ExecuteJob jobFunction) {
   Future* future = theState()->addJobToWorkerUnlocked(id, jobFunction, std::move(jobArgument), false);
   if (future == nullptr) ThrowWorkerAlreadyTerminated();
   return future->id();
 }
 
+HAS_SAFEPOINT
 void executeAfter(KInt id, mm::OwningExternalRCRef job, KLong afterMicroseconds) {
   if (!theState()->executeJobAfterInWorkerUnlocked(id, std::move(job), afterMicroseconds))
     ThrowWorkerAlreadyTerminated();
 }
 
+HAS_SAFEPOINT
 KBoolean processQueue(KInt id) {
    return theState()->processQueueUnlocked(id);
 }
 
+HAS_SAFEPOINT
 KBoolean park(KInt id, KLong timeoutMicroseconds, KBoolean process) {
    return theState()->parkUnlocked(id, timeoutMicroseconds, process);
 }
@@ -683,18 +745,22 @@ KInt requestTermination(KInt id, KBoolean processScheduledJobs) {
   return future->id();
 }
 
+HAS_SAFEPOINT
 KBoolean waitForAnyFuture(KInt version, KInt millis) {
   return theState()->waitForAnyFuture(version, millis);
 }
 
+HAS_SAFEPOINT
 KInt versionToken() {
   return theState()->versionToken();
 }
 
+HAS_SAFEPOINT
 KULong platformThreadId(KInt id) {
     return theState()->getWorkerPlatformThreadIdUnlocked(id);
 }
 
+HAS_SAFEPOINT
 OBJ_GETTER0(activeWorkers) {
     RETURN_RESULT_OF0(theState()->getActiveWorkers);
 }
@@ -776,6 +842,7 @@ Worker::~Worker() {
 namespace {
 
 void* workerRoutine(void* argument) {
+  common::CallToFFixedX28 g{};
   Worker* worker = reinterpret_cast<Worker*>(argument);
 
   // Kotlin_initRuntimeIfNeeded calls WorkerInit that needs
@@ -787,6 +854,22 @@ void* workerRoutine(void* argument) {
   // destructors running will be spent in the native state. `Kotlin_deinitRuntimeCallback` ensures
   // that runtime deinitialization switches back to the runnable state.
   kotlin::ThreadStateGuard guard(worker->memoryState(), ThreadState::kRunnable);
+
+  {
+      char buf[32];
+      const char* threadName = nullptr;
+      char* cstr = nullptr;
+      if (auto* nameRef = worker->name()) {
+          cstr = CreateCStringFromString(mm::dereferenceExternalRCRef(nameRef));
+          threadName = cstr;
+      }
+      if (threadName == nullptr || threadName[0] == '\0') {
+          std::snprintf(buf, sizeof(buf), "worker %d", worker->id());
+          threadName = buf;
+      }
+      kotlin::internal::setCurrentThreadName(threadName);
+      DisposeCString(cstr);
+  }
 
   do {
     if (worker->processQueueElement(true) == JOB_TERMINATE) break;
@@ -973,69 +1056,92 @@ JobKind Worker::processQueueElement(bool blocking) {
 
 extern "C" {
 
+HAS_SAFEPOINT
 KInt Kotlin_Worker_startInternal(KBoolean errorReporting, mm::RawExternalRCRef* name) {
     return startWorker(errorReporting ? WorkerExceptionHandling::kDefault : WorkerExceptionHandling::kIgnore, mm::OwningExternalRCRef(name));
 }
 
+HAS_SAFEPOINT
 KInt Kotlin_Worker_currentInternal() {
   return currentWorker();
 }
 
+HAS_SAFEPOINT
 KInt Kotlin_Worker_requestTerminationWorkerInternal(KInt id, KBoolean processScheduledJobs) {
   return requestTermination(id, processScheduledJobs);
 }
 
+HAS_SAFEPOINT
 KInt Kotlin_Worker_executeInternal(KInt id, mm::RawExternalRCRef* jobArgument, ExecuteJob job) {
   return execute(id, mm::OwningExternalRCRef(jobArgument), job);
 }
 
+HAS_SAFEPOINT
 void Kotlin_Worker_executeAfterInternal(KInt id, mm::RawExternalRCRef* job, KLong afterMicroseconds) {
   executeAfter(id, mm::OwningExternalRCRef(job), afterMicroseconds);
 }
 
+HAS_SAFEPOINT
 KBoolean Kotlin_Worker_processQueueInternal(KInt id) {
   return processQueue(id);
 }
 
+HAS_SAFEPOINT
 KBoolean Kotlin_Worker_parkInternal(KInt id, KLong timeoutMicroseconds, KBoolean process) {
   return park(id, timeoutMicroseconds, process);
 }
 
+HAS_SAFEPOINT
 mm::RawExternalRCRef* Kotlin_Worker_getNameInternal(KInt id) {
     return getWorkerName(id);
 }
 
+HAS_SAFEPOINT
 KInt Kotlin_Worker_stateOfFuture(KInt id) {
   return stateOfFuture(id);
 }
 
+HAS_SAFEPOINT
 mm::RawExternalRCRef* Kotlin_Worker_consumeFuture(KInt id) {
     return consumeFuture(id).detach();
 }
 
+HAS_SAFEPOINT
 KBoolean Kotlin_Worker_waitForAnyFuture(KInt versionToken, KInt millis) {
   return waitForAnyFuture(versionToken, millis);
 }
 
+HAS_SAFEPOINT
 KInt Kotlin_Worker_versionToken() {
   return versionToken();
 }
 
+HAS_SAFEPOINT
 void Kotlin_Worker_waitTermination(KInt id) {
     WaitNativeWorkerTermination(id);
 }
 
+HAS_SAFEPOINT
 KULong Kotlin_Worker_getPlatformThreadIdInternal(KInt id) {
     return platformThreadId(id);
 }
 
+HAS_SAFEPOINT
 OBJ_GETTER0(Kotlin_Worker_getActiveWorkersInternal) {
     RETURN_RESULT_OF0(activeWorkers);
 }
 
-OBJ_GETTER(Kotlin_Worker_invokeCFunction, ExecuteJob job, KRef jobArgument) {
+HAS_SAFEPOINT
+NO_INLINE OBJ_GETTER(Kotlin_Worker_invokeCFunction, ExecuteJob job, KRef jobArgument) {
+#ifdef ENABLE_STACKMAP
+    return reinterpret_cast<ObjHeader*>(EnterKotlinFromCppStub(
+        reinterpret_cast<void*>(job),
+        reinterpret_cast<void*>(jobArgument),
+        reinterpret_cast<void*>(__result__)));
+#else
     CurrentFrameGuard guard;
     RETURN_RESULT_OF(job, jobArgument);
+#endif
 }
 
 }  // extern "C"

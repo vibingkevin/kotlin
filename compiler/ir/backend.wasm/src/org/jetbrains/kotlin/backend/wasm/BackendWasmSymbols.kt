@@ -23,9 +23,10 @@ import org.jetbrains.kotlin.ir.types.typeWith
 import org.jetbrains.kotlin.ir.util.isNullable
 import org.jetbrains.kotlin.name.*
 import org.jetbrains.kotlin.platform.wasm.WasmTarget
-import org.jetbrains.kotlin.wasm.config.wasmTarget
 import org.jetbrains.kotlin.wasm.config.wasmUseStackSwitchingProposal
+import org.jetbrains.kotlin.wasm.config.wasmTarget
 
+@OptIn(InternalSymbolFinderAPI::class)
 class BackendWasmSymbols(
     irBuiltIns: IrBuiltIns,
     configuration: CompilerConfiguration,
@@ -52,8 +53,8 @@ class BackendWasmSymbols(
         val isSupportedInterface by CallableIds.isSupportedInterface.functionSymbol()
         val getInterfaceVTable by CallableIds.getInterfaceVTable.functionSymbol()
         val wasmGetInterfaceVTableBodyImpl by CallableIds.wasmGetInterfaceVTableBodyImpl.functionSymbol()
-        // XXX Drop fallback to KFunctionImplNew (now it is older than KFunctionImpl) after bootstrap.
-        val kFunctionImpl: IrClassSymbol = ClassIds.KFunctionImpl.classSymbolOrNull() ?: ClassIds.KFunctionImplNew.classSymbol()
+        // XXX To be changed after bootstrap.
+        val kFunctionImpl: IrClassSymbol = ClassIds.KFunctionImplNew.classSymbolOrNull() ?: ClassIds.KFunctionImpl.classSymbol()
         val kFunctionErrorImpl: IrClassSymbol = ClassIds.KFunctionErrorImpl.classSymbol()
     }
 
@@ -100,7 +101,33 @@ class BackendWasmSymbols(
 
     val voidType by ClassIds.Void.defaultType()
 
-    val consumeAnyIntoVoid by CallableIds.consumeAnyIntoVoid.functionSymbol()
+    private val consumeAnyIntoVoid by CallableIds.consumeAnyIntoVoid.functionSymbol()
+
+    private val consumePrimitiveIntoVoid: Map<IrType, IrSimpleFunctionSymbol> by run {
+        val consumeBooleanIntoVoid by CallableIds.consumeBooleanIntoVoid.functionSymbol()
+        val consumeByteIntoVoid by CallableIds.consumeByteIntoVoid.functionSymbol()
+        val consumeShortIntoVoid by CallableIds.consumeShortIntoVoid.functionSymbol()
+        val consumeCharIntoVoid by CallableIds.consumeCharIntoVoid.functionSymbol()
+        val consumeIntIntoVoid by CallableIds.consumeIntIntoVoid.functionSymbol()
+        val consumeLongIntoVoid by CallableIds.consumeLongIntoVoid.functionSymbol()
+        val consumeFloatIntoVoid by CallableIds.consumeFloatIntoVoid.functionSymbol()
+        val consumeDoubleIntoVoid by CallableIds.consumeDoubleIntoVoid.functionSymbol()
+        lazy {
+            mapOf(
+                irBuiltIns.booleanType to consumeBooleanIntoVoid,
+                irBuiltIns.byteType to consumeByteIntoVoid,
+                irBuiltIns.shortType to consumeShortIntoVoid,
+                irBuiltIns.charType to consumeCharIntoVoid,
+                irBuiltIns.intType to consumeIntIntoVoid,
+                irBuiltIns.longType to consumeLongIntoVoid,
+                irBuiltIns.floatType to consumeFloatIntoVoid,
+                irBuiltIns.doubleType to consumeDoubleIntoVoid,
+            )
+        }
+    }
+
+    fun findVoidConsumer(type: IrType): IrSimpleFunctionSymbol =
+        consumePrimitiveIntoVoid[type] ?: consumeAnyIntoVoid
 
     val equalityFunctions: Map<IrType, IrSimpleFunctionSymbol> by run {
         val wasm_i32_eq by CallableIds.wasm_i32_eq.functionSymbol()
@@ -172,25 +199,8 @@ class BackendWasmSymbols(
 
     val rangeCheck by CallableIds.rangeCheck.functionSymbol()
 
-    val createBoxIntrinsic by CallableIds.createBoxIntrinsic.functionSymbol()
-
-    val getOrBoxForPrimitives: Map<IrType, IrSimpleFunctionSymbol> = run {
-        val getOrBoxBoolean: IrSimpleFunctionSymbol by CallableIds.getOrBoxBoolean.functionSymbol()
-        val getOrBoxChar: IrSimpleFunctionSymbol by CallableIds.getOrBoxChar.functionSymbol()
-        val getOrBoxByte: IrSimpleFunctionSymbol by CallableIds.getOrBoxByte.functionSymbol()
-        val getOrBoxShort: IrSimpleFunctionSymbol by CallableIds.getOrBoxShort.functionSymbol()
-        val getOrBoxInt: IrSimpleFunctionSymbol by CallableIds.getOrBoxInt.functionSymbol()
-        val getOrBoxLong: IrSimpleFunctionSymbol by CallableIds.getOrBoxLong.functionSymbol()
-        mapOf(
-            irBuiltIns.booleanType to getOrBoxBoolean,
-            irBuiltIns.charType to getOrBoxChar,
-            irBuiltIns.byteType to getOrBoxByte,
-            irBuiltIns.shortType to getOrBoxShort,
-            irBuiltIns.intType to getOrBoxInt,
-            irBuiltIns.longType to getOrBoxLong,
-        )
-    }
-
+    val getBoxedBoolean: IrSimpleFunctionSymbol by CallableIds.getBoxedBoolean.functionSymbol()
+    val boxBoolean: IrSimpleFunctionSymbol by CallableIds.boxBoolean.functionSymbol()
     val boxIntrinsic: IrSimpleFunctionSymbol by CallableIds.boxIntrinsic.functionSymbol()
     val unboxIntrinsic: IrSimpleFunctionSymbol by CallableIds.unboxIntrinsic.functionSymbol()
 
@@ -224,12 +234,18 @@ class BackendWasmSymbols(
 
     val returnArgumentIfItIsKotlinAny by CallableIds.returnArgumentIfItIsKotlinAny.functionSymbol()
 
-    val startCoroutineUninterceptedOrReturnIntrinsic0 by CallableIds.startCoroutineUninterceptedOrReturnIntrinsic0.functionSymbol()
-    val startCoroutineUninterceptedOrReturnIntrinsic1 by CallableIds.startCoroutineUninterceptedOrReturnIntrinsic1.functionSymbol()
-    val startCoroutineUninterceptedOrReturnIntrinsic2 by CallableIds.startCoroutineUninterceptedOrReturnIntrinsic2.functionSymbol()
-
-    val interceptedIntrinsic by CallableIds.interceptedIntrinsic.functionSymbol()
-
+    val startCoroutineUninterceptedOrReturnIntrinsics: List<IrSimpleFunctionSymbol> by run {
+        val startCoroutineUninterceptedOrReturnIntrinsic0 by CallableIds.startCoroutineUninterceptedOrReturnIntrinsic0.functionSymbol()
+        val startCoroutineUninterceptedOrReturnIntrinsic1 by CallableIds.startCoroutineUninterceptedOrReturnIntrinsic1.functionSymbol()
+        val startCoroutineUninterceptedOrReturnIntrinsic2 by CallableIds.startCoroutineUninterceptedOrReturnIntrinsic2.functionSymbol()
+        lazyOf(
+            listOf(
+                startCoroutineUninterceptedOrReturnIntrinsic0,
+                startCoroutineUninterceptedOrReturnIntrinsic1,
+                startCoroutineUninterceptedOrReturnIntrinsic2,
+            )
+        )
+    }
     val coroutinesStackSwitchingIntrinsics =
         if (configuration.wasmUseStackSwitchingProposal)
             CoroutinesStackSwitchingIntrinsics()
@@ -239,48 +255,65 @@ class BackendWasmSymbols(
             CoroutinesStateMachineIntrinsics()
         else null
 
+    override val coroutineImpl: IrClassSymbol =
+        (coroutinesStackSwitchingIntrinsics?.coroutineImpl ?: coroutinesStateMachineIntrinsics!!.coroutineImpl).classSymbol()
+
+    private val String.coroutinesClassId get() = ClassId(StandardNames.COROUTINES_PACKAGE_FQ_NAME, Name.identifier(this))
+
     inner class CoroutinesStackSwitchingIntrinsics {
+        val suspendFunctionToContref: List<IrSimpleFunctionSymbol> by run {
+            val symbols = CallableIds.suspendFunctionToContref.map { it.functionSymbol() }
 
-        val suspendFunction0ToContref by CallableIds.suspendFunction0ToContref.functionSymbol()
-        val suspendFunction1ToContref by CallableIds.suspendFunction1ToContref.functionSymbol()
-        val suspendFunction2ToContref by CallableIds.suspendFunction2ToContref.functionSymbol()
+            lazyOf(symbols.map { it.value })
+        }
 
-        val suspendFunction0ToContrefImpl by CallableIds.suspendFunction0ToContrefImpl.functionSymbol()
-        val suspendFunction1ToContrefImpl by CallableIds.suspendFunction1ToContrefImpl.functionSymbol()
-        val suspendFunction2ToContrefImpl by CallableIds.suspendFunction2ToContrefImpl.functionSymbol()
+        val suspendFunctionToContrefImpl: List<IrSimpleFunctionSymbol> by run {
+            val symbols = CallableIds.suspendFunctionToContrefImpl.map { it.functionSymbol() }
 
+            lazyOf(symbols.map { it.value })
+        }
         val nullContrefIntrinsic by CallableIds.nullContrefIntrinsic.functionSymbol()
         val suspendIntrinsic by CallableIds.suspendIntrinsic.functionSymbol()
         val resumeThrowIntrinsic by CallableIds.resumeThrowIntrinsic.functionSymbol()
         val resumeWithIntrinsic by CallableIds.resumeWithIntrinsic.functionSymbol()
         val resumeWithImpl by CallableIds.resumeWithImpl.functionSymbol()
+        val coroutineImpl = "CoroutineImplStackSwitching".coroutinesClassId
 
-        val createCoroutineUninterceptedIntrinsic0StackSwitching by CallableIds.createCoroutineUninterceptedIntrinsic0StackSwitching.functionSymbol()
-        val createCoroutineUninterceptedIntrinsic1StackSwitching by CallableIds.createCoroutineUninterceptedIntrinsic1StackSwitching.functionSymbol()
-
-        val suspendCoroutineUninterceptedOrReturnIntrinsicStackSwitching by
-        CallableIds.suspendCoroutineUninterceptedOrReturnIntrinsicStackSwitching.functionSymbol()
-
-        val intercepted by
-        CallableIds.coroutineImplStackSwitchingIntercepted.functionSymbol()
-
-        val coroutineImplStackSwitching = ClassIds.coroutineImplStackSwitching.classSymbol()
+        val createCoroutineUninterceptedIntrinsicsStackSwitching: List<IrSimpleFunctionSymbol> by run {
+            val createCoroutineUninterceptedIntrinsic0StackSwitching by CallableIds.createCoroutineUninterceptedIntrinsic0StackSwitching.functionSymbol()
+            val createCoroutineUninterceptedIntrinsic1StackSwitching by CallableIds.createCoroutineUninterceptedIntrinsic1StackSwitching.functionSymbol()
+            lazyOf(
+                listOf(
+                    createCoroutineUninterceptedIntrinsic0StackSwitching,
+                    createCoroutineUninterceptedIntrinsic1StackSwitching,
+                )
+            )
+        }
     }
 
     inner class CoroutinesStateMachineIntrinsics {
-
-        val intercepted by
-        CallableIds.coroutineImplIntercepted.functionSymbol()
+        val coroutineImpl = "CoroutineImplStateMachine".coroutinesClassId
 
         val createSimpleCoroutineFromSuspendFunction by
         CallableIds.createSimpleCoroutineFromSuspendFunction.functionSymbol()
     }
 
-    val createCoroutineUninterceptedIntrinsic0 by CallableIds.createCoroutineUninterceptedIntrinsic0.functionSymbol()
-    val createCoroutineUninterceptedIntrinsic1 by CallableIds.createCoroutineUninterceptedIntrinsic1.functionSymbol()
+    val createCoroutineUninterceptedIntrinsics: List<IrSimpleFunctionSymbol> by run {
+        val createCoroutineUninterceptedIntrinsic0 by CallableIds.createCoroutineUninterceptedIntrinsic0.functionSymbol()
+        val createCoroutineUninterceptedIntrinsic1 by CallableIds.createCoroutineUninterceptedIntrinsic1.functionSymbol()
+        lazyOf(
+            listOf(
+                createCoroutineUninterceptedIntrinsic0,
+                createCoroutineUninterceptedIntrinsic1,
+            )
+        )
+    }
 
-    val suspendCoroutineUninterceptedOrReturnIntrinsic by
-    CallableIds.suspendCoroutineUninterceptedOrReturnIntrinsic.functionSymbol()
+    override val suspendCoroutineUninterceptedOrReturn by
+    if (configuration.wasmUseStackSwitchingProposal)
+        CallableIds.suspendCoroutineUninterceptedOrReturnStackSwitching.functionSymbol()
+    else
+        CallableIds.suspendCoroutineUninterceptedOrReturn.functionSymbol()
 
     // KProperty implementations
     val kLocalDelegatedPropertyImpl: IrClassSymbol = ClassIds.KLocalDelegatedPropertyImpl.classSymbol()
@@ -316,8 +349,6 @@ class BackendWasmSymbols(
         wasmTypedFuncRefClass.typeWith(functionType)
 
     val wasmAnyRefClass = ClassIds.anyref.classSymbol()
-
-    val staticInitializationFailureWithClassName by CallableIds.staticInitializationFailureWithClassName.functionSymbol()
 
     inner class JsInteropAdapters {
         val kotlinToJsStringAdapter by CallableIds.kotlinToJsStringAdapter.functionSymbol()
@@ -426,16 +457,6 @@ class BackendWasmSymbols(
             else -> lazyOf(null)
         }
     }
-
-    // cabi_realloc is a @WasmExport'ed function defined in the Wasm/WASI standard library, and only referenced here in order to preserve it during IR Serialization/Deserialization
-    @Suppress("unused")
-    val cabiRealloc: IrSimpleFunctionSymbol? by run {
-        when (configuration.wasmTarget == WasmTarget.WASI) {
-            true -> CallableIds.cabiRealloc.functionSymbol()
-            else -> lazyOf(null)
-        }
-    }
-
 }
 
 private object ClassIds {
@@ -488,10 +509,6 @@ private object ClassIds {
     val typedfuncref = ClassId(WasmStandardClassIds.BASE_WASM_INTERNAL_PACKAGE.child(Name.identifier("reftypes")), Name.identifier("typedfuncref"))
     val anyref = ClassId(WasmStandardClassIds.BASE_WASM_INTERNAL_PACKAGE.child(Name.identifier("reftypes")), Name.identifier("anyref"))
     val WasmExport = ClassId(WasmStandardClassIds.BASE_WASM_PACKAGE, Name.identifier("WasmExport"))
-
-    private val String.coroutinesClassId get() = ClassId(StandardNames.COROUTINES_PACKAGE_FQ_NAME, Name.identifier(this))
-    val coroutineImpl = "CoroutineImpl".coroutinesClassId
-    val coroutineImplStackSwitching = "CoroutineImplStackSwitching".coroutinesClassId
 }
 
 private val String.coroutinesIntrinsicsCallableId get() = CallableId(StandardNames.COROUTINES_INTRINSICS_PACKAGE_FQ_NAME, Name.identifier(this))
@@ -527,7 +544,14 @@ private object CallableIds {
     val enumValuesIntrinsic = "enumValuesIntrinsic".wasmCallableId
     val wasm_unreachable = "wasm_unreachable".wasmCallableId
     val consumeAnyIntoVoid = "consumeAnyIntoVoid".wasmCallableId
-
+    val consumeBooleanIntoVoid = "consumeBooleanIntoVoid".wasmCallableId
+    val consumeByteIntoVoid = "consumeByteIntoVoid".wasmCallableId
+    val consumeShortIntoVoid = "consumeShortIntoVoid".wasmCallableId
+    val consumeCharIntoVoid = "consumeCharIntoVoid".wasmCallableId
+    val consumeIntIntoVoid = "consumeIntIntoVoid".wasmCallableId
+    val consumeLongIntoVoid = "consumeLongIntoVoid".wasmCallableId
+    val consumeFloatIntoVoid = "consumeFloatIntoVoid".wasmCallableId
+    val consumeDoubleIntoVoid = "consumeDoubleIntoVoid".wasmCallableId
     val wasm_i32_eq = "wasm_i32_eq".wasmCallableId
     val wasm_i64_eq = "wasm_i64_eq".wasmCallableId
     val wasm_f32_eq = "wasm_f32_eq".wasmCallableId
@@ -544,18 +568,10 @@ private object CallableIds {
     val array_new_data0_char_array = "array_new_data0_char_array".wasmCallableId
     val wasm_i64_extend_i32_s = "wasm_i64_extend_i32_s".wasmCallableId
     val rangeCheck = "rangeCheck".wasmCallableId
-
-    val createBoxIntrinsic = "createBoxIntrinsic".wasmCallableId
-    val getOrBoxBoolean = "getOrBoxBoolean".wasmCallableId
-    val getOrBoxByte = "getOrBoxByte".wasmCallableId
-    val getOrBoxShort = "getOrBoxShort".wasmCallableId
-    val getOrBoxInt = "getOrBoxInt".wasmCallableId
-    val getOrBoxChar = "getOrBoxChar".wasmCallableId
-    val getOrBoxLong = "getOrBoxLong".wasmCallableId
-
+    val getBoxedBoolean = "getBoxedBoolean".wasmCallableId
+    val boxBoolean = "boxBoolean".wasmCallableId
     val boxIntrinsic = "boxIntrinsic".wasmCallableId
     val unboxIntrinsic = "unboxIntrinsic".wasmCallableId
-
     val getWasmAbiVersion = "getWasmAbiVersion".wasmCallableId
     val wasmTypeId = "wasmTypeId".wasmCallableId
     val wasmGetTypeRtti = "wasmGetTypeRtti".wasmCallableId
@@ -576,6 +592,21 @@ private object CallableIds {
     val nullableDoubleIeee754Equals = "nullableDoubleIeee754Equals".wasmCallableId
     val returnArgumentIfItIsKotlinAny = "returnArgumentIfItIsKotlinAny".wasmCallableId
     val wasmMemoryInternal = "wasmMemoryInternal".wasmCallableId
+
+    val startCoroutineUninterceptedOrReturnIntrinsic0 = "startCoroutineUninterceptedOrReturnIntrinsic0".wasmCallableId
+    val startCoroutineUninterceptedOrReturnIntrinsic1 = "startCoroutineUninterceptedOrReturnIntrinsic1".wasmCallableId
+    val startCoroutineUninterceptedOrReturnIntrinsic2 = "startCoroutineUninterceptedOrReturnIntrinsic2".wasmCallableId
+
+    val suspendCoroutineUninterceptedOrReturnStackSwitching = "suspendCoroutineUninterceptedOrReturnStackSwitching".wasmCallableId
+    val suspendCoroutineUninterceptedOrReturn = "suspendCoroutineUninterceptedOrReturn".wasmCallableId
+
+    val suspendFunctionToContref = (0..2).map { "suspendFunction${it}ToContref".wasmCallableId }
+    val suspendFunctionToContrefImpl = (0..2).map { "suspendFunction${it}ToContrefImpl".wasmCallableId }
+    val nullContrefIntrinsic = "nullContrefIntrinsic".wasmCallableId
+    val suspendIntrinsic = "suspendIntrinsic".wasmCallableId
+    val resumeThrowIntrinsic = "resumeThrowIntrinsic".wasmCallableId
+    val resumeWithIntrinsic = "resumeWithIntrinsic".wasmCallableId
+    val resumeWithImpl = "resumeWithImpl".wasmCallableId
 
     val kotlinToJsStringAdapter = "kotlinToJsStringAdapter".wasmCallableId
     val kotlinToJsAnyAdapter = "kotlinToJsAnyAdapter".wasmCallableId
@@ -625,29 +656,6 @@ private object CallableIds {
     val getJsError = "getJsError".wasmCallableId
 
     // Coroutines intrinsics
-    val startCoroutineUninterceptedOrReturnIntrinsic0 = "startCoroutineUninterceptedOrReturnIntrinsic0".wasmCallableId
-    val startCoroutineUninterceptedOrReturnIntrinsic1 = "startCoroutineUninterceptedOrReturnIntrinsic1".wasmCallableId
-    val startCoroutineUninterceptedOrReturnIntrinsic2 = "startCoroutineUninterceptedOrReturnIntrinsic2".wasmCallableId
-
-    val interceptedIntrinsic = "interceptedIntrinsic".wasmCallableId
-
-    val suspendCoroutineUninterceptedOrReturnIntrinsic = "suspendCoroutineUninterceptedOrReturnIntrinsic".wasmCallableId
-    val suspendCoroutineUninterceptedOrReturnIntrinsicStackSwitching = "suspendCoroutineUninterceptedOrReturnIntrinsicStackSwitching".wasmCallableId
-
-    val suspendFunction0ToContref = "suspendFunction0ToContref".wasmCallableId
-    val suspendFunction1ToContref = "suspendFunction1ToContref".wasmCallableId
-    val suspendFunction2ToContref = "suspendFunction2ToContref".wasmCallableId
-
-    val suspendFunction0ToContrefImpl = "suspendFunction0ToContrefImpl".wasmCallableId
-    val suspendFunction1ToContrefImpl = "suspendFunction1ToContrefImpl".wasmCallableId
-    val suspendFunction2ToContrefImpl = "suspendFunction2ToContrefImpl".wasmCallableId
-
-    val nullContrefIntrinsic = "nullContrefIntrinsic".wasmCallableId
-    val suspendIntrinsic = "suspendIntrinsic".wasmCallableId
-    val resumeThrowIntrinsic = "resumeThrowIntrinsic".wasmCallableId
-    val resumeWithIntrinsic = "resumeWithIntrinsic".wasmCallableId
-    val resumeWithImpl = "resumeWithImpl".wasmCallableId
-
     val createSimpleCoroutineFromSuspendFunction =
         "createSimpleCoroutineFromSuspendFunction".coroutinesIntrinsicsCallableId
 
@@ -658,11 +666,6 @@ private object CallableIds {
         "createCoroutineUninterceptedIntrinsic0StackSwitching".coroutinesIntrinsicsCallableId
     val createCoroutineUninterceptedIntrinsic1StackSwitching =
         "createCoroutineUninterceptedIntrinsic1StackSwitching".coroutinesIntrinsicsCallableId
-
-    val coroutineImplIntercepted =
-        CallableId(Name.identifier("intercepted")).withClassId(ClassIds.coroutineImpl)
-    val coroutineImplStackSwitchingIntercepted =
-        CallableId(Name.identifier("intercepted")).withClassId(ClassIds.coroutineImplStackSwitching)
 
     // Collection functions
     private val String.collectionCallableId get() = CallableId(StandardNames.COLLECTIONS_PACKAGE_FQ_NAME, Name.identifier(this))
@@ -678,7 +681,5 @@ private object CallableIds {
     val js = CallableId(JsStandardClassIds.BASE_JS_PACKAGE, Name.identifier("js"))
     val registerRootSuiteBlock = CallableId(StandardClassIds.BASE_TEST_PACKAGE, Name.identifier("registerRootSuiteBlock"))
     val runRootSuites = CallableId(StandardClassIds.BASE_TEST_PACKAGE, Name.identifier("runRootSuites"))
-    val staticInitializationFailureWithClassName = "staticInitializationFailureWithClassName".wasmCallableId
-    val cabiRealloc = "cabi_realloc".wasmCallableId
 }
 

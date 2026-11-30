@@ -5,10 +5,12 @@ group = "org.jetbrains.kotlin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("org.jetbrains.kotlinx.binary-compatibility-validator")
     id("org.jetbrains.dokka")
+    id("project-tests-convention")
 }
 
 
@@ -17,12 +19,12 @@ sourceSets {
     "test" { projectDefault() }
 }
 
-val embedded = configurations.embedded.get()
+val embedded by configurations
 embedded.isTransitive = false
-configurations.compileOnly.get().extendsFrom(embedded)
-configurations.testApi.get().extendsFrom(embedded)
+configurations.getByName("compileOnly").extendsFrom(embedded)
+configurations.getByName("testApi").extendsFrom(embedded)
 
-val proguardLibraryJars = configurations.create("proguardLibraryJars") {
+val proguardLibraryJars by configurations.creating {
     attributes {
         attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
         attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
@@ -50,18 +52,18 @@ kotlin {
 }
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 }
 
 publish()
 
-val unshaded = tasks.register<Jar>("unshaded") {
+val unshaded by task<Jar> {
     archiveClassifier.set("unshaded")
     from(mainSourceSet.output)
 }
 project.addArtifact("unshaded", unshaded, unshaded)
 
-val relocatedJar = tasks.register<ShadowJar>("relocatedJar") {
+val relocatedJar by task<ShadowJar> {
     configurations = listOf(embedded)
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
@@ -72,7 +74,7 @@ val relocatedJar = tasks.register<ShadowJar>("relocatedJar") {
     relocate("org.jetbrains.kotlin", "kotlin.metadata.internal")
 }
 
-val proguard = tasks.register<CacheableProguardTask>("proguard") {
+val proguard by task<CacheableProguardTask> {
     dependsOn(relocatedJar)
 
     injars(mapOf("filter" to "!META-INF/versions/**"), relocatedJar.get().outputs.files)
@@ -96,7 +98,7 @@ val proguard = tasks.register<CacheableProguardTask>("proguard") {
     configuration("metadata.pro")
 }
 
-val resultJar = tasks.register<Jar>("resultJar") {
+val resultJar by task<Jar> {
     val pack = if (kotlinBuildProperties.proguard) proguard else relocatedJar
     dependsOn(pack)
     setupPublicJar(base.archivesName.get())

@@ -30,10 +30,8 @@ import kotlin.io.path.Path
  */
 @Suppress("ClassName")
 internal class KotlinWrapperPre2_4_0(
-    override val base: KotlinToolchains,
-) : KotlinToolchains by base, KotlinToolchainsWrapper {
-
-    override val implClassloader: ClassLoader by lazy { getImplClassloader() }
+    private val base: KotlinToolchains,
+) : KotlinToolchains by base {
 
     @Suppress("UNCHECKED_CAST")
     override fun <T : KotlinToolchains.Toolchain> getToolchain(type: Class<T>): T = when (type) {
@@ -95,7 +93,6 @@ internal class KotlinWrapperPre2_4_0(
             sourcesChanges: SourcesChanges,
             dependenciesSnapshotFiles: List<Path>,
         ): JvmSnapshotBasedIncrementalCompilationConfiguration.Builder {
-            @Suppress("DEPRECATION_ERROR")
             return snapshotBasedIcConfigurationBuilder(
                 workingDirectory,
                 sourcesChanges,
@@ -108,7 +105,7 @@ internal class KotlinWrapperPre2_4_0(
         @Deprecated(
             "The shrunkClasspathSnapshot parameter is no longer required",
             replaceWith = ReplaceWith("snapshotBasedIcConfigurationBuilder(workingDirectory, sourcesChanges, dependenciesSnapshotFiles)"),
-            level = DeprecationLevel.ERROR
+            level = DeprecationLevel.WARNING
         )
         override fun snapshotBasedIcConfigurationBuilder(
             workingDirectory: Path,
@@ -116,7 +113,6 @@ internal class KotlinWrapperPre2_4_0(
             dependenciesSnapshotFiles: List<Path>,
             shrunkClasspathSnapshot: Path,
         ): JvmSnapshotBasedIncrementalCompilationConfiguration.Builder {
-            @Suppress("DEPRECATION_ERROR")
             return JvmSnapshotBasedIncrementalCompilationConfigurationBuilderWrapper(
                 base.snapshotBasedIcConfigurationBuilder(
                     workingDirectory,
@@ -263,7 +259,6 @@ internal class KotlinWrapperPre2_4_0(
                 CommonCompilerArguments.X_PHASES_TO_VALIDATE_AFTER,
                 CommonCompilerArguments.X_DISABLE_PHASES,
                 CommonCompilerArguments.X_VERBOSE_PHASES,
-                @OptIn(RemovedCompilerArgument::class)
                 CommonCompilerArguments.X_SUPPRESS_WARNING,
                 CommonCompilerArguments.OPT_IN,
                     -> {
@@ -342,7 +337,6 @@ internal class KotlinWrapperPre2_4_0(
                 CommonCompilerArguments.X_PHASES_TO_VALIDATE_AFTER,
                 CommonCompilerArguments.X_DISABLE_PHASES,
                 CommonCompilerArguments.X_VERBOSE_PHASES,
-                @OptIn(RemovedCompilerArgument::class)
                 CommonCompilerArguments.X_SUPPRESS_WARNING,
                 CommonCompilerArguments.OPT_IN,
                     -> {
@@ -495,7 +489,7 @@ internal class KotlinWrapperPre2_4_0(
                 }
 
                 JvmCompilerArguments.CLASSPATH,
-                @OptIn(RemovedCompilerArgument::class) JvmCompilerArguments.X_KLIB,
+                JvmCompilerArguments.X_KLIB,
                 JvmCompilerArguments.X_MODULE_PATH,
                     -> {
                     if (delegate[key] == null) return null as V
@@ -673,7 +667,7 @@ internal class KotlinWrapperPre2_4_0(
                 }
 
                 JvmCompilerArguments.CLASSPATH,
-                @OptIn(RemovedCompilerArgument::class) JvmCompilerArguments.X_KLIB,
+                JvmCompilerArguments.X_KLIB,
                 JvmCompilerArguments.X_MODULE_PATH,
                     -> {
                     @Suppress("UNCHECKED_CAST")

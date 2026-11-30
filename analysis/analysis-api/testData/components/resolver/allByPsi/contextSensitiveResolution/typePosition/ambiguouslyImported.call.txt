@@ -140,7 +140,7 @@ KtNameReferenceExpression(212,216): 'Left'
   null
 
 KtNameReferenceExpression(220,221): 'x'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'x'.>
 
@@ -160,13 +160,12 @@ KtNameReferenceExpression(229,234): 'Right'
   null
 
 KtNameReferenceExpression(238,239): 'y'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaSmartCastedReceiverValue:
         original = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -183,14 +182,11 @@ KtNameReferenceExpression(238,239): 'y'
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/getOrElse1)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: MySealed
-            typeParameters: []
             visibility: PUBLIC
           type = MySealed
         type = MySealed.Right
@@ -246,7 +242,7 @@ KtNameReferenceExpression(287,291): 'Left'
   null
 
 KtNameReferenceExpression(295,296): 'x'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'x'.>
 
@@ -266,6 +262,6 @@ KtNameReferenceExpression(304,309): 'Right'
   null
 
 KtNameReferenceExpression(313,314): 'y'
-  KaSimpleCallResolutionError:
+  KaCallResolutionError:
     candidateCalls = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'y'.>

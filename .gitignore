@@ -25,7 +25,6 @@ build/
 !**/src/**/build
 !**/test/**/build
 !**/tests-gen/**/build
-!/third-party/java8-annotations/org/chromium/build
 *.iml
 !**/testData/**/*.iml
 .idea/artifacts
@@ -41,8 +40,7 @@ build/
 .idea/modules.xml
 .idea/gradle.xml
 .idea/compiler.xml
-.idea/inspectionProfiles/*
-!.idea/inspectionProfiles/idea_default.xml
+.idea/inspectionProfiles/profiles_settings.xml
 .idea/.name
 .idea/jarRepositories.xml
 .idea/csv-plugin.xml

@@ -1,5 +1,5 @@
 KtBinaryExpression(73,79): 'l += 1'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

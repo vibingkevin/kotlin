@@ -1,13 +1,11 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
 
-jvmToolchains {
-    jdkVersion = JdkMajorVersion.JDK_11_0
-    targetBytecodeVersion = JdkMajorVersion.JDK_11_0
-}
+kotlin.jvmToolchain(11)
 
 dependencies {
     embedded(project(":plugins:compose-compiler-plugin:compiler-hosted")) { isTransitive = false }

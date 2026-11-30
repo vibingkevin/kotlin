@@ -13,14 +13,7 @@ fun main(args: Array<String>) {
             testClass<AbstractIrKotlinKaptContextTest> {
                 model("kotlinRunner")
             }
-            testClass<AbstractKaptStubConverterJTreeTest>(
-                suiteTestClassName = "KaptStubConverterJTreeTestGenerated",
-            ) {
-                model("converter")
-            }
-            testClass<AbstractKaptStubConverterDirectTest>(
-                suiteTestClassName = "KaptStubConverterDirectTestGenerated",
-            ) {
+            testClass<AbstractKaptStubConverterTest> {
                 model("converter")
             }
         }

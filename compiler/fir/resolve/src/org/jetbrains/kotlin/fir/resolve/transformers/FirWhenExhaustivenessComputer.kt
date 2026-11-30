@@ -13,13 +13,14 @@ import org.jetbrains.kotlin.diagnostics.WhenMissingCase
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.declarations.FirEnumEntry
 import org.jetbrains.kotlin.fir.declarations.FirFile
-import org.jetbrains.kotlin.fir.declarations.collectAllSubclassesIfSealed
+import org.jetbrains.kotlin.fir.declarations.getSealedClassInheritors
 import org.jetbrains.kotlin.fir.declarations.utils.isEnumClass
 import org.jetbrains.kotlin.fir.declarations.utils.isExpect
 import org.jetbrains.kotlin.fir.declarations.utils.modality
 import org.jetbrains.kotlin.fir.expressions.*
 import org.jetbrains.kotlin.fir.expressions.impl.FirElseIfTrueCondition
 import org.jetbrains.kotlin.fir.resolve.*
+import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
 import org.jetbrains.kotlin.fir.resolve.transformers.WhenOnSealedClassExhaustivenessChecker.ConditionChecker.processBranch
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
@@ -338,7 +339,7 @@ private object WhenOnBooleanExhaustivenessChecker : WhenExhaustivenessChecker() 
         var containsFalse = false
     }
 
-    private fun recordValue(value: Any?, data: Flags): Unit = when (value) {
+    private fun recordValue(value: Any?, data: Flags) = when (value) {
         true -> data.containsTrue = true
         false -> data.containsFalse = true
         else -> {}
@@ -441,7 +442,7 @@ private object WhenOnSealedClassExhaustivenessChecker : WhenExhaustivenessChecke
         subjectType: ConeKotlinType,
         destination: MutableCollection<WhenMissingCase>
     ) {
-        val allSubclasses = subjectType.toClassSymbol()?.collectAllSubclassesIfSealed(c.session) ?: return
+        val allSubclasses = subjectType.toClassSymbol()?.collectAllSubclasses(c.session) ?: return
         val checkedSubclasses = mutableSetOf<FirClassSymbol<*>>()
         val info = Info(allSubclasses, checkedSubclasses, c.session)
 
@@ -498,7 +499,12 @@ private object WhenOnSealedClassExhaustivenessChecker : WhenExhaustivenessChecke
                 else -> return
             }
             val argument = equalityOperatorCall.arguments[1].unwrapSmartcastExpression() as? FirResolvedQualifier ?: return
-            val symbol = argument.accessedObjectSymbol ?: return
+            val firClass = (argument.qualifierSymbol as? FirRegularClassSymbol)?.fir
+            val symbol = if (firClass?.classKind == ClassKind.OBJECT) {
+                firClass.symbol
+            } else {
+                firClass?.companionObjectSymbol
+            } ?: return
 
             processBranch(symbol, isNegated, data)
         }
@@ -550,7 +556,7 @@ private object WhenOnSealedClassExhaustivenessChecker : WhenExhaustivenessChecke
         // ----- all functions below should be removed together with the `ImprovedExhaustivenessChecker` language feature -----
 
         private fun processBranchUsingSealedInheritors(symbolToCheck: FirClassSymbol<*>, isNegated: Boolean, info: Info) {
-            val subclassesOfType = symbolToCheck.collectAllSubclassesIfSealed(info.session)
+            val subclassesOfType = symbolToCheck.collectAllSubclasses(info.session)
             val supertypesWhichAreSealedInheritors = symbolToCheck.collectAllSuperclasses(info.session, info)
             if (subclassesOfType.none { it in info.allSubclasses } && supertypesWhichAreSealedInheritors.isEmpty()) {
                 return
@@ -569,6 +575,35 @@ private object WhenOnSealedClassExhaustivenessChecker : WhenExhaustivenessChecke
             return info.allSubclasses.filterIsInstance<FirRegularClassSymbol>().filterTo(mutableSetOf()) {
                 it.isSubclassOf(lookupTag, session, isStrict = true, lookupInterfaces = true)
             }
+        }
+    }
+
+    private fun FirClassSymbol<*>.collectAllSubclasses(session: FirSession): Set<FirClassSymbol<*>> {
+        return mutableSetOf<FirClassSymbol<*>>().apply { collectAllSubclassesTo(this, session) }
+    }
+
+    private fun FirClassSymbol<*>.collectAllSubclassesTo(
+        destination: MutableSet<FirClassSymbol<*>>,
+        session: FirSession,
+        visited: MutableSet<FirRegularClassSymbol> = mutableSetOf(),
+    ) {
+        if (this !is FirRegularClassSymbol) {
+            destination.add(this)
+            return
+        }
+        if (!visited.add(this)) return
+        when {
+            fir.modality == Modality.SEALED -> {
+                if (fir.isJavaNonAbstractSealed == true) {
+                    destination.add(this)
+                }
+
+                fir.getSealedClassInheritors(session).forEach {
+                    val symbol = session.symbolProvider.getClassLikeSymbolByClassId(it) as? FirRegularClassSymbol
+                    symbol?.collectAllSubclassesTo(destination, session, visited)
+                }
+            }
+            else -> destination.add(this)
         }
     }
 }

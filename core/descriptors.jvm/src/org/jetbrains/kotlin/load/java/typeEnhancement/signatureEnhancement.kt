@@ -119,7 +119,7 @@ class SignatureEnhancement(private val typeEnhancement: JavaTypeEnhancement) {
         }
 
         val ignoreDeclarationNullabilityAnnotations =
-            (isJspecifyOrChromiumEnabledInStrictMode(c.components.javaTypeEnhancementState)
+            (isJspecifyEnabledInStrictMode(c.components.javaTypeEnhancementState)
                     || memberContext.components.settings.ignoreNullabilityForErasedValueParameters)
                     && hasErasedValueParameters(this)
         val valueParameterEnhancements = annotationOwnerForMember.valueParameters.map { p ->

@@ -1,0 +1,8 @@
+package = platform.CameraKit.OH_Camera
+headers = ohcamera/camera.h ohcamera/camera_device.h ohcamera/camera_input.h ohcamera/camera_manager.h ohcamera/capture_session.h ohcamera/metadata_object_ext.h ohcamera/metadata_output.h ohcamera/photo_native.h ohcamera/photo_output.h ohcamera/preview_output.h ohcamera/video_output.h
+headerFilter = ohcamera/**
+depends = Image_NativeModule MediaAssetManager OH_NativeBuffer
+linkerOpts = -lohcamera
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

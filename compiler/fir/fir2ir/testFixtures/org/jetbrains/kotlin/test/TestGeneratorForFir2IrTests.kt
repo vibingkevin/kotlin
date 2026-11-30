@@ -14,45 +14,41 @@ import org.jetbrains.kotlin.test.runners.ir.AbstractFirLightTreeJvmIrSourceRange
 import org.jetbrains.kotlin.test.runners.ir.AbstractFirLightTreeJvmIrTextTest
 import org.jetbrains.kotlin.test.runners.ir.AbstractFirPsiJvmIrSourceRangesTest
 import org.jetbrains.kotlin.test.runners.ir.AbstractFirPsiJvmIrTextTest
+import org.jetbrains.kotlin.test.utils.CUSTOM_TEST_DATA_EXTENSION_PATTERN
 
 fun main(args: Array<String>) {
     val mainClassName = TestGeneratorUtil.getMainClassName()
     val testRoot = args[0]
+    val excludedCustomTestdataPattern = CUSTOM_TEST_DATA_EXTENSION_PATTERN
+    val k1BoxTestDir = listOf("multiplatform/k1")
+    val k2BoxTestDir = listOf("multiplatform/k2")
+    val excludedScriptDirs = listOf("script")
 
     generateTestGroupSuiteWithJUnit5(args, mainClassName) {
         testGroup(testRoot, testDataRoot = "compiler/testData/codegen") {
+            testClass<AbstractFirPsiCustomScriptCodegenTest> {
+                model("customScript", pattern = "^(.*)$")
+            }
+            testClass<AbstractFirLightTreeCustomScriptCodegenTest> {
+                model("customScript", pattern = "^(.*)$")
+            }
             testClass<AbstractFirLightTreeBlackBoxCodegenTest> {
-                model("box")
-                model("boxJvm")
-            }
-
-            testClass<AbstractValhallaPrimitivesBlackBoxSmokeTest> {
-                model("box")
-                model("boxJvm")
-            }
-
-            testClass<AbstractValhallaPrimitivesAndFullValueClassesBlackBoxSmokeTest> {
-                model("box")
-                model("boxJvm")
-            }
-
-            testClass<AbstractValhallaAllValuesBlackBoxSmokeTest> {
-                model("box")
-                model("boxJvm")
+                model("box", excludeDirs = k1BoxTestDir + excludedScriptDirs)
+                model("boxJvm", excludeDirs = k1BoxTestDir + excludedScriptDirs)
             }
 
             testClass<AbstractFirLightTreeHeaderModeCodegenTest> {
-                model("box")
-                model("boxJvm")
+                model("box", excludeDirs = k1BoxTestDir + excludedScriptDirs)
+                model("boxJvm", excludeDirs = k1BoxTestDir + excludedScriptDirs)
             }
 
             testClass<AbstractFirPsiBlackBoxCodegenTest> {
-                model("box")
-                model("boxJvm")
+                model("box", excludeDirs = k1BoxTestDir)
+                model("boxJvm", excludeDirs = k1BoxTestDir)
             }
             testClass<AbstractJvmLightTreeBlackBoxCodegenWithSeparateKmpCompilationTest> {
-                model("box/multiplatform/k2")
-                model("boxJvm/multiplatform/k2")
+                model("box/${k2BoxTestDir.first()}")
+                model("boxJvm/${k2BoxTestDir.first()}")
             }
 
             testClass<AbstractReflectionLegacyImplementationTest> {
@@ -60,7 +56,7 @@ fun main(args: Array<String>) {
                 model("boxJvm/reflection")
             }
 
-            testClass<AbstractReflectionK1MembersImplementationTest> {
+            testClass<AbstractNewReflectionFakeOverridesImplementationTest> {
                 model("box/reflection")
                 model("boxJvm/reflection")
             }
@@ -87,6 +83,14 @@ fun main(args: Array<String>) {
             testClass<AbstractFirLightTreeBlackBoxInlineCodegenTest> {
                 model("codegen/boxInline")
                 model("klib/syntheticAccessors")
+            }
+
+            testClass<AbstractComposeLikeFirLightTreeBlackBoxCodegenTest> {
+                model("codegen/composeLike")
+            }
+
+            testClass<AbstractComposeLikeFirLightTreeBytecodeTextTest> {
+                model("codegen/composeLikeBytecodeText")
             }
 
             testClass<AbstractFirLightTreeSteppingTest> {
@@ -123,6 +127,10 @@ fun main(args: Array<String>) {
 
             testClass<AbstractFirLightTreeAsmLikeInstructionListingTest> {
                 model("codegen/asmLike")
+            }
+
+            testClass<AbstractFirScriptCodegenTest> {
+                model("codegen/script", pattern = "^(.*)\\.kts?$", excludedPattern = excludedCustomTestdataPattern)
             }
 
             testClass<AbstractWriteSignatureTest> {
@@ -176,3 +184,4 @@ fun main(args: Array<String>) {
         }
     }
 }
+

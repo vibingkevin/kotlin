@@ -13,21 +13,17 @@ import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.descriptors.*
 import org.jetbrains.kotlin.descriptors.impl.ModuleDescriptorImpl
 import org.jetbrains.kotlin.ir.IrBuiltIns
-import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
 import org.jetbrains.kotlin.ir.declarations.*
+import org.jetbrains.kotlin.ir.declarations.impl.IrModuleFragmentImpl
 import org.jetbrains.kotlin.ir.overrides.IrExternalOverridabilityCondition
 import org.jetbrains.kotlin.ir.symbols.IrFieldSymbol
 import org.jetbrains.kotlin.ir.symbols.IrSymbol
-import org.jetbrains.kotlin.ir.symbols.isPublicApi
 import org.jetbrains.kotlin.ir.types.IrTypeSystemContext
 import org.jetbrains.kotlin.ir.util.DeclarationStubGenerator
 import org.jetbrains.kotlin.ir.util.IdSignature
 import org.jetbrains.kotlin.ir.util.KotlinMangler
 import org.jetbrains.kotlin.ir.util.SymbolTable
-import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
-import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
-import org.jetbrains.kotlin.ir.visitors.acceptVoid
 import org.jetbrains.kotlin.library.KotlinAbiVersion
 import org.jetbrains.kotlin.library.KotlinLibrary
 import org.jetbrains.kotlin.load.java.descriptors.JavaCallableMemberDescriptor
@@ -35,17 +31,16 @@ import org.jetbrains.kotlin.load.java.descriptors.JavaClassDescriptor
 import org.jetbrains.kotlin.load.java.lazy.descriptors.LazyJavaPackageFragment
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
-import org.jetbrains.kotlin.resolve.descriptorUtil.module
 
 @OptIn(ObsoleteDescriptorBasedAPI::class)
 class JKlibIrLinker(
-    private val module: ModuleDescriptor,
+    module: ModuleDescriptor,
     configuration: CompilerConfiguration,
     symbolTable: SymbolTable,
     val descriptorMangler: JKlibDescriptorMangler,
     private val typeSystemContextFactory: (IrBuiltIns) -> IrTypeSystemContext,
     private val externalOverridabilityConditions: List<IrExternalOverridabilityCondition>,
-) : KotlinIrLinker(configuration, symbolTable) {
+) : KotlinIrLinker(module, configuration, symbolTable, emptyList()) {
     lateinit var stubGenerator: DeclarationStubGenerator
     override val returnUnboundSymbolsIfSignatureNotFound
         get() = false
@@ -60,13 +55,8 @@ class JKlibIrLinker(
         return this is JavaClassDescriptor || this is JavaCallableMemberDescriptor || (containingDeclaration?.isJavaDescriptor() == true)
     }
 
-    override fun getDeclaration(symbol: IrSymbol): IrDeclaration? {
-        // TODO KT-89344 check if this condition is needed
-        if (!symbol.isPublicApi && symbol.hasDescriptor && !symbol.descriptor.isJavaDescriptor() &&
-            symbol.descriptor.module !== module
-        ) return null
-
-        return super.getDeclaration(symbol)
+    override fun platformSpecificSymbol(symbol: IrSymbol): Boolean {
+        return symbol.descriptor.isJavaDescriptor()
     }
 
     override val irMangler: KotlinMangler.IrMangler = JKlibIrMangler()
@@ -93,21 +83,21 @@ class JKlibIrLinker(
     override fun createTypeSystemContext(irBuiltIns: IrBuiltIns): IrTypeSystemContext =
         typeSystemContextFactory(irBuiltIns)
 
-    override fun isBuiltInModule(module: IrModuleFragment): Boolean =
-        module.descriptor === module.descriptor.builtIns.builtInsModule
+    override fun isBuiltInModule(moduleDescriptor: ModuleDescriptor): Boolean =
+        moduleDescriptor === moduleDescriptor.builtIns.builtInsModule
 
     override fun createModuleDeserializer(
-        moduleFragment: IrModuleFragment,
+        moduleDescriptor: ModuleDescriptor,
         klib: KotlinLibrary?,
         strategyResolver: (String) -> DeserializationStrategy,
     ): IrModuleDeserializer {
         if (klib == null) {
-            return MetadataJVMModuleDeserializer(moduleFragment)
+            return MetadataJVMModuleDeserializer(moduleDescriptor)
         }
 
         val libraryAbiVersion = klib.versions.abiVersion ?: KotlinAbiVersion.CURRENT
         return JKlibModuleDeserializer(
-            moduleFragment,
+            moduleDescriptor,
             klib,
             strategyResolver,
             libraryAbiVersion,
@@ -127,8 +117,8 @@ class JKlibIrLinker(
     }
 
     private inner class MetadataJVMModuleDeserializer(
-        moduleFragment: IrModuleFragment,
-    ) : IrModuleDeserializer(moduleFragment, KotlinAbiVersion.CURRENT) {
+        moduleDescriptor: ModuleDescriptor,
+    ) : IrModuleDeserializer(moduleDescriptor, KotlinAbiVersion.CURRENT) {
         override val klib: KotlinLibrary get() = error("'klib' is not available for ${this::class.java}")
 
         override fun contains(idSig: IdSignature): Boolean = resolveDescriptor(idSig) != null
@@ -136,7 +126,7 @@ class JKlibIrLinker(
         override fun getDefinedPackageNames(): Set<FqName>? = null
 
         private val descriptorFinder = DescriptorByIdSignatureFinderImpl(
-            moduleFragment.descriptor,
+            moduleDescriptor,
             descriptorMangler,
             DescriptorByIdSignatureFinderImpl.LookupMode.MODULE_ONLY,
         )
@@ -174,22 +164,27 @@ class JKlibIrLinker(
                 stubGenerator.generateMemberStub(symbol.descriptor)
             }
         }
+
+        override val moduleFragment: IrModuleFragment = IrModuleFragmentImpl(moduleDescriptor)
+
+        override val kind
+            get() = IrModuleDeserializerKind.SYNTHETIC
     }
     private inner class JKlibModuleDeserializer(
-        moduleFragment: IrModuleFragment,
+        moduleDescriptor: ModuleDescriptor,
         klib: KotlinLibrary,
         strategyResolver: (String) -> DeserializationStrategy,
         libraryAbiVersion: KotlinAbiVersion,
     ) : BasicIrModuleDeserializer(
         this,
-        moduleFragment,
+        moduleDescriptor,
         klib,
         strategyResolver,
         libraryAbiVersion,
     ) {
 
         private val descriptorByIdSignatureFinder = DescriptorByIdSignatureFinderImpl(
-            moduleFragment.descriptor,
+            moduleDescriptor,
             descriptorMangler,
             DescriptorByIdSignatureFinderImpl.LookupMode.MODULE_ONLY,
         )
@@ -206,7 +201,7 @@ class JKlibIrLinker(
                     // TODO(KT-88375): remove this when kotlin.Cloneable class descriptor is automatically initialized.
                     (isKotlinCloneable(idSig) && descriptorByIdSignatureFinder.findDescriptorBySignature(idSig) != null)
 
-        override fun getDefinedPackageNames(): Set<FqName> = getPackagesFqNames(moduleFragment.descriptor)
+        override fun getDefinedPackageNames(): Set<FqName> = getPackagesFqNames(moduleDescriptor)
 
         private fun getPackagesFqNames(module: ModuleDescriptor): Set<FqName> {
             val result = mutableSetOf<FqName>()
@@ -241,29 +236,32 @@ class JKlibIrLinker(
         }
     }
 
-    override fun postProcess(irBuiltIns: IrBuiltIns, inOrAfterLinkageStep: Boolean) {
-        super.postProcess(irBuiltIns, inOrAfterLinkageStep)
-        if (inOrAfterLinkageStep) {
-            clearFakeOverrideFields()
-        }
-    }
+    override fun createCurrentModuleDeserializer(
+        moduleFragment: IrModuleFragment,
+    ): IrModuleDeserializer = JvmCurrentModuleDeserializer(moduleFragment)
 
-    private fun clearFakeOverrideFields() {
-        val visitor = object : IrVisitorVoid() {
-            override fun visitElement(element: IrElement) {
-                element.acceptChildrenVoid(this)
-            }
+    private inner class JvmCurrentModuleDeserializer(
+        moduleFragment: IrModuleFragment,
+    ) : CurrentModuleDeserializer(moduleFragment) {
+        override fun declareIrSymbol(symbol: IrSymbol) {
+            val descriptor = symbol.descriptor
 
-            override fun visitProperty(declaration: IrProperty) {
-                if (declaration.isFakeOverride && declaration.getter == null) {
-                    declaration.backingField = null
+            if (descriptor.isJavaDescriptor()) {
+                // Wrap java declaration with lazy ir
+                if (symbol is IrFieldSymbol) {
+                    declareJavaFieldStub(symbol)
+                } else {
+                    stubGenerator.generateMemberStub(descriptor)
                 }
-                super.visitProperty(declaration)
+                return
             }
-        }
 
-        allModuleFragments.forEach {
-            it.acceptVoid(visitor)
+            if (descriptor.isCleanDescriptor()) {
+                stubGenerator.generateMemberStub(descriptor)
+                return
+            }
+
+            super.declareIrSymbol(symbol)
         }
     }
 }

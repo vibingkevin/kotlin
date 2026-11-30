@@ -5,7 +5,6 @@
 
 package org.jetbrains.kotlin.library.abi.impl
 
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet
 import org.jetbrains.kotlin.backend.common.serialization.*
 import org.jetbrains.kotlin.backend.common.serialization.encodings.*
@@ -13,7 +12,6 @@ import org.jetbrains.kotlin.backend.common.serialization.encodings.BinarySymbolD
 import org.jetbrains.kotlin.backend.common.serialization.encodings.BinarySymbolData.SymbolKind.TYPE_PARAMETER_SYMBOL
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.Modality
-import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
 import org.jetbrains.kotlin.ir.util.IdSignature
 import org.jetbrains.kotlin.ir.util.IdSignature.*
 import org.jetbrains.kotlin.ir.util.IdSignatureRenderer
@@ -30,6 +28,7 @@ import org.jetbrains.kotlin.library.components.irOrFail
 import org.jetbrains.kotlin.library.impl.BuiltInsPlatform
 import org.jetbrains.kotlin.library.loader.KlibLoader
 import org.jetbrains.kotlin.library.loader.reportLoadingProblemsIfAny
+import org.jetbrains.kotlin.library.metadata.isCInteropLibrary
 import org.jetbrains.kotlin.metadata.ProtoBuf
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.SpecialNames
@@ -40,6 +39,7 @@ import org.jetbrains.kotlin.types.Variance
 import org.jetbrains.kotlin.utils.*
 import org.jetbrains.kotlin.utils.addToStdlib.ifTrue
 import java.io.File
+import java.util.ServiceLoader
 import org.jetbrains.kotlin.backend.common.serialization.IrFlags as ProtoFlags
 import org.jetbrains.kotlin.backend.common.serialization.proto.IrClass as ProtoClass
 import org.jetbrains.kotlin.backend.common.serialization.proto.IrAnnotation as ProtoAnnotation
@@ -57,13 +57,6 @@ import org.jetbrains.kotlin.backend.common.serialization.proto.IrType as ProtoTy
 import org.jetbrains.kotlin.backend.common.serialization.proto.IrTypeParameter as ProtoTypeParameter
 import org.jetbrains.kotlin.backend.common.serialization.proto.IrValueParameter as ProtoValueParameter
 
-/** Origin names are serialized into every KLIB (`IrDeclarationBase.origin_name`) as [IrDeclarationOrigin.name]. */
-@OptIn(ExperimentalLibraryAbiReader::class)
-private val ABI_DECLARATION_ORIGINS_BY_IR_ORIGIN_NAME: Map<String, AbiDeclarationOrigin> = mapOf(
-    IrDeclarationOrigin.SYNTHETIC_ACCESSOR.name to AbiDeclarationOrigin.SYNTHETIC_ACCESSOR,
-    IrDeclarationOrigin.VERSION_OVERLOAD_WRAPPER.name to AbiDeclarationOrigin.VERSION_OVERLOAD_WRAPPER,
-)
-
 @ExperimentalLibraryAbiReader
 internal class LibraryAbiReaderImpl(libraryFile: File, filters: List<AbiReadingFilter>) {
     private val library: KotlinLibrary = run {
@@ -72,26 +65,38 @@ internal class LibraryAbiReaderImpl(libraryFile: File, filters: List<AbiReadingF
 
         val library = klibLoadingResult.librariesStdlibFirst.single()
         check(library.uniqueName.isNotEmpty()) { "Can't read unique name from manifest" }
-        check(library.ir != null) { "Library does not have IR" }
+        check(library.ir != null || library.isCInteropLibrary()) {
+            "Library does not have IR and is not a C-interop library"
+        }
 
         library
     }
+
+    private val isCInteropLibrary: Boolean get() = library.ir == null && library.isCInteropLibrary()
 
     private val compositeFilter: AbiReadingFilter.Composite? = if (filters.isNotEmpty()) AbiReadingFilter.Composite(filters) else null
 
     fun readAbi(): LibraryAbi {
         val supportedSignatureVersions = readSupportedSignatureVersions()
 
-        return LibraryAbi(
-            manifest = readManifest(),
-            uniqueName = library.uniqueName,
-            signatureVersions = supportedSignatureVersions,
-            topLevelDeclarations = LibraryDeserializer(
+        val topLevelDeclarations = if (isCInteropLibrary) {
+            val reader = ServiceLoader.load(InteropLibraryAbiReader::class.java, InteropLibraryAbiReader::class.java.classLoader)
+                .singleOrNull() ?: error("C interop ABI reading requires kotlin-klib-abi-reader on the classpath")
+            reader.readDeclarations(library, supportedSignatureVersions, compositeFilter)
+        } else {
+            LibraryDeserializer(
                 ir = library.irOrFail,
                 platform = library.builtInsPlatform,
                 supportedSignatureVersions = supportedSignatureVersions,
                 compositeFilter = compositeFilter
             ).deserialize()
+        }
+
+        return LibraryAbi(
+            manifest = readManifest(),
+            uniqueName = library.uniqueName,
+            signatureVersions = supportedSignatureVersions,
+            topLevelDeclarations = topLevelDeclarations,
         )
     }
 
@@ -110,7 +115,15 @@ internal class LibraryAbiReaderImpl(libraryFile: File, filters: List<AbiReadingF
     }
 
     private fun readSupportedSignatureVersions(): Set<AbiSignatureVersion> {
-        return library.versions.irSignatureVersions.mapTo(hashSetOf()) { AbiSignatureVersions.resolveByVersionNumber(it.number) }
+        val fromManifest = library.versions.irSignatureVersions.mapTo(hashSetOf()) {
+            AbiSignatureVersions.resolveByVersionNumber(it.number)
+        }
+        if (fromManifest.isNotEmpty()) return fromManifest
+        return if (isCInteropLibrary) {
+            setOf(AbiSignatureVersions.Supported.V1, AbiSignatureVersions.Supported.V2)
+        } else {
+            fromManifest
+        }
     }
 }
 
@@ -136,13 +149,6 @@ private class LibraryDeserializer(
 
     private inner class FileDeserializer(fileIndex: Int) {
         private val fileReader = IrLibraryFileFromBytes(IrKlibBytesSource(ir, fileIndex))
-
-        /**
-         * Reading a string from the KLIB string table decodes it anew every time, so origin names are resolved
-         * per *index* rather than per declaration. Strings in the table are deduplicated on serialization, so
-         * this map ends up holding one entry per distinct declaration origin in this file.
-         */
-        private val declarationOriginsByOriginNameIndex = Int2ObjectOpenHashMap<AbiDeclarationOrigin>()
 
         private val packageName: AbiCompoundName
         private val topLevelDeclarationIds: List<Int>
@@ -306,16 +312,6 @@ private class LibraryDeserializer(
             )
         }
 
-        /** The origin that [originNameIndex] stands for, or [AbiDeclarationOrigin.OTHER] if it is not a known one. */
-        private fun resolveDeclarationOrigin(originNameIndex: Int): AbiDeclarationOrigin {
-            declarationOriginsByOriginNameIndex.get(originNameIndex)?.let { return it }
-
-            val origin = ABI_DECLARATION_ORIGINS_BY_IR_ORIGIN_NAME[fileReader.string(originNameIndex)]
-                ?: AbiDeclarationOrigin.OTHER
-            declarationOriginsByOriginNameIndex.put(originNameIndex, origin)
-            return origin
-        }
-
         private fun deserializeFunction(
             proto: ProtoFunctionBase,
             isConstructor: Boolean,
@@ -323,7 +319,6 @@ private class LibraryDeserializer(
             parentTypeParameterResolver: TypeParameterResolver?
         ): AbiFunction? {
             val annotations = deserializeAnnotations(proto.base)
-            val declarationOrigin = resolveDeclarationOrigin(proto.base.originName)
 
             val containingProperty: ContainingEntity.Property?
             val containingClass: ContainingEntity.Class?
@@ -426,8 +421,7 @@ private class LibraryDeserializer(
                     signatures = deserializeIdSignature(proto.base.symbol).toAbiSignatures(),
                     annotations = annotations,
                     isInline = flags.isInline,
-                    valueParameters = allValueParameters.compact(),
-                    declarationOrigin = declarationOrigin,
+                    valueParameters = allValueParameters.compact()
                 )
             } else {
                 // Show only a non-trivial return type for the others.
@@ -445,7 +439,6 @@ private class LibraryDeserializer(
                     valueParameters = allValueParameters.compact(),
                     returnType = nonTrivialReturnType,
                     companionExtensionsClass = companionExtension,
-                    declarationOrigin = declarationOrigin,
                 )
             }
         }

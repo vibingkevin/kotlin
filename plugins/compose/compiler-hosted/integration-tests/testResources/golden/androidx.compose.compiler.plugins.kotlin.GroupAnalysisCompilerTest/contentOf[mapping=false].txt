@@ -30,7 +30,7 @@ private fun contentOf(
 ========= FunctionMeta: true, OptimizeGroups: true =========
 ComposableSingletons$TestKt {
     file: Test.kt
-    _get_lambda_412467906_$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+    lambda_412467906$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
         Root { key: <key>, line: 21 }
 }
 
@@ -38,17 +38,12 @@ TestKt {
     file: Test.kt
     contentOf$lambda$0(Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
         Root { key: <key>, line: 11 }
-        ReplaceGroup { key: <key>, line: 12 }
-        ReplaceGroup { key: <key>, line: 13 }
         ReplaceGroup { key: <key>, line: 13 }
         ReplaceGroup { key: <key>, line: 13 }
         ReplaceGroup { key: <key>, line: 14 }
         ReplaceGroup { key: <key>, line: 14 }
-        ReplaceGroup { key: <key>, line: 14 }
         ReplaceGroup { key: <key>, line: 15 }
         ReplaceGroup { key: <key>, line: 15 }
-        ReplaceGroup { key: <key>, line: 15 }
-        ReplaceGroup { key: <key>, line: 16 }
         ReplaceGroup { key: <key>, line: 18 }
         ReplaceGroup { key: <key>, line: 18 }
 }
@@ -56,7 +51,7 @@ TestKt {
 ========= FunctionMeta: false, OptimizeGroups: true =========
 ComposableSingletons$TestKt {
     file: Test.kt
-    _get_lambda_412467906_$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+    lambda_412467906$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
         Root { key: <key>, line: 21 }
 }
 
@@ -64,17 +59,12 @@ TestKt {
     file: Test.kt
     contentOf$lambda$0(Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
         Root { key: <key>, line: 11 }
-        ReplaceGroup { key: <key>, line: 12 }
-        ReplaceGroup { key: <key>, line: 13 }
         ReplaceGroup { key: <key>, line: 13 }
         ReplaceGroup { key: <key>, line: 13 }
         ReplaceGroup { key: <key>, line: 14 }
         ReplaceGroup { key: <key>, line: 14 }
-        ReplaceGroup { key: <key>, line: 14 }
         ReplaceGroup { key: <key>, line: 15 }
         ReplaceGroup { key: <key>, line: 15 }
-        ReplaceGroup { key: <key>, line: 15 }
-        ReplaceGroup { key: <key>, line: 16 }
         ReplaceGroup { key: <key>, line: 18 }
         ReplaceGroup { key: <key>, line: 18 }
 }
@@ -82,7 +72,7 @@ TestKt {
 ========= FunctionMeta: true, OptimizeGroups: false =========
 ComposableSingletons$TestKt {
     file: Test.kt
-    _get_lambda_412467906_$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+    lambda_412467906$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
         Root { key: <key>, line: 21 }
 }
 
@@ -100,7 +90,7 @@ TestKt {
 ========= FunctionMeta: false, OptimizeGroups: false =========
 ComposableSingletons$TestKt {
     file: Test.kt
-    _get_lambda_412467906_$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+    lambda_412467906$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
         Root { key: <key>, line: 21 }
 }
 

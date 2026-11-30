@@ -32,7 +32,6 @@ import org.jetbrains.kotlin.fir.symbols.impl.FirCallableSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirFunctionSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirValueParameterSymbol
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.declarations.toAnnotationClassId
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.Name
 import java.util.concurrent.ConcurrentHashMap
@@ -175,13 +174,7 @@ fun FirCallableSymbol<*>.parameters(): List<FirValueParameterSymbol> =
 context(session: FirSession)
 private fun FirCallableSymbol<*>.fileScopeTarget(): Item? {
     fun findFileScope(element: FirElement): Item? =
-        (element as? FirFile)?.targetsFromAnnotations()?.let { targets ->
-            when {
-                targets.size == 1 -> Token(targets.first())
-                targets.size > 1 -> Open(-1, constraints = Constraints.restrictedTo(targets))
-                else -> null
-            }
-        } ?: element.parent?.let { findFileScope(it) }
+        (element as? FirFile)?.compositionTarget()?.let { Token(it) } ?: element.parent?.let { findFileScope(it) }
     return findFileScope(fir)
 }
 
@@ -191,24 +184,15 @@ fun FirCallableSymbol<*>.declaredScheme() =
         ComposeClassIds.ComposableInferredTarget,
         ComposeFqNames.ComposableInferredTargetSchemeArgument
     ) as? String)?.let {
-        val positional = annotationArgument(
-            ComposeClassIds.ComposableInferredTargetConstraints,
-            ComposeFqNames.ComposableInferredTargetConstraintsPositionalArgument
-        ) as String?
-        val indexed = annotationArgument(
-            ComposeClassIds.ComposableInferredTargetConstraints,
-            ComposeFqNames.ComposableInferredTargetConstraintsIndexedArgument
-        ) as String?
-        deserializeScheme(it, positional, indexed)
+        deserializeScheme(it)
     }
 
 context(session: FirSession)
 fun FirCallableSymbol<*>.schemeItem(): Item {
-    val targets = targetsFromAnnotations()
+    val explicitTarget = compositionTarget()
     val explicitOpen = compositionOpenTarget()
     return when {
-        targets.size == 1 -> Token(targets.first())
-        targets.size > 1 -> Open(explicitOpen ?: -1, constraints = Constraints.restrictedTo(targets))
+        explicitTarget != null -> Token(explicitTarget)
         explicitOpen != null -> Open(explicitOpen)
         else -> Open(-1, isUnspecified = true)
     }
@@ -216,26 +200,18 @@ fun FirCallableSymbol<*>.schemeItem(): Item {
 
 @OptIn(SymbolInternals::class)
 context(session: FirSession)
-fun FirCallableSymbol<*>.targetsFromAnnotations(): Set<String> {
-    val targets = mutableSetOf<String>()
+fun FirCallableSymbol<*>.compositionTarget(): String? {
+    val annotationArg = annotationArgument(ComposeClassIds.ComposableTarget, ComposeFqNames.ComposableTargetApplierArgument) as? String
+    if (annotationArg != null) return annotationArg
 
     if (this is FirValueParameterSymbol) {
-        resolvedReturnTypeRef.coneType.typeAnnotations.forEach { annotation ->
-            annotation.targetName()?.let { targets.add(it) }
-        }
-    } else {
-        annotations.forEach { annotation ->
-            annotation.targetName()?.let { targets.add(it) }
-        }
+        val paramTarget = resolvedReturnType.typeAnnotations.firstNotNullOfOrNull { it.resolvedType.targetName() }
+        if (paramTarget != null) return paramTarget
     }
 
-    return targets
+    return annotations.firstNotNullOfOrNull { it.resolvedType.targetName() }
 }
 
-/**
- * If the class corresponding to this type is annotated with `ComposableTargetMarker`, returns the
- * fully qualified name of the class. Otherwise, returns null.
- */
 context(session: FirSession)
 fun ConeKotlinType.targetName(): String? = toClassSymbol(session)?.let { cls ->
     cls.annotationArgument(ComposeClassIds.ComposableTargetMarker, ComposeFqNames.ComposableTargetMarkerDescriptionName)?.let {
@@ -253,27 +229,21 @@ fun FirBasedSymbol<*>.annotationArgument(classId: ClassId, argumentName: Name) =
 
 @OptIn(SymbolInternals::class)
 context(session: FirSession)
-fun FirAnnotationContainer.targetsFromAnnotations(): Set<String> = annotations.mapNotNull { annotation ->
-    annotation.targetName()
-}.toSet()
+fun FirAnnotationContainer.compositionTarget(): String? =
+    annotationArgument(ComposeClassIds.ComposableTarget, ComposeFqNames.ComposableTargetApplierArgument) as? String ?: run {
+        annotations.firstNotNullOfOrNull {
+            it.resolvedType.targetName()
+        }
+    }
+
+context(session: FirSession)
+fun FirAnnotationContainer.annotationArgument(classId: ClassId, argumentName: Name) =
+    getAnnotationByClassId(classId, session)?.argument(argumentName)
 
 fun FirAnnotation.argument(name: Name): Any? = argumentMapping.mapping[name]?.let {
     if ((it.resolvedType.isString || it.resolvedType.isPrimitive) && it is FirLiteralExpression)
         it.value
     else null
-}
-
-/**
- * If this is a `ComposableTarget` annotation, or the class of this annotation is annotated with
- * `ComposableTargetMarker`, returns the corresponding target name. Otherwise, returns null.
- */
-context(session: FirSession)
-fun FirAnnotation.targetName(): String? {
-    return if (toAnnotationClassId(session) == ComposeClassIds.ComposableTarget) {
-        argument(ComposeFqNames.ComposableTargetApplierArgument) as? String
-    } else {
-        resolvedType.targetName()
-    }
 }
 
 object ComposableTargetChecker : FirFunctionCallChecker(MppCheckerKind.Common) {
@@ -336,33 +306,17 @@ internal class FirApplierInferencer(
             override fun referencedContainerOf(node: FirInferenceNode): FirInferenceNode? = node.referenceContainer
         },
         errorReporter = object : ErrorReporter<FirInferenceNode> {
-            private fun descriptionFrom(effectiveAllowedTokens: Set<String>): String =
+            private fun descriptionFrom(token: String): String =
                 with(session) {
-                    val descriptionsOrFqNamesOfTokens = effectiveAllowedTokens.map {
-                        val symbol = symbolProvider.getClassLikeSymbolByClassId(ClassId.fromString(it.replace('.', '/')))
-                        val description = symbol?.annotationArgument(
-                            ComposeClassIds.ComposableTargetMarker,
-                            ComposeFqNames.ComposableTargetMarkerDescriptionName
-                        ) as? String
-                        description ?: it
-                    }
-                    if (descriptionsOrFqNamesOfTokens.size == 1) {
-                        descriptionsOrFqNamesOfTokens.first()
-                    } else {
-                        val sb = StringBuilder()
-                        descriptionsOrFqNamesOfTokens.forEachIndexed { index, value ->
-                            sb.append(value)
-                            if (index < descriptionsOrFqNamesOfTokens.size - 2) {
-                                sb.append(", ")
-                            } else if (index == descriptionsOrFqNamesOfTokens.size - 2) {
-                                sb.append(" or ")
-                            }
-                        }
-                        sb.toString()
-                    }
+                    val symbol = symbolProvider.getClassLikeSymbolByClassId(ClassId.fromString(token.replace('.', '/')))
+                    val description = symbol?.annotationArgument(
+                        ComposeClassIds.ComposableTargetMarker,
+                        ComposeFqNames.ComposableTargetMarkerDescriptionName
+                    ) as? String
+                    description ?: token
                 }
 
-            override fun reportCallError(node: FirInferenceNode, expected: Set<String>, received: Set<String>) {
+            override fun reportCallError(node: FirInferenceNode, expected: String, received: String) {
                 if (expected != received) {
                     val expectedDescription = descriptionFrom(expected)
                     val receivedDescription = descriptionFrom(received)
@@ -377,18 +331,14 @@ internal class FirApplierInferencer(
                 }
             }
 
-            override fun reportParameterError(node: FirInferenceNode, index: Int, expected: Set<String>, received: Set<String>) {
-                if (expected != received) {
-                    val expectedDescription = descriptionFrom(expected)
-                    val receivedDescription = descriptionFrom(received)
-                    with(context) {
-                        reporter.reportOn(
-                            source = node.element.source,
-                            factory = ComposeErrors.COMPOSE_APPLIER_PARAMETER_MISMATCH,
-                            a = expectedDescription,
-                            b = receivedDescription,
-                        )
-                    }
+            override fun reportParameterError(node: FirInferenceNode, index: Int, expected: String, received: String) {
+                with(context) {
+                    reporter.reportOn(
+                        source = node.element.source,
+                        factory = ComposeErrors.COMPOSE_APPLIER_PARAMETER_MISMATCH,
+                        a = expected,
+                        b = received
+                    )
                 }
             }
 

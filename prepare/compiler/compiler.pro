@@ -35,10 +35,6 @@
 -dontwarn com.sun.jna.WString
 -dontwarn dk.brics.automaton.*
 -dontwarn java.lang.invoke.MethodHandle
-# VarHandleWrapperImpl is a multi-release (JDK 9+) class that uses java.lang.invoke.VarHandle
-# and MethodHandles.privateLookupIn, which are absent from the JDK 8 library jars ProGuard
-# runs against, so suppress its unresolved-reference warnings.
--dontwarn com.intellij.concurrency.VarHandleWrapperImpl
 -dontwarn io.vavr.*
 -dontwarn javax.crypto.**
 -dontwarn kotlinx.collections.immutable.*
@@ -60,26 +56,6 @@
 -dontwarn org.w3c.dom.ElementTraversal
 -dontwarn org.xerial.snappy.SnappyBundleActivator
 -dontwarn gnu.trove.TObjectHashingStrategy
-
-# Section after upgrade to SDK 261
-# com.intellij.platform.eel.EelLowLevelObjectsPool uses java.nio.ByteBuffer.clear which cannot be found
-# com.intellij.platform.eel.EelProxyImplKt uses the same clear method and also java.nio.ByteBuffer.flip, also cannot be found
--dontwarn java.nio.ByteBuffer
-# com.intellij.util.text.JvmKt uses java.nio.CharBuffer.position which cannot be found
--dontwarn java.nio.CharBuffer
-# The following classes are using CoroutineDispatcher returning method limitedParallelism which cannot be found:
-# com.intellij.openapi.diagnostic.AsyncLog, com.intellij.openapi.progress.ContextKt,
-# com.intellij.platform.eel.RealEelProxy, com.intellij.platform.util.coroutines.DispatchersKt,
-# com.intellij.platform.util.coroutines.NamedDispatcher, com.intellij.util.io.BlockingKt
--dontwarn kotlinx.coroutines.CoroutineDispatcher
-# some JDK 1.8 intellij modules illegally use List.removeLast()
-# com.intellij.java.syntax.parser.JavaDocParser was hijacked to fix exceptions in some CliTestGenerated
-# for the remaining two is not known, if the usages are dangerous
-# com.intellij.ide.plugins.PluginDescriptorLoader, com.intellij.platform.eel.path.ArrayListEelAbsolutePath
--dontwarn java.util.List
-# Used by some intellij classes, e.g. by com.intellij.platform.syntax.extensions.impl.ExtensionRegistryHolderJvmKt
-# In fact we don't need this one in runtime
--dontwarn fleet.util.multiplatform.Actual
 
 # Some annotations from intellijCore/annotations.jar are not presented in org.jetbrains.annotations
 -dontwarn org.jetbrains.annotations.*
@@ -198,9 +174,6 @@
 
 # for j2k
 -keep class com.intellij.codeInsight.NullableNotNullManager { public protected *; }
-
-# for Swift Export
--keep class com.intellij.lang.LanguageExtensionPoint { *; }
 
 # for gradle (see KT-12549)
 -keep class com.intellij.lang.properties.charset.Native2AsciiCharsetProvider { *; }
@@ -368,10 +341,6 @@
     public static void deleteRecursively(java.nio.file.Path);
 }
 
-# Used indirectly e.g. from LanguageLevel.<clinit>
--keepclassmembers class com.intellij.AbstractBundle {
-    java.util.function.Supplier getLazyMessage(java.lang.String,java.lang.Object[]);
-}
 
 # This is used from standalone analysis API, which is NOT a part of the compiler but is bundled into kotlin-annotation-processing.
 -keepclassmembers class com.intellij.openapi.vfs.VirtualFileManager {
@@ -379,9 +348,6 @@
 }
 -keepclassmembers class com.intellij.openapi.application.Application {
     void addApplicationListener(com.intellij.openapi.application.ApplicationListener, com.intellij.openapi.Disposable);
-}
--keepclassmembers class com.intellij.util.messages.impl.PluginListenerDescriptor {
-    public *;
 }
 -keep class com.intellij.openapi.extensions.ExtensionPointName {
     java.util.List getExtensionList(com.intellij.openapi.extensions.AreaInstance);
@@ -447,14 +413,3 @@
 -dontwarn kotlinx.coroutines.internal.intellij.IntellijCoroutines
 
 -dontwarn org.jetbrains.kotlin.buildtools.internal.cri.**
-
-# Multiplatform parsing section
-# It seems that proguard cannot work with MPP libs properly
-# Currently mentioned classes are effectively unused,
-# as we need only multiplatform-parsing:jvmMain and not :common
-# TODO: recheck that everything works properly after KT-86282 done
--dontwarn fleet.com.intellij.multiplatform.util.fastutil.ints.**
--dontwarn org.jetbrains.kotlin.kmp.parser.utils.**
--keep class com.intellij.platform.syntax.parser.SyntaxTreeBuilder {
-    public *;
-}

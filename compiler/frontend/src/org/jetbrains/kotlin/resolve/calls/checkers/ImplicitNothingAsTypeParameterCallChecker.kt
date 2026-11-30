@@ -194,8 +194,6 @@ object ImplicitNothingAsTypeParameterCallChecker : CallChecker {
     }
 
     override fun check(resolvedCall: ResolvedCall<*>, reportOn: PsiElement, context: CallCheckerContext) {
-        if (!checkByReturnPositionWithoutExpected(resolvedCall, reportOn, context)) {
-            checkAgainstNotNothingExpectedType(resolvedCall, context)
-        }
+        checkByReturnPositionWithoutExpected(resolvedCall, reportOn, context) || checkAgainstNotNothingExpectedType(resolvedCall, context)
     }
 }

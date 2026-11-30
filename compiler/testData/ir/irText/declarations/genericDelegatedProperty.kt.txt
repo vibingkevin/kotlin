@@ -1,28 +1,10 @@
 var <T : Any?> C<T>.genericDelegatedProperty: Int /* by */
   field = Delegate
   get(): Int {
-    return #genericDelegatedProperty$delegate.getValue(thisRef = <this>, kProp = KMutableProperty1<C<T>, Int>(
-      /* bound = */ [],
-      /* getter = */      local fun(p0: C<T>): Int {
-        return <get-genericDelegatedProperty><T>(/* <this> = p0 */)
-      }
-      /* setter = */      local fun(p0: C<T>, value: Int) {
-        return <set-genericDelegatedProperty><T>(/* <this> = p0, */ <set-?> = value)
-      }
-    )
-)
+    return #genericDelegatedProperty$delegate.getValue(thisRef = <this>, kProp = ::genericDelegatedProperty/*<T>() */)
   }
   set(<set-?>: Int) {
-    return #genericDelegatedProperty$delegate.setValue(thisRef = <this>, kProp = KMutableProperty1<C<T>, Int>(
-      /* bound = */ [],
-      /* getter = */      local fun(p0: C<T>): Int {
-        return <get-genericDelegatedProperty><T>(/* <this> = p0 */)
-      }
-      /* setter = */      local fun(p0: C<T>, value: Int) {
-        return <set-genericDelegatedProperty><T>(/* <this> = p0, */ <set-?> = value)
-      }
-    )
-, newValue = <set-?>)
+    return #genericDelegatedProperty$delegate.setValue(thisRef = <this>, kProp = ::genericDelegatedProperty/*<T>() */, newValue = <set-?>)
   }
 
 class C<T : Any?> {

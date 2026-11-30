@@ -1,51 +1,46 @@
-import gradle.addKgpGradleApiDependency
 import plugins.KotlinBuildPublishingPlugin.Companion.ADHOC_COMPONENT_NAME
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     `java-test-fixtures`
     `maven-publish`
     id("org.jetbrains.kotlinx.binary-compatibility-validator")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 configureKotlinCompileTasksGradleCompatibility()
 
-kotlin {
-    coreLibrariesVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation.get()
-    compilerOptions {
-        optIn.add("org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi")
-    }
+kotlin.sourceSets.configureEach {
+    languageSettings.optIn("org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi")
 }
 
 dependencies {
-    // 'kotlin.coreLibrariesVersion' usage caused by KT-71443
-    compileOnly(kotlin("stdlib", kotlin.coreLibrariesVersion))
+    val coreDepsVersion = libs.versions.kotlin.`for`.gradle.plugins.compilation.get()
+    compileOnly(kotlin("stdlib", coreDepsVersion))
     api(project(":kotlin-tooling-core"))
     api(project(":kotlin-gradle-plugin-annotations"))
-
-    addKgpGradleApiDependency("testCompileOnly")
-
+    testImplementation(gradleApi())
+    testImplementation(gradleKotlinDsl())
     testImplementation(project(":kotlin-gradle-plugin"))
     testImplementation(project(":kotlin-gradle-plugin-idea-proto"))
-    testImplementation(kotlin("stdlib"))
-    testImplementation(kotlin("reflect"))
-    testImplementation(kotlin("test-junit5"))
+    testImplementation(kotlin("stdlib", coreDepsVersion))
+    testImplementation(kotlin("test-junit5", coreDepsVersion))
     testImplementation(libs.junit.jupiter.params)
+
     testImplementation("org.reflections:reflections:0.10.2") {
         because("Tests on the object graph are performed. This library will find implementations of interfaces at runtime")
     }
-    testRuntimeOnly(gradleApi())
 
-    addKgpGradleApiDependency("testFixturesCompileOnly")
+    testFixturesImplementation(gradleApi())
+    testFixturesImplementation(gradleKotlinDsl())
     testFixturesImplementation(project(":kotlin-tooling-core"))
     testFixturesImplementation(project(":kotlin-gradle-plugin-idea-proto"))
-    // 'kotlin.coreLibrariesVersion' usage caused by KT-71443
-    testFixturesImplementation(kotlin("stdlib", kotlin.coreLibrariesVersion))
-    testFixturesImplementation(kotlin("reflect", kotlin.coreLibrariesVersion))
-    testFixturesImplementation(kotlin("test", kotlin.coreLibrariesVersion)) // no test annotations, only assertions are needed
+    testFixturesImplementation(kotlin("stdlib", coreDepsVersion))
+    testFixturesImplementation(kotlin("test", coreDepsVersion)) // no test annotations, only assertions are needed
 }
 
 
@@ -87,5 +82,5 @@ tasks {
 }
 
 projectTests {
-    testTask()
+    testTask(jUnitMode = JUnitMode.JUnit5)
 }

@@ -9,12 +9,10 @@ import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.diagnostics.DiagnosticReporter
-import org.jetbrains.kotlin.diagnostics.KtDiagnosticFactory3
 import org.jetbrains.kotlin.diagnostics.SourceElementPositioningStrategies
 import org.jetbrains.kotlin.diagnostics.reportOn
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.analysis.checkers.MppCheckerKind
-import org.jetbrains.kotlin.fir.analysis.checkers.containsErrorTypes
 import org.jetbrains.kotlin.fir.analysis.checkers.context.CheckerContext
 import org.jetbrains.kotlin.fir.analysis.checkers.getModifierList
 import org.jetbrains.kotlin.fir.analysis.checkers.hasModifier
@@ -167,14 +165,12 @@ object FirExpectActualDeclarationChecker : FirBasicDeclarationChecker(MppChecker
             declaration.hasActualModifier() &&
             expectedSingleCandidate.isFakeOverride(expectContainingClass, expectActualMatchingContext)
         ) {
-            if (!declaration.containsErrorTypes()) {
-                reporter.reportOn(
-                    source,
-                    FirErrors.ACTUAL_WITHOUT_EXPECT,
-                    symbol,
-                    matchingCompatibilityToMembersMap
-                )
-            }
+            reporter.reportOn(
+                source,
+                FirErrors.ACTUAL_WITHOUT_EXPECT,
+                symbol,
+                matchingCompatibilityToMembersMap
+            )
             return
         }
 
@@ -366,7 +362,7 @@ object FirExpectActualDeclarationChecker : FirBasicDeclarationChecker(MppChecker
             .sortedBy { it.name.asString() }
             .toList()
 
-        if (filesWithMatchedExpects.size > 1 && LanguageFeature.AllowMultipleExpectsForSingleActual.isDisabled()) {
+        if (filesWithMatchedExpects.size > 1) {
             reporter.reportOn(
                 actualDeclaration.source,
                 FirErrors.AMBIGUOUS_EXPECTS,
@@ -420,7 +416,7 @@ object FirExpectActualDeclarationChecker : FirBasicDeclarationChecker(MppChecker
                 .contains(symbol.correspondingValueParameterFromPrimaryConstructor)
 }
 
-private fun ExpectActualIncompatibility<*>.toDiagnostic(): KtDiagnosticFactory3<FirBasedSymbol<*>, FirBasedSymbol<*>, String> = when (this) {
+private fun ExpectActualIncompatibility<*>.toDiagnostic() = when (this) {
     ExpectActualIncompatibility.ActualFunctionWithOptionalParameters -> error("unreachable")
     is ExpectActualIncompatibility.ClassScopes<*> -> error("unreachable")
     ExpectActualIncompatibility.IgnorabilityIsDifferent -> error("Should be handled before")
@@ -442,7 +438,6 @@ private fun ExpectActualIncompatibility<*>.toDiagnostic(): KtDiagnosticFactory3<
     ExpectActualIncompatibility.PropertyKind -> FirErrors.EXPECT_ACTUAL_INCOMPATIBLE_PROPERTY_KIND
     ExpectActualIncompatibility.PropertyLateinitModifier -> FirErrors.EXPECT_ACTUAL_INCOMPATIBLE_PROPERTY_LATEINIT_MODIFIER
     ExpectActualIncompatibility.ReturnType -> FirErrors.EXPECT_ACTUAL_INCOMPATIBLE_RETURN_TYPE
-    ExpectActualIncompatibility.EqualityBoundsAreDifferent -> FirErrors.EXPECT_ACTUAL_INCOMPATIBLE_EQUALITY_BOUNDS
     ExpectActualIncompatibility.Supertypes -> FirErrors.EXPECT_ACTUAL_INCOMPATIBLE_SUPERTYPES
     ExpectActualIncompatibility.TypeParameterNames -> FirErrors.EXPECT_ACTUAL_INCOMPATIBLE_TYPE_PARAMETER_NAMES
     ExpectActualIncompatibility.TypeParameterReified -> FirErrors.EXPECT_ACTUAL_INCOMPATIBLE_TYPE_PARAMETER_REIFIED

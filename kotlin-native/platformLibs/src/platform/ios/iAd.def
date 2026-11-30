@@ -2,7 +2,6 @@ depends = CFCGTypes CFNetwork CoreFoundation CoreFoundationBase Foundation Secur
 language = Objective-C
 package = platform.iAd
 modules = iAd
-apiNotesSwiftName = true
 
 compilerOpts = -framework iAd
 linkerOpts = -framework iAd

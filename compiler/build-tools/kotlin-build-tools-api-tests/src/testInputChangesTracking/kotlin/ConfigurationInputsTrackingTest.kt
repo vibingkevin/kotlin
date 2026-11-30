@@ -20,44 +20,37 @@ import org.jetbrains.kotlin.buildtools.api.arguments.enums.JvmTarget
 import org.jetbrains.kotlin.buildtools.tests.CompilerExecutionStrategyConfiguration
 import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertLogContainsPatterns
 import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertLogDoesNotContainPatterns
-import org.jetbrains.kotlin.buildtools.tests.compilation.model.AbstractProject
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.BtaV2StrategyAgnosticCompilationTest
-import org.jetbrains.kotlin.buildtools.tests.compilation.model.BtaV2StrategyAndPlatformAgnosticCompilationTest
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.LogLevel
-import org.jetbrains.kotlin.buildtools.tests.compilation.model.MetadataProject
-import org.jetbrains.kotlin.buildtools.tests.compilation.model.ProjectCreator
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.jvmProject
 import org.jetbrains.kotlin.test.TestMetadata
-import org.junit.jupiter.api.Assumptions.assumeFalse
 import org.junit.jupiter.api.DisplayName
 
 class ConfigurationInputsTrackingTest : BaseCompilationTest() {
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("First build forces non-incremental rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testFirstBuildForcesNonIncrementalRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testFirstBuildForcesNonIncrementalRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
                 icOptionsConfigAction = { it[TRACK_CONFIGURATION_INPUTS] = true },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.UNKNOWN_CHANGES_IN_GRADLE_INPUTS.readableString}".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Subsequent build with unchanged config stays incremental")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testSubsequentBuildWithUnchangedConfigStaysIncremental(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testSubsequentBuildWithUnchangedConfigStaysIncremental(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -69,7 +62,7 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
@@ -92,7 +85,7 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
                 compilationConfigAction = { it.compilerArguments[JvmCompilerArguments.JVM_TARGET] = JvmTarget.JVM_11 },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.COMPILER_ARGS_CHANGED.readableString}".toRegex(),
                 )
             }
@@ -116,19 +109,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
                 compilationConfigAction = { it.compilerArguments[JvmCompilerArguments.JVM_TARGET] = JvmTarget.JVM_17 },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.COMPILER_ARGS_CHANGED.readableString}".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Removing a tracked compiler arg triggers rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testCompilerArgsRemovalTriggersNonIncrementalRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testCompilerArgsRemovalTriggersNonIncrementalRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -140,19 +132,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
                 icOptionsConfigAction = { it[TRACK_CONFIGURATION_INPUTS] = true },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.COMPILER_ARGS_CHANGED.readableString}".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Adding a non-tracked compiler arg does not trigger rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testNonTrackedCompilerArgAdditionDoesNotTriggerRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testNonTrackedCompilerArgAdditionDoesNotTriggerRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -165,19 +156,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Changing a non-tracked compiler arg does not trigger rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testNonTrackedCompilerArgChangeDoesNotTriggerRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testNonTrackedCompilerArgChangeDoesNotTriggerRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -191,19 +181,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Removing a non-tracked compiler arg does not trigger rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testNonTrackedCompilerArgRemovalDoesNotTriggerRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testNonTrackedCompilerArgRemovalDoesNotTriggerRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -216,7 +205,7 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
@@ -224,12 +213,11 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
     }
 
     @OptIn(ExperimentalCompilerArgument::class)
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Adding a tracked IC config option triggers rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testIcConfigAdditionTriggersNonIncrementalRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testIcConfigAdditionTriggersNonIncrementalRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -243,7 +231,7 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
                 },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.INCREMENTAL_COMPILATION_CONFIGURATION_CHANGED.readableString}".toRegex(),
                 )
             }
@@ -251,12 +239,11 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
     }
 
     @OptIn(ExperimentalCompilerArgument::class)
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Changing a tracked IC config value triggers rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testIcConfigChangeTriggersNonIncrementalRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testIcConfigChangeTriggersNonIncrementalRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -273,7 +260,7 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
                 },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.INCREMENTAL_COMPILATION_CONFIGURATION_CHANGED.readableString}".toRegex(),
                 )
             }
@@ -281,12 +268,11 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
     }
 
     @OptIn(ExperimentalCompilerArgument::class)
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Removing a tracked IC config option triggers rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testIcConfigRemovalTriggersNonIncrementalRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testIcConfigRemovalTriggersNonIncrementalRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -300,19 +286,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
                 icOptionsConfigAction = { it[TRACK_CONFIGURATION_INPUTS] = true },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.INCREMENTAL_COMPILATION_CONFIGURATION_CHANGED.readableString}".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Adding a non-tracked IC config option does not trigger rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testNonTrackedIcConfigAdditionDoesNotTriggerRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testNonTrackedIcConfigAdditionDoesNotTriggerRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -327,19 +312,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Changing a non-tracked IC config option does not trigger rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testNonTrackedIcConfigChangeDoesNotTriggerRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testNonTrackedIcConfigChangeDoesNotTriggerRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -357,19 +341,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Removing a non-tracked IC config option does not trigger rebuild")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testNonTrackedIcConfigRemovalDoesNotTriggerRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testNonTrackedIcConfigRemovalDoesNotTriggerRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -384,7 +367,7 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
@@ -415,7 +398,7 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
                 compilationConfigAction = { it.compilerArguments[JvmCompilerArguments.JVM_TARGET] = JvmTarget.JVM_17 },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.INCREMENTAL_COMPILATION_CONFIGURATION_CHANGED.readableString}".toRegex()
                 )
             }
@@ -423,12 +406,11 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
     }
 
     @OptIn(ExperimentalCompilerArgument::class)
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("IC config change is ignored when tracking is disabled")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testIcConfigChangeDoesNotTriggerRebuildWhenTrackingDisabled(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testIcConfigChangeDoesNotTriggerRebuildWhenTrackingDisabled(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -446,19 +428,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Compiler arg change is ignored when tracking is disabled")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testCompilerArgChangeDoesNotTriggerRebuildWhenTrackingDisabled(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testCompilerArgChangeDoesNotTriggerRebuildWhenTrackingDisabled(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -472,19 +453,18 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
         }
     }
 
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Compiler arg change is ignored when tracking is disabled in subsequent build")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testCompilerArgChangeDoesNotTriggerRebuildAfterTrackingDisabled(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testCompilerArgChangeDoesNotTriggerRebuildAfterTrackingDisabled(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -498,7 +478,7 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
             ) {
                 assertLogContainsPatterns(LogLevel.DEBUG, ".*Incremental compilation completed".toRegex())
                 assertLogDoesNotContainPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed.*".toRegex(),
                 )
             }
@@ -506,12 +486,11 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
     }
 
     @OptIn(ExperimentalCompilerArgument::class)
-    @BtaV2StrategyAndPlatformAgnosticCompilationTest
+    @BtaV2StrategyAgnosticCompilationTest
     @DisplayName("Enabling tracking in subsequent build triggers rebuild due to missing snapshot")
     @TestMetadata("basic-multimodule-project/module-1")
-    fun testEnablingTrackingInSubsequentBuildTriggersRebuild(project: ProjectCreator) {
-        project {
-            assumeNotMetadata()
+    fun testEnablingTrackingInSubsequentBuildTriggersRebuild(strategyConfig: CompilerExecutionStrategyConfiguration) {
+        jvmProject(strategyConfig) {
             val module = module("basic-multimodule-project/module-1")
             module.compileIncrementally(
                 SourcesChanges.ToBeCalculated,
@@ -528,17 +507,13 @@ class ConfigurationInputsTrackingTest : BaseCompilationTest() {
                 },
             ) {
                 assertLogContainsPatterns(
-                    expectedLogLevel(),
+                    expectedLogLevel(strategyConfig),
                     ".*Non-incremental compilation will be performed: ${BuildAttribute.UNKNOWN_CHANGES_IN_GRADLE_INPUTS.readableString}".toRegex(),
                 )
             }
         }
     }
 
-    private fun AbstractProject<*, *, *>.expectedLogLevel(): LogLevel =
-        if (defaultStrategyConfig is ExecutionPolicy.WithDaemon) LogLevel.DEBUG else LogLevel.INFO // TODO: KT-85024
-
-    private fun AbstractProject<*, *, *>.assumeNotMetadata() {
-        assumeFalse(this is MetadataProject)
-    }
+    private fun expectedLogLevel(strategyConfig: CompilerExecutionStrategyConfiguration): LogLevel =
+        if (strategyConfig.second is ExecutionPolicy.WithDaemon) LogLevel.DEBUG else LogLevel.INFO // TODO: KT-85024
 }

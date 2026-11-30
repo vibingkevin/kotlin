@@ -1,5 +1,5 @@
 KtConstructorDelegationReferenceExpression(136,136): ''
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): kotlin.Any
     ]

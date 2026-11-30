@@ -24,7 +24,7 @@ internal val BuildCExports = createSimpleNamedCompilerPhase<LinkKlibsContext, Fr
 
     @OptIn(K1Deprecation::class)
     val typeTranslator = CAdapterTypeTranslator(prefix, context.builtIns)
-    CAdapterGenerator(context, typeTranslator).buildExports(input.moduleDescriptor)
+    CAdapterGenerator(context, input.environment.configuration, typeTranslator).buildExports(input.moduleDescriptor)
 }
 
 internal data class CExportGenerateApiInput(
@@ -54,5 +54,10 @@ internal class CExportCompileAdapterInput(
 internal val CExportCompileAdapterPhase = createSimpleNamedCompilerPhase<NativeBackendPhaseContext, CExportCompileAdapterInput>(
         name = "CExportCompileAdapter",
 ) { context, input ->
-    produceCAdapterBitcode(context.config.clang, input.cppAdapterFile, input.bitcodeAdapterFile)
+    produceCAdapterBitcode(
+            context.config.clang,
+            input.cppAdapterFile,
+            input.bitcodeAdapterFile,
+            context.config.platform.configurables.targetCpuFeatures,
+    )
 }

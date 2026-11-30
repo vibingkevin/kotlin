@@ -1,6 +1,6 @@
 // TARGET_BACKEND: JVM
 // WITH_REFLECT
-// LANGUAGE: +CompanionBlocks
+// LANGUAGE: +CompanionBlocksAndExtensions
 
 import kotlin.reflect.KCallable
 import kotlin.reflect.full.*

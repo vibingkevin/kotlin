@@ -1,4 +1,4 @@
-package package1
+package Package
 
 class Outer {
     class Nested {
@@ -7,4 +7,4 @@ class Outer {
     }
 }
 
-fun box() = package1.Outer.Nested().O + Outer.Nested().K
+fun box() = Package.Outer.Nested().O + Outer.Nested().K

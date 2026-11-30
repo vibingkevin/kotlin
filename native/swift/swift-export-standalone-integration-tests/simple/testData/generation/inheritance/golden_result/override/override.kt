@@ -1,12 +1,13 @@
 @file:kotlin.Suppress("DEPRECATION_ERROR")
 @file:kotlin.native.internal.objc.BindClassToObjCName(Base::class, "8override4BaseC")
 @file:kotlin.native.internal.objc.BindClassToObjCName(Sub::class, "8override3SubC")
-@file:kotlin.native.internal.objc.BindClassToObjCName(P::class, "_override_P")
+@file:kotlin.native.internal.objc.BindClassToObjCName(P::class, "_P")
 
 import kotlin.native.internal.objc.BindReverseBridgeToMethod
 import kotlin.native.internal.ImportedBridge
 import kotlinx.cinterop.*
 import kotlin.native.internal.ExportedBridge
+import kotlinx.cinterop.internal.convertBlockPtrToKotlinFunction
 
 @ImportedBridge("Base_g__TypesOfArguments__anyU20override_P____reverse_swift")
 internal external fun Base_g__TypesOfArguments__anyU20override_P____reverse_swift(self: kotlin.native.internal.NativePtr, x: kotlin.native.internal.NativePtr): Boolean

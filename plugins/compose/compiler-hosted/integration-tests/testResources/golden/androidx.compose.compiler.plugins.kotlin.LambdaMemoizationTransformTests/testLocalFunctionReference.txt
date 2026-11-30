@@ -35,11 +35,7 @@ fun Something(param: String, %composer: Composer?, %changed: Int) {
     val x = <block>{
       sourceInformationMarkerStart(%composer, <>, "CC(remember):Test.kt#9igjgp")
       val tmp0_group = %composer.cache(%dirty and 0b1110 == 0b0100) {
-        ::method<kotlin.reflect.KFunction0> {
-          fun method() {
-            return method()
-          }
-        }
+        ::method
       }
       sourceInformationMarkerEnd(%composer)
       tmp0_group

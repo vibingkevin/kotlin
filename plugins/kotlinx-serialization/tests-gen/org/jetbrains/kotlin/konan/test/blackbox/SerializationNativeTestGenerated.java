@@ -23,7 +23,7 @@ import java.util.regex.Pattern;
 @TestDataPath("$PROJECT_ROOT")
 @EnforcedProperty(property = ClassLevelProperty.TEST_KIND, propertyValue = "STANDALONE")
 @Tag("serialization-native")
-@UseExtTestCaseGroupProvider
+@UseExtTestCaseGroupProvider()
 public class SerializationNativeTestGenerated extends AbstractNativeCodegenBoxTest {
   private void run(String fileName) {
     runTest("plugins/kotlinx-serialization/testData/boxIr/" + fileName);
@@ -119,12 +119,6 @@ public class SerializationNativeTestGenerated extends AbstractNativeCodegenBoxTe
   }
 
   @Test
-  @TestMetadata("encodeDefaultArrayContentEquals.kt")
-  public void testEncodeDefaultArrayContentEquals() {
-    run("encodeDefaultArrayContentEquals.kt");
-  }
-
-  @Test
   @TestMetadata("enumsAreCached.kt")
   public void testEnumsAreCached() {
     run("enumsAreCached.kt");
@@ -185,15 +179,15 @@ public class SerializationNativeTestGenerated extends AbstractNativeCodegenBoxTe
   }
 
   @Test
-  @TestMetadata("generics.kt")
-  public void testGenerics() {
-    run("generics.kt");
+  @TestMetadata("genericWithClassUpperBoundMultiModule.kt")
+  public void testGenericWithClassUpperBoundMultiModule() {
+    run("genericWithClassUpperBoundMultiModule.kt");
   }
 
   @Test
-  @TestMetadata("genericsExtended.kt")
-  public void testGenericsExtended() {
-    run("genericsExtended.kt");
+  @TestMetadata("generics.kt")
+  public void testGenerics() {
+    run("generics.kt");
   }
 
   @Test

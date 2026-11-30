@@ -24,11 +24,13 @@ import org.jetbrains.kotlin.gradle.plugin.konan.KonanCliRunnerIsolatedClassLoade
 import org.jetbrains.kotlin.gradle.plugin.konan.prepareAsOutput
 import org.jetbrains.kotlin.gradle.plugin.konan.registerIsolatedClassLoadersServiceIfAbsent
 import org.jetbrains.kotlin.gradle.plugin.konan.runKonanTool
-import org.jetbrains.kotlin.isAppleTargetName
-import org.jetbrains.kotlin.isWholeXcodeProvisioningEnabled
+import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.target.PlatformManager
 import org.jetbrains.kotlin.nativeDistribution.NativeDistribution
 import org.jetbrains.kotlin.nativeDistribution.asNativeDistribution
+import java.io.File
+import java.net.URLClassLoader
+import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
 private abstract class KonanCacheAction : WorkAction<KonanCacheAction.Parameters> {
@@ -39,11 +41,31 @@ private abstract class KonanCacheAction : WorkAction<KonanCacheAction.Parameters
     }
 
     override fun execute() = with(parameters) {
-        isolatedClassLoaderService.get().getClassLoader(compilerClasspath.files).runKonanTool(
+        // Reuse ClassLoaders: creating a new URLClassLoader per platform-lib cache fills
+        // Compressed Class Space (Metaspace) in the Gradle daemon / worker JVM.
+        val classLoader = if (isolatedClassLoaderService.isPresent) {
+            isolatedClassLoaderService.get().getClassLoader(compilerClasspath.files)
+        } else {
+            processLocalClassLoader(compilerClasspath.files)
+        }
+        classLoader.runKonanTool(
                 toolName = "konanc",
                 args = args.get(),
                 useArgFile = true,
         )
+    }
+
+    companion object {
+        private val processLocalClassLoaders = ConcurrentHashMap<String, URLClassLoader>()
+
+        private fun processLocalClassLoader(classpath: Set<File>): ClassLoader {
+            val key = classpath.map { it.absolutePath }.sorted().joinToString(File.pathSeparator)
+            return processLocalClassLoaders.computeIfAbsent(key) {
+                URLClassLoader(classpath.map { it.toURI().toURL() }.toTypedArray(), null).apply {
+                    setDefaultAssertionStatus(true)
+                }
+            }
+        }
     }
 }
 
@@ -96,12 +118,6 @@ open class KonanCacheTask @Inject constructor(
     @get:Input
     val withOptimizations: Property<Boolean> = objectFactory.property(Boolean::class.java)
 
-    @get:Input
-    val useProvisionedXcode: Property<Boolean> = objectFactory.property(Boolean::class.java)
-            .convention(project.isWholeXcodeProvisioningEnabled()
-                    .let { wholeXcodeProvisioningEnabled -> target.map { wholeXcodeProvisioningEnabled && isAppleTargetName(it) } }
-            )
-
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @Suppress("unused") // used only by Gradle machinery via reflection.
@@ -122,6 +138,8 @@ open class KonanCacheTask @Inject constructor(
         alternativeCacheDirectory.get().asFile.deleteRecursively()
 
         val klibFile = klib.get().asFile
+        val platformManager = PlatformManager(compilerDistribution.get().root.asFile.absolutePath)
+        val konanTarget = platformManager.targetByName(target.get())
         val args = buildList {
             if (withOptimizations.get()) {
                 add("-opt")
@@ -135,20 +153,29 @@ open class KonanCacheTask @Inject constructor(
             add("static_cache")
             add("-Xadd-cache=${klibFile.absolutePath}")
             add("-Xcache-directory=${cacheDirectory.get().asFile.absolutePath}")
-            PlatformManager(compilerDistribution.get().root.asFile.absolutePath).apply {
-                addAll(platform(targetByName(target.get())).additionalCacheFlags)
-            }
+            addAll(platformManager.platform(konanTarget).additionalCacheFlags)
             add("-Xdebug-prefix-map=${cacheDirectory.get().asFile.absolutePath}=out")
             if (makePerFileCache.get()) {
                 add("-Xmake-per-file-cache")
             }
-            if (useProvisionedXcode.get()) {
-                add("-Xoverride-konan-properties=useProvisionedXcode=true")
-            }
         }
-        val workQueue = workerExecutor.noIsolation()
+        // libllvmstubs vs libllvmstubs-ohos cannot share a JVM. Only OHOS needs a forked worker;
+        // community/iOS/etc. stay in-process with a reused ClassLoader (see BuildService).
+        val isOhosTarget = konanTarget.family == Family.OHOS
+        val workQueue = if (isOhosTarget) {
+            workerExecutor.processIsolation {
+                forkOptions.jvmArgs(
+                        "-Xmx4g",
+                        "-XX:MaxMetaspaceSize=1g",
+                )
+            }
+        } else {
+            workerExecutor.noIsolation()
+        }
         workQueue.submit(KonanCacheAction::class.java) {
-            this.isolatedClassLoaderService.set(this@KonanCacheTask.isolatedClassLoadersService)
+            if (!isOhosTarget) {
+                this.isolatedClassLoaderService.set(this@KonanCacheTask.isolatedClassLoadersService)
+            }
             this.compilerClasspath.from(this@KonanCacheTask.compilerClasspath)
             this.args.addAll(args)
         }

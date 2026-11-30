@@ -5,13 +5,18 @@
 
 #pragma once
 
-#include "alloc/Allocator.hpp"
+#include "Allocator.hpp"
 
 #include "CustomAllocator.hpp"
 #include "CustomFinalizerProcessor.hpp"
-#include "mm/GlobalData.hpp"
+#include "GlobalData.hpp"
 #include "Heap.hpp"
-#include "alloc/SegregatedFinalizerProcessor.hpp"
+#include "MemoryManagerSwitch.hpp"
+#include "SegregatedFinalizerProcessor.hpp"
+
+#ifdef ENABLE_CRT
+#include "CRTAllocator.hpp"
+#endif
 
 namespace kotlin::alloc {
 
@@ -32,12 +37,48 @@ private:
 
 class Allocator::ThreadData::Impl : private Pinned {
 public:
-    explicit Impl(Allocator::Impl& allocator) noexcept : alloc_(allocator.heap()) {}
+    explicit Impl(Allocator::Impl& allocator) noexcept {
+#ifdef ENABLE_CRT
+        checkUseCRT<CheckMode::Slow>(
+                [&] { new (&allocator_.crt_) CRTAllocator(); },
+                [&] { new (&allocator_.custom_) CustomAllocator(allocator.heap()); });
+#else
+        new (&allocator_.custom_) CustomAllocator(allocator.heap());
+#endif
+    }
 
-    alloc::CustomAllocator& alloc() noexcept { return alloc_; }
+    ~Impl() {
+#ifdef ENABLE_CRT
+        checkUseCRT<CheckMode::Slow>(
+                [&] { allocator_.crt_.~CRTAllocator(); },
+                [&] { allocator_.custom_.~CustomAllocator(); });
+#else
+        allocator_.custom_.~CustomAllocator();
+#endif
+    }
+
+    CustomAllocator& alloc() noexcept {
+        assertNotCRT();
+        return allocator_.custom_;
+    }
+
+#ifdef ENABLE_CRT
+    CRTAllocator& crtAlloc() noexcept {
+        assertUseCRT();
+        return allocator_.crt_;
+    }
+#endif
 
 private:
-    CustomAllocator alloc_;
+    union AllocatorStorage {
+        AllocatorStorage() {}
+        ~AllocatorStorage() {}
+
+        CustomAllocator custom_;
+#ifdef ENABLE_CRT
+        CRTAllocator crt_;
+#endif
+    } allocator_;
 };
 
 } // namespace kotlin::alloc

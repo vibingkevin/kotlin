@@ -70,9 +70,11 @@ org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.disable
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.disableInline(Boolean)
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.disableOptimization(Boolean)
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.disableParameterAssertions(Boolean)
+org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.ignoreConstOptimizationErrors(Boolean)
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.jvmCompiledClassHandler(KaCompiledClassHandler)
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.jvmExecutionStack(Sequence<PsiElement?>)
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.jvmGenerateParameterMetadata(Boolean)
+org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.jvmLinkViaSignatures(Boolean)
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.jvmOutputAsmListing(Boolean)
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.jvmTarget(KaJvmTarget)
 org.jetbrains.kotlin.analysis.api.components.KaCompilationOptionsBuilder.jvmUseInvokeDynamicForLambdas(Boolean)
@@ -132,7 +134,6 @@ org.jetbrains.kotlin.analysis.api.components.KaDiagnosticProvider
 org.jetbrains.kotlin.analysis.api.components.KaDiagnosticProvider.collectDiagnostics(KaDiagnosticCheckerFilter)
 org.jetbrains.kotlin.analysis.api.components.KaDiagnosticProvider.diagnostics(KaDiagnosticCheckerFilter)
 org.jetbrains.kotlin.analysis.api.components.KaDiagnosticProvider.diagnostics(KaDiagnosticCheckerFilter)
-org.jetbrains.kotlin.analysis.api.components.KaDiagnosticProvider.diagnosticsIgnoringSuppression(KaDiagnosticCheckerFilter)
 org.jetbrains.kotlin.analysis.api.components.KaDiagnosticProvider.directDiagnostics(KaDiagnosticCheckerFilter)
 org.jetbrains.kotlin.analysis.api.components.KaEvaluator
 org.jetbrains.kotlin.analysis.api.components.KaEvaluator.evaluate()
@@ -189,6 +190,7 @@ org.jetbrains.kotlin.analysis.api.components.KaJavaInteroperabilityComponent.con
 org.jetbrains.kotlin.analysis.api.components.KaJavaInteroperabilityComponent.isPrimitiveBacked
 org.jetbrains.kotlin.analysis.api.components.KaJavaInteroperabilityComponent.javaGetterName
 org.jetbrains.kotlin.analysis.api.components.KaJavaInteroperabilityComponent.javaSetterName
+org.jetbrains.kotlin.analysis.api.components.KaJavaInteroperabilityComponent.mapToJvmType(TypeMappingMode)
 org.jetbrains.kotlin.analysis.api.components.KaJavaInteroperabilityComponent.mapToJvmTypeDescriptor()
 org.jetbrains.kotlin.analysis.api.components.KaJavaInteroperabilityComponent.namedClassSymbol
 org.jetbrains.kotlin.analysis.api.components.KaKDocProvider
@@ -269,7 +271,6 @@ org.jetbrains.kotlin.analysis.api.components.KaReturnValueStatus.toString()
 org.jetbrains.kotlin.analysis.api.components.KaScopeContext
 org.jetbrains.kotlin.analysis.api.components.KaScopeContext.implicitReceivers
 org.jetbrains.kotlin.analysis.api.components.KaScopeContext.implicitValues
-org.jetbrains.kotlin.analysis.api.components.KaScopeContext.possibleSmartCasts
 org.jetbrains.kotlin.analysis.api.components.KaScopeContext.scopes
 org.jetbrains.kotlin.analysis.api.components.KaScopeImplicitArgumentValue
 org.jetbrains.kotlin.analysis.api.components.KaScopeImplicitArgumentValue.symbol
@@ -341,15 +342,6 @@ org.jetbrains.kotlin.analysis.api.components.KaSmartCastInfo
 org.jetbrains.kotlin.analysis.api.components.KaSmartCastInfo.isStable
 org.jetbrains.kotlin.analysis.api.components.KaSmartCastInfo.originalType
 org.jetbrains.kotlin.analysis.api.components.KaSmartCastInfo.smartCastType
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastPossibility
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastPossibility.isStable
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastPossibility.smartCastTypes
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastPossibility.source
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastSource
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastSource.dispatchReceiver
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastSource.extensionReceiver
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastSource.originalType
-org.jetbrains.kotlin.analysis.api.components.KaSmartCastSource.symbol
 org.jetbrains.kotlin.analysis.api.components.KaSourceProvider
 org.jetbrains.kotlin.analysis.api.components.KaSourceProvider.klibSourceFileName
 org.jetbrains.kotlin.analysis.api.components.KaStandardTypeClassIds
@@ -381,15 +373,20 @@ org.jetbrains.kotlin.analysis.api.components.KaSubtypingErrorTypePolicy
 org.jetbrains.kotlin.analysis.api.components.KaSubtypingErrorTypePolicy.LENIENT
 org.jetbrains.kotlin.analysis.api.components.KaSubtypingErrorTypePolicy.STRICT
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider
+org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.annotationApplicableTargets
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.applicableAnnotationTargets
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.canBeOperator
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.containingFileAnnotations
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.defaultAnnotationTargets
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.deprecation
+org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.deprecationStatus
+org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.deprecationStatus(AnnotationUseSiteTarget?)
+org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.getterDeprecationStatus
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.importableFqName
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.isDeprecated
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.isInline
 org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.returnValueStatus
+org.jetbrains.kotlin.analysis.api.components.KaSymbolInformationProvider.setterDeprecationStatus
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.allOverriddenSymbols
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.constructedClass
@@ -403,6 +400,7 @@ org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.functional
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.functionalInterfaceFunction
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.functionalInterfaceFunction
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.getExpectsForActual()
+org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.getImplementationStatus(KaClassSymbol)
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.hasConflictingSignatureWith(KaFunctionSymbol, TargetPlatform)
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.implementationState(KaClassSymbol)
 org.jetbrains.kotlin.analysis.api.components.KaSymbolRelationProvider.intersectionOverriddenSymbols
@@ -432,6 +430,7 @@ org.jetbrains.kotlin.analysis.api.components.KaTypeInformationProvider.defaultIn
 org.jetbrains.kotlin.analysis.api.components.KaTypeInformationProvider.expandedSymbol
 org.jetbrains.kotlin.analysis.api.components.KaTypeInformationProvider.fullyExpandedType
 org.jetbrains.kotlin.analysis.api.components.KaTypeInformationProvider.functionTypeFamily
+org.jetbrains.kotlin.analysis.api.components.KaTypeInformationProvider.functionTypeKind
 org.jetbrains.kotlin.analysis.api.components.KaTypeInformationProvider.hasFlexibleNullability
 org.jetbrains.kotlin.analysis.api.components.KaTypeInformationProvider.isAnyType
 org.jetbrains.kotlin.analysis.api.components.KaTypeInformationProvider.isArrayOrPrimitiveArray
@@ -482,6 +481,7 @@ org.jetbrains.kotlin.analysis.api.components.KaTypeProvider.builtinTypes
 org.jetbrains.kotlin.analysis.api.components.KaTypeProvider.collectImplicitReceiverTypes(KtElement)
 org.jetbrains.kotlin.analysis.api.components.KaTypeProvider.commonSupertype
 org.jetbrains.kotlin.analysis.api.components.KaTypeProvider.commonSupertype
+org.jetbrains.kotlin.analysis.api.components.KaTypeProvider.defaultType
 org.jetbrains.kotlin.analysis.api.components.KaTypeProvider.defaultType
 org.jetbrains.kotlin.analysis.api.components.KaTypeProvider.defaultTypeWithStarProjections
 org.jetbrains.kotlin.analysis.api.components.KaTypeProvider.directSupertypes
@@ -549,6 +549,7 @@ org.jetbrains.kotlin.analysis.api.components.allOverriddenSymbols
 org.jetbrains.kotlin.analysis.api.components.allSupertypes
 org.jetbrains.kotlin.analysis.api.components.allSupertypes(Boolean)
 org.jetbrains.kotlin.analysis.api.components.analysisScope
+org.jetbrains.kotlin.analysis.api.components.annotationApplicableTargets
 org.jetbrains.kotlin.analysis.api.components.applicableAnnotationTargets
 org.jetbrains.kotlin.analysis.api.components.approximateToDenotableSubtype()
 org.jetbrains.kotlin.analysis.api.components.approximateToDenotableSubtypeOrSelf()
@@ -623,7 +624,6 @@ org.jetbrains.kotlin.analysis.api.components.delegatedMemberScope
 org.jetbrains.kotlin.analysis.api.components.deprecation
 org.jetbrains.kotlin.analysis.api.components.diagnostics(KaDiagnosticCheckerFilter)
 org.jetbrains.kotlin.analysis.api.components.diagnostics(KaDiagnosticCheckerFilter)
-org.jetbrains.kotlin.analysis.api.components.diagnosticsIgnoringSuppression(KaDiagnosticCheckerFilter)
 org.jetbrains.kotlin.analysis.api.components.directDiagnostics(KaDiagnosticCheckerFilter)
 org.jetbrains.kotlin.analysis.api.components.directSupertypes
 org.jetbrains.kotlin.analysis.api.components.directSupertypes(Boolean)
@@ -641,6 +641,7 @@ org.jetbrains.kotlin.analysis.api.components.findKDoc()
 org.jetbrains.kotlin.analysis.api.components.fullyExpandedType
 org.jetbrains.kotlin.analysis.api.components.functionType
 org.jetbrains.kotlin.analysis.api.components.functionTypeFamily
+org.jetbrains.kotlin.analysis.api.components.functionTypeKind
 org.jetbrains.kotlin.analysis.api.components.functionalInterface
 org.jetbrains.kotlin.analysis.api.components.functionalInterfaceFunction
 org.jetbrains.kotlin.analysis.api.components.functionalInterfaceFunction
@@ -706,6 +707,7 @@ org.jetbrains.kotlin.analysis.api.components.javaGetterName
 org.jetbrains.kotlin.analysis.api.components.javaSetterName
 org.jetbrains.kotlin.analysis.api.components.klibSourceFileName
 org.jetbrains.kotlin.analysis.api.components.lowerBoundIfFlexible()
+org.jetbrains.kotlin.analysis.api.components.mapToJvmType(TypeMappingMode)
 org.jetbrains.kotlin.analysis.api.components.mapToJvmTypeDescriptor()
 org.jetbrains.kotlin.analysis.api.components.memberScope
 org.jetbrains.kotlin.analysis.api.components.modify(KaCompilationOptionsBuilder.() -> Unit)

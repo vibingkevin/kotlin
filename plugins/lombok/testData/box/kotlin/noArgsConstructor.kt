@@ -1,5 +1,4 @@
 // FIR_DUMP
-// DUMP_KT_IR
 // FILE: ConstructorExample.kt
 
 import lombok.NoArgsConstructor
@@ -18,13 +17,6 @@ class ConstructorExampleWithForce(val int: Int) {
         get() = "y"
     val z by lazy { "TEST" }
 }
-
-// KT-88705: nothing is generated for a value class, whose constructors compile to static `constructor-impl`
-// functions - the JVM backend used to fail on the generated constructor's instance initializer. Declaring the
-// class is enough to run that codegen.
-<!ANNOTATION_HAS_NO_EFFECT!>@NoArgsConstructor(force = true)<!>
-@JvmInline
-value class ConstructorExampleOnValueClass(val value: Int)
 
 fun box(): String {
     val zeroObject = ConstructorExample()

@@ -1,5 +1,6 @@
 // RUN_PIPELINE_TILL: FRONTEND
 // ISSUE: KT-82638
+// LANGUAGE: +CollectionLiterals
 
 import kotlin.sequences.*
 

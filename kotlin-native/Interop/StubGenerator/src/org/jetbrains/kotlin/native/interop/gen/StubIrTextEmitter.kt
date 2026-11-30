@@ -98,8 +98,7 @@ class StubIrTextEmitter(
             // on the String-accepting twin of functions with const char* parameters.
             add("INVISIBLE_REFERENCE")
             add("INVISIBLE_MEMBER")
-            add("DEPRECATION") // CEnum deprecation.
-            add("DEPRECATION_ERROR") // CVariable.Type companion deprecations.
+            add("DEPRECATION") // CVariable.Type and CEnum companion deprecations.
             if (context.configuration.library.language == Language.OBJECTIVE_C) {
                 add("CONFLICTING_OVERLOADS")
                 add("RETURN_TYPE_MISMATCH_ON_INHERITANCE")
@@ -494,14 +493,6 @@ class StubIrTextEmitter(
             }
         }
         AnnotationStub.ObjC.Unavailable -> "@ObjCUnavailable"
-        is AnnotationStub.ObjC.ObjCName -> {
-            val args = listOfNotNull(
-                    annotationStub.name.takeIf { it.isNotEmpty() }?.let { "name = ${it.quoteAsKotlinLiteral()}" },
-                    annotationStub.swiftName.takeIf { it.isNotEmpty() }?.let { "swiftName = ${it.quoteAsKotlinLiteral()}" },
-                    annotationStub.exact.takeIf { it }?.let { "exact = true" }
-            )
-            "@kotlin.native.ObjCName(${args.joinToString(", ")})"
-        }
         AnnotationStub.CCall.CString ->
             "@CCall.CString"
         AnnotationStub.CCall.WCString ->

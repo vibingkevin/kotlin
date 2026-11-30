@@ -16,7 +16,7 @@ kotlin {
     targets.filterIsInstance<KotlinNativeTarget>().forEach {
         it.compilations.getByName("main") {
             cinterops {
-                val cinterop = create("cinterop") {
+                val cinterop by creating {
                     headers("$projectDir/src/nativeInterop/cinterop/pi.h")
                     extraOpts("-Xccall-mode", "indirect") // Required for -Xcompile-source
                     extraOpts("-Xcompile-source", "$projectDir/src/nativeInterop/cinterop/pi.c")

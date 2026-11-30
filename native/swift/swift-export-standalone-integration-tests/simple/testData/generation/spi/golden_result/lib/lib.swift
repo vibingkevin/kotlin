@@ -40,13 +40,13 @@ public protocol InternalLibInterface: KotlinRuntime.KotlinBase, lib._InternalLib
     @_spi(InternalLibApi)
     func internalFun() -> Swift.Void
 }
-@objc(_lib_InterfaceOne)
+@objc(_InterfaceOne)
 public protocol _InterfaceOne {
 }
-@objc(_lib_InterfaceTwo)
+@objc(_InterfaceTwo)
 public protocol _InterfaceTwo {
 }
-@objc(_lib_InternalLibInterface)
+@objc(_InternalLibInterface)
 public protocol _InternalLibInterface {
 }
 @_spi(InterfaceOptInOne)
@@ -92,12 +92,7 @@ public final class ExperimentalLibClass: KotlinRuntime.KotlinBase {
 open class OpenClass: KotlinRuntime.KotlinBase {
     @_spi(OpenClassOptIn)
     public init() {
-         let __kt: Swift.UnsafeMutableRawPointer!
-         if Self.self == lib.OpenClass.self {
-             __kt = __root___OpenClass_init_allocate()
-         } else {
-             __kt = _kotlinAllocInstanceForSwiftSubclass(Self.self)
-         }
+        let __kt = __root___OpenClass_init_allocate()
         super.init(__externalRCRefUnsafe: __kt, options: .asBoundBridge);
         { __root___OpenClass_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer__(__kt); return () }()
     }
@@ -153,7 +148,7 @@ public var experimentalProperty: Swift.String {
 public var fooA: any lib.InternalLibInterface {
     @_spi(InternalLibApi)
     get {
-        return KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: __root___fooA_get(), conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+        return KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: __root___fooA_get()) as! any lib.InternalLibInterface
     }
 }
 @_spi(ExperimentalLibApi)
@@ -203,7 +198,7 @@ public func fooB(
 }
 @_spi(InternalLibApi)
 public func fooC() -> any lib.InternalLibInterface {
-    return KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: __root___fooC(), conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    return KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: __root___fooC()) as! any lib.InternalLibInterface
 }
 @_spi(ExperimentalLibApi)
 public func fooD() -> lib.ExperimentalLibClass {
@@ -232,34 +227,14 @@ public func normalLibFunction() -> Swift.Void {
 public func returnAlias() -> lib.InternalLibAlias {
     return __root___returnAlias()
 }
-@_documentation(visibility: internal)
 extension lib.InterfaceOne where Self : lib.__InterfaceOne {
 }
 extension lib.InterfaceOne {
 }
-@_documentation(visibility: internal)
 extension lib.InterfaceTwo where Self : lib.__InterfaceTwo {
 }
 extension lib.InterfaceTwo {
 }
-extension lib.InternalLibInterface {
-    @_spi(InternalLibApi)
-    public var genericProperty: Swift.String {
-        @_spi(InternalLibApi)
-        get {
-            let receiver = self
-            return lib.getGenericProperty(receiver)
-        }
-    }
-}
-extension lib.InternalLibInterface {
-    @_spi(ExperimentalLibApi) @_spi(InternalLibApi)
-    public func fooB() -> lib.ExperimentalLibClass {
-        let receiver = self
-        return lib.fooB(receiver)
-    }
-}
-@_documentation(visibility: internal)
 extension lib.InternalLibInterface where Self : lib.__InternalLibInterface {
     @_spi(ExperimentalLibApi) @_spi(InternalLibApi)
     public var experimentalProp: Swift.String {
@@ -324,83 +299,80 @@ extension lib.InternalLibInterface {
         fatalError("'experimentalFun' is an @_spi requirement that must be implemented by Swift conformers")
     }
 }
-@_spi(InternalLibApi) @_documentation(visibility: internal)
+@_spi(InternalLibApi)
 extension KotlinRuntimeSupport._KotlinExistential: lib.InternalLibInterface, lib.__InternalLibInterface where Wrapped : lib._InternalLibInterface {
 }
-@_spi(InterfaceOptInOne) @_documentation(visibility: internal)
+@_spi(InterfaceOptInOne)
 extension KotlinRuntimeSupport._KotlinExistential: lib.InterfaceOne, lib.__InterfaceOne where Wrapped : lib._InterfaceOne {
 }
-@_spi(InterfaceOptInTwo) @_documentation(visibility: internal)
+@_spi(InterfaceOptInTwo)
 extension KotlinRuntimeSupport._KotlinExistential: lib.InterfaceTwo, lib.__InterfaceTwo where Wrapped : lib._InterfaceTwo {
 }
-@_documentation(visibility: internal)
 extension KotlinRuntimeSupport._KotlinExistentialPenBox: lib._InternalLibInterface {
 }
-@_documentation(visibility: internal)
 extension KotlinRuntimeSupport._KotlinExistentialPenBox: lib._InterfaceOne {
 }
-@_documentation(visibility: internal)
 extension KotlinRuntimeSupport._KotlinExistentialPenBox: lib._InterfaceTwo {
 }
 @_cdecl("InternalLibInterface_bar__reverse_swift")
 package func InternalLibInterface_bar__reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer) -> Swift.Bool {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.Void = _self.bar()
     return { _result; return true }()
 }
 
 @_cdecl("InternalLibInterface_experimentalFun__reverse_swift")
 package func InternalLibInterface_experimentalFun__reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer) -> Swift.Bool {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.Void = _self.experimentalFun()
     return { _result; return true }()
 }
 
 @_cdecl("InternalLibInterface_experimentalProp_get__reverse_swift")
 package func InternalLibInterface_experimentalProp_get__reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer) -> Swift.String {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.String = _self.experimentalProp
     return _result
 }
 
 @_cdecl("InternalLibInterface_experimentalProp_set__TypesOfArguments__Swift_String____reverse_swift")
 package func InternalLibInterface_experimentalProp_set__TypesOfArguments__Swift_String____reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer, _ newValue: Swift.String) -> Swift.Bool {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.Void = { _self.experimentalProp = newValue }()
     return { _result; return true }()
 }
 
 @_cdecl("InternalLibInterface_foo_get__reverse_swift")
 package func InternalLibInterface_foo_get__reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer) -> Swift.String {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.String = _self.foo
     return _result
 }
 
 @_cdecl("InternalLibInterface_foo_set__TypesOfArguments__Swift_String____reverse_swift")
 package func InternalLibInterface_foo_set__TypesOfArguments__Swift_String____reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer, _ newValue: Swift.String) -> Swift.Bool {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.Void = { _self.foo = newValue }()
     return { _result; return true }()
 }
 
 @_cdecl("InternalLibInterface_internalFun__reverse_swift")
 package func InternalLibInterface_internalFun__reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer) -> Swift.Bool {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.Void = _self.internalFun()
     return { _result; return true }()
 }
 
 @_cdecl("InternalLibInterface_internalProp_get__reverse_swift")
 package func InternalLibInterface_internalProp_get__reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer) -> Swift.String {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.String = _self.internalProp
     return _result
 }
 
 @_cdecl("InternalLibInterface_internalProp_set__TypesOfArguments__Swift_String____reverse_swift")
 package func InternalLibInterface_internalProp_set__TypesOfArguments__Swift_String____reverse_swift(_ `self`: Swift.UnsafeMutableRawPointer, _ newValue: Swift.String) -> Swift.Bool {
-    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`, conformsTo: lib.InternalLibInterface.Type.self) as! any lib.InternalLibInterface
+    let _self = KotlinRuntime.KotlinBase.__createProtocolWrapper(externalRCRef: `self`) as! any lib.InternalLibInterface
     let _result: Swift.Void = { _self.internalProp = newValue }()
     return { _result; return true }()
 }

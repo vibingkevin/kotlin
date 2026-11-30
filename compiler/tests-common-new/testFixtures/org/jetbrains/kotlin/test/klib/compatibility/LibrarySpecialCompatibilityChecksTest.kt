@@ -11,7 +11,6 @@ import org.jetbrains.kotlin.backend.common.diagnostics.LibrarySpecialCompatibili
 import org.jetbrains.kotlin.cli.common.ExitCode
 import org.jetbrains.kotlin.cli.common.messages.MessageCollectorImpl
 import org.jetbrains.kotlin.config.KlibAbiCompatibilityLevel
-import org.jetbrains.kotlin.config.KotlinCompilerVersion
 import org.jetbrains.kotlin.config.LanguageVersion
 import org.jetbrains.kotlin.io.readProperties
 import org.jetbrains.kotlin.io.unzipTo
@@ -19,12 +18,7 @@ import org.jetbrains.kotlin.io.writeProperties
 import org.jetbrains.kotlin.io.zipDirAs
 import org.jetbrains.kotlin.library.KLIB_PROPERTY_ABI_VERSION
 import org.jetbrains.kotlin.library.KotlinAbiVersion
-import org.jetbrains.kotlin.library.loader.KlibLoader
-import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
-import org.jetbrains.kotlin.tooling.core.toKotlinVersion
 import org.junit.jupiter.api.*
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.io.TempDir
 import org.junit.jupiter.api.parallel.Isolated
 import java.nio.file.Files.createTempDirectory
@@ -128,24 +122,9 @@ abstract class LibrarySpecialCompatibilityChecksTest : DummyLibraryCompiler {
 
     @Test
     fun testEitherVersionIsMissing() {
-        fun getKotlinVersion(rawKotlinVersion: String): KotlinVersion =
-            KotlinToolingVersion(rawKotlinVersion).toKotlinVersion()
-
-        val compilerVersionUsedToBuildOriginalLibrary: KotlinVersion = KlibLoader { libraryPaths(originalLibraryPath) }.load().run {
-            assertFalse(hasProblems)
-            assertEquals(1, librariesStdlibFirst.size)
-
-            val compilerVersionInManifest = librariesStdlibFirst.single().versions.compilerVersion
-                ?: fail { "No compiler version in manifest of the library: $originalLibraryPath" }
-
-            getKotlinVersion(compilerVersionInManifest)
-        }
-
-        val currentCompilerVersion: KotlinVersion? = KotlinCompilerVersion.getVersion()?.let(::getKotlinVersion)
-
-        listOfNotNull(
+        listOf(
             TestVersion(2, 0, 0) to null,
-            (null to TestVersion(2, 0, 0)).takeIf { compilerVersionUsedToBuildOriginalLibrary == currentCompilerVersion },
+            null to TestVersion(2, 0, 0),
         ).forEach { [libraryVersion, compilerVersion] ->
             compileDummyLibrary(
                 libraryVersion = libraryVersion,

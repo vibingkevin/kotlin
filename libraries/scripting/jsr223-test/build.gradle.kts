@@ -2,22 +2,24 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
+    id("project-tests-convention")
 }
 
-val embeddableTestRuntime = configurations.create("embeddableTestRuntime") {
+val embeddableTestRuntime by configurations.creating {
     attributes {
         attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
         attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
     }
 }
 
-val testJsr223Runtime = configurations.create("testJsr223Runtime") {
+val testJsr223Runtime by configurations.creating {
     extendsFrom(configurations["testRuntimeClasspath"])
 }
 
-val testCompilationClasspath = configurations.create("testCompilationClasspath")
+val testCompilationClasspath by configurations.creating
 
 dependencies {
     testImplementation(platform(libs.junit.bom))
@@ -31,7 +33,7 @@ dependencies {
     testCompileOnly(project(":core:util.runtime"))
 
     testImplementation(testFixtures(project(":compiler:test-infrastructure-utils")))
-    testImplementation(testFixtures(project(":plugins:scripting:scripting-tests")))
+    testImplementation(projectTests(":kotlin-scripting-compiler"))
 
     testRuntimeOnly(project(":kotlin-scripting-jsr223-unshaded"))
     testRuntimeOnly(project(":kotlin-compiler"))
@@ -57,7 +59,7 @@ tasks.withType<KotlinJvmCompile>().configureEach {
 }
 
 projectTests {
-    testTask(defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_17_0)) {
+    testTask(jUnitMode = JUnitMode.JUnit5, defineJDKEnvVariables = listOf(JdkMajorVersion.JDK_17_0)) {
         dependsOn(":dist")
         workingDir = rootDir
         val testRuntimeProvider = project.provider { testJsr223Runtime.asPath }
@@ -65,7 +67,7 @@ projectTests {
         configureProperties(testRuntimeProvider, testCompilationClasspathProvider)
     }
 
-    testTask("embeddableTest", skipInLocalBuild = false) {
+    testTask("embeddableTest", jUnitMode = JUnitMode.JUnit5, skipInLocalBuild = false) {
         workingDir = rootDir
         classpath = embeddableTestRuntime
         val testRuntimeProvider = project.provider { embeddableTestRuntime.asPath }

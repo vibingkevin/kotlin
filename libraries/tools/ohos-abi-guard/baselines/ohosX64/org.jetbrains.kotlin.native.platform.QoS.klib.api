@@ -1,0 +1,76 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.QoS>
+final class platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult : kotlinx.cinterop/CStructVar { // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var error // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult.error|{}error[100]
+        final fun <get-error>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult.error.<get-error>|<get-error>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-error>(kotlin/UInt) // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult.error.<set-error>|<set-error>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var session // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult.session|{}session[100]
+        final fun <get-session>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult.session.<get-session>|<get-session>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-session>(kotlin/UInt) // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult.session.<set-session>|<set-session>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult : kotlinx.cinterop/CStructVar { // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var error // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult.error|{}error[100]
+        final fun <get-error>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult.error.<get-error>|<get-error>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-error>(kotlin/UInt) // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult.error.<set-error>|<set-error>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var request // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult.request|{}request[100]
+        final fun <get-request>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult.request.<get-request>|<get-request>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-request>(kotlin/UInt) // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult.request.<set-request>|<set-request>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_EXIST // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_EXIST|{}OH_QOS_GEWU_EXIST[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_EXIST>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_EXIST.<get-OH_QOS_GEWU_EXIST>|<get-OH_QOS_GEWU_EXIST>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_FAULT // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_FAULT|{}OH_QOS_GEWU_FAULT[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_FAULT>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_FAULT.<get-OH_QOS_GEWU_FAULT>|<get-OH_QOS_GEWU_FAULT>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVAL // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVAL|{}OH_QOS_GEWU_INVAL[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_INVAL>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVAL.<get-OH_QOS_GEWU_INVAL>|<get-OH_QOS_GEWU_INVAL>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVALID_REQUEST_ID // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVALID_REQUEST_ID|{}OH_QOS_GEWU_INVALID_REQUEST_ID[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_INVALID_REQUEST_ID>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVALID_REQUEST_ID.<get-OH_QOS_GEWU_INVALID_REQUEST_ID>|<get-OH_QOS_GEWU_INVALID_REQUEST_ID>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVALID_SESSION_ID // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVALID_SESSION_ID|{}OH_QOS_GEWU_INVALID_SESSION_ID[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_INVALID_SESSION_ID>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_INVALID_SESSION_ID.<get-OH_QOS_GEWU_INVALID_SESSION_ID>|<get-OH_QOS_GEWU_INVALID_SESSION_ID>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOENT // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOENT|{}OH_QOS_GEWU_NOENT[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_NOENT>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOENT.<get-OH_QOS_GEWU_NOENT>|<get-OH_QOS_GEWU_NOENT>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOMEM // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOMEM|{}OH_QOS_GEWU_NOMEM[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_NOMEM>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOMEM.<get-OH_QOS_GEWU_NOMEM>|<get-OH_QOS_GEWU_NOMEM>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOPERM // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOPERM|{}OH_QOS_GEWU_NOPERM[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_NOPERM>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOPERM.<get-OH_QOS_GEWU_NOPERM>|<get-OH_QOS_GEWU_NOPERM>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOSYS // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOSYS|{}OH_QOS_GEWU_NOSYS[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_NOSYS>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_NOSYS.<get-OH_QOS_GEWU_NOSYS>|<get-OH_QOS_GEWU_NOSYS>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_OK // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_OK|{}OH_QOS_GEWU_OK[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-OH_QOS_GEWU_OK>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QOS_GEWU_OK.<get-OH_QOS_GEWU_OK>|<get-OH_QOS_GEWU_OK>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/QOS_BACKGROUND // platform.KernelEnhanceKit.QoS/QOS_BACKGROUND|{}QOS_BACKGROUND[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-QOS_BACKGROUND>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/QOS_BACKGROUND.<get-QOS_BACKGROUND>|<get-QOS_BACKGROUND>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/QOS_DEADLINE_REQUEST // platform.KernelEnhanceKit.QoS/QOS_DEADLINE_REQUEST|{}QOS_DEADLINE_REQUEST[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-QOS_DEADLINE_REQUEST>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/QOS_DEADLINE_REQUEST.<get-QOS_DEADLINE_REQUEST>|<get-QOS_DEADLINE_REQUEST>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/QOS_DEFAULT // platform.KernelEnhanceKit.QoS/QOS_DEFAULT|{}QOS_DEFAULT[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-QOS_DEFAULT>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/QOS_DEFAULT.<get-QOS_DEFAULT>|<get-QOS_DEFAULT>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/QOS_USER_INITIATED // platform.KernelEnhanceKit.QoS/QOS_USER_INITIATED|{}QOS_USER_INITIATED[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-QOS_USER_INITIATED>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/QOS_USER_INITIATED.<get-QOS_USER_INITIATED>|<get-QOS_USER_INITIATED>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/QOS_USER_INTERACTIVE // platform.KernelEnhanceKit.QoS/QOS_USER_INTERACTIVE|{}QOS_USER_INTERACTIVE[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-QOS_USER_INTERACTIVE>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/QOS_USER_INTERACTIVE.<get-QOS_USER_INTERACTIVE>|<get-QOS_USER_INTERACTIVE>(){}[100]
+final const val platform.KernelEnhanceKit.QoS/QOS_UTILITY // platform.KernelEnhanceKit.QoS/QOS_UTILITY|{}QOS_UTILITY[100]
+    final fun platform.KernelEnhanceKit.QoS/<get-QOS_UTILITY>(): kotlin/UInt // platform.KernelEnhanceKit.QoS/QOS_UTILITY.<get-QOS_UTILITY>|<get-QOS_UTILITY>(){}[100]
+
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_GetThreadQoS(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/Int // platform.KernelEnhanceKit.QoS/OH_QoS_GetThreadQoS|OH_QoS_GetThreadQoS(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_GewuAbortRequest(kotlin/UInt, kotlin/UInt): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QoS_GewuAbortRequest|OH_QoS_GewuAbortRequest(kotlin.UInt;kotlin.UInt){}[100]
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSession(kotlin/String?): kotlinx.cinterop/CValue<platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult> // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSession|OH_QoS_GewuCreateSession(kotlin.String?){}[100]
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSession(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlinx.cinterop/CValue<platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSessionResult> // platform.KernelEnhanceKit.QoS/OH_QoS_GewuCreateSession|OH_QoS_GewuCreateSession(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_GewuDestroySession(kotlin/UInt): kotlin/UInt // platform.KernelEnhanceKit.QoS/OH_QoS_GewuDestroySession|OH_QoS_GewuDestroySession(kotlin.UInt){}[100]
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequest(kotlin/UInt, kotlin/String?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlinx.cinterop/CValue<platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult> // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequest|OH_QoS_GewuSubmitRequest(kotlin.UInt;kotlin.String?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequest(kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlinx.cinterop/CValue<platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequestResult> // platform.KernelEnhanceKit.QoS/OH_QoS_GewuSubmitRequest|OH_QoS_GewuSubmitRequest(kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_ResetThreadQoS(): kotlin/Int // platform.KernelEnhanceKit.QoS/OH_QoS_ResetThreadQoS|OH_QoS_ResetThreadQoS(){}[100]
+final fun platform.KernelEnhanceKit.QoS/OH_QoS_SetThreadQoS(kotlin/UInt): kotlin/Int // platform.KernelEnhanceKit.QoS/OH_QoS_SetThreadQoS|OH_QoS_SetThreadQoS(kotlin.UInt){}[100]

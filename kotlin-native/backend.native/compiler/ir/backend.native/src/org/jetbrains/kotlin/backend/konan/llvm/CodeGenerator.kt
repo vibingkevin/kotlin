@@ -1,17 +1,15 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2022 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.backend.konan.llvm
 
 
-import kotlinx.cinterop.cValuesOf
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.toCValues
+import kotlinx.cinterop.*
 import llvm.*
-import org.jetbrains.kotlin.backend.common.lower.enumEntriesMap
 import org.jetbrains.kotlin.backend.konan.NativeGenerationState
+import org.jetbrains.kotlin.backend.konan.KonanFqNames
 import org.jetbrains.kotlin.backend.konan.RuntimeNames
 import org.jetbrains.kotlin.backend.konan.binaryTypeIsReference
 import org.jetbrains.kotlin.backend.konan.cgen.CBridgeOrigin
@@ -21,38 +19,50 @@ import org.jetbrains.kotlin.backend.konan.llvm.ThreadState.Native
 import org.jetbrains.kotlin.backend.konan.llvm.ThreadState.Runnable
 import org.jetbrains.kotlin.backend.konan.llvm.objc.ObjCDataGenerator
 import org.jetbrains.kotlin.backend.konan.lower.bridgeTarget
+import org.jetbrains.kotlin.config.nativeBinaryOptions.MemoryManagerMode
+import org.jetbrains.kotlin.config.nativeBinaryOptions.SanitizerKind
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
-import org.jetbrains.kotlin.ir.declarations.IrClass
-import org.jetbrains.kotlin.ir.declarations.IrEnumEntry
-import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
+import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.objcinterop.*
 import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.konan.ForeignExceptionMode
 import org.jetbrains.kotlin.konan.target.CompilerOutputKind
+import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 
 
 internal class CodeGenerator(override val generationState: NativeGenerationState) : ContextUtils {
-
-    /**
-     * Creates an LLVM function declaration within the current context and the associated LLVM module.
-     */
-    fun addFunctionDefinition(proto: LlvmFunctionProto): LlvmFunction.Definition =
+    fun addFunction(proto: LlvmFunctionProto): LlvmCallable =
             proto.createLlvmFunction(context, llvm.module)
 
-    fun getLlvmFunctionFrom(function: IrSimpleFunction): LlvmFunction =
-            getLlvmFunctionOrNullFrom(function) ?: error("No function ${function.name} in ${function.file.packageFqName}")
+    fun llvmFunction(function: IrSimpleFunction): LlvmCallable =
+            llvmFunctionOrNull(function)
+                    ?: error("no function ${function.name} in ${function.file.packageFqName}")
 
-    fun getLlvmFunctionOrNullFrom(function: IrSimpleFunction): LlvmFunction? =
+    fun llvmFunctionOrNull(function: IrSimpleFunction): LlvmCallable? =
             function.llvmFunctionOrNull
 
     val llvmDeclarations = generationState.llvmDeclarations
     val intPtrType = LLVMIntPtrTypeInContext(llvm.llvmContext, llvmTargetData)!!
-
     internal val immOneIntPtrType = LLVMConstInt(intPtrType, 1, 1)!!
     internal val immThreeIntPtrType = LLVMConstInt(intPtrType, 3, 1)!!
-    // Keep in sync with OBJECT_TAG_MASK in C++.
-    internal val immTypeInfoMask = LLVMConstNot(LLVMConstInt(intPtrType, 3, 0)!!)!!
+    // Mask used to extract the TypeInfo* (or MetaObjHeader*) pointer out of
+    // ObjHeader.typeInfoOrMeta_, which carries tag bits in BOTH the low 2
+    // bits (OBJECT_TAG_MASK) and the high 16 bits (KNStateWord packed by
+    // CustomAllocator with `valid` and `remainded`; also used by CRT for
+    // the language tag). Mirrors kImmTypeInfoMask in Memory.h.
+    // 0x0000_FFFF_FFFF_FFFC = bits 48-63 + bits 0-1 cleared, bits 2-47 kept.
+    // Under HWASan `valid` moves to bit 2 and, for NATIVE, the top byte carries the
+    // HWASan tag and must be kept. Complement of objectTagMask() in Memory.h, which
+    // makes the same choice at run time; here the config is known statically.
+    internal val immTypeInfoMask = LLVMConstInt(intPtrType,
+            if (context.config.sanitizer != SanitizerKind.HWADDRESS) {
+                if (context.config.enableStackmap) 0x0000_FFFF_FFFF_FFFCL else 0xFFFF_FFFF_FFFF_FFFCUL.toLong()
+            } else if (context.config.memoryManagerMode == MemoryManagerMode.NATIVE)
+                0xFFFF_FFFF_FFFF_FFF8UL.toLong()
+            else
+                0x0000_FFFF_FFFF_FFF8L,
+            0)!!
 
     //-------------------------------------------------------------------------//
 
@@ -106,6 +116,13 @@ internal enum class ThreadState {
     Native, Runnable
 }
 
+val LLVMValueRef.name:String?
+    get() = LLVMGetValueName(this)?.toKString()
+
+val LLVMValueRef.isConst:Boolean
+    get() = (LLVMIsConstant(this) == 1)
+
+
 internal inline fun generateFunction(
         codegen: CodeGenerator,
         function: IrSimpleFunction,
@@ -113,26 +130,82 @@ internal inline fun generateFunction(
         endLocation: LocationInfo?,
         code: FunctionGenerationContext.() -> Unit
 ) {
-    val llvmFunction = codegen.getLlvmFunctionFrom(function) as LlvmFunction.Definition
+    val llvmFunction = codegen.llvmFunction(function)
 
     val isCToKotlinBridge = function.origin == CBridgeOrigin.C_TO_KOTLIN_BRIDGE
             // TODO: Alternative approach: lowering that changes origin of such functions to C_TO_KOTLIN_BRIDGE?
             || function.hasAnnotation(RuntimeNames.exportedBridge)
 
+    // Precise-stackmap ON: N2K stub owns the foreign boundary, so the Kotlin
+    // body must not emit switchToRunnable / needsRuntimeInit brackets. F keeps
+    // the cleanup pad by passing isCToKotlinBridge into the constructor — current
+    // gates pad BB creation at construction (runIf), so a post-assign would be A-only.
     val functionGenerationContext = DefaultFunctionGenerationContext(
             llvmFunction,
             codegen,
             startLocation,
             endLocation,
-            switchToRunnable = isCToKotlinBridge,
+            switchToRunnable = isCToKotlinBridge && !codegen.enableStackmap,
             needSafePoint = true,
-            function)
-    functionGenerationContext.needsRuntimeInit = isCToKotlinBridge
+            function,
+            isCToKotlinBridge = isCToKotlinBridge)
+    functionGenerationContext.needsRuntimeInit = isCToKotlinBridge && !codegen.enableStackmap
+    functionGenerationContext.isCToKotlinBridge = isCToKotlinBridge
+
+    // @ExportedBridge is called by name from foreign code; no Kotlin call site
+    // exists for AsmPrinter rewrite. The ktstub trampoline provides that site.
+    if (codegen.enableStackmap && function.hasAnnotation(RuntimeNames.exportedBridge)) {
+        codegen.emitExportedBridgeTrampoline(llvmFunction)
+    }
 
     try {
         generateFunctionBody(functionGenerationContext, code)
     } finally {
         functionGenerationContext.dispose()
+    }
+}
+
+private fun addStringFnAttr(context: LLVMContextRef, fn: LLVMValueRef, name: String) {
+    LLVMAddAttributeAtIndex(fn, LLVMAttributeFunctionIndex,
+            LLVMCreateStringAttribute(context, name, name.length, "", 0))
+}
+
+/**
+ * Interposes a trampoline that takes over the exported @ExportedBridge name and
+ * calls the Kotlin function, which is renamed out of the way.
+ *
+ * The trampoline carries "ktstub" and the callee "konan-fn-bridge" — the pair
+ * KSG `markN2kCalleesFromCaller` keys off to mark the callee "n2k".
+ * Do not change stub personality / ABI here.
+ */
+internal fun CodeGenerator.emitExportedBridgeTrampoline(callee: LlvmCallable) {
+    val exportedName = callee.name ?: return
+    val original = LLVMGetNamedFunction(llvm.module, exportedName) ?: return
+
+    val implName = "${exportedName}_kbridge"
+    LLVMSetValueName2(original, implName, implName.length.toLong())
+    addStringFnAttr(llvm.llvmContext, original, "konan-fn-bridge")
+
+    val trampoline = LLVMAddFunction(llvm.module, exportedName, callee.functionType)!!
+    LLVMSetLinkage(trampoline, LLVMGetLinkage(original))
+    LLVMSetVisibility(trampoline, LLVMGetVisibility(original))
+    LLVMSetFunctionCallConv(trampoline, LLVMGetFunctionCallConv(original))
+    addStringFnAttr(llvm.llvmContext, trampoline, "ktstub")
+    llvm.usedGlobals += trampoline
+
+    val builder = LLVMCreateBuilderInContext(llvm.llvmContext)!!
+    try {
+        val bb = LLVMAppendBasicBlockInContext(llvm.llvmContext, trampoline, "entry")!!
+        LLVMPositionBuilderAtEnd(builder, bb)
+        val args = (0 until LLVMCountParams(trampoline)).map { LLVMGetParam(trampoline, it)!! }
+        val result = callee.buildCall(builder, args)
+        if (LLVMGetTypeKind(LLVMGetReturnType(callee.functionType)) == LLVMTypeKind.LLVMVoidTypeKind) {
+            LLVMBuildRetVoid(builder)
+        } else {
+            LLVMBuildRet(builder, result)
+        }
+    } finally {
+        LLVMDisposeBuilder(builder)
     }
 }
 
@@ -154,8 +227,8 @@ internal inline fun generateFunction(
         switchToRunnable: Boolean = false,
         needSafePoint: Boolean = true,
         code: FunctionGenerationContext.() -> Unit
-): LlvmFunction.Definition {
-    val function = codegen.addFunctionDefinition(functionProto)
+) : LlvmCallable {
+    val function = codegen.addFunction(functionProto)
     val functionGenerationContext = DefaultFunctionGenerationContext(
             function,
             codegen,
@@ -177,8 +250,9 @@ internal inline fun generateFunctionNoRuntime(
         codegen: CodeGenerator,
         functionProto: LlvmFunctionProto,
         code: FunctionGenerationContext.() -> Unit,
-): LlvmCallable {
-    val function = codegen.addFunctionDefinition(functionProto)
+) : LlvmCallable {
+    val function = codegen.addFunction(functionProto)
+    function.clearGcCollector()
     val functionGenerationContext = DefaultFunctionGenerationContext(function, codegen, null, null,
             switchToRunnable = false, needSafePoint = true)
     try {
@@ -263,14 +337,16 @@ internal object VirtualTablesLookup {
     }
 
     fun FunctionGenerationContext.getVirtualImpl(receiver: LLVMValueRef, irFunction: IrSimpleFunction): LlvmCallable {
-        assert(LLVMTypeOf(receiver) == llvm.pointerType)
+        assert(LLVMTypeOf(receiver) == llvm.objectPointerType) {
+            llvmtype2string(LLVMTypeOf(receiver))
+        }
 
         val typeInfoPtr: LLVMValueRef = if (irFunction.getObjCMethodInfo() != null)
             call(llvm.getObjCKotlinTypeInfo, listOf(receiver))
         else
             loadTypeInfo(receiver)
 
-        assert(typeInfoPtr.type == llvm.pointerType) { typeInfoPtr.type.toTypeString() }
+        assert(typeInfoPtr.type == llvm.pointerType) { llvmtype2string(typeInfoPtr.type) }
 
         val owner = irFunction.parentAsClass
         val canCallViaVtable = !owner.isInterface
@@ -294,8 +370,7 @@ internal object VirtualTablesLookup {
                 load(llvm.pointerType, slot)
             }
         }
-
-        return LlvmFunctionPointer(llvmMethod, llvmFunctionSignature)
+        return LlvmCallable(llvmMethod, llvmFunctionSignature)
     }
 }
 
@@ -314,7 +389,7 @@ internal val IrSimpleFunction.needsVirtualTrampoline: Boolean
  * so virtual call sites emit a plain `call @<name>` and stay decoupled from concrete vtable layouts:
  * a change to a class's vtable/itable does not invalidate cached callers in other files.
  */
-internal fun CodeGenerator.getVirtualFunctionTrampoline(irFunction: IrSimpleFunction): LlvmFunction {
+internal fun CodeGenerator.getVirtualFunctionTrampoline(irFunction: IrSimpleFunction): LlvmCallable {
     /*
      * Resolve owner of the call with special handling of Any methods:
      * if toString/eq/hc is invoked on an interface instance, we resolve
@@ -460,7 +535,7 @@ internal class StackLocalsManagerImpl(
 
     // TODO: find better place?
     private val arrayToElementType = mapOf(
-            irBuiltIns.arrayClass to llvm.pointerType,
+            irBuiltIns.arrayClass to llvm.objectPointerType,
             irBuiltIns.byteArray to llvm.int8Type,
             irBuiltIns.charArray to llvm.int16Type,
             irBuiltIns.stringClass to llvm.int16Type,
@@ -524,9 +599,9 @@ internal class StackLocalsManagerImpl(
                 if (fieldSymbol.owner.type.binaryTypeIsReference()) {
                     val fieldPtr = structGep(type, stackLocal.stackAllocationPtr, fieldIndex, "")
                     if (refsOnly)
-                        storeHeapRef(llvm.kNull, fieldPtr)
+                        storeGlobalRef(kNullObjHeaderRef, fieldPtr)
                     else
-                        call(llvm.zeroHeapRefFunction, listOf(fieldPtr))
+                        call(llvm.zeroHeapRefFunction, listOf(fieldPtr, stackLocal.objHeaderPtr))
                 }
             }
 
@@ -540,7 +615,7 @@ internal class StackLocalsManagerImpl(
             }
         }
         if (stackLocal.gcRootSetSlot != null) {
-            storeStackRef(llvm.kNull, stackLocal.gcRootSetSlot)
+            storeStackRef(kNullObjHeaderRef, stackLocal.gcRootSetSlot)
         }
     }
 
@@ -554,12 +629,12 @@ internal class StackLocalsManagerImpl(
 }
 
 internal abstract class FunctionGenerationContextBuilder<T : FunctionGenerationContext>(
-        val function: LlvmFunction.Definition,
+        val function: LlvmCallable,
         val codegen: CodeGenerator
 ) {
     constructor(functionProto: LlvmFunctionProto, codegen: CodeGenerator) :
             this(
-                    codegen.addFunctionDefinition(functionProto),
+                    codegen.addFunction(functionProto),
                     codegen
             )
 
@@ -569,12 +644,13 @@ internal abstract class FunctionGenerationContextBuilder<T : FunctionGenerationC
     var needSafePoint = true
     var irFunction: IrSimpleFunction? = null
     var forceCleanupLandingpad = false
+    var isCToKotlinBridge = false
 
     abstract fun build(): T
 }
 
 internal abstract class FunctionGenerationContext(
-        val function: LlvmFunction.Definition,
+        val function: LlvmCallable,
         val codegen: CodeGenerator,
         private val startLocation: LocationInfo?,
         protected val endLocation: LocationInfo?,
@@ -582,6 +658,7 @@ internal abstract class FunctionGenerationContext(
         private val needSafePoint: Boolean,
         internal val irFunction: IrSimpleFunction? = null,
         private val forceCleanupLandingpad: Boolean = false,
+        var isCToKotlinBridge: Boolean = false,
 ) : ContextUtils {
 
     constructor(builder: FunctionGenerationContextBuilder<*>) : this(
@@ -592,7 +669,8 @@ internal abstract class FunctionGenerationContext(
             switchToRunnable = builder.switchToRunnable,
             needSafePoint = builder.needSafePoint,
             irFunction = builder.irFunction,
-            forceCleanupLandingpad = builder.forceCleanupLandingpad
+            forceCleanupLandingpad = builder.forceCleanupLandingpad,
+            isCToKotlinBridge = builder.isCToKotlinBridge
     )
 
     override val generationState = codegen.generationState
@@ -621,18 +699,21 @@ internal abstract class FunctionGenerationContext(
     private val localsInitBb = basicBlockInFunction("locals_init", null)
     private val stackLocalsInitBb = basicBlockInFunction("stack_locals_init", null)
     private val entryBb = basicBlockInFunction("entry", startLocation)
-    protected val cleanupLandingpad = runIf(needCleanupLandingpadAndLeaveFrame) { basicBlockInFunction("cleanup_landingpad", endLocation) }
+    private var cleanupLangdingpadIsUsed = false
+    protected var cleanupLandingpad = runIf(needCleanupLandingpadAndLeaveFrame) { basicBlockInFunction("cleanup_landingpad", endLocation) }
+        private set
 
     // Functions that can be exported and called not only from Kotlin code should have cleanup_landingpad and `LeaveFrame`
     // because there is no guarantee of catching Kotlin exception in Kotlin code.
     private val needCleanupLandingpadAndLeaveFrame: Boolean
         get() = forceCleanupLandingpad || irFunction?.annotations?.hasAnnotation(RuntimeNames.exportForCppRuntime) == true || switchToRunnable
+                || (enableStackmap && (isCToKotlinBridge || cleanupLangdingpadIsUsed
+                    || irFunction?.annotations?.hasAnnotation(RuntimeNames.exportForIntrinsic) == true
+                    || irFunction?.annotations?.hasAnnotation(KonanFqNames.gcUnsafeCall) == true))
 
     private var setCurrentFrameIsCalled: Boolean = false
 
     val stackLocalsManager = StackLocalsManagerImpl(this, stackLocalsInitBb)
-
-    private var cleanupLangdingpadIsUsed = false
 
     // Whether the generating function needs to initialize Kotlin runtime before execution. Useful for interop bridges,
     // for example.
@@ -685,6 +766,9 @@ internal abstract class FunctionGenerationContext(
 
         appendingTo(prologueBb) {
             val slotAddress = LLVMBuildAlloca(builder, type, name)!!
+            if (enableStackmap && type == llvm.objectPointerType) {
+                LLVMBuildStore(builder, kNullObjHeaderRef, slotAddress)
+            }
             variableLocation?.let {
                 DIInsertDeclaration(
                         builder = generationState.debugInfo.builder,
@@ -716,6 +800,22 @@ internal abstract class FunctionGenerationContext(
         return applyMemoryOrderAndAlignment(LLVMBuildLoad2(builder, type, address, name)!!, memoryOrder, alignment)
     }
 
+    private fun loadFromCMC(
+            address: LLVMValueRef,
+            thisPtr: LLVMValueRef,
+            memoryOrder: LLVMAtomicOrdering?
+    ): LLVMValueRef {
+        val isVolatile = memoryOrder == LLVMAtomicOrdering.LLVMAtomicOrderingSequentiallyConsistent
+        val isStatic = thisPtr == llvm.kNull
+        val target = if (isVolatile) {
+            if (isStatic) llvm.readVolatileStaticRefFunction else llvm.readVolatileHeapRefFunction
+        } else {
+            if (isStatic) llvm.readStaticRefFunction else llvm.readHeapRefFunction
+        }
+        val arguments = if (isStatic) listOf(address) else listOf(address, thisPtr)
+        return call(target, arguments)
+    }
+
     fun loadSlot(
             type: LLVMTypeRef,
             isObjectType: Boolean,
@@ -724,16 +824,56 @@ internal abstract class FunctionGenerationContext(
             resultSlot: LLVMValueRef? = null,
             name: String = "",
             memoryOrder: LLVMAtomicOrdering? = null,
-            alignment: Int? = null
+            alignment: Int? = null,
+            thisPtr: LLVMValueRef = llvm.kNull
     ): LLVMValueRef {
-        val value = LLVMBuildLoad2(builder, type, address, name)!!
-        memoryOrder?.let { LLVMSetOrdering(value, it) }
-        alignment?.let { LLVMSetAlignment(value, it) }
+        // Match CPF 2.2: AS0 null denotes a slot without an object owner.
+        val isObjectField = isObjectType && thisPtr != llvm.kNull
+        val value = if (isObjectField) {
+            bitcast(type, loadFromCMC(address, thisPtr, memoryOrder))
+        } else {
+            applyMemoryOrderAndAlignment(LLVMBuildLoad2(builder, type, address, name)!!, memoryOrder, alignment)
+        }
         if (isObjectType && isVar) {
             val slot = resultSlot ?: alloca(type, isObjectType, variableLocation = null)
             storeStackRef(value, slot)
         }
         return value
+    }
+
+    fun intrinsicArrayGetLength(thiz: LLVMValueRef): LLVMValueRef {
+        // GEP retains the GC reference's address space; never cast the receiver to AS0.
+        val countPtr = LLVMBuildStructGEP2(builder, runtime.arrayHeaderType, thiz, 1, "countPtr")
+        return LLVMBuildLoad2(builder, llvm.int32Type, countPtr, "arrayLength")!!
+    }
+
+    fun intrinsicPrimitiveArrayGet(
+            thiz: LLVMValueRef,
+            index: LLVMValueRef,
+            elementType: LLVMTypeRef,
+            alignment: Int,
+            boundsCheck: Boolean,
+            exceptionHandler: ExceptionHandler
+    ): LLVMValueRef {
+        if (boundsCheck) {
+            val size = intrinsicArrayGetLength(thiz)
+            val success = basicBlockInFunction("bounds_success", position()?.end)
+            val fail = basicBlockInFunction("bounds_fail", position()?.end)
+            condBr(icmpUGt(size, index), success, fail)
+            positionAtEnd(fail)
+            call(context.symbols.throwArrayIndexOutOfBoundsException.owner.llvmFunction,
+                    emptyList(), exceptionHandler = exceptionHandler)
+            unreachable()
+            positionAtEnd(success)
+        }
+        // The array payload starts after the two pointer-sized ObjHeader words.
+        // Opaque-pointer GEPs preserve thiz's address space for both the base and element.
+        val dataBase = LLVMBuildInBoundsGEP2(builder, runtime.objHeaderType, thiz, cValuesOf(llvm.int64(2)), 1, "data_base")
+        val index64 = LLVMBuildSExt(builder, index, llvm.int64Type, "index_sext")
+        val elementPtr = LLVMBuildInBoundsGEP2(builder, elementType, dataBase, cValuesOf(index64), 1, "element_ptr")
+        return LLVMBuildLoad2(builder, elementType, elementPtr, "array_element")!!.also {
+            LLVMSetAlignment(it, alignment)
+        }
     }
 
     fun store(value: LLVMValueRef, ptr: LLVMValueRef, memoryOrder: LLVMAtomicOrdering? = null, alignment: Int? = null) {
@@ -742,37 +882,46 @@ internal abstract class FunctionGenerationContext(
         alignment?.let { LLVMSetAlignment(store, it) }
     }
 
-    fun storeHeapRef(value: LLVMValueRef, ptr: LLVMValueRef) {
-        updateRef(value, ptr, onStack = false)
+    fun storeHeapRef(value: LLVMValueRef, ptr: LLVMValueRef, thisPtr: LLVMValueRef = kNullObjHeaderRef) {
+        updateRef(value, ptr, onStack = false, thisPtr = thisPtr)
+    }
+
+    fun storeGlobalRef(value: LLVMValueRef, ptr: LLVMValueRef) {
+        updateRef(value, ptr, onStack = false, thisPtr = kNullObjHeaderRef)
     }
 
     fun storeStackRef(value: LLVMValueRef, ptr: LLVMValueRef) {
         updateRef(value, ptr, onStack = true)
     }
 
-    fun storeAny(value: LLVMValueRef, ptr: LLVMValueRef, isObjectRef: Boolean, onStack: Boolean, isVolatile: Boolean = false, alignment: Int? = null) {
+    fun storeAny(value: LLVMValueRef, ptr: LLVMValueRef, isObjectRef: Boolean, onStack: Boolean, isVolatile: Boolean = false, alignment: Int? = null, thisPtr: LLVMValueRef = kNullObjHeaderRef) {
         when {
-            isObjectRef -> updateRef(value, ptr, onStack, isVolatile, alignment)
+            isObjectRef -> updateRef(value, ptr, onStack, isVolatile, alignment, thisPtr = thisPtr)
             else -> store(value, ptr, if (isVolatile) LLVMAtomicOrdering.LLVMAtomicOrderingSequentiallyConsistent else null, alignment)
         }
     }
 
     private fun updateReturnRef(value: LLVMValueRef, address: LLVMValueRef) {
-        call(llvm.updateReturnRefFunction, listOf(address, value))
+        store(value, address)
     }
 
     private fun updateRef(value: LLVMValueRef, address: LLVMValueRef, onStack: Boolean,
-                          isVolatile: Boolean = false, alignment: Int? = null) {
+                          isVolatile: Boolean = false, alignment: Int? = null, thisPtr: LLVMValueRef = kNullObjHeaderRef) {
         require(alignment == null || alignment % runtime.pointerAlignment == 0)
         if (onStack) {
             require(!isVolatile) { "Stack ref update can't be volatile"}
-            call(llvm.updateStackRefFunction, listOf(address, value))
+            store(value, address)
         } else {
-            if (isVolatile) {
-                call(llvm.UpdateVolatileHeapRef, listOf(address, value))
+            // A null containing object denotes a global write. Route it through
+            // UpdateStaticRef or WriteRoot because WriteBarrier requires a heap object.
+            val isStatic = thisPtr == kNullObjHeaderRef
+            val target = if (isVolatile) {
+                if (isStatic) llvm.UpdateVolatileStaticRef else llvm.UpdateVolatileHeapRef
             } else {
-                call(llvm.updateHeapRefFunction, listOf(address, value))
+                if (isStatic) llvm.updateStaticRefFunction else llvm.updateHeapRefFunction
             }
+            val args = if (isStatic) listOf(address, value) else listOf(address, value, thisPtr)
+            call(target, args)
         }
     }
 
@@ -788,6 +937,15 @@ internal abstract class FunctionGenerationContext(
         }.let {} // Force exhaustive.
     }
 
+    fun switchThreadStateForNativeCall() {
+        check(!forbidRuntime) { "Attempt to switch the thread state when runtime is forbidden" }
+        if (codegen.context.config.target == KonanTarget.OHOS_X64) {
+            call(llvm.Kotlin_mm_switchThreadStateNativeWithStackAnchor, emptyList())
+        } else {
+            switchThreadState(Native)
+        }
+    }
+
     fun memset(pointer: LLVMValueRef, value: Byte, size: Int, isVolatile: Boolean = false) =
             call(llvm.memsetFunction,
                     listOf(pointer,
@@ -795,79 +953,92 @@ internal abstract class FunctionGenerationContext(
                             llvm.int32(size),
                             llvm.int1(isVolatile)))
 
-    fun call(
-            llvmCallable: LlvmCallable,
-            args: List<LLVMValueRef>,
-            resultLifetime: Lifetime = Lifetime.IRRELEVANT,
-            exceptionHandler: ExceptionHandler = ExceptionHandler.None,
-            verbatim: Boolean = false,
-            resultSlot: LLVMValueRef? = null,
-    ): LLVMValueRef {
-        val callArgs = if (verbatim || !llvmCallable.returnsObjectType) {
-            args
-        } else {
-            // If function returns an object - create slot for the returned value or give local arena.
-            // This allows appropriate rootset accounting by just looking at the stack slots,
-            // along with ability to allocate in appropriate arena.
-            val realResultSlot = resultSlot ?: when (resultLifetime.slotType) {
-                SlotType.STACK -> {
-                    localAllocs++
-                    // Case of local call. Use memory allocated on stack.
-                    val type = llvmCallable.returnType
-                    val stackPointer = alloca(type, llvmCallable.returnsObjectType)
-                    //val objectHeader = structGep(stackPointer, 0)
-                    //setTypeInfoForLocalObject(objectHeader)
-                    stackPointer
-                    //arenaSlot!!
-                }
-
-                SlotType.RETURN -> returnSlot!!
-
-                SlotType.ANONYMOUS -> vars.createAnonymousSlot(llvmCallable.returnsObjectType)
-
-                else -> throw Error("Incorrect slot type: ${resultLifetime.slotType}")
+    private fun createResultSlot(llvmCallable: LlvmCallable, resultLifetime: Lifetime, resultSlot: LLVMValueRef?): LLVMValueRef {
+        val realResultSlot = resultSlot ?: when (resultLifetime.slotType) {
+            SlotType.STACK -> {
+                localAllocs++
+                alloca(llvmCallable.returnType, llvmCallable.returnsObjectType)
             }
-            args + realResultSlot
+            SlotType.RETURN -> returnSlot!!
+            SlotType.ANONYMOUS -> vars.createAnonymousSlot(llvmCallable.returnsObjectType)
+            else -> throw Error("Incorrect slot type: ${resultLifetime.slotType}")
+        }
+        // The hidden result slot is the last formal parameter, including for indirect calls.
+        return coercePointerAddressSpace(llvmCallable.paramType(llvmCallable.numParams - 1), realResultSlot)
+    }
+
+    fun call(llvmCallable: LlvmCallable, args: List<LLVMValueRef>,
+             resultLifetime: Lifetime = Lifetime.IRRELEVANT,
+             exceptionHandler: ExceptionHandler = ExceptionHandler.None,
+             verbatim: Boolean = false,
+             resultSlot: LLVMValueRef? = null,
+    ): LLVMValueRef {
+        // Convert explicit arguments before allocating or converting the hidden result slot.
+        // Argument expressions have already been evaluated by IrToBitcode.
+        val coercedArgs = if (!llvmCallable.name.isNullOrEmpty() && llvmCallable.name != "objc_msgSend") {
+            args.mapIndexed { index, argument ->
+                if (index < llvmCallable.numParams) {
+                    coercePointerAddressSpace(llvmCallable.paramType(index), argument)
+                } else {
+                    argument
+                }
+            }
+        } else {
+            args
+        }
+        val callArgs = if (verbatim || !llvmCallable.returnsObjectType) {
+            coercedArgs
+        } else {
+            coercedArgs + createResultSlot(llvmCallable, resultLifetime, resultSlot)
         }
         return callRaw(llvmCallable, callArgs, exceptionHandler)
     }
 
-    private fun callRaw(
-            llvmCallable: LlvmCallable,
-            args: List<LLVMValueRef>,
-            exceptionHandler: ExceptionHandler
-    ): LLVMValueRef {
-        if (llvmCallable is LlvmFunction && llvmCallable.isNoUnwind) {
-            return llvmCallable.buildCall(builder, args)
+    private fun coercePointerAddressSpace(parameterType: LLVMTypeRef, argument: LLVMValueRef): LLVMValueRef {
+        val argumentType = LLVMTypeOf(argument)!!
+        if (LLVMGetTypeKind(parameterType) != LLVMTypeKind.LLVMPointerTypeKind ||
+                LLVMGetTypeKind(argumentType) != LLVMTypeKind.LLVMPointerTypeKind ||
+                LLVMGetPointerAddressSpace(parameterType) == LLVMGetPointerAddressSpace(argumentType)) {
+            return argument
         }
+        return LLVMBuildAddrSpaceCast(builder, argument, parameterType, "")!!
+    }
 
-        val unwind = when (exceptionHandler) {
-            ExceptionHandler.Caller -> {
-                if (cleanupLandingpad == null) {
-                    return llvmCallable.buildCall(builder, args)
-                } else {
-                    cleanupLangdingpadIsUsed = true
-                    cleanupLandingpad
+    private fun callRaw(llvmCallable: LlvmCallable, args: List<LLVMValueRef>,
+                        exceptionHandler: ExceptionHandler): LLVMValueRef {
+        if (llvmCallable.isNoUnwind) {
+            return llvmCallable.buildCall(builder, args)
+        } else {
+            val unwind = when (exceptionHandler) {
+                ExceptionHandler.Caller -> {
+                    if (cleanupLandingpad == null) {
+                        return llvmCallable.buildCall(builder, args)
+                    } else {
+                        cleanupLangdingpadIsUsed = true
+                        cleanupLandingpad!!
+                    }
+                }
+                is ExceptionHandler.Local -> exceptionHandler.unwind
+
+                ExceptionHandler.None -> {
+                    // When calling a function that is not marked as nounwind (can throw an exception),
+                    // it is required to specify an unwind label to handle exceptions properly.
+                    // Runtime C++ function can be marked as non-throwing using `RUNTIME_NOTHROW`.
+                    val functionName = llvmCallable.name
+                    val message =
+                            "no exception handler specified when calling function $functionName without nounwind attr"
+                    throw IllegalArgumentException(message)
                 }
             }
-            is ExceptionHandler.Local -> exceptionHandler.unwind
 
-            ExceptionHandler.None -> {
-                // When calling a function that is not marked as nounwind (can throw an exception),
-                // it is required to specify an unwind label to handle exceptions properly.
-                // Runtime C++ function can be marked as non-throwing using `RUNTIME_NOTHROW`.
-                val functionName = llvmCallable.name
-                throw IllegalArgumentException("No exception handler specified when calling function $functionName without nounwind attr")
-            }
+            val position = position()
+            val endLocation = position?.end
+            val success = basicBlock("call_success", endLocation)
+            val result = llvmCallable.buildInvoke(builder, args, success, unwind)
+            positionAtEnd(success)
+
+            return result
         }
-
-        val position = position()
-        val endLocation = position?.end
-        val success = basicBlock("call_success", endLocation)
-        val result = llvmCallable.buildInvoke(builder, args, success, unwind)
-        positionAtEnd(success)
-
-        return result
     }
 
     //-------------------------------------------------------------------------//
@@ -877,11 +1048,42 @@ internal abstract class FunctionGenerationContext(
     }
 
     fun addPhiIncoming(phi: LLVMValueRef, vararg incoming: Pair<LLVMBasicBlockRef, LLVMValueRef>) {
+        val phiType = LLVMTypeOf(phi) ?: error("phi type cannot be null")
+        val phiTypeKind = LLVMGetTypeKind(phiType)
         memScoped {
-            val incomingValues = incoming.map { it.second }.toCValues()
-            val incomingBlocks = incoming.map { it.first }.toCValues()
+            val coercedIncoming = incoming.map { [block, value] ->
+                val valueType = LLVMTypeOf(value) ?: error("incoming value type cannot be null")
+                val needsAddressSpaceCast =
+                        phiTypeKind == LLVMTypeKind.LLVMPointerTypeKind &&
+                        LLVMGetTypeKind(valueType) == LLVMTypeKind.LLVMPointerTypeKind &&
+                        LLVMGetPointerAddressSpace(phiType) != LLVMGetPointerAddressSpace(valueType)
 
-            LLVMAddIncoming(phi, incomingValues, incomingBlocks, incoming.size)
+                if (!needsAddressSpaceCast) {
+                    block to value
+                } else {
+                    val oldPositionHolder = currentPositionHolder
+                    val castPositionHolder = PositionHolder()
+                    currentPositionHolder = castPositionHolder
+
+                    val lastInstruction = LLVMGetLastInstruction(block)
+                    if (lastInstruction != null) {
+                        positionBefore(lastInstruction)
+                    } else {
+                        positionAtEnd(block)
+                    }
+
+                    val castedValue = bitcast(phiType, value)
+
+                    currentPositionHolder = oldPositionHolder
+                    castPositionHolder.dispose()
+                    block to castedValue
+                }
+            }
+
+            val incomingValues = coercedIncoming.map { it.second }.toCValues()
+            val incomingBlocks = coercedIncoming.map { it.first }.toCValues()
+
+            LLVMAddIncoming(phi, incomingValues, incomingBlocks, coercedIncoming.size)
         }
     }
 
@@ -892,7 +1094,7 @@ internal abstract class FunctionGenerationContext(
     }
 
     fun allocInstance(typeInfo: LLVMValueRef, lifetime: Lifetime, resultSlot: LLVMValueRef?) : LLVMValueRef =
-            call(llvm.allocInstanceFunction, listOf(typeInfo), lifetime, resultSlot = resultSlot)
+            bitcast(kObjHeaderRef, call(llvm.allocInstanceFunction, listOf(typeInfo), lifetime, resultSlot = resultSlot))
 
     fun allocInstance(irClass: IrClass, lifetime: Lifetime, resultSlot: LLVMValueRef?) =
         if (lifetime == Lifetime.STACK)
@@ -918,7 +1120,7 @@ internal abstract class FunctionGenerationContext(
                 stackLocalsManager.allocArray(irClass, count)
             }
             else -> {
-                call(llvm.allocArrayFunction, listOf(typeInfo, count), lifetime, exceptionHandler, resultSlot = resultSlot)
+                bitcast(kObjHeaderRef, call(llvm.allocArrayFunction, listOf(typeInfo, count), lifetime, exceptionHandler, resultSlot = resultSlot))
             }
         }
     }
@@ -1012,7 +1214,36 @@ internal abstract class FunctionGenerationContext(
     fun select(ifValue: LLVMValueRef, thenValue: LLVMValueRef, elseValue: LLVMValueRef, name: String = ""): LLVMValueRef =
             LLVMBuildSelect(builder, ifValue, thenValue, elseValue, name)!!
 
-    fun bitcast(type: LLVMTypeRef?, value: LLVMValueRef, name: String = "") = LLVMBuildBitCast(builder, value, type, name)!!
+    fun bitcast(type: LLVMTypeRef?, value: LLVMValueRef, name: String = "") : LLVMValueRef {
+        val targetType = type ?: error("bitcast target type cannot be null")
+        val targetKind = LLVMGetTypeKind(targetType)
+        val valueType = LLVMTypeOf(value)
+        val valueKind = LLVMGetTypeKind(valueType)
+
+        if (valueType == targetType) {
+            return value
+        }
+
+        if (targetKind == LLVMTypeKind.LLVMPointerTypeKind && valueKind == LLVMTypeKind.LLVMPointerTypeKind) {
+            val targetAddrSpace = LLVMGetPointerAddressSpace(targetType)
+            val valueAddrSpace = LLVMGetPointerAddressSpace(valueType)
+            if (targetAddrSpace != valueAddrSpace) {
+                return LLVMBuildAddrSpaceCast(builder, value, targetType, name)!!
+            }
+
+            // LLVM 19 opaque pointer: same addrspace pointers usually don't need an explicit bitcast.
+            if (LLVMGetElementType(targetType) == null || LLVMGetElementType(valueType) == null) {
+                return value
+            }
+
+            return LLVMBuildBitCast(builder, value, targetType, name)!!
+        } else {
+            if (valueKind == LLVMTypeKind.LLVMIntegerTypeKind && targetKind == LLVMTypeKind.LLVMPointerTypeKind) {
+                return LLVMBuildIntToPtr(builder, value, targetType, name)!!
+            }
+            return LLVMBuildBitCast(builder, value, targetType, name)!!
+        }
+    }
 
     fun intToPtr(value: LLVMValueRef?, DestTy: LLVMTypeRef, Name: String = "") = LLVMBuildIntToPtr(builder, value, DestTy, Name)!!
     fun ptrToInt(value: LLVMValueRef?, DestTy: LLVMTypeRef, Name: String = "") = LLVMBuildPtrToInt(builder, value, DestTy, Name)!!
@@ -1026,7 +1257,7 @@ internal abstract class FunctionGenerationContext(
     fun extractValue(aggregate: LLVMValueRef, index: Int, name: String = ""): LLVMValueRef =
             LLVMBuildExtractValue(builder, aggregate, index, name)!!
 
-    fun gxxLandingpad(numClauses: Int, name: String = "", switchThreadState: Boolean = false): LLVMValueRef {
+    fun gxxLandingpad(numClauses: Int, name: String = "", switchThreadState: Boolean = false, setCurrentFrame: Boolean = true): LLVMValueRef {
         val personalityFunction = llvm.gxxPersonalityFunction
 
         // Type of `landingpad` instruction result (depends on personality function):
@@ -1036,14 +1267,87 @@ internal abstract class FunctionGenerationContext(
         if (switchThreadState) {
             switchThreadState(Runnable)
         }
-        call(llvm.setCurrentFrameFunction, listOf(slotsPhi!!))
-        setCurrentFrameIsCalled = true
+        if (setCurrentFrame) {
+            call(llvm.setCurrentFrameFunction, listOf(slotsPhi!!))
+            setCurrentFrameIsCalled = true
+        }
 
         return landingpad
     }
 
     fun extractElement(vector: LLVMValueRef, index: LLVMValueRef, name: String = ""): LLVMValueRef {
         return LLVMBuildExtractElement(builder, vector, index, name)!!
+    }
+
+    fun exceptionHandlerForK2NCall(outerHandler: ExceptionHandler): ExceptionHandler {
+        if (outerHandler is ExceptionHandler.None) return outerHandler
+
+        val unwind = when (outerHandler) {
+            is ExceptionHandler.Local -> outerHandler.unwind
+            ExceptionHandler.Caller -> {
+                // Context construction creates cleanup blocks eagerly, but a K2N call discovered
+                // later still requires the escaping-exception cleanup and LeaveFrame path.
+                cleanupLangdingpadIsUsed = true
+                cleanupLandingpad ?: basicBlockInFunction("cleanup_landingpad", endLocation).also { cleanupLandingpad = it }
+            }
+        }
+        val lpBlock = basicBlockInFunction("restore_frame_lp", position()?.start)
+        appendingTo(lpBlock) {
+            // This adapter intentionally performs no state-restoration action: the stub
+            // personality owns state, anchor and x28 restoration.
+            val landingpad = gxxLandingpad(2, switchThreadState = false, setCurrentFrame = false)
+            LLVMAddClause(landingpad, kotlinExceptionRtti.llvm)
+            LLVMAddClause(landingpad, llvm.kNull)
+
+            val forwardKotlinExceptionBlock = basicBlock("forwardKotlinException", position()?.end)
+            val forwardNonKotlinExceptionBlock = basicBlock("forwardNonKotlinException", position()?.end)
+
+            val typeId = extractValue(landingpad, 1)
+            val isKotlinException = icmpEq(
+                    typeId,
+                    call(llvm.llvmEhTypeidFor, listOf(kotlinExceptionRtti.llvm))
+            )
+            condBr(isKotlinException, forwardKotlinExceptionBlock, forwardNonKotlinExceptionBlock)
+
+            appendingTo(forwardKotlinExceptionBlock) {
+                // A Kotlin exception must not be forwarded with __cxa_rethrow: nothing on the
+                // rethrow edge balances the adapter's __cxa_begin_catch (clang always runs
+                // __cxa_end_catch in the rethrow's unwind cleanup), so handlerCount stays at +1,
+                // the ExceptionObjHolder is never destroyed and its GC root leaks the exception.
+                // Instead, close the catch here (__cxa_end_catch destroys the holder) and rewrap
+                // the object into a fresh holder via a normal throw, which the outer handler
+                // accounts for with its own balanced begin/end pair.
+                //
+                // For a Caller outer handler, throw explicitly to the `unwind` resolved above:
+                // the default Caller path falls back to a plain call (skipping the cleanup and
+                // LeaveFrame path) whenever cleanupLandingpad is still null.
+                val callerUnwind = unwind
+                val forwardHandler = when (outerHandler) {
+                    is ExceptionHandler.Local -> outerHandler
+                    ExceptionHandler.Caller -> object : ExceptionHandler.Local() {
+                        override val unwind: LLVMBasicBlockRef get() = callerUnwind
+                    }
+                }
+                forwardHandler.genThrow(this, extractKotlinException(landingpad))
+            }
+
+            appendingTo(forwardNonKotlinExceptionBlock) {
+                // A non-Kotlin exception cannot be unwrapped into a Kotlin object, so it keeps the
+                // original begin_catch + __cxa_rethrow forwarding. This is NOT balanced for native
+                // C++ exceptions (e.g. std::exception thrown by C++ code): libc++abi negates
+                // handlerCount on rethrow and only a later __cxa_end_catch on the rethrow's unwind
+                // edge would repay it. Truly foreign (non-C++ ABI) exceptions are not tracked by
+                // count at all: __cxa_rethrow clears caughtExceptions. Kotlin cannot handle either
+                // kind; when the call has a filtering handler, that handler terminates on them.
+                call(llvm.cxaBeginCatchFunction, listOf(extractValue(landingpad, 0)))
+                val unreachableBlock = basicBlock("unreachable", position()?.end)
+                appendingTo(unreachableBlock) { unreachable() }
+                llvm.cxaRethrowFunction.buildInvoke(builder, emptyList(), unreachableBlock, unwind)
+            }
+        }
+        return object : ExceptionHandler.Local() {
+            override val unwind: LLVMBasicBlockRef get() = lpBlock
+        }
     }
 
     fun filteringExceptionHandler(
@@ -1260,14 +1564,29 @@ internal abstract class FunctionGenerationContext(
         return switch
     }
 
-    fun loadTypeInfo(objPtr: LLVMValueRef): LLVMValueRef = call(llvm.getTypeInfo, listOf(objPtr))
+    fun loadTypeInfo(objPtr: LLVMValueRef): LLVMValueRef {
+        require(objPtr.type == llvm.objectPointerType) {
+            "Expected object reference, got ${llvmtype2string(objPtr.type)}"
+        }
+        if (!enableStackmap) {
+            return call(llvm.getTypeInfo, listOf(objPtr))
+        }
+
+        val typeInfoOrMetaPtr = structGep(runtime.objHeaderType, objPtr, 0 /* typeInfoOrMeta_ */)
+        val memoryOrder = LLVMAtomicOrdering.LLVMAtomicOrderingMonotonic
+        val typeInfoOrMetaWithFlags = load(codegen.intPtrType, typeInfoOrMetaPtr, memoryOrder = memoryOrder)
+        val typeInfoOrMetaRaw = and(typeInfoOrMetaWithFlags, codegen.immTypeInfoMask)
+        val typeInfoOrMeta = intToPtr(typeInfoOrMetaRaw, llvm.pointerType)
+        val typeInfoPtrPtr = structGep(runtime.typeInfoType, typeInfoOrMeta, 0 /* typeInfo_ */)
+        return load(llvm.pointerType, typeInfoPtrPtr, memoryOrder = memoryOrder)
+    }
 
     /**
      * Note: the same code is generated as IR in [org.jetbrains.kotlin.backend.konan.lower.EnumUsageLowering].
      */
     fun getEnumEntry(enumEntry: IrEnumEntry, exceptionHandler: ExceptionHandler): LLVMValueRef {
         val enumClass = enumEntry.parentAsClass
-        val getterId = enumEntriesMap(enumClass)[enumEntry.name]!!.getterId
+        val getterId = context.enumsSupport.enumEntriesMap(enumClass)[enumEntry.name]!!.getterId
         return call(
                 context.enumsSupport.getValueGetter(enumClass).llvmFunction,
                 listOf(llvm.int32(getterId)),
@@ -1339,7 +1658,7 @@ internal abstract class FunctionGenerationContext(
 
     internal fun prologue() {
         if (function.returnsObjectType) {
-            returnSlot = function.param(function.numParams - 1)
+            returnSlot = function.param( function.numParams - 1)
         }
 
         positionAtEnd(localsInitBb)
@@ -1355,7 +1674,7 @@ internal abstract class FunctionGenerationContext(
 
         appendingTo(prologueBb) {
             val slots = if (needSlotsPhi || needCleanupLandingpadAndLeaveFrame)
-                LLVMBuildArrayAlloca(builder, llvm.pointerType, llvm.int32(slotCount), "")!!
+                LLVMBuildArrayAlloca(builder, llvm.objectPointerType, llvm.int32(slotCount), "")!!
             else
                 llvm.kNull
             if (needSlots || needCleanupLandingpadAndLeaveFrame) {
@@ -1385,6 +1704,7 @@ internal abstract class FunctionGenerationContext(
             br(stackLocalsInitBb)
         }
 
+        val cleanupLandingpad = cleanupLandingpad
         if (cleanupLandingpad != null) {
             if (cleanupLangdingpadIsUsed) {
                 appendingTo(cleanupLandingpad) {
@@ -1409,13 +1729,16 @@ internal abstract class FunctionGenerationContext(
             startLocation?.let { debugLocation(it, it) }
             if (needsRuntimeInit || switchToRunnable) {
                 check(!forbidRuntime) { "Attempt to init runtime where runtime usage is forbidden" }
+                call(llvm.saveX28, emptyList())
                 call(llvm.initRuntimeIfNeeded, emptyList())
             }
             if (switchToRunnable) {
                 switchThreadState(Runnable)
             }
             if (needSlots || needCleanupLandingpadAndLeaveFrame) {
-                call(llvm.enterFrameFunction, listOf(slotsPhi!!, llvm.int32(vars.skipSlots), llvm.int32(slotCount)))
+                if (!enableStackmap || setCurrentFrameIsCalled) {
+                    call(llvm.enterFrameFunction, listOf(slotsPhi!!, llvm.int32(vars.skipSlots), llvm.int32(slotCount)))
+                }
             } else {
                 check(!setCurrentFrameIsCalled)
             }
@@ -1464,6 +1787,9 @@ internal abstract class FunctionGenerationContext(
         if (switchToRunnable) {
             check(!forbidRuntime) { "Generating a bridge when runtime is forbidden" }
             switchThreadState(Native)
+        }
+        if (switchToRunnable || needsRuntimeInit) {
+            call(llvm.restoreX28, emptyList())
         }
     }
 
@@ -1566,7 +1892,7 @@ internal abstract class FunctionGenerationContext(
 
     fun positionBefore(instruction: LLVMValueRef) = currentPositionHolder.positionBefore(instruction)
 
-    private inline fun <R> preservingPosition(code: () -> R): R {
+    inline private fun <R> preservingPosition(code: () -> R): R {
         val oldPositionHolder = currentPositionHolder
         val newPositionHolder = PositionHolder()
         currentPositionHolder = newPositionHolder
@@ -1596,20 +1922,23 @@ internal abstract class FunctionGenerationContext(
     private fun releaseVars() {
         if (needCleanupLandingpadAndLeaveFrame || needSlots) {
             check(!forbidRuntime) { "Attempt to leave a frame where runtime usage is forbidden" }
-            call(llvm.leaveFrameFunction,
-                    listOf(slotsPhi!!, llvm.int32(vars.skipSlots), llvm.int32(slotCount)))
+            if (!enableStackmap || setCurrentFrameIsCalled) {
+                call(llvm.leaveFrameFunction,
+                        listOf(slotsPhi!!, llvm.int32(vars.skipSlots), llvm.int32(slotCount)))
+            }
         }
     }
 }
 
 internal class DefaultFunctionGenerationContext(
-        function: LlvmFunction.Definition,
+        function: LlvmCallable,
         codegen: CodeGenerator,
         startLocation: LocationInfo?,
         endLocation: LocationInfo?,
         switchToRunnable: Boolean,
         needSafePoint: Boolean,
-        irFunction: IrSimpleFunction? = null
+        irFunction: IrSimpleFunction? = null,
+        isCToKotlinBridge: Boolean = false,
 ) : FunctionGenerationContext(
         function,
         codegen,
@@ -1617,7 +1946,8 @@ internal class DefaultFunctionGenerationContext(
         endLocation,
         switchToRunnable,
         needSafePoint,
-        irFunction
+        irFunction,
+        isCToKotlinBridge = isCToKotlinBridge,
 ) {
     // Note: return handling can be extracted to a separate class.
 

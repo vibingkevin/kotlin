@@ -1,0 +1,9 @@
+#from harmonysdk
+package = platform.GraphicsAccelerateKit.GraphicsAccelerate
+headers = graphics_game_sdk/abr_base.h graphics_game_sdk/abr_gles.h graphics_game_sdk/frame_generation_base.h graphics_game_sdk/frame_generation_gles.h graphics_game_sdk/frame_generation_vk.h graphics_game_sdk/opengtx_base.h
+headerFilter = graphics_game_sdk/**
+depends = vulkan
+linkerOpts = -labr -lframegeneration -lopengtx
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

@@ -1,5 +1,5 @@
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +ProperSupportOfInnerClassesInCallableReferenceLHS +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +ProperSupportOfInnerClassesInCallableReferenceLHS +CompanionBlocksAndExtensions
 //           (^ changes positioning of `WRONG_NUMBER_OF_TYPE_ARGUMENTS`)
 
 class G<A> {

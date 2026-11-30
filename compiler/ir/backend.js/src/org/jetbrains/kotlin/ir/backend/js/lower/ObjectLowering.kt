@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2019 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -28,37 +28,61 @@ import org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid
 import org.jetbrains.kotlin.ir.visitors.transformChildrenVoid
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.utils.addToStdlib.getOrSetIfNull
+import org.jetbrains.kotlin.utils.addToStdlib.safeAs
 
 /**
  * Creates lazy object instance generator functions.
  */
 class ObjectDeclarationLowering(val context: JsCommonBackendContext) : DeclarationTransformer {
-    companion object {
-        internal val INSTANCE_FIELD_NAME: Name = Name.identifier("instance")
-        internal val GET_INSTANCE_METHOD_NAME: Name = Name.identifier("getInstance")
-    }
     override fun transformFlat(declaration: IrDeclaration): List<IrDeclaration>? {
         if (declaration !is IrClass || declaration.kind != ClassKind.OBJECT || declaration.isEffectivelyExternal())
             return null
 
         val getInstanceFun = getOrCreateGetInstanceFunction(declaration)
         val instanceField = getOrCreateInstanceField(declaration)
-        declaration.declarations.addAll(0, listOf(instanceField, getInstanceFun))
 
         val primaryConstructor = declaration.primaryConstructor ?: declaration.syntheticPrimaryConstructor!!
 
+        // A companion object's getInstance() will first ensure the enclosing class's superclass
+        // companion is initialized. This matches the JVM class-initialization protocol where a superclass
+        // is always initialized before its subclass.
+        // We walk up the superclass chain to find the nearest ancestor that has a companion, because
+        // intermediate classes without companions must not block the chain.
+        val parentCompanionGetInstanceFun = if (declaration.isCompanion) {
+            var superClass = declaration.parent.safeAs<IrClass>()?.superClass
+            var result: IrSimpleFunction? = null
+            while (superClass != null && result == null && !superClass.isExternal) {
+                val companion = superClass.companionObject()
+                if (companion != null) {
+                    result = declaration.factory.stageController.restrictTo(companion) {
+                        getOrCreateGetInstanceFunction(companion)
+                    }
+                }
+                superClass = superClass.superClass
+            }
+            result
+        } else null
+
         getInstanceFun.body = context.irFactory.createBlockBody(UNDEFINED_OFFSET, UNDEFINED_OFFSET) {
             statements += context.createIrBuilder(getInstanceFun.symbol).irBlockBody(getInstanceFun) {
+                val thenPart: IrExpression = if (parentCompanionGetInstanceFun != null) {
+                    irBlock {
+                        +irCall(parentCompanionGetInstanceFun.symbol)
+                        +irCallConstructor(primaryConstructor.symbol, emptyList())
+                    }
+                } else {
+                    irCallConstructor(primaryConstructor.symbol, emptyList())
+                }
                 +irIfThen(
                     irNullabilityCheck(instanceField),
                     // Instance field initialized inside constructor
-                    irCallConstructor(primaryConstructor.symbol, emptyList())
+                    thenPart
                 )
                 +irReturn(irGetField(null, instanceField))
             }.statements
         }
 
-        return null
+        return listOf(declaration, instanceField, getInstanceFun)
     }
 
     private fun IrBuilderWithScope.irNullabilityCheck(instanceField: IrField): IrExpression {
@@ -127,12 +151,12 @@ class ObjectUsageLowering(val context: JsCommonBackendContext) : BodyLoweringPas
 private fun getOrCreateInstanceField(obj: IrClass): IrField =
     obj::objectInstanceField.getOrSetIfNull {
         obj.factory.buildField {
-            name = ObjectDeclarationLowering.INSTANCE_FIELD_NAME
+            name = Name.identifier(obj.name.asString() + "_instance")
             type = obj.defaultType.makeNullable()
             isStatic = true
             origin = IrDeclarationOrigin.FIELD_FOR_OBJECT_INSTANCE
         }.apply {
-            parent = obj
+            parent = obj.parent
             initializer = null  // Initialized with 'undefined'
         }
     }
@@ -144,11 +168,11 @@ private fun getOrCreateGetInstanceFunction(obj: IrClass): IrSimpleFunction =
         // signature and tags for JS namer. It prevents name clashes during the JS namer phase.
         getOrCreateInstanceField(obj)
         obj.factory.buildFun {
-            name = ObjectDeclarationLowering.GET_INSTANCE_METHOD_NAME
+            name = Name.identifier(obj.name.asString() + "_getInstance")
             returnType = obj.defaultType
             origin = JsLoweredDeclarationOrigin.OBJECT_GET_INSTANCE_FUNCTION
             visibility = obj.visibility
         }.apply {
-            parent = obj
+            parent = obj.parent
         }
     }

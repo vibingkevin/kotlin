@@ -16,7 +16,7 @@
 value class A(val x: Int, val y: Int)
 
 <!JVM_RECORD_WITHOUT_PRIMARY_CONSTRUCTOR_PARAMETERS!>@JvmRecord<!>
-value object B
+<!WRONG_MODIFIER_TARGET!>value<!> object B
 
 @JvmRecord
 data class C(val x: Int, val y: Int)

@@ -9,8 +9,7 @@ FILE[kind=File[packageFqName=<root>]]
         USER_TYPE
           REFERENCE_EXPRESSION[referencedName=kotlin]
         REFERENCE_EXPRESSION[referencedName=Double]
-          isClassRef: true
-    FLOAT_CONSTANT[kind=FLOAT_CONSTANT, value=3.14]
+    REFERENCE_EXPRESSION[referencedName=COMPILED_CODE]
   PROPERTY[fqName=FOO, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=true, isExtension=false, isTopLevel=true, isVar=false, name=FOO]
     constantInitializer: 6.28.toDouble()
     MODIFIER_LIST[internal const]
@@ -19,5 +18,4 @@ FILE[kind=File[packageFqName=<root>]]
         USER_TYPE
           REFERENCE_EXPRESSION[referencedName=kotlin]
         REFERENCE_EXPRESSION[referencedName=Double]
-          isClassRef: true
-    FLOAT_CONSTANT[kind=FLOAT_CONSTANT, value=6.28]
+    REFERENCE_EXPRESSION[referencedName=COMPILED_CODE]

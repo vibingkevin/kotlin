@@ -26,12 +26,10 @@ import kotlin.reflect.jvm.jvmErasure
 
 internal class DescriptorKType(
     val type: KotlinType,
-    computeJavaType: Lazy<Type>?,
+    computeJavaType: (() -> Type)?,
     private val isAbbreviation: Boolean,
 ) : AbstractKType(computeJavaType) {
-    constructor(type: KotlinType, computeJavaType: (() -> Type)? = null) : this(
-        type, computeJavaType?.let { lazy(PUBLICATION, it) }, isAbbreviation = false,
-    )
+    constructor(type: KotlinType, computeJavaType: (() -> Type)? = null) : this(type, computeJavaType, isAbbreviation = false)
 
     override val classifier: KClassifier? by ReflectProperties.lazySoft { convert(type) }
 
@@ -47,21 +45,21 @@ internal class DescriptorKType(
             is ClassDescriptor -> {
                 val jClass = descriptor.toJavaClass() ?: return null
                 if (KotlinBuiltIns.isArray(type)) {
-                    val argument = type.arguments.singleOrNull()?.type ?: return jClass.kotlin
+                    val argument = type.arguments.singleOrNull()?.type ?: return KClassImpl(jClass)
                     // Make the array element type nullable to make sure that `kotlin.Array<Int>` is mapped to `[Ljava/lang/Integer;`
                     // instead of `[I`. Also, `kotlin.Array<T>`, where `T` is a type parameter and `T : Int`, should be mapped to
                     // `[Ljava/lang/Integer;`.
                     val elementClassifier =
                         convert(argument.makeNullable())
                             ?: throw KotlinReflectionInternalError("Cannot determine classifier for array element type: $this")
-                    return elementClassifier.jvmErasure.javaObjectType.createArrayType().kotlin
+                    return KClassImpl(elementClassifier.jvmErasure.javaObjectType.createArrayType())
                 }
 
                 if (!TypeUtils.isNullableType(type)) {
-                    return (jClass.primitiveByWrapper ?: jClass).kotlin
+                    return KClassImpl(jClass.primitiveByWrapper ?: jClass)
                 }
 
-                return jClass.kotlin
+                return KClassImpl(jClass)
             }
             is TypeParameterDescriptor -> return KTypeParameterImpl(descriptor.toContainer(), descriptor)
             else -> return null

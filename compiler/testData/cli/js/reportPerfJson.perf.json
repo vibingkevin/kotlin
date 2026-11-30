@@ -119,7 +119,7 @@
     },
     {
       "parentPhaseType": IrPreLowering,
-      "name": "IrValidationAfterInliningPrivateFunctionsKlibPhase",
+      "name": "IrValidationAfterInliningOnlyPrivateFunctionsPhase",
       "time": {
         "nanos": $UINT$
       }
@@ -147,7 +147,7 @@
     },
     {
       "parentPhaseType": IrPreLowering,
-      "name": "IrValidationAfterInliningAllFunctionsKlibFirstStagePhase",
+      "name": "IrValidationAfterInliningAllFunctionsOnTheFirstStagePhase",
       "time": {
         "nanos": $UINT$
       }
@@ -245,12 +245,12 @@
   ],
   "gcStats": [
     {
-      "kind": $QUOTEDSTRING$,
+      "kind": "PS MarkSweep",
       "count": $UINT$,
       "millis": $UINT$
     },
     {
-      "kind": $QUOTEDSTRING$,
+      "kind": "PS Scavenge",
       "count": $UINT$,
       "millis": $UINT$
     }

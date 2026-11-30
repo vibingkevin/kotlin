@@ -45,7 +45,7 @@ object FirThrowableSubclassChecker : FirClassChecker(MppCheckerKind.Common) {
     }
 
     context(context: CheckerContext)
-    private fun FirClass.hasThrowableSupertype(): Boolean =
+    private fun FirClass.hasThrowableSupertype() =
         superConeTypes.any { it !is ConeErrorType && it.isSubtypeOfThrowable(context.session) }
 
     context(context: CheckerContext)

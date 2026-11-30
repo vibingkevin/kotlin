@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.RemoteCommunicationKit.RemoteCommunication
+headers = RemoteCommunicationKit/rcp.h RemoteCommunicationKit/rcp_quic.h
+headerFilter = RemoteCommunicationKit/**
+linkerOpts = -lrcp_c -lrcp_quic
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

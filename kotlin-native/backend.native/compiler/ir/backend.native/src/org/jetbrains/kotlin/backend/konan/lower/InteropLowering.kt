@@ -7,8 +7,6 @@ package org.jetbrains.kotlin.backend.konan.lower
 
 import org.jetbrains.kotlin.backend.common.*
 import org.jetbrains.kotlin.backend.common.lower.*
-import org.jetbrains.kotlin.backend.common.lower.inline.LocalClassesInInlineLambdasLowering
-import org.jetbrains.kotlin.backend.common.phaser.PhasePrerequisites
 import org.jetbrains.kotlin.backend.konan.*
 import org.jetbrains.kotlin.backend.konan.cgen.*
 import org.jetbrains.kotlin.backend.konan.descriptors.synthesizedName
@@ -43,17 +41,16 @@ import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.NativeStandardInteropNames.objCActionClassId
 import org.jetbrains.kotlin.native.interop.ObjCMethodInfo
 
-@PhasePrerequisites(LocalClassesInInlineLambdasLowering::class)
-internal class InteropLowering(val generationState: NativeGenerationState) : FileLoweringPass, BodyLoweringPass {
+internal class InteropLowering(val context: Context, val fileLowerState: FileLowerState) : FileLoweringPass, BodyLoweringPass {
     override fun lower(irFile: IrFile) {
         // TODO: merge these lowerings.
-        InteropLoweringPart1(generationState, generationState.fileLowerState).lower(irFile)
-        InteropLoweringPart2(generationState, generationState.fileLowerState).lower(irFile)
+        InteropLoweringPart1(context, fileLowerState).lower(irFile)
+        InteropLoweringPart2(context, fileLowerState).lower(irFile)
     }
 
     override fun lower(irBody: IrBody, container: IrDeclaration) {
-        InteropLoweringPart1(generationState, generationState.fileLowerState).lower(irBody, container)
-        InteropLoweringPart2(generationState, generationState.fileLowerState).lower(irBody, container)
+        InteropLoweringPart1(context, fileLowerState).lower(irBody, container)
+        InteropLoweringPart2(context, fileLowerState).lower(irBody, container)
     }
 
     companion object {
@@ -79,7 +76,7 @@ private class NameCounter {
 }
 
 private abstract class BaseInteropIrTransformer(
-        protected val context: NativeLoweringContext,
+        protected val context: Context,
         protected val fileLowerState: FileLowerState,
         protected val irFile: IrFile?,
 ) : IrBuildingTransformer(context) {
@@ -141,6 +138,7 @@ private abstract class BaseInteropIrTransformer(
                 get() = klib?.manifestProperties?.getProperty("language") ?: "C"
 
             override val isSwiftExportEnabled = context.config.swiftExport
+            override val enableStackmap = context.config.enableStackmap
 
             override fun addKotlin(declaration: IrDeclaration) {
                 addKotlin(declaration)
@@ -169,7 +167,7 @@ private abstract class BaseInteropIrTransformer(
             renderCompilerError(irFile, element, message)
 }
 
-private class InteropLoweringPart1(val context: NativeLoweringContext, val fileLowerState: FileLowerState) : FileLoweringPass, BodyLoweringPass {
+private class InteropLoweringPart1(val context: Context, val fileLowerState: FileLowerState) : FileLoweringPass, BodyLoweringPass {
     private var topLevelInitializersCounter = 0
 
     override fun lower(irFile: IrFile) {
@@ -213,7 +211,7 @@ private class InteropLoweringPart1(val context: NativeLoweringContext, val fileL
 }
 
 private class InteropTransformerPart1(
-        context: NativeLoweringContext,
+        context: Context,
         fileLowerState: FileLowerState,
         irFile: IrFile?,
 ) : BaseInteropIrTransformer(context, fileLowerState, irFile) {
@@ -490,7 +488,7 @@ private class InteropTransformerPart1(
 
         builder.at(expression)
 
-        val constructedClass = outerClasses.peek() ?: return expression
+        val constructedClass = outerClasses.peek()!!
 
         if (!constructedClass.isObjCClass()) {
             return expression
@@ -726,7 +724,7 @@ private class InteropTransformerPart1(
 /**
  * Lowers some interop intrinsic calls.
  */
-private class InteropLoweringPart2(val context: NativeLoweringContext, val fileLowerState: FileLowerState) : FileLoweringPass, BodyLoweringPass {
+private class InteropLoweringPart2(val context: Context, val fileLowerState: FileLowerState) : FileLoweringPass, BodyLoweringPass {
     override fun lower(irFile: IrFile) {
         val transformer = InteropTransformerPart2(context, fileLowerState, irFile)
         irFile.transformChildrenVoid(transformer)
@@ -739,7 +737,7 @@ private class InteropLoweringPart2(val context: NativeLoweringContext, val fileL
 }
 
 private class InteropTransformerPart2(
-        context: NativeLoweringContext,
+        context: Context,
         fileLowerState: FileLowerState,
         irFile: IrFile?,
 ) : BaseInteropIrTransformer(context, fileLowerState, irFile) {

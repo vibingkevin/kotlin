@@ -27,7 +27,7 @@ import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives.LANGUAGE
 import org.jetbrains.kotlin.test.directives.model.ValueDirective
 import org.jetbrains.kotlin.test.frontend.fir.handlers.FirDiagnosticsHandler
 import org.jetbrains.kotlin.test.model.*
-import org.jetbrains.kotlin.test.runners.AbstractKotlinCompilerJsTest
+import org.jetbrains.kotlin.test.runners.AbstractKotlinCompilerWithTargetBackendTest
 import org.jetbrains.kotlin.test.services.AbstractEnvironmentConfigurator
 import org.jetbrains.kotlin.test.services.configuration.CommonEnvironmentConfigurator
 import org.jetbrains.kotlin.test.services.configuration.JsFirstStageEnvironmentConfigurator
@@ -42,7 +42,7 @@ abstract class AbstractJsBlackBoxCodegenTestBase(
     targetBackend: TargetBackend,
     private val pathToTestDir: String,
     private val testGroupOutputDirPrefix: String,
-) : AbstractKotlinCompilerJsTest(targetBackend) {
+) : AbstractKotlinCompilerWithTargetBackendTest(targetBackend) {
     /**
      * There can be several configurations of JS codegen/box tests, which differ in a way how backend part
      * of the test pipeline is executed.
@@ -159,12 +159,6 @@ fun <FO : ResultingArtifact.FrontendOutput<FO>> TestConfigurationBuilder.commonC
         is JsBackendFacades.WithRecompilation -> {
             facadeStep(backendFacades.deserializerAndLoweringFacade)
             facadeStep(backendFacades.recompileFacade)
-
-            jsArtifactsHandlersStep {
-                useHandlers(
-                    ::JsSourceMapPathRewriter,
-                )
-            }
         }
 
         is JsBackendFacades.WithSeparatedDeserialization -> {
@@ -172,6 +166,12 @@ fun <FO : ResultingArtifact.FrontendOutput<FO>> TestConfigurationBuilder.commonC
             facadeStep(backendFacades.deserializerFacade)
             deserializedIrHandlersStep { useHandlers(backendFacades.postDeserializationHandler) }
         }
+    }
+
+    jsArtifactsHandlersStep {
+        useHandlers(
+            ::JsSourceMapPathRewriter,
+        )
     }
 
     useFailureSuppressors(JsArtifactsDumpHandler::Suppressor)

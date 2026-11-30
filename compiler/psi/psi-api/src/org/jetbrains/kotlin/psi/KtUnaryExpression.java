@@ -7,11 +7,9 @@ package org.jetbrains.kotlin.psi;
 
 import com.intellij.lang.ASTNode;
 import com.intellij.psi.tree.IElementType;
-import kotlin.SubclassOptInRequired;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.jetbrains.kotlin.KtNodeTypes;
-import org.jetbrains.kotlin.psi.stubs.KotlinPlaceHolderStub;
 import org.jetbrains.kotlin.resolution.KtResolvableCall;
 
 import java.util.Objects;
@@ -34,30 +32,20 @@ import java.util.Objects;
  * @see KtPrefixExpression
  * @see KtPostfixExpression
  */
-@SubclassOptInRequired(markerClass = KtImplementationDetail.class)
-public abstract class KtUnaryExpression extends KtExpressionImplStub<KotlinPlaceHolderStub<? extends KtUnaryExpression>>
-        implements KtOperationExpression, KtResolvableCall {
-    @KtImplementationDetail
-    public KtUnaryExpression(@NotNull ASTNode node) {
+public abstract class KtUnaryExpression extends KtExpressionImpl implements KtOperationExpression, KtResolvableCall {
+    public KtUnaryExpression(ASTNode node) {
         super(node);
     }
 
-    @KtImplementationDetail
-    protected KtUnaryExpression(@NotNull KotlinPlaceHolderStub<? extends KtUnaryExpression> stub, @NotNull IElementType nodeType) {
-        super(stub, nodeType);
-    }
-
-    /** Returns the operand of this unary expression, or {@code null} if it is absent in incomplete code. */
     @Nullable @IfNotParsed
     public abstract KtExpression getBaseExpression();
 
     @Override
     @NotNull
-    public KtOperationReferenceExpression getOperationReference() {
-        return Objects.requireNonNull(getStubOrPsiChild(KtNodeTypes.OPERATION_REFERENCE, KtOperationReferenceExpression.class));
+    public KtSimpleNameExpression getOperationReference() {
+        return Objects.requireNonNull(findChildByType(KtNodeTypes.OPERATION_REFERENCE));
     }
 
-    /** Returns the element type of the operator token (for example, {@code MINUS} for {@code -} or {@code PLUSPLUS} for {@code ++}). */
     public IElementType getOperationToken() {
         return getOperationReference().getReferencedNameElementType();
     }

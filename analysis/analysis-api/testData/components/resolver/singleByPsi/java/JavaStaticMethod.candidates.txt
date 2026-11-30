@@ -1,4 +1,4 @@
-KtNameReferenceExpression(522,525): 'bar'
+KtNameReferenceExpression(589,592): 'bar'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}

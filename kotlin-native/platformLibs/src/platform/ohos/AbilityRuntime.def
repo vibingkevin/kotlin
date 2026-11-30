@@ -1,0 +1,8 @@
+package = platform.AbilityKit.AbilityRuntime
+headers = AbilityKit/ability_runtime/ability_runtime_common.h AbilityKit/ability_runtime/application_context.h AbilityKit/ability_runtime/connect_options.h AbilityKit/ability_runtime/context.h AbilityKit/ability_runtime/context_constant.h AbilityKit/ability_runtime/extension_ability.h AbilityKit/ability_runtime/modular_object_dispatcher.h AbilityKit/ability_runtime/modular_object_extension_ability.h AbilityKit/ability_runtime/modular_object_extension_context.h AbilityKit/ability_runtime/modular_object_extension_manager.h AbilityKit/ability_runtime/native_ability_wrapper.h AbilityKit/ability_runtime/start_options.h
+headerFilter = AbilityKit/ability_runtime/**
+depends = AbilityBase ArkTS_Napi_NativeModule Image_NativeModule OHIPCParcel OHIPCRemoteObject
+linkerOpts = -lability_runtime
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

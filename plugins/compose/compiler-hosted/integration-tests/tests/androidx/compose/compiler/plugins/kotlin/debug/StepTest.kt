@@ -16,7 +16,7 @@
 
 package androidx.compose.compiler.plugins.kotlin.debug
 
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class StepTest : AbstractDebuggerTest() {
     @Test

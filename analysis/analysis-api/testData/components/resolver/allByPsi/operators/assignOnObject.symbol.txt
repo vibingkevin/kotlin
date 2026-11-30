@@ -7,8 +7,7 @@ KtPackageDirective(0,11): 'package one'
 KtNameReferenceExpression(8,11): 'one'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one
     ]
@@ -35,13 +34,13 @@ KtParameter(68,74): 'a: Int'
   null
 
 KtTypeReference(71,74): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(71,74): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -49,8 +48,7 @@ KtUserType(71,74): 'Int'
 KtNameReferenceExpression(71,74): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -71,13 +69,13 @@ KtParameter(108,117): 'b: String'
   null
 
 KtTypeReference(111,117): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(111,117): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -85,8 +83,7 @@ KtUserType(111,117): 'String'
 KtNameReferenceExpression(111,117): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -104,7 +101,7 @@ KtBlockExpression(136,198): '{'
   null
 
 KtBinaryExpression(142,165): 'ClientTransaction += 10'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/ClientTransaction.plusAssign(<dispatch receiver>: one.ClientTransaction, a: kotlin.Int): kotlin.Unit
     ]
@@ -112,8 +109,7 @@ KtBinaryExpression(142,165): 'ClientTransaction += 10'
 KtNameReferenceExpression(142,159): 'ClientTransaction'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/ClientTransaction
     ]
@@ -121,8 +117,7 @@ KtNameReferenceExpression(142,159): 'ClientTransaction'
 KtOperationReferenceExpression(160,162): '+='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/ClientTransaction.plusAssign(<dispatch receiver>: one.ClientTransaction, a: kotlin.Int): kotlin.Unit
     ]
@@ -131,7 +126,7 @@ KtConstantExpression(163,165): '10'
   null
 
 KtBinaryExpression(170,196): 'ClientTransaction -= "foo"'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/ClientTransaction.minusAssign(<dispatch receiver>: one.ClientTransaction, b: kotlin.String): kotlin.Unit
     ]
@@ -139,8 +134,7 @@ KtBinaryExpression(170,196): 'ClientTransaction -= "foo"'
 KtNameReferenceExpression(170,187): 'ClientTransaction'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/ClientTransaction
     ]
@@ -148,8 +142,7 @@ KtNameReferenceExpression(170,187): 'ClientTransaction'
 KtOperationReferenceExpression(188,190): '-='
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       one/ClientTransaction.minusAssign(<dispatch receiver>: one.ClientTransaction, b: kotlin.String): kotlin.Unit
     ]

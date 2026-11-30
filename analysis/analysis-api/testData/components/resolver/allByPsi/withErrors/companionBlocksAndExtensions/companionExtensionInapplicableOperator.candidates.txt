@@ -1,58 +1,58 @@
 KtFile: 'companionExtensionInapplicableOperator.kt'
   NO_CANDIDATES
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   NO_CANDIDATES
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   NO_CANDIDATES
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   NO_CANDIDATES
 
-KtClass(65,72): 'class C'
+KtClass(57,64): 'class C'
   NO_CANDIDATES
 
-KtNamedFunction(74,120): 'companion operator fun C.plus(i: Int): C = C()'
+KtNamedFunction(66,112): 'companion operator fun C.plus(i: Int): C = C()'
   NO_CANDIDATES
 
-KtDeclarationModifierList(74,92): 'companion operator'
+KtDeclarationModifierList(66,84): 'companion operator'
   NO_CANDIDATES
 
-KtTypeReference(97,98): 'C'
+KtTypeReference(89,90): 'C'
   NO_CANDIDATES
 
-KtUserType(97,98): 'C'
+KtUserType(89,90): 'C'
   NO_CANDIDATES
 
-KtNameReferenceExpression(97,98): 'C'
+KtNameReferenceExpression(89,90): 'C'
   NO_CANDIDATES
 
-KtParameterList(103,111): '(i: Int)'
+KtParameterList(95,103): '(i: Int)'
   NO_CANDIDATES
 
-KtParameter(104,110): 'i: Int'
+KtParameter(96,102): 'i: Int'
   NO_CANDIDATES
 
-KtTypeReference(107,110): 'Int'
+KtTypeReference(99,102): 'Int'
   NO_CANDIDATES
 
-KtUserType(107,110): 'Int'
+KtUserType(99,102): 'Int'
   NO_CANDIDATES
 
-KtNameReferenceExpression(107,110): 'Int'
+KtNameReferenceExpression(99,102): 'Int'
   NO_CANDIDATES
 
-KtTypeReference(113,114): 'C'
+KtTypeReference(105,106): 'C'
   NO_CANDIDATES
 
-KtUserType(113,114): 'C'
+KtUserType(105,106): 'C'
   NO_CANDIDATES
 
-KtNameReferenceExpression(113,114): 'C'
+KtNameReferenceExpression(105,106): 'C'
   NO_CANDIDATES
 
-KtCallExpression(117,120): 'C()'
+KtCallExpression(109,112): 'C()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -70,7 +70,7 @@ KtCallExpression(117,120): 'C()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(117,118): 'C'
+KtNameReferenceExpression(109,110): 'C'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -88,19 +88,19 @@ KtNameReferenceExpression(117,118): 'C'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(118,120): '()'
+KtValueArgumentList(110,112): '()'
   NO_CANDIDATES
 
-KtNamedFunction(122,151): 'fun usage() {'
+KtNamedFunction(114,143): 'fun usage() {'
   NO_CANDIDATES
 
-KtParameterList(131,133): '()'
+KtParameterList(123,125): '()'
   NO_CANDIDATES
 
-KtBlockExpression(134,151): '{'
+KtBlockExpression(126,143): '{'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(140,149): 'C.plus(1)'
+KtDotQualifiedExpression(132,141): 'C.plus(1)'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -137,7 +137,7 @@ KtDotQualifiedExpression(140,149): 'C.plus(1)'
       }
     isInBestCandidates = true
 
-KtNameReferenceExpression(140,141): 'C'
+KtNameReferenceExpression(132,133): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -156,7 +156,7 @@ KtNameReferenceExpression(140,141): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(142,149): 'plus(1)'
+KtCallExpression(134,141): 'plus(1)'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -193,7 +193,7 @@ KtCallExpression(142,149): 'plus(1)'
       }
     isInBestCandidates = true
 
-KtNameReferenceExpression(142,146): 'plus'
+KtNameReferenceExpression(134,138): 'plus'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -230,11 +230,11 @@ KtNameReferenceExpression(142,146): 'plus'
       }
     isInBestCandidates = true
 
-KtValueArgumentList(146,149): '(1)'
+KtValueArgumentList(138,141): '(1)'
   NO_CANDIDATES
 
-KtValueArgument(147,148): '1'
+KtValueArgument(139,140): '1'
   NO_CANDIDATES
 
-KtConstantExpression(147,148): '1'
+KtConstantExpression(139,140): '1'
   NO_CANDIDATES

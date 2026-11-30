@@ -27,11 +27,9 @@ import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.IrStatement
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.expressions.*
-import org.jetbrains.kotlin.ir.expressions.impl.IrAnnotationImpl
 import org.jetbrains.kotlin.ir.expressions.impl.IrCallImpl
+import org.jetbrains.kotlin.ir.expressions.impl.IrAnnotationImpl
 import org.jetbrains.kotlin.ir.expressions.impl.fromSymbolOwner
-import org.jetbrains.kotlin.ir.symbols.IrFunctionSymbol
-import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
 import org.jetbrains.kotlin.ir.symbols.UnsafeDuringIrConstructionAPI
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.types.impl.IrSimpleTypeImpl
@@ -168,28 +166,27 @@ internal class ComposableTypeTransformer(
         // case, we want to update those calls as well.
         if (
             containingClass != null &&
-            containingClass.isComposableFunction()
+            ownerFn.origin == IrDeclarationOrigin.FAKE_OVERRIDE && (
+                    // Fake override refers to composable if container is synthetic composable (K2)
+                    // or function type is composable (K1)
+                    containingClass.defaultType.isSyntheticComposableFunction() || (
+                            containingClass.defaultType.isFunction() &&
+                                    expression.dispatchReceiver?.type?.hasComposableAnnotation() == true
+                            )
+                    )
         ) {
-            val newFn = containingClass.matchingFunctionNForComposable(
-                context,
-                ownerFn,
-                isKFunction = containingClass.defaultType.isKComposableFunction()
-            )
+            val newFn = containingClass.invokeFunctionNForComposable(context, ownerFn)
             return super.visitCall(
                 IrCallImpl(
-                    startOffset = expression.startOffset,
-                    endOffset = expression.endOffset,
-                    type = expression.type,
-                    symbol = newFn.symbol,
-                    typeArgumentsCount = newFn.typeParameters.size,
-                    origin = expression.origin,
-                    superQualifierSymbol = expression.superQualifierSymbol,
+                    expression.startOffset,
+                    expression.endOffset,
+                    expression.type,
+                    newFn.symbol,
+                    expression.typeArguments.size,
+                    expression.origin,
+                    expression.superQualifierSymbol,
                 ).apply {
                     copyTypeAndValueArgumentsFrom(expression)
-                    // pad new expression to ensure changed parameter slots are present
-                    while (arguments.size < newFn.parameters.size) {
-                        arguments.add(null)
-                    }
                 }
             )
         }
@@ -292,43 +289,35 @@ internal class ComposableTypeTransformer(
     }
 
     override fun visitFunctionReference(expression: IrFunctionReference): IrExpression {
-        expression.symbol = remapLambdaInvoke(expression.symbol)
-        expression.reflectionTarget = expression.reflectionTarget?.let(::remapLambdaInvoke)
+        (expression.symbol.owner as? IrSimpleFunction)?.let { fn ->
+            if (fn.parentClassOrNull?.defaultType?.isSyntheticComposableFunction() == true && fn.isInvoke()) {
+                expression.symbol = fn.lambdaInvokeWithComposerParam(context).symbol
+            }
+        }
+        expression.reflectionTarget = expression.reflectionTarget?.let { targetSymbol ->
+            val containingClass = targetSymbol.owner.parentClassOrNull
+            val ownerFn = targetSymbol.owner
+            if (
+                ownerFn is IrSimpleFunction &&
+                    containingClass != null &&
+                    containingClass.defaultType.isSyntheticComposableFunction()
+            ) {
+                val newFn = containingClass.invokeFunctionNForComposable(context, ownerFn)
+                newFn.symbol
+            } else if (ownerFn.needsComposableRemapping()) {
+                val newFn = visitFunctionIfExternal(ownerFn)
+                newFn.symbol
+            } else {
+                targetSymbol
+            }
+        }
         return super.visitFunctionReference(expression)
     }
 
     override fun visitRichFunctionReference(expression: IrRichFunctionReference): IrExpression {
-        expression.overriddenFunctionSymbol = remapLambdaInvoke(expression.overriddenFunctionSymbol) as IrSimpleFunctionSymbol
-        expression.reflectionTargetSymbol = expression.reflectionTargetSymbol?.let(::remapLambdaInvoke)
+        visitFunctionIfExternal(expression.overriddenFunctionSymbol.owner)
         return super.visitRichFunctionReference(expression)
     }
-
-    private fun remapLambdaInvoke(targetSymbol: IrFunctionSymbol): IrFunctionSymbol {
-        val containingClass = targetSymbol.owner.parentClassOrNull
-        val ownerFn = targetSymbol.owner
-        return if (
-            ownerFn is IrSimpleFunction && ownerFn.isComposableFunctionInvoke()
-        ) {
-            containingClass!!.matchingFunctionNForComposable(
-                context,
-                ownerFn,
-                isKFunction = containingClass.defaultType.isKComposableFunction()
-            ).symbol
-        } else if (ownerFn.needsComposableRemapping()) {
-            val newFn = visitFunctionIfExternal(ownerFn)
-            newFn.symbol
-        } else {
-            targetSymbol
-        }
-    }
-
-    private fun IrSimpleFunction.isComposableFunctionInvoke(containingClass: IrClass? = symbol.owner.parentClassOrNull) =
-        containingClass != null &&
-                containingClass.isComposableFunction() &&
-                symbol.owner.isLambdaInvoke()
-
-    private fun IrClass.isComposableFunction(): Boolean =
-        defaultType.run { isSyntheticComposableFunction() || isKComposableFunction() }
 
     private fun IrType.remapType() = typeRemapper.remapType(this)
 }

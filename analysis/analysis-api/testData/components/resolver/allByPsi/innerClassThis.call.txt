@@ -50,7 +50,7 @@ KtParameterList(72,74): '()'
   null
 
 KtConstructorDelegationCall(76,84): 'this(10)'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -86,7 +86,7 @@ KtConstructorDelegationCall(76,84): 'this(10)'
       }
 
 KtConstructorDelegationReferenceExpression(76,80): 'this'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaDelegatedConstructorCall:
       contextArgumentMapping = {}
       contextArguments = []

@@ -17,9 +17,14 @@ import org.jetbrains.kotlin.ir.backend.js.JsLoweredDeclarationOrigin
 import org.jetbrains.kotlin.ir.backend.js.JsStatementOrigins
 import org.jetbrains.kotlin.ir.backend.js.checkers.JsKlibErrors
 import org.jetbrains.kotlin.ir.backend.js.ir.isBridge
-import org.jetbrains.kotlin.ir.backend.js.lower.*
+import org.jetbrains.kotlin.ir.backend.js.lower.ENUM_ENTRIES_INITIALIZER_ORIGIN
+import org.jetbrains.kotlin.ir.backend.js.lower.WebStaticInitializersDeclarationLowering
+import org.jetbrains.kotlin.ir.backend.js.lower.SecondaryConstructorLowering
+import org.jetbrains.kotlin.ir.backend.js.lower.WebCallableReferenceLowering
 import org.jetbrains.kotlin.ir.backend.js.lower.coroutines.isProxyParameterWithDefaultForExportedSuspendFunction
 import org.jetbrains.kotlin.ir.backend.js.lower.coroutines.shouldBeCompiledAsGenerator
+import org.jetbrains.kotlin.ir.backend.js.lower.isBoxParameter
+import org.jetbrains.kotlin.ir.backend.js.lower.isEs6ConstructorReplacement
 import org.jetbrains.kotlin.ir.backend.js.sourceMapsInfo
 import org.jetbrains.kotlin.ir.backend.js.utils.*
 import org.jetbrains.kotlin.ir.declarations.*
@@ -28,6 +33,7 @@ import org.jetbrains.kotlin.ir.irAttribute
 import org.jetbrains.kotlin.ir.symbols.IrFunctionSymbol
 import org.jetbrains.kotlin.ir.symbols.IrSymbol
 import org.jetbrains.kotlin.ir.util.*
+import org.jetbrains.kotlin.ir.util.isVararg
 import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
 import org.jetbrains.kotlin.ir.visitors.acceptVoid
 import org.jetbrains.kotlin.js.backend.ast.*
@@ -38,11 +44,15 @@ import org.jetbrains.kotlin.js.common.isValidES5Identifier
 import org.jetbrains.kotlin.js.config.SourceMapNamesPolicy
 import org.jetbrains.kotlin.js.config.SourceMapSourceEmbedding
 import org.jetbrains.kotlin.js.config.compileLambdasAsEs6ArrowFunctions
-import org.jetbrains.kotlin.js.parser.sourcemaps.*
+import org.jetbrains.kotlin.js.parser.sourcemaps.SourceMap
+import org.jetbrains.kotlin.js.parser.sourcemaps.SourceMapError
+import org.jetbrains.kotlin.js.parser.sourcemaps.SourceMapLocationRemapper
+import org.jetbrains.kotlin.js.parser.sourcemaps.SourceMapParser
+import org.jetbrains.kotlin.js.parser.sourcemaps.SourceMapSuccess
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.JsStandardClassIds
-import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.StandardClassIds
+import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.util.OperatorNameConventions
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 import org.jetbrains.kotlin.utils.addToStdlib.safeAs
@@ -77,25 +87,25 @@ fun <T : JsNode> IrWhen.toJsNode(
         }
     }
 
-fun jsElementAccess(name: String, receiver: JsExpression?): JsAssignableExpression =
+fun jsElementAccess(name: String, receiver: JsExpression?): JsExpression =
     jsElementAccess(JsName(name, false), receiver)
 
 fun JsExpression.putIntoVariableWitName(name: JsName): JsVars {
     return JsVars(JsVars.Variant.Var, JsVars.JsVar(name, this))
 }
 
-fun jsElementAccess(name: JsName, computedName: JsExpression?, receiver: JsExpression?): JsAssignableExpression =
+fun jsElementAccess(name: JsName, computedName: JsExpression?, receiver: JsExpression?): JsExpression =
     computedName?.let { JsArrayAccess(receiver, it) }
         ?: jsElementAccess(name, receiver)
 
-fun jsElementAccess(name: JsName, receiver: JsExpression?): JsAssignableExpression =
+fun jsElementAccess(name: JsName, receiver: JsExpression?): JsExpression =
     if (receiver == null || name.ident.isValidES5Identifier()) {
         JsNameRef(name, receiver)
     } else {
         JsArrayAccess(receiver, JsStringLiteral(name.ident))
     }
 
-fun jsAssignment(left: JsAssignableExpression, right: JsExpression) = JsAssignmentOperation.Simple(left, right)
+fun jsAssignment(left: JsExpression, right: JsExpression) = JsBinaryOperation(JsBinaryOperator.ASG, left, right)
 
 fun prototypeOf(classNameRef: JsExpression, context: JsStaticContext) =
     JsInvocation(
@@ -578,8 +588,8 @@ object JsAstUtils {
         return JsBinaryOperation(JsBinaryOperator.REF_EQ, arg1, arg2)
     }
 
-    fun assignment(left: JsAssignableExpression, right: JsExpression): JsAssignmentOperation.Simple {
-        return JsAssignmentOperation.Simple(left, right)
+    fun assignment(left: JsExpression, right: JsExpression): JsBinaryOperation {
+        return JsBinaryOperation(JsBinaryOperator.ASG, left, right)
     }
 
     fun sum(left: JsExpression, right: JsExpression): JsBinaryOperation {
@@ -627,8 +637,8 @@ private inline fun <T : JsNode> T.addSourceInfoIfNeed(
     val sourceMapsInfo = context.staticContext.backendContext.sourceMapsInfo ?: return
     val originalName = useNameOf?.originalNameForUseInSourceMap(sourceMapsInfo.namesPolicy)
     val location = context.getStartLocationForIrElement(node, originalName) ?: return
-    val isNodeFromCurrentModule = context.currentInlineFunction?.fileOrNull?.module?.let { moduleOfCurrentFunction ->
-        moduleOfCurrentFunction == context.staticContext.backendContext.irModule
+    val isNodeFromCurrentModule = context.currentInlineFunction?.fileOrNull?.module?.descriptor?.let { moduleOfCurrentFunction ->
+        moduleOfCurrentFunction == context.staticContext.backendContext.module
     } ?: true
 
     // TODO maybe it's better to fix in JsExpressionStatement
@@ -707,18 +717,9 @@ private fun IrDeclarationWithName.originalNameForUseInSourceMap(policy: SourceMa
             return it.owner.originalNameForUseInSourceMap(policy)
         }
 
-        is IrFunction -> {
-            this.originalFqName?.let {
-                return if (policy == SourceMapNamesPolicy.FULLY_QUALIFIED_NAMES) {
-                    it.asString()
-                } else {
-                    it.shortNameOrSpecial().asString()
-                }
-            }
-            if (policy == SourceMapNamesPolicy.FULLY_QUALIFIED_NAMES) {
-                fqNameWhenAvailable?.let {
-                    return it.asString()
-                }
+        is IrFunction -> if (policy == SourceMapNamesPolicy.FULLY_QUALIFIED_NAMES) {
+            fqNameWhenAvailable?.let {
+                return it.asString()
             }
         }
 

@@ -5,10 +5,12 @@
 
 package org.jetbrains.kotlin.analysis.low.level.api.fir
 
+import org.jetbrains.kotlin.analysis.low.level.api.fir.AbstractLLStubBasedTest.Companion.computeAstLoadingAware
 import org.jetbrains.kotlin.analysis.low.level.api.fir.api.LLResolutionFacade
 import org.jetbrains.kotlin.analysis.test.framework.AnalysisApiTestDirectives
 import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
+import org.jetbrains.kotlin.fir.builder.AbstractRawFirBuilderLazyBodiesByStubTest
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
 import org.jetbrains.kotlin.test.directives.model.DirectivesContainer
@@ -41,10 +43,10 @@ abstract class AbstractLLStubBasedTest<StubBasedOutput> : AbstractAnalysisApiBas
 
     protected object Directives : SimpleDirectivesContainer() {
         /**
-         * The directive is shared between all stub-based tests as they are supposed to work as extensions to each other,
-         * so it has to be applicable to all of them.
+         * This directive has to be in sync with [AbstractRawFirBuilderLazyBodiesByStubTest]
+         * as [AbstractLLAnnotationArgumentsCalculatorTest] is supposed to work as an extension to the stub test.
          */
-        val IGNORE_TREE_ACCESS by stringDirective("Disables the stub-based part of the test. The YT issue number has to be provided")
+        val IGNORE_TREE_ACCESS by stringDirective("Disables the test. The YT issue number has to be provided")
 
         val INCONSISTENT_DECLARATIONS by directive("Indicates that stub-based and AST-based have a different number of declarations")
     }
@@ -55,7 +57,9 @@ abstract class AbstractLLStubBasedTest<StubBasedOutput> : AbstractAnalysisApiBas
         // The main file is already put into a stub-based state by the base test via the `STUB_BASED` default directive (see `configureTest`).
         val output = withAstLoadingAssertion(mainFile) {
             withResolutionFacade(mainFile) { facade ->
-                doStubBasedTest(mainFile, mainModule, testServices, facade = facade)
+                context(facade) {
+                    doStubBasedTest(mainFile, mainModule, testServices)
+                }
             }
         }
 
@@ -65,7 +69,9 @@ abstract class AbstractLLStubBasedTest<StubBasedOutput> : AbstractAnalysisApiBas
         testServices.assertions.assertTrue(mainFile.stub == null) { "Stub shouldn't be present for loaded file" }
 
         withResolutionFacade(mainFile) { facade ->
-            doAstBasedValidation(output, mainFile, mainModule, testServices, facade = facade)
+            context(facade) {
+                doAstBasedValidation(output, mainFile, mainModule, testServices)
+            }
         }
     }
 

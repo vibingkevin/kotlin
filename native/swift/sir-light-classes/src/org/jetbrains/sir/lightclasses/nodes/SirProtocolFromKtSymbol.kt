@@ -6,12 +6,17 @@
 package org.jetbrains.sir.lightclasses.nodes
 
 import org.jetbrains.kotlin.analysis.api.scopes.combinedDeclaredMemberScope
+import org.jetbrains.kotlin.analysis.api.components.containingModule
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.types.KaClassType
 import org.jetbrains.kotlin.analysis.api.types.expandedSymbol
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.sir.*
-import org.jetbrains.kotlin.sir.builder.*
+import org.jetbrains.kotlin.sir.builder.buildFunctionCopy
+import org.jetbrains.kotlin.sir.builder.buildGetterCopy
+import org.jetbrains.kotlin.sir.builder.buildSetterCopy
+import org.jetbrains.kotlin.sir.builder.buildTypealias
+import org.jetbrains.kotlin.sir.builder.buildVariableCopy
 import org.jetbrains.kotlin.sir.providers.*
 import org.jetbrains.kotlin.sir.providers.source.KotlinImplementationMarkerProtocol
 import org.jetbrains.kotlin.sir.providers.source.KotlinMarkerProtocol
@@ -22,8 +27,8 @@ import org.jetbrains.kotlin.sir.util.isUnavailable
 import org.jetbrains.kotlin.sir.util.replaceOrAddPropagatedUnavailability
 import org.jetbrains.kotlin.sir.util.swiftFqName
 import org.jetbrains.kotlin.sir.util.unavailableTypes
-import org.jetbrains.kotlin.utils.addToStdlib.runIf
 import org.jetbrains.sir.lightclasses.SirFromKtSymbol
+import org.jetbrains.sir.lightclasses.extensions.documentation
 import org.jetbrains.sir.lightclasses.extensions.lazyWithSessions
 import org.jetbrains.sir.lightclasses.extensions.withSessions
 import org.jetbrains.sir.lightclasses.utils.*
@@ -34,11 +39,8 @@ internal open class SirProtocolFromKtSymbol(
 ) : SirProtocol(), SirFromKtSymbol<KaNamedClassSymbol> {
     override val origin: SirOrigin = KotlinSource(ktSymbol)
     override val visibility: SirVisibility = SirVisibility.PUBLIC
-    val kdocElements: KDocElements? by lazyWithSessions {
-        KDocElements(this)
-    }
-    override val documentation: String? by lazyWithSessions {
-        translateDocumentation(kdocElements)
+    override val documentation: String? by lazy {
+        ktSymbol.documentation()
     }
     override val name: String by lazyWithSessions {
         (this.relocatedDeclarationNamePrefix() ?: "") + ktSymbol.sirDeclarationName()
@@ -75,12 +77,7 @@ internal open class SirProtocolFromKtSymbol(
             .also { protocols -> protocols.forEach { ktSymbol.containingModule.sirModule().updateImportFor(it) } }
     }
 
-    override val attributes: List<SirAttribute> by lazy {
-        buildList {
-            addAll(translatedAttributes)
-            addDocumentationVisibility(kdocElements)
-        }
-    }
+    override val attributes: List<SirAttribute> by lazy { this.translatedAttributes }
 
     override val declarations: MutableList<SirDeclaration> by lazyWithSessions {
         mutableListOf<SirDeclaration>().apply {
@@ -167,8 +164,7 @@ internal class SirMarkerProtocolFromKtSymbol(
     override val origin: KotlinSource get() = KotlinMarkerProtocol(ktSymbol)
     override val visibility: SirVisibility = SirVisibility.PUBLIC
     override val documentation: String? = null
-    override val attributes: List<SirAttribute>
-        get() = listOf(SirAttribute.ObjC("_${target.swiftFqName}".replace("`", "").replace('.', '_')))
+    override val attributes: List<SirAttribute> get() = listOf(SirAttribute.ObjC(this.name))
     override val name: String get() = "_${target.name}"
     override val declarations: MutableList<SirDeclaration> get() = mutableListOf()
     override val superClass: SirNominalType? get() = null
@@ -247,7 +243,9 @@ internal class SirBridgedProtocolImplementationFromKtSymbol(
     override val origin: SirOrigin = KotlinSource(ktSymbol)
 
     override val visibility: SirVisibility = SirVisibility.PUBLIC
-    override val documentation: String? get() = null
+    override val documentation: String? by lazy {
+        ktSymbol.documentation()
+    }
     override var parent: SirDeclarationParent
         get() = withSessions {
             ktSymbol.containingModule.sirModule()
@@ -268,7 +266,6 @@ internal class SirBridgedProtocolImplementationFromKtSymbol(
     override val attributes: List<SirAttribute> by lazy {
         buildList {
             replaceOrAddPropagatedUnavailability { extendedType.unavailableTypes }
-            add(SirAttribute.Documentation(SirVisibility.INTERNAL))
         }
     }
 
@@ -282,10 +279,7 @@ internal class SirBridgedProtocolImplementationFromKtSymbol(
                     else -> {}
                 }
             }
-            targetProtocol.sealedTypeFunctions.forEach {
-                if (it !is SirSealedTypeFunction.Sealed) return@forEach
-                add(SirRelocatedFunction(it))
-            }
+            targetProtocol.sealedTypeFunctions.forEach { add(SirRelocatedFunction(it)) }
         }.onEach { it.parent = this@SirBridgedProtocolImplementationFromKtSymbol }
     }
 }
@@ -400,7 +394,9 @@ internal open class SirExistentialProtocolImplementationFromKtSymbol(
     override val origin: SirOrigin = KotlinSource(ktSymbol)
 
     override val visibility: SirVisibility = SirVisibility.PUBLIC
-    override val documentation: String? get() = null
+    override val documentation: String? by lazy {
+        ktSymbol.documentation()
+    }
     override var parent: SirDeclarationParent
         get() = withSessions {
             ktSymbol.containingModule.sirModule()
@@ -423,7 +419,6 @@ internal open class SirExistentialProtocolImplementationFromKtSymbol(
         buildList {
             addAll(this@SirExistentialProtocolImplementationFromKtSymbol.translatedOptInAttributes)
             replaceOrAddPropagatedUnavailability { SirNominalType(targetProtocol).unavailableTypes }
-            add(SirAttribute.Documentation(SirVisibility.INTERNAL))
         }
     }
 
@@ -471,7 +466,6 @@ internal class SirPenBoxMarkerConformanceFromKtSymbol(
     override val attributes: List<SirAttribute> by lazy {
         buildList {
             replaceOrAddPropagatedUnavailability { SirNominalType(targetProtocol).unavailableTypes }
-            add(SirAttribute.Documentation(SirVisibility.INTERNAL))
         }
     }
 
@@ -486,8 +480,6 @@ internal class SirStubProtocol(
     sirSession
 ) {
     override val declarations: MutableList<SirDeclaration> = mutableListOf()
-
-    override val protocols: List<SirProtocol> get() = emptyList()
 }
 
 /**
@@ -521,7 +513,6 @@ internal class SirAuxiliaryProtocolDeclarationsFromKtSymbol(
     override val attributes: List<SirAttribute> by lazy {
         buildList {
             replaceOrAddPropagatedUnavailability { extendedType.unavailableTypes }
-            addDocumentationVisibility(targetProtocol.kdocElements)
         }
     }
 
@@ -541,44 +532,47 @@ internal class SirAuxiliaryProtocolDeclarationsFromKtSymbol(
             .map { declaration ->
                 buildTypealias {
                     origin = SirOrigin.Trampoline(declaration)
+                    visibility = SirVisibility.INTERNAL // visibility modifiers are disallowed in protocols
                     // FIXME: we make here the best effort to restore the original name of a relocated declaration
                     name = declaration.kaSymbolOrNull<KaDeclarationSymbol>()?.sirDeclarationName() ?: declaration.name
                     type = SirNominalType(declaration) // Has to be nominal even for protocol declarations
-                }
+                }.also { it.parent = this }
             }
+
+        val defaultWitnesses = members
+            .filterIsInstance<SirFunctionFromKtSymbol>()
+            .mapNotNull { fn -> fn.directDispatchProtocolWitnessOrNull()?.let { fn to it } }
+        val witnessSources: Set<SirFunction> = defaultWitnesses.mapTo(mutableSetOf()) { it.first }
+        defaultWitnesses.forEach { it.second.parent = this }
+
+        val defaultVariableWitnesses = members
+            .filterIsInstance<SirAbstractVariableFromKtSymbol>()
+            .mapNotNull { variable -> variable.directDispatchProtocolWitnessOrNull()?.let { variable to it } }
+        val variableWitnessSources: Set<SirVariable> = defaultVariableWitnesses.mapTo(mutableSetOf()) { it.first }
+        defaultVariableWitnesses.forEach { it.second.parent = this }
 
         val protocolSpiGroups = targetProtocol.attributes
             .filterIsInstance<SirAttribute.SPI>()
             .mapTo(mutableSetOf()) { it.name }
-
-        fun isSpiMember(declaration: SirDeclaration): Boolean = declaration.attributes.any {
-            it is SirAttribute.SPI && it.name !in protocolSpiGroups
+        val spiMembers = members.filter { function ->
+            function.attributes.any { it is SirAttribute.SPI && it.name !in protocolSpiGroups }
         }
 
         fun createSpiTrap(name: String) =
             SirFunctionBody(listOf("fatalError(\"'${name}' is an @_spi requirement that must be implemented by Swift conformers\")"))
 
-        val defaultFunctions = members.filterIsInstance<SirFunction>().mapNotNull { function ->
-            when (function) {
-                is SirFunctionFromKtSymbol -> function.directDispatchProtocolWitnessOrNull()
-                // TODO: Support direct dispatch protocol witness on SirFunctionFromKtPropertySymbol (KT-87795)
-                else -> null
-            } ?: runIf(isSpiMember(function)) {
-                buildFunctionCopy(function) {
-                    origin = SirOrigin.Trampoline(function)
-                    isOverride = false
-                    modality = SirModality.UNSPECIFIED
-                    bridges.clear() // pure Swift trap, no Kotlin bridge
-                    body = createSpiTrap(function.name)
-                }
-            }
+        val spiFunctionTraps = spiMembers.filterIsInstance<SirFunction>().map { function ->
+            buildFunctionCopy(function) {
+                origin = SirOrigin.Trampoline(function)
+                isOverride = false
+                modality = SirModality.UNSPECIFIED
+                bridges.clear() // pure Swift trap, no Kotlin bridge
+                body = createSpiTrap(function.name)
+            }.also { it.parent = this }
         }
-
-        val defaultVariables = members.filterIsInstance<SirVariable>().mapNotNull { variable ->
-            when (variable) {
-                is SirAbstractVariableFromKtSymbol -> variable.directDispatchProtocolWitnessOrNull()
-                else -> null
-            } ?: runIf(isSpiMember(variable)) {
+        val spiVariableTraps = spiMembers.filterIsInstance<SirVariable>()
+            .filter { it !in variableWitnessSources } // a defaulted @_spi property gets a real witness, not a trap
+            .map { variable ->
                 buildVariableCopy(variable) {
                     origin = SirOrigin.Trampoline(variable)
                     isOverride = false
@@ -599,18 +593,13 @@ internal class SirAuxiliaryProtocolDeclarationsFromKtSymbol(
                         }
                     }
                 }.apply {
+                    parent = this@SirAuxiliaryProtocolDeclarationsFromKtSymbol
                     getter?.parent = this
                     setter?.parent = this
                 }
             }
-        }
 
-        val sealedTypeLeafFunctions = targetProtocol.sealedTypeFunctions.mapNotNull {
-            if (it !is SirSealedTypeFunction.Leaf) return@mapNotNull null
-            SirRelocatedFunction(it)
-        }
-
-        (typeAliases + defaultFunctions + defaultVariables + sealedTypeLeafFunctions).onEach { it.parent = this }.toMutableList()
+        (typeAliases + spiFunctionTraps + spiVariableTraps + defaultWitnesses.map { it.second } + defaultVariableWitnesses.map { it.second }).toMutableList()
     }
 }
 

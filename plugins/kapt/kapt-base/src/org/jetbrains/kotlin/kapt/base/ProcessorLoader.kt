@@ -6,13 +6,13 @@
 package org.jetbrains.kotlin.kapt.base
 
 import org.jetbrains.kotlin.kapt.base.incremental.DeclaredProcType
-import org.jetbrains.kotlin.kapt.base.incremental.INCREMENTAL_ANNOTATION_MARKERS_FILE
 import org.jetbrains.kotlin.kapt.base.incremental.IncrementalProcessor
-import org.jetbrains.kotlin.kapt.base.incremental.parseIncrementalProcessorDeclarations
+import org.jetbrains.kotlin.kapt.base.incremental.getIncrementalProcessorsFromClasspath
 import org.jetbrains.kotlin.kapt.base.util.KaptLogger
 import org.jetbrains.kotlin.kapt.base.util.info
 import java.io.Closeable
 import java.io.File
+import java.io.InputStream
 import java.net.URLClassLoader
 import java.util.zip.ZipFile
 import javax.annotation.processing.Processor
@@ -23,11 +23,7 @@ interface ProcessorLoader : Closeable {
     fun loadProcessors(parentClassLoader: ClassLoader = ClassLoader.getSystemClassLoader()): LoadedProcessors
 }
 
-class ProcessorLoaderImpl(private val options: KaptOptions, private val logger: KaptLogger) : ProcessorLoader {
-    private companion object {
-        const val SERVICE_FILE = "META-INF/services/javax.annotation.processing.Processor"
-    }
-
+open class ProcessorLoaderImpl(private val options: KaptOptions, private val logger: KaptLogger) : ProcessorLoader {
     private var annotationProcessingClassLoader: URLClassLoader? = null
 
     override fun loadProcessors(parentClassLoader: ClassLoader): LoadedProcessors {
@@ -41,14 +37,12 @@ class ProcessorLoaderImpl(private val options: KaptOptions, private val logger: 
         val classLoader = URLClassLoader(classpath.map { it.toURI().toURL() }.toTypedArray(), parentClassLoader)
         this.annotationProcessingClassLoader = classLoader
 
-        val classpathScan = scanClasspath(classpath)
-
         val processors = if (options.processors.isNotEmpty()) {
             logger.info("Annotation processor class names are set, skip AP discovery")
             options.processors.mapNotNull { tryLoadProcessor(it, classLoader) }
         } else {
             logger.info("Need to discovery annotation processors in the AP classpath")
-            doLoadProcessors(classLoader, classpathScan)
+            doLoadProcessors(classpath, classLoader)
         }
 
         if (processors.isEmpty()) {
@@ -57,18 +51,17 @@ class ProcessorLoaderImpl(private val options: KaptOptions, private val logger: 
             logger.info { "Annotation processors: " + processors.joinToString { it::class.java.canonicalName } }
         }
 
-        return LoadedProcessors(wrapInIncrementalProcessor(processors, classpathScan), classLoader)
+        return LoadedProcessors(wrapInIncrementalProcessor(processors, classpath), classLoader)
     }
 
-    private fun wrapInIncrementalProcessor(processors: List<Processor>, classpathScan: ClasspathScan): List<IncrementalProcessor> {
+    private fun wrapInIncrementalProcessor(processors: List<Processor>, classpath: Iterable<File>): List<IncrementalProcessor> {
         if (options.incrementalCache == null) {
             return processors.map { IncrementalProcessor(it, DeclaredProcType.NON_INCREMENTAL, logger) }
         }
 
         val processorNames = processors.map { it.javaClass.name }.toSet()
 
-        val processorsInfo: Map<String, DeclaredProcType> =
-            classpathScan.incrementalMarkers.filterKeys { it in processorNames }
+        val processorsInfo: Map<String, DeclaredProcType> = getIncrementalProcessorsFromClasspath(processorNames, classpath)
 
         val nonIncremental = processorNames.filter { !processorsInfo.containsKey(it) }
         return processors.map { processor ->
@@ -83,25 +76,11 @@ class ProcessorLoaderImpl(private val options: KaptOptions, private val logger: 
         }
     }
 
-    /** Processor service declarations and incremental-processor markers, read in one pass. */
-    class ClasspathScan(
-        val processorNames: Set<String>,
-        val incrementalMarkers: Map<String, DeclaredProcType>,
-    )
-
-    /**
-     * Reads both META-INF descriptors kapt cares about, opening each classpath entry exactly once.
-     *
-     * Do not use `ServiceLoader` here: it uses the `JarFileFactory` cache, which is not cleared
-     * properly and causes issues on Windows. Manually clearing those caches caused race conditions,
-     * as `JarFileFactory` is shared between concurrent runs in the same class loader.
-     * See https://youtrack.jetbrains.com/issue/KT-34604 and https://youtrack.jetbrains.com/issue/KT-22513.
-     */
-    private fun scanClasspath(classpath: Iterable<File>): ClasspathScan {
+    open fun doLoadProcessors(classpath: LinkedHashSet<File>, classLoader: ClassLoader): List<Processor> {
         val processorNames = mutableSetOf<String>()
-        val incrementalMarkers = mutableMapOf<String, DeclaredProcType>()
 
-        fun addServiceNames(lines: Sequence<String>) {
+        fun processSingleInput(input: InputStream) {
+            val lines = input.bufferedReader().lineSequence()
             lines.forEach { line ->
                 val processedLine = line.substringBefore("#").trim()
                 if (processedLine.isNotEmpty()) {
@@ -109,43 +88,36 @@ class ProcessorLoaderImpl(private val options: KaptOptions, private val logger: 
                 }
             }
         }
-
+        // Do not use ServiceLoader as it uses JarFileFactory cache which is not cleared
+        // properly. This may cause issues on Windows.
+        // Previously, JarFileFactory caches were manually cleaned, but that caused race conditions,
+        // as JarFileFactory was shared between concurrent runs in the same class loader.
+        // See https://youtrack.jetbrains.com/issue/KT-34604 for more details. Similar issue
+        // is also https://youtrack.jetbrains.com/issue/KT-22513.
+        val serviceFile = "META-INF/services/javax.annotation.processing.Processor"
         for (file in classpath) {
             when {
                 file.isDirectory -> {
-                    file.resolve(SERVICE_FILE).takeIf { it.isFile }?.let { serviceFileInDir ->
-                        serviceFileInDir.inputStream().use { addServiceNames(it.bufferedReader().lineSequence()) }
-                    }
-                    file.resolve(INCREMENTAL_ANNOTATION_MARKERS_FILE).takeIf { it.isFile }?.let { markerFile ->
-                        incrementalMarkers += parseIncrementalProcessorDeclarations(markerFile.bufferedReader().readLines())
+                    file.resolve(serviceFile).takeIf { it.isFile }?.let {
+                        processSingleInput(it.inputStream())
                     }
                 }
                 file.isFile && file.extension.equals("jar", ignoreCase = true) -> {
                     ZipFile(file).use { zipFile ->
-                        zipFile.getEntry(SERVICE_FILE)?.let { zipEntry ->
-                            zipFile.getInputStream(zipEntry).use { addServiceNames(it.bufferedReader().lineSequence()) }
-                        }
-                        zipFile.getEntry(INCREMENTAL_ANNOTATION_MARKERS_FILE)?.let { zipEntry ->
+                        zipFile.getEntry(serviceFile)?.let { zipEntry ->
                             zipFile.getInputStream(zipEntry).use {
-                                incrementalMarkers += parseIncrementalProcessorDeclarations(it.bufferedReader().readLines())
+                                processSingleInput(it)
                             }
                         }
                     }
                 }
                 else -> {
-                    logger.info("$file cannot be used to locate $SERVICE_FILE file.")
+                    logger.info("$file cannot be used to locate $serviceFile file.")
                 }
             }
         }
 
-        return ClasspathScan(processorNames, incrementalMarkers)
-    }
-
-    fun doLoadProcessors(
-        classLoader: ClassLoader,
-        classpathScan: ClasspathScan,
-    ): List<Processor> {
-        return classpathScan.processorNames.mapNotNull { tryLoadProcessor(it, classLoader) }
+        return processorNames.mapNotNull { tryLoadProcessor(it, classLoader) }
     }
 
     private fun tryLoadProcessor(fqName: String, classLoader: ClassLoader): Processor? {

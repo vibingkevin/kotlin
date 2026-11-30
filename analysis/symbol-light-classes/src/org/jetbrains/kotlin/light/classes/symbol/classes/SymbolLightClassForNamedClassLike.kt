@@ -8,7 +8,6 @@ package org.jetbrains.kotlin.light.classes.symbol.classes
 import com.intellij.psi.*
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule
-import org.jetbrains.kotlin.analysis.api.scopes.declaredMemberScope
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
 import org.jetbrains.kotlin.asJava.classes.getParentForLocalDeclaration
@@ -52,8 +51,7 @@ internal abstract class SymbolLightClassForNamedClassLike : SymbolLightClassForC
         return containingClass ?: containingFile
     }
 
-    context(session: KaSession)
-    protected fun addMethodsFromCompanionIfNeeded(
+    protected fun KaSession.addMethodsFromCompanionIfNeeded(
         result: MutableList<PsiMethod>,
         classSymbol: KaNamedClassSymbol,
     ) {
@@ -74,8 +72,7 @@ internal abstract class SymbolLightClassForNamedClassLike : SymbolLightClassForC
 
     internal val isSealed: Boolean get() = withClassSymbol { it.modality == KaSymbolModality.SEALED }
 
-    context(session: KaSession)
-    internal fun addFieldsFromCompanionIfNeeded(
+    internal fun KaSession.addFieldsFromCompanionIfNeeded(
         result: MutableList<PsiField>,
         classSymbol: KaNamedClassSymbol,
         nameGenerator: SymbolLightField.FieldNameGenerator,
@@ -98,16 +95,10 @@ internal abstract class SymbolLightClassForNamedClassLike : SymbolLightClassForC
             }
     }
 
-    context(session: KaSession)
-    protected fun addCompanionObjectFieldIfNeeded(result: MutableList<PsiField>, classSymbol: KaNamedClassSymbol) {
-        // The declaration is preferred over the symbol as erroneous code may declare several companion objects,
-        // while the symbol always exposes only the first one.
-        // An empty list means that nothing is declared in the source code, so the companion object,
-        // if any, comes from a compiler plugin and has no PSI counterpart.
-        val companionObjectSymbols = classOrObjectDeclaration?.companionObjects
-            ?.mapNotNull { it.namedClassSymbol }
-            ?.takeIf { it.isNotEmpty() }
-            ?: classSymbol.companionObject?.let(::listOf)
+    protected fun KaSession.addCompanionObjectFieldIfNeeded(result: MutableList<PsiField>, classSymbol: KaNamedClassSymbol) {
+        val companionObjectSymbols: List<KaNamedClassSymbol>? = classOrObjectDeclaration?.companionObjects?.mapNotNull {
+            it.namedClassSymbol
+        } ?: classSymbol.companionObject?.let(::listOf)
 
         companionObjectSymbols?.forEach {
             result.add(

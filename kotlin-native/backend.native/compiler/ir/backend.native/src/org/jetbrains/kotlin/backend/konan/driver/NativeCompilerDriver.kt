@@ -12,21 +12,20 @@ import llvm.*
 import org.jetbrains.kotlin.backend.common.phaser.PhaseEngine
 import org.jetbrains.kotlin.backend.konan.*
 import org.jetbrains.kotlin.backend.konan.driver.phases.*
+import org.jetbrains.kotlin.backend.konan.llvm.loadLlvmStubsForTarget
 import org.jetbrains.kotlin.backend.konan.llvm.parseBitcodeFile
 import org.jetbrains.kotlin.builtins.konan.KonanBuiltIns
 import org.jetbrains.kotlin.cli.CliDiagnostics
 import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreEnvironment
 import org.jetbrains.kotlin.cli.report
 import org.jetbrains.kotlin.config.nativeBinaryOptions.CInterfaceGenerationMode
-import org.jetbrains.kotlin.descriptors.ModuleDescriptor
 import org.jetbrains.kotlin.konan.config.konanHome
+import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.konan.target.CompilerOutputKind
 import org.jetbrains.kotlin.util.PerformanceManager
 import org.jetbrains.kotlin.util.PhaseType
 import org.jetbrains.kotlin.util.tryMeasurePhaseTime
 import org.jetbrains.kotlin.utils.usingNativeMemoryAllocator
-import kotlin.io.path.Path
-import kotlin.io.path.readLines
 
 /**
  * Driver orchestrates and connects different parts of the compiler into a complete pipeline.
@@ -70,7 +69,7 @@ internal class NativeCompilerDriver(private val performanceManager: PerformanceM
                 engine.runPhase(CreateObjCFrameworkPhase, CreateObjCFrameworkInput(frontendOutput.moduleDescriptor, it))
             }
         }
-        if (config.omitFrameworkBinary) {
+        if (config.omitFrameworkBinary && config.dumpObjcSelectorToSignatureMapping == null) {
             return
         }
         val [linkKlibsOutput, objCCodeSpec] = performanceManager.tryMeasurePhaseTime(PhaseType.IrLinking) {
@@ -78,8 +77,11 @@ internal class NativeCompilerDriver(private val performanceManager: PerformanceM
                 it.runPhase(CreateObjCExportCodeSpecPhase, objCExportedInterface)
             }
         }
+        if (config.omitFrameworkBinary) {
+            return
+        }
 
-        val backendContext = createBackendContext(config, frontendOutput.moduleDescriptor, linkKlibsOutput) {
+        val backendContext = createBackendContext(config, frontendOutput, linkKlibsOutput) {
             it.objCExportedInterface = objCExportedInterface
             it.objCExportCodeSpec = objCCodeSpec
         }
@@ -102,7 +104,7 @@ internal class NativeCompilerDriver(private val performanceManager: PerformanceM
                 }
             }
         }
-        val backendContext = createBackendContext(config, frontendOutput.moduleDescriptor, linkKlibsOutput) {
+        val backendContext = createBackendContext(config, frontendOutput, linkKlibsOutput) {
             it.cAdapterExportedElements = cAdapterElements
         }
         engine.runBackend(backendContext, linkKlibsOutput.irModule, performanceManager)
@@ -116,25 +118,32 @@ internal class NativeCompilerDriver(private val performanceManager: PerformanceM
                 ?: return
 
         val linkKlibsOutput = performanceManager.tryMeasurePhaseTime(PhaseType.IrLinking) { engine.linkKlibs(frontendOutput) }
-        val backendContext = createBackendContext(config, frontendOutput.moduleDescriptor, linkKlibsOutput)
+        val backendContext = createBackendContext(config, frontendOutput, linkKlibsOutput)
         engine.runBackend(backendContext, linkKlibsOutput.irModule, performanceManager)
     }
 
     private fun produceBinaryFromBitcode(engine: PhaseEngine<NativeBackendPhaseContext>, config: NativeSecondStageCompilationConfig, bitcodeFilePath: String) {
-        loadLLVMStubs(config.configuration.konanHome)
+        loadLlvmStubsForTarget(config.configuration.konanHome, config.target)
         val llvmContext = LLVMContextCreate()!!
+        var contextOwned = true
         var llvmModule: CPointer<LLVMOpaqueModule>? = null
         try {
-            llvmModule = parseBitcodeFile(engine.context, engine.context.diagnosticReporter, llvmContext, bitcodeFilePath)
-            val context = BitcodePostProcessingContextImpl(config, llvmModule, llvmContext)
+            val parsedModule = parseBitcodeFile(engine.context, engine.context.diagnosticReporter, llvmContext, bitcodeFilePath)
+            llvmModule = parsedModule
+            val context = BitcodePostProcessingContextImpl(config, parsedModule, llvmContext)
             val depsPath = config.readSerializedDependencies
             val dependencies = if (depsPath.isNullOrEmpty()) DependenciesTrackingResult(emptyList(), emptyList(), emptyList()).also {
                 config.configuration.report(CliDiagnostics.KONAN_ARGUMENT_WARNING, "No backend dependencies provided.")
-            } else DependenciesTrackingResult.deserialize(depsPath, Path(depsPath).readLines(), config)
-            engine.runBitcodeBackend(context, dependencies)
+            } else DependenciesTrackingResult.deserialize(depsPath, File(depsPath).readStrings(), config)
+            engine.runBitcodeBackend(context, dependencies, takeModule = {
+                checkNotNull(llvmModule).also { llvmModule = null }
+            }, releaseContext = {
+                LLVMContextDispose(llvmContext)
+                contextOwned = false
+            })
         } finally {
             llvmModule?.let { LLVMDisposeModule(it) }
-            LLVMContextDispose(llvmContext)
+            if (contextOwned) LLVMContextDispose(llvmContext)
         }
     }
 
@@ -152,21 +161,22 @@ internal class NativeCompilerDriver(private val performanceManager: PerformanceM
 
         val frontendOutput = performanceManager.tryMeasurePhaseTime(PhaseType.Analysis) { engine.runFrontend(config, environment) }
                 ?: return
-        performanceManager.tryMeasurePhaseTime(PhaseType.TranslationToIr) { engine.runPhase(CreateTestBundlePhase, frontendOutput.moduleDescriptor) }
+        performanceManager.tryMeasurePhaseTime(PhaseType.TranslationToIr) { engine.runPhase(CreateTestBundlePhase, frontendOutput) }
         val linkKlibsOutput = performanceManager.tryMeasurePhaseTime(PhaseType.IrLinking) { engine.linkKlibs(frontendOutput) }
-        val backendContext = createBackendContext(config, frontendOutput.moduleDescriptor, linkKlibsOutput)
+        val backendContext = createBackendContext(config, frontendOutput, linkKlibsOutput)
         engine.runBackend(backendContext, linkKlibsOutput.irModule, performanceManager)
     }
 
     @OptIn(K1Deprecation::class)
     private fun createBackendContext(
             config: NativeSecondStageCompilationConfig,
-            moduleDescriptor: ModuleDescriptor,
+            frontendOutput: FrontendPhaseOutput.Full,
             linkKlibsOutput: LinkKlibsOutput,
-            additionalDataSetter: (NativeBackendContext) -> Unit = {}
-    ) = NativeBackendContext(
+            additionalDataSetter: (Context) -> Unit = {}
+    ) = Context(
             config,
-            moduleDescriptor.builtIns as KonanBuiltIns,
+            frontendOutput.moduleDescriptor.getIncludedLibraryDescriptors(config).toSet() + frontendOutput.moduleDescriptor,
+            frontendOutput.moduleDescriptor.builtIns as KonanBuiltIns,
             linkKlibsOutput.irBuiltIns,
             linkKlibsOutput.irModules,
             linkKlibsOutput.irLinker,

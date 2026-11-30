@@ -1,6 +1,6 @@
 FILE: useCorrectToString.kt
     public final object Obj : R|kotlin/Any| {
-        private constructor(): R|Obj| {
+        private [ContainingClassKey=Obj] constructor(): R|Obj| {
             super<R|kotlin/Any|>()
         }
 

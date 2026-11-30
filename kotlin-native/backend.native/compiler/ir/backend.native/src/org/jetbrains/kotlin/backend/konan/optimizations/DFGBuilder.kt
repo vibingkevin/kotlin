@@ -85,7 +85,7 @@ private class VariableValues {
     }
 }
 
-private class ExpressionValuesExtractor(val context: NativeBackendContext,
+private class ExpressionValuesExtractor(val context: Context,
                                         val returnableBlockValues: Map<IrReturnableBlock, List<IrExpression>>,
                                         val suspendableExpressionValues: Map<IrSuspendableExpression, List<IrSuspensionPoint>>) {
 

@@ -20,7 +20,7 @@ KtProperty(39,67): 'val p = JavaClass<Int>.field'
   null
 
 KtDotQualifiedExpression(47,67): 'JavaClass<Int>.field'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaExplicitReceiverValue:
@@ -40,48 +40,10 @@ KtDotQualifiedExpression(47,67): 'JavaClass<Int>.field'
       typeArgumentsMapping = {}
 
 KtCallExpression(47,61): 'JavaClass<Int>'
-  KaSimpleCallResolutionError:
-    candidateCalls = [
-      KaSimpleFunctionCall:
-        contextArgumentMapping = {}
-        contextArguments = []
-        dispatchReceiver = null
-        extensionReceiver = null
-        signature = KaFunctionSignature:
-          receiverType = null
-          returnType = JavaClass<T>
-          symbol = <constructor>(): JavaClass<T>
-          valueParameters = []
-          contextParameters = []
-          callableId = null
-        typeArgumentsMapping = {
-          T -> (kotlin.Int)
-        }
-        valueArgumentMapping = {}
-    ]
-    diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
+  null
 
 KtNameReferenceExpression(47,56): 'JavaClass'
-  KaSimpleCallResolutionError:
-    candidateCalls = [
-      KaSimpleFunctionCall:
-        contextArgumentMapping = {}
-        contextArguments = []
-        dispatchReceiver = null
-        extensionReceiver = null
-        signature = KaFunctionSignature:
-          receiverType = null
-          returnType = JavaClass<T>
-          symbol = <constructor>(): JavaClass<T>
-          valueParameters = []
-          contextParameters = []
-          callableId = null
-        typeArgumentsMapping = {
-          T -> (kotlin.Int)
-        }
-        valueArgumentMapping = {}
-    ]
-    diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
+  null
 
 KtTypeArgumentList(56,61): '<Int>'
   null
@@ -99,7 +61,7 @@ KtNameReferenceExpression(57,60): 'Int'
   null
 
 KtNameReferenceExpression(62,67): 'field'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaExplicitReceiverValue:
@@ -122,7 +84,7 @@ KtProperty(71,103): 'val m = JavaClass<Long>.method()'
   null
 
 KtDotQualifiedExpression(79,103): 'JavaClass<Long>.method()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -142,48 +104,10 @@ KtDotQualifiedExpression(79,103): 'JavaClass<Long>.method()'
       valueArgumentMapping = {}
 
 KtCallExpression(79,94): 'JavaClass<Long>'
-  KaSimpleCallResolutionError:
-    candidateCalls = [
-      KaSimpleFunctionCall:
-        contextArgumentMapping = {}
-        contextArguments = []
-        dispatchReceiver = null
-        extensionReceiver = null
-        signature = KaFunctionSignature:
-          receiverType = null
-          returnType = JavaClass<T>
-          symbol = <constructor>(): JavaClass<T>
-          valueParameters = []
-          contextParameters = []
-          callableId = null
-        typeArgumentsMapping = {
-          T -> (kotlin.Long)
-        }
-        valueArgumentMapping = {}
-    ]
-    diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
+  null
 
 KtNameReferenceExpression(79,88): 'JavaClass'
-  KaSimpleCallResolutionError:
-    candidateCalls = [
-      KaSimpleFunctionCall:
-        contextArgumentMapping = {}
-        contextArguments = []
-        dispatchReceiver = null
-        extensionReceiver = null
-        signature = KaFunctionSignature:
-          receiverType = null
-          returnType = JavaClass<T>
-          symbol = <constructor>(): JavaClass<T>
-          valueParameters = []
-          contextParameters = []
-          callableId = null
-        typeArgumentsMapping = {
-          T -> (kotlin.Long)
-        }
-        valueArgumentMapping = {}
-    ]
-    diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
+  null
 
 KtTypeArgumentList(88,94): '<Long>'
   null
@@ -201,7 +125,7 @@ KtNameReferenceExpression(89,93): 'Long'
   null
 
 KtCallExpression(95,103): 'method()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -221,7 +145,7 @@ KtCallExpression(95,103): 'method()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(95,101): 'method'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

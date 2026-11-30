@@ -4,9 +4,11 @@ import org.jetbrains.kotlin.nativeDistribution.nativeDistribution
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 description = "Embeddable JAR of Kotlin/Native compiler"
@@ -17,7 +19,7 @@ val kotlinNativeEmbeddedClasspath = configurations.resolvable("kotlinNativeEmbed
     extendsFrom(kotlinNativeEmbedded.get())
 }
 
-val kotlinNativeSources = configurations.create("kotlinNativeSources") {
+val kotlinNativeSources by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
 
@@ -27,7 +29,7 @@ val kotlinNativeSources = configurations.create("kotlinNativeSources") {
     }
 }
 
-val kotlinNativeJavadoc = configurations.create("kotlinNativeJavadoc") {
+val kotlinNativeJavadoc by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
 
@@ -52,11 +54,8 @@ dependencies {
     kotlinNativeJavadoc(project(":kotlin-native:backend.native"))
     kotlinNativeJavadoc(project(":native:cli-native"))
 
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter.api)
-    testImplementation(kotlinStdlib())
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
+    testImplementation(libs.junit4)
+    testImplementation(kotlinTest("junit"))
 }
 
 val compiler = embeddableCompiler("kotlin-native-compiler-embeddable") {
@@ -118,7 +117,7 @@ open class ProjectTestArgumentProvider @Inject constructor(
 projectTests {
     testData(isolated, "testData")
 
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit4) {
         /**
          * It's expected that test should be executed on CI, but currently this project under `kotlin.native.enabled`
          */

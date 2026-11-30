@@ -55,7 +55,7 @@ fun <D : FirCallableSymbol<*>> overrides(
 
     var result = false
 
-    val _ = fScope.processAllOverridden(fMember) { overridden ->
+    fScope.processAllOverridden(fMember) { overridden ->
         if (overridden == gMember) {
             result = true
             ProcessorAction.STOP

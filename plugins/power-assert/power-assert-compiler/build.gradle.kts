@@ -5,27 +5,27 @@ description = "Kotlin Power-Assert Compiler Plugin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
-val junit5Classpath = configurations.create("junit5Classpath")
+val junit5Classpath by configurations.creating
 
-val powerAssertRuntimeClasspath = configurations.dependencyScope("powerAssertRuntimeClasspath").get()
-
-val powerAssertJvmRuntimeClasspath = configurations.resolvable("powerAssertJvmRuntimeClasspath") {
+val powerAssertRuntimeClasspath by configurations.dependencyScope("powerAssertRuntimeClasspath")
+val powerAssertJvmRuntimeClasspath by configurations.resolvable("powerAssertJvmRuntimeClasspath") {
     extendsFrom(powerAssertRuntimeClasspath)
-}.get()
-
-val powerAssertJsRuntimeClasspath = configurations.resolvable("powerAssertJsRuntimeClasspath") {
+}
+val powerAssertJsRuntimeClasspath by configurations.resolvable("powerAssertJsRuntimeClasspath") {
     extendsFrom(powerAssertRuntimeClasspath)
     attributes {
         attribute(Usage.USAGE_ATTRIBUTE, objects.named(KotlinUsages.KOTLIN_RUNTIME))
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
     }
-}.get()
+}
 
 dependencies {
     embedded(project(":kotlin-power-assert-compiler-plugin.common")) { isTransitive = false }
@@ -68,7 +68,7 @@ javadocJar()
 testsJar()
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         addClasspathProperty(junit5Classpath, "junit5.classpath")
         addClasspathProperty(powerAssertJvmRuntimeClasspath, "powerAssertRuntime.jvm.classpath")
         addClasspathProperty(powerAssertJsRuntimeClasspath, "powerAssertRuntime.js.classpath")

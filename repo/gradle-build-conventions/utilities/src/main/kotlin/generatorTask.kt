@@ -10,15 +10,6 @@ import org.gradle.kotlin.dsl.get
 import kotlin.properties.PropertyDelegateProvider
 import GeneratorInputKind.RuntimeClasspath
 import GeneratorInputKind.SourceSetJar
-import org.gradle.api.Task
-
-const val AGGREGATE_GENERATE_SOURCES_TASK_NAME = "aggregateGenerateSources"
-
-fun Project.registerInAggregateGenerateSources(taskName: String) {
-    getOrCreateTask<Task>(AGGREGATE_GENERATE_SOURCES_TASK_NAME) {
-        dependsOn(taskName)
-    }
-}
 
 enum class GeneratorInputKind {
     RuntimeClasspath,
@@ -29,11 +20,9 @@ fun Project.generator(
     fqName: String,
     sourceSet: SourceSet,
     inputKind: GeneratorInputKind = SourceSetJar,
-    registerInAggregateGenerateSources: Boolean = true,
     configure: JavaExec.() -> Unit = {}
-): PropertyDelegateProvider<Any?, kotlin.properties.ReadOnlyProperty<Any?, TaskProvider<JavaExec>>> = PropertyDelegateProvider { _, property ->
-    val provider = generator(property.name, fqName, sourceSet, inputKind, registerInAggregateGenerateSources, configure)
-    kotlin.properties.ReadOnlyProperty { _, _ -> provider }
+): PropertyDelegateProvider<Any?, TaskProvider<JavaExec>> = PropertyDelegateProvider { _, property ->
+    generator(property.name, fqName, sourceSet, inputKind, configure)
 }
 
 fun Project.generator(
@@ -41,7 +30,6 @@ fun Project.generator(
     fqName: String,
     sourceSet: SourceSet,
     inputKind: GeneratorInputKind,
-    registerInAggregateGenerateSources: Boolean = true,
     configure: JavaExec.() -> Unit = {}
 ): TaskProvider<JavaExec> = smartJavaExec(
     name = taskName,
@@ -53,13 +41,10 @@ fun Project.generator(
     workingDir = rootDir
     systemProperty("line.separator", "\n")
     systemProperty("idea.ignore.disabled.plugins", "true")
-    systemProperty("teamcity", kotlinBuildProperties.isTeamcityBuild.get())
-    systemProperty("kotlin.build.disable.regeneration.check", kotlinBuildProperties.regenerationCheckDisabled.get())
-    configure()
-}.also {
-    if (registerInAggregateGenerateSources) {
-        registerInAggregateGenerateSources(taskName)
+    if (kotlinBuildProperties.isTeamcityBuild.get()) {
+        systemProperty("teamcity", "true")
     }
+    configure()
 }
 
 /**
@@ -71,7 +56,7 @@ fun Project.generator(
  *   It's recommended to use [SourceSetJar], as it provides more narrow scope.
  * @param mainClass is the FQN of the main class to be executed.
  */
-private fun Project.smartJavaExec(
+fun Project.smartJavaExec(
     name: String,
     sourceSet: SourceSet,
     mainClass: String,

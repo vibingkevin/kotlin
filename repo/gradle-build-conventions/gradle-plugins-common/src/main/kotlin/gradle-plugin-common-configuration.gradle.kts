@@ -49,13 +49,6 @@ publishing {
     }
 }
 
-kotlin {
-    if (!project.extra.has("repo.tests.skipVersionCatalog")) {
-        val libs = project.extensions.getByType<VersionCatalogsExtension>().named("libs")
-        coreLibrariesVersion = libs.findVersion("kotlin.for.gradle.plugins.compilation").get().toString()
-    }
-}
-
 tasks {
     named("install") {
         dependsOn(named("validatePlugins"))

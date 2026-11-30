@@ -1,5 +1,5 @@
 KDocName(26,28): 'bb'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val bb: kotlin.Int
     ]

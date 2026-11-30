@@ -232,6 +232,11 @@ class TestCase(
     val extras: Extras,
     val fileCheckStage: String? = null, // KT-62157: TODO move it to extras
     val expectedFailure: Boolean = false,
+    /**
+     * When set (from `// REQUIRES_OHOS_API: N`), the test still compiles, but execution on an OHOS
+     * device is skipped via JUnit Assumptions if the device's API level is lower than [requiresOhosApi].
+     */
+    val requiresOhosApi: Int? = null,
 ) {
     val checks = when (kind) {
         TestKind.STANDALONE_NO_TR, TestKind.STANDALONE_LLDB, TestKind.STANDALONE_STEPPING -> checks

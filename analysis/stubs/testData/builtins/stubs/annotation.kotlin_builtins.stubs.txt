@@ -16,7 +16,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Enum]
-              isClassRef: true
             TYPE_ARGUMENT_LIST
               TYPE_PROJECTION[projectionKind=NONE]
                 TYPE_REFERENCE
@@ -26,7 +25,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                         REFERENCE_EXPRESSION[referencedName=kotlin]
                       REFERENCE_EXPRESSION[referencedName=annotation]
                     REFERENCE_EXPRESSION[referencedName=AnnotationRetention]
-                      isClassRef: true
     CLASS_BODY
       ENUM_ENTRY[classId=null, fqName=kotlin.annotation.AnnotationRetention.SOURCE, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=SOURCE, superNames=[]]
       ENUM_ENTRY[classId=null, fqName=kotlin.annotation.AnnotationRetention.BINARY, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=BINARY, superNames=[]]
@@ -43,7 +41,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Enum]
-              isClassRef: true
             TYPE_ARGUMENT_LIST
               TYPE_PROJECTION[projectionKind=NONE]
                 TYPE_REFERENCE
@@ -53,7 +50,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                         REFERENCE_EXPRESSION[referencedName=kotlin]
                       REFERENCE_EXPRESSION[referencedName=annotation]
                     REFERENCE_EXPRESSION[referencedName=AnnotationTarget]
-                      isClassRef: true
     CLASS_BODY
       ENUM_ENTRY[classId=null, fqName=kotlin.annotation.AnnotationTarget.CLASS, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=CLASS, superNames=[]]
       ENUM_ENTRY[classId=null, fqName=kotlin.annotation.AnnotationTarget.ANNOTATION_CLASS, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=ANNOTATION_CLASS, superNames=[]]
@@ -71,7 +67,7 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
       ENUM_ENTRY[classId=null, fqName=kotlin.annotation.AnnotationTarget.FILE, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=FILE, superNames=[]]
       ENUM_ENTRY[classId=null, fqName=kotlin.annotation.AnnotationTarget.TYPEALIAS, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=false, name=TYPEALIAS, superNames=[]]
         MODIFIER_LIST[]
-          ANNOTATION_ENTRY[hasValueArguments=true, shortName=SinceKotlin]
+          ANNOTATION_ENTRY[hasValueArguments=false, shortName=SinceKotlin]
             valueArguments: [ version -> "1.1" ]
             CONSTRUCTOR_CALLEE
               TYPE_REFERENCE
@@ -79,16 +75,9 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=kotlin]
                   REFERENCE_EXPRESSION[referencedName=SinceKotlin]
-                    isClassRef: true
-            VALUE_ARGUMENT_LIST
-              VALUE_ARGUMENT[isSpread=false]
-                VALUE_ARGUMENT_NAME
-                  REFERENCE_EXPRESSION[referencedName=version]
-                STRING_TEMPLATE
-                  LITERAL_STRING_TEMPLATE_ENTRY[text=1.1]
   CLASS[classId=kotlin/annotation/MustBeDocumented, fqName=kotlin.annotation.MustBeDocumented, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=MustBeDocumented, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
-      ANNOTATION_ENTRY[hasValueArguments=true, shortName=Target]
+      ANNOTATION_ENTRY[hasValueArguments=false, shortName=Target]
         valueArguments: [ allowedTargets -> [AnnotationTarget.ANNOTATION_CLASS] ]
         CONSTRUCTOR_CALLEE
           TYPE_REFERENCE
@@ -98,19 +87,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=annotation]
               REFERENCE_EXPRESSION[referencedName=Target]
-                isClassRef: true
-        VALUE_ARGUMENT_LIST
-          VALUE_ARGUMENT[isSpread=false]
-            VALUE_ARGUMENT_NAME
-              REFERENCE_EXPRESSION[referencedName=allowedTargets]
-            COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=1]
-              DOT_QUALIFIED_EXPRESSION
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=kotlin]
-                    REFERENCE_EXPRESSION[referencedName=annotation]
-                  REFERENCE_EXPRESSION[referencedName=AnnotationTarget]
-                REFERENCE_EXPRESSION[referencedName=ANNOTATION_CLASS]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=MustBeDocumented]
       MODIFIER_LIST[public MustUseReturnValue]
       VALUE_PARAMETER_LIST
@@ -121,11 +97,10 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
   CLASS[classId=kotlin/annotation/Repeatable, fqName=kotlin.annotation.Repeatable, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=Repeatable, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
-      ANNOTATION_ENTRY[hasValueArguments=true, shortName=Target]
+      ANNOTATION_ENTRY[hasValueArguments=false, shortName=Target]
         valueArguments: [ allowedTargets -> [AnnotationTarget.ANNOTATION_CLASS] ]
         CONSTRUCTOR_CALLEE
           TYPE_REFERENCE
@@ -135,19 +110,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=annotation]
               REFERENCE_EXPRESSION[referencedName=Target]
-                isClassRef: true
-        VALUE_ARGUMENT_LIST
-          VALUE_ARGUMENT[isSpread=false]
-            VALUE_ARGUMENT_NAME
-              REFERENCE_EXPRESSION[referencedName=allowedTargets]
-            COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=1]
-              DOT_QUALIFIED_EXPRESSION
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=kotlin]
-                    REFERENCE_EXPRESSION[referencedName=annotation]
-                  REFERENCE_EXPRESSION[referencedName=AnnotationTarget]
-                REFERENCE_EXPRESSION[referencedName=ANNOTATION_CLASS]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=Repeatable]
       MODIFIER_LIST[public MustUseReturnValue]
       VALUE_PARAMETER_LIST
@@ -158,11 +120,10 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
   CLASS[classId=kotlin/annotation/Retention, fqName=kotlin.annotation.Retention, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=Retention, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
-      ANNOTATION_ENTRY[hasValueArguments=true, shortName=Target]
+      ANNOTATION_ENTRY[hasValueArguments=false, shortName=Target]
         valueArguments: [ allowedTargets -> [AnnotationTarget.ANNOTATION_CLASS] ]
         CONSTRUCTOR_CALLEE
           TYPE_REFERENCE
@@ -172,24 +133,10 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=annotation]
               REFERENCE_EXPRESSION[referencedName=Target]
-                isClassRef: true
-        VALUE_ARGUMENT_LIST
-          VALUE_ARGUMENT[isSpread=false]
-            VALUE_ARGUMENT_NAME
-              REFERENCE_EXPRESSION[referencedName=allowedTargets]
-            COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=1]
-              DOT_QUALIFIED_EXPRESSION
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=kotlin]
-                    REFERENCE_EXPRESSION[referencedName=annotation]
-                  REFERENCE_EXPRESSION[referencedName=AnnotationTarget]
-                REFERENCE_EXPRESSION[referencedName=ANNOTATION_CLASS]
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=Retention]
       MODIFIER_LIST[public MustUseReturnValue]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=kotlin.annotation.Retention.value, hasDefaultValue=true, hasValOrVar=true, isMutable=false, name=value]
-          MODIFIER_LIST[public final MustUseReturnValue]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=true, hasValOrVar=false, isMutable=false, name=value]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
@@ -197,7 +144,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=annotation]
               REFERENCE_EXPRESSION[referencedName=AnnotationRetention]
-                isClassRef: true
           REFERENCE_EXPRESSION[referencedName=COMPILED_CODE]
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
@@ -206,11 +152,19 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=kotlin.annotation.Retention.value, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=value]
+        MODIFIER_LIST[public final MustUseReturnValue]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              USER_TYPE
+                REFERENCE_EXPRESSION[referencedName=kotlin]
+              REFERENCE_EXPRESSION[referencedName=annotation]
+            REFERENCE_EXPRESSION[referencedName=AnnotationRetention]
   CLASS[classId=kotlin/annotation/Target, fqName=kotlin.annotation.Target, isClsStubCompiledToJvmDefaultImplementation=false, isInterface=false, isLocal=false, isTopLevel=true, name=Target, superNames=[Annotation]]
     MODIFIER_LIST[public final annotation]
-      ANNOTATION_ENTRY[hasValueArguments=true, shortName=Target]
+      ANNOTATION_ENTRY[hasValueArguments=false, shortName=Target]
         valueArguments: [ allowedTargets -> [AnnotationTarget.ANNOTATION_CLASS] ]
         CONSTRUCTOR_CALLEE
           TYPE_REFERENCE
@@ -220,19 +174,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=annotation]
               REFERENCE_EXPRESSION[referencedName=Target]
-                isClassRef: true
-        VALUE_ARGUMENT_LIST
-          VALUE_ARGUMENT[isSpread=false]
-            VALUE_ARGUMENT_NAME
-              REFERENCE_EXPRESSION[referencedName=allowedTargets]
-            COLLECTION_LITERAL_EXPRESSION[innerExpressionCount=1]
-              DOT_QUALIFIED_EXPRESSION
-                DOT_QUALIFIED_EXPRESSION
-                  DOT_QUALIFIED_EXPRESSION
-                    REFERENCE_EXPRESSION[referencedName=kotlin]
-                    REFERENCE_EXPRESSION[referencedName=annotation]
-                  REFERENCE_EXPRESSION[referencedName=AnnotationTarget]
-                REFERENCE_EXPRESSION[referencedName=ANNOTATION_CLASS]
       ANNOTATION_ENTRY[hasValueArguments=false, shortName=MustBeDocumented]
         valueArguments: [ ]
         CONSTRUCTOR_CALLEE
@@ -243,12 +184,11 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=annotation]
               REFERENCE_EXPRESSION[referencedName=MustBeDocumented]
-                isClassRef: true
     PRIMARY_CONSTRUCTOR[fqName=null, hasBody=false, hasNoExpressionBody=true, isDelegatedCallToThis=false, isExplicitDelegationCall=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=Target]
       MODIFIER_LIST[public MustUseReturnValue]
       VALUE_PARAMETER_LIST
-        VALUE_PARAMETER[fqName=kotlin.annotation.Target.allowedTargets, hasDefaultValue=false, hasValOrVar=true, isMutable=false, name=allowedTargets]
-          MODIFIER_LIST[public final vararg MustUseReturnValue]
+        VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=allowedTargets]
+          MODIFIER_LIST[vararg]
           TYPE_REFERENCE
             USER_TYPE
               USER_TYPE
@@ -256,7 +196,6 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
                   REFERENCE_EXPRESSION[referencedName=kotlin]
                 REFERENCE_EXPRESSION[referencedName=annotation]
               REFERENCE_EXPRESSION[referencedName=AnnotationTarget]
-                isClassRef: true
     SUPER_TYPE_LIST
       SUPER_TYPE_ENTRY
         TYPE_REFERENCE
@@ -264,5 +203,21 @@ FILE[kind=File[packageFqName=kotlin.annotation]]
             USER_TYPE
               REFERENCE_EXPRESSION[referencedName=kotlin]
             REFERENCE_EXPRESSION[referencedName=Annotation]
-              isClassRef: true
     CLASS_BODY
+      PROPERTY[fqName=kotlin.annotation.Target.allowedTargets, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=false, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=allowedTargets]
+        MODIFIER_LIST[public final MustUseReturnValue]
+        TYPE_REFERENCE
+          USER_TYPE
+            USER_TYPE
+              REFERENCE_EXPRESSION[referencedName=kotlin]
+            REFERENCE_EXPRESSION[referencedName=Array]
+            TYPE_ARGUMENT_LIST
+              TYPE_PROJECTION[projectionKind=OUT]
+                MODIFIER_LIST[out]
+                TYPE_REFERENCE
+                  USER_TYPE
+                    USER_TYPE
+                      USER_TYPE
+                        REFERENCE_EXPRESSION[referencedName=kotlin]
+                      REFERENCE_EXPRESSION[referencedName=annotation]
+                    REFERENCE_EXPRESSION[referencedName=AnnotationTarget]

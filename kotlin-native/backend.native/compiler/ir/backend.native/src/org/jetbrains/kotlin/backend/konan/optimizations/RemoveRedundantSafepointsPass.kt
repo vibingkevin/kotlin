@@ -13,7 +13,19 @@ import llvm.*
  * Also, calls, which are not removed are inlined (except arm32 apple targets)
  */
 internal class RemoveRedundantSafepointsPass {
-    fun runOnModule(module: LLVMModuleRef, isSafepointInliningAllowed: Boolean) {
-        LLVMKotlinRemoveRedundantSafepoints(module, if (isSafepointInliningAllowed) 1 else 0)
+    fun runOnModule(
+            module: LLVMModuleRef,
+            isSafepointInliningAllowed: Boolean,
+            enableStackmap: Boolean,
+            safepointExpansionMode: SafepointExpansionMode,
+            isHWAsanEnabled: Boolean,
+    ) {
+        LLVMKotlinRemoveRedundantSafepoints(
+                module,
+                if (isSafepointInliningAllowed) 1 else 0,
+                if (enableStackmap) 1 else 0,
+                safepointExpansionMode,
+                if (isHWAsanEnabled) 1 else 0,
+        )
     }
 }

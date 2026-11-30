@@ -7,9 +7,15 @@ package org.jetbrains.kotlin.buildtools.tests.arguments
 
 import org.jetbrains.kotlin.buildtools.api.CompilerArgumentsParseException
 import org.jetbrains.kotlin.buildtools.tests.CompilerExecutionStrategyConfiguration
-import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.*
-import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.CommonKlibArgumentOperationKind.*
-import org.jetbrains.kotlin.buildtools.tests.arguments.util.assumeArgumentAvailable
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.AllCommonKlibCompilerArgumentsWithBtaVersionsTest
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.CommonKlibArgumentConfiguration
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.CommonKlibArgumentOperationKind.JS_KLIB
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.CommonKlibArgumentOperationKind.JS_LINKING
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.CommonKlibArgumentOperationKind.WASM_KLIB
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.CommonKlibArgumentOperationKind.WASM_LINKING
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.InvalidArgumentValueCommonKlibCompilerArgumentsWithBtaVersionsTest
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.InvalidRawValueCommonKlibCompilerArgumentsBtaV2StrategyAgnosticTest
+import org.jetbrains.kotlin.buildtools.tests.arguments.model.commonklib.NullableCommonKlibCompilerArgumentsWithBtaVersionsTest
 import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest
 import org.jetbrains.kotlin.buildtools.tests.compilation.assertions.assertLogContainsPatterns
 import org.jetbrains.kotlin.buildtools.tests.compilation.model.LogLevel
@@ -79,7 +85,7 @@ internal class CommonKlibCompilerArgumentConversionTest : BaseCompilationTest() 
         assumeArgumentSupported()
         for (value in argumentRawValues) {
             val arguments = buildArguments {
-                applyCommandLineArguments(expectedArgumentStringsFor(value))
+                applyArgumentStrings(expectedArgumentStringsFor(value))
             }
 
             assertEquals(value, getValueString(getArgument(arguments)))
@@ -91,7 +97,7 @@ internal class CommonKlibCompilerArgumentConversionTest : BaseCompilationTest() 
     fun <T> CommonKlibArgumentConfiguration<T>.testNoRawArgumentStrings() {
         assumeArgumentSupported()
         val arguments = buildArguments {
-            applyCommandLineArguments(listOf())
+            applyArgumentStrings(listOf())
         }
 
         assertEquals(
@@ -123,7 +129,7 @@ internal class CommonKlibCompilerArgumentConversionTest : BaseCompilationTest() 
                 val module = module("js-ic-basic-lib")
                 for (invalidValue in argumentConfig.invalidRawValues) {
                     module.compile(compilationConfigAction = {
-                        it.compilerArguments.applyCommandLineArguments(argumentConfig.expectedArgumentStringsFor(invalidValue))
+                        it.compilerArguments.applyArgumentStrings(argumentConfig.expectedArgumentStringsFor(invalidValue))
                     }) {
                         expectFail()
                         assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
@@ -135,7 +141,7 @@ internal class CommonKlibCompilerArgumentConversionTest : BaseCompilationTest() 
                 module.compile()
                 for (invalidValue in argumentConfig.invalidRawValues) {
                     module.link(compilationConfigAction = {
-                        it.compilerArguments.applyCommandLineArguments(argumentConfig.expectedArgumentStringsFor(invalidValue))
+                        it.compilerArguments.applyArgumentStrings(argumentConfig.expectedArgumentStringsFor(invalidValue))
                     }) {
                         expectFail()
                         assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
@@ -146,7 +152,7 @@ internal class CommonKlibCompilerArgumentConversionTest : BaseCompilationTest() 
                 val module = module("js-ic-basic-lib")
                 for (invalidValue in argumentConfig.invalidRawValues) {
                     module.compile(compilationConfigAction = {
-                        it.compilerArguments.applyCommandLineArguments(argumentConfig.expectedArgumentStringsFor(invalidValue))
+                        it.compilerArguments.applyArgumentStrings(argumentConfig.expectedArgumentStringsFor(invalidValue))
                     }) {
                         expectFail()
                         assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
@@ -158,7 +164,7 @@ internal class CommonKlibCompilerArgumentConversionTest : BaseCompilationTest() 
                 module.compile()
                 for (invalidValue in argumentConfig.invalidRawValues) {
                     module.link(compilationConfigAction = {
-                        it.compilerArguments.applyCommandLineArguments(argumentConfig.expectedArgumentStringsFor(invalidValue))
+                        it.compilerArguments.applyArgumentStrings(argumentConfig.expectedArgumentStringsFor(invalidValue))
                     }) {
                         expectFail()
                         assertLogContainsPatterns(LogLevel.ERROR, Regex(".*${Regex.escape(invalidValue)}.*"))
@@ -184,6 +190,9 @@ internal class CommonKlibCompilerArgumentConversionTest : BaseCompilationTest() 
 
     private fun CommonKlibArgumentConfiguration<*>.assumeArgumentSupported() {
         assumeTrue(isPlatformSupported(), "Test requires selected platform BTA support")
-        assumeArgumentAvailable()
+        assumeTrue(
+            kotlinToolchain.getCompilerVersion() >= availableSinceVersion.toString(),
+            "Test requires compiler version >= $availableSinceVersion"
+        )
     }
 }

@@ -7,6 +7,7 @@ package org.jetbrains.kotlin.konan.test.blackbox.support.settings
 
 import org.jetbrains.kotlin.konan.target.AppleConfigurables
 import org.jetbrains.kotlin.konan.target.ConfigurablesWithEmulator
+import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.konan.target.isMacabi
 import org.jetbrains.kotlin.konan.target.isSimulator
@@ -48,6 +49,13 @@ val Settings.testProcessExecutor: Executor
                     }
                 }
                 configurables.target == hostTarget -> HostExecutor()
+                configurables.target.family == Family.OHOS -> {
+                    val libCrtSo = get<KotlinNativeHome>().dir
+                        .resolve("konan/targets/${testTarget.name}/native/libcrt.so")
+                        .takeIf { it.isFile }
+                    val ohosDeviceId = System.getProperty(ClassLevelProperty.OHOS_DEVICE_ID.propertyName)
+                    OhosExecutor(libCrtSo = libCrtSo, deviceId = ohosDeviceId)
+                }
                 configurables is ConfigurablesWithEmulator -> EmulatorExecutor(configurables)
                 configurables is AppleConfigurables && configurables.targetTriple.isSimulator -> XcodeSimulatorExecutor(configurables)
                 configurables is AppleConfigurables && RosettaExecutor.availableFor(configurables) -> RosettaExecutor(configurables)

@@ -1,5 +1,5 @@
 KtCallExpression(81,86): 'foo()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /BaseClass.foo(): kotlin.Unit
     ]

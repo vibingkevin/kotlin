@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.DeviceSecurityKit.DeviceSecurityMode
+headers = DeviceSecurityKit/device_security_mode.h
+headerFilter = DeviceSecurityKit/device_security_mode.h
+linkerOpts = -ldevice_security_mode.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

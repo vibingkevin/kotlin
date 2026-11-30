@@ -38,7 +38,6 @@ object JvmExpressionCheckers : ExpressionCheckers() {
             FirUnsupportedSyntheticCallableReferenceChecker,
             FirFieldReferenceShadowedByInvisibleKotlinProperty,
             FirJavaSamInterfaceConstructorReferenceChecker,
-            FirJavaClassPropertyReferenceChecker,
         )
 
     override val functionCallCheckers: Set<FirFunctionCallChecker>
@@ -52,7 +51,6 @@ object JvmExpressionCheckers : ExpressionCheckers() {
             FirJvmAtomicReferenceToPrimitiveCallChecker,
             FirJvmAtomicReferenceArrayToPrimitiveCallChecker,
             FirJavaSamConstructorNullabilityChecker,
-            FirJavaAnnotationsConstructorCallChecker,
         )
 
     override val annotationCheckers: Set<FirAnnotationChecker>

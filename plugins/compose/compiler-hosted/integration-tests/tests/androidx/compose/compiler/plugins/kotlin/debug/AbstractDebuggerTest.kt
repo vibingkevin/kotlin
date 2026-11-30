@@ -25,7 +25,6 @@ import androidx.compose.compiler.plugins.kotlin.debug.clientserver.TestProxy
 import androidx.compose.compiler.plugins.kotlin.facade.SourceFile
 import com.intellij.util.SystemProperties
 import com.sun.jdi.AbsentInformationException
-import com.sun.jdi.Bootstrap
 import com.sun.jdi.VirtualMachine
 import com.sun.jdi.connect.AttachingConnector
 import com.sun.jdi.event.*
@@ -36,11 +35,8 @@ import com.sun.jdi.request.StepRequest
 import org.intellij.lang.annotations.Language
 import org.jetbrains.kotlin.cli.common.output.writeAllTo
 import org.jetbrains.kotlin.codegen.GeneratedClassLoader
-import org.junit.jupiter.api.AfterAll
-import org.junit.jupiter.api.AfterEach
-import org.junit.jupiter.api.BeforeAll
-import org.junit.jupiter.api.BeforeEach
-import org.junit.jupiter.api.io.TempDir
+import org.junit.*
+import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.net.URL
 import java.net.URLClassLoader
@@ -57,7 +53,7 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
         var proxyPort: Int = -1
 
         @JvmStatic
-        @BeforeAll
+        @BeforeClass
         fun startDebugProcess() {
             testServerProcess = startTestProcessServer()
             val [debuggerPort, _proxyPort] = testServerProcess.inputStream.bufferedReader().use {
@@ -71,7 +67,7 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
         }
 
         @JvmStatic
-        @AfterAll
+        @AfterClass
         fun stopDebugProcess() {
             testServerProcess.destroy()
         }
@@ -101,7 +97,8 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
         private const val DEBUG_ADDRESS = "127.0.0.1"
 
         private fun attachDebugger(port: Int): VirtualMachine {
-            val connector = getAttachingConnector()
+            val c = Class.forName("com.sun.tools.jdi.SocketAttachingConnector")
+            val connector = c.getDeclaredConstructor().newInstance() as AttachingConnector
             return connector.attach(
                 connector.defaultArguments().apply {
                     getValue("port").setValue("$port")
@@ -114,7 +111,7 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
     private lateinit var methodEntryRequest: MethodEntryRequest
     private lateinit var methodExitRequest: MethodExitRequest
 
-    @BeforeEach
+    @Before
     fun createMethodEventsForTestClass() {
         val manager = virtualMachine.eventRequestManager()
         methodEntryRequest = manager.createMethodEntryRequest()
@@ -128,14 +125,15 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
         methodExitRequest.enable()
     }
 
-    @AfterEach
+    @After
     fun deleteEventRequests() {
         virtualMachine.eventRequestManager()
             .deleteEventRequests(listOf(methodEntryRequest, methodExitRequest))
     }
 
-    @field:TempDir
-    lateinit var outDirectory: File
+    @JvmField
+    @Rule
+    val outDirectory = TemporaryFolder()
 
     private fun invokeRunnerMainInSeparateProcess(
         classLoader: URLClassLoader,
@@ -144,7 +142,7 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
         val classPath = classLoader.extractUrls().toMutableList()
         classPath.addAll(defaultClassPath.map { it.toURI().toURL() })
         if (classLoader is GeneratedClassLoader) {
-            val outDir = outDirectory
+            val outDir = outDirectory.root
             classLoader.classFileFactory.writeAllTo(outDir)
             classPath.add(0, outDir.toURI().toURL())
         }
@@ -224,8 +222,8 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
                                     prepareReq.addClassExclusionFilter("androidx.compose.runtime.*")
                                     prepareReq.addClassExclusionFilter("jdk.internal.*")
                                 }
-                                manager.stepRequests().forEach { it.enable() }
-                                manager.classPrepareRequests().forEach { it.enable() }
+                                manager.stepRequests().map { it.enable() }
+                                manager.classPrepareRequests().map { it.enable() }
                                 inContentMethod = true
                                 loggedItems.add(event)
                             }
@@ -233,9 +231,9 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
                         is StepEvent -> {
                             // Handle the case where an Exception causing program to exit without MethodExitEvent.
                             if (inContentMethod && event.location().method().name() == "run") {
-                                manager.stepRequests().forEach { it.disable() }
-                                manager.classPrepareRequests().forEach { it.disable() }
-                                manager.breakpointRequests().forEach { it.disable() }
+                                manager.stepRequests().map { it.disable() }
+                                manager.classPrepareRequests().map { it.disable() }
+                                manager.breakpointRequests().map { it.disable() }
                                 break@vmLoop
                             }
                             if (inContentMethod) {
@@ -244,9 +242,9 @@ abstract class AbstractDebuggerTest : AbstractCodegenTest() {
                         }
                         is MethodExitEvent -> {
                             if (event.location().method().name() == CONTENT_METHOD) {
-                                manager.stepRequests().forEach { it.disable() }
-                                manager.classPrepareRequests().forEach { it.disable() }
-                                manager.breakpointRequests().forEach { it.disable() }
+                                manager.stepRequests().map { it.disable() }
+                                manager.classPrepareRequests().map { it.disable() }
+                                manager.breakpointRequests().map { it.disable() }
                                 break@vmLoop
                             }
                         }
@@ -320,9 +318,3 @@ private val RUNNER_SOURCES = """
                 override fun clear() {}
             }
 """.trimIndent()
-
-private fun getAttachingConnector(): AttachingConnector =
-    Bootstrap.virtualMachineManager()
-        .attachingConnectors()
-        .firstOrNull { it.name() == "com.sun.jdi.SocketAttach" }
-        ?: error("JDI socket attaching connector is not available")

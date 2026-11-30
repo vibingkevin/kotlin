@@ -8,9 +8,9 @@
 #include "Barriers.hpp"
 #include "ConcurrentMark.hpp"
 #include "CmsGCTraits.hpp"
-#include "gc/GC.hpp"
-#include "gc/GCState.hpp"
-#include "gc/MainGCThread.hpp"
+#include "GC.hpp"
+#include "GCState.hpp"
+#include "MainGCThread.hpp"
 
 namespace kotlin {
 namespace gc {
@@ -27,6 +27,7 @@ public:
     GCStateHolder state_;
     mark::ConcurrentMark mark_{};
     internal::MainGCThread<internal::CmsGCTraits> gcThread_;
+    internal::MainGCThread<internal::CmsGCTraits>& gc() noexcept { return gcThread_; }
 };
 
 class GC::ThreadData::Impl : private Pinned {

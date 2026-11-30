@@ -103,7 +103,7 @@ internal fun checkPropertyInitializer(
     isDefinitelyAssigned: Boolean,
     reachable: Boolean = true,
 ) {
-    val inInterfaceAndNonStatic = containingClass?.isInterface == true && !propertySymbol.isStatic
+    val inInterface = containingClass?.isInterface == true
     val hasAbstractModifier = KtTokens.ABSTRACT_KEYWORD in modifierList
     val isAbstract = propertySymbol.isAbstract || hasAbstractModifier
     if (isAbstract) {
@@ -120,7 +120,7 @@ internal fun checkPropertyInitializer(
     }
 
     val backingFieldRequired = propertySymbol.hasBackingField
-    if (inInterfaceAndNonStatic && backingFieldRequired && propertySymbol.hasAnyAccessorImplementation) {
+    if (inInterface && backingFieldRequired && propertySymbol.hasAnyAccessorImplementation) {
         propertySymbol.source?.let {
             reporter.reportOn(it, FirErrors.BACKING_FIELD_IN_INTERFACE)
         }
@@ -132,7 +132,7 @@ internal fun checkPropertyInitializer(
         propertySymbol.hasInitializer -> {
             propertySymbol.initializerSource?.let {
                 when {
-                    inInterfaceAndNonStatic -> {
+                    inInterface && !propertySymbol.isStatic -> {
                         reporter.reportOn(it, FirErrors.PROPERTY_INITIALIZER_IN_INTERFACE)
                     }
                     isExpect -> {
@@ -150,7 +150,7 @@ internal fun checkPropertyInitializer(
         propertySymbol.delegate != null -> {
             propertySymbol.delegate?.source?.let {
                 when {
-                    inInterfaceAndNonStatic -> {
+                    inInterface -> {
                         reporter.reportOn(it, FirErrors.DELEGATED_PROPERTY_IN_INTERFACE)
                     }
                     isExpect -> {
@@ -177,7 +177,7 @@ internal fun checkPropertyInitializer(
             var initializationError = false
             if (
                 backingFieldRequired &&
-                !inInterfaceAndNonStatic &&
+                !inInterface &&
                 !propertySymbol.isLateInit &&
                 propertySymbol.backingFieldSymbol?.isLateInit != true &&
                 !isExpect &&
@@ -230,9 +230,9 @@ internal fun checkPropertyInitializer(
                     if (
                         backingFieldRequired &&
                         !propertySymbol.hasExplicitBackingField &&
-                        !inInterfaceAndNonStatic &&
+                        !inInterface &&
                         isCorrectlyInitialized &&
-                        !propertySymbol.backingFieldSymbol.hasAnnotation(StandardClassIds.Annotations.Transient, context.session) &&
+                        propertySymbol.backingFieldSymbol?.hasAnnotation(StandardClassIds.Annotations.Transient, context.session) != true &&
                         !propertySymbol.hasAnnotation(KOTLINX_SERIALIZATION_TRANSIENT, context.session)
                     ) {
                         reporter.reportOn(propertySource, FirErrors.UNNECESSARY_LATEINIT)
@@ -260,7 +260,7 @@ private fun reportMustBeInitialized(
             !propertySymbol.hasSetterAccessorImplementation &&
             propertySymbol.getEffectiveModality(containingClass) != Modality.FINAL &&
             isDefinitelyAssigned
-    val suggestMakingItAbstract = containingClass != null && !propertySymbol.isStatic && !propertySymbol.hasAnyAccessorImplementation
+    val suggestMakingItAbstract = containingClass != null && !propertySymbol.hasAnyAccessorImplementation
             && !propertySymbol.hasExplicitBackingField
     if (isOpenValDeferredInitDeprecationWarning && !suggestMakingItFinal && suggestMakingItAbstract) {
         error("Not reachable case. Every \"open val + deferred init\" case that could be made `abstract`, also could be made `final`")

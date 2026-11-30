@@ -1,5 +1,5 @@
 KtDestructuringDeclarationEntry(135,136): 'b'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

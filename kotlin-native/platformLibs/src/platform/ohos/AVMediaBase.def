@@ -1,0 +1,7 @@
+package = platform.MediaKit.AVMediaBase
+headers = multimedia/player_framework/avmedia_base.h multimedia/player_framework/avmetakeys.h
+headerFilter = multimedia/player_framework/**
+linkerOpts = -lavmedia_base
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

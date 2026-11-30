@@ -1,0 +1,9 @@
+#from harmonysdk
+package = platform.AREngine.AREngine
+headers = ar/ar_engine_core.h
+headerFilter = ar/ar_engine_core.h
+depends = OH_NativeBuffer
+linkerOpts = -larengine_ndk.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

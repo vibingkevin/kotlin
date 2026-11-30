@@ -184,18 +184,18 @@ class CirTreeClassDeserializerTest : AbstractCirTreeDeserializerTest() {
         val clazz = module.assertSingleClass()
 
         fun assertContainsProperty(name: String) {
-            if (clazz.properties.singleOrNull { it.name.toStrippedString() == name } == null)
-                kotlin.test.fail("Missing property '$name'")
+            clazz.properties.singleOrNull { it.name.toStrippedString() == name }
+                ?: kotlin.test.fail("Missing property '$name'")
         }
 
         fun assertContainsFunction(name: String) {
-            if (clazz.functions.singleOrNull { it.name.toStrippedString() == name } == null)
-                kotlin.test.fail("Missing function '$name'")
+            clazz.functions.singleOrNull { it.name.toStrippedString() == name }
+                ?: kotlin.test.fail("Missing function '$name'")
         }
 
         fun assertContainsClass(name: String) {
-            if (clazz.classes.singleOrNull { it.clazz.name.toStrippedString() == name } == null)
-                kotlin.test.fail("Missing class '$name'")
+            clazz.classes.singleOrNull { it.clazz.name.toStrippedString() == name }
+                ?: kotlin.test.fail("Missing class '$name'")
         }
 
         assertContainsProperty("myInt")

@@ -1,0 +1,72 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.info>
+final class platform.info/fatal_msg : kotlinx.cinterop/CStructVar { // platform.info/fatal_msg|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.info/fatal_msg.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val msg // platform.info/fatal_msg.msg|{}msg[100]
+        final fun <get-msg>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.info/fatal_msg.msg.<get-msg>|<get-msg>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=8) */
+
+    final var size // platform.info/fatal_msg.size|{}size[100]
+        final fun <get-size>(): kotlin/ULong // platform.info/fatal_msg.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-size>(kotlin/ULong) // platform.info/fatal_msg.size.<set-size>|<set-size>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.info/fatal_msg.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final const val platform.info/OH_API_VERSION_10 // platform.info/OH_API_VERSION_10|{}OH_API_VERSION_10[100]
+    final fun platform.info/<get-OH_API_VERSION_10>(): kotlin/Int // platform.info/OH_API_VERSION_10.<get-OH_API_VERSION_10>|<get-OH_API_VERSION_10>(){}[100]
+final const val platform.info/OH_API_VERSION_11 // platform.info/OH_API_VERSION_11|{}OH_API_VERSION_11[100]
+    final fun platform.info/<get-OH_API_VERSION_11>(): kotlin/Int // platform.info/OH_API_VERSION_11.<get-OH_API_VERSION_11>|<get-OH_API_VERSION_11>(){}[100]
+final const val platform.info/OH_API_VERSION_12 // platform.info/OH_API_VERSION_12|{}OH_API_VERSION_12[100]
+    final fun platform.info/<get-OH_API_VERSION_12>(): kotlin/Int // platform.info/OH_API_VERSION_12.<get-OH_API_VERSION_12>|<get-OH_API_VERSION_12>(){}[100]
+final const val platform.info/OH_API_VERSION_13 // platform.info/OH_API_VERSION_13|{}OH_API_VERSION_13[100]
+    final fun platform.info/<get-OH_API_VERSION_13>(): kotlin/Int // platform.info/OH_API_VERSION_13.<get-OH_API_VERSION_13>|<get-OH_API_VERSION_13>(){}[100]
+final const val platform.info/OH_API_VERSION_14 // platform.info/OH_API_VERSION_14|{}OH_API_VERSION_14[100]
+    final fun platform.info/<get-OH_API_VERSION_14>(): kotlin/Int // platform.info/OH_API_VERSION_14.<get-OH_API_VERSION_14>|<get-OH_API_VERSION_14>(){}[100]
+final const val platform.info/OH_API_VERSION_15 // platform.info/OH_API_VERSION_15|{}OH_API_VERSION_15[100]
+    final fun platform.info/<get-OH_API_VERSION_15>(): kotlin/Int // platform.info/OH_API_VERSION_15.<get-OH_API_VERSION_15>|<get-OH_API_VERSION_15>(){}[100]
+final const val platform.info/OH_API_VERSION_16 // platform.info/OH_API_VERSION_16|{}OH_API_VERSION_16[100]
+    final fun platform.info/<get-OH_API_VERSION_16>(): kotlin/Int // platform.info/OH_API_VERSION_16.<get-OH_API_VERSION_16>|<get-OH_API_VERSION_16>(){}[100]
+final const val platform.info/OH_API_VERSION_17 // platform.info/OH_API_VERSION_17|{}OH_API_VERSION_17[100]
+    final fun platform.info/<get-OH_API_VERSION_17>(): kotlin/Int // platform.info/OH_API_VERSION_17.<get-OH_API_VERSION_17>|<get-OH_API_VERSION_17>(){}[100]
+final const val platform.info/OH_API_VERSION_18 // platform.info/OH_API_VERSION_18|{}OH_API_VERSION_18[100]
+    final fun platform.info/<get-OH_API_VERSION_18>(): kotlin/Int // platform.info/OH_API_VERSION_18.<get-OH_API_VERSION_18>|<get-OH_API_VERSION_18>(){}[100]
+final const val platform.info/OH_API_VERSION_19 // platform.info/OH_API_VERSION_19|{}OH_API_VERSION_19[100]
+    final fun platform.info/<get-OH_API_VERSION_19>(): kotlin/Int // platform.info/OH_API_VERSION_19.<get-OH_API_VERSION_19>|<get-OH_API_VERSION_19>(){}[100]
+final const val platform.info/OH_API_VERSION_20 // platform.info/OH_API_VERSION_20|{}OH_API_VERSION_20[100]
+    final fun platform.info/<get-OH_API_VERSION_20>(): kotlin/Int // platform.info/OH_API_VERSION_20.<get-OH_API_VERSION_20>|<get-OH_API_VERSION_20>(){}[100]
+final const val platform.info/OH_API_VERSION_21 // platform.info/OH_API_VERSION_21|{}OH_API_VERSION_21[100]
+    final fun platform.info/<get-OH_API_VERSION_21>(): kotlin/Int // platform.info/OH_API_VERSION_21.<get-OH_API_VERSION_21>|<get-OH_API_VERSION_21>(){}[100]
+final const val platform.info/OH_API_VERSION_22 // platform.info/OH_API_VERSION_22|{}OH_API_VERSION_22[100]
+    final fun platform.info/<get-OH_API_VERSION_22>(): kotlin/Int // platform.info/OH_API_VERSION_22.<get-OH_API_VERSION_22>|<get-OH_API_VERSION_22>(){}[100]
+final const val platform.info/OH_API_VERSION_23 // platform.info/OH_API_VERSION_23|{}OH_API_VERSION_23[100]
+    final fun platform.info/<get-OH_API_VERSION_23>(): kotlin/Int // platform.info/OH_API_VERSION_23.<get-OH_API_VERSION_23>|<get-OH_API_VERSION_23>(){}[100]
+final const val platform.info/OH_API_VERSION_24 // platform.info/OH_API_VERSION_24|{}OH_API_VERSION_24[100]
+    final fun platform.info/<get-OH_API_VERSION_24>(): kotlin/Int // platform.info/OH_API_VERSION_24.<get-OH_API_VERSION_24>|<get-OH_API_VERSION_24>(){}[100]
+final const val platform.info/OH_API_VERSION_25 // platform.info/OH_API_VERSION_25|{}OH_API_VERSION_25[100]
+    final fun platform.info/<get-OH_API_VERSION_25>(): kotlin/Int // platform.info/OH_API_VERSION_25.<get-OH_API_VERSION_25>|<get-OH_API_VERSION_25>(){}[100]
+final const val platform.info/OH_API_VERSION_26 // platform.info/OH_API_VERSION_26|{}OH_API_VERSION_26[100]
+    final fun platform.info/<get-OH_API_VERSION_26>(): kotlin/Int // platform.info/OH_API_VERSION_26.<get-OH_API_VERSION_26>|<get-OH_API_VERSION_26>(){}[100]
+final const val platform.info/OH_CURRENT_API_VERSION // platform.info/OH_CURRENT_API_VERSION|{}OH_CURRENT_API_VERSION[100]
+    final fun platform.info/<get-OH_CURRENT_API_VERSION>(): kotlin/Int // platform.info/OH_CURRENT_API_VERSION.<get-OH_CURRENT_API_VERSION>|<get-OH_CURRENT_API_VERSION>(){}[100]
+final const val platform.info/SDK_VERSION_7 // platform.info/SDK_VERSION_7|{}SDK_VERSION_7[100]
+    final fun platform.info/<get-SDK_VERSION_7>(): kotlin/Int // platform.info/SDK_VERSION_7.<get-SDK_VERSION_7>|<get-SDK_VERSION_7>(){}[100]
+final const val platform.info/SDK_VERSION_8 // platform.info/SDK_VERSION_8|{}SDK_VERSION_8[100]
+    final fun platform.info/<get-SDK_VERSION_8>(): kotlin/Int // platform.info/SDK_VERSION_8.<get-SDK_VERSION_8>|<get-SDK_VERSION_8>(){}[100]
+final const val platform.info/SDK_VERSION_9 // platform.info/SDK_VERSION_9|{}SDK_VERSION_9[100]
+    final fun platform.info/<get-SDK_VERSION_9>(): kotlin/Int // platform.info/SDK_VERSION_9.<get-SDK_VERSION_9>|<get-SDK_VERSION_9>(){}[100]
+final const val platform.info/SDK_VERSION_FUTURE // platform.info/SDK_VERSION_FUTURE|{}SDK_VERSION_FUTURE[100]
+    final fun platform.info/<get-SDK_VERSION_FUTURE>(): kotlin/Int // platform.info/SDK_VERSION_FUTURE.<get-SDK_VERSION_FUTURE>|<get-SDK_VERSION_FUTURE>(){}[100]
+
+final fun platform.info/get_application_target_sdk_version(): kotlin/Int // platform.info/get_application_target_sdk_version|get_application_target_sdk_version(){}[100]
+final fun platform.info/get_device_api_version(): kotlin/Int // platform.info/get_device_api_version|get_device_api_version(){}[100]
+final fun platform.info/get_fatal_message(): kotlinx.cinterop/CPointer<platform.info/fatal_msg>? // platform.info/get_fatal_message|get_fatal_message(){}[100]
+final fun platform.info/set_application_target_sdk_version(kotlin/Int) // platform.info/set_application_target_sdk_version|set_application_target_sdk_version(kotlin.Int){}[100]
+final fun platform.info/set_fatal_message(kotlin/String?) // platform.info/set_fatal_message|set_fatal_message(kotlin.String?){}[100]
+final fun platform.info/set_fatal_message(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.info/set_fatal_message|set_fatal_message(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]

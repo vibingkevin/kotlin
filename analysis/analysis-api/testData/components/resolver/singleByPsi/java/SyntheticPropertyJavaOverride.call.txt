@@ -1,6 +1,6 @@
 <caret_1>:
   KtNameReferenceExpression(147,156): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaExplicitReceiverValue:
@@ -21,7 +21,7 @@
 
 <caret_2>:
   KtNameReferenceExpression(172,181): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaExplicitReceiverValue:
@@ -43,7 +43,7 @@
 
 <caret_3>:
   KtNameReferenceExpression(200,209): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaExplicitReceiverValue:
@@ -64,7 +64,7 @@
 
 <caret_4>:
   KtNameReferenceExpression(229,238): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaExplicitReceiverValue:
@@ -85,7 +85,7 @@
 
 <caret_5>:
   KtNameReferenceExpression(257,266): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaExplicitReceiverValue:
@@ -107,12 +107,11 @@
 
 <caret_6>:
   KtNameReferenceExpression(271,280): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaImplicitReceiverValue:
           symbol = KaReceiverParameterSymbol:
-            anchorPsi: KtTypeReference
             annotations: []
             callableId: null
             contextParameters: []
@@ -129,14 +128,11 @@
             name: <receiver>
             origin: SOURCE
             owningCallableSymbol: KaNamedFunctionSymbol(/foo)
-            psi: KtTypeReference
-            realPsi: KtTypeReference
             receiverParameter: null
             returnType: KaUsualClassType:
               annotations: []
               typeArguments: []
               type: JavaClass
-            typeParameters: []
             visibility: PUBLIC
           type = JavaClass
         extensionReceiver = null
@@ -153,7 +149,7 @@
 
 <caret_7>:
   KtNameReferenceExpression(384,393): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaSmartCastedReceiverValue:
@@ -176,7 +172,7 @@
 
 <caret_8>:
   KtNameReferenceExpression(415,424): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaSmartCastedReceiverValue:
@@ -200,7 +196,7 @@
 
 <caret_9>:
   KtNameReferenceExpression(449,458): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaExplicitReceiverValue:
@@ -221,7 +217,7 @@
 
 <caret_10>:
   KtNameReferenceExpression(484,493): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaExplicitReceiverValue:
@@ -242,7 +238,7 @@
 
 <caret_11>:
   KtNameReferenceExpression(518,527): 'something'
-    KaSimpleCallResolutionSuccess:
+    KaCallResolutionSuccess:
       call = KaSimpleVariableAccessCall:
         contextArguments = []
         dispatchReceiver = KaExplicitReceiverValue:

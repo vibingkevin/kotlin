@@ -97,6 +97,8 @@ class JvmBackendConfig(configuration: CompilerConfiguration) {
 
     val enhancedCoroutinesDebugging = configuration.getBoolean(JVMConfigurationKeys.ENHANCED_COROUTINES_DEBUGGING)
 
+    val useFir: Boolean = configuration.getBoolean(CommonConfigurationKeys.USE_FIR)
+
     val emitJvmTypeAnnotations: Boolean = configuration.getBoolean(JVMConfigurationKeys.EMIT_JVM_TYPE_ANNOTATIONS)
 
     // Fixed coroutines debugging uses stdlib function to null out spilled locals.
@@ -107,11 +109,6 @@ class JvmBackendConfig(configuration: CompilerConfiguration) {
 
     val wrapContinuationForTailCallFunctions: Boolean =
         languageVersionSettings.supportsFeature(LanguageFeature.WrapContinuationForTailCallFunctions)
-
-    // The new inline variables scheme: inline marker variables carry inline scope numbers
-    // instead of the old `$iv` suffix depth scheme. Used for Android inline functions debugging.
-    val useInlineScopesNumbers: Boolean =
-        languageVersionSettings.supportsFeature(LanguageFeature.JvmInlineScopesNumbers)
 
     val whenGenerationScheme: JvmWhenGenerationScheme =
         if (target.majorVersion >= JvmTarget.JVM_21.majorVersion)

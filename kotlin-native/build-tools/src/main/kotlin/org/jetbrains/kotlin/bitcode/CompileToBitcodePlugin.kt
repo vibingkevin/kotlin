@@ -45,6 +45,7 @@ private val SanitizerKind?.taskSuffix
     get() = when (this) {
         null -> ""
         SanitizerKind.ADDRESS -> "_ASAN"
+        SanitizerKind.HWADDRESS -> "_HWASAN"
         SanitizerKind.THREAD -> "_TSAN"
     }
 
@@ -52,6 +53,7 @@ private val SanitizerKind?.description
     get() = when (this) {
         null -> ""
         SanitizerKind.ADDRESS -> " with ASAN"
+        SanitizerKind.HWADDRESS -> " with HWASAN"
         SanitizerKind.THREAD -> " with TSAN"
     }
 
@@ -229,6 +231,7 @@ open class CompileToBitcodeExtension @Inject constructor(val project: Project) :
             it + when (sanitizer) {
                 null -> emptyList()
                 SanitizerKind.ADDRESS -> listOf("-fsanitize=address")
+                SanitizerKind.HWADDRESS -> listOf("-fsanitize=hwaddress")
                 SanitizerKind.THREAD -> listOf("-fsanitize=thread")
             }
         }
@@ -267,7 +270,7 @@ open class CompileToBitcodeExtension @Inject constructor(val project: Project) :
                 entry {
                     directory.set(module.compilerWorkingDirectory)
                     files.setFrom(this@SourceSet.inputFiles)
-                    arguments.set(listOf(platformManager.resolveLlvmUtility(module.compiler.get())))
+                    arguments.set(listOf(platformManager.resolveLlvmUtility(module.compiler.get(), target)))
                     val headers = project.objects.cppHeadersSet().apply {
                         workingDir.set(module.compilerWorkingDirectory)
                         from(this@SourceSet.inputFiles.dir)
@@ -300,6 +303,7 @@ open class CompileToBitcodeExtension @Inject constructor(val project: Project) :
             this.inputDirectory.set(compileTask.map { it.outputDirectory.get() })
             this.outputFile.set(this@SourceSet.outputFile)
             this.arguments.set(module.linkerArgs)
+            this.targetName.set(target.name)
             this.reproducibilityRootsMap.set(this@SourceSet.reproducibilityRootsMap)
             val specs = this@SourceSet.onlyIf
             val target = target
@@ -525,8 +529,6 @@ open class CompileToBitcodeExtension @Inject constructor(val project: Project) :
 
         private val project by owner::project
 
-        private val nativeDependencies = project.extensions.getByType<NativeDependenciesExtension>()
-
         // A shared service used to limit parallel execution of test binaries.
         private val runGTestSemaphore = project.gradle.sharedServices.registerIfAbsent("runGTestSemaphore", RunGTestSemaphore::class.java) {
             // Probably can be made configurable if test reporting moves away from simple gtest stdout dumping.
@@ -619,7 +621,6 @@ open class CompileToBitcodeExtension @Inject constructor(val project: Project) :
                 group = VERIFICATION_BUILD_TASK_GROUP
                 this.target.set(target)
                 this.sanitizer.set(sanitizer)
-                dependsOn(nativeDependencies.targetDependency(_target))
                 this.outputFile.set(project.layout.buildDirectory.file("bin/test/${target}/$testName.${target.family.exeSuffix}"))
                 this.llvmLinkFirstStageOutputFile.set(project.layout.buildDirectory.file("bitcode/test/$target/$testName-firstStage.bc"))
                 this.llvmLinkOutputFile.set(project.layout.buildDirectory.file("bitcode/test/$target/$testName.bc"))
@@ -651,14 +652,13 @@ open class CompileToBitcodeExtension @Inject constructor(val project: Project) :
                 dependsOn(compileTask)
                 reportFileUnprocessed.set(project.layout.buildDirectory.file("testReports/$testName/report.xml"))
                 reportFile.set(project.layout.buildDirectory.file("testReports/$testName/report-with-prefixes.xml"))
-                filter.set(project.providers.gradleProperty("gtest_filter"))
+                filter.set(project.findProperty("gtest_filter") as? String)
                 tsanSuppressionsFile.set(project.layout.projectDirectory.file("tsan_suppressions.txt"))
                 this.target.set(target)
                 this.executionTimeout.set(
-                        project.providers.gradleProperty("gtest_timeout")
-                                .map { Duration.parse("PT${it}") }
-                                .orElse(Duration.ofMinutes(5))
-                )
+                        (project.findProperty("gtest_timeout") as? String)?.let {
+                            Duration.parse("PT${it}")
+                        } ?: Duration.ofMinutes(5))
                 this.executorsClasspath.from(project.executorsClasspathConfiguration())
                 this.distPath.set(project.nativeProtoDistribution.root.asFile.absolutePath)
                 this.dataDirPath.set(project.kotlinBuildProperties.stringProperty("konan.data.dir").orNull)

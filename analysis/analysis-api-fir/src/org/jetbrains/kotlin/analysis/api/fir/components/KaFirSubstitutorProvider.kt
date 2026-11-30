@@ -1,13 +1,16 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.analysis.api.fir.components
 
 import org.jetbrains.kotlin.analysis.api.fir.KaFirSession
+import org.jetbrains.kotlin.analysis.api.fir.symbols.KaFirTypeParameterSymbol
 import org.jetbrains.kotlin.analysis.api.fir.symbols.KaFirTypeParameterSymbolBase
-import org.jetbrains.kotlin.analysis.api.fir.types.*
+import org.jetbrains.kotlin.analysis.api.fir.types.KaFirGenericSubstitutor
+import org.jetbrains.kotlin.analysis.api.fir.types.KaFirMapBackedSubstitutor
+import org.jetbrains.kotlin.analysis.api.fir.types.KaFirType
 import org.jetbrains.kotlin.analysis.api.fir.utils.firSymbol
 import org.jetbrains.kotlin.analysis.api.impl.base.components.KaBaseSessionComponent
 import org.jetbrains.kotlin.analysis.api.internals.KaInternalsSubstitutorProvider
@@ -15,6 +18,7 @@ import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion
 import org.jetbrains.kotlin.analysis.api.symbols.KaClassSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.KaTypeParameterSymbol
 import org.jetbrains.kotlin.analysis.api.types.*
+import org.jetbrains.kotlin.backend.common.pop
 import org.jetbrains.kotlin.fir.resolve.calls.overloads.ConeSimpleConstraintSystemImpl
 import org.jetbrains.kotlin.fir.resolve.inference.ConeTypeParameterBasedTypeVariable
 import org.jetbrains.kotlin.fir.resolve.inference.inferenceComponents
@@ -22,6 +26,7 @@ import org.jetbrains.kotlin.fir.resolve.inference.model.ConeFixVariableConstrain
 import org.jetbrains.kotlin.fir.resolve.substitution.*
 import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
 import org.jetbrains.kotlin.fir.scopes.substitutorForSuperType
+import org.jetbrains.kotlin.fir.symbols.ConeTypeParameterLookupTag
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirRegularClassSymbol
 import org.jetbrains.kotlin.fir.types.*
@@ -36,9 +41,7 @@ internal class KaFirSubstitutorProvider(
 ) : KaBaseSessionComponent<KaFirSession>(), KaInternalsSubstitutorProvider, KaFirSessionComponent {
     override fun createInheritanceTypeSubstitutor(subClass: KaClassSymbol, superClass: KaClassSymbol): KaSubstitutor? {
         withValidityAssertion {
-            if (subClass == superClass) {
-                return emptySubstitutor()
-            }
+            if (subClass == superClass) return KaSubstitutor.Empty(token)
 
             val baseFirSymbol = subClass.firSymbol
             val superFirSymbol = superClass.firSymbol
@@ -47,7 +50,7 @@ internal class KaFirSubstitutorProvider(
                 type.substitutorForSuperType(rootModuleSession, symbol)
             }
             return when (substitutors.size) {
-                0 -> emptySubstitutor()
+                0 -> KaSubstitutor.Empty(token)
                 else -> {
                     val chained = substitutors.reduce { left, right -> left.chain(right) }
                     firSymbolBuilder.typeBuilder.buildSubstitutor(chained)
@@ -86,9 +89,7 @@ internal class KaFirSubstitutorProvider(
     }
 
     override fun createSubstitutor(mappings: Map<KaTypeParameterSymbol, KaType>): KaSubstitutor = withValidityAssertion {
-        if (mappings.isEmpty()) {
-            return emptySubstitutor()
-        }
+        if (mappings.isEmpty()) return KaSubstitutor.Empty(token)
 
         val substitution = buildMap {
             mappings.forEach { [typeParameterSymbol, type] ->
@@ -104,13 +105,6 @@ internal class KaFirSubstitutorProvider(
         }
     }
 
-    override fun emptySubstitutor(): KaSubstitutor.Empty = withValidityAssertion {
-        return KaFirEmptySubstitutor(token)
-    }
-
-    override fun buildSubstitutor(build: KaSubstitutorBuilder.() -> Unit): KaSubstitutor = withValidityAssertion {
-        createSubstitutor(KaFirSubstitutorBuilder(token).apply(build).mappings)
-    }
 
     override fun createSubtypingUnificationSubstitutor(
         leftTypesToRightTypes: List<Pair<KaType, KaType>>,
@@ -151,7 +145,7 @@ internal class KaFirSubstitutorProvider(
     ): KaSubstitutor? {
         with(analysisSession) {
             if (leftTypesToRightTypes.isEmpty()) {
-                return emptySubstitutor()
+                return KaSubstitutor.Empty(analysisSession.token)
             }
 
             val leftTypeParameters = mutableSetOf<KaTypeParameterSymbol>()
@@ -166,7 +160,7 @@ internal class KaFirSubstitutorProvider(
              * a regular [org.jetbrains.kotlin.analysis.api.components.KaTypeRelationChecker.isSubtypeOf] is called.
              */
             if (rightTypeParameters.isEmpty() && leftTypeParameters.isEmpty()) {
-                return emptySubstitutor().takeIf {
+                return KaSubstitutor.Empty(analysisSession.token).takeIf {
                     leftTypesToRightTypes.all { [leftType, rightType] ->
                         leftType.isSubtypeOf(rightType)
                     }
@@ -287,7 +281,7 @@ internal class KaFirSubstitutorProvider(
         val processingList = collectTypeArgumentsFromTheSignature().toMutableList()
         val result = processingList.toMutableSet()
         while (processingList.isNotEmpty()) {
-            val typeArgument = processingList.removeLast()
+            val typeArgument = processingList.pop()
             val upperBounds = typeArgument.upperBounds.flatMap { it.collectTypeArgumentsFromTheSignature() }.ifEmpty { continue }
             upperBounds.forEach { upperBound ->
                 if (result.add(upperBound)) {
@@ -308,7 +302,7 @@ internal class KaFirSubstitutorProvider(
      */
     private fun ConeSimpleConstraintSystemImpl.registerTypeVariablesAndGetSubstitutor(freeTypeParameters: Collection<KaTypeParameterSymbol>): ConeSubstitutor {
         val coneTypeParameterList = freeTypeParameters.map { kaTypeParameter ->
-            require(kaTypeParameter is KaFirTypeParameterSymbolBase<*>)
+            require(kaTypeParameter is KaFirTypeParameterSymbol)
             ConeTypeParameterLookupTag(kaTypeParameter.firSymbol)
         }
 

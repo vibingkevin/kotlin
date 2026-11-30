@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -7,17 +7,16 @@ package org.jetbrains.kotlin.psi.stubs.impl
 
 import com.intellij.psi.stubs.PsiFileStubImpl
 import com.intellij.psi.stubs.StubElement
-import com.intellij.psi.tree.IElementType
-import org.jetbrains.kotlin.KtNodeTypes
-import org.jetbrains.kotlin.KtNodeTypes.IMPORT_LIST
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtImplementationDetail
 import org.jetbrains.kotlin.psi.stubs.*
+import org.jetbrains.kotlin.psi.stubs.elements.KtFileElementType
+import org.jetbrains.kotlin.psi.stubs.elements.KtStubElementTypes.IMPORT_LIST
 import org.jetbrains.kotlin.utils.addToStdlib.firstIsInstanceOrNull
 
-@KtImplementationDetail
-class KotlinFileStubImpl internal constructor(
+@OptIn(KtImplementationDetail::class)
+class KotlinFileStubImpl @KtImplementationDetail internal constructor(
     file: KtFile?,
     override val kind: KotlinFileStubKind,
 ) : PsiFileStubImpl<KtFile>(file), KotlinFileStub {
@@ -30,13 +29,13 @@ class KotlinFileStubImpl internal constructor(
     val facadeFqName: FqName?
         get() = (kind as? KotlinFileStubKind.WithPackage.Facade)?.facadeFqName
 
-    override fun getFileElementType(): IElementType = KtNodeTypes.FILE
-    override fun getElementType(): IElementType = KtNodeTypes.FILE
+    override fun getType(): KtFileElementType = KtFileElementType
 
     override fun toString(): String = "${STUB_TO_STRING_PREFIX}FILE[kind=$kind]"
 
     override fun findImportsByAlias(alias: String): List<KotlinImportDirectiveStub> {
-        val importList = childrenStubs.firstOrNull { it.elementType == IMPORT_LIST } ?: return emptyList()
+        @Suppress("DEPRECATION") // KT-78356
+        val importList = childrenStubs.firstOrNull { it.stubType == IMPORT_LIST } ?: return emptyList()
         return importList.childrenStubs.filterIsInstance<KotlinImportDirectiveStub>().filter {
             it.childrenStubs.firstIsInstanceOrNull<KotlinImportAliasStub>()?.name == alias
         }
@@ -53,6 +52,7 @@ class KotlinFileStubImpl internal constructor(
         other is KotlinFileStubImpl &&
                 other.kind == kind
 
+    @OptIn(KtImplementationDetail::class)
     companion object {
         fun forFile(packageFqName: FqName): KotlinFileStubImpl = KotlinFileStubImpl(
             file = null,

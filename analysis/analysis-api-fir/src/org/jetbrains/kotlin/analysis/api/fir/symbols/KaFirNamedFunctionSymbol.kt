@@ -5,6 +5,7 @@
 
 package org.jetbrains.kotlin.analysis.api.fir.symbols
 
+import com.intellij.psi.PsiElement
 import org.jetbrains.kotlin.analysis.api.annotations.KaAnnotationList
 import org.jetbrains.kotlin.analysis.api.base.KaContextReceiver
 import org.jetbrains.kotlin.analysis.api.contracts.description.KaContractEffectDeclaration
@@ -23,6 +24,7 @@ import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
 import org.jetbrains.kotlin.analysis.api.types.KaType
 import org.jetbrains.kotlin.analysis.low.level.api.fir.providers.FirCallableSignature
 import org.jetbrains.kotlin.descriptors.Visibilities
+import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.fir.containingClassLookupTag
 import org.jetbrains.kotlin.fir.contracts.FirEffectDeclaration
 import org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin
@@ -67,6 +69,7 @@ internal class KaFirNamedFunctionSymbol private constructor(
         analysisSession = session,
     )
 
+    override val psi: PsiElement? get() = withValidityAssertion { backingPsi ?: findPsi() }
     override val name: Name get() = withValidityAssertion { backingPsi?.nameAsSafeName ?: firSymbol.name }
 
     override val isBuiltinFunctionInvoke: Boolean
@@ -154,6 +157,7 @@ internal class KaFirNamedFunctionSymbol private constructor(
             psiHasModifierConsideringInheritance(KtTokens.INFIX_KEYWORD) ?: firSymbol.isInfix
         }
 
+    @OptIn(KtExperimentalApi::class)
     override val isStatic: Boolean
         get() = withValidityAssertion {
             // Kotlin doesn't have static functions
@@ -242,6 +246,12 @@ internal class KaFirNamedFunctionSymbol private constructor(
             compilerVisibility.asKaSymbolVisibility
         }
 
+    @Deprecated("Use 'visibility' instead", level = DeprecationLevel.HIDDEN)
+    override val compilerVisibility: Visibility
+        get() = withValidityAssertion {
+            backingPsi?.psiBasedVisibility(::isOverride) ?: firSymbol.visibility
+        }
+
     override fun createPointer(): KaSymbolPointer<KaNamedFunctionSymbol> = withValidityAssertion {
         psiBasedSymbolPointerOfTypeIfSource<KaNamedFunctionSymbol>()?.let { return it }
 
@@ -272,7 +282,7 @@ internal class KaFirNamedFunctionSymbol private constructor(
         }
 
         return KaFirMemberFunctionSymbolPointer(
-            ownerPointer = createOwnerPointer(),
+            ownerPointer = analysisSession.createOwnerPointer(this),
             name = name,
             signature = FirCallableSignature.createSignature(firSymbol),
             isStatic = firSymbol.isStatic,
@@ -316,7 +326,7 @@ internal class KaFirNamedFunctionSymbol private constructor(
 
                 if (matchesAccessor) {
                     return KaFirJavaSyntheticPropertyAccessorFunctionSymbolPointer(
-                        ownerPointer = createOwnerPointer(),
+                        ownerPointer = analysisSession.createOwnerPointer(this),
                         propertyName = propertyName,
                         isGetter = accessorKind == KaSyntheticJavaPropertyAccessorKind.GETTER,
                         originalSymbol = this

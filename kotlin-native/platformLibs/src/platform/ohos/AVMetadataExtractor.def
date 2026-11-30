@@ -1,0 +1,8 @@
+package = platform.MediaKit.AVMetadataExtractor
+headers = multimedia/player_framework/avmetadata_extractor.h multimedia/player_framework/avmetadata_extractor_base.h
+headerFilter = multimedia/player_framework/**
+depends = AVMediaBase AVMediaSource CodecBase Core Image_NativeModule
+linkerOpts = -lavmetadata_extractor
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

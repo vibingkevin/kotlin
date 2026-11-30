@@ -1,21 +1,9 @@
 val testRef2: KFunction1<@ParameterName(name = "arg") Float, Float>
-  field = KFunction1<@ParameterName(name = "arg") Float, Float>(
-    /* bound = */ [],
-    /* invoke = */    local fun(p0: @ParameterName(name = "arg") Float): Float {
-      return foo(arg = p0)
-    }
-  )
-
+  field = ::foo
   get
 
 val testRef1: Float
-  field = bar(f = KFunction1<@ParameterName(name = "arg") Float, Float>(
-    /* bound = */ [],
-    /* invoke = */    local fun(p0: @ParameterName(name = "arg") Float): Float {
-      return foo(arg = p0)
-    }
-  )
-)
+  field = bar(f = ::foo)
   get
 
 fun bar(f: Function1<Float, Float>): Float {
@@ -25,4 +13,3 @@ fun bar(f: Function1<Float, Float>): Float {
 fun foo(arg: Float): Float {
   return arg
 }
-

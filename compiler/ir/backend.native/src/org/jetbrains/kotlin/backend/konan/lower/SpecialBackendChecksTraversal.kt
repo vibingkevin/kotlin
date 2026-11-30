@@ -25,6 +25,7 @@ import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.descriptors.isClass
 import org.jetbrains.kotlin.ir.IrBuiltIns
 import org.jetbrains.kotlin.ir.IrElement
+import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.expressions.*
 import org.jetbrains.kotlin.ir.objcinterop.*
@@ -42,20 +43,6 @@ import org.jetbrains.kotlin.name.isSubpackageOf
 import org.jetbrains.kotlin.types.Variance
 import org.jetbrains.kotlin.utils.fileUtils.descendantRelativeTo
 import java.io.File
-
-/**
- * Same as [tryGetIntrinsicType], but treats an intrinsic `kind` that isn't a value in this compiler's [IntrinsicType] enum
- * as "unknown" (returns `null`) instead of propagating [IllegalArgumentException] from [Enum.valueOf].
- *
- * Reserved for the stdlib-build traversal: the stdlib is compiled by a pinned bootstrap K/N distribution whose
- * `IntrinsicType` enum may lag behind the current source. Without this tolerance, adding new `@TypedIntrinsic` kind
- * to the runtime would require a bootstrap bump before the runtime can actually use it.
- */
-private fun tryGetIntrinsicTypeIgnoringUnknown(function: IrFunction): IntrinsicType? = try {
-    tryGetIntrinsicType(function)
-} catch (_: IllegalArgumentException) {
-    null
-}
 
 /**
  * Kotlin/Native-specific language checks. Most importantly, it checks C/Objective-C interop restrictions.
@@ -86,7 +73,7 @@ private class BackendChecker(
 
     private val outerDeclarations = mutableListOf<IrDeclaration>()
 
-    private val outerClass: IrClass? get() = outerDeclarations.lastOrNull { it is IrClass } as? IrClass
+    private val outerClass: IrClass? get() = outerDeclarations.last { it is IrClass } as? IrClass
     private val outerFunction: IrFunction? get() = outerDeclarations.last { it is IrFunction } as? IrFunction
 
     private val outerAnnotators = mutableListOf<Lazy<ClosureAnnotator>>()
@@ -216,6 +203,7 @@ private class BackendChecker(
     }
 
     // Already migrated to FIR Checker: FirNativeObjCOutletChecker.checkCanGenerateOutletSetterImp()
+    @OptIn(ObsoleteDescriptorBasedAPI::class)
     private fun checkCanGenerateOutletSetterImp(property: IrProperty) {
 
         val outlet = "@${InteropFqNames.objCOutlet}"
@@ -227,8 +215,8 @@ private class BackendChecker(
             reportError(it, "$outlet must not have ${it.kind} parameters")
         }
 
-        val type = property.getter?.returnType
-        if (type != null && !type.isObjCObjectType())
+        val type = property.descriptor.type
+        if (!type.isObjCObjectType())
             reportError(property, "Unexpected $outlet type: ${property.getter?.returnType?.classFqName}\n" +
                     "Only Objective-C object types are supported here")
 
@@ -347,7 +335,7 @@ private class BackendChecker(
     override fun visitDelegatingConstructorCall(expression: IrDelegatingConstructorCall) {
         expression.acceptChildrenVoid(this)
 
-        val constructedClass = outerClass ?: return
+        val constructedClass = outerClass!!
 
         if (!constructedClass.isObjCClass())
             return
@@ -464,7 +452,7 @@ private class BackendChecker(
         if (callee.isCFunctionOrGlobalAccessor())
             checkCanGenerateCFunctionCallOrGlobalAccess(expression, isInvoke = false)
 
-        when (val intrinsicType = tryGetIntrinsicTypeIgnoringUnknown(callee)) {
+        when (val intrinsicType = tryGetIntrinsicType(expression)) {
             IntrinsicType.INTEROP_STATIC_C_FUNCTION -> {
                 (val target = function, val captures) = getUnboundReferencedFunction(expression.arguments[0]!!)
 

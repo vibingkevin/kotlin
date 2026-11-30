@@ -53,7 +53,7 @@ class PromiseTest {
             }
         )
 
-        val _ = p.then {
+        p.then {
             ps
         }.then {
             assertStaticAndRuntimeTypeIs<String>(it)

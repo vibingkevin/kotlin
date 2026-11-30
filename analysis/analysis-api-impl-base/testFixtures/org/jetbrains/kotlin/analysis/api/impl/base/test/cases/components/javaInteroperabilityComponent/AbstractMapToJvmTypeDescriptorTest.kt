@@ -5,18 +5,15 @@
 
 package org.jetbrains.kotlin.analysis.api.impl.base.test.cases.components.javaInteroperabilityComponent
 
-import org.jetbrains.kotlin.analysis.api.javaInterop.mapToJvmTypeDescriptor
-import org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol
-import org.jetbrains.kotlin.analysis.api.session.useSiteSession
 import org.jetbrains.kotlin.analysis.api.symbols.KaCallableSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.KaDebugRenderer
 import org.jetbrains.kotlin.analysis.api.types.KaType
-import org.jetbrains.kotlin.analysis.api.types.type
 import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
 import org.jetbrains.kotlin.analysis.test.framework.services.expressionMarkerProvider
 import org.jetbrains.kotlin.analysis.test.framework.utils.executeOnPooledThreadInReadAction
 import org.jetbrains.kotlin.psi.KtElement
+import org.jetbrains.kotlin.psi.KtExperimentalApi
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtTypeReference
 import org.jetbrains.kotlin.resolution.KtResolvable
@@ -24,6 +21,7 @@ import org.jetbrains.kotlin.test.services.TestServices
 import org.jetbrains.kotlin.test.services.assertions
 
 abstract class AbstractMapToJvmTypeDescriptorTest : AbstractAnalysisApiBasedTest() {
+    @OptIn(KtExperimentalApi::class)
     override fun doTestByMainFile(mainFile: KtFile, mainModule: KtTestModule, testServices: TestServices) {
         executeOnPooledThreadInReadAction {
             copyAwareAnalyzeForTest(mainFile) {
@@ -35,7 +33,7 @@ abstract class AbstractMapToJvmTypeDescriptorTest : AbstractAnalysisApiBasedTest
                 if (resolvable != null) {
                     require(resolvable is KtResolvable)
 
-                    val symbol = resolvable.resolveSuccessfulSymbol() ?: error("Failed to resolve symbol")
+                    val symbol = resolvable.resolveSymbol() ?: error("Failed to resolve symbol")
                     require(symbol is KaCallableSymbol)
 
                     type = symbol.returnType

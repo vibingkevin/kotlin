@@ -16,7 +16,6 @@ import org.jetbrains.kotlin.analysis.api.impl.base.permissions.KaBaseWriteAction
 import org.jetbrains.kotlin.analysis.api.impl.base.restrictedAnalysis.KaBaseRestrictedAnalysisException
 import org.jetbrains.kotlin.analysis.api.impl.base.util.withKaModuleEntry
 import org.jetbrains.kotlin.analysis.api.platform.KaCachedService
-import org.jetbrains.kotlin.analysis.api.platform.KaSessionListener
 import org.jetbrains.kotlin.analysis.api.platform.KotlinPlatformSettings
 import org.jetbrains.kotlin.analysis.api.platform.lifetime.KotlinLifetimeTokenFactory
 import org.jetbrains.kotlin.analysis.api.platform.permissions.KaAnalysisPermissionChecker
@@ -26,7 +25,7 @@ import org.jetbrains.kotlin.analysis.api.projectStructure.KaModule
 import org.jetbrains.kotlin.analysis.api.projectStructure.isResolvable
 import org.jetbrains.kotlin.analysis.api.session.KaSessionProvider
 import org.jetbrains.kotlin.utils.exceptions.requireWithAttachment
-import org.jetbrains.kotlin.utils.exceptions.rethrowIntellijPlatformExceptionIfNeeded
+import org.jetbrains.kotlin.utils.exceptions.shouldIjPlatformExceptionBeRethrown
 
 @KaImplementationDetail
 abstract class KaBaseSessionProvider(project: Project) : KaSessionProvider(project) {
@@ -75,16 +74,14 @@ abstract class KaBaseSessionProvider(project: Project) : KaSessionProvider(proje
         // Catch issues with analysis on invalid PSI as early as possible.
         PsiUtilCore.ensureValid(useSiteElement)
 
-        beforeEnteringAnalysisInternal(session, session.useSiteModule, useSiteElement)
+        beforeEnteringAnalysis(session)
     }
 
     override fun beforeEnteringAnalysis(session: KaSession, useSiteModule: KaModule) {
-        beforeEnteringAnalysisInternal(session, useSiteModule, null)
+        beforeEnteringAnalysis(session)
     }
 
-    protected fun forEachListenerSafe(action: (KaSessionListener) -> Unit) = KaSessionListener.EP_NAME.forEachExtensionSafe(action)
-
-    private fun beforeEnteringAnalysisInternal(session: KaSession, useSiteModule: KaModule, useSiteElement: PsiElement?) {
+    private fun beforeEnteringAnalysis(session: KaSession) {
         if (!permissionChecker.isAnalysisAllowed()) {
             throw ProhibitedAnalysisException("Analysis is not allowed: ${permissionChecker.getRejectionReason()}")
         }
@@ -99,27 +96,22 @@ abstract class KaBaseSessionProvider(project: Project) : KaSessionProvider(proje
 
         lifetimeTracker.beforeEnteringAnalysis(session)
         writeActionStartedChecker.beforeEnteringAnalysis()
-
-        forEachListenerSafe { it.beforeEnteringAnalysis(useSiteModule, useSiteElement) }
     }
 
     override fun handleAnalysisException(throwable: Throwable, session: KaSession, useSiteElement: PsiElement): Nothing {
-        handleAnalysisExceptionInternal(throwable, session.useSiteModule, useSiteElement)
+        handleAnalysisException(throwable)
     }
 
     override fun handleAnalysisException(throwable: Throwable, session: KaSession, useSiteModule: KaModule): Nothing {
-        handleAnalysisExceptionInternal(throwable, useSiteModule, null)
+        handleAnalysisException(throwable)
     }
 
-    private fun handleAnalysisExceptionInternal(
-        throwable: Throwable,
-        useSiteModule: KaModule,
-        useSiteElement: PsiElement?,
-    ): Nothing {
-        rethrowIntellijPlatformExceptionIfNeeded(throwable)
-        forEachListenerSafe { it.onAnalysisException(useSiteModule, useSiteElement, throwable) }
-
-        if (restrictedAnalysisService?.isAnalysisRestricted == true && throwable !is Error) {
+    private fun handleAnalysisException(throwable: Throwable): Nothing {
+        if (
+            restrictedAnalysisService?.isAnalysisRestricted == true &&
+            throwable !is Error &&
+            !shouldIjPlatformExceptionBeRethrown(throwable)
+        ) {
             throw KaBaseRestrictedAnalysisException(cause = throwable)
         }
 
@@ -127,16 +119,14 @@ abstract class KaBaseSessionProvider(project: Project) : KaSessionProvider(proje
     }
 
     override fun afterLeavingAnalysis(session: KaSession, useSiteElement: PsiElement) {
-        afterLeavingAnalysisInternal(session, session.useSiteModule, useSiteElement)
+        afterLeavingAnalysis(session)
     }
 
     override fun afterLeavingAnalysis(session: KaSession, useSiteModule: KaModule) {
-        afterLeavingAnalysisInternal(session, useSiteModule, null)
+        afterLeavingAnalysis(session)
     }
 
-    private fun afterLeavingAnalysisInternal(session: KaSession, useSiteModule: KaModule, useSiteElement: PsiElement?) {
-        forEachListenerSafe { it.afterLeavingAnalysis(useSiteModule, useSiteElement) }
-
+    private fun afterLeavingAnalysis(session: KaSession) {
         try {
             // `writeActionStartedChecker` might throw an "illegal write action" exception.
             writeActionStartedChecker.afterLeavingAnalysis()

@@ -5,6 +5,18 @@
 
 package org.jetbrains.kotlin.compiler.nativeimage
 
-abstract class AbstractNativeImageBoxTest : AbstractCompilerBoxTest(NativeImageCompilerRunner())
+import java.io.File
 
-abstract class AbstractReachabilityMetadataBoxTest : AbstractCompilerBoxTest(TracingAgentCompilerRunner())
+abstract class AbstractNativeImageBoxTest : AbstractNativeImageCodegenTest() {
+    private val runner: NativeImageCompilerRunner by lazy { NativeImageCompilerRunner(javaHome) }
+
+    override fun runCompiler(
+        arguments: List<String>,
+        classpath: List<File>,
+    ): Pair<Int, String> = runner.run(
+        workingDir = workingDir,
+        arguments = arguments,
+        classpath = classpath,
+        jvmArgs = listOf("-Dkotlinc.test.allow.testonly.language.features=true"),
+    )
+}

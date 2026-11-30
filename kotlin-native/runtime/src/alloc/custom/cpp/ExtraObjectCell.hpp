@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "mm/ExtraObjectData.hpp"
+#include "ExtraObjectData.hpp"
 #include "std_support/Atomic.hpp"
 
 namespace kotlin::alloc {

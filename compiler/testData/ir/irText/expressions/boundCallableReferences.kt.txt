@@ -1,31 +1,13 @@
 val test1: KFunction0<Unit>
-  field = KFunction0<Unit>(
-    /* bound = */ [A()],
-    /* invoke = */    local fun(receiver: A) {
-      return receiver.foo()
-    }
-  )
-
+  field = A()::foo
   get
 
 val test2: KProperty0<Int>
-  field = KProperty0<Int>(
-    /* bound = */ [A()],
-    /* getter = */    local fun(receiver: A): Int {
-      return receiver.<get-bar>()
-    }
-  )
-
+  field = A()::bar
   get
 
 val test3: KFunction0<Unit>
-  field = KFunction0<Unit>(
-    /* bound = */ [A()],
-    /* invoke = */    local fun(receiver: A) {
-      return qux(/* <this> = receiver */)
-    }
-  )
-
+  field = ::qux/*(<this> = A()) */
   get
 
 class A {

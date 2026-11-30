@@ -1,0 +1,118 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.MuslMalloc>
+final class platform.CStandardLibrary.MuslMalloc/mallinfo : kotlinx.cinterop/CStructVar { // platform.CStandardLibrary.MuslMalloc/mallinfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CStandardLibrary.MuslMalloc/mallinfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var arena // platform.CStandardLibrary.MuslMalloc/mallinfo.arena|{}arena[100]
+        final fun <get-arena>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.arena.<get-arena>|<get-arena>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-arena>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.arena.<set-arena>|<set-arena>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var fordblks // platform.CStandardLibrary.MuslMalloc/mallinfo.fordblks|{}fordblks[100]
+        final fun <get-fordblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.fordblks.<get-fordblks>|<get-fordblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-fordblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.fordblks.<set-fordblks>|<set-fordblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var fsmblks // platform.CStandardLibrary.MuslMalloc/mallinfo.fsmblks|{}fsmblks[100]
+        final fun <get-fsmblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.fsmblks.<get-fsmblks>|<get-fsmblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-fsmblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.fsmblks.<set-fsmblks>|<set-fsmblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var hblkhd // platform.CStandardLibrary.MuslMalloc/mallinfo.hblkhd|{}hblkhd[100]
+        final fun <get-hblkhd>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.hblkhd.<get-hblkhd>|<get-hblkhd>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-hblkhd>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.hblkhd.<set-hblkhd>|<set-hblkhd>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var hblks // platform.CStandardLibrary.MuslMalloc/mallinfo.hblks|{}hblks[100]
+        final fun <get-hblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.hblks.<get-hblks>|<get-hblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-hblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.hblks.<set-hblks>|<set-hblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var keepcost // platform.CStandardLibrary.MuslMalloc/mallinfo.keepcost|{}keepcost[100]
+        final fun <get-keepcost>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.keepcost.<get-keepcost>|<get-keepcost>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-keepcost>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.keepcost.<set-keepcost>|<set-keepcost>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var ordblks // platform.CStandardLibrary.MuslMalloc/mallinfo.ordblks|{}ordblks[100]
+        final fun <get-ordblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.ordblks.<get-ordblks>|<get-ordblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-ordblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.ordblks.<set-ordblks>|<set-ordblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var smblks // platform.CStandardLibrary.MuslMalloc/mallinfo.smblks|{}smblks[100]
+        final fun <get-smblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.smblks.<get-smblks>|<get-smblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-smblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.smblks.<set-smblks>|<set-smblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var uordblks // platform.CStandardLibrary.MuslMalloc/mallinfo.uordblks|{}uordblks[100]
+        final fun <get-uordblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.uordblks.<get-uordblks>|<get-uordblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-uordblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.uordblks.<set-uordblks>|<set-uordblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var usmblks // platform.CStandardLibrary.MuslMalloc/mallinfo.usmblks|{}usmblks[100]
+        final fun <get-usmblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo.usmblks.<get-usmblks>|<get-usmblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-usmblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo.usmblks.<set-usmblks>|<set-usmblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CStandardLibrary.MuslMalloc/mallinfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=80) */
+}
+
+final class platform.CStandardLibrary.MuslMalloc/mallinfo2 : kotlinx.cinterop/CStructVar { // platform.CStandardLibrary.MuslMalloc/mallinfo2|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CStandardLibrary.MuslMalloc/mallinfo2.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var arena // platform.CStandardLibrary.MuslMalloc/mallinfo2.arena|{}arena[100]
+        final fun <get-arena>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.arena.<get-arena>|<get-arena>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-arena>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.arena.<set-arena>|<set-arena>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var fordblks // platform.CStandardLibrary.MuslMalloc/mallinfo2.fordblks|{}fordblks[100]
+        final fun <get-fordblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.fordblks.<get-fordblks>|<get-fordblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-fordblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.fordblks.<set-fordblks>|<set-fordblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var fsmblks // platform.CStandardLibrary.MuslMalloc/mallinfo2.fsmblks|{}fsmblks[100]
+        final fun <get-fsmblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.fsmblks.<get-fsmblks>|<get-fsmblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-fsmblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.fsmblks.<set-fsmblks>|<set-fsmblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var hblkhd // platform.CStandardLibrary.MuslMalloc/mallinfo2.hblkhd|{}hblkhd[100]
+        final fun <get-hblkhd>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.hblkhd.<get-hblkhd>|<get-hblkhd>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-hblkhd>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.hblkhd.<set-hblkhd>|<set-hblkhd>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var hblks // platform.CStandardLibrary.MuslMalloc/mallinfo2.hblks|{}hblks[100]
+        final fun <get-hblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.hblks.<get-hblks>|<get-hblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-hblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.hblks.<set-hblks>|<set-hblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var keepcost // platform.CStandardLibrary.MuslMalloc/mallinfo2.keepcost|{}keepcost[100]
+        final fun <get-keepcost>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.keepcost.<get-keepcost>|<get-keepcost>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-keepcost>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.keepcost.<set-keepcost>|<set-keepcost>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var ordblks // platform.CStandardLibrary.MuslMalloc/mallinfo2.ordblks|{}ordblks[100]
+        final fun <get-ordblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.ordblks.<get-ordblks>|<get-ordblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-ordblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.ordblks.<set-ordblks>|<set-ordblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var smblks // platform.CStandardLibrary.MuslMalloc/mallinfo2.smblks|{}smblks[100]
+        final fun <get-smblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.smblks.<get-smblks>|<get-smblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-smblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.smblks.<set-smblks>|<set-smblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var uordblks // platform.CStandardLibrary.MuslMalloc/mallinfo2.uordblks|{}uordblks[100]
+        final fun <get-uordblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.uordblks.<get-uordblks>|<get-uordblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-uordblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.uordblks.<set-uordblks>|<set-uordblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var usmblks // platform.CStandardLibrary.MuslMalloc/mallinfo2.usmblks|{}usmblks[100]
+        final fun <get-usmblks>(): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/mallinfo2.usmblks.<get-usmblks>|<get-usmblks>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-usmblks>(kotlin/ULong) // platform.CStandardLibrary.MuslMalloc/mallinfo2.usmblks.<set-usmblks>|<set-usmblks>(kotlin.ULong){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CStandardLibrary.MuslMalloc/mallinfo2.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=80) */
+}
+
+final const val platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE // platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE|{}M_DELAYED_FREE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_DELAYED_FREE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE.<get-M_DELAYED_FREE>|<get-M_DELAYED_FREE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE_DISABLE // platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE_DISABLE|{}M_DELAYED_FREE_DISABLE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_DELAYED_FREE_DISABLE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE_DISABLE.<get-M_DELAYED_FREE_DISABLE>|<get-M_DELAYED_FREE_DISABLE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE_ENABLE // platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE_ENABLE|{}M_DELAYED_FREE_ENABLE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_DELAYED_FREE_ENABLE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_DELAYED_FREE_ENABLE.<get-M_DELAYED_FREE_ENABLE>|<get-M_DELAYED_FREE_ENABLE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_DISABLE_OPT_TCACHE // platform.CStandardLibrary.MuslMalloc/M_DISABLE_OPT_TCACHE|{}M_DISABLE_OPT_TCACHE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_DISABLE_OPT_TCACHE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_DISABLE_OPT_TCACHE.<get-M_DISABLE_OPT_TCACHE>|<get-M_DISABLE_OPT_TCACHE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_ENABLE_OPT_TCACHE // platform.CStandardLibrary.MuslMalloc/M_ENABLE_OPT_TCACHE|{}M_ENABLE_OPT_TCACHE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_ENABLE_OPT_TCACHE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_ENABLE_OPT_TCACHE.<get-M_ENABLE_OPT_TCACHE>|<get-M_ENABLE_OPT_TCACHE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_FLUSH_THREAD_CACHE // platform.CStandardLibrary.MuslMalloc/M_FLUSH_THREAD_CACHE|{}M_FLUSH_THREAD_CACHE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_FLUSH_THREAD_CACHE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_FLUSH_THREAD_CACHE.<get-M_FLUSH_THREAD_CACHE>|<get-M_FLUSH_THREAD_CACHE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_OHOS_CONFIG // platform.CStandardLibrary.MuslMalloc/M_OHOS_CONFIG|{}M_OHOS_CONFIG[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_OHOS_CONFIG>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_OHOS_CONFIG.<get-M_OHOS_CONFIG>|<get-M_OHOS_CONFIG>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_SET_THREAD_CACHE // platform.CStandardLibrary.MuslMalloc/M_SET_THREAD_CACHE|{}M_SET_THREAD_CACHE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_SET_THREAD_CACHE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_SET_THREAD_CACHE.<get-M_SET_THREAD_CACHE>|<get-M_SET_THREAD_CACHE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_TCACHE_NORMAL_MODE // platform.CStandardLibrary.MuslMalloc/M_TCACHE_NORMAL_MODE|{}M_TCACHE_NORMAL_MODE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_TCACHE_NORMAL_MODE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_TCACHE_NORMAL_MODE.<get-M_TCACHE_NORMAL_MODE>|<get-M_TCACHE_NORMAL_MODE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_TCACHE_PERFORMANCE_MODE // platform.CStandardLibrary.MuslMalloc/M_TCACHE_PERFORMANCE_MODE|{}M_TCACHE_PERFORMANCE_MODE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_TCACHE_PERFORMANCE_MODE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_TCACHE_PERFORMANCE_MODE.<get-M_TCACHE_PERFORMANCE_MODE>|<get-M_TCACHE_PERFORMANCE_MODE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_THREAD_CACHE_DISABLE // platform.CStandardLibrary.MuslMalloc/M_THREAD_CACHE_DISABLE|{}M_THREAD_CACHE_DISABLE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_THREAD_CACHE_DISABLE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_THREAD_CACHE_DISABLE.<get-M_THREAD_CACHE_DISABLE>|<get-M_THREAD_CACHE_DISABLE>(){}[100]
+final const val platform.CStandardLibrary.MuslMalloc/M_THREAD_CACHE_ENABLE // platform.CStandardLibrary.MuslMalloc/M_THREAD_CACHE_ENABLE|{}M_THREAD_CACHE_ENABLE[100]
+    final fun platform.CStandardLibrary.MuslMalloc/<get-M_THREAD_CACHE_ENABLE>(): kotlin/Int // platform.CStandardLibrary.MuslMalloc/M_THREAD_CACHE_ENABLE.<get-M_THREAD_CACHE_ENABLE>|<get-M_THREAD_CACHE_ENABLE>(){}[100]
+
+final fun platform.CStandardLibrary.MuslMalloc/calloc(kotlin/ULong, kotlin/ULong): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.CStandardLibrary.MuslMalloc/calloc|calloc(kotlin.ULong;kotlin.ULong){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/free(kotlinx.cinterop/CValuesRef<*>?) // platform.CStandardLibrary.MuslMalloc/free|free(kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/mallinfo(): kotlinx.cinterop/CValue<platform.CStandardLibrary.MuslMalloc/mallinfo> // platform.CStandardLibrary.MuslMalloc/mallinfo|mallinfo(){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/mallinfo2(): kotlinx.cinterop/CValue<platform.CStandardLibrary.MuslMalloc/mallinfo2> // platform.CStandardLibrary.MuslMalloc/mallinfo2|mallinfo2(){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/malloc(kotlin/ULong): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.CStandardLibrary.MuslMalloc/malloc|malloc(kotlin.ULong){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/malloc_check_from_ptr(kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.CStandardLibrary.MuslMalloc/malloc_check_from_ptr|malloc_check_from_ptr(kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/malloc_usable_size(kotlinx.cinterop/CValuesRef<*>?): kotlin/ULong // platform.CStandardLibrary.MuslMalloc/malloc_usable_size|malloc_usable_size(kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/mallopt(kotlin/Int, kotlin/Int): kotlin/Int // platform.CStandardLibrary.MuslMalloc/mallopt|mallopt(kotlin.Int;kotlin.Int){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/memalign(kotlin/ULong, kotlin/ULong): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.CStandardLibrary.MuslMalloc/memalign|memalign(kotlin.ULong;kotlin.ULong){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/realloc(kotlinx.cinterop/CValuesRef<*>?, kotlin/ULong): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.CStandardLibrary.MuslMalloc/realloc|realloc(kotlinx.cinterop.CValuesRef<*>?;kotlin.ULong){}[100]
+final fun platform.CStandardLibrary.MuslMalloc/valloc(kotlin/ULong): kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>? // platform.CStandardLibrary.MuslMalloc/valloc|valloc(kotlin.ULong){}[100]

@@ -25,16 +25,16 @@ import org.jetbrains.kotlin.name.Name
 @FirBuilderDsl
 class FirScriptBuilder : FirAnnotationContainerBuilder {
     var resolvePhase: FirResolvePhase = FirResolvePhase.RAW_FIR
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
     lateinit var moduleData: FirModuleData
     lateinit var origin: FirDeclarationOrigin
     var attributes: FirDeclarationAttributes = FirDeclarationAttributes()
     lateinit var name: Name
-    val declarations: MutableList<FirDeclaration> = []
+    val declarations: MutableList<FirDeclaration> = mutableListOf()
     lateinit var source: KtSourceElement
     lateinit var symbol: FirScriptSymbol
-    val parameters: MutableList<FirProperty> = []
-    val receivers: MutableList<FirScriptReceiverParameter> = []
+    val parameters: MutableList<FirProperty> = mutableListOf()
+    val receivers: MutableList<FirScriptReceiverParameter> = mutableListOf()
     var resultPropertyName: Name? = null
 
     override fun build(): FirScript {

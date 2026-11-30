@@ -52,8 +52,7 @@ class PrimeList {
         bh.consume(primes)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun calcEratosthenes(bh: Blackhole) {
         primes.clear()
         primes.addAll(2..BENCHMARK_SIZE)

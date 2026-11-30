@@ -70,16 +70,14 @@ class WeakRefBenchmark : SkipWhenBaseOnly() {
     }
 
     // Access alive reference.
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun aliveReference(bh: Blackhole) {
         skipWhenBaseOnly()
         bh.consume(aliveRef.stress())
     }
 
     // Access dead reference.
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun deadReference(bh: Blackhole) {
         skipWhenBaseOnly()
         bh.consume(deadRef.stress())

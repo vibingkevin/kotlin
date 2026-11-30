@@ -1,5 +1,5 @@
 KDocName(100,104): 'X.YY'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /C.X.YY
     ]

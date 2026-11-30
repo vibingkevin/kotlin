@@ -28,10 +28,6 @@ import org.jetbrains.kotlin.buildtools.api.jvm.operations.JvmCompilationOperatio
 import org.jetbrains.kotlin.buildtools.api.jvm.operations.JvmCompilationOperation.Companion.KOTLINSCRIPT_EXTENSIONS
 import org.jetbrains.kotlin.buildtools.api.trackers.BuildMetricsCollector
 import org.jetbrains.kotlin.buildtools.api.trackers.CompilerLookupTracker
-import org.jetbrains.kotlin.buildtools.api.wasm.WasmHistoryBasedIncrementalCompilationConfiguration
-import org.jetbrains.kotlin.buildtools.api.wasm.WasmPlatformToolchain.Companion.wasm
-import org.jetbrains.kotlin.buildtools.api.wasm.operations.WasmKlibCompilationOperation
-import org.jetbrains.kotlin.buildtools.api.wasm.wasmKlibCompilationOperation
 import org.jetbrains.kotlin.buildtools.tests.compilation.BaseCompilationTest
 import org.jetbrains.kotlin.buildtools.tests.compilation.util.btaClassloader
 import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
@@ -239,9 +235,6 @@ class AvailableSinceTest : BaseCompilationTest() {
                     trySet(JvmClasspathSnapshottingOperation.PARSE_INLINED_LOCAL_CLASSES.availableSinceVersion) {
                         this[JvmClasspathSnapshottingOperation.PARSE_INLINED_LOCAL_CLASSES] = false
                     }
-                    trySet(JvmClasspathSnapshottingOperation.EXPAND_TYPE_ALIASES.availableSinceVersion) {
-                        this[JvmClasspathSnapshottingOperation.EXPAND_TYPE_ALIASES] = true
-                    }
                 }
             }
         }
@@ -304,44 +297,6 @@ class AvailableSinceTest : BaseCompilationTest() {
                         }
                         trySet(JsHistoryBasedIncrementalCompilationConfiguration.HISTORY_FILE_DIR.availableSinceVersion) {
                             this[JsHistoryBasedIncrementalCompilationConfiguration.HISTORY_FILE_DIR] = null
-                        }
-                    }
-            }
-        }
-    }
-
-    @Test
-    fun testWasmKlibCompilationOperation() {
-        val toolchains = KotlinToolchains.loadImplementation(btaClassloader)
-        assumeTrue(toolchains.hasWasmOptionVersionChecking())
-
-        versions.forEach { version ->
-            overrideVersionMethod.invoke(null, version)
-            with(KotlinToolingVersion(version)) {
-                toolchains.wasm.wasmKlibCompilationOperation(emptyList(), Path("")) {
-                    trySet(WasmKlibCompilationOperation.INCREMENTAL_COMPILATION.availableSinceVersion) {
-                        this[WasmKlibCompilationOperation.INCREMENTAL_COMPILATION] = null
-                    }
-                }
-            }
-        }
-    }
-
-    @Test
-    fun testWasmHistoryBasedIncrementalCompilationConfiguration() {
-        val toolchains = KotlinToolchains.loadImplementation(btaClassloader)
-        assumeTrue(toolchains.hasWasmOptionVersionChecking())
-
-        versions.forEach { version ->
-            overrideVersionMethod.invoke(null, version)
-            with(KotlinToolingVersion(version)) {
-                toolchains.wasm.wasmKlibCompilationOperationBuilder(emptyList(), Path(""))
-                    .historyBasedIcConfigurationBuilder(Path(""), Path(""), SourcesChanges.Unknown, emptyList()).apply {
-                        trySet(WasmHistoryBasedIncrementalCompilationConfiguration.ROOT_PROJECT_BUILD_DIR.availableSinceVersion) {
-                            this[WasmHistoryBasedIncrementalCompilationConfiguration.ROOT_PROJECT_BUILD_DIR] = null
-                        }
-                        trySet(WasmHistoryBasedIncrementalCompilationConfiguration.HISTORY_FILE_DIR.availableSinceVersion) {
-                            this[WasmHistoryBasedIncrementalCompilationConfiguration.HISTORY_FILE_DIR] = null
                         }
                     }
             }
@@ -537,7 +492,6 @@ class AvailableSinceTest : BaseCompilationTest() {
         "org.jetbrains.kotlin.buildtools.api.jvm.operations.JvmClasspathSnapshottingOperation",
         "org.jetbrains.kotlin.buildtools.api.jvm.operations.DiscoverScriptExtensionsOperation",
         "org.jetbrains.kotlin.buildtools.api.jvm.JvmSnapshotBasedIncrementalCompilationConfiguration",
-        "org.jetbrains.kotlin.buildtools.api.js.operations.JsDtsGenerationOperation",
         "org.jetbrains.kotlin.buildtools.api.js.operations.JsKlibCompilationOperation",
         "org.jetbrains.kotlin.buildtools.api.js.JsHistoryBasedIncrementalCompilationConfiguration",
         "org.jetbrains.kotlin.buildtools.api.wasm.operations.WasmKlibCompilationOperation",
@@ -572,9 +526,6 @@ class AvailableSinceTest : BaseCompilationTest() {
 
     private fun KotlinToolchains.hasOptionVersionChecking(): Boolean =
         KotlinToolingVersion(getCompilerVersion()) >= KotlinToolingVersion(2, 4, 20, "snapshot")
-
-    private fun KotlinToolchains.hasWasmOptionVersionChecking(): Boolean =
-        KotlinToolingVersion(getCompilerVersion()) >= KotlinToolingVersion(2, 5, 0, "snapshot")
 
     context(currentVersion: KotlinToolingVersion)
     fun trySet(availableSince: KotlinReleaseVersion, action: () -> Unit) {

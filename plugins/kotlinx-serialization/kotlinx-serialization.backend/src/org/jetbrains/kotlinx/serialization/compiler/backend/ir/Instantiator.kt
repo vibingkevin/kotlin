@@ -34,17 +34,7 @@ import org.jetbrains.kotlinx.serialization.compiler.resolve.SerializersClassIds.
 internal class Instantiator(
     val generator: BaseIrGenerator,
     val compilerContext: SerializationPluginContext,
-    // class for which the serializer is generated
     val rootSerializableClass: IrClass? = null,
-    /**
-     * Function to get expression for getting serializer by the index in the current generic context.
-     *
-     * Serialization context depends on where a serializer will be instantiated:
-     * - Implementation of the serializer() function. Values - parameters of the serializer function. The indexes correspond to the indexes of the type parameters in the serializable class
-     * - Implementation of the write$Self function. Values - parameters of the write$Self function. The indexes correspond to the indexes of the type parameters in the serializable class
-     * - Implementation of serialize(), deserialize(), childSerializers() functions. Values - fields of the `$serializer` class. The indexes correspond to the indexes of the type parameters in the serializable class
-     * - Serializer cache, called in the initializer of a property in the companion object. Values are serializers for direct type arguments of the property type.
-     */
     val genericGetter: ((Int, IrType) -> IrExpression)? = null,
 ) {
     val nullableSerClass = compilerContext.finderForBuiltins().findProperties(SerialEntityNames.wrapIntoNullableCallableId).single()
@@ -290,35 +280,32 @@ internal class Instantiator(
 
     context(irBuilder: IrBuilderWithScope) private fun instantiateSealedSerializer(
         serializerClass: IrClassSymbol,
-        sealedType: IrSimpleType,
+        kType: IrSimpleType,
     ): IrExpression {
         val needToCopyAnnotations = true
-        // for sealed serializer the parent sealed serializable type is always the first type argument
-        val typeArgs = listOf(sealedType)
+        val typeArgs = listOf(kType)
 
         // If can call from companion:
-        if (serializerClass == sealedType.classOrUpperBound()?.owner.classSerializer(compilerContext) && generator !is SerializableCompanionIrGenerator) {
-            val args = sealedType.arguments.map { typeArgOfSealedClass ->
-                val irTypeArgOfSealedClass = typeArgOfSealedClass.typeOrNull
+        if (serializerClass == kType.classOrUpperBound()?.owner.classSerializer(compilerContext) && generator !is SerializableCompanionIrGenerator) {
+            val args = kType.arguments.map { typeArg ->
+                val type = typeArg.typeOrNull
                 when {
-                    irTypeArgOfSealedClass?.isTypeParameter() == true && rootSerializableClass != null -> {
-                        /*
-                         * Since we don't use the serializers cache here, we can use genericIndex property, and it matches the current generic context
-                         */
-                        val genericIndex = irTypeArgOfSealedClass.genericIndex
+                    type?.isTypeParameter() == true && rootSerializableClass != null -> {
+                        // try to use type argument from root serializable class
+                        val indexInRootClass = typeArg.indexInClass(rootSerializableClass)
                         serializerInstance(
                             null,
-                            irTypeArgOfSealedClass,
-                            genericIndex,
+                            type,
+                            indexInRootClass,
                         ) ?: irBuilder.irGetObject(compilerContext.unitSerializerClass!!)
                     }
 
-                    irTypeArgOfSealedClass != null && !irTypeArgOfSealedClass.isTypeParameter() -> {
+                    type != null && !type.isTypeParameter() -> {
                         // create serializer for class type argument
-                        val serializer = generator.findTypeSerializerOrContext(irTypeArgOfSealedClass)
+                        val serializer = generator.findTypeSerializerOrContext(type)
                         serializerInstance(
                             serializer,
-                            irTypeArgOfSealedClass,
+                            type,
                             null,
                         ) ?: irBuilder.irGetObject(compilerContext.unitSerializerClass!!)
                     }
@@ -330,20 +317,20 @@ internal class Instantiator(
                     }
                 }
             }
-            generator.callSerializerFromCompanion(sealedType, typeArgs, args, sealedSerializerId)?.let { return it }
+            generator.callSerializerFromCompanion(kType, typeArgs, args, sealedSerializerId)?.let { return it }
         }
 
 
         val args = mutableListOf<IrExpression>().apply {
-            add(irBuilder.irString(sealedType.serialName()))
-            add(classReferenceOf(sealedType))
+            add(irBuilder.irString(kType.serialName()))
+            add(classReferenceOf(kType))
             val [subclasses, subSerializers] = generator.allSealedSerializableSubclassesFor(
-                sealedType.classOrUpperBound()!!.owner,
+                kType.classOrUpperBound()!!.owner,
                 compilerContext
             )
             val projectedOutCurrentKClass =
                 compilerContext.irBuiltIns.kClassClass.typeWithArguments(
-                    listOf(makeTypeProjection(sealedType, Variance.OUT_VARIANCE))
+                    listOf(makeTypeProjection(kType, Variance.OUT_VARIANCE))
                 )
             add(
                 generator.createArrayOfExpression(
@@ -353,102 +340,57 @@ internal class Instantiator(
             )
             add(
                 generator.createArrayOfExpression(
-                    generator.wrapIrTypeIntoKSerializerIrType(sealedType, variance = Variance.OUT_VARIANCE),
-                    subSerializers.mapIndexed { i, subclassSerializer ->
-                        val subclassType = subclasses[i]
+                    generator.wrapIrTypeIntoKSerializerIrType(kType, variance = Variance.OUT_VARIANCE),
+                    subSerializers.mapIndexed { i, serializer ->
+                        val type = subclasses[i]
 
-                        val supertypePath = if (sealedType.arguments.isNotEmpty()) findSupertypePath(subclassType, sealedType) else emptyList()
+                        val path = if (kType.arguments.isNotEmpty()) findPath(type, kType) else null
 
                         val expr = instantiateWithNewGetter(
-                            subclassSerializer,
-                            subclassType,
-                            subclassType.genericIndex,
-                        ) { indexInSubtype, genericType ->
-                            getGenericGetterForSubclassOfSealed(sealedType, subclassType, supertypePath, indexInSubtype, genericType)
-                        }!!
-                        val substitutedTypeArgumentsOfSubclass = getSubstitutedTypeArguments(subclassType, sealedType, supertypePath)
-                        expr.type = expr.type.substitute(subclassType.getClass()!!.typeParameters, substitutedTypeArgumentsOfSubclass)
+                            serializer,
+                            type,
+                            type.genericIndex,
+                        ) { index, genericType ->
+                            val indexInParent = path?.let { mapTypeParameterIndex(index, it) }
 
-                        // if the expression is a function call, then we should substitute type arguments for this invoke (like call of `serializer<A, B, ...>()`)
-                        if (expr is IrFunctionAccessExpression && expr.typeArguments.size == substitutedTypeArgumentsOfSubclass.size) {
-                            expr.typeArguments.indices.forEach { expr.typeArguments[it] = substitutedTypeArgumentsOfSubclass[it] }
-                        }
+                            when {
+                                genericGetter != null && indexInParent != null -> {
+                                    genericGetter.invoke(indexInParent, genericType)
+                                }
+                                !genericType.isTypeParameter() -> {
+                                    val serializer = generator.findTypeSerializerOrContext(type)
+                                    serializerInstance(
+                                        serializer,
+                                        type,
+                                        null,
+                                    )!!
+                                }
+                                else -> {
+                                    serializerInstance(
+                                        compilerContext.finderForBuiltins().findClass(polymorphicSerializerId),
+                                        (genericType.classifierOrNull as IrTypeParameterSymbol).owner.representativeUpperBound
+                                    )!!
+                                }
+                            }
+                        }!!
+                        expr.type = expr.getSubstitutedType(type, kType, path ?: emptyList())
                         generator.wrapWithNullableSerializerIfNeeded(expr.type, expr, nullableSerClass)
                     }
                 )
             )
         }
-        val newArgs = addAnnotationsToArgs(sealedType, args)
+        val newArgs = addAnnotationsToArgs(kType, args)
 
         val ctor = findConstructorWithoutTypeParameters(serializerClass, needToCopyAnnotations).owner
         return callConstructor(ctor, typeArgs, newArgs)
     }
 
-    /**
-     * Returns a serializer expression for a type parameter of a sealed subclass.
-     *
-     * Maps [indexInSubtype] to the corresponding argument of [sealedType] through
-     * [supertypePath]. If that argument belongs to the current generic context,
-     * delegates to [genericGetter]; if it is concrete, creates its serializer directly.
-     * Parameters not propagated to the sealed supertype fall back to a polymorphic
-     * serializer for their representative upper bound.
-     */
-    context(irBuilder: IrBuilderWithScope)
-    private fun getGenericGetterForSubclassOfSealed(
-        sealedType: IrSimpleType,
-        subclassType: IrSimpleType,
-        supertypePath: List<IrSimpleType>,
-        indexInSubtype: Int,
-        genericType: IrType,
-    ): IrExpression {
-        // get actual type argument index in sealed class and take its index in the context of current genericGetter
-        val indexInSealedClass = findIndexInParent(indexInSubtype, supertypePath)
-        val typeArgInSealedClass = indexInSealedClass?.let { sealedType.arguments.getOrNull(it)?.typeOrNull }
-        val genericIndex = typeArgInSealedClass?.genericIndex
-
-        return when {
-            typeArgInSealedClass != null && !typeArgInSealedClass.isTypeParameter() -> {
-                // serializer for type argument of sealed class if it is not type parameter itself
-                val serializer = generator.findTypeSerializerOrContext(typeArgInSealedClass)
-                serializerInstance(serializer, typeArgInSealedClass, null)!!
-            }
-            genericGetter != null && genericIndex != null -> {
-                // Generic type argument of sealed class
-                // Copy the expression because the same IR node must not be reused under multiple parents
-                genericGetter.invoke(genericIndex, genericType).deepCopyWithSymbols()
-            }
-            !genericType.isTypeParameter() -> {
-                // non-generic type argument of subclass
-                val serializer = generator.findTypeSerializerOrContext(subclassType)
-                serializerInstance(
-                    serializer,
-                    subclassType,
-                    null,
-                )!!
-            }
-            else -> {
-                serializerInstance(
-                    compilerContext.finderForBuiltins().findClass(polymorphicSerializerId),
-                    (genericType.classifierOrNull as IrTypeParameterSymbol).owner.representativeUpperBound
-                )!!
-            }
-        }
-    }
-
-    /**
-     * Returns type arguments of [subclassType] expressed in the [sealedType] context.
-     * Parameters not propagated to the sealed supertype are replaced with their representative upper bounds.
-     */
-    private fun getSubstitutedTypeArguments(
-        subclassType: IrSimpleType,
-        sealedType: IrSimpleType,
-        supertypePath: List<IrSimpleType>,
-    ): List<IrType> {
-        val subclass = subclassType.getClass() ?: return emptyList()
-        val substitutions = sealedType.argumentTypesOrUpperBounds()
-        return subclass.typeParameters.map {
-            findIndexInParent(it.index, supertypePath)?.let(substitutions::getOrNull) ?: it.representativeUpperBound
-        }
+    private fun IrExpression.getSubstitutedType(subclassType: IrSimpleType, kType: IrSimpleType, path: List<IrSimpleType>): IrType {
+        val subclass = subclassType.getClass() ?: return type
+        val substitutions = kType.argumentTypesOrUpperBounds()
+        return type.substitute(subclass.typeParameters, subclass.typeParameters.map {
+            mapTypeParameterIndex(it.index, path)?.let(substitutions::getOrNull) ?: it.representativeUpperBound
+        })
     }
 
     context(irBuilder: IrBuilderWithScope)

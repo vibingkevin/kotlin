@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2021 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -8,15 +8,19 @@ package org.jetbrains.kotlin.backend.konan.llvm
 import kotlinx.cinterop.allocArray
 import kotlinx.cinterop.get
 import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.toKString
 import llvm.*
-import org.jetbrains.kotlin.backend.konan.NativeBackendContext
+import org.jetbrains.kotlin.backend.konan.Context
+import org.jetbrains.kotlin.backend.konan.KonanFqNames
 import org.jetbrains.kotlin.backend.konan.RuntimeNames
 import org.jetbrains.kotlin.backend.konan.binaryTypeIsReference
+import org.jetbrains.kotlin.backend.konan.cgen.CBridgeOrigin
 import org.jetbrains.kotlin.backend.konan.lower.originalConstructor
 import org.jetbrains.kotlin.ir.declarations.IrDeclaration
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
 import org.jetbrains.kotlin.ir.types.isNothing
 import org.jetbrains.kotlin.ir.util.*
+import org.jetbrains.kotlin.name.NativeRuntimeNames
 
 /**
  * Add attributes to LLVM function declaration and its invocation.
@@ -93,15 +97,26 @@ private class LlvmFunctionAttributesCopier(private val externalFunction: LLVMVal
 
 private fun addCallSiteAttributesAtIndex(context: LLVMContextRef, callSite: LLVMValueRef, index: Int, attributes: List<LlvmAttribute>) {
     attributes.forEach { attribute ->
-        val llvmAttributeRef = createLlvmEnumAttribute(context, attribute.asAttributeKindId())
+        val llvmAttributeRef = createLlvmAttribute(context, attribute)
         LLVMAddCallSiteAttribute(callSite, index, llvmAttributeRef)
     }
 }
 
 private fun addDeclarationAttributesAtIndex(context: LLVMContextRef, function: LLVMValueRef, index: Int, attributes: List<LlvmAttribute>) {
     attributes.forEach { attribute ->
-        val llvmAttributeRef = createLlvmEnumAttribute(context, attribute.asAttributeKindId())
+        val llvmAttributeRef = createLlvmAttribute(context, attribute)
         LLVMAddAttributeAtIndex(function, index, llvmAttributeRef)
+    }
+}
+
+private fun createLlvmAttribute(context: LLVMContextRef, attribute: LlvmAttribute): LLVMAttributeRef {
+    val stringAttribute = attribute as? LlvmFunctionAttribute
+    val stringKey = stringAttribute?.stringKey
+    return if (stringKey != null) {
+        val stringValue = stringAttribute.stringValue
+        LLVMCreateStringAttribute(context, stringKey, stringKey.length, stringValue, stringValue.length)!!
+    } else {
+        createLlvmEnumAttribute(context, attribute.asAttributeKindId())
     }
 }
 
@@ -179,15 +194,16 @@ sealed class FunctionOrigin {
     class OwnedBy(val declaration: IrDeclaration, val weak: Boolean = false) : FunctionOrigin()
 }
 
+
 /**
  * Prototype of a LLVM function that is not tied to a specific LLVM module.
  */
 internal class LlvmFunctionProto(
-        val name: String,
-        val signature: LlvmFunctionSignature,
-        val origin: FunctionOrigin?,
-        val linkage: LLVMLinkage,
-        val independent: Boolean = false,
+      val name: String,
+      val signature: LlvmFunctionSignature,
+      val origin: FunctionOrigin?,
+      val linkage: LLVMLinkage,
+      val independent: Boolean = false,
 ) {
     constructor(irFunction: IrSimpleFunction, symbolName: String, contextUtils: ContextUtils, linkage: LLVMLinkage) : this(
             name = symbolName,
@@ -197,23 +213,41 @@ internal class LlvmFunctionProto(
             independent = irFunction.hasAnnotation(RuntimeNames.independent)
     )
 
-    /**
-     * Given the current [context], it creates a new function definition within the [llvmModule] module.
-     */
-    fun createLlvmFunction(context: NativeBackendContext, llvmModule: LLVMModuleRef): LlvmFunction.Definition {
+    fun createLlvmFunction(context: Context, llvmModule: LLVMModuleRef): LlvmCallable {
+        if (shouldDeduplicateInternalSymbol(name, context)) {
+            LLVMGetNamedFunction(llvmModule, name)?.let { existing ->
+                val existingType = getGlobalFunctionType(existing)
+                if (existingType == signature.llvmFunctionType) {
+                    return LlvmCallable(existing, signature)
+                }
+            }
+        }
+
         val function = LLVMAddFunction(llvmModule, name, signature.llvmFunctionType)!!
+        if (context.config.enableStackmap) {
+            LLVMSetGC(function, "kotlin-native")
+        }
         addDefaultLlvmFunctionAttributes(context, function)
         addTargetCpuAndFeaturesAttributes(context, function)
         signature.addFunctionAttributes(function)
         LLVMSetLinkage(function, linkage)
-        return LlvmFunction.Definition(function, signature)
+        if (shouldDeduplicateInternalSymbol(name, context)) {
+            LLVMSetLinkage(function, LLVMLinkage.LLVMExternalLinkage)
+        }
+        return LlvmCallable(function, signature)
     }
+}
+
+private fun shouldDeduplicateInternalSymbol(symbolName: String, context: Context): Boolean {
+    return symbolName in context.config.forceExportInternalSymbolNames
 }
 
 internal fun LlvmFunctionSignature.toProto(name: String, origin: FunctionOrigin?, linkage: LLVMLinkage, independent: Boolean = false) =
         LlvmFunctionProto(name, this, origin, linkage, independent)
 
-private fun mustNotInline(context: NativeBackendContext, irFunction: IrSimpleFunction): Boolean {
+
+
+private fun mustNotInline(context: Context, irFunction: IrSimpleFunction): Boolean {
     if (context.shouldContainLocationDebugInfo()) {
         if (irFunction.originalConstructor?.let { it.isPrimary && it.returnType.isThrowable() } == true) {
             // To simplify skipping this constructor when scanning call stack in Kotlin_getCurrentStackTrace.
@@ -235,5 +269,19 @@ private fun inferFunctionAttributes(contextUtils: ContextUtils, irFunction: IrSi
             }
             if (mustNotInline(contextUtils.context, irFunction)) {
                 add(LlvmFunctionAttribute.NoInline)
+            }
+            if (contextUtils.context.config.enableStackmap) {
+                if (irFunction.isExternal &&
+                        irFunction.origin != CBridgeOrigin.KOTLIN_TO_C_BRIDGE &&
+                        irFunction.annotations.hasAnnotation(RuntimeNames.symbolNameAnnotation) &&
+                        !irFunction.annotations.hasAnnotation(KonanFqNames.gcUnsafeCall)) {
+                    add(LlvmFunctionAttribute.K2N)
+                    add(LlvmFunctionAttribute.NoInline)
+                }
+                add(LlvmFunctionAttribute.KFunc)
+                if (irFunction.hasAnnotation(NativeRuntimeNames.Annotations.exportForCppRuntimeClassId) &&
+                        !irFunction.annotations.hasAnnotation(KonanFqNames.gcUnsafeCall)) {
+                    add(LlvmFunctionAttribute.ExportForCppRuntimeKFunc)
+                }
             }
         }

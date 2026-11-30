@@ -78,10 +78,15 @@ enum class ClassLevelProperty(val shortName: String) {
     C_INTERFACE_MODE("cInterfaceMode"),
     XCTEST_FRAMEWORK("xctest"),
     BINARY_OPTIONS("binaryOptions"),
-    DEPEND_ON_PLATFORM_LIBS("dependOnPlatformLibs")
+    DEPEND_ON_PLATFORM_LIBS("dependOnPlatformLibs"),
+    OHOS_DEVICE_ID("ohosDeviceId"),
+    /** Bitcode split partition count for ohos_arm64 OPT (`-Xbinary=splitBCfile=N`). Default `1`. */
+    SPLIT_BC_FILE("splitBCfile"),
+    /** Inject `-Xbinary=enableThinLTO=true|false`. Unset leaves the compiler default. `-Pkn.enableThinLTO=true`. */
+    ENABLE_THIN_LTO("enableThinLTO"),
     ;
 
-    val propertyName = fullPropertyName(shortName)
+    internal val propertyName = fullPropertyName(shortName)
 
     fun <T> readValue(enforcedProperties: EnforcedProperties, transform: (String) -> T?, default: T): T {
         val propertyValue = enforcedProperties[this] ?: System.getProperty(propertyName)

@@ -1,7 +1,6 @@
 // RUN_PIPELINE_TILL: FRONTEND
 // LANGUAGE: +ProperSupportOfInnerClassesInCallableReferenceLHS
-// LANGUAGE_FEATURE_TOGGLED: CompanionBlocks
-// LANGUAGE_FEATURE_TOGGLED: CompanionExtensions
+// LANGUAGE_FEATURE_TOGGLED: CompanionBlocksAndExtensions
 // LANGUAGE: -ProhibitCallableReferencesToStaticsWithTypeArgumentsOrNullMarkInLhs
 
 class C<A> {

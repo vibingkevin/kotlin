@@ -1,5 +1,4 @@
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: [
     kotlin/OptIn(markerClass = [kotlin.contracts.ExperimentalContracts::class])
       psi: KtAnnotationEntry
@@ -13,11 +12,11 @@ KaNamedFunctionSymbol:
         KaContractExplicitParameterValue:
           symbol:
             KaValueParameterSymbol:
-              anchorPsi: KtParameter
               annotations: []
               callableId: null
               contextParameters: []
               contextReceivers: []
+              generatedPrimaryConstructorProperty: null
               hasDeclaredDefaultValue: false
               hasDefaultValue: false
               isActual: false
@@ -35,9 +34,6 @@ KaNamedFunctionSymbol:
               modality: FINAL
               name: block
               origin: SOURCE
-              primaryConstructorProperty: null
-              psi: KtParameter
-              realPsi: KtParameter
               receiverParameter: null
               returnType: KaFunctionType:
                 annotations: []
@@ -48,7 +44,6 @@ KaNamedFunctionSymbol:
                     type: kotlin/Unit
                 ]
                 type: () -> kotlin/Unit
-              typeParameters: []
               visibility: PUBLIC
               getContainingFileSymbol: KaFileSymbol(callsInPlaceExactlyOnceContract.kt)
               getContainingJvmClassName: CallsInPlaceExactlyOnceContractKt
@@ -75,8 +70,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: exactlyOnceContract
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -85,11 +78,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: KtParameter
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -107,9 +100,6 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: block
       origin: SOURCE
-      primaryConstructorProperty: null
-      psi: KtParameter
-      realPsi: KtParameter
       receiverParameter: null
       returnType: KaFunctionType:
         annotations: []
@@ -120,7 +110,6 @@ KaNamedFunctionSymbol:
             type: kotlin/Unit
         ]
         type: () -> kotlin/Unit
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(callsInPlaceExactlyOnceContract.kt)
       getContainingJvmClassName: CallsInPlaceExactlyOnceContractKt
@@ -135,5 +124,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: exactlyOnceContract
   importableFqName: exactlyOnceContract

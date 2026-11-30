@@ -1,0 +1,32 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.FileIO>
+final const val platform.CoreFileKit.FileIO/CLOUD // platform.CoreFileKit.FileIO/CLOUD|{}CLOUD[100]
+    final fun platform.CoreFileKit.FileIO/<get-CLOUD>(): kotlin/UInt // platform.CoreFileKit.FileIO/CLOUD.<get-CLOUD>|<get-CLOUD>(){}[100]
+final const val platform.CoreFileKit.FileIO/ERR_DEVICE_NOT_SUPPORTED // platform.CoreFileKit.FileIO/ERR_DEVICE_NOT_SUPPORTED|{}ERR_DEVICE_NOT_SUPPORTED[100]
+    final fun platform.CoreFileKit.FileIO/<get-ERR_DEVICE_NOT_SUPPORTED>(): kotlin/UInt // platform.CoreFileKit.FileIO/ERR_DEVICE_NOT_SUPPORTED.<get-ERR_DEVICE_NOT_SUPPORTED>|<get-ERR_DEVICE_NOT_SUPPORTED>(){}[100]
+final const val platform.CoreFileKit.FileIO/ERR_ENOENT // platform.CoreFileKit.FileIO/ERR_ENOENT|{}ERR_ENOENT[100]
+    final fun platform.CoreFileKit.FileIO/<get-ERR_ENOENT>(): kotlin/UInt // platform.CoreFileKit.FileIO/ERR_ENOENT.<get-ERR_ENOENT>|<get-ERR_ENOENT>(){}[100]
+final const val platform.CoreFileKit.FileIO/ERR_ENOMEM // platform.CoreFileKit.FileIO/ERR_ENOMEM|{}ERR_ENOMEM[100]
+    final fun platform.CoreFileKit.FileIO/<get-ERR_ENOMEM>(): kotlin/UInt // platform.CoreFileKit.FileIO/ERR_ENOMEM.<get-ERR_ENOMEM>|<get-ERR_ENOMEM>(){}[100]
+final const val platform.CoreFileKit.FileIO/ERR_EPERM // platform.CoreFileKit.FileIO/ERR_EPERM|{}ERR_EPERM[100]
+    final fun platform.CoreFileKit.FileIO/<get-ERR_EPERM>(): kotlin/UInt // platform.CoreFileKit.FileIO/ERR_EPERM.<get-ERR_EPERM>|<get-ERR_EPERM>(){}[100]
+final const val platform.CoreFileKit.FileIO/ERR_INVALID_PARAMETER // platform.CoreFileKit.FileIO/ERR_INVALID_PARAMETER|{}ERR_INVALID_PARAMETER[100]
+    final fun platform.CoreFileKit.FileIO/<get-ERR_INVALID_PARAMETER>(): kotlin/UInt // platform.CoreFileKit.FileIO/ERR_INVALID_PARAMETER.<get-ERR_INVALID_PARAMETER>|<get-ERR_INVALID_PARAMETER>(){}[100]
+final const val platform.CoreFileKit.FileIO/ERR_OK // platform.CoreFileKit.FileIO/ERR_OK|{}ERR_OK[100]
+    final fun platform.CoreFileKit.FileIO/<get-ERR_OK>(): kotlin/UInt // platform.CoreFileKit.FileIO/ERR_OK.<get-ERR_OK>|<get-ERR_OK>(){}[100]
+final const val platform.CoreFileKit.FileIO/ERR_PERMISSION_ERROR // platform.CoreFileKit.FileIO/ERR_PERMISSION_ERROR|{}ERR_PERMISSION_ERROR[100]
+    final fun platform.CoreFileKit.FileIO/<get-ERR_PERMISSION_ERROR>(): kotlin/UInt // platform.CoreFileKit.FileIO/ERR_PERMISSION_ERROR.<get-ERR_PERMISSION_ERROR>|<get-ERR_PERMISSION_ERROR>(){}[100]
+final const val platform.CoreFileKit.FileIO/ERR_UNKNOWN // platform.CoreFileKit.FileIO/ERR_UNKNOWN|{}ERR_UNKNOWN[100]
+    final fun platform.CoreFileKit.FileIO/<get-ERR_UNKNOWN>(): kotlin/UInt // platform.CoreFileKit.FileIO/ERR_UNKNOWN.<get-ERR_UNKNOWN>|<get-ERR_UNKNOWN>(){}[100]
+final const val platform.CoreFileKit.FileIO/LOCAL // platform.CoreFileKit.FileIO/LOCAL|{}LOCAL[100]
+    final fun platform.CoreFileKit.FileIO/<get-LOCAL>(): kotlin/UInt // platform.CoreFileKit.FileIO/LOCAL.<get-LOCAL>|<get-LOCAL>(){}[100]
+final const val platform.CoreFileKit.FileIO/LOCAL_AND_CLOUD // platform.CoreFileKit.FileIO/LOCAL_AND_CLOUD|{}LOCAL_AND_CLOUD[100]
+    final fun platform.CoreFileKit.FileIO/<get-LOCAL_AND_CLOUD>(): kotlin/UInt // platform.CoreFileKit.FileIO/LOCAL_AND_CLOUD.<get-LOCAL_AND_CLOUD>|<get-LOCAL_AND_CLOUD>(){}[100]
+
+final fun platform.CoreFileKit.FileIO/OH_FileIO_GetFileLocation(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.CoreFileKit.FileIO/OH_FileIO_GetFileLocation|OH_FileIO_GetFileLocation(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]

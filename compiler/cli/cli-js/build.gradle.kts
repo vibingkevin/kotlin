@@ -1,5 +1,6 @@
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("share-kotlin-wasm-custom-formatters")
@@ -25,7 +26,7 @@ dependencies {
     compileOnly(intellijCore())
 }
 
-val updateWasmResources = tasks.register("updateWasmResources", Sync::class) {
+val updateWasmResources by tasks.registering(Sync::class) {
     from(configurations.wasmCustomFormattersResolver)
     into(temporaryDir)
 }

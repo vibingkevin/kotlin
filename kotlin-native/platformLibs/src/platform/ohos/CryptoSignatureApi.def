@@ -1,0 +1,8 @@
+package = platform.CryptoArchitectureKit.CryptoSignatureApi
+headers = CryptoArchitectureKit/crypto_signature.h
+headerFilter = CryptoArchitectureKit/crypto_signature.h
+depends = CryptoAsymKeyApi CryptoCommonApi
+linkerOpts = -lohcrypto
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

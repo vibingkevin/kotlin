@@ -7,32 +7,53 @@ package org.jetbrains.kotlin.ir.backend.js.lower
 
 import org.jetbrains.kotlin.backend.common.FileLoweringPass
 import org.jetbrains.kotlin.backend.common.lower.createIrBuilder
+import org.jetbrains.kotlin.backend.common.lower.irIfThen
+import org.jetbrains.kotlin.backend.common.phaser.PhasePrerequisites
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
 import org.jetbrains.kotlin.descriptors.Modality
-import org.jetbrains.kotlin.ir.backend.js.*
+import org.jetbrains.kotlin.ir.IrStatement
+import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
+import org.jetbrains.kotlin.ir.backend.js.JsCommonBackendContext
 import org.jetbrains.kotlin.ir.backend.js.correspondingField
+import org.jetbrains.kotlin.ir.backend.js.ir.JsIrBuilder
+import org.jetbrains.kotlin.ir.backend.js.objectGetInstanceFunction
+import org.jetbrains.kotlin.ir.backend.js.staticInitFunction
+import org.jetbrains.kotlin.ir.backend.js.staticInitializerProcessed
+import org.jetbrains.kotlin.ir.builders.declarations.buildField
+import org.jetbrains.kotlin.ir.builders.declarations.buildFun
+import org.jetbrains.kotlin.ir.builders.irBoolean
 import org.jetbrains.kotlin.ir.builders.irCall
+import org.jetbrains.kotlin.ir.builders.irGetField
+import org.jetbrains.kotlin.ir.builders.irReturnUnit
 import org.jetbrains.kotlin.ir.builders.irSetField
-import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.declarations.IrClass
+import org.jetbrains.kotlin.ir.declarations.IrDeclaration
 import org.jetbrains.kotlin.ir.declarations.IrDeclarationOrigin
+import org.jetbrains.kotlin.ir.declarations.IrDeclarationOriginImpl
 import org.jetbrains.kotlin.ir.declarations.IrEnumEntry
 import org.jetbrains.kotlin.ir.declarations.IrField
+import org.jetbrains.kotlin.ir.declarations.IrFile
 import org.jetbrains.kotlin.ir.declarations.IrProperty
+import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
+import org.jetbrains.kotlin.ir.declarations.createBlockBody
 import org.jetbrains.kotlin.ir.expressions.IrBlockBody
 import org.jetbrains.kotlin.ir.expressions.IrExpression
 import org.jetbrains.kotlin.ir.expressions.IrSetField
 import org.jetbrains.kotlin.ir.expressions.IrStatementOriginImpl
 import org.jetbrains.kotlin.ir.types.classOrNull
 import org.jetbrains.kotlin.ir.types.isAny
-import org.jetbrains.kotlin.ir.util.companionObject
+import org.jetbrains.kotlin.ir.util.SYNTHETIC_OFFSET
 import org.jetbrains.kotlin.ir.util.isEffectivelyExternal
 import org.jetbrains.kotlin.ir.util.isInterface
 import org.jetbrains.kotlin.ir.util.isReal
+import org.jetbrains.kotlin.ir.util.setDeclarationsParent
+import org.jetbrains.kotlin.ir.util.superClass
 import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
 import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
 import org.jetbrains.kotlin.ir.visitors.acceptVoid
 import org.jetbrains.kotlin.name.Name
+import kotlin.collections.forEach
+import kotlin.collections.plusAssign
 
 /**
  * Moves initializers of static members of the class coming from companion blocks into a static initializer function.
@@ -56,21 +77,13 @@ import org.jetbrains.kotlin.name.Name
  * ```kotlin
  * class Foo {
  *   companion {
- *     var static_init_state = 1
+ *     var static_init_called = false
  *     static_init() {
- *       if (!static_init_state) return
- *       if (static_init_state == 2) {
- *         staticInitializationFailureWithClassName(Foo::class)
- *       }
- *       static_init_state = 0
- *       try {
- *         first = initFirst()
- *         second = initSecond()
- *         third = initThird()
- *       } catch (reason: Throwable) {
- *         static_init_state = 2
- *         kotlin.internal.staticInitializationFailure(reason, null)
- *       }
+ *       if (static_init_called) return
+ *       static_init_called = true
+ *       first = initFirst()
+ *       second = initSecond()
+ *       third = initThird()
  *     }
  *   }
  *   companion {
@@ -85,18 +98,19 @@ import org.jetbrains.kotlin.name.Name
  * }
  * ```
  */
-abstract class WebStaticInitializersDeclarationLowering : FileLoweringPass {
+@PhasePrerequisites(
+    ObjectDeclarationLowering::class,
+    EnumEntryInstancesLowering::class,
+    EnumEntryCreateGetInstancesFunsLowering::class,
+)
+class WebStaticInitializersDeclarationLowering(private val context: JsCommonBackendContext) : FileLoweringPass {
     companion object {
         val STATIC_FIELD_INITIALIZER by IrStatementOriginImpl
         val STATIC_CLASS_INITIALIZER by IrDeclarationOriginImpl.Synthetic
 
         const val STATIC_INIT_FUNCTION_NAME = "static_init"
-        const val STATIC_INIT_STATE_PROPERTY_NAME = "static_init_state"
+        const val STATIC_INIT_CALLED_PROPERTY_NAME = "static_init_called"
     }
-
-    protected abstract val context: JsCommonBackendContext
-
-    protected abstract val initializationGenerator: LazyGlobalInitializationGenerator
 
     override fun lower(irFile: IrFile) {
         irFile.acceptVoid(object : IrVisitorVoid() {
@@ -122,38 +136,33 @@ abstract class WebStaticInitializersDeclarationLowering : FileLoweringPass {
         // This is needed for 2 reasons:
         // 1. To create a call to a parent static_init in the child static_init body.
         // 2. To create child static_init even if the child doesn't have any initializers, but super class has.
-        var hasSuperTypeWithStaticInitializer = false
-        val dependencySuperTypes = container.dependencySuperTypes
-        dependencySuperTypes.forEach {
+        var hasSuperClassWithStaticInitializer = false
+        container.dependencySuperClasses.forEach {
             processDeclarationContainer(it)
-            if (it.staticInitFunction != null) hasSuperTypeWithStaticInitializer = true
+            if (it.staticInitFunction != null) hasSuperClassWithStaticInitializer = true
         }
-        val needsStaticInitFunction = container.declarations.any {
+
+        val hasStaticFieldInitializer = container.declarations.any {
             when (it) {
-                is IrEnumEntry -> it.correspondingField?.isStatic == true
-                is IrField -> it.isStatic && it.origin != IrDeclarationOrigin.FIELD_FOR_OBJECT_INSTANCE &&
-                        it.correspondingPropertySymbol?.owner?.isLateinit == false
-                is IrProperty -> it.backingField?.isStatic == true && !it.isLateinit
-                // A companion object is initialized together with its container, so the container needs
-                // a static_init as soon as the companion has anything observable to initialize. Otherwise, we omit it to
-                // not blow up the bundle size.
-                is IrClass if it.isCompanion && !it.isInitializersFreeClass() -> true
+                is IrEnumEntry -> it.correspondingField?.isStatic == true && it.initializerExpression != null
+                is IrField -> it.isStatic && it.initializer != null
+                is IrProperty -> it.backingField?.isStatic == true && it.backingField?.initializer != null
                 else -> false
             }
         }
 
-        if (!needsStaticInitFunction && !hasSuperTypeWithStaticInitializer) return
+        if (!hasStaticFieldInitializer && !hasSuperClassWithStaticInitializer) return
 
         val initializers = buildList {
             for (declaration in container.declarations) {
-                // Special handling of companion objects - if the static_init function is introduced, the Companion$getInstance
+                // Special handling of companion objects - if the static_init function is introduced, the Companion_getInstance
                 // body should be moved to the static_init body to preserve the correct order of initialization.
-                // $getInstance then calls static_init instead.
+                // _getInstance then calls static_init instead.
                 if (declaration is IrClass && declaration.isCompanion) {
                     declaration.objectGetInstanceFunction?.let { getInstance ->
                         val body = getInstance.body as? IrBlockBody ?: return@let
                         body.statements.let { statements ->
-                            // Relying on the fact that $getInstance always ends with IrReturn
+                            // Relying on the fact that _getInstance always ends with IrReturn
                             addAll(statements.dropLast(1))
                             val irReturn = statements.last()
                             statements.clear()
@@ -179,43 +188,20 @@ abstract class WebStaticInitializersDeclarationLowering : FileLoweringPass {
 
         // It is important to define stable signature via restrictTo to be able to reference static_init of super class
         // defined in a separate module.
-        //
-        // Both declarations must be created within the *same* restrictTo block: the stage controller resets its signature index
-        // on every restrictTo call, so creating them in two separate blocks gives both the very same
-        // `IdSignature.LoweredDeclarationSignature`. Cross-file references are resolved by the rendered signature, so the
-        // collision makes a reference to `static_init` resolve to `static_init_state` instead.
-        val [staticInitStateField, staticInitFunction] = context.irFactory.stageController.restrictTo(container) {
-            val stateField = initializationGenerator.createStateField(
-                name = Name.identifier(STATIC_INIT_STATE_PROPERTY_NAME),
+        val [staticInitCalledField, staticInitFunction] = context.irFactory.stageController.restrictTo(container) {
+            val initCalledField = createStaticInitCalledField(container)
+            val initFunction = createStaticInitFunction(
+                container = container,
                 origin = STATIC_CLASS_INITIALIZER,
-            ).apply {
-                parent = container
-            }
-            val initFunction = initializationGenerator.createStaticInitFunction(
-                name = Name.identifier(STATIC_INIT_FUNCTION_NAME),
-                klass = container,
-                origin = STATIC_CLASS_INITIALIZER,
-                stateField = stateField,
-                initializers = initializers,
-                visibility = DescriptorVisibilities.PUBLIC,
-            ) {
-                val [dependencySuperInterfaces, dependencySuperClasses] =
-                    dependencySuperTypes.partition { it.isInterface }
-                for (superClass in dependencySuperClasses + dependencySuperInterfaces) {
-                    superClass.staticInitFunction?.let {
-                        +irCall(it.symbol)
-                    }
-                }
-            }.apply {
-                parent = container
-            }
-            stateField to initFunction
+                initCalledVar = initCalledField,
+                initializers = initializers
+            )
+            initCalledField to initFunction
         }
 
         // Adding static_init declaration after adding its usages to make sure we don't insert usages inside static_init itself
         container.staticInitFunction = staticInitFunction
-        container.companionObject()?.staticInitFunction = staticInitFunction
-        container.declarations.addAll(0, listOf(staticInitStateField, staticInitFunction))
+        container.declarations.addAll(0, listOf(staticInitCalledField, staticInitFunction))
     }
 
     private fun IrClass.createInitializer(declaration: IrDeclaration, field: IrField, initializer: IrExpression): IrSetField =
@@ -226,62 +212,73 @@ abstract class WebStaticInitializersDeclarationLowering : FileLoweringPass {
                 value = initializer,
                 origin = STATIC_FIELD_INITIALIZER
             )
-    }
-
-    private inline fun IrClass.traverseSuperTypes(f: (IrClass) -> Unit) {
-        for (superType in superTypes) {
-            if (superType.isAny()) continue
-            val superClass = superType.classOrNull?.owner ?: continue
-            f(superClass)
         }
+
+    private fun createStaticInitCalledField(irClass: IrClass): IrField = context.irFactory.buildField {
+        name = Name.identifier(STATIC_INIT_CALLED_PROPERTY_NAME)
+        origin = STATIC_CLASS_INITIALIZER
+        type = context.irBuiltIns.booleanType
+        visibility = DescriptorVisibilities.PRIVATE
+        isStatic = true
+    }.apply {
+        parent = irClass
+        initializer = context.irFactory.createExpressionBody(
+            SYNTHETIC_OFFSET,
+            SYNTHETIC_OFFSET,
+            JsIrBuilder.buildBoolean(context.irBuiltIns.booleanType, false)
+        )
     }
 
-    // In the case of super interfaces, only ones having at least 1 non-abstract, non-static member
-    // trigger its initialization from the implementing class. The ordering follows the recursive
-    // enumeration over the superinterface hierarchy of each directly implemented interface. See
-    // section §3.3 of the KEEP and JVM spec section §5.5 step 7. Here, the behavior is aligned with
-    // what is done on the JVM.
-    private val IrClass.dependencySuperTypes: List<IrClass>
-        get() = collectSuperDependencies(this)
+    private fun createStaticInitFunction(
+        container: IrClass,
+        origin: IrDeclarationOrigin,
+        initCalledVar: IrField,
+        initializers: List<IrStatement>
+    ): IrSimpleFunction {
+        val initFunction = context.irFactory.buildFun {
+            startOffset = UNDEFINED_OFFSET
+            endOffset = UNDEFINED_OFFSET
+            this.origin = origin
+            name = Name.identifier(STATIC_INIT_FUNCTION_NAME)
+            visibility = DescriptorVisibilities.PRIVATE
+            returnType = context.irBuiltIns.unitType
+        }
+        return initFunction.apply {
+            val builder = context.createIrBuilder(symbol, SYNTHETIC_OFFSET)
+            parent = container
+            body = context.irFactory.createBlockBody(startOffset, endOffset) {
+                with(builder) {
+                    statements += irIfThen(irGetField(null, initCalledVar), irReturnUnit())
+                    statements += irSetField(null, initCalledVar, irBoolean(true))
+                }
 
-    private fun collectSuperDependencies(clazz: IrClass): List<IrClass> {
-        val result = mutableListOf<IrClass>()
-        val visited = mutableSetOf<IrClass>()
-        clazz.traverseSuperTypes {
-            when {
-                it.isInterface -> collectInterfaceDependencies(it, result, visited)
-                visited.add(it) -> result.add(it)
+                val [dependencySuperInterfaces, dependencySuperClasses] =
+                    container.dependencySuperClasses.partition { it.isInterface }
+
+                // Super class should be initialized before super interfaces, regardless of class placement in the super type list
+                (dependencySuperClasses + dependencySuperInterfaces)
+                    .mapNotNull { it.staticInitFunction }
+                    .forEach { statements += builder.irCall(it.symbol) }
+
+                for (initializer in initializers) {
+                    initializer.setDeclarationsParent(initFunction)
+                }
+                statements += initializers
             }
         }
-        return result
     }
 
-    private fun collectInterfaceDependencies(iface: IrClass, result: MutableList<IrClass>, visited: MutableSet<IrClass>) {
-        if (!visited.add(iface)) return
-
-        iface.traverseSuperTypes {
-            if (it.isInterface) {
-                collectInterfaceDependencies(it, result, visited)
-            }
-        }
-
-        if (iface.declarations.any { it.isNonAbstractInstanceMember() }) {
-            result.add(iface)
-        }
-    }
+    private val IrClass.dependencySuperClasses: List<IrClass>
+        get() = superTypes
+            .filter { !it.isAny() }
+            .mapNotNull { it.classOrNull?.owner }
+            // In the case of super interfaces, only ones having at least 1 non-abstract member trigger
+            // its initialization from the implementing class. See section §3.3 of the KEEP.
+            .filter { clazz -> !clazz.isInterface || clazz.declarations.any { it.isNonAbstractInstanceMember() } }
 
     private fun IrDeclaration.isNonAbstractInstanceMember(): Boolean = when (this) {
         is IrSimpleFunction if isReal && modality != Modality.ABSTRACT && dispatchReceiverParameter != null -> true
         is IrProperty if isReal && modality != Modality.ABSTRACT && (getter ?: setter)?.dispatchReceiverParameter != null -> true
         else -> false // nested classes, companion object, fields, etc. don't count
-    }
-
-    private fun IrClass.isInitializersFreeClass(): Boolean {
-        return when {
-            superTypes.any { !it.isAny() } -> false
-            declarations.any { it is IrField } -> false
-            declarations.any { it is IrAnonymousInitializer } -> false
-            else -> true
-        }
     }
 }

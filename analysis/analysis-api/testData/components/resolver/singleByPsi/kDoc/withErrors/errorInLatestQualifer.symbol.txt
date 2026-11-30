@@ -1,5 +1,5 @@
 KDocName(8,12): 'A.BB'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /A.BB
     ]

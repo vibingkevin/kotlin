@@ -1,8 +1,7 @@
 KtNameReferenceExpression(87,100): 'mutableListOf'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/collections/mutableListOf(): kotlin.collections.MutableList<T>
     ]

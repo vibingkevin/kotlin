@@ -13,6 +13,7 @@ import org.jetbrains.kotlin.tools.ToolExecutionTask
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("org.jetbrains.kotlin.jvm")
     id("native")
@@ -47,7 +48,7 @@ native {
         tool(*hostPlatform.clangForJni.clangCXX("").toTypedArray())
         flags("-shared",
               "-o",ruleOut(), *ruleInAll(),
-              "-L${project(":kotlin-native:libclangext").isolated.projectDirectory.dir("build").asFile}",
+              "-L${project(":kotlin-native:libclangext").layout.buildDirectory.get().asFile}",
               "${nativeDependencies.libffiPath}/lib/libffi.$lib",
               "-lclangext")
 
@@ -68,16 +69,17 @@ native {
 
 dependencies {
     implementation(project(":compiler:util"))
+    implementation(project(":native:kotlin-native-utils"))
     implementation(project(":native:unsafe-mem"))
     implementation(project(":kotlin-stdlib"))
     implementation(commonDependency("org.jetbrains.kotlin:kotlin-reflect")) { isTransitive = false }
 }
 
-val prepareSharedSourcesForJvm = tasks.register("prepareSharedSourcesForJvm", Sync::class) {
+val prepareSharedSourcesForJvm by tasks.registering(Sync::class) {
     from("src/main/kotlin")
     into(project.layout.buildDirectory.dir("src/main/kotlin"))
 }
-val prepareKotlinIdeaImport = tasks.register("prepareKotlinIdeaImport") {
+val prepareKotlinIdeaImport by tasks.registering {
     dependsOn(prepareSharedSourcesForJvm)
 }
 
@@ -102,7 +104,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().con
     }
 }
 
-val cppApiElements = configurations.create("cppApiElements") {
+val cppApiElements by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
     attributes {
@@ -111,7 +113,7 @@ val cppApiElements = configurations.create("cppApiElements") {
     }
 }
 
-val cppLinkElements = configurations.create("cppLinkElements") {
+val cppLinkElements by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
     attributes {
@@ -121,7 +123,7 @@ val cppLinkElements = configurations.create("cppLinkElements") {
     }
 }
 
-val cppRuntimeElements = configurations.create("cppRuntimeElements") {
+val cppRuntimeElements by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
     attributes {

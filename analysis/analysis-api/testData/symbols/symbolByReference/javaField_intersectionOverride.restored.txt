@@ -1,5 +1,4 @@
 KaJavaFieldSymbol:
-  anchorPsi: PsiFieldImpl
   annotations: []
   callableId: /Config.minValue
   contextParameters: []
@@ -16,13 +15,10 @@ KaJavaFieldSymbol:
   modality: FINAL
   name: minValue
   origin: JAVA_SOURCE
-  psi: PsiFieldImpl
-  realPsi: PsiFieldImpl
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
     type: T!
-  typeParameters: []
   visibility: PUBLIC
   getDispatchReceiver(): KaUsualClassType:
     annotations: []

@@ -13,7 +13,6 @@ import org.gradle.api.provider.Property
 import org.gradle.process.ExecOperations
 import org.gradle.workers.WorkAction
 import org.gradle.workers.WorkParameters
-import org.jetbrains.kotlin.gradle.utils.contentEqualsIgnoringLineEndings
 import java.io.File
 import javax.inject.Inject
 
@@ -25,38 +24,21 @@ internal interface SwiftResolveAwaitWorkParameters : WorkParameters {
     val sourceWorkspaceStateFile: Property<File>
     val destinationWorkspaceStateFile: Property<File>
     val testExecutionService: Property<SwiftImportTestExecutionService>
-    val ideaSyncEnabled: Property<Boolean>
-    val errorFile: RegularFileProperty
 }
 
 internal abstract class SwiftResolveAwaitWorkAction @Inject constructor(val fs: FileSystemOperations) : WorkAction<SwiftResolveAwaitWorkParameters> {
-    private val logger = Logging.getLogger(SwiftResolveAwaitWorkAction::class.java)
-
     override fun execute() {
-        logger.info("Awaiting SwiftPM package resolution ${parameters.syntheticPackageHash.get()}")
-        val errorFile = parameters.errorFile.get().asFile
-        errorFile.delete()
-        try {
-            if (parameters.testExecutionService.isPresent) {
-                parameters.testExecutionService.get().beforeSwiftResolveAwaitWorkerStarted()
-            }
-            parameters.coordinationService.get().awaitSwiftResolved(parameters.syntheticPackageHash.get())
-            finalizeFetchTask(
-                fs,
-                parameters.sourcePackageResolvedFile.get(),
-                parameters.destinationPackageResolved.get(),
-                parameters.sourceWorkspaceStateFile.get(),
-                parameters.destinationWorkspaceStateFile.get()
-            )
-        } catch (failure: Throwable) {
-            if (parameters.ideaSyncEnabled.get()) {
-                val errorText = "Warning: Failed to resolve SwiftPM packages : ${failure.message ?: ""}"
-                logger.warn(errorText, failure)
-                errorFile.writeText(errorText)
-            } else {
-                throw failure
-            }
+        if (parameters.testExecutionService.isPresent) {
+            parameters.testExecutionService.get().beforeSwiftResolveAwaitWorkerStarted()
         }
+        parameters.coordinationService.get().awaitSwiftResolved(parameters.syntheticPackageHash.get())
+        finalizeFetchTask(
+            fs,
+            parameters.sourcePackageResolvedFile.get(),
+            parameters.destinationPackageResolved.get(),
+            parameters.sourceWorkspaceStateFile.get(),
+            parameters.destinationWorkspaceStateFile.get()
+        )
     }
 }
 
@@ -69,7 +51,6 @@ internal interface SwiftResolveWorkParameters : WorkParameters {
     val syntheticPackageHash: Property<SwiftResolveBucketMapKey>
     val coordinationEnabled: Property<Boolean>
     val syntheticLockFile: RegularFileProperty
-    val persistedPackageResolved: RegularFileProperty
     val workspaceStateJson: RegularFileProperty
     val ideaSyncEnabled: Property<Boolean>
     val errorFile: RegularFileProperty
@@ -85,7 +66,6 @@ internal abstract class SwiftResolveWorkAction @Inject constructor(
     private val logger = Logging.getLogger(SwiftResolveWorkAction::class.java)
 
     override fun execute() {
-        logger.info("Starting SwiftPM package resolution ${parameters.syntheticPackageHash.orNull?.let { "(bucket ${it})" }}")
         val errorFile = parameters.errorFile.get().asFile
         if (parameters.coordinationEnabled.get()) {
             if (parameters.testExecutionService.isPresent) {
@@ -95,10 +75,14 @@ internal abstract class SwiftResolveWorkAction @Inject constructor(
         }
         errorFile.delete()
         try {
-            // Seed the synthetic project from the persisted lock, then resolve, then optionally write back.
-            syncFromPersisted()
+            // Copy lock file from persisted
+            // - In identifier this is .swiftpm-locks
+            // - In None this is buildscript/Package.resolved
+
             doExecute()
-            syncToPersisted()
+
+            // Return lock file to the persisted location
+            // - In None this is buildscript/Package.resolved
             if (parameters.coordinationEnabled.get()) {
                 finalizeFetchTask(
                     fs,
@@ -120,43 +104,11 @@ internal abstract class SwiftResolveWorkAction @Inject constructor(
                 val errorText = "Warning: Failed to resolve SwiftPM packages : ${failure.message ?: ""}"
                 logger.warn(errorText, failure)
                 errorFile.writeText(errorText)
-            } else {
-                throw failure
+                return
             }
+            throw failure
         }
     }
-
-    /**
-     * Sync Package.resolved before and after running `swift package resolve`.
-     */
-    private fun syncFromPersisted() {
-        if (isUmbrellaFetch()) return
-
-        val source = parameters.persistedPackageResolved.get().asFile
-        val destination = when (isInFingerprintedSharedPackage()) {
-            true -> {
-                /**
-                 * if in fingerprinted shared package, we need to sync umbrella Package.resolved to fingerprinted Package.resolved
-                 */
-                syntheticPackageResolvedFile()
-            }
-            false -> parameters.syntheticLockFile.get().asFile
-        }
-
-        syncSwiftLockFile(fs, source, destination)
-    }
-
-    private fun syncToPersisted() {
-        if (isUmbrellaFetch() || isInFingerprintedSharedPackage()) return
-        syncSwiftLockFile(fs, syntheticPackageResolvedFile(), parameters.persistedPackageResolved.get().asFile)
-    }
-
-    private fun isUmbrellaFetch(): Boolean = !parameters.persistedPackageResolved.isPresent
-
-    private fun isInFingerprintedSharedPackage(): Boolean = parameters.coordinationEnabled.get()
-
-    private fun syntheticPackageResolvedFile(): File =
-        parameters.syntheticImportProjectRoot.get().asFile.resolve("Package.resolved")
 
     private fun doExecute() {
         execOps.exec { exec ->
@@ -205,9 +157,6 @@ internal abstract class SwiftResolveWorkAction @Inject constructor(
     }
 }
 
-private fun hasSameContent(dest: File, src: File): Boolean = dest.exists() && src.exists() && contentEqualsIgnoringLineEndings(src, dest)
-
-
 internal fun finalizeFetchTask(
     fs: FileSystemOperations,
     sourcePackageResolvedFile: File,
@@ -215,35 +164,14 @@ internal fun finalizeFetchTask(
     sourceWorkspaceStateFile: File,
     destinationWorkspaceStateFile: File,
 ) {
-    syncSwiftLockFile(
+    copySwiftLockFile(
         fs,
         sourcePackageResolvedFile,
         destinationPackageResolved,
     )
-    syncSwiftLockFile(
+    copySwiftLockFile(
         fs,
         sourceWorkspaceStateFile,
         destinationWorkspaceStateFile
     )
-}
-
-internal fun syncSwiftLockFile(
-    fs: FileSystemOperations,
-    sourcePackageResolvedFile: File,
-    destinationPackageResolved: File,
-) {
-    if (!sourcePackageResolvedFile.exists()) {
-        if (destinationPackageResolved.exists()) destinationPackageResolved.delete()
-        return
-    }
-
-    if (hasSameContent(sourcePackageResolvedFile, destinationPackageResolved)) return
-
-    if (!destinationPackageResolved.parentFile.exists()) destinationPackageResolved.parentFile.mkdirs()
-
-    fs.copy { spec ->
-        spec.from(sourcePackageResolvedFile)
-        spec.into(destinationPackageResolved.parentFile)
-        spec.rename { destinationPackageResolved.name }
-    }
 }

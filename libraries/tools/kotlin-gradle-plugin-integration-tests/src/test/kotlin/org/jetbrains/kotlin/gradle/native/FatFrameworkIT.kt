@@ -49,17 +49,44 @@ class FatFrameworkIT : KGPBaseTest() {
         ) {
             buildGradleKts.modify {
                 it.checkedReplace("iosArm64()", "watchosArm64(); watchosDeviceArm64()")
-                    .checkedReplace("iosX64()", "")
+                    .checkedReplace("iosX64()", "watchosX64()")
             }
             checkSmokeBuild(
-                archs = listOf("arm64", "deviceArm64"),
+                archs = listOf("x64", "arm64", "deviceArm64"),
                 targetPrefix = "watchos",
                 expectedPlistPlatform = "WatchOS"
             )
             val binary = projectPath.resolve("build/fat-framework/smoke.framework/smoke").absolutePathString()
             runProcess(listOf("file", binary), projectPath.toFile()).assertProcessRunResult {
                 assertTrue(isSuccessful)
+                assertTrue(output.contains("\\(for architecture x86_64\\):\\s+Mach-O 64-bit dynamically linked shared library x86_64".toRegex()))
                 assertTrue(output.contains("\\(for architecture arm64_32\\):\\s+Mach-O dynamically linked shared library arm64_32_v8".toRegex()))
+                assertTrue(output.contains("\\(for architecture arm64\\):\\s+Mach-O 64-bit dynamically linked shared library arm64".toRegex()))
+            }
+        }
+    }
+
+    @DisplayName("Fat framework with MacOS smoke test")
+    @GradleTest
+    fun smokeMacos(gradleVersion: GradleVersion) {
+        nativeProject(
+            "native-fat-framework/smoke",
+            gradleVersion
+        ) {
+            buildGradleKts.modify {
+                it.checkedReplace("iosArm64()", "macosArm64()")
+                    .checkedReplace("iosX64()", "macosX64()")
+            }
+            checkSmokeBuild(
+                archs = listOf("x64", "arm64"),
+                targetPrefix = "macos",
+                expectedPlistPlatform = "MacOSX",
+                true
+            )
+            val binary = projectPath.resolve("build/fat-framework/smoke.framework/Versions/A/smoke").absolutePathString()
+            runProcess(listOf("file", binary), projectPath.toFile()).assertProcessRunResult {
+                assertTrue(isSuccessful)
+                assertTrue(output.contains("\\(for architecture x86_64\\):\\s+Mach-O 64-bit dynamically linked shared library x86_64".toRegex()))
                 assertTrue(output.contains("\\(for architecture arm64\\):\\s+Mach-O 64-bit dynamically linked shared library arm64".toRegex()))
             }
         }
@@ -69,6 +96,7 @@ class FatFrameworkIT : KGPBaseTest() {
         archs: List<String>,
         targetPrefix: String,
         expectedPlistPlatform: String,
+        isMacosFramework: Boolean = false
     ) {
         build("fat") {
             val linkTasks = archs.map {
@@ -78,7 +106,7 @@ class FatFrameworkIT : KGPBaseTest() {
             assertTasksExecuted(linkTasks)
             assertTasksExecuted(":fat")
 
-            val frameworkLayout = FrameworkLayout(projectPath.resolve("build/fat-framework/smoke.framework").toFile(), false)
+            val frameworkLayout = FrameworkLayout(projectPath.resolve("build/fat-framework/smoke.framework").toFile(), isMacosFramework)
 
             assertFileExists(frameworkLayout.binary.toPath())
             assertFileExists(frameworkLayout.header.toPath())
@@ -127,7 +155,7 @@ class FatFrameworkIT : KGPBaseTest() {
     fun testIncorrectFamily(gradleVersion: GradleVersion) {
         nativeProject("native-fat-framework/smoke", gradleVersion) {
             buildScriptInjection {
-                @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+                @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
                 val macos = kotlinMultiplatform.macosX64()
                 macos.binaries.framework("DEBUG")
                 val fat = project.tasks.getByName("fat") as FatFrameworkTask
@@ -197,6 +225,7 @@ class FatFrameworkIT : KGPBaseTest() {
     }
 
     @DisplayName("Test that the configurations exposing fat frameworks with the same baseName are resolved normally")
+    @GradleTestVersions(minVersion = TestVersions.Gradle.G_8_0)
     @GradleTest
     fun testExposingFrameworksWithSameBaseName(gradleVersion: GradleVersion) {
         nativeProject("native-fat-framework/smoke", gradleVersion) {

@@ -35,9 +35,7 @@ fun Test(content: Function2<Composer, Int, Unit>, %composer: Composer?, %changed
     val updatedContent by {
       val updatedContent%delegate = rememberUpdatedState(content, %composer, 0b1110 and %dirty)
       get() {
-        return updatedContent%delegate.getValue(null, ::updatedContent {
-          fun updatedContent(): Function2<Composer, Int, Unit> }
-        )
+        return updatedContent%delegate.getValue(null, ::updatedContent%delegate)
       }
     }
     Defer(rememberComposableLambda(<>, true, { %composer: Composer?, %changed: Int ->
@@ -59,14 +57,14 @@ fun Test(content: Function2<Composer, Int, Unit>, %composer: Composer?, %changed
           } else {
             %composer.skipToGroupEnd()
           }
-        }, %composer, 0b00110110) as Function2<Composer, Int, Unit>)
+        }, %composer, 0b00110110))
         if (isTraceInProgress()) {
           traceEventEnd()
         }
       } else {
         %composer.skipToGroupEnd()
       }
-    }, %composer, 0b00110110) as Function2<Composer, Int, Unit>)
+    }, %composer, 0b00110110))
     if (isTraceInProgress()) {
       traceEventEnd()
     }

@@ -7,8 +7,6 @@ package org.jetbrains.kotlin.analysis.api.impl.base.test.cases.components.resolv
 
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.components.KaResolver
-import org.jetbrains.kotlin.analysis.api.expressions.contextSensitiveResolutionStatus
-import org.jetbrains.kotlin.analysis.api.expressions.isImplicitReferenceToCompanion
 import org.jetbrains.kotlin.analysis.api.impl.base.test.cases.components.assertStableResult
 import org.jetbrains.kotlin.analysis.api.impl.base.test.cases.components.findSpecializedResolveFunctions
 import org.jetbrains.kotlin.analysis.api.impl.base.test.cases.components.stringRepresentation
@@ -17,7 +15,6 @@ import org.jetbrains.kotlin.analysis.utils.printer.prettyPrint
 import org.jetbrains.kotlin.psi.KtElement
 import org.jetbrains.kotlin.psi.KtExperimentalApi
 import org.jetbrains.kotlin.psi.KtSimpleNameExpression
-import org.jetbrains.kotlin.psi.lookupLocally
 import org.jetbrains.kotlin.resolution.KtResolvable
 import org.jetbrains.kotlin.resolution.KtResolvableCall
 import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
@@ -26,6 +23,7 @@ import org.jetbrains.kotlin.test.services.TestServices
 import org.jetbrains.kotlin.test.services.assertions
 import org.jetbrains.kotlin.test.services.moduleStructure
 
+@OptIn(KtExperimentalApi::class)
 abstract class AbstractResolveSymbolTest : AbstractResolveByElementTest() {
     override val resolveKind: String get() = "symbol"
 
@@ -34,7 +32,7 @@ abstract class AbstractResolveSymbolTest : AbstractResolveByElementTest() {
         builder.useDirectives(Directives)
     }
 
-    open fun <R> analyzeSymbolElement(element: KtElement, testServices: TestServices, action: context(KaSession) () -> R): R {
+    open fun <R> analyzeSymbolElement(element: KtElement, testServices: TestServices, action: KaSession.() -> R): R {
         return analyzeForTest(element, action)
     }
 
@@ -59,27 +57,10 @@ abstract class AbstractResolveSymbolTest : AbstractResolveByElementTest() {
             assertSpecificResolutionApi(testServices, symbolAttempt, mainElement)
         }
 
-        @OptIn(KtExperimentalApi::class)
-        val localLookup = (mainElement as? KtSimpleNameExpression)?.lookupLocally()
-
-        if (localLookup != null) {
-            val resolved = symbolAttempt?.successfulSymbols?.singleOrNull()?.psi
-            testServices.assertions.assertNotNull(resolved) {
-                "${stringRepresentation(mainElement)} via lookupLocally resolved to ${stringRepresentation(localLookup)} which is not null, " +
-                        "but symbol attempt is ${stringRepresentation(symbolAttempt)}"
-            }
-            ignoreStabilityIfNeeded {
-                testServices.assertions.assertTrue(resolved!!.isEquivalentTo(localLookup)) {
-                    "${stringRepresentation(resolved)} != ${stringRepresentation(localLookup)}"
-                }
-            }
-        }
-
         prettyPrint {
             if (mainElement is KtSimpleNameExpression) {
                 appendLine("isImplicitReferenceToCompanion: ${mainElement.isImplicitReferenceToCompanion}")
                 appendLine("contextSensitiveResolutionStatus: ${mainElement.contextSensitiveResolutionStatus}")
-                appendLine("lookupLocally: ${localLookup != null}")
             }
 
             val representation = stringRepresentation(symbolAttempt)
@@ -106,8 +87,7 @@ abstract class AbstractResolveSymbolTest : AbstractResolveByElementTest() {
     context(session: KaSession)
     open fun additionalSymbolInfo(attempt: KaSymbolResolutionAttempt): String? = null
 
-    context(session: KaSession)
-    private fun tryResolveSymbols(element: KtElement): KaSymbolResolutionAttempt? = if (element is KtResolvable) {
+    private fun KaSession.tryResolveSymbols(element: KtElement): KaSymbolResolutionAttempt? = if (element is KtResolvable) {
         element.tryResolveSymbols()
     } else {
         null
@@ -123,6 +103,7 @@ abstract class AbstractResolveSymbolTest : AbstractResolveByElementTest() {
 /**
  * The function checks that all specific implementations of [KaResolver.resolveSymbol] are consistent.
  */
+@OptIn(KtExperimentalApi::class)
 context(session: KaSession)
 internal fun assertSpecificResolutionApi(
     testServices: TestServices,
@@ -136,8 +117,8 @@ internal fun assertSpecificResolutionApi(
         val specificCall = kFunction.call(session, element)
 
         when (attempt) {
-            null, is KaSimpleSymbolResolutionError -> assertions.assertEquals(expected = null, actual = specificCall)
-            is KaSimpleSymbolResolutionSuccess -> {
+            null, is KaSymbolResolutionError -> assertions.assertEquals(expected = null, actual = specificCall)
+            is KaSymbolResolutionSuccess -> {
                 // Only non-compound cases can be checked
                 assertions.assertEquals(expected = attempt.symbols.singleOrNull(), actual = specificCall)
             }

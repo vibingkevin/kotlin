@@ -1,0 +1,60 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.TransientTask>
+final class platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo : kotlinx.cinterop/CStructVar { // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var actualDelayTime // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo.actualDelayTime|{}actualDelayTime[100]
+        final fun <get-actualDelayTime>(): kotlin/Int // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo.actualDelayTime.<get-actualDelayTime>|<get-actualDelayTime>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-actualDelayTime>(kotlin/Int) // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo.actualDelayTime.<set-actualDelayTime>|<set-actualDelayTime>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var requestId // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo.requestId|{}requestId[100]
+        final fun <get-requestId>(): kotlin/Int // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo.requestId.<get-requestId>|<get-requestId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-requestId>(kotlin/Int) // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo.requestId.<set-requestId>|<set-requestId>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo : kotlinx.cinterop/CStructVar { // platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val transientTasks // platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo.transientTasks|{}transientTasks[100]
+        final fun <get-transientTasks>(): kotlinx.cinterop/CPointer<platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo> // platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo.transientTasks.<get-transientTasks>|<get-transientTasks>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var remainingQuota // platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo.remainingQuota|{}remainingQuota[100]
+        final fun <get-remainingQuota>(): kotlin/Int // platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo.remainingQuota.<get-remainingQuota>|<get-remainingQuota>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-remainingQuota>(kotlin/Int) // platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo.remainingQuota.<set-remainingQuota>|<set-remainingQuota>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=28) */
+}
+
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_CLIENT_INFO_VERIFICATION_FAILED // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_CLIENT_INFO_VERIFICATION_FAILED|{}ERR_TRANSIENT_TASK_CLIENT_INFO_VERIFICATION_FAILED[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_CLIENT_INFO_VERIFICATION_FAILED>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_CLIENT_INFO_VERIFICATION_FAILED.<get-ERR_TRANSIENT_TASK_CLIENT_INFO_VERIFICATION_FAILED>|<get-ERR_TRANSIENT_TASK_CLIENT_INFO_VERIFICATION_FAILED>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_INVALID_PARAM // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_INVALID_PARAM|{}ERR_TRANSIENT_TASK_INVALID_PARAM[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_INVALID_PARAM>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_INVALID_PARAM.<get-ERR_TRANSIENT_TASK_INVALID_PARAM>|<get-ERR_TRANSIENT_TASK_INVALID_PARAM>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_OK // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_OK|{}ERR_TRANSIENT_TASK_OK[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_OK>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_OK.<get-ERR_TRANSIENT_TASK_OK>|<get-ERR_TRANSIENT_TASK_OK>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_PARCELABLE_FAILED // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_PARCELABLE_FAILED|{}ERR_TRANSIENT_TASK_PARCELABLE_FAILED[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_PARCELABLE_FAILED>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_PARCELABLE_FAILED.<get-ERR_TRANSIENT_TASK_PARCELABLE_FAILED>|<get-ERR_TRANSIENT_TASK_PARCELABLE_FAILED>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_PARCEL_FAILED // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_PARCEL_FAILED|{}ERR_TRANSIENT_TASK_PARCEL_FAILED[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_PARCEL_FAILED>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_PARCEL_FAILED.<get-ERR_TRANSIENT_TASK_PARCEL_FAILED>|<get-ERR_TRANSIENT_TASK_PARCEL_FAILED>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SERVICE_NOT_READY // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SERVICE_NOT_READY|{}ERR_TRANSIENT_TASK_SERVICE_NOT_READY[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_SERVICE_NOT_READY>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SERVICE_NOT_READY.<get-ERR_TRANSIENT_TASK_SERVICE_NOT_READY>|<get-ERR_TRANSIENT_TASK_SERVICE_NOT_READY>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SERVICE_VERIFICATION_FAILED // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SERVICE_VERIFICATION_FAILED|{}ERR_TRANSIENT_TASK_SERVICE_VERIFICATION_FAILED[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_SERVICE_VERIFICATION_FAILED>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SERVICE_VERIFICATION_FAILED.<get-ERR_TRANSIENT_TASK_SERVICE_VERIFICATION_FAILED>|<get-ERR_TRANSIENT_TASK_SERVICE_VERIFICATION_FAILED>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SYS_NOT_READY // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SYS_NOT_READY|{}ERR_TRANSIENT_TASK_SYS_NOT_READY[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_SYS_NOT_READY>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_SYS_NOT_READY.<get-ERR_TRANSIENT_TASK_SYS_NOT_READY>|<get-ERR_TRANSIENT_TASK_SYS_NOT_READY>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_TRANSACTION_FAILED // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_TRANSACTION_FAILED|{}ERR_TRANSIENT_TASK_TRANSACTION_FAILED[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-ERR_TRANSIENT_TASK_TRANSACTION_FAILED>(): kotlin/UInt // platform.BackgroundTasksKit.TransientTask/ERR_TRANSIENT_TASK_TRANSACTION_FAILED.<get-ERR_TRANSIENT_TASK_TRANSACTION_FAILED>|<get-ERR_TRANSIENT_TASK_TRANSACTION_FAILED>(){}[100]
+final const val platform.BackgroundTasksKit.TransientTask/TRANSIENT_TASK_MAX_NUM // platform.BackgroundTasksKit.TransientTask/TRANSIENT_TASK_MAX_NUM|{}TRANSIENT_TASK_MAX_NUM[100]
+    final fun platform.BackgroundTasksKit.TransientTask/<get-TRANSIENT_TASK_MAX_NUM>(): kotlin/Int // platform.BackgroundTasksKit.TransientTask/TRANSIENT_TASK_MAX_NUM.<get-TRANSIENT_TASK_MAX_NUM>|<get-TRANSIENT_TASK_MAX_NUM>(){}[100]
+
+final fun platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_CancelSuspendDelay(kotlin/Int): kotlin/Int // platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_CancelSuspendDelay|OH_BackgroundTaskManager_CancelSuspendDelay(kotlin.Int){}[100]
+final fun platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_GetRemainingDelayTime(kotlin/Int, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?): kotlin/Int // platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_GetRemainingDelayTime|OH_BackgroundTaskManager_GetRemainingDelayTime(kotlin.Int;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?){}[100]
+final fun platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_GetTransientTaskInfo(kotlinx.cinterop/CValuesRef<platform.BackgroundTasksKit.TransientTask/TransientTask_TransientTaskInfo>?): kotlin/Int // platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_GetTransientTaskInfo|OH_BackgroundTaskManager_GetTransientTaskInfo(kotlinx.cinterop.CValuesRef<platform.BackgroundTasksKit.TransientTask.TransientTask_TransientTaskInfo>?){}[100]
+final fun platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_RequestSuspendDelay(kotlin/String?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo>?): kotlin/Int // platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_RequestSuspendDelay|OH_BackgroundTaskManager_RequestSuspendDelay(kotlin.String?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function0<kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<platform.BackgroundTasksKit.TransientTask.TransientTask_DelaySuspendInfo>?){}[100]
+final fun platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_RequestSuspendDelay(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function0<kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<platform.BackgroundTasksKit.TransientTask/TransientTask_DelaySuspendInfo>?): kotlin/Int // platform.BackgroundTasksKit.TransientTask/OH_BackgroundTaskManager_RequestSuspendDelay|OH_BackgroundTaskManager_RequestSuspendDelay(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function0<kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<platform.BackgroundTasksKit.TransientTask.TransientTask_DelaySuspendInfo>?){}[100]

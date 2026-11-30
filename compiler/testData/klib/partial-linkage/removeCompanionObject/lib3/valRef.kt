@@ -1,1 +1,0 @@
-val removedCompanionValRef = B::removedCompanionVal

@@ -18,10 +18,12 @@ import org.jetbrains.kotlin.konan.test.blackbox.support.TestDirectives.TEST_RUNN
 import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRunCheck
 import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRunCheck.OutputDataFile
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.Settings
+import org.jetbrains.kotlin.konan.test.blackbox.support.util.ReplLLDBSessionSpec
 import org.jetbrains.kotlin.test.directives.model.*
 import org.jetbrains.kotlin.test.services.JUnit5Assertions.assertTrue
 import org.jetbrains.kotlin.test.services.JUnit5Assertions.fail
 import org.jetbrains.kotlin.test.services.impl.RegisteredDirectivesParser
+import org.junit.jupiter.api.Assertions
 import java.io.File
 import kotlin.time.Duration
 
@@ -48,7 +50,7 @@ object TestDirectives : SimpleDirectivesContainer() {
 
     val TEST_RUNNER by enumDirective<TestRunnerType>(
         description = """
-            Usage: // TEST_RUNNER: [DEFAULT, NO_EXIT]
+            Usage: // TEST_RUNNER: [DEFAULT, WORKER, NO_EXIT]
             Specify test runner type.
             Note that this directive makes sense only in combination with // KIND: REGULAR or // KIND: STANDALONE
         """.trimIndent()
@@ -70,15 +72,6 @@ object TestDirectives : SimpleDirectivesContainer() {
 
     val EXPORT_TO_SWIFT by directive(
         "Marks module for Swift Export",
-        applicability = DirectiveApplicability.Module,
-    )
-
-    val HIDE_FROM_SWIFT_EXPORT by directive(
-        """
-            Keeps the module out of the Swift Export input set, while it is still compiled to a klib and still acts as a
-            regular Kotlin dependency. Types the module declares are therefore unresolvable during Swift Export and
-            translate to error types.
-        """.trimIndent(),
         applicability = DirectiveApplicability.Module,
     )
 
@@ -163,6 +156,15 @@ object TestDirectives : SimpleDirectivesContainer() {
         description = "Specify a LLVM stage to dump LLVM IR after, and check it with LLVM FileCheck using its directives in test file"
     )
 
+    val REQUIRES_OHOS_API by stringDirective(
+        description = """
+            Usage: // REQUIRES_OHOS_API: N
+            Declares the minimum OHOS device SDK API level required to *run* this test.
+            The test is still compiled; when the connected device's API level is lower than N,
+            execution is skipped (JUnit Assumption). Only meaningful for OHOS targets.
+        """.trimIndent()
+    )
+
     val DISABLE_NATIVE by stringDirective(
         description = "Test is not compiled/run with and marked as disabled(GRAY).",
         multiLine = true
@@ -227,6 +229,7 @@ enum class TestKind {
 
 enum class TestRunnerType {
     DEFAULT,
+    WORKER,
     NO_EXIT
 }
 
@@ -335,6 +338,17 @@ internal fun parseEntryPoint(registeredDirectives: RegisteredDirectives): String
     return entryPoint
 }
 
+internal fun parseReplLLDBSpec(testDataFile: File): ReplLLDBSessionSpec {
+    val specFilePathWithoutExtension = testDataFile.absolutePath.removeSuffix(testDataFile.extension)
+    val specFileLocation = "${specFilePathWithoutExtension}txt"
+    val specFile = File(specFileLocation)
+    return try {
+        ReplLLDBSessionSpec.parse(specFile.readText())
+    } catch (e: Exception) {
+        Assertions.fail<Nothing>("${testDataFile.absolutePath}: Cannot parse LLDB session specification: " + e.message, e)
+    }
+}
+
 internal fun parseModule(parsedDirective: RegisteredDirectivesParser.ParsedDirective): TestModule.Exclusive {
     val module = parsedDirective.values.singleOrNull()?.toString()?.let(TEST_MODULE_REGEX::matchEntire)?.let { match ->
         val name = match.groupValues[1]
@@ -374,6 +388,14 @@ internal fun parseExpectedTimeoutFailure(registeredDirectives: RegisteredDirecti
         null
     }
 
+internal fun parseRequiresOhosApi(registeredDirectives: RegisteredDirectives): Int? {
+    if (TestDirectives.REQUIRES_OHOS_API !in registeredDirectives) return null
+    val value = registeredDirectives.singleOrZeroValue(TestDirectives.REQUIRES_OHOS_API)
+        ?: fail { "Exactly one integer expected in ${TestDirectives.REQUIRES_OHOS_API} directive" }
+    return value.toIntOrNull()
+        ?: fail { "Invalid OHOS API level in ${TestDirectives.REQUIRES_OHOS_API} directive: $value" }
+}
+
 internal fun parseExpectedExitCode(registeredDirectives: RegisteredDirectives): TestRunCheck.ExitCode {
     if (EXIT_CODE !in registeredDirectives)
         return TestRunCheck.ExitCode.Expected(0)
@@ -389,14 +411,8 @@ internal fun parseExpectedExitCode(registeredDirectives: RegisteredDirectives): 
     }
 }
 
-internal fun parseOutputDataFile(
-    baseDir: File,
-    registeredDirectives: RegisteredDirectives,
-    sanitizer: (String) -> String = { it },
-): OutputDataFile? =
-    parseFileBasedDirective(baseDir, OUTPUT_DATA_FILE, registeredDirectives)?.let {
-        OutputDataFile(file = it, sanitizer = sanitizer)
-    }
+internal fun parseOutputDataFile(baseDir: File, registeredDirectives: RegisteredDirectives): OutputDataFile? =
+    parseFileBasedDirective(baseDir, OUTPUT_DATA_FILE, registeredDirectives)?.let { OutputDataFile(file = it) }
 
 internal fun parseInputDataFile(baseDir: File, registeredDirectives: RegisteredDirectives): File? =
     parseFileBasedDirective(baseDir, INPUT_DATA_FILE, registeredDirectives)
@@ -436,9 +452,6 @@ internal fun parseOutputRegex(registeredDirectives: RegisteredDirectives): TestR
 fun TestModule.shouldBeExportedToSwift(): Boolean = (this as? TestModule.Exclusive)?.shouldBeExportedToSwift() ?: false
 fun TestModule.Exclusive.shouldBeExportedToSwift(): Boolean =
     TestDirectives.EXPORT_TO_SWIFT in directives || TestDirectives.SWIFT_EXPORT_CONFIG in directives
-
-fun TestModule.hiddenFromSwiftExport(): Boolean = (this as? TestModule.Exclusive)?.hiddenFromSwiftExport() ?: false
-fun TestModule.Exclusive.hiddenFromSwiftExport(): Boolean = TestDirectives.HIDE_FROM_SWIFT_EXPORT in directives
 
 fun TestModule.Exclusive.swiftExportConfigMap(): Map<String, String> =
     directives[TestDirectives.SWIFT_EXPORT_CONFIG].toMap()

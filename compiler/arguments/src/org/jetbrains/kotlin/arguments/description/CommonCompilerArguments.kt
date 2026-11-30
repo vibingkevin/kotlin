@@ -10,7 +10,6 @@ import org.jetbrains.kotlin.arguments.dsl.defaultEmpty
 import org.jetbrains.kotlin.arguments.dsl.defaultFalse
 import org.jetbrains.kotlin.arguments.dsl.defaultNull
 import org.jetbrains.kotlin.arguments.dsl.defaultTrue
-import org.jetbrains.kotlin.arguments.dsl.previous
 import org.jetbrains.kotlin.arguments.dsl.types.*
 import org.jetbrains.kotlin.cli.common.arguments.Disables
 import org.jetbrains.kotlin.cli.common.arguments.Enables
@@ -92,17 +91,11 @@ val actualCommonCompilerArguments by compilerArgumentsLevel(CompilerArgumentsLev
     compilerArgument {
         name = "Xrepl"
         compilerName = "repl"
-        val introducedVersion = KotlinReleaseVersion.v2_2_0
-        description = ReleaseDependent(
-            "Run Kotlin REPL.",
-            introducedVersion..KotlinReleaseVersion.v2_4_20 to "Run Kotlin REPL (deprecated)"
-        )
+        description = "Run Kotlin REPL (deprecated)".asReleaseDependent()
         valueType = BooleanType.defaultFalse
-        deprecatedMessage = "REPL is deprecated."
 
         lifecycle(
-            introducedVersion = introducedVersion,
-            deprecatedVersion = introducedVersion, // According to https://github.com/JetBrains/kotlin/commit/79a2a82637064e19f81e1d837b5b7f6ff20988be
+            introducedVersion = KotlinReleaseVersion.v2_2_0,
         )
     }
 
@@ -262,6 +255,60 @@ val actualCommonCompilerArguments by compilerArgumentsLevel(CompilerArgumentsLev
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v1_1_0,
+        )
+    }
+
+    compilerArgument {
+        name = "Xno-check-actual"
+        description = "Do not check for the presence of the 'actual' modifier in multiplatform projects.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_1_60,
+        )
+    }
+
+    compilerArgument {
+        name = "Xintellij-plugin-root"
+        description =
+            "Path to 'kotlin-compiler.jar' or the directory where the IntelliJ IDEA configuration files can be found.".asReleaseDependent()
+        valueDescription = "<path>".asReleaseDependent()
+        valueType = StringType.defaultNull
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_1_3,
+            deprecatedVersion = KotlinReleaseVersion.v2_4_20,
+        )
+    }
+
+    compilerArgument {
+        name = "Xnew-inference"
+        description = "Enable the new experimental generic type inference algorithm.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        additionalAnnotations(
+            Enables(LanguageFeature.NewInference),
+            Enables(LanguageFeature.SamConversionPerArgument),
+            Enables(LanguageFeature.FunctionReferenceWithDefaultValueAsOtherType),
+            Enables(LanguageFeature.DisableCompatibilityModeForNewInference),
+        )
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_2_20,
+        )
+    }
+
+    compilerArgument {
+        name = "Xinline-classes"
+        description = "Enable experimental inline classes.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        additionalAnnotations(
+            Enables(LanguageFeature.InlineClasses)
+        )
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_3_50,
         )
     }
 
@@ -565,20 +612,26 @@ val actualCommonCompilerArguments by compilerArgumentsLevel(CompilerArgumentsLev
     }
 
     compilerArgument {
-        name = "Xuse-fir-ic"
-        compilerName = "useFirIC"
-        val introducedVersion = KotlinReleaseVersion.v1_7_0
-        val deprecatedVersion = KotlinReleaseVersion.v2_5_0 // Preparation for KT-75879
-        val commonDescriptionPart = "Compile using frontend IR internal incremental compilation."
-        description = ReleaseDependent(
-            commonDescriptionPart,
-            introducedVersion..deprecatedVersion.previous!! to "$commonDescriptionPart\nWarning: This feature is not yet production-ready.",
-        )
+        name = "Xuse-fir-experimental-checkers"
+        description = "Enable experimental frontend IR checkers that are not yet ready for production.".asReleaseDependent()
         valueType = BooleanType.defaultFalse
 
         lifecycle(
-            introducedVersion = introducedVersion,
-            deprecatedVersion = deprecatedVersion,
+            introducedVersion = KotlinReleaseVersion.v2_1_0,
+            deprecatedVersion = KotlinReleaseVersion.v2_2_20,
+        )
+    }
+
+
+    compilerArgument {
+        name = "Xuse-fir-ic"
+        compilerName = "useFirIC"
+        description =
+            "Compile using frontend IR internal incremental compilation.\nWarning: This feature is not yet production-ready.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_7_0,
         )
     }
 
@@ -596,6 +649,7 @@ val actualCommonCompilerArguments by compilerArgumentsLevel(CompilerArgumentsLev
         )
         restrictedToCompilerPhase = KotlinCompilerPhase.KLIB_COMPILATION
     }
+
 
     compilerArgument {
         name = "Xmetadata-klib"
@@ -637,20 +691,9 @@ Use the 'warning' level to issue warnings instead of errors.""".asReleaseDepende
 
     compilerArgument {
         name = "XXexplicit-return-types"
-        description = ReleaseDependent(
-            current = """
-                Force the compiler to report errors on all public API declarations and non-local functions without an explicit return type.
-                Use the 'warning' level to issue warnings instead of errors.
-                This flag partially enables functionality of `-Xexplicit-api` flag, so please don't use them altogether
-            """.trimIndent(),
-            valueInVersions = mapOf(
-                KotlinReleaseVersion.v2_0_20..KotlinReleaseVersion.v2_4_20 to """
-                    Force the compiler to report errors on all public API declarations without an explicit return type.
-                    Use the 'warning' level to issue warnings instead of errors.
-                    This flag partially enables functionality of `-Xexplicit-api` flag, so please don't use them altogether
-                """.trimIndent()
-            )
-        )
+        description = """Force the compiler to report errors on all public API declarations without an explicit return type.
+Use the 'warning' level to issue warnings instead of errors.
+This flag partially enables functionality of `-Xexplicit-api` flag, so please don't use them altogether""".asReleaseDependent()
         valueDescription = ReleaseDependent(
             current = ExplicitApiMode.entries.joinToString(prefix = "{", separator = "|", postfix = "}")
         )
@@ -702,6 +745,19 @@ Use the 'warning' level to issue warnings instead of errors.""".asReleaseDepende
         )
     }
 
+
+    compilerArgument {
+        name = "Xsuppress-api-version-greater-than-language-version-error"
+        description =
+            "Suppress error about API version greater than language version.\nWarning: This is temporary solution (see KT-63712) intended to be used only for stdlib build.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_0_0,
+        )
+    }
+
+
     compilerArgument {
         name = "Xexpect-actual-classes"
         description =
@@ -728,6 +784,34 @@ Kotlin reports a warning every time you use one of them. You can use this flag t
         )
     }
 
+
+    compilerArgument {
+        name = "Xunrestricted-builder-inference"
+        description =
+            "Eliminate builder inference restrictions, for example by allowing type variables to be returned from builder inference calls.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        additionalAnnotations(Enables(LanguageFeature.UnrestrictedBuilderInference))
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_5_30,
+        )
+    }
+
+
+    compilerArgument {
+        name = "Xcontext-receivers"
+        description = "Enable experimental context receivers.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        additionalAnnotations(Enables(LanguageFeature.ContextReceivers))
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_6_20,
+        )
+    }
+
+
     compilerArgument {
         name = "Xcontext-parameters"
         description = "Enable experimental context parameters.".asReleaseDependent()
@@ -750,19 +834,6 @@ Kotlin reports a warning every time you use one of them. You can use this flag t
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v2_4_0,
-        )
-    }
-
-
-    compilerArgument {
-        name = "Xcallable-references-to-contextual"
-        description = "Enable callable references to contextual declarations.".asReleaseDependent()
-        valueType = BooleanType.defaultFalse
-
-        additionalAnnotations(Enables(LanguageFeature.CallableReferencesToContextual))
-
-        lifecycle(
-            introducedVersion = KotlinReleaseVersion.v2_5_0,
         )
     }
 
@@ -848,6 +919,20 @@ Kotlin reports a warning every time you use one of them. You can use this flag t
             introducedVersion = KotlinReleaseVersion.v2_4_0
         )
     }
+
+
+    compilerArgument {
+        name = "Xdirect-java-actualization"
+        description = "Enable experimental direct Java actualization support.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        additionalAnnotations(Enables(LanguageFeature.DirectJavaActualization))
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_1_0,
+        )
+    }
+
 
     compilerArgument {
         name = "Xmulti-dollar-interpolation"
@@ -994,6 +1079,23 @@ The argument should be used only if the new compilation scheme is enabled with -
     }
 
     compilerArgument {
+        name = "Xfragment-incremental-classpath"
+        compilerName = "fragmentIncrementalClasspath"
+        valueDescription = "<fragment name>:<path>".asReleaseDependent()
+        description = """
+            Declare common klib incremental dependencies (results from the previous compilation) for the specific fragment.    
+            This argument can be specified for any HMPP module except the platform leaf module: it takes incremental
+              dependencies from the platform specific incremental service.
+        """.trimIndent().asReleaseDependent()
+        valueType = StringArrayType.defaultNull
+        delimiter = KotlinCompilerArgument.Delimiter.None
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_20,
+        )
+    }
+
+    compilerArgument {
         name = "Xseparate-kmp-compilation"
         compilerName = "separateKmpCompilationScheme"
         description =
@@ -1004,6 +1106,19 @@ The argument should be used only if the new compilation scheme is enabled with -
             introducedVersion = KotlinReleaseVersion.v2_2_20,
         )
     }
+
+
+    compilerArgument {
+        name = "Xignore-const-optimization-errors"
+        description = "Ignore all compilation exceptions while optimizing some constant expressions.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v1_9_0,
+        )
+        restrictedToCompilerPhase = KotlinCompilerPhase.BACKEND_COMPILATION
+    }
+
 
     compilerArgument {
         name = "Xdont-warn-on-error-suppression"
@@ -1056,6 +1171,21 @@ The argument should be used only if the new compilation scheme is enabled with -
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v2_3_0,
+        )
+    }
+
+    @OptIn(ExperimentalArgumentApi::class)
+    compilerArgument {
+        name = "Xsuppress-warning"
+        compilerName = "suppressedDiagnostics"
+        description =
+            "Suppress specified warning module-wide. This option is deprecated in favor of \"-Xwarning-level\" flag".asReleaseDependent()
+        valueDescription = "<WARNING_NAME>".asReleaseDependent()
+        valueType = StringArrayType.defaultNull
+        argumentType = StringListType.defaultEmpty
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_1_0,
         )
     }
 
@@ -1143,18 +1273,6 @@ default: 'first-only-warn' in language version 2.2+, 'first-only' in version 2.1
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v2_2_0,
-        )
-    }
-
-    compilerArgument {
-        name = "Xallow-pre-17-runtime-jdk"
-        description = ("Temporarily allow running Kotlin compiler with JDK older than JDK 17. " +
-                "This option will not work starting Kotlin 2.5.20-Beta1. " +
-                "See https://jb.gg/kotlin-compiler-jdk-17-migration for more details.").asReleaseDependent()
-        valueType = BooleanType.defaultFalse
-
-        lifecycle(
-            introducedVersion = KotlinReleaseVersion.v2_5_0,
         )
     }
 
@@ -1330,27 +1448,11 @@ Warning: this flag is not intended for production use. If you want to configure 
         """.trimIndent().asReleaseDependent()
         valueType = BooleanType.defaultFalse
         additionalAnnotations(
-            Enables(LanguageFeature.CompanionBlocks),
-            Enables(LanguageFeature.CompanionExtensions),
+            Enables(LanguageFeature.CompanionBlocksAndExtensions),
         )
 
         lifecycle(
             introducedVersion = KotlinReleaseVersion.v2_4_20
-        )
-    }
-
-    compilerArgument {
-        name = "Xcompanion-blocks"
-        description = """
-            Enables companion blocks.
-        """.trimIndent().asReleaseDependent()
-        valueType = BooleanType.defaultFalse
-        additionalAnnotations(
-            Enables(LanguageFeature.CompanionBlocks),
-        )
-
-        lifecycle(
-            introducedVersion = KotlinReleaseVersion.v2_5_0
         )
     }
 

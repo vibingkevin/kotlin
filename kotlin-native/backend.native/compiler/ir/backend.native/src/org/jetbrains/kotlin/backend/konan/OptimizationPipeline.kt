@@ -11,6 +11,7 @@ import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSeverity
 import org.jetbrains.kotlin.config.LoggingContext
 import org.jetbrains.kotlin.backend.konan.driver.NativeBackendPhaseContext
 import org.jetbrains.kotlin.backend.konan.llvm.*
+import org.jetbrains.kotlin.config.nativeBinaryOptions.LlvmBinaryOptimizationLevel
 import org.jetbrains.kotlin.config.nativeBinaryOptions.StackProtectorMode
 import org.jetbrains.kotlin.konan.config.saveLlvmIr
 import org.jetbrains.kotlin.konan.target.*
@@ -53,7 +54,8 @@ data class LlvmPipelineConfig(
         val saveIrAfterPasses: List<String> = emptyList(),
         val saveIrDirectory: java.io.File? = null,
         val runLLVMPassesInCompiler: Boolean,
-        val shouldInlineSafepoints: Boolean = false,
+        /** Consumed by pipelines with a [LlvmOptimizationPipeline.pgoStage]; see [PgoMode.passOptions]. */
+        val pgo: PgoMode = PgoMode.Off,
 ) {
     /**
      * Create a copy of [LlvmPipelineConfig] setting up options to dump IR
@@ -166,6 +168,8 @@ internal fun createLTOFinalPipelineConfig(
         else -> LlvmOptimizationLevel.DEFAULT
     }
     val sizeLevel: LlvmSizeLevel = when {
+        // Explicit -Xbinary=llvmOptimizationLevel=Os maps to LLVM "Os".
+        config.llvmOptimizationLevel == LlvmBinaryOptimizationLevel.Os -> LlvmSizeLevel.DEFAULT
         // Only optimize for size, when required by configuration. LlvmSizeLevel.AGGRESSIVE will translate to "Oz"
         config.smallBinary -> LlvmSizeLevel.AGGRESSIVE
         else -> LlvmSizeLevel.NONE
@@ -216,7 +220,7 @@ internal fun createLTOFinalPipelineConfig(
             ltoPasses = config.llvmLTOPasses,
             sspMode = config.stackProtectorMode,
             runLLVMPassesInCompiler = config.runLLVMPassesInCompiler,
-            shouldInlineSafepoints = context.shouldInlineSafepoints(),
+            pgo = config.pgoMode,
     )
 }
 
@@ -229,6 +233,10 @@ abstract class LlvmOptimizationPipeline(
 
     abstract val pipelineName: String
     abstract val passes: List<String>
+
+    /** PGO participation of this pipeline; `null` means PGO options are never passed to LLVM. */
+    protected open val pgoStage: PgoPipelineStage? = null
+
     val optimizationFlag = when (config.sizeLevel) {
         LlvmSizeLevel.NONE -> "O${config.optimizationLevel.value}"
         LlvmSizeLevel.DEFAULT -> "Os"
@@ -250,9 +258,16 @@ abstract class LlvmOptimizationPipeline(
                 config.codeModel)!!
     }
 
-    private val targetMachine: LLVMTargetMachineRef by targetMachineDelegate
+    internal val targetMachine: LLVMTargetMachineRef by targetMachineDelegate
 
     fun execute(llvmModule: LLVMModuleRef) {
+        executeWithProfile(llvmModule, performanceManager != null || config.timePasses)?.let {
+            performanceManager?.addLlvmPassesProfile(it)
+            if (config.timePasses) it.print()
+        }
+    }
+
+    internal fun executeWithProfile(llvmModule: LLVMModuleRef, collectProfile: Boolean): LlvmPassesProfile? {
         initLLVMOnce()
         executeCustomPreprocessing(config, llvmModule)
         val passDescription = passes.joinToString(",")
@@ -268,11 +283,9 @@ abstract class LlvmOptimizationPipeline(
                 passes: ${passDescription}
             """.trimIndent()
         }
-        if (passDescription.isEmpty()) return
-        val [errorCode, profile] = withLLVMPassesProfile(performanceManager != null || config.timePasses, pipelineName) {
-            // NOTE: This call is not thread-safe in general, because it may write into global memory,
-            //       when configuring CLI-defined options.
-            //       See `LLVMKotlinRunPasses` declaration in the header file for the details.
+        if (passDescription.isEmpty()) return null
+        val pgoPassOptions = pgoStage?.let { config.pgo.passOptions(it) }
+        val [errorCode, profile] = withLLVMPassesProfile(collectProfile, pipelineName) {
             LLVMKotlinRunPasses(
                     llvmModule,
                     passDescription,
@@ -281,17 +294,14 @@ abstract class LlvmOptimizationPipeline(
                     Profile = it,
                     SaveIRAfterPasses = config.saveIrAfterPasses.joinToString(",").takeIf { it.isNotEmpty() },
                     SaveIRDirectory = config.saveIrDirectory?.absolutePath,
+                    PGOAction = pgoPassOptions?.action?.llvmName,
+                    PGOProfilePath = pgoPassOptions?.profilePath,
             )
         }
         require(errorCode == null) {
             LLVMGetErrorMessage(errorCode)!!.toKString()
         }
-        profile?.let {
-            performanceManager?.addLlvmPassesProfile(it)
-            if (config.timePasses) {
-                it.print()
-            }
-        }
+        return profile
     }
 
     override fun close() {
@@ -348,15 +358,19 @@ class ModuleOptimizationPipeline(config: LlvmPipelineConfig, performanceManager:
         LlvmOptimizationPipeline(config, performanceManager, logger) {
     override val pipelineName = "llvm-default"
     override val passes = listOf(config.modulePasses ?: "default<$optimizationFlag>")
+    override val pgoStage = PgoPipelineStage.MODULE
 }
 
 class LTOOptimizationPipeline(config: LlvmPipelineConfig, performanceManager: PerformanceManager?, logger: LoggingContext? = null) :
         LlvmOptimizationPipeline(config, performanceManager, logger) {
     override val pipelineName = "llvm-lto"
+    override val pgoStage = PgoPipelineStage.LTO
     override val passes =
             if (config.ltoPasses != null) listOf(config.ltoPasses)
             else buildList {
-                if (config.internalize) {
+                // profile-generate skips internalize so instrprof globals survive LTO.
+                // Turning internalize back on for Generate requires llvm.used repair — not both.
+                if (config.internalize && config.pgo !is PgoMode.Generate) {
                     add("internalize")
                 }
 
@@ -405,25 +419,27 @@ class StackProtectorPipeline(config: LlvmPipelineConfig, performanceManager: Per
     }
 }
 
-class RemoveRedundantSafepointsPipeline(config: LlvmPipelineConfig, performanceManager: PerformanceManager?, logger: LoggingContext? = null) :
+class AddressSanitizerPipeline(config: LlvmPipelineConfig, performanceManager: PerformanceManager?, logger: LoggingContext? = null) :
         LlvmOptimizationPipeline(config, performanceManager, logger) {
-    override val pipelineName = "llvm-remove-sp"
-    override val passes = buildList {
-        val arg = if (config.shouldInlineSafepoints) "<inline>" else ""
-        add("function(kotlin-remove-sp$arg)")
+    override val pipelineName = "llvm-asan"
+    override val passes = listOf("asan")
+
+    override fun executeCustomPreprocessing(config: LlvmPipelineConfig, module: LLVMModuleRef) {
+        getFunctions(module)
+                .filter { LLVMIsDeclaration(it) == 0 }
+                .forEach { addLlvmFunctionEnumAttribute(it, LlvmFunctionAttribute.SanitizeAddress) }
     }
 }
 
-class ModuleCallsCheckerPipeline(config: LlvmPipelineConfig, performanceManager: PerformanceManager?, logger: LoggingContext? = null) :
-        LlvmOptimizationPipeline(config, performanceManager, logger) {
-    override val pipelineName = "llvm-calls-checker-module"
-    override val passes = listOf("kotlin-calls-checker-module")
-}
+class HWASanSanitizerPipeline(config: LlvmPipelineConfig, performanceManager: PerformanceManager?, logger: LoggingContext? = null) :
+    LlvmOptimizationPipeline(config, performanceManager, logger) {
+    override val pipelineName = "llvm-hwasan"
+    override val passes = listOf("hwasan")
 
-class CallsCheckerPipeline(config: LlvmPipelineConfig, performanceManager: PerformanceManager?, logger: LoggingContext? = null) :
-        LlvmOptimizationPipeline(config, performanceManager, logger) {
-    override val pipelineName = "llvm-calls-checker"
-    override val passes = listOf("function(kotlin-calls-checker)")
+    override fun executeCustomPreprocessing(config: LlvmPipelineConfig, module: LLVMModuleRef) {
+        getFunctions(module).filter { LLVMIsDeclaration(it) == 0 }
+            .forEach { addLlvmFunctionEnumAttribute(it, LlvmFunctionAttribute.SanitizeHWAddress) }
+    }
 }
 
 internal fun RelocationModeFlags.currentRelocationMode(context: NativeBackendPhaseContext): RelocationModeFlags.Mode =

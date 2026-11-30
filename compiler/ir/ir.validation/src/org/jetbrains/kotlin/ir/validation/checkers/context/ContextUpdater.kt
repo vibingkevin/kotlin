@@ -12,12 +12,8 @@ import org.jetbrains.kotlin.ir.IrElement
  */
 interface ContextUpdater {
     /**
-     * Updates the [context] based on the given [element]. Modifies [context] in place.
+     * Temporarily updates the [context]  based on the given [element], executes [block] within the updated context,
+     * and then restores the context to its original state.
      */
-    fun enterContext(context: CheckerContext, element: IrElement)
-
-    /**
-     * Restores the [context] depending on the given [element]. Modifies [context] in place.
-     */
-    fun exitContext(context: CheckerContext, element: IrElement)
+    fun runInNewContext(context: CheckerContext, element: IrElement, block: () -> Unit)
 }

@@ -110,6 +110,17 @@ The default value is 1.""",
         }
 
     @Argument(
+        value = "-Xcommon-fragments-metadata-destination",
+        description = """Specifies the destination for common fragments metadata.
+This metadata is used solely for incremental compilation and should not be used directly.""",
+    )
+    var commonFragmentsMetadataDestination: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
         value = "-Xdebug",
         description = """Enable debug mode for compilation.
 Currently this includes spilling all variables in a suspending context regardless of whether they are alive.
@@ -133,17 +144,6 @@ If API Level >= 2.2 -- no-op.""",
         }
 
     @Argument(
-        value = "-Xdirect-java-actualization",
-        description = "Enable experimental direct Java actualization support.",
-    )
-    @Enables(LanguageFeature.DirectJavaActualization)
-    var directJavaActualization: Boolean = false
-        set(value) {
-            checkFrozen()
-            field = value
-        }
-
-    @Argument(
         value = "-Xdisable-standard-script",
         description = "Disable standard Kotlin scripting support.",
     )
@@ -158,6 +158,17 @@ If API Level >= 2.2 -- no-op.""",
         description = "Emit JVM type annotations in bytecode.",
     )
     var emitJvmTypeAnnotations: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xenhance-type-parameter-types-to-def-not-null",
+        description = "Enhance not-null-annotated type parameter types to definitely-non-nullable types ('@NotNull T' => 'T & Any').",
+    )
+    @Enables(LanguageFeature.ProhibitUsingNullableTypeParameterAgainstNotNullAnnotated)
+    var enhanceTypeParameterTypesToDefNotNull: Boolean = false
         set(value) {
             checkFrozen()
             field = value
@@ -217,10 +228,10 @@ inside suspend functions and lambdas to distinguish them from user code by debug
         }
 
     @Argument(
-        value = "-Xjava-direct",
-        description = "Experimental direct java support.",
+        value = "-Xir-do-not-clear-binding-context",
+        description = "When using the IR backend, do not clear BindingContext between 'psi2ir' and lowerings.",
     )
-    var javaDirect: Boolean = false
+    var doNotClearBindingContext: Boolean = false
         set(value) {
             checkFrozen()
             field = value
@@ -251,7 +262,7 @@ inside suspend functions and lambdas to distinguish them from user code by debug
         value = "-Xjdk-release",
         valueDescription = "<version>",
         description = """Compile against the specified JDK API version, similarly to javac's '-release'. This requires JDK 9 or newer.
-The supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–27.
+The supported versions depend on the JDK used; for JDK 17+, the supported versions are 1.8 and 9–26.
 This also sets the value of '-jvm-target' to be equal to the selected JDK version.""",
     )
     var jdkRelease: String? = null
@@ -329,6 +340,18 @@ This works like '--enable-preview' in Java. All class files are marked as compil
         }
 
     @Argument(
+        value = "-Xklib",
+        valueDescription = "<path>",
+        description = "Paths to cross-platform libraries in the .klib format.",
+        delimiter = Argument.Delimiters.pathSeparator,
+    )
+    var klibLibraries: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
         value = "-Xlambdas",
         valueDescription = "{class|indy}",
         description = """Select the code generation scheme for lambdas.
@@ -341,6 +364,21 @@ The default value is 'indy' if language version is 2.0+, and 'class' otherwise."
         set(value) {
             checkFrozen()
             field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @all:Deprecated("")
+    @Argument(
+        value = "-Xlink-via-signatures",
+        description = """Link JVM IR symbols via signatures instead of descriptors.
+This mode is slower, but it can be useful for troubleshooting problems with the JVM IR backend.
+This option is deprecated and will be deleted in future versions.
+It has no effect when -language-version is 2.0 or higher.""",
+        deprecatedVersion = "2.0.0",
+    )
+    var linkViaSignatures: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
         }
 
     @Argument(
@@ -551,10 +589,34 @@ The default value is 'enable'.""",
         }
 
     @Argument(
+        value = "-Xsuppress-deprecated-jvm-target-warning",
+        description = """Suppress warnings about deprecated JVM target versions.
+This option has no effect and will be deleted in a future version.""",
+    )
+    var suppressDeprecatedJvmTargetWarning: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
         value = "-Xsuppress-missing-builtins-error",
         description = "Suppress the \"cannot access built-in declaration\" error (useful with '-no-stdlib').",
     )
     var suppressMissingBuiltinsError: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xtype-enhancement-improvements-strict-mode",
+        description = """Enable strict mode for improvements to type enhancement for loaded Java types based on nullability annotations,
+including the ability to read type-use annotations from class files.
+See KT-45671 for more details.""",
+    )
+    @Enables(LanguageFeature.TypeEnhancementImprovementsInStrictMode)
+    var typeEnhancementImprovementsInStrictMode: Boolean = false
         set(value) {
             checkFrozen()
             field = value
@@ -584,19 +646,7 @@ The default value is 'enable'.""",
         value = "-Xuse-inline-scopes-numbers",
         description = "Use inline scopes numbers for inline marker variables.",
     )
-    @Enables(LanguageFeature.JvmInlineScopesNumbers)
     var useInlineScopesNumbers: Boolean = false
-        set(value) {
-            checkFrozen()
-            field = value
-        }
-
-    @Argument(
-        value = "-Xuse-metadata-on-incremental-classpath",
-        description = """Use fragment metadata found on the compilation classpath to perform incremental compilation.
-This flag is intended for incremental compilation only and should not be used directly.""",
-    )
-    var useMetadataOnIncrementalClasspath: Boolean = false
         set(value) {
             checkFrozen()
             field = value
@@ -621,17 +671,6 @@ This can be used in the event of problems with the new implementation.""",
         set(value) {
             checkFrozen()
             field = value
-        }
-
-    @Argument(
-        value = "-Xvalhalla-support",
-        valueDescription = "{none|primitives|primitivesAndFullValueClasses|allValues}",
-        description = "Select which declarations are compiled to behave as experimental Project Valhalla value classes. Use 'none' for a JDK that is not Valhalla-compatible (the default); any other mode requires a Valhalla-compatible JDK.",
-    )
-    var valhallaSupport: String? = null
-        set(value) {
-            checkFrozen()
-            field = if (value.isNullOrEmpty()) null else value
         }
 
     @Argument(
@@ -744,7 +783,7 @@ The default value is 'indy' if the JVM target version is 21 or greater, and 'inl
     @Argument(
         value = "-jvm-target",
         valueDescription = "<version>",
-        description = "The target version of the generated JVM bytecode (1.8 and 9–27), with 1.8 as the default.",
+        description = "The target version of the generated JVM bytecode (1.8 and 9–26), with 1.8 as the default.",
     )
     var jvmTarget: String? = null
         set(value) {

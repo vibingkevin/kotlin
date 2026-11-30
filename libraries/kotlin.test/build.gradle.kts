@@ -2,7 +2,6 @@
 
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonObject
-import org.gradle.api.internal.tasks.testing.junitplatform.JUnitPlatformTestFramework
 import org.gradle.api.publish.internal.PublicationInternal
 import org.gradle.jvm.tasks.Jar
 import org.gradle.kotlin.dsl.withType
@@ -13,14 +12,13 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.GenerateProjectStructureMetadata
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinUsages
 import org.jetbrains.kotlin.gradle.targets.js.dsl.KotlinJsTargetDsl
 import org.jetbrains.kotlin.library.KOTLINTEST_MODULE_NAME
-import org.jetbrains.kotlin.testFederation.SmokeTestConfig
-import org.jetbrains.kotlin.testFederation.smokeTestConfig
 import plugins.configureDefaultPublishing
 import plugins.configureKotlinPomAttributes
 import plugins.publishing.configureMultiModuleMavenPublishing
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("multiplatform")
     `maven-publish`
@@ -32,9 +30,7 @@ plugins {
 description = "Kotlin Test Library"
 base.archivesName = "kotlin-test"
 
-jvmToolchains {
-    targetBytecodeVersion = JdkMajorVersion.JDK_1_8
-}
+configureJvmToolchain(JdkMajorVersion.JDK_1_8)
 
 val kotlinTestCapability = "$group:${base.archivesName.get()}:$version" // add to variants with explicit capabilities when the default one is needed, too
 val baseCapability = "$group:kotlin-test-framework:$version"
@@ -74,8 +70,8 @@ kotlin {
                     }
                 }
             }
-            val main = getByName("main")
-            val test = getByName("test")
+            val main by getting
+            val test by getting
 
             main.compileTaskProvider.configure {
                 compilerOptions.addReturnValueCheckerInfo()
@@ -125,6 +121,7 @@ kotlin {
         nodejs {}
         compilations["main"].compileTaskProvider.configure {
             compilerOptions.freeCompilerArgs.addAll(
+                "-Xklib-ir-inliner=intra-module",
                 "-Xir-module-name=$KOTLINTEST_MODULE_NAME",
             )
             compilerOptions.addReturnValueCheckerInfo()
@@ -137,6 +134,9 @@ kotlin {
         compilerOptions {
             sourceMap = false
             sourceMapEmbedSources.unsetConvention()
+            freeCompilerArgs.addAll(
+                "-Xklib-ir-inliner=intra-module",
+            )
         }
         compilations["main"].compileTaskProvider.configure {
             compilerOptions.freeCompilerArgs.add("-Xir-module-name=$KOTLINTEST_MODULE_NAME")
@@ -151,6 +151,9 @@ kotlin {
         (this as KotlinJsTargetDsl).compilerOptions {
             sourceMap = false
             sourceMapEmbedSources.unsetConvention()
+            freeCompilerArgs.addAll(
+                "-Xklib-ir-inliner=intra-module",
+            )
         }
         compilations["main"].compileTaskProvider.configure {
             compilerOptions.freeCompilerArgs.add("-Xir-module-name=$KOTLINTEST_MODULE_NAME")
@@ -173,31 +176,31 @@ kotlin {
     }
 
     sourceSets {
-        val commonMain = getByName("commonMain") {
+        val commonMain by getting {
             dependencies {
                 api(kotlinStdlib())
             }
         }
-        val annotationsCommonMain = create("annotationsCommonMain") {
+        val annotationsCommonMain by creating {
             dependsOn(commonMain)
             kotlin.srcDir("annotations-common/src/main/kotlin")
         }
-        val assertionsCommonMain = create("assertionsCommonMain") {
+        val assertionsCommonMain by creating {
             dependsOn(commonMain)
             kotlin.srcDir("common/src/main/kotlin")
         }
-        val commonTest = getByName("commonTest") {
+        val commonTest by getting {
             kotlin.srcDir("annotations-common/src/test/kotlin")
             kotlin.srcDir("common/src/test/kotlin")
         }
-        val jvmMain = getByName("jvmMain") {
+        val jvmMain by getting {
             dependsOn(assertionsCommonMain)
             kotlin.srcDir("jvm/src/main/kotlin")
         }
-        val jvmTest = getByName("jvmTest") {
+        val jvmTest by getting {
             kotlin.srcDir("jvm/src/test/kotlin")
         }
-        val jvmJUnit = getByName("jvmJUnit") {
+        val jvmJUnit by getting {
             dependsOn(annotationsCommonMain)
             kotlin.srcDir("junit/src/main/kotlin")
             resources.srcDir("junit/src/main/resources")
@@ -205,11 +208,11 @@ kotlin {
                 api("junit:junit:4.13.2")
             }
         }
-        val jvmJUnitTest = getByName("jvmJUnitTest") {
+        val jvmJUnitTest by getting {
             dependsOn(commonTest)
             kotlin.srcDir("junit/src/test/kotlin")
         }
-        val jvmJUnit5 = getByName("jvmJUnit5") {
+        val jvmJUnit5 by getting {
             dependsOn(annotationsCommonMain)
             kotlin.srcDir("junit5/src/main/kotlin")
             resources.srcDir("junit5/src/main/resources")
@@ -217,7 +220,7 @@ kotlin {
                 compileOnly("org.junit.jupiter:junit-jupiter-api:5.0.0")
             }
         }
-        val jvmJUnit5Test = getByName("jvmJUnit5Test") {
+        val jvmJUnit5Test by getting {
             dependsOn(commonTest)
             kotlin.srcDir("junit5/src/test/kotlin")
             dependencies {
@@ -225,7 +228,7 @@ kotlin {
                 runtimeOnly(libs.junit.platform.launcher)
             }
         }
-        val jvmTestNG = getByName("jvmTestNG") {
+        val jvmTestNG by getting {
             dependsOn(annotationsCommonMain)
             kotlin.srcDir("testng/src/main/kotlin")
             resources.srcDir("testng/src/main/resources")
@@ -233,34 +236,34 @@ kotlin {
                 api("org.testng:testng:7.0.0")
             }
         }
-        val jvmTestNGTest = getByName("jvmTestNGTest") {
+        val jvmTestNGTest by getting {
             dependsOn(commonTest)
             kotlin.srcDir("testng/src/test/kotlin")
             dependencies {
                 implementation("org.testng:testng:7.5.1")
             }
         }
-        val jsMain = getByName("jsMain") {
+        val jsMain by getting {
             dependsOn(assertionsCommonMain)
             dependsOn(annotationsCommonMain)
             kotlin.srcDir("js/src/main/kotlin")
         }
-        val jsTest = getByName("jsTest") {
+        val jsTest by getting {
             kotlin.srcDir("js/src/test/kotlin")
         }
-        val wasmCommonMain = create("wasmCommonMain") {
+        val wasmCommonMain by creating {
             dependsOn(assertionsCommonMain)
             dependsOn(annotationsCommonMain)
             kotlin.srcDir("wasm/src/main/kotlin")
         }
-        val wasmJsMain = getByName("wasmJsMain") {
+        val wasmJsMain by getting {
             dependsOn(wasmCommonMain)
             kotlin.srcDir("wasm/js/src/main/kotlin")
         }
-        val wasmJsTest = getByName("wasmJsTest") {
+        val wasmJsTest by getting {
             kotlin.srcDir("wasm/js/src/test/kotlin")
         }
-        val wasmWasiMain = getByName("wasmWasiMain") {
+        val wasmWasiMain by getting {
             dependsOn(wasmCommonMain)
             kotlin.srcDir("wasm/wasi/src/main/kotlin")
         }
@@ -268,15 +271,15 @@ kotlin {
 }
 
 tasks {
-    val allMetadataJar = named("allMetadataJar", Jar::class) {
+    val allMetadataJar by existing(Jar::class) {
         archiveClassifier = "all"
     }
-    val jvmJar = named("jvmJar", Jar::class) {
+    val jvmJar by existing(Jar::class) {
         archiveAppendix = null
         from(project.sourceSets["jvmJava9"].output)
         manifestAttributes(manifest, "Test", multiRelease = true)
     }
-    val jvmSourcesJar = named("jvmSourcesJar", Jar::class) {
+    val jvmSourcesJar by existing(Jar::class) {
         archiveAppendix = null
         kotlin.sourceSets["annotationsCommonMain"].let { sourceSet ->
             into(sourceSet.name) {
@@ -303,19 +306,19 @@ tasks {
             }
         }
     }
-    val jsJar = named("jsJar", Jar::class) {
+    val jsJar by existing(Jar::class) {
         manifestAttributes(manifest, "Test")
         manifest.attributes("Implementation-Title" to "${archiveBaseName.get()}-${archiveAppendix.get()}")
     }
-    val wasmJsJar = named("wasmJsJar", Jar::class) {
+    val wasmJsJar by existing(Jar::class) {
         manifestAttributes(manifest, "Test")
         manifest.attributes("Implementation-Title" to "${archiveBaseName.get()}-${archiveAppendix.get()}")
     }
-    val wasmWasiJar = named("wasmWasiJar", Jar::class) {
+    val wasmWasiJar by existing(Jar::class) {
         manifestAttributes(manifest, "Test")
         manifest.attributes("Implementation-Title" to "${archiveBaseName.get()}-${archiveAppendix.get()}")
     }
-    val assemble = named("assemble") {
+    val assemble by existing {
         dependsOn(jvmJarTasks)
     }
 
@@ -331,7 +334,6 @@ tasks {
                     filter.excludePatterns += "*ContributorTest"
                 }
                 testClassesDirs = testCompilation.output.classesDirs
-
                 when (framework) {
                     JvmTestFramework.JUnit -> useJUnit()
                     JvmTestFramework.JUnit5 -> useJUnitPlatform()
@@ -340,11 +342,11 @@ tasks {
             }
         }
     }
-    val allTests = named("allTests") {
+    val allTests by existing {
         dependsOn(jvmTestTasks)
     }
 
-    val generateProjectStructureMetadata = named("generateProjectStructureMetadata", GenerateProjectStructureMetadata::class) {
+    val generateProjectStructureMetadata by existing(GenerateProjectStructureMetadata::class) {
         val outputTestFile = file("kotlin-project-structure-metadata.beforePatch.json")
         val patchedFile = file("kotlin-project-structure-metadata.json")
 
@@ -372,7 +374,7 @@ tasks {
 }
 
 configurations {
-    val metadataApiElements = getByName("metadataApiElements")
+    val metadataApiElements by getting
     metadataApiElements.outgoing.capability(kotlinTestCapability)
 
     for (framework in jvmTestFrameworks) {
@@ -455,9 +457,9 @@ configurations {
         legacyConfigurationDeps(project)
     }
 
-    val jvmMainApi = getByName("jvmMainApi")
-    val metadataCompilationApi = getByName("metadataCompilationApi")
-    val nativeApiElements = create("nativeApiElements")
+    val jvmMainApi by getting
+    val metadataCompilationApi by configurations.getting
+    val nativeApiElements by creating
     for (artifactName in listOf("kotlin-test-common", "kotlin-test-annotations-common")) {
         dependencies {
             constraints {
@@ -587,10 +589,6 @@ publishing {
     }
 }
 
-tasks.withType<Test>().configureEach {
-    smokeTestConfig = if (testFramework is JUnitPlatformTestFramework) SmokeTestConfig.Default
-    else SmokeTestConfig.Disabled
-}
 
 tasks.withType<GenerateModuleMetadata> {
     val publication = publication.get() as MavenPublication

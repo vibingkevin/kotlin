@@ -20,13 +20,13 @@ KtParameter(8,17): 's: String'
   null
 
 KtTypeReference(11,17): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
 
 KtUserType(11,17): 'String'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -34,8 +34,7 @@ KtUserType(11,17): 'String'
 KtNameReferenceExpression(11,17): 'String'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/String
     ]
@@ -56,7 +55,7 @@ KtBlockExpression(43,60): '{'
   null
 
 KtCallExpression(49,58): 'foo(s = )'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo(): kotlin.Unit
     ]
@@ -64,8 +63,7 @@ KtCallExpression(49,58): 'foo(s = )'
 KtNameReferenceExpression(49,52): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo(): kotlin.Unit
     ]
@@ -82,8 +80,7 @@ KtValueArgumentName(53,54): 's'
 KtNameReferenceExpression(53,54): 's'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       s: kotlin.String
     ]

@@ -11,6 +11,7 @@ import org.gradle.api.plugins.BasePlugin
 import org.gradle.api.plugins.ExtensionContainer
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.internal.unameExecResult
+import org.jetbrains.kotlin.gradle.targets.js.MultiplePluginDeclarationDetector
 import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmPlatformDisambiguator
 import org.jetbrains.kotlin.gradle.targets.web.HasPlatformDisambiguator
 import org.jetbrains.kotlin.gradle.tasks.registerTask
@@ -19,6 +20,8 @@ import org.jetbrains.kotlin.util.capitalizeDecapitalize.toLowerCaseAsciiOnly
 @ExperimentalWasmDsl
 abstract class BinaryenPlugin internal constructor() : Plugin<Project> {
     override fun apply(project: Project) {
+        MultiplePluginDeclarationDetector.detect(project)
+
         project.plugins.apply(BasePlugin::class.java)
 
         val spec = project.extensions.createBinaryenEnvSpec()
@@ -48,6 +51,14 @@ abstract class BinaryenPlugin internal constructor() : Plugin<Project> {
                     .also { conf -> conf.isTransitive = false }
             }
         }
+
+        @Suppress("DEPRECATION_ERROR")
+        project.registerTask<org.jetbrains.kotlin.gradle.tasks.CleanDataTask>(
+            WasmPlatformDisambiguator.extensionName(
+                "binaryen" + org.jetbrains.kotlin.gradle.tasks.CleanDataTask.NAME_SUFFIX,
+                prefix = null,
+            )
+        ) {}
     }
 
     private fun ExtensionContainer.createBinaryenEnvSpec(): BinaryenEnvSpec {

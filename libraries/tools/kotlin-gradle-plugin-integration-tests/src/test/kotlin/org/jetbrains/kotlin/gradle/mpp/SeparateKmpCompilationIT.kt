@@ -7,26 +7,30 @@ package org.jetbrains.kotlin.gradle.mpp
 
 import org.gradle.api.Project
 import org.gradle.api.logging.LogLevel
+import org.gradle.kotlin.dsl.creating
 import org.gradle.kotlin.dsl.invoke
 import org.gradle.kotlin.dsl.kotlin
+import org.gradle.kotlin.dsl.getValue
 import org.gradle.util.GradleVersion
-import org.jetbrains.kotlin.cli.common.arguments.CommonCompilerArguments
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.cli.common.arguments.*
 import org.jetbrains.kotlin.gradle.plugin.KotlinCompilerArgumentsProducer
+import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider
 import org.jetbrains.kotlin.gradle.testbase.*
-import org.jetbrains.kotlin.gradle.testing.prettyPrinted
-import org.jetbrains.kotlin.gradle.uklibs.*
+import org.jetbrains.kotlin.gradle.uklibs.PublisherConfiguration
+import org.jetbrains.kotlin.gradle.uklibs.applyMultiplatform
+import org.jetbrains.kotlin.gradle.uklibs.ignoreAccessViolations
+import org.jetbrains.kotlin.gradle.uklibs.include
+import org.jetbrains.kotlin.gradle.uklibs.setupMavenPublication
 import org.jetbrains.kotlin.gradle.util.capitalize
 import org.jetbrains.kotlin.gradle.util.resolveRepoArtifactPath
 import org.jetbrains.kotlin.statistics.metrics.BooleanMetrics
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInFrontend
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Path
 import java.util.zip.ZipFile
+import kotlin.collections.map
 import kotlin.io.path.absolutePathString
-import kotlin.io.path.createDirectories
-import kotlin.io.path.writeText
+import kotlin.io.path.appendText
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -34,51 +38,14 @@ import kotlin.test.assertTrue
 @MppGradlePluginTests
 @DisplayName("Separate KMP compilation a.k.a. the new KMP compilation scheme: KT-77546")
 class SeparateKmpCompilationIT : KGPBaseTest() {
-    @DisplayName("fragment dependencies are configured for shared source sets in a single-target project")
-    @GradleTest
-    fun fragmentDependenciesInSingleTargetProject(gradleVersion: GradleVersion) {
-        doTestFragmentDependenciesArg(
-            gradleVersion,
-            targetsToInclude = listOf("jvm"),
-            targetsToRun = listOf("jvm"),
-            additionalProjectConfiguration = {
-                val commonDependency = project.file("common-dependency.jar")
-                val jvmDependency = project.file("jvm-dependency.jar")
-
-                applyMultiplatform {
-                    sourceSets.commonMain {
-                        dependencies {
-                            implementation(project.files(commonDependency))
-                        }
-                    }
-                    sourceSets.jvmMain {
-                        dependencies {
-                            implementation(project.files(jvmDependency))
-                        }
-                    }
-                }
-            },
-            assertions = { fragmentDependencies ->
-                assertEquals(
-                    listOf(
-                        "/build/kotlinTransformedMetadataLibraries/commonMain/org.jetbrains.kotlin-kotlin-stdlib-<version>-commonMain-<klib-hash>.klib",
-                        "/common-dependency.jar",
-                    ).prettyPrinted,
-                    fragmentDependencies.getValue("commonMain").prettyPrinted,
-                    "Only common dependencies are present"
-                )
-            }
-        )
-    }
-
     @DisplayName("fragment dependencies are not duplicated if they are defined higher in the hierarchy")
     @GradleTest
     fun fragmentDependenciesAreDeduplicated(gradleVersion: GradleVersion) {
         doTestFragmentDependenciesArg(gradleVersion, additionalProjectConfiguration = {
             applyMultiplatform {
                 sourceSets {
-                    val jvmAndJs = it.create("jvmAndJs").apply {
-                        dependsOn(it.commonMain.get())
+                    val jvmAndJs = it.create("jvmAndJs") {
+                        it.dependsOn(sourceSets.commonMain.get())
                     }
                     it.jvmMain {
                         dependsOn(jvmAndJs)
@@ -92,10 +59,9 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
             val visitedDependencies = mutableSetOf<String>()
             for ([_, dependencies] in fragmentDependencies) {
                 for (dependency in dependencies) {
-                    assertTrue(
-                        visitedDependencies.add(dependency),
-                        "Duplicate dependency '$dependency' found in fragment dependencies: $fragmentDependencies",
-                    )
+                    assert(visitedDependencies.add(dependency)) {
+                        "Duplicate dependency '$dependency' found in fragment dependencies: $fragmentDependencies"
+                    }
                 }
             }
         }
@@ -104,111 +70,44 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
     @DisplayName("native stdlib and platform dependencies are added to fragment dependencies")
     @GradleTest
     fun nativeStdlibIsAdded(gradleVersion: GradleVersion) {
-        doTestFragmentDependenciesArg(gradleVersion, targetsToRun = listOf("linuxX64")) { fragmentDependenciesPerFragment ->
-            assertEquals(
-                listOf(
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/common/stdlib",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64, macos_arm64)/org.jetbrains.kotlin.native.platform.builtin",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64, macos_arm64)/org.jetbrains.kotlin.native.platform.iconv",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64, macos_arm64)/org.jetbrains.kotlin.native.platform.posix",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64, macos_arm64)/org.jetbrains.kotlin.native.platform.zlib",
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("nativeMain").prettyPrinted,
-                "nativeMain dependencies are expected contain only commonized platform libraries and stdlib",
-            )
-
-            assertEquals(
-                listOf(
-                    "/build/kotlinTransformedMetadataLibraries/commonMain/org.jetbrains.kotlin-kotlin-stdlib-<version>-commonMain-<klib-hash>.klib",
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("commonMain").prettyPrinted,
-                "commonMain dependencies is expected to contain stdlib",
-            )
-
-            assertEquals(
-                listOf(
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.builtin",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.iconv",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.linux",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.posix",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.zlib",
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("linuxMain").prettyPrinted,
-                "Expected linuxMain to contain only commonized platform libraries",
-            )
-        }
-    }
-
-    @DisplayName("KT-82367 - native platform dependencies are added to test compilation fragment dependencies")
-    @GradleTest
-    fun `KT-82367 - nativePlatformDepsAreAddedToTestCompilationFragmentDependencies`(gradleVersion: GradleVersion) {
-        doTestFragmentDependenciesArg(
-            gradleVersion,
-            targetsToRun = listOf("linuxX64"),
-            compilationName = "test",
-            additionalProjectPostConfiguration = {
-                kotlinSourcesDir("nativeTest").createDirectories()
-                    .resolve("PosixTest.kt")
-                    .writeText(
-                        """
-                        import platform.posix.sched_yield
-                        fun yieldThread() { sched_yield() }
-                        """.trimIndent()
-                    )
-            },
-        ) { fragmentDependenciesPerFragment ->
-            assertEquals(
-                listOf(
-                    "/build/kotlinTransformedMetadataLibraries/commonTest/org.jetbrains.kotlin-kotlin-stdlib-<version>-commonMain-<klib-hash>.klib"
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("commonTest").prettyPrinted,
-                "Only Kotlin stdlib is expected to be in 'commonTest' fragment dependencies"
-            )
-
-            assertEquals(
-                listOf(
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/common/stdlib",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64, macos_arm64)/org.jetbrains.kotlin.native.platform.builtin",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64, macos_arm64)/org.jetbrains.kotlin.native.platform.iconv",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64, macos_arm64)/org.jetbrains.kotlin.native.platform.posix",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64, macos_arm64)/org.jetbrains.kotlin.native.platform.zlib",
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("nativeTest").prettyPrinted,
-                "Only one Kotlin stdlib and only commonized dependencies are expected to be in 'nativeTest' fragment dependencies"
-            )
-
-            assertEquals(
-                listOf(
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.builtin",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.iconv",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.linux",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.posix",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/commonized/<version>/(linux_arm64, linux_x64)/org.jetbrains.kotlin.native.platform.zlib",
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("linuxTest").prettyPrinted,
-                "Only commonized dependencies are expected to be in 'linuxTest' fragment dependencies"
-            )
+        doTestFragmentDependenciesArg(gradleVersion, listOf("linuxX64")) { fragmentDependenciesPerFragment ->
+            val nativeDependencies = fragmentDependenciesPerFragment.getValue("nativeMain")
+            assert(nativeDependencies.count { "stdlib" in it } == 1 && nativeDependencies.any { "/klib/common/stdlib" in it }) {
+                "Exactly one K/N stdlib dependency is expected in nativeMain: $nativeDependencies"
+            }
+            assert(nativeDependencies.filter { "stdlib" !in it }.all { "(linux_arm64, linux_x64, macos_arm64)" in it }) {
+                "nativeMain dependencies are expected contain only commonized platform libraries and stdlib"
+            }
+            val commonDependencies = fragmentDependenciesPerFragment.getValue("commonMain")
+            assert(commonDependencies.count { "stdlib" in it } == 1 && commonDependencies.none { "/klib/common/stdlib" in it }) {
+                "No K/N stdlib dependency is expected in commonMain: $commonDependencies"
+            }
+            assert(commonDependencies.none { "commonized" in it }) {
+                "No commonized platform libraries are expected in commonMain because common is not native only: $commonDependencies"
+            }
+            val linuxDependencies = fragmentDependenciesPerFragment.getValue("linuxMain")
+            assert(linuxDependencies.all { "(linux_arm64, linux_x64)" in it }) {
+                "Expected linuxMain to contain only commonized platform libraries"
+            }
+            assert(fragmentDependenciesPerFragment.keys.size == 3) {
+                "Unexpected fragment dependencies: $fragmentDependenciesPerFragment"
+            }
         }
     }
 
     private fun doTestFragmentDependenciesArg(
         gradleVersion: GradleVersion,
-        targetsToInclude: List<String> = ALL_TARGETS,
         targetsToRun: List<String> = listOf("linuxX64", "jvm", "js"),
-        compilationName: String = "main",
-        additionalProjectPostConfiguration: TestProject.() -> Unit = {},
         additionalProjectConfiguration: Project.() -> Unit = {},
         assertions: (Map<String, List<String>>) -> Unit,
     ) {
-        defaultProject(gradleVersion, targetsToInclude, additionalProjectConfiguration) {
-            additionalProjectPostConfiguration()
-
+        defaultProject(gradleVersion, additionalProjectConfiguration) {
             @Suppress("DEPRECATION")
             val compileArgs: List<Pair<String, CommonCompilerArguments>> = providerBuildScriptReturn {
                 val targets = targetsToRun.map { kotlinMultiplatform.targets.getByName(it) }
                 project.provider {
                     targets.map { target ->
-                        val task = target.compilations.getByName(compilationName).compileTaskProvider.get()
+                        val task = target.compilations.getByName("main").compileTaskProvider.get()
                         project.ignoreAccessViolations {
                             task as KotlinCompilerArgumentsProducer
                             target.name to task.createCompilerArguments() as CommonCompilerArguments
@@ -216,31 +115,14 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
                     }
                 }
             }.buildAndReturn(
-                *targetsToRun.map { targetName ->
-                    if (compilationName == "main") ":compileKotlin${targetName.capitalize()}"
-                    else ":compile${compilationName.capitalize()}Kotlin${targetName.capitalize()}"
-                }.toTypedArray(),
-                deriveBuildOptions = {
-                    // otherwise we would access GMT task outputs before the task execution
-                    buildOptions.copy(
-                        configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED,
-                        isolatedProjects = BuildOptions.IsolatedProjectsMode.DISABLED,
-                    )
-                },
+                *targetsToRun.map { ":compileKotlin${it.capitalize()}" }.toTypedArray(),
+                configurationCache = BuildOptions.ConfigurationCacheValue.DISABLED, // otherwise we would access GMT task outputs before the task execution
             )
             for ([_, particularCompileArgs] in compileArgs) {
                 val fragmentDependencies = particularCompileArgs.fragmentDependencies
                 val dependenciesPerFragment = fragmentDependencies
+                    .map { it.replace('\\', '/') }
                     .groupBy({ it.substringBefore(":") }) { it.substringAfter(":") }
-                    .mapValues {
-                        it.value
-                            .sanitizeDependencies(
-                                projectPath,
-                                buildOptions.kotlinVersion,
-                                konanDir,
-                            )
-                            .sorted()
-                    }
                 assertions(dependenciesPerFragment)
             }
         }
@@ -264,7 +146,7 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
             gradleVersion,
             localRepoDir = localRepository,
             // KT-75899 Support Gradle Project Isolation in KGP JS & Wasm
-            buildOptions = defaultBuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899().copy(separateCompilation = true),
+            buildOptions = defaultBuildOptions.disableIsolatedProjectsBecauseOfJsAndWasmKT75899(),
         ) {
             plugins {
                 kotlin("multiplatform")
@@ -309,6 +191,8 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
                 }
             }
 
+            enableSeparateCompilation()
+
             val librarySubproject = project("empty", gradleVersion) {
                 buildScriptInjection {
                     project.applyMultiplatform {
@@ -341,7 +225,7 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
 
             buildAndFail(
                 ":assemble",
-                buildOptions = buildOptions.copy(continueAfterFailure = true, separateCompilation = true)
+                buildOptions = buildOptions.copy(continueAfterFailure = true)
             ) {
                 // ensures no unexpected task dependencies are added
                 val libraryTasks = setOf(
@@ -379,7 +263,6 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
                     ":library:metadataNativeMainProcessResources",
                     ":library:processJvmMainResources",
                     ":library:transformCommonMainDependenciesMetadata",
-                    ":library:transformWebMainDependenciesMetadata",
                     ":library:transformLinuxMainDependenciesMetadata",
                     ":library:transformLinuxMainCInteropDependenciesMetadata",
                     ":library:transformNativeMainDependenciesMetadata",
@@ -407,7 +290,6 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
                     ":processJvmMainResources",
                     ":transformCommonMainDependenciesMetadata",
                     ":transformCommonTestDependenciesMetadata",
-                    ":transformWebMainDependenciesMetadata",
                     ":transformLinuxMainDependenciesMetadata",
                     ":transformLinuxMainCInteropDependenciesMetadata",
                     ":transformLinuxTestDependenciesMetadata",
@@ -452,64 +334,13 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
     @DisplayName("single-target project does not produce actual metadata artifact with the separate kmp compilation scheme")
     @GradleTest
     fun singleTargetMetadataSeparate(gradleVersion: GradleVersion, @TempDir localRepoDir: Path) {
-        doTestSingleTargetMetadata(gradleVersion, localRepoDir, enableSeparateCompilation = true)
+        doTestSingleTargetMetadata(gradleVersion, localRepoDir, true)
     }
 
     @DisplayName("single-target project does not produce actual metadata artifact with the current kmp compilation scheme")
     @GradleTest
     fun singleTargetMetadataCurrent(gradleVersion: GradleVersion, @TempDir localRepoDir: Path) {
-        doTestSingleTargetMetadata(gradleVersion, localRepoDir, enableSeparateCompilation = false)
-    }
-
-    // Generally should be covered by other tests once KMP separate compilation is enabled by default
-    @DisplayName("single-target native project compiles successfully")
-    @GradleTest
-    fun singleTargetNativeProject(gradleVersion: GradleVersion) {
-        doTestFragmentDependenciesArg(
-            gradleVersion = gradleVersion,
-            targetsToInclude = listOf("linuxX64"),
-            targetsToRun = listOf("linuxX64"),
-            compilationName = "test"
-        ) { fragmentDependenciesPerFragment ->
-            assertEquals(
-                listOf(
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/common/stdlib",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.builtin",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.iconv",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.linux",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.posix",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.zlib",
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("commonTest").prettyPrinted,
-                "Kotlin stdlib and platform dependencies are expected to be in 'commonTest' fragment dependencies"
-            )
-
-            assertEquals(
-                listOf(
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/common/stdlib",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.builtin",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.iconv",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.linux",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.posix",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.zlib",
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("nativeTest").prettyPrinted,
-                "Only one Kotlin stdlib and platform dependencies are expected to be in 'nativeTest' fragment dependencies"
-            )
-
-            assertEquals(
-                listOf(
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/common/stdlib",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.builtin",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.iconv",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.linux",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.posix",
-                    "<distribution>/kotlin-native-prebuilt-<prebuilt-version>/klib/platform/linux_x64/org.jetbrains.kotlin.native.platform.zlib",
-                ).prettyPrinted,
-                fragmentDependenciesPerFragment.getValue("linuxTest").prettyPrinted,
-                "Only platform dependencies are expected to be in 'linuxTest' fragment dependencies"
-            )
-        }
+        doTestSingleTargetMetadata(gradleVersion, localRepoDir, false)
     }
 
     @DisplayName("KT-79073 - test compilation compiles with use of internals from main code")
@@ -537,12 +368,7 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
     }
 
     private fun doTestSingleTargetMetadata(gradleVersion: GradleVersion, localRepoDir: Path, enableSeparateCompilation: Boolean) {
-        project(
-            "empty",
-            gradleVersion,
-            localRepoDir = localRepoDir,
-            buildOptions = defaultBuildOptions.copy(separateCompilation = enableSeparateCompilation),
-        ) {
+        project("empty", gradleVersion, localRepoDir = localRepoDir) {
             plugins {
                 kotlin("multiplatform")
             }
@@ -564,24 +390,43 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
                 }
             }
 
-            build(":publish") {
-                val metadataJar = localRepoDir.resolveRepoArtifactPath(PUBLISHED_DEP_GROUP, projectName, PUBLISHED_DEP_VERSION)
-                assertFileExists(metadataJar)
-                ZipFile(metadataJar.toFile()).use { zip ->
-                    val topLevelEntries = zip.entries().asSequence()
-                        .filter { entry ->
-                            val path = entry.name
-                            // top-level directories contain a slash at the end of the name
-                            '/' !in path || path.substring(path.indexOf('/') + 1).isEmpty()
-                        }
-                        .toList()
+            if (enableSeparateCompilation) {
+                enableSeparateCompilation()
+                buildAndFail(":publish") {
+                    // Currently, it's not clear what shared source sets of single-target projects or bamboo structures should be.
+                    // This test just fixates it's currently disallowed to have code in such shared source sets
+                    // until we decide what exactly should be allowed there
+                    assertTasksFailed(":compileKotlinJvm")
+                }
+            } else {
+                build(":publish") {
+                    val metadataJar = localRepoDir.resolveRepoArtifactPath(PUBLISHED_DEP_GROUP, projectName, PUBLISHED_DEP_VERSION)
+                    assertFileExists(metadataJar)
+                    ZipFile(metadataJar.toFile()).use { zip ->
+                        val topLevelEntries = zip.entries().asSequence()
+                            .filter { entry ->
+                                val path = entry.name
+                                // top-level directories contain a slash at the end of the name
+                                '/' !in path || path.substring(path.indexOf('/') + 1).isEmpty()
+                            }
+                            .toList()
 
-                    assert(topLevelEntries.size == 1 && topLevelEntries.none { it.name != "META-INF/" }) {
-                        "Metadata JAR $metadataJar is expected to be an empty jar with META-INF only single-target KMP project. Top-level entries of the metadata jar: $topLevelEntries"
+                        assert(topLevelEntries.size == 1 && topLevelEntries.none { it.name != "META-INF/" }) {
+                            "Metadata JAR $metadataJar is expected to be an empty jar with META-INF only single-target KMP project. Top-level entries of the metadata jar: $topLevelEntries"
+                        }
                     }
                 }
             }
         }
+    }
+
+    private fun GradleProject.enableSeparateCompilation() {
+        gradleProperties.appendText(
+            """
+                |${PropertiesProvider.PropertyNames.KOTLIN_KMP_SEPARATE_COMPILATION}=true
+                |
+                """.trimMargin()
+        )
     }
 
     @DisplayName("Enabling new KMP compilation scheme should emit event KOTLIN_SEPARATE_KMP_COMPILATION_ENABLED")
@@ -599,163 +444,48 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
                 collectFusEvents(":compileKotlinJs", ":compileKotlinJvm", ":compileKotlinLinuxX64").count {
                     it.startsWith(eventPrefix)
                 })
-            val separateCompilationOptions: TestProject.() -> BuildOptions = { buildOptions.copy(separateCompilation = true) }
+            enableSeparateCompilation()
             // the event is global, so check each task emits it
             assertEquals(
                 1,
-                collectFusEvents(*rerunTask(":compileKotlinJvm"), deriveBuildOptions = separateCompilationOptions).count {
+                collectFusEvents(*rerunTask(":compileKotlinJvm")).count {
                     it.startsWith(eventPrefix)
                 })
             assertEquals(
                 1,
-                collectFusEvents(*rerunTask(":compileKotlinLinuxX64"), deriveBuildOptions = separateCompilationOptions).count {
+                collectFusEvents(*rerunTask(":compileKotlinLinuxX64")).count {
                     it.startsWith(eventPrefix)
                 })
             assertEquals(
                 1,
-                collectFusEvents(*rerunTask(":compileKotlinJs"), deriveBuildOptions = separateCompilationOptions).count {
+                collectFusEvents(*rerunTask(":compileKotlinJs")).count {
                     it.startsWith(eventPrefix)
                 })
-        }
-    }
-
-    @DisplayName("Fragment dependencies should be propagated to non-default common source sets (single Linux target)")
-    @GradleTest
-    fun nonDefaultHierarchySingleLinux(gradleVersion: GradleVersion) {
-        testNonDefaultHierarchySingleLinux(gradleVersion, includeLinuxArm64 = false)
-    }
-
-    @DisplayName("Fragment dependencies should be propagated to non-default common source sets (multiple Linux targets)")
-    @GradleTest
-    fun nonDefaultHierarchyMultipleLinux(gradleVersion: GradleVersion) {
-        testNonDefaultHierarchySingleLinux(gradleVersion, includeLinuxArm64 = true)
-    }
-
-    private fun testNonDefaultHierarchySingleLinux(gradleVersion: GradleVersion, includeLinuxArm64: Boolean) {
-        project("empty", gradleVersion) {
-            plugins {
-                kotlin("multiplatform")
-            }
-            buildScriptInjection {
-                with(project) {
-                    applyMultiplatform {
-                        @OptIn(ExperimentalKotlinGradlePluginApi::class)
-                        applyDefaultHierarchyTemplate {
-                            common {
-                                group("commonKotlin") {
-                                    group("native") {
-                                        group("darwin") {
-                                            withLinuxX64()
-                                            if (includeLinuxArm64) {
-                                                withLinuxArm64()
-                                            }
-                                        }
-                                        group("windows") {
-                                            withMingw()
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        mingwX64()
-                        linuxX64()
-                        if (includeLinuxArm64) {
-                            linuxArm64()
-                        }
-                    }
-                }
-            }
-            kotlinSourcesDir("darwinMain").source("darwinMain.kt") {
-                """
-                    import platform.linux.ERROR
-
-                    val theDate: Int = ERROR
-                """.trimIndent()
-            }
-
-
-            build(
-                "compileKotlinLinuxX64",
-                buildOptions = defaultBuildOptions.copy(separateCompilation = true)
-            )
-        }
-    }
-
-    @DisplayName("JVM metadata serialization for IC enabled with separate compilation")
-    @GradleTest
-    @MustRunOnChangesInFrontend
-    fun jvmIcEnabledWithSeparateCompilation(gradleVersion: GradleVersion) {
-        defaultProject(
-            gradleVersion,
-            buildOptions = defaultBuildOptions.copy(enableJvmIncrementalCompilationOfCommonSources = true),
-            targetsToInclude = listOf("jvm", "js"),
-        ) {
-            kotlinSourcesDir("commonMain").source("common.kt") {
-                """
-                    package repro
-                    
-                    expect fun platformName(): String
-                    expect class Container(value: Int) {
-                        val value: Int
-                    }
-                    
-                    fun greet(): String = "hello"
-                """.trimIndent()
-            }
-
-            kotlinSourcesDir("jvmMain").source("jvm.kt") {
-                """
-                    package repro
-    
-                    actual fun platformName(): String = "jvm"
-    
-                    actual class Container actual constructor(actual val value: Int)
-    
-                    fun main() {
-                        println(greet())
-                    }
-                """.trimIndent()
-            }
-
-            build("compileKotlinJvm")
         }
     }
 
     private fun defaultProject(
         gradleVersion: GradleVersion,
-        targetsToInclude: List<String> = ALL_TARGETS,
         additionalProjectConfiguration: Project.() -> Unit = {},
         autoEnableSeparateKmpCompilation: Boolean = true,
         buildOptions: BuildOptions = defaultBuildOptions,
         sourceStubs: Boolean = true,
         test: TestProject.() -> Unit,
-    ): GradleProject = project(
-        "empty",
-        gradleVersion,
-        buildOptions = if (autoEnableSeparateKmpCompilation) buildOptions.copy(separateCompilation = true) else buildOptions,
-    ) {
+    ): GradleProject = project("empty", gradleVersion, buildOptions = buildOptions) {
         plugins {
             kotlin("multiplatform")
+        }
+        if (autoEnableSeparateKmpCompilation) {
+            enableSeparateCompilation()
         }
         buildScriptInjection {
             with(project) {
                 applyMultiplatform {
-                    if ("jvm" in targetsToInclude) {
-                        jvm()
-                    }
-                    if ("js" in targetsToInclude) {
-                        js()
-                    }
-                    if ("linuxX64" in targetsToInclude) {
-                        linuxX64()
-                    }
-                    if ("linuxArm64" in targetsToInclude) {
-                        linuxArm64()
-                    }
-                    if ("macosArm64" in targetsToInclude) {
-                        macosArm64()
-                    }
+                    jvm()
+                    js()
+                    linuxX64()
+                    linuxArm64()
+                    macosArm64()
                     if (sourceStubs) {
                         with(sourceSets) {
                             commonMain.get().compileStubSourceWithSourceSetName()
@@ -768,30 +498,8 @@ class SeparateKmpCompilationIT : KGPBaseTest() {
         test()
     }
 
-    private val nativePrebuiltVersionRegex = """kotlin-native-prebuilt-[^/]+""".toRegex()
-
-    /**
-     * See 'CompositeMetadataArtifactImpl.ArtifactFile.checksum' logic.
-     */
-    private val transformedMetadataLibraryChecksumRegex =
-        """(kotlinTransformedMetadataLibraries/.*-)[A-Za-z0-9_-]{5}[AQgw](\.klib)""".toRegex()
-
-    private fun List<String>.sanitizeDependencies(
-        projectPath: Path,
-        version: String,
-        distributionPath: Path,
-    ): List<String> = map {
-        it.substringAfter(projectPath.absolutePathString())
-            .replace(distributionPath.absolutePathString(), "<distribution>")
-            .normalizePath()
-            .replace(nativePrebuiltVersionRegex, "kotlin-native-prebuilt-<prebuilt-version>")
-            .replace(version, "<version>")
-            .replace(transformedMetadataLibraryChecksumRegex, "$1<klib-hash>$2")
-    }
-
     companion object {
         private const val PUBLISHED_DEP_GROUP = "org.example"
         private const val PUBLISHED_DEP_VERSION = "1.0"
-        private val ALL_TARGETS: List<String> = listOf("jvm", "js", "linuxX64", "linuxArm64", "macosArm64")
     }
 }

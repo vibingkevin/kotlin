@@ -33,7 +33,7 @@ object FirWasmJsCastChecker : FirPlatformSpecificCastChecker() {
             ?: FirCastOperatorsChecker.Applicability.APPLICABLE
     }
 
-    private fun FirCastOperatorsChecker.Applicability.isImpossibleCastOrIsCheck(): Boolean =
+    private fun FirCastOperatorsChecker.Applicability.isImpossibleCastOrIsCheck() =
         this == FirCastOperatorsChecker.Applicability.IMPOSSIBLE_CAST || this == FirCastOperatorsChecker.Applicability.IMPOSSIBLE_IS_CHECK
 
     context(context: CheckerContext)

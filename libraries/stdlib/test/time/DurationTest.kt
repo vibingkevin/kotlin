@@ -934,7 +934,7 @@ class DurationTest {
 
         for (valid in validDefaultFormat) {
             assertNotNull(Duration.parseOrNull(valid), "Should parse valid ordering: $valid")
-            val _ = Duration.parse(valid)  // should not throw
+            Duration.parse(valid)  // should not throw
         }
 
         val invalidDefaultFormat = listOf(
@@ -969,7 +969,7 @@ class DurationTest {
 
         for (valid in validIsoFormat) {
             assertNotNull(Duration.parseIsoStringOrNull(valid), "Should parse valid ISO ordering: $valid")
-            val _ = Duration.parseIsoString(valid)  // should not throw
+            Duration.parseIsoString(valid)  // should not throw
         }
 
         val invalidIsoFormat = listOf(

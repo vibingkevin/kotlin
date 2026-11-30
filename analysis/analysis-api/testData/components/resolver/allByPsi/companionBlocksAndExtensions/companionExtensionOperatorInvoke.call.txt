@@ -1,50 +1,50 @@
 KtFile: 'companionExtensionOperatorInvoke.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   null
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtClass(65,72): 'class C'
+KtClass(57,64): 'class C'
   null
 
-KtNamedFunction(74,110): 'companion operator fun C.invoke() {}'
+KtNamedFunction(66,102): 'companion operator fun C.invoke() {}'
   null
 
-KtDeclarationModifierList(74,92): 'companion operator'
+KtDeclarationModifierList(66,84): 'companion operator'
   null
 
-KtTypeReference(97,98): 'C'
+KtTypeReference(89,90): 'C'
   null
 
-KtUserType(97,98): 'C'
+KtUserType(89,90): 'C'
   null
 
-KtNameReferenceExpression(97,98): 'C'
+KtNameReferenceExpression(89,90): 'C'
   null
 
-KtParameterList(105,107): '()'
+KtParameterList(97,99): '()'
   null
 
-KtBlockExpression(108,110): '{}'
+KtBlockExpression(100,102): '{}'
   null
 
-KtNamedFunction(112,150): 'fun usage() {'
+KtNamedFunction(104,142): 'fun usage() {'
   null
 
-KtParameterList(121,123): '()'
+KtParameterList(113,115): '()'
   null
 
-KtBlockExpression(124,150): '{'
+KtBlockExpression(116,142): '{'
   null
 
-KtCallExpression(130,133): 'C()'
-  KaSimpleCallResolutionSuccess:
+KtCallExpression(122,125): 'C()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -57,31 +57,54 @@ KtCallExpression(130,133): 'C()'
         valueParameters = []
         contextParameters = []
         callableId = null
+      typeArgumentsMapping = {}
+      valueArgumentMapping = {}
+
+KtNameReferenceExpression(122,123): 'C'
+  KaCallResolutionSuccess:
+    call = KaSimpleFunctionCall:
+      contextArgumentMapping = {}
+      contextArguments = []
+      dispatchReceiver = null
+      extensionReceiver = null
+      signature = KaFunctionSignature:
+        receiverType = null
+        returnType = test.C
+        symbol = <constructor>(): test.C
+        valueParameters = []
+        contextParameters = []
+        callableId = null
+      typeArgumentsMapping = {}
+      valueArgumentMapping = {}
+
+KtValueArgumentList(123,125): '()'
+  null
+
+KtDotQualifiedExpression(130,140): 'C.invoke()'
+  KaCallResolutionSuccess:
+    call = KaSimpleFunctionCall:
+      contextArgumentMapping = {}
+      contextArguments = []
+      dispatchReceiver = null
+      extensionReceiver = KaExplicitReceiverValue:
+        expression = C
+        isSafeNavigation = false
+        type = kotlin.Unit
+      signature = KaFunctionSignature:
+        receiverType = test.C
+        returnType = kotlin.Unit
+        symbol = test/invoke(<extension receiver>: test.C): kotlin.Unit
+        valueParameters = []
+        contextParameters = []
+        callableId = test/invoke
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(130,131): 'C'
-  KaSimpleCallResolutionSuccess:
-    call = KaSimpleFunctionCall:
-      contextArgumentMapping = {}
-      contextArguments = []
-      dispatchReceiver = null
-      extensionReceiver = null
-      signature = KaFunctionSignature:
-        receiverType = null
-        returnType = test.C
-        symbol = <constructor>(): test.C
-        valueParameters = []
-        contextParameters = []
-        callableId = null
-      typeArgumentsMapping = {}
-      valueArgumentMapping = {}
-
-KtValueArgumentList(131,133): '()'
   null
 
-KtDotQualifiedExpression(138,148): 'C.invoke()'
-  KaSimpleCallResolutionSuccess:
+KtCallExpression(132,140): 'invoke()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -100,11 +123,8 @@ KtDotQualifiedExpression(138,148): 'C.invoke()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(138,139): 'C'
-  null
-
-KtCallExpression(140,148): 'invoke()'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(132,138): 'invoke'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -123,25 +143,5 @@ KtCallExpression(140,148): 'invoke()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(140,146): 'invoke'
-  KaSimpleCallResolutionSuccess:
-    call = KaSimpleFunctionCall:
-      contextArgumentMapping = {}
-      contextArguments = []
-      dispatchReceiver = null
-      extensionReceiver = KaExplicitReceiverValue:
-        expression = C
-        isSafeNavigation = false
-        type = kotlin.Unit
-      signature = KaFunctionSignature:
-        receiverType = test.C
-        returnType = kotlin.Unit
-        symbol = test/invoke(<extension receiver>: test.C): kotlin.Unit
-        valueParameters = []
-        contextParameters = []
-        callableId = test/invoke
-      typeArgumentsMapping = {}
-      valueArgumentMapping = {}
-
-KtValueArgumentList(146,148): '()'
+KtValueArgumentList(138,140): '()'
   null

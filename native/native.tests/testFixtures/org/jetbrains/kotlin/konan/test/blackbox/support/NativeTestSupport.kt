@@ -7,7 +7,6 @@ package org.jetbrains.kotlin.konan.test.blackbox.support
 
 import org.jetbrains.kotlin.config.PartialLinkageConfig
 import org.jetbrains.kotlin.config.PartialLinkageLogLevel
-import org.jetbrains.kotlin.config.nativeBinaryOptions.BinaryOptions
 import org.jetbrains.kotlin.config.nativeBinaryOptions.GC
 import org.jetbrains.kotlin.config.nativeBinaryOptions.GCSchedulerType
 import org.jetbrains.kotlin.konan.target.Distribution
@@ -43,6 +42,8 @@ import kotlin.reflect.KClass
 import kotlin.reflect.KParameter
 import kotlin.reflect.full.findAnnotation
 import kotlin.time.Duration
+
+const val KLIB_IR_INLINER = "klibIrInliner"
 
 class NativeBlackBoxTestSupport : BeforeEachCallback {
     /**
@@ -223,6 +224,11 @@ object NativeTestSupport {
 
         val allocator = computeAllocator(enforcedProperties)
 
+        val pagedAllocator = computePagedAllocator(enforcedProperties)
+
+        val splitBCfile = computeSplitBCfile(enforcedProperties)
+        val enableThinLTO = computeEnableThinLTO(enforcedProperties)
+
         val nativeHome = getOrCreateTestProcessSettings().get<KotlinNativeHome>()
 
         val distribution = Distribution(nativeHome.dir.path)
@@ -237,6 +243,9 @@ object NativeTestSupport {
         output += gcScheduler
         output += binaryOptions
         output += allocator
+        output += pagedAllocator
+        output += splitBCfile
+        output += enableThinLTO
         output += nativeTargets
         output += sanitizer
         output += CacheMode::class to cacheMode
@@ -251,7 +260,7 @@ object NativeTestSupport {
         output += computeCompilerOutputInterceptor(enforcedProperties)
         output += computeBinaryLibraryKind(enforcedProperties)
         output += computeCInterfaceMode(enforcedProperties)
-        output += computeXCTestRunner(enforcedProperties, nativeTargets, binaryOptions)
+        output += computeXCTestRunner(enforcedProperties, nativeTargets)
         output += computeKlibIrInlinerMode(tags)
         // Compute tests timeouts with regard to already calculated properties that may affect execution time
         output += computeTimeouts(enforcedProperties, output)
@@ -283,12 +292,11 @@ object NativeTestSupport {
             default = CompilerOutputInterceptor.DEFAULT
         )
 
-    /*
-     * KT-81022: Tests are performed only with "ON" cross-module IR inliner setting, which is the default since 2.5
-     * This trivial function is kept just for the convenience of trying out compilation without the cross-module IR inliner
-     */
     private fun computeKlibIrInlinerMode(tags: Set<String>): KlibIrInlinerMode =
-        KlibIrInlinerMode.ON
+        if (tags.contains(KLIB_IR_INLINER))
+            KlibIrInlinerMode.ON
+        else
+            KlibIrInlinerMode.OFF
 
     private fun computeGCType(enforcedProperties: EnforcedProperties): GCType =
         ClassLevelProperty.GC_TYPE
@@ -306,17 +314,32 @@ object NativeTestSupport {
             enforcedProperties, { it.split(",") }, emptyList()
         ).let(::ExplicitBinaryOptions)
 
-    private fun computeAllocator(enforcedProperties: EnforcedProperties): Allocator {
-        val paged = ClassLevelProperty.PAGED_ALLOCATOR.readValue(
+    private fun computeAllocator(enforcedProperties: EnforcedProperties): Allocator =
+        ClassLevelProperty.ALLOCATOR.readValue(enforcedProperties, Allocator.values(), default = Allocator.UNSPECIFIED)
+
+    private fun computePagedAllocator(enforcedProperties: EnforcedProperties): PagedAllocator =
+        ClassLevelProperty.PAGED_ALLOCATOR.readValue(
             enforcedProperties,
-            transform = String::toBooleanStrictOrNull,
-            default = null
-        )?.let { if (it) Allocator.PAGED else Allocator.NOT_PAGED }
-        val legacy = ClassLevelProperty.ALLOCATOR.readValue(enforcedProperties, Allocator.values(), default = Allocator.UNSPECIFIED)
-        if (paged != null && legacy != Allocator.UNSPECIFIED) {
-            fail { "Both `pagedAllocator` and `alloc` can't be specified at the same time" }
-        }
-        return paged ?: legacy
+            PagedAllocator.entries.toTypedArray(),
+            default = PagedAllocator.UNSPECIFIED
+        )
+
+    private fun computeSplitBCfile(enforcedProperties: EnforcedProperties): SplitBCfile {
+        val partitions = ClassLevelProperty.SPLIT_BC_FILE.readValue(
+            enforcedProperties,
+            transform = { raw -> raw.toUIntOrNull()?.takeIf { it >= 1u } },
+            default = SplitBCfile.DEFAULT
+        )
+        return SplitBCfile(partitions)
+    }
+
+    private fun computeEnableThinLTO(enforcedProperties: EnforcedProperties): EnableThinLTO {
+        val enabled: Boolean? = ClassLevelProperty.ENABLE_THIN_LTO.readValue(
+            enforcedProperties,
+            transform = { raw -> raw.toBooleanStrictOrNull() },
+            default = null,
+        )
+        return EnableThinLTO(enabled)
     }
 
     private fun computeNativeTargets(enforcedProperties: EnforcedProperties, hostManager: HostManager): KotlinNativeTargets {
@@ -431,18 +454,13 @@ object NativeTestSupport {
         return Timeouts(executionTimeout)
     }
 
-    private fun computeXCTestRunner(
-        enforcedProperties: EnforcedProperties,
-        nativeTargets: KotlinNativeTargets,
-        binaryOptions: ExplicitBinaryOptions,
-    ) = XCTestRunner(
+    private fun computeXCTestRunner(enforcedProperties: EnforcedProperties, nativeTargets: KotlinNativeTargets) = XCTestRunner(
         ClassLevelProperty.XCTEST_FRAMEWORK.readValue(
             enforcedProperties,
             String::toBooleanStrictOrNull,
             default = false
         ),
-        nativeTargets,
-        isMacabi = binaryOptions.getOrNull(BinaryOptions.macabi) ?: false,
+        nativeTargets
     )
 
     private fun computePlatformLibs(enforcedProperties: EnforcedProperties): PlatformLibs {

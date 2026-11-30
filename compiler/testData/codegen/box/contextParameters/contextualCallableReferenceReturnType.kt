@@ -1,8 +1,8 @@
 // LANGUAGE: +ContextParameters +CallableReferencesToContextual
 // DONT_TARGET_EXACT_BACKEND: JS_IR, JS_IR_ES6, WASM_JS, WASM_WASI
 // WITH_REFLECT
-// IGNORE_KLIB_BACKEND_ERRORS_WITH_CUSTOM_SECOND_STAGE: Native,Wasm-JS:2.4
-// ^^^ KT-87445 is fixed in 2.5.0-Beta1
+// IGNORE_BACKEND: JVM_IR, NATIVE
+// ^KT-86452, KT-87390
 
 object O {
     context(s: String, c: Char)

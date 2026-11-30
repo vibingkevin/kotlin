@@ -1,3 +1,4 @@
+@<error>()
 public final class StringWrapper /* StringWrapper*/ {
   @org.jetbrains.annotations.NotNull()
   private final @org.jetbrains.annotations.NotNull() java.lang.String s;
@@ -19,6 +20,7 @@ public final class StringWrapper /* StringWrapper*/ {
   public int hashCode();//  hashCode()
 }
 
+@<error>()
 public final class StringWrapperWrapper /* StringWrapperWrapper*/ {
   @org.jetbrains.annotations.NotNull()
   private final @org.jetbrains.annotations.NotNull() java.lang.String s1;

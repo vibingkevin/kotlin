@@ -33,7 +33,6 @@ import org.jetbrains.kotlin.konan.target.Distribution
 import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.konan.util.DefFile
 import org.jetbrains.kotlin.library.*
-import org.jetbrains.kotlin.library.KotlinAbiVersion.Companion.FIRST_SUPPORTED_COMPILER_VERSION
 import org.jetbrains.kotlin.library.loader.KlibLoader
 import org.jetbrains.kotlin.library.loader.KlibLoaderResult
 import org.jetbrains.kotlin.library.loader.KlibPlatformChecker
@@ -53,7 +52,6 @@ import java.io.File
 import java.nio.file.*
 import java.util.*
 import kotlin.io.path.Path
-import kotlin.io.path.absolute
 import kotlin.io.path.absolutePathString
 
 data class InternalInteropOptions(val generated: String, val natives: String?, val manifest: String? = null,
@@ -333,7 +331,9 @@ private fun processCLib(
         buildNativeIndexImpl(
             library,
             verbose,
-            allowPrecompiledHeaders = nativeLibsDir != null,
+            // PCH is produced by host libclang; target clang (e.g. OHOS cpf-19) cannot consume it.
+            allowPrecompiledHeaders = nativeLibsDir != null &&
+                    File(tool.llvmHome).canonicalFile == File(tool.hostLlvmHome).canonicalFile,
             macroNamesCollectingMode = cinteropArguments.macroCollectionImpl
         )
 
@@ -355,6 +355,7 @@ private fun processCLib(
             allowedOverloadsForCFunctions = def.config.allowedOverloadsForCFunctions.toSet(),
             disableDesignatedInitializerChecks = def.config.disableDesignatedInitializerChecks,
             disableExperimentalAnnotation = cinteropArguments.disableExperimentalAnnotation ?: false,
+            enableUndefinedApiProtection = def.config.enableUndefinedApiProtection,
             target = target,
             cCallMode = cinteropArguments.cCallMode,
             headerMode = cinteropArguments.headerMode,
@@ -382,7 +383,8 @@ private fun processCLib(
             flavor,
             mode,
             libName,
-            allowPrecompiledHeaders = nativeLibsDir != null,
+            allowPrecompiledHeaders = nativeLibsDir != null &&
+                    File(tool.llvmHome).canonicalFile == File(tool.hostLlvmHome).canonicalFile,
             KlibMetadataVersion(cinteropArguments.klibAbiCompatibilityLevel.toCInteropKlibMetadataVersion().toArray())
     )
     val stubIrOutput = run {
@@ -396,7 +398,7 @@ private fun processCLib(
         val driverOptions = StubIrDriver.DriverOptions(
                 entryPoint,
                 moduleName,
-                File(outCFile.absolutePathString()),
+                File(outCFile.absolutePath),
                 outKtFileCreator,
                 cinteropArguments.dumpBridges ?: false,
         )
@@ -412,9 +414,6 @@ private fun processCLib(
             warn("The package value `$oldValue` specified in .def file is overridden with explicit $newValue")
     }
     def.manifestAddendProperties[KLIB_PROPERTY_INTEROP] = "true"
-    if (cinteropArguments.headerMode) {
-        def.manifestAddendProperties[KLIB_PROPERTY_HEADER] = "true"
-    }
     if (stubIrOutput is StubIrDriver.Result.Metadata) {
         def.manifestAddendProperties[KLIB_PROPERTY_IR_PROVIDER] = KLIB_INTEROP_IR_PROVIDER_IDENTIFIER
     }
@@ -447,7 +446,7 @@ private fun processCLib(
             KotlinPlatform.JVM -> {
                 val outOFile = tempFiles.create(libName,".o")
                 val compilerCmd = arrayOf(compiler, *compilerArgs,
-                        "-c", outCFile.absolutePathString(), "-o", outOFile.absolutePathString())
+                        "-c", outCFile.absolutePath, "-o", outOFile.absolutePath)
                 runCmd(compilerCmd, verbose)
                 val linkerOpts =
                         def.config.linkerOpts.toTypedArray() +
@@ -455,10 +454,10 @@ private fun processCLib(
                                 additionalLinkerOpts
                 val outLib = File(nativeLibsDir, System.mapLibraryName(libName))
                 val linkerCmd = arrayOf(linker,
-                        outOFile.absolutePathString(), "-shared", "-o", outLib.absolutePath,
+                        outOFile.absolutePath, "-shared", "-o", outLib.absolutePath,
                         *linkerOpts)
                 runCmd(linkerCmd, verbose)
-                outOFile.absolutePathString()
+                outOFile.absolutePath
             }
             KotlinPlatform.NATIVE if configuration.cCallMode == CCallMode.DIRECT -> {
                 // Don't generate the bitcode (and don't pack it into the resulting klib),
@@ -472,7 +471,7 @@ private fun processCLib(
                 // The source file is passed in via stdin to ensure the output library is deterministic.
                 val compilerCmd = arrayOf(compiler, *compilerArgs,
                         "-emit-llvm", "-x", library.language.clangLanguageName, "-c", "-", "-o", outLib.absolutePath, "-Xclang", "-detailed-preprocessing-record")
-                runCmd(compilerCmd, verbose, redirectInputFile = outCFile.absolute().toFile())
+                runCmd(compilerCmd, verbose, redirectInputFile = File(outCFile.absolutePath))
                 outLib.absolutePath
             }
         }
@@ -531,6 +530,11 @@ private fun checkCCallModeCompatibility(
         cinteropArguments: CInteropArguments,
         def: DefFile
 ) {
+    val indirectModeFlag = "-$CCALL_MODE ${CCallMode.INDIRECT.name.lowercase()}"
+    check(!def.config.enableUndefinedApiProtection || cinteropArguments.cCallMode == CCallMode.INDIRECT) {
+        "enableUndefinedApiProtection= in the .def file is only supported with $indirectModeFlag."
+    }
+
     if (cinteropArguments.cCallMode == CCallMode.INDIRECT) return
 
     /*
@@ -544,27 +548,37 @@ private fun checkCCallModeCompatibility(
     Additionally, regardless of the bitcode inclusion, the compiler also doesn't support generating direct CCalls to
     functions defined through `compileSource`.
     */
-    val flag = "-$CCALL_MODE ${CCallMode.INDIRECT.name.lowercase()}"
     check(def.config.entryPoints.isEmpty()) {
-        "entryPoint= in the .def file is only supported with the legacy mode flag $flag.\n" +
+        "entryPoint= in the .def file is only supported with the legacy mode flag $indirectModeFlag.\n" +
                 "See https://youtrack.jetbrains.com/issue/KT-79747 for more details."
     }
 
     check(cinteropArguments.compileSource.isEmpty()) {
-        "-$COMPILE_SOURCES is only supported with the legacy mode flag $flag.\n" +
+        "-$COMPILE_SOURCES is only supported with the legacy mode flag $indirectModeFlag.\n" +
                 "See https://youtrack.jetbrains.com/issue/KT-79749 for more details."
     }
 }
 
-private fun checkKlibAbiCompatibilityLevel(cinteropArguments: CInteropArguments) =
-        when (val klibAbiCompatibilityLevel = cinteropArguments.klibAbiCompatibilityLevel) {
-            KlibAbiCompatibilityLevel.ABI_LEVEL_2_4 -> {
-                warn("-$KLIB_ABI_COMPATIBILITY_LEVEL $klibAbiCompatibilityLevel will trigger generating KLIB compatible with KLIB ABI version $klibAbiCompatibilityLevel. This is an experimental feature.")
+// TODO (KT-84721): Reconsider how exactly the export in P.V. feature should work in further versions (ex: 2.5.0) if we decide to upgrade LLVM.
+private fun checkKlibAbiCompatibilityLevel(cinteropArguments: CInteropArguments) {
+    val klibAbiCompatibilityLevel = cinteropArguments.klibAbiCompatibilityLevel
+    val cCallMode = cinteropArguments.cCallMode
+
+    when (klibAbiCompatibilityLevel) {
+        KlibAbiCompatibilityLevel.ABI_LEVEL_2_3 -> {
+            check(cCallMode == CCallMode.DIRECT) {
+                "-$CCALL_MODE ${cCallMode.name.lowercase()} is not supported in combination with -$KLIB_ABI_COMPATIBILITY_LEVEL ${klibAbiCompatibilityLevel}\n" +
+                        "Please use -$KLIB_ABI_COMPATIBILITY_LEVEL ${KlibAbiCompatibilityLevel.LATEST_STABLE} or specify -$CCALL_MODE ${CCallMode.DIRECT.name.lowercase()}"
             }
-            KlibAbiCompatibilityLevel.ABI_LEVEL_2_5 -> {
-                // No specific restrictions for now.
-            }
+
+            warn("-$KLIB_ABI_COMPATIBILITY_LEVEL $klibAbiCompatibilityLevel will trigger generating KLIB compatible with KLIB ABI version $klibAbiCompatibilityLevel. This is an experimental feature.")
         }
+
+        KlibAbiCompatibilityLevel.ABI_LEVEL_2_4 -> {
+            // No specific restrictions for now.
+        }
+    }
+}
 
 private fun compileSources(
         nativeLibsDir: String,
@@ -596,7 +610,6 @@ private fun loadLibraries(cinteropArguments: CInteropArguments, target: KonanTar
                 }
         )
         platformChecker(KlibPlatformChecker.Native(target.name))
-        minPermittedAbiVersion(KotlinAbiVersion.FIRST_SUPPORTED, FIRST_SUPPORTED_COMPILER_VERSION)
         maxPermittedAbiVersion(KotlinAbiVersion.CURRENT)
         manifestTransformer(KlibNativeManifestTransformer(target))
     }.load()
@@ -698,13 +711,12 @@ internal fun buildNativeLibrary(
             includes = includes,
             additionalPreambleLines = compilation.additionalPreambleLines,
             compilerArgs = compilation.compilerArgs,
-            headerToIdMapper = HeaderToIdMapper(sysRoot = tool.sysRoot),
+            headerToIdMapper = HeaderToIdMapper(tool.headerIdRootPaths()),
             language = compilation.language,
             excludeSystemLibs = excludeSystemLibs,
             headerExclusionPolicy = headerExclusionPolicy,
             headerFilter = headerFilter,
             objCClassesIncludingCategories = objCClassesIncludingCategories,
-            apiNotesSwiftName = def.config.apiNotesSwiftName,
             allowIncludingObjCCategoriesFromDefFile = def.config.allowIncludingObjCCategoriesFromDefFile,
     )
 }

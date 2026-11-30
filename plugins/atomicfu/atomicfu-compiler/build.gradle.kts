@@ -8,33 +8,35 @@ description = "Atomicfu Compiler Plugin"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     id("d8-configuration")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 // WARNING: Native target is host-dependent. Re-running the same build on another host OS may give a different result.
 val nativeTargetName = HostManager.host.name
 
-val antLauncherJar = configurations.create("antLauncherJar")
-val testJsRuntime = configurations.create("testJsRuntime") {
+val antLauncherJar by configurations.creating
+val testJsRuntime by configurations.creating {
     attributes {
         attribute(Usage.USAGE_ATTRIBUTE, objects.named(KotlinUsages.KOTLIN_RUNTIME))
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
     }
 }
 
-val atomicfuJsClasspath = configurations.create("atomicfuJsClasspath") {
+val atomicfuJsClasspath by configurations.creating {
     attributes {
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
         attribute(KotlinJsCompilerAttribute.jsCompilerAttribute, KotlinJsCompilerAttribute.ir)
     }
 }
 
-val atomicfuJvmClasspath = configurations.create("atomicfuJvmClasspath")
+val atomicfuJvmClasspath by configurations.creating
 
-val atomicfuNativeKlib = configurations.create("atomicfuNativeKlib") {
+val atomicfuNativeKlib by configurations.creating {
     attributes {
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.native)
         // WARNING: Native target is host-dependent. Re-running the same build on another host OS may give a different result.
@@ -44,7 +46,7 @@ val atomicfuNativeKlib = configurations.create("atomicfuNativeKlib") {
     }
 }
 
-val atomicfuJsIrRuntimeForTests = configurations.create("atomicfuJsIrRuntimeForTests") {
+val atomicfuJsIrRuntimeForTests by configurations.creating {
     attributes {
         attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
         attribute(KotlinJsCompilerAttribute.jsCompilerAttribute, KotlinJsCompilerAttribute.ir)
@@ -52,7 +54,7 @@ val atomicfuJsIrRuntimeForTests = configurations.create("atomicfuJsIrRuntimeForT
     }
 }
 
-val atomicfuCompilerPluginForTests = configurations.create("atomicfuCompilerPluginForTests")
+val atomicfuCompilerPluginForTests by configurations.creating
 
 dependencies {
     compileOnly(intellijCore())
@@ -94,6 +96,7 @@ dependencies {
     testImplementation(testFixtures(project(":compiler:incremental-compilation-impl")))
 
     testImplementation(testFixtures(project(":js:js.tests")))
+    testImplementation(libs.junit4)
     testImplementation(kotlinTest())
 
     // Dependencies for Kotlin/Native test infra:
@@ -165,6 +168,8 @@ dependencies {
     }
 
     testImplementation("org.jetbrains.kotlinx:atomicfu:0.25.0")
+
+    testRuntimeOnly(libs.junit.vintage.engine)
 }
 
 optInToExperimentalCompilerApi()
@@ -184,7 +189,7 @@ optInToK1Deprecation()
 testsJar()
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         useJUnitPlatform {
             // Exclude all tests with the "atomicfu-native" tag. They should be launched by another test task.
             excludeTags("atomicfu-native")

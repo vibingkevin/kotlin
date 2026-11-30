@@ -18,21 +18,25 @@ package androidx.compose.compiler.plugins.kotlin.analysis
 
 import androidx.compose.compiler.plugins.kotlin.AbstractComposeDiagnosticsTest
 import org.jetbrains.kotlin.config.*
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.params.ParameterizedClass
-import org.junit.jupiter.params.provider.ValueSource
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.Parameterized
 
-@ParameterizedClass(name = "lv = {0}")
-@ValueSource(strings = ["2.0", "2.1", "2.2", "LATEST_STABLE"])
+@RunWith(Parameterized::class)
 class ComposableDeclarationCheckerTests(
-    languageVersion: String,
+    private val languageVersion: LanguageVersion
 ) : AbstractComposeDiagnosticsTest() {
-    private val languageVersion =
-        if (languageVersion == "LATEST_STABLE") {
+
+    companion object {
+        @JvmStatic
+        @Parameterized.Parameters(name = "lv = {0}")
+        fun parameters() = arrayOf(
+            LanguageVersion.KOTLIN_2_0,
+            LanguageVersion.KOTLIN_2_1,
+            LanguageVersion.KOTLIN_2_2,
             LanguageVersion.LATEST_STABLE
-        } else {
-            LanguageVersion.fromVersionString(languageVersion) ?: error("Unknown language version: $languageVersion")
-        }
+        )
+    }
 
     override fun CompilerConfiguration.updateConfiguration() {
         this.languageVersionSettings = LanguageVersionSettingsImpl(languageVersion, ApiVersion.LATEST_STABLE)
@@ -58,7 +62,7 @@ class ComposableDeclarationCheckerTests(
     
                 @Composable fun A() {}
                 
-                val aCallable: () -> Unit = ::<!INITIALIZER_TYPE_MISMATCH!>A<!>
+                val aCallable: () -> Unit <!INITIALIZER_TYPE_MISMATCH!>=<!> ::A
                 val bCallable: @Composable () -> Unit = ::A
                 val cCallable = ::A
 
@@ -88,7 +92,7 @@ class ComposableDeclarationCheckerTests(
             fun A() {}
                 
             val aCallable: () -> Unit = ::A
-            val bCallable: @Composable () -> Unit = ::<!INITIALIZER_TYPE_MISMATCH!>A<!>
+            val bCallable: @Composable () -> Unit <!INITIALIZER_TYPE_MISMATCH!>=<!> ::A
             val cCallable = ::A
 
             fun doSomething(fn: () -> Unit) { print(fn) }

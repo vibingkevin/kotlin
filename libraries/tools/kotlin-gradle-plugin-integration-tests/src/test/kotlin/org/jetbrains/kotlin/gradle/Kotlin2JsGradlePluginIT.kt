@@ -79,44 +79,6 @@ class Kotlin2JsIrGradlePluginIT : KGPBaseTest() {
         }
     }
 
-    @DisplayName("es2020 target produces ES modules and compiles Long as bigint by default")
-    @GradleTest
-    fun testEs2020TargetProducesEsModulesWithBigIntLongs(gradleVersion: GradleVersion) {
-        project("simple-js-executable", gradleVersion) {
-            projectPath.resolve("src/jsMain/kotlin/Main.kt").writeText(
-                """
-                |package com.example
-                |
-                |fun main() {
-                |    val value: Long = 1234567890123L
-                |    println(value.toString())
-                |}
-                """.trimMargin()
-            )
-            buildScriptInjection {
-                kotlinMultiplatform.js {
-                    compilerOptions {
-                        target.set("es2020")
-                    }
-                }
-            }
-            build("build") {
-                // es2020 implies ES modules, just like es2015, so the output uses the `.mjs` extension.
-                val outputFile = projectPath.resolve("build/js/packages/js-executable/kotlin/js-executable.mjs")
-
-                assertFileExists(outputFile)
-                // es2020 enables `-Xes-long-as-bigint` by default, so Long literals are emitted as bigint (`<value>n`).
-                assertFileContains(outputFile, "1234567890123n")
-
-                val packageJson = projectPath.resolve("build/js/packages/js-executable/")
-                    .resolve(NpmProject.PACKAGE_JSON)
-                    .let { Gson().fromJson(it.readText(), PackageJson::class.java) }
-
-                assertEquals("kotlin/js-executable.mjs", packageJson.main)
-            }
-        }
-    }
-
     @DisplayName("nodejs CLI arguments as main function arguments")
     @GradleTest
     fun testNodeJsMainArguments(gradleVersion: GradleVersion) {
@@ -449,6 +411,8 @@ class Kotlin2JsIrGradlePluginIT : KGPBaseTest() {
         project(
             "js-composite-build",
             gradleVersion,
+            // `:compileKotlinJs` task is not compatible with CC on Gradle 7
+            buildOptions = defaultBuildOptions.disableConfigurationCacheForGradle7(gradleVersion),
         ) {
             fun BuildResult.moduleVersion(rootModulePath: String, moduleName: String): String =
                 projectPath.resolve(rootModulePath).toFile()
@@ -996,13 +960,13 @@ class Kotlin2JsIrGradlePluginIT : KGPBaseTest() {
 
                 val manifestLines = projectPath.resolve("build/classes/kotlin/js/main/default/manifest").readLines()
                 val serializedKlibFingerprint = manifestLines.singleOrNull { it.startsWith("serializedKlibFingerprint=") }
-                assertNotNull(serializedKlibFingerprint, "can not find serializedKlibFingerprint")
+                assertNotNull(serializedKlibFingerprint) { "can not find serializedKlibFingerprint" }
                 assertTrue("bad serializedKlibFingerprint format '$serializedKlibFingerprint'") {
                     Regex("serializedKlibFingerprint=[a-z0-9]+\\.[a-z0-9]+").matches(serializedKlibFingerprint)
                 }
 
                 val serializedIrFileFingerprints = manifestLines.singleOrNull { it.startsWith("serializedIrFileFingerprints=") }
-                assertNotNull(serializedIrFileFingerprints, "can not find serializedIrFileFingerprints")
+                assertNotNull(serializedIrFileFingerprints) { "can not find serializedIrFileFingerprints" }
                 assertTrue("bad serializedIrFileFingerprints format '$serializedIrFileFingerprints'") {
                     // kotlin2JsIrICProject has 2 files
                     Regex("serializedIrFileFingerprints=[a-z0-9]+\\.[a-z0-9]+ [a-z0-9]+\\.[a-z0-9]+").matches(serializedIrFileFingerprints)
@@ -2037,6 +2001,16 @@ class Kotlin2JsIrGradlePluginIT : KGPBaseTest() {
                 assertTasksFailed(":kotlinNpmInstall")
                 assertOutputContains("someSpecialException")
             }
+        }
+    }
+
+    @DisplayName("nodejs up-to-date check works")
+    @GradleTest
+    fun testNodeJsAndYarnDownload(gradleVersion: GradleVersion) {
+        project("cleanTask", gradleVersion) {
+            build("checkDownloadedFolder")
+
+            build("checkIfLastModifiedNotNow", "--rerun-tasks")
         }
     }
 

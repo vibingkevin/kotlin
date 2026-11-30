@@ -16,7 +16,7 @@
 
 package androidx.compose.compiler.plugins.kotlin
 
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 /**
  * This test merely ensures that code gen changes are evaluated against potentially
@@ -181,7 +181,7 @@ class LambdaMemoizationRegressionTests : AbstractIrTransformTest() {
     )
 
     @Test
-    fun memoizationOfDefaultGenericComposable() = verifyGoldenComposeIrTransform(
+    fun memoizationOfEmptyComposable() = verifyGoldenComposeIrTransform(
         source = """
         import androidx.compose.runtime.*
 

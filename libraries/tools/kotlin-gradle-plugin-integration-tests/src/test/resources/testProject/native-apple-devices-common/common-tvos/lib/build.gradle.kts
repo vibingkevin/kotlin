@@ -13,21 +13,21 @@ repositories {
 
 kotlin {
     tvosArm64("tvosLibArm64")
-    tvosSimulatorArm64("tvosLibSimulatorArm64")
+    tvosX64("tvosLibX64")
 
     tvosArm64("tvosLibArm64") {
         logger.lifecycle("Configuring ${this.name}")
     }
 
-    tvosSimulatorArm64("tvosLibSimulatorArm64") {
+    tvosX64("tvosLibX64") {
         logger.lifecycle("Configuring ${this.name}")
     }
 
     sourceSets {
         val tvosLibMain = create("tvosLibMain")
-        val tvosLibSimulatorArm64Main = getByName("tvosLibSimulatorArm64Main")
+        val tvosLibX64Main = getByName("tvosLibX64Main")
         val tvosLibArm64Main = getByName("tvosLibArm64Main")
-        tvosLibSimulatorArm64Main.dependsOn(tvosLibMain)
+        tvosLibX64Main.dependsOn(tvosLibMain)
         tvosLibArm64Main.dependsOn(tvosLibMain)
     }
 }

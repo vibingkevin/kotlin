@@ -116,7 +116,9 @@ internal object TestDataManagerRunner {
             }
 
             LauncherFactory.openSession().use { launcherSession ->
-                discoverAndRunTests(testClassPattern, testDataPath, goldenOnly, incremental, launcherSession = launcherSession)
+                context(launcherSession) {
+                    discoverAndRunTests(testClassPattern, testDataPath, goldenOnly, incremental)
+                }
             }
 
             println("\nTest data management complete.")

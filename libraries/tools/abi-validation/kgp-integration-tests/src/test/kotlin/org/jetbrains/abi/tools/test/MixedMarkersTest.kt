@@ -6,7 +6,7 @@
 package org.jetbrains.abi.tools.test
 
 import org.jetbrains.abi.tools.test.api.*
-import kotlin.test.Test
+import org.junit.Test
 
 class MixedMarkersTest : BaseKotlinGradleTest() {
 

@@ -15,6 +15,7 @@
  */
 
 import org.jetbrains.kotlin.DeletingSync
+import org.jetbrains.kotlin.CrtEnablementKt
 import org.jetbrains.kotlin.NativeFullCrossDistKt
 import org.jetbrains.kotlin.konan.target.*
 import org.jetbrains.kotlin.CopySamples
@@ -38,6 +39,7 @@ import java.security.MessageDigest
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
 }
 
@@ -61,7 +63,7 @@ def cacheableTargetNames = platformManager.hostPlatform.cacheableTargets
 def nativeDistribution = NativeDistributionKt.getNativeDistribution(project)
 
 configurations {
-    register("commonSources")
+    commonSources
 
     runtimeBitcode {
         canBeConsumed = false
@@ -110,11 +112,13 @@ dependencies {
     nativeLibs project(':kotlin-native:common:env')
     nativeLibs project(':kotlin-native:common:files')
     nativeLibs project(':kotlin-native:llvmInterop')
+    nativeLibs project(':kotlin-native:llvmInteropOhos')
     nativeLibs project(':kotlin-native:libclangInterop')
     nativeLibs project(':kotlin-native:Interop:Runtime')
 
     // declared to be included in verification-metadata.xml
     implicitDependencies("org.jetbrains.kotlin:kotlin-native-prebuilt:$bootstrapKotlinVersion:macos-aarch64@tar.gz")
+    implicitDependencies("org.jetbrains.kotlin:kotlin-native-prebuilt:$bootstrapKotlinVersion:macos-x86_64@tar.gz")
     implicitDependencies("org.jetbrains.kotlin:kotlin-native-prebuilt:$bootstrapKotlinVersion:linux-x86_64@tar.gz")
     implicitDependencies("org.jetbrains.kotlin:kotlin-native-prebuilt:$bootstrapKotlinVersion:windows-x86_64@zip")
 }
@@ -155,15 +159,15 @@ tasks.register("distNativeSources", Zip) {
                 .inject { t1, t2 -> t1 + t2 }
     }
     into('nativeWasmMain') {
-        from(project.project(":kotlin-stdlib").isolated.projectDirectory.dir('native-wasm/src/'))
+        from(project(":kotlin-stdlib").file('native-wasm/src/'))
     }
     into('nativeWasmWasiMain') {
-        from(project.project(":kotlin-stdlib").isolated.projectDirectory.dir('native-wasm/wasi/'))
+        from(project(":kotlin-stdlib").file('native-wasm/wasi/'))
     }
     into('nativeMain') {
-        from(project.project(':kotlin-native:runtime').isolated.projectDirectory.dir('src/main/kotlin'))
-        from(project.project(':kotlin-native:Interop:Runtime').isolated.projectDirectory.dir('src/main/kotlin'))
-        from(project.project(':kotlin-native:Interop:Runtime').isolated.projectDirectory.dir('src/native/kotlin'))
+        from(project(':kotlin-native:runtime').file('src/main/kotlin'))
+        from(project(':kotlin-native:Interop:Runtime').file('src/main/kotlin'))
+        from(project(':kotlin-native:Interop:Runtime').file('src/native/kotlin'))
     }
 }
 
@@ -197,7 +201,7 @@ tasks.register("distDef", Sync) {
     dependsOn ":kotlin-native:platformLibs:updateDefFileDependencies"
 
     platformManager.targetValues.each { target ->
-        from(it.project.project(":kotlin-native:platformLibs").isolated.projectDirectory.dir("src/platform/${target.family.name().toLowerCase()}")) {
+        from(project(":kotlin-native:platformLibs").file("src/platform/${target.family.name().toLowerCase()}")) {
             into target.visibleName
             include '**/*.def'
         }
@@ -222,8 +226,11 @@ tasks.register("distStdlibCache") {
 }
 
 tasks.register("distStdlib", Sync) {
-    FileCollection nativeStdlibConf = configurations.detachedConfiguration(dependencies.project(path: ":kotlin-native:runtime", configuration: "nativeStdlib"))
-    from(nativeStdlibConf)
+    from(project(":kotlin-native:runtime")
+            .tasks
+            .named("nativeStdlib")
+            .map { it.outputs.files }
+    )
     into(nativeDistribution.map { it.stdlib })
 }
 
@@ -249,6 +256,7 @@ tasks.register("distCompilerFingerprint", PrepareDistributionFingerprint) {
     input.from(tasks.named("distNativeLibs"))
     input.from(tasks.named("distCompilerJars"))
     input.from(tasks.named("distKonanProperties"))
+    input.from(tasks.named("distTools"))
 
     output = nativeDistribution.map { it.compilerFingerprint }
 
@@ -256,9 +264,18 @@ tasks.register("distCompilerFingerprint", PrepareDistributionFingerprint) {
 }
 
 tasks.register("distTools", Sync) {
-    from(it.project.project(':kotlin-native:llvmDebugInfoC').isolated.projectDirectory.file('src/scripts/konan_lldb.py'))
-    from(it.project.project(':kotlin-native:utilities').isolated.projectDirectory.file('env_blacklist'))
+    from(project(':kotlin-native:llvmDebugInfoC').file('src/scripts/konan_lldb.py'))
+    from(project(':kotlin-native:utilities').file('env_blacklist'))
+    // The reference SSH scheduler stays in-tree only; production uses a user-provided thinLtoDistributor.
+    from(project(':kotlin-native:libllvmext').tasks.named('buildKonanLto').map {
+        it.outputs.files
+    })
 
+    filesMatching('konan-lto') {
+        permissions {
+            unix('0755')
+        }
+    }
     into(nativeDistribution.map { it.tools })
 }
 
@@ -295,7 +312,8 @@ tasks.register("distKonanProperties", PrepareKonanProperties) {
     output = nativeDistribution.map { it.konanProperties }
     compilerVersion = kotlinBuildProperties.kotlinVersion.get()
     llvmVariants.put(HostManager.host, LLVMDistributionKind.ESSENTIALS)
-    llvmProperties.set(LLVMDistributionSourceKt.getAsProperties(LLVMDistributionSourceKt.getLlvmDistributionSource(project)))
+    llvmProperties.set(LLVMDistributionSourceKt.getAsProperties(LLVMDistributionSourceKt.getLlvmDistributionSource(project)) +
+        LLVMDistributionSourceKt.getLlvmOhosDistributionProperties(project))
 }
 
 tasks.register("crossDistRuntime") {
@@ -308,7 +326,9 @@ tasks.register("crossDistPlatformLibs") {
 
 tasks.register("crossDistStdlibCache") {
     dependsOn.addAll(targetList.findAll { it in cacheableTargetNames }.collect { "${it}StdlibCache" })
-    dependsOn.addAll(targetList.findAll { it in cacheableTargetNames }.collect { "${it}StdlibCacheOpt" })
+    dependsOn.addAll(targetList.findAll { 
+        it in cacheableTargetNames && platformManager.targetByName(it).family != org.jetbrains.kotlin.konan.target.Family.OHOS
+    }.collect { "${it}StdlibCacheOpt" })
     // Make sure any tasks depending on this one see cleaned-up distribution.
     mustRunAfter("distInvalidateStaleCaches")
 }
@@ -339,6 +359,9 @@ targetList.each { target ->
         dependsOn ":kotlin-native:distStdlib"
         dependsOn "${target}CrossDistBitcodeCopy"
         dependsOn "${target}CrossDistRuntimeFingerprint"
+        if (target in ["ohos_arm64", "macos_arm64"]) {
+            dependsOn ":kotlin-native:runtime:copyStubObjsToDist"
+        }
     }
 
     tasks.register("${target}PlatformLibs") {
@@ -351,7 +374,8 @@ targetList.each { target ->
     }
 
     if (target in cacheableTargetNames) {
-        [false, true].each { optimizationsEnabled ->
+        def isOhos = platformManager.targetByName(target).family == org.jetbrains.kotlin.konan.target.Family.OHOS
+        (isOhos ? [false] : [false, true]).each { optimizationsEnabled ->
             def optSuffix = optimizationsEnabled ? "Opt" : ""
             tasks.register("${target}StdlibCache${optSuffix}", Sync) {
                 dependsOn "distStdlib"
@@ -363,9 +387,7 @@ targetList.each { target ->
 
                 def cacheFlavor = UtilsKt.cacheFlavor(target, optimizationsEnabled)
                 def cacheName = NativeDistribution.cacheDirectoryName("stdlib", !optimizationsEnabled)
-                from(it.project.project(":kotlin-native:runtime").isolated
-                        .projectDirectory
-                        .dir("build/cache/$target/$cacheFlavor/$cacheName")) {
+                from(project(":kotlin-native:runtime").layout.buildDirectory.dir("cache/$target/$cacheFlavor/$cacheName")) {
                     include('**')
                 }
             }
@@ -376,11 +398,74 @@ targetList.each { target ->
         dependsOn "${target}CrossDistRuntime", "distCompiler"
         if (target in cacheableTargetNames) {
             dependsOn "${target}StdlibCache"
-            dependsOn "${target}StdlibCacheOpt"
+            if (platformManager.targetByName(target).family != org.jetbrains.kotlin.konan.target.Family.OHOS) {
+                dependsOn "${target}StdlibCacheOpt"
+            }
         }
         // Make sure any tasks depending on this one see cleaned-up distribution.
         mustRunAfter("distInvalidateStaleCaches")
     }
+}
+
+def commonRtDir = rootProject.file("third-party/common-rt")
+def commonRtSources = fileTree(commonRtDir) {
+    include "build.sh", "common_components/**", "common_interfaces/**",
+            "libpandabase/**", "standalone_support/**",
+            "third_party_bounds_checking_function/**"
+}
+def ensureCommonRtSynced = {
+    def buildSh = new File(commonRtDir, "build.sh")
+    if (!buildSh.isFile()) {
+        throw new GradleException(
+                "third-party/common-rt is not synced (missing build.sh). " +
+                "Initialize the pinned submodule with git submodule update --init --recursive third-party/common-rt.")
+    }
+}
+def wireLibCrtIntoDist = { String target, String buildTaskName, File stagedLibCrt ->
+    def copyTaskName = "${target}CrossDistLibCrtCopy"
+    tasks.register(copyTaskName, Copy) {
+        group = "build"
+        description = "Stage libcrt.so into dist/konan/targets/${target}/native/."
+        dependsOn(buildTaskName)
+        from(stagedLibCrt)
+        into(nativeDistribution.map { it.runtime(target) })
+    }
+    tasks.named("${target}CrossDistRuntime").configure { dependsOn(copyTaskName) }
+    tasks.named("${target}CrossDistRuntimeFingerprint").configure {
+        input.from(tasks.named(copyTaskName))
+    }
+    tasks.named("${target}CrossDistBitcodeCopy").configure { preserve { include "libcrt.so" } }
+}
+
+// The standalone libcrt producer targets OHOS arm64.
+if ("ohos_arm64" in targetList && CrtEnablementKt.resolveEnableCrt(project, platformManager.targetByName("ohos_arm64"))) {
+    def ohosPlatform = platformManager.platform(platformManager.targetByName("ohos_arm64"))
+    def stagedLibCrt = layout.buildDirectory.file("libcrt/ohos_arm64/libcrt.so").get().asFile
+    tasks.register("buildLibCrt", Exec) {
+        group = "build"
+        description = "Build libcrt.so from third-party/common-rt for ohos_arm64 (pinned LLVM toolchain)."
+        def hostTargetName = HostManager.host.name
+        def hostTaskName = hostTargetName.substring(0, 1).toUpperCase(Locale.ROOT) + hostTargetName.substring(1)
+        dependsOn(":kotlin-native:dependencies:nativeDependencies${hostTaskName}")
+        dependsOn(":kotlin-native:dependencies:nativeDependenciesOhos_arm64")
+        workingDir = commonRtDir
+        def hookOn = CrtEnablementKt.resolveEnableHook(project, platformManager.targetByName("ohos_arm64"))
+        def buildArgs = ["--ohos-llvm=${ohosPlatform.absoluteTargetToolchain}",
+                         "--ohos-sysroot=${ohosPlatform.absoluteTargetSysRoot}",
+                         "--hook_enable=${hookOn}",
+                         "--out=${stagedLibCrt.parentFile}"]
+        commandLine((PlatformInfo.isWindows() ? ["sh", "build.sh"] : ["./build.sh"]) + buildArgs)
+        inputs.files(commonRtSources).withPropertyName("commonRtSources")
+        inputs.property("hookEnable", hookOn)
+        outputs.file(stagedLibCrt)
+        outputs.cacheIf { false }
+        doFirst { ensureCommonRtSynced() }
+        doLast {
+            if (!stagedLibCrt.isFile()) throw new GradleException(
+                    "common-rt ohos build did not produce ${stagedLibCrt.absolutePath}")
+        }
+    }
+    wireLibCrtIntoDist("ohos_arm64", "buildLibCrt", stagedLibCrt)
 }
 
 tasks.register("distPlatformLibs") {
@@ -490,7 +575,7 @@ void configurePackingLicensesToBundle(AbstractArchiveTask task, boolean contains
         into "${task.archiveBaseName.get()}-${task.archiveVersion.get()}"
     }
 
-    task.from(new File(project.rootDir, "license")) {
+    task.from(project.rootProject.file("license")) {
         into "${task.archiveBaseName.get()}-${task.archiveVersion.get()}/licenses"
     }
 }
@@ -511,6 +596,12 @@ tasks.named("bundlePrebuilt").configure {
 }
 
 configure([bundleRegular, bundlePrebuilt]) {
+    filesMatching('**/tools/konan-lto') {
+        permissions {
+            unix('0755')
+        }
+    }
+
     if (mergeCrossBundleTask == null) {
         dependsOn("crossDist")
         dependsOn("crossDistStdlibCache")
@@ -644,7 +735,7 @@ tasks.register("copy_samples") {
     dependsOn 'copySamples'
 }
 tasks.register("copySamples", CopySamples) {
-    destinationDir = file('build/samples-under-test')
+    destinationDir file('build/samples-under-test')
 }
 
 compilationDatabase {
@@ -690,9 +781,7 @@ String platformName(KonanTarget target) {
 }
 
 Map<KonanTarget, File> createConfigurations(List<File> bundles) {
-    def hostTargets = platformManager.enabledByHost.keySet().findAll {
-        it.name != 'macos_x64'
-    } as Set
+    def hostTargets = platformManager.enabledByHost.keySet()
     def result = hostTargets.collectEntries { target ->
         [ (target): bundles.find { it.name.contains(platformName(target)) }]
     }
@@ -721,11 +810,12 @@ KotlinBuildPublishingPluginKt.configureDefaultPublishing(
 )
 
 tasks.named("clean", Delete) {
+    dependsOn subprojects.collect { it.tasks.matching { it.name == "clean" } }
     it.delete(nativeDistribution.map { it.root })
     it.delete(layout.buildDirectory)
     it.delete(bundle.outputs.files)
     it.delete("${projectDir}/compile_commands.json")
-    it.delete("${rootDir}/test.output") // Clean up after legacy test infrastructure
+    it.delete(rootProject.file("test.output").absolutePath) // Clean up after legacy test infrastructure
 }
 
 publishing {

@@ -5,7 +5,7 @@
 
 package org.jetbrains.kotlin.abi.tools
 
-import kotlin.test.Test
+import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNotEquals
@@ -23,17 +23,17 @@ class KlibTargetNameTest {
         assertFailsWith<IllegalArgumentException> { KlibTarget.parse("a.") }
         assertFailsWith<IllegalArgumentException> { KlibTarget.parse(".a") }
 
-        KlibTarget.parse("a.b").let {
+        KlibTarget.parse("a.b").also {
             assertEquals("b", it.configurableName)
             assertEquals("a", it.targetName)
         }
 
-        KlibTarget.parse("a.a").let {
+        KlibTarget.parse("a.a").also {
             assertEquals("a", it.configurableName)
             assertEquals("a", it.targetName)
         }
 
-        KlibTarget.parse("a").let {
+        KlibTarget.parse("a").also {
             assertEquals("a", it.configurableName)
             assertEquals("a", it.targetName)
         }
@@ -65,6 +65,12 @@ class KlibTargetNameTest {
             KlibTarget.parse("androidNativeArm64.androidNativeArm64"),
             KlibTarget.parse("androidNativeArm64")
         )
+    }
+
+    @Test
+    fun ohosKonanTargetsAreMapped() {
+        assertEquals(KlibTarget("ohosArm64"), KlibTarget.fromKonanTargetName("ohos_arm64"))
+        assertEquals(KlibTarget("ohosX64"), KlibTarget.fromKonanTargetName("ohos_x64"))
     }
 
     @Test

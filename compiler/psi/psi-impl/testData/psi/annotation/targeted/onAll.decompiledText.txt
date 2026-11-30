@@ -10,9 +10,6 @@ My.class:
   // Implementation of methods is not available
 
   public final class My public constructor(@Default x: kotlin.Int) {
-      @Default
-      @field:Default
-      public final val x: kotlin.Int /* compiled code */
-          @Default
-          public final get
+      @Default @field:Default public final val x: kotlin.Int /* compiled code */
+          @Default public final get
   }

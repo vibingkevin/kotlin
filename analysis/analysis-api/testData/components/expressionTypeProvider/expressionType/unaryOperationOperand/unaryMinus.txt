@@ -1,3 +1,0 @@
-expression: x
-expression PSI: KtNameReferenceExpression
-type: kotlin.Int

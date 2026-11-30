@@ -221,10 +221,10 @@ public abstract interface class org/jetbrains/kotlin/analysis/api/components/KaC
 	public abstract fun argument (Lorg/jetbrains/kotlin/analysis/api/types/KaTypeProjection;)V
 	public static synthetic fun argument$default (Lorg/jetbrains/kotlin/analysis/api/components/KaClassTypeBuilder;Lorg/jetbrains/kotlin/analysis/api/types/KaType;Lorg/jetbrains/kotlin/types/Variance;ILjava/lang/Object;)V
 	public abstract fun getArguments ()Ljava/util/List;
-	public abstract synthetic fun getNullability ()Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
+	public abstract fun getNullability ()Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
 	public abstract fun isMarkedNullable ()Z
 	public abstract fun setMarkedNullable (Z)V
-	public abstract synthetic fun setNullability (Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;)V
+	public abstract fun setNullability (Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;)V
 }
 
 public abstract interface class org/jetbrains/kotlin/analysis/api/components/KaDataFlowProvider : org/jetbrains/kotlin/analysis/api/components/KaSessionComponent {
@@ -451,38 +451,38 @@ public final class org/jetbrains/kotlin/analysis/api/components/KaTypeCreatorKt 
 
 public abstract interface class org/jetbrains/kotlin/analysis/api/components/KaTypeInformationProvider : org/jetbrains/kotlin/analysis/api/components/KaSessionComponent {
 	public fun getCanBeNull (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun getExpandedSymbol (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol;
+	public fun getExpandedSymbol (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol;
 	public abstract fun getFullyExpandedType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 	public abstract fun getHasFlexibleNullability (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isAnyType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isAnyType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public abstract fun isArrayOrPrimitiveArray (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isBooleanType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isByteType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isCharSequenceType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isCharType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isClassType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;Lorg/jetbrains/kotlin/name/ClassId;)Z
+	public fun isBooleanType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isByteType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isCharSequenceType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isCharType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isClassType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;Lorg/jetbrains/kotlin/name/ClassId;)Z
 	public abstract fun isDenotable (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isDoubleType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isFloatType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isFunctionType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isDoubleType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isFloatType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isFunctionType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public abstract fun isFunctionalInterface (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isIntType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isKFunctionType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isKSuspendFunctionType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isLongType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isIntType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isKFunctionType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isKSuspendFunctionType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isLongType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public abstract fun isMarkedNullable (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public abstract fun isNestedArray (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isNothingType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isNothingType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public abstract fun isNullable (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isPrimitive (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isShortType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isStringType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isSuspendFunctionType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isUByteType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isUIntType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isULongType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isUShortType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public abstract fun isUnitType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isPrimitive (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isShortType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isStringType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isSuspendFunctionType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isUByteType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isUIntType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isULongType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isUShortType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
+	public fun isUnitType (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 }
 
 public final class org/jetbrains/kotlin/analysis/api/components/KaTypeInformationProviderKt {
@@ -490,10 +490,10 @@ public final class org/jetbrains/kotlin/analysis/api/components/KaTypeInformatio
 }
 
 public abstract interface class org/jetbrains/kotlin/analysis/api/components/KaTypeParameterTypeBuilder : org/jetbrains/kotlin/analysis/api/components/KaTypeBuilder {
-	public abstract synthetic fun getNullability ()Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
+	public abstract fun getNullability ()Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
 	public abstract fun isMarkedNullable ()Z
 	public abstract fun setMarkedNullable (Z)V
-	public abstract synthetic fun setNullability (Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;)V
+	public abstract fun setNullability (Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;)V
 }
 
 public abstract interface class org/jetbrains/kotlin/analysis/api/components/KaTypeProvider : org/jetbrains/kotlin/analysis/api/components/KaSessionComponent {
@@ -506,6 +506,7 @@ public abstract interface class org/jetbrains/kotlin/analysis/api/components/KaT
 	public abstract fun getCommonSupertype (Ljava/lang/Iterable;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 	public fun getCommonSupertype ([Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 	public abstract fun getDefaultType (Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassifierSymbol;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
+	public synthetic fun getDefaultType (Lorg/jetbrains/kotlin/analysis/api/symbols/KaNamedClassSymbol;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 	public fun getDirectSupertypes (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lkotlin/sequences/Sequence;
 	public abstract fun getDispatchReceiverType (Lorg/jetbrains/kotlin/analysis/api/symbols/KaCallableSymbol;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 	public abstract fun getReceiverType (Lorg/jetbrains/kotlin/psi/KtDoubleColonExpression;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
@@ -513,7 +514,7 @@ public abstract interface class org/jetbrains/kotlin/analysis/api/components/KaT
 	public abstract fun hasCommonSubtypeWith (Lorg/jetbrains/kotlin/analysis/api/types/KaType;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public fun lowerBoundIfFlexible (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 	public fun upperBoundIfFlexible (Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
-	public synthetic fun withNullability (Lorg/jetbrains/kotlin/analysis/api/types/KaType;Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
+	public fun withNullability (Lorg/jetbrains/kotlin/analysis/api/types/KaType;Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 	public abstract fun withNullability (Lorg/jetbrains/kotlin/analysis/api/types/KaType;Z)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 }
 
@@ -774,7 +775,7 @@ public abstract interface class org/jetbrains/kotlin/analysis/api/resolution/KaE
 	public abstract fun isSafeNavigation ()Z
 }
 
-public abstract interface class org/jetbrains/kotlin/analysis/api/resolution/KaFunctionCall : org/jetbrains/kotlin/analysis/api/resolution/KaCallableMemberCall, org/jetbrains/kotlin/analysis/api/resolution/KaSimpleCall {
+public abstract interface class org/jetbrains/kotlin/analysis/api/resolution/KaFunctionCall : org/jetbrains/kotlin/analysis/api/resolution/KaCallableMemberCall, org/jetbrains/kotlin/analysis/api/resolution/KaSingleCall {
 	public fun getArgumentMapping ()Ljava/util/Map;
 	public abstract fun getCombinedArgumentMapping ()Ljava/util/Map;
 	public abstract fun getContextArgumentMapping ()Ljava/util/Map;
@@ -834,7 +835,7 @@ public abstract interface class org/jetbrains/kotlin/analysis/api/resolution/KaS
 	public abstract fun getCall ()Lorg/jetbrains/kotlin/analysis/api/resolution/KaCall;
 }
 
-public abstract interface class org/jetbrains/kotlin/analysis/api/resolution/KaVariableAccessCall : org/jetbrains/kotlin/analysis/api/resolution/KaCallableMemberCall, org/jetbrains/kotlin/analysis/api/resolution/KaSimpleCall {
+public abstract interface class org/jetbrains/kotlin/analysis/api/resolution/KaVariableAccessCall : org/jetbrains/kotlin/analysis/api/resolution/KaCallableMemberCall, org/jetbrains/kotlin/analysis/api/resolution/KaSingleCall {
 	public abstract fun getKind ()Lorg/jetbrains/kotlin/analysis/api/resolution/KaVariableAccessCall$Kind;
 	public abstract fun getPartiallyAppliedSymbol ()Lorg/jetbrains/kotlin/analysis/api/resolution/KaPartiallyAppliedSymbol;
 }
@@ -923,12 +924,7 @@ public final class org/jetbrains/kotlin/analysis/api/symbols/AdditionalKDocResol
 }
 
 public abstract interface class org/jetbrains/kotlin/analysis/api/symbols/KaAdditionalKDocResolutionProvider {
-	public static final field Companion Lorg/jetbrains/kotlin/analysis/api/symbols/KaAdditionalKDocResolutionProvider$Companion;
 	public abstract fun resolveKdocFqName (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/name/FqName;Lorg/jetbrains/kotlin/psi/KtElement;)Ljava/util/Collection;
-}
-
-public final class org/jetbrains/kotlin/analysis/api/symbols/KaAdditionalKDocResolutionProvider$Companion {
-	public final fun getEP_NAME ()Lcom/intellij/openapi/extensions/ExtensionPointName;
 }
 
 public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaAnonymousFunctionSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaFunctionSymbol {
@@ -938,8 +934,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaAnonymousFunct
 	public final fun getHasStableParameterNames ()Z
 	public final fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
 	public final fun getModality ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolModality;
-	public final fun getTypeParameters ()Ljava/util/List;
-	public final fun getVisibility ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolVisibility;
 	public final fun isActual ()Z
 	public final fun isExpect ()Z
 	public final fun isExternal ()Z
@@ -953,7 +947,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaAnonymousObjec
 	public final fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
 	public final fun getModality ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolModality;
 	public final fun getName ()Lorg/jetbrains/kotlin/name/Name;
-	public final fun getTypeParameters ()Ljava/util/List;
 	public final fun getVisibility ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolVisibility;
 	public final fun isActual ()Z
 	public final fun isExpect ()Z
@@ -968,9 +961,9 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaBackingFieldSy
 	public final fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
 	public final fun getModality ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolModality;
 	public final fun getName ()Lorg/jetbrains/kotlin/name/Name;
+	public fun getOrigin ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolOrigin;
 	public abstract fun getOwningProperty ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaKotlinPropertySymbol;
 	public final fun getReceiverParameter ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaReceiverParameterSymbol;
-	public final fun getTypeParameters ()Ljava/util/List;
 	public final fun getVisibility ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolVisibility;
 	public final fun isActual ()Z
 	public final fun isDelegated ()Z
@@ -986,7 +979,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaCallableSymbol
 	public abstract fun getContextParameters ()Ljava/util/List;
 	public abstract fun getReceiverParameter ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaReceiverParameterSymbol;
 	public abstract fun getReturnType ()Lorg/jetbrains/kotlin/analysis/api/types/KaType;
-	public abstract fun getTypeParameters ()Ljava/util/List;
 	public abstract fun isExtension ()Z
 }
 
@@ -1023,7 +1015,6 @@ public final class org/jetbrains/kotlin/analysis/api/symbols/KaClassKind : java/
 public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaClassifierSymbol {
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
 	public abstract fun getClassId ()Lorg/jetbrains/kotlin/name/ClassId;
-	public abstract fun getTypeParameters ()Ljava/util/List;
 }
 
 public final class org/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbolKt {
@@ -1041,7 +1032,7 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaClassifierSymb
 	public abstract fun getName ()Lorg/jetbrains/kotlin/name/Name;
 }
 
-public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaConstructorSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaFunctionSymbol {
+public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaConstructorSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaFunctionSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaTypeParameterOwnerSymbol {
 	public fun <init> ()V
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
 	public final fun getCallableId ()Lorg/jetbrains/kotlin/name/CallableId;
@@ -1093,7 +1084,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaEnumEntrySymbo
 	public final fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
 	public final fun getModality ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolModality;
 	public final fun getReceiverParameter ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaReceiverParameterSymbol;
-	public final fun getTypeParameters ()Ljava/util/List;
 	public final fun getVisibility ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolVisibility;
 	public final fun isActual ()Z
 	public final fun isDelegated ()Z
@@ -1120,7 +1110,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaJavaFieldSymbo
 	public final fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
 	public final fun getModality ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolModality;
 	public final fun getReceiverParameter ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaReceiverParameterSymbol;
-	public final fun getTypeParameters ()Ljava/util/List;
 	public final fun isActual ()Z
 	public final fun isDelegated ()Z
 	public final fun isExpect ()Z
@@ -1132,7 +1121,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaJavaFieldSymbo
 public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaKotlinPropertySymbol : org/jetbrains/kotlin/analysis/api/symbols/KaPropertySymbol {
 	public fun <init> ()V
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
-	public abstract fun getPrimaryConstructorParameter ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaValueParameterSymbol;
 	public abstract fun isConst ()Z
 	public abstract fun isLateInit ()Z
 }
@@ -1153,7 +1141,7 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaLocalVariableS
 	public abstract fun isLateInit ()Z
 }
 
-public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaNamedClassSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol, org/jetbrains/kotlin/analysis/api/base/KaContextReceiversOwner, org/jetbrains/kotlin/analysis/api/symbols/markers/KaNamedSymbol {
+public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaNamedClassSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol, org/jetbrains/kotlin/analysis/api/base/KaContextReceiversOwner, org/jetbrains/kotlin/analysis/api/symbols/markers/KaNamedSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaTypeParameterOwnerSymbol {
 	public fun <init> ()V
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
 	public abstract fun getCompanionObject ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaNamedClassSymbol;
@@ -1163,7 +1151,7 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaNamedClassSymb
 	public abstract fun isInner ()Z
 }
 
-public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaNamedFunctionSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaFunctionSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaNamedSymbol {
+public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaNamedFunctionSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaFunctionSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaNamedSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaTypeParameterOwnerSymbol {
 	public fun <init> ()V
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
 	public abstract fun isBuiltinFunctionInvoke ()Z
@@ -1190,8 +1178,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaParameterSymbo
 	public final fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
 	public final fun getModality ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolModality;
 	public final fun getReceiverParameter ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaReceiverParameterSymbol;
-	public final fun getTypeParameters ()Ljava/util/List;
-	public final fun getVisibility ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolVisibility;
 	public final fun isActual ()Z
 	public final fun isDelegated ()Z
 	public final fun isExpect ()Z
@@ -1205,9 +1191,10 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaPropertyAccess
 	public final fun getContextParameters ()Ljava/util/List;
 	public abstract fun getHasBody ()Z
 	public final fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
-	public final fun getTypeParameters ()Ljava/util/List;
 	public final fun isActual ()Z
 	public abstract fun isDefault ()Z
+	public fun isExpect ()Z
+	public fun isExtension ()Z
 	public abstract fun isInline ()Z
 	public abstract fun isNotDefault ()Z
 	public abstract fun isOverride ()Z
@@ -1227,7 +1214,7 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaPropertySetter
 	public final fun getValueParameters ()Ljava/util/List;
 }
 
-public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaPropertySymbol : org/jetbrains/kotlin/analysis/api/symbols/KaVariableSymbol {
+public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaPropertySymbol : org/jetbrains/kotlin/analysis/api/symbols/KaVariableSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaTypeParameterOwnerSymbol {
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
 	public abstract fun getBackingFieldSymbol ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaBackingFieldSymbol;
 	public abstract fun getGetter ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaPropertyGetterSymbol;
@@ -1248,7 +1235,7 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaReceiverParame
 	public abstract fun getOwningCallableSymbol ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaCallableSymbol;
 }
 
-public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaSamConstructorSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaFunctionSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaNamedSymbol {
+public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaSamConstructorSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaFunctionSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaNamedSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaTypeParameterOwnerSymbol {
 	public fun <init> ()V
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
 	public final fun getContextParameters ()Ljava/util/List;
@@ -1270,11 +1257,9 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaScriptSymbol :
 
 public abstract interface class org/jetbrains/kotlin/analysis/api/symbols/KaSymbol : org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeOwner {
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
-	public abstract fun getAnchorPsi ()Lcom/intellij/psi/PsiElement;
 	public abstract fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
 	public abstract fun getOrigin ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolOrigin;
 	public abstract fun getPsi ()Lcom/intellij/psi/PsiElement;
-	public abstract fun getRealPsi ()Lcom/intellij/psi/PsiElement;
 }
 
 public final class org/jetbrains/kotlin/analysis/api/symbols/KaSymbolKt {
@@ -1381,11 +1366,12 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaSyntheticJavaP
 	public abstract fun getJavaGetterSymbol ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaNamedFunctionSymbol;
 	public abstract fun getJavaSetterSymbol ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaNamedFunctionSymbol;
 	public final fun getLocation ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolLocation;
+	public fun getOrigin ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbolOrigin;
 	public final fun isDelegated ()Z
 	public final fun isFromPrimaryConstructor ()Z
 }
 
-public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaTypeAliasSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaNamedSymbol {
+public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaTypeAliasSymbol : org/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaNamedSymbol, org/jetbrains/kotlin/analysis/api/symbols/markers/KaTypeParameterOwnerSymbol {
 	public fun <init> ()V
 	public abstract fun createPointer ()Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
 	public abstract fun getExpandedType ()Lorg/jetbrains/kotlin/analysis/api/types/KaType;
@@ -1412,7 +1398,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/KaValueParameter
 	public fun getGeneratedPrimaryConstructorProperty ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaKotlinPropertySymbol;
 	public abstract fun getHasDefaultValue ()Z
 	public abstract fun getName ()Lorg/jetbrains/kotlin/name/Name;
-	public fun getPrimaryConstructorProperty ()Lorg/jetbrains/kotlin/analysis/api/symbols/KaKotlinPropertySymbol;
 	public abstract fun isCrossinline ()Z
 	public abstract fun isImplicitLambdaParameter ()Z
 	public abstract fun isNoinline ()Z
@@ -1452,7 +1437,6 @@ public final class org/jetbrains/kotlin/analysis/api/symbols/SymbolRelationsKt {
 	public static final fun getAllOverriddenSymbols (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaCallableSymbol;)Lkotlin/sequences/Sequence;
 	public static final fun getContainingDeclaration (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbol;)Lorg/jetbrains/kotlin/analysis/api/symbols/KaDeclarationSymbol;
 	public static final fun getContainingFile (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbol;)Lorg/jetbrains/kotlin/analysis/api/symbols/KaFileSymbol;
-	public static final fun getContainingModule (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbol;)Lorg/jetbrains/kotlin/analysis/api/projectStructure/KaModule;
 	public static final fun getContainingSymbol (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbol;)Lorg/jetbrains/kotlin/analysis/api/symbols/KaSymbol;
 	public static final fun getDirectlyOverriddenSymbols (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaCallableSymbol;)Lkotlin/sequences/Sequence;
 	public static final fun getFakeOverrideOriginal (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaCallableSymbol;)Lorg/jetbrains/kotlin/analysis/api/symbols/KaCallableSymbol;
@@ -1460,7 +1444,6 @@ public final class org/jetbrains/kotlin/analysis/api/symbols/SymbolRelationsKt {
 	public static final fun getIntersectionOverriddenSymbols (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaCallableSymbol;)Ljava/util/List;
 	public static final fun getSamConstructor (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassLikeSymbol;)Lorg/jetbrains/kotlin/analysis/api/symbols/KaSamConstructorSymbol;
 	public static final fun getSealedClassInheritors (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaNamedClassSymbol;)Ljava/util/List;
-	public static final fun getTypeParameters (Lorg/jetbrains/kotlin/analysis/api/symbols/KaDeclarationSymbol;)Ljava/util/List;
 	public static final fun isDirectSubClassOf (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol;Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol;)Z
 	public static final fun isSubClassOf (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol;Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol;)Z
 }
@@ -1494,8 +1477,8 @@ public abstract class org/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbo
 }
 
 public final class org/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointerKt {
-	public static final synthetic fun symbolPointer (Lkotlin/jvm/functions/Function1;)Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
-	public static final synthetic fun symbolPointerDelegator (Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;Lkotlin/jvm/functions/Function2;)Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
+	public static final fun symbolPointer (Lkotlin/jvm/functions/Function1;)Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
+	public static final fun symbolPointerDelegator (Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;Lkotlin/jvm/functions/Function2;)Lorg/jetbrains/kotlin/analysis/api/symbols/pointers/KaSymbolPointer;
 }
 
 public final class org/jetbrains/kotlin/analysis/api/symbols/pointers/SymbolPointersKt {
@@ -1546,7 +1529,7 @@ public abstract interface class org/jetbrains/kotlin/analysis/api/types/KaClassT
 
 public abstract class org/jetbrains/kotlin/analysis/api/types/KaDefinitelyNotNullType : org/jetbrains/kotlin/analysis/api/types/KaType {
 	public fun <init> ()V
-	public final synthetic fun getNullability ()Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
+	public final fun getNullability ()Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
 	public abstract fun getOriginal ()Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 }
 
@@ -1566,7 +1549,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/types/KaFlexibleType : o
 public abstract class org/jetbrains/kotlin/analysis/api/types/KaFunctionType : org/jetbrains/kotlin/analysis/api/types/KaClassType, org/jetbrains/kotlin/analysis/api/base/KaContextReceiversOwner {
 	public fun <init> ()V
 	public abstract fun getArity ()I
-	public abstract fun getContextParameterTypes ()Ljava/util/List;
 	public abstract fun getHasReceiver ()Z
 	public abstract fun getParameterTypes ()Ljava/util/List;
 	public abstract fun getReceiverType ()Lorg/jetbrains/kotlin/analysis/api/types/KaType;
@@ -1616,7 +1598,7 @@ public final class org/jetbrains/kotlin/analysis/api/types/KaSubtypingErrorTypeP
 
 public abstract interface class org/jetbrains/kotlin/analysis/api/types/KaType : org/jetbrains/kotlin/analysis/api/annotations/KaAnnotated, org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeOwner {
 	public abstract fun getAbbreviation ()Lorg/jetbrains/kotlin/analysis/api/types/KaUsualClassType;
-	public abstract synthetic fun getNullability ()Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
+	public abstract fun getNullability ()Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
 }
 
 public abstract interface class org/jetbrains/kotlin/analysis/api/types/KaTypeArgumentWithVariance : org/jetbrains/kotlin/analysis/api/types/KaTypeProjection {
@@ -1652,7 +1634,7 @@ public final class org/jetbrains/kotlin/analysis/api/types/KaTypeNullability : j
 }
 
 public final class org/jetbrains/kotlin/analysis/api/types/KaTypeNullability$Companion {
-	public final synthetic fun create (Z)Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
+	public final fun create (Z)Lorg/jetbrains/kotlin/analysis/api/types/KaTypeNullability;
 }
 
 public abstract class org/jetbrains/kotlin/analysis/api/types/KaTypeParameterType : org/jetbrains/kotlin/analysis/api/types/KaType {
@@ -1673,7 +1655,6 @@ public abstract class org/jetbrains/kotlin/analysis/api/types/KaUsualClassType :
 }
 
 public final class org/jetbrains/kotlin/analysis/api/types/TypeInformationKt {
-	public static final fun getClassId (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/name/ClassId;
 	public static final fun getExpandedSymbol (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/analysis/api/symbols/KaClassSymbol;
 	public static final fun getFullyExpandedType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Lorg/jetbrains/kotlin/analysis/api/types/KaType;
 	public static final fun getHasFlexibleNullability (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
@@ -1686,11 +1667,8 @@ public final class org/jetbrains/kotlin/analysis/api/types/TypeInformationKt {
 	public static final fun isDenotable (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isDoubleType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isFloatType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public static final fun isFunctionType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isFunctionalInterface (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isIntType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public static final fun isKFunctionType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public static final fun isKSuspendFunctionType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isLongType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isMarkedNullable (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isNestedArray (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
@@ -1699,7 +1677,6 @@ public final class org/jetbrains/kotlin/analysis/api/types/TypeInformationKt {
 	public static final fun isPrimitive (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isShortType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isStringType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
-	public static final fun isSuspendFunctionType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isUByteType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isUIntType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z
 	public static final fun isULongType (Lorg/jetbrains/kotlin/analysis/api/KaSession;Lorg/jetbrains/kotlin/analysis/api/types/KaType;)Z

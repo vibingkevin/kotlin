@@ -23,12 +23,14 @@ import org.jetbrains.kotlin.js.backend.ast.metadata.sideEffects
 import org.jetbrains.kotlin.js.backend.ast.metadata.synthetic
 import org.jetbrains.kotlin.js.inline.util.collectFreeVariables
 
-internal class RedundantVariableDeclarationElimination(private val root: JsStatement) : FunctionPostProcessorStep() {
+internal class RedundantVariableDeclarationElimination(private val root: JsStatement) {
     private val usages = mutableSetOf<JsName>()
+    private var hasChanges = false
 
-    override fun apply() {
+    fun apply(): Boolean {
         analyze()
         perform()
+        return hasChanges
     }
 
     private fun analyze() {

@@ -1,5 +1,4 @@
 KaAnonymousObjectSymbol:
-  anchorPsi: KtObjectDeclaration
   annotations: []
   classId: null
   classKind: ANONYMOUS_OBJECT
@@ -10,8 +9,6 @@ KaAnonymousObjectSymbol:
   modality: FINAL
   name: null
   origin: SOURCE
-  psi: KtObjectDeclaration
-  realPsi: KtObjectDeclaration
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -23,7 +20,6 @@ KaAnonymousObjectSymbol:
       ]
       type: A<kotlin/Int>
   ]
-  typeParameters: []
   visibility: LOCAL
   getContainingFileSymbol: KaFileSymbol(anonymousObjectInInvalidPosition.kt)
   getContainingModule: KaSourceModule "Sources of main"

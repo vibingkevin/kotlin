@@ -1,3 +1,0 @@
-value: kotlin.String
-
-val value: kotlin.String

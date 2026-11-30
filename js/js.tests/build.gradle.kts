@@ -9,6 +9,7 @@ import java.util.*
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     kotlin("plugin.serialization")
@@ -18,7 +19,8 @@ plugins {
     // id("swc-configuration")
     id("nodejs-configuration")
     id("java-test-fixtures")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 val cacheRedirectorEnabled = findProperty("cacheRedirectorEnabled")?.toString()?.toBoolean() == true
@@ -30,7 +32,7 @@ node {
     distBaseUrl.set(null as String?)
 }
 
-val testJsRuntime = configurations.create("testJsRuntime") {
+val testJsRuntime by configurations.creating {
     attributes {
         attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category.LIBRARY))
         attribute(Usage.USAGE_ATTRIBUTE, objects.named(KotlinUsages.KOTLIN_RUNTIME))
@@ -43,6 +45,7 @@ dependencies {
     testFixturesApi(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter.api)
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.vintage.engine)
 
     testFixturesApi(protobufFull())
     testFixturesApi(testFixtures(project(":compiler:tests-common")))
@@ -66,6 +69,7 @@ dependencies {
     testFixturesApi(project(":compiler:incremental-compilation-impl"))
     testFixturesImplementation(project(":kotlin-util-klib-metadata"))
     testFixturesImplementation(project(":wasm:wasm.frontend"))
+    testImplementation(libs.junit4)
     testFixturesApi(testFixtures(project(":kotlin-build-common")))
     testFixturesApi(testFixtures(project(":generators:test-generator")))
 
@@ -84,6 +88,8 @@ dependencies {
     testRuntimeOnly(project(":compiler:ir.backend.common"))
     testRuntimeOnly(project(":kotlin-util-klib-abi"))
     testRuntimeOnly(commonDependency("org.fusesource.jansi", "jansi"))
+
+    testRuntimeOnly(libs.junit.vintage.engine)
 
     // these dependencies shouldn't be exposed to other modules
     // to avoid potential clashes in cases when another module
@@ -128,7 +134,7 @@ fun Test.setUpJsBoxTests() {
 
 fun Test.forwardProperties() {
     val rootLocalProperties = Properties().apply {
-        File(rootDir, "local.properties").takeIf { it.exists() }?.inputStream()?.use {
+        rootProject.file("local.properties").takeIf { it.isFile }?.inputStream()?.use {
             load(it)
         }
     }
@@ -157,7 +163,7 @@ projectTests {
         setUpJsBoxTests()
     }
 
-    testTask("invalidationTest", skipInLocalBuild = true) {
+    testTask("invalidationTest", jUnitMode = JUnitMode.JUnit5, skipInLocalBuild = true) {
         useJsIrBoxTests(buildDir = layout.buildDirectory)
         include("org/jetbrains/kotlin/incremental/*")
         forwardProperties()
@@ -202,14 +208,14 @@ val testJsFile = testDataDir.resolve("test.js")
 val packageJsonFile = testDataDir.resolve("package.json")
 val packageLockJsonFile = testDataDir.resolve("package-lock.json")
 
-val prepareNpmTestData = tasks.register<Copy>("prepareNpmTestNpmData") {
+val prepareNpmTestData by task<Copy> {
     from(testJsFile)
     from(packageJsonFile)
     from(packageLockJsonFile)
     into(node.nodeProjectDir)
 }
 
-val npmInstall = tasks.named("npmInstall", NpmTask::class) {
+val npmInstall by tasks.getting(NpmTask::class) {
     val packageLockFile = testDataDir.resolve("package-lock.json")
 
     inputs.file(node.nodeProjectDir.file("package.json"))
@@ -228,7 +234,7 @@ val npmInstall = tasks.named("npmInstall", NpmTask::class) {
 
 tasks.processTestFixturesResources.configure {
     from(project.layout.projectDirectory.dir("_additionalFilesForTests"))
-    from(project(":compiler").isolated.projectDirectory.dir("testData/debug")) {
+    from(project(":compiler").layout.projectDirectory.dir("testData/debug")) {
         into("debugTestHelpers")
         include("jsTestHelpers/")
     }

@@ -1,3 +1,4 @@
+// LANGUAGE: +CollectionLiterals
 // RUN_PIPELINE_TILL: FRONTEND
 
 fun <K> select(vararg k: K): K = k[0]

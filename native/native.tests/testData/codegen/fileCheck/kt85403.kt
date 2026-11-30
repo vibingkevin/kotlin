@@ -1,8 +1,6 @@
 // TARGET_BACKEND: NATIVE
 // FILECHECK_STAGE: CStubs
 // FREE_COMPILER_ARGS: -Xbinary=genericSafeCasts=true
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_ONLY_DIST
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_EVERYWHERE
 
 // KT-85403: reading a top-level val (a trivial getter) inside an `if (x is T)` branch dropped
 // the branch's path predicate in CastsOptimization, so the control flow merge after the `if`
@@ -41,7 +39,8 @@ fun bar(x: B): Int {
     }
 }
 
-// CHECK-LABEL: define ptr @"kfun:#box(){}kotlin.String"
+// CHECK-STACKMAP-LABEL: define ptr addrspace(1) @"kfun:#box(){}kotlin.String"
+// CHECK-NOSTACKMAP-LABEL: define ptr @"kfun:#box(){}kotlin.String"
 fun box(): String {
     if (foo(A1()) != 1) return "fail 1"
     if (foo(A()) != 0) return "fail 2"

@@ -22,6 +22,7 @@ import org.gradle.api.tasks.Optional
 import org.jetbrains.kotlin.cli.common.arguments.K2NativeCompilerArguments
 import org.jetbrains.kotlin.commonizer.KonanDistribution
 import org.jetbrains.kotlin.compilerRunner.*
+import org.jetbrains.kotlin.compilerRunner.getNativeDebuginfoMinify
 import org.jetbrains.kotlin.gradle.InternalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.*
 import org.jetbrains.kotlin.gradle.internal.UsesClassLoadersCachingBuildService
@@ -37,8 +38,16 @@ import org.jetbrains.kotlin.gradle.plugin.statistics.UsesBuildFusService
 import org.jetbrains.kotlin.gradle.report.UsesBuildMetricsService
 import org.jetbrains.kotlin.gradle.targets.native.DisableNativeCacheSettings
 import org.jetbrains.kotlin.gradle.targets.native.UsesKonanPropertiesBuildService
+import org.jetbrains.kotlin.gradle.targets.native.dependenciesUrlOverrideArguments
+import org.jetbrains.kotlin.gradle.targets.native.ic.remote.resolveNativeIcRemoteCompilerArgs
+import org.jetbrains.kotlin.gradle.targets.native.ic.remote.toCompilerArgumentsWithFreshTokens
 import org.jetbrains.kotlin.gradle.targets.native.internal.getOriginalPlatformLibrariesForTargetWithKonanDistribution
 import org.jetbrains.kotlin.gradle.targets.native.tasks.CompilerPluginData
+import org.jetbrains.kotlin.gradle.targets.native.tasks.copyOhosLibCrt
+import org.jetbrains.kotlin.gradle.targets.native.tasks.pgoProfileUsePaths
+import org.jetbrains.kotlin.gradle.targets.native.tasks.resolvePgoProfileUseArgument
+import org.jetbrains.kotlin.gradle.targets.native.tasks.resolvePgoProfileUseBinaryOptions
+import org.jetbrains.kotlin.gradle.targets.native.tasks.shouldCopyOhosLibCrt
 import org.jetbrains.kotlin.gradle.targets.native.toolchain.KotlinNativeFromToolchainProvider
 import org.jetbrains.kotlin.gradle.targets.native.toolchain.KotlinNativeProvider
 import org.jetbrains.kotlin.gradle.targets.native.toolchain.NoopKotlinNativeProvider
@@ -47,7 +56,10 @@ import org.jetbrains.kotlin.gradle.utils.*
 import org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeCompilerRunner
 import org.jetbrains.kotlin.internal.compilerRunner.native.KotlinNativeToolRunner
 import org.jetbrains.kotlin.konan.target.CompilerOutputKind
+import org.jetbrains.kotlin.konan.target.Family
 import org.jetbrains.kotlin.konan.target.HostManager
+import org.jetbrains.kotlin.konan.target.KonanTarget
+import org.jetbrains.kotlin.project.model.LanguageSettings
 import org.jetbrains.kotlin.tooling.core.KotlinToolingVersion
 import org.jetbrains.kotlin.tooling.core.toKotlinVersion
 import org.jetbrains.kotlin.util.capitalizeDecapitalize.toLowerCaseAsciiOnly
@@ -145,6 +157,14 @@ constructor(
         binary.buildType.name.lowercase(Locale.ROOT).replaceFirstChar { it.titlecase(Locale.ROOT) }
     }
 
+    @Suppress("DEPRECATION_ERROR")
+    @Deprecated(
+        message = "Use toolOptions to configure the task",
+        level = DeprecationLevel.ERROR,
+    )
+    @get:Internal
+    val languageSettings: LanguageSettings = compilation.defaultSourceSet.languageSettings
+
     @get:Internal
     internal val disableCache: Provider<Boolean> = objects.propertyWithConvention(
         simpleKotlinNativeVersion
@@ -182,6 +202,15 @@ constructor(
         object NonCacheableTarget : CacheSettingsInput
         data class Configured(val kind: NativeCacheKind) : CacheSettingsInput
     }
+
+    @Suppress("unused", "UNCHECKED_CAST")
+    @Deprecated(
+        message = "Use toolOptions.freeCompilerArgs",
+        level = DeprecationLevel.ERROR,
+        replaceWith = ReplaceWith("toolOptions.freeCompilerArgs.get()")
+    )
+    @get:Internal
+    val additionalCompilerOptions: Provider<Collection<String>> = toolOptions.freeCompilerArgs as Provider<Collection<String>>
 
     @Suppress("DEPRECATION_ERROR")
     @Deprecated(KOTLIN_OPTIONS_AS_TOOLS_DEPRECATION_MESSAGE)
@@ -283,6 +312,15 @@ constructor(
         PropertiesProvider(project).nativeEnableReleaseBinaryCache,
     )
 
+    /**
+     * Non-secret remote IC settings captured at configuration time.
+     * Tokens are re-read from `$GRADLE_USER_HOME/gradle.properties` on each task execution.
+     */
+    private val remoteIcCompilerArgs =
+        if (cacheSettings.icEnabled) resolveNativeIcRemoteCompilerArgs(project) else null
+
+    private val nativeDebuginfoMinifyValue: Boolean? = project.getNativeDebuginfoMinify()
+
     override fun createCompilerArguments(context: CreateCompilerArgumentsContext) = context.create<K2NativeCompilerArguments> {
         val compilerPlugins = listOfNotNull(
             compilerPluginClasspath?.let { CompilerPluginData(it, compilerPluginOptions) },
@@ -303,11 +341,31 @@ constructor(
             args.generateTestRunner = processTests
             args.mainPackage = entryPoint
             args.singleLinkerArguments = (linkerOpts + additionalLinkerOpts).toTypedArray()
-            args.binaryOptions = binaryOptions.map { (key, value) -> "$key=$value" }.toTypedArray()
+            args.binaryOptions = resolvePgoProfileUseBinaryOptions(binaryOptions, pgoProfileUseBaseDir)
+                .map { (key, value) -> "$key=$value" }.toTypedArray()
+            if (nativeDebuginfoMinifyValue != null && konanTarget.family != Family.OHOS) {
+                logger.warn(
+                    "kotlin.native.debuginfo.minify: This property is used to remove unreferenced debug information and compress debug information. " +
+                            "This option only applies to OHOS targets."
+                )
+            }
+            args.nativeDebuginfoMinify = nativeDebuginfoMinifyValue
             args.staticFramework = isStaticFramework
             args.konanDataDir = kotlinNativeProvider.get().konanDataDir.orNull
+            val nativeDebuginfoMinifyFromCli = toolOptions.freeCompilerArgs.get().any { it.startsWith("-Xnative-debuginfo-minify") }
+            if (nativeDebuginfoMinifyFromCli && konanTarget.family != Family.OHOS) {
+                logger.warn(
+                    "-Xnative-debuginfo-minify: This flag is used to remove unreferenced debug information and compress debug information. " +
+                            "This option only applies to OHOS targets."
+                )
+            }
 
             KotlinCommonCompilerToolOptionsHelper.fillCompilerArguments(toolOptions, args)
+            args.freeArgs = args.freeArgs.map { resolvePgoProfileUseArgument(it, pgoProfileUseBaseDir) }
+            args.freeArgs += dependenciesUrlOverrideArguments(
+                args.freeArgs,
+                kotlinNativeProvider.get().dependenciesUrl.orNull,
+            )
         }
 
         pluginClasspath { args ->
@@ -451,10 +509,57 @@ constructor(
             NoopKotlinNativeProvider(project)
         )
 
+    @Deprecated(
+        message = "This property will be removed in future releases. Don't use it in your code.",
+        level = DeprecationLevel.ERROR,
+    )
+    @get:Internal
+    val konanDataDir: Provider<String?> = kotlinNativeProvider.flatMap { it.konanDataDir }
+
+    @Deprecated(
+        message = "This property will be removed in future releases. Don't use it in your code.",
+        level = DeprecationLevel.ERROR,
+    )
+    @get:Internal
+    val konanHome: Provider<String> = kotlinNativeProvider.flatMap { it.bundleDirectory }
+
     @get:Internal
     internal abstract val kotlinCompilerArgumentsLogLevel: Property<KotlinCompilerArgumentsLogLevel>
 
     private val actualNativeHomeDirectory = project.nativeProperties.actualNativeHomeDirectory
+    private val ohosLibCrt = actualNativeHomeDirectory.map { nativeHome ->
+        nativeHome.resolve("konan/targets/ohos_arm64/native/libcrt.so")
+    }
+
+    @get:Input
+    internal val shouldCopyOhosLibCrt: Provider<Boolean> = project.providers.provider {
+        shouldCopyOhosLibCrt(konanTarget, binaryOptions, toolOptions.freeCompilerArgs.get())
+    }
+
+    @get:Optional
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    internal val ohosLibCrtInput: ConfigurableFileCollection = objectFactory.fileCollection().from({
+        if (shouldCopyOhosLibCrt.get()) listOf(ohosLibCrt.get()) else emptyList()
+    })
+
+    @get:OutputFiles
+    internal val ohosLibCrtOutput: ConfigurableFileCollection = objectFactory.fileCollection().from({
+        if (shouldCopyOhosLibCrt.get()) {
+            listOf(destinationDirectory.file("libcrt.so").get().asFile)
+        } else {
+            emptyList()
+        }
+    })
+
+    private val pgoProfileUseBaseDir: File = project.rootDir
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NONE)
+    internal val pgoProfileUseInput: ConfigurableFileCollection = objectFactory.fileCollection().from({
+        pgoProfileUsePaths(binaryOptions, toolOptions.freeCompilerArgs.get(), pgoProfileUseBaseDir).map(::File)
+    })
+
     private val runnerJvmArgs = project.nativeProperties.jvmArgs
     private val forceDisableRunningInProcess = project.nativeProperties.forceDisableRunningInProcess
     private val useXcodeMessageStyle = project.useXcodeMessageStyle
@@ -500,6 +605,14 @@ constructor(
                         icCacheDir.mkdirs()
                         add("-Xenable-incremental-compilation")
                         add("-Xic-cache-dir=$icCacheDir")
+                        remoteIcCompilerArgs?.let { remote ->
+                            addAll(
+                                remote.toCompilerArgumentsWithFreshTokens(
+                                    gradleUserHomeDir = cacheSettings.gradleUserHomeDir,
+                                    logger = logger,
+                                )
+                            )
+                        }
                     }
                 }
             }
@@ -509,11 +622,20 @@ constructor(
 
             nativeCompilerRunner.runTool(
                 KotlinNativeToolRunner.ToolArguments(
-                    shouldRunInProcessMode = !forceDisableRunningInProcess.get(),
+                    // OHOS loads libllvmstubs-ohos; community targets load libllvmstubs.
+                    // Both cannot share a JVM, so keep OHOS link out-of-process.
+                    shouldRunInProcessMode = !forceDisableRunningInProcess.get()
+                            && konanTarget.family != Family.OHOS,
                     compilerArgumentsLogLevel = kotlinCompilerArgumentsLogLevel.get(),
                     arguments = buildArguments
                 )
             )
+
+            if (shouldCopyOhosLibCrt.get()) {
+                copyOhosLibCrt(ohosLibCrt.get(), output.parentFile)
+            } else if (konanTarget == KonanTarget.OHOS_ARM64) {
+                output.parentFile.resolve("libcrt.so").delete()
+            }
         }
     }
 

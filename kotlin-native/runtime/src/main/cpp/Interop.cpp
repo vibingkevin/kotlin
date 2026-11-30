@@ -14,15 +14,18 @@
  * limitations under the License.
  */
 
+#include "DisallowSafepointScope.h"
 #include "KString.h"
 #include "Memory.h"
 
 using namespace kotlin;
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_CString_toKStringFromUtf8Impl, const char* cstring) {
   RETURN_RESULT_OF(CreateStringFromCString, cstring);
 }
 
+HAS_SAFEPOINT
 extern "C" OBJ_GETTER(Kotlin_Interop_pinnable, KRef any) {
     if (any != nullptr && any->type_info() == theStringTypeInfo) {
         RETURN_RESULT_OF(ConvertStringToUtf16, any);

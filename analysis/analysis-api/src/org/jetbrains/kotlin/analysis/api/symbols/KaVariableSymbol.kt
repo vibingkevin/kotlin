@@ -12,8 +12,11 @@ import org.jetbrains.kotlin.analysis.api.base.KaContextReceiver
 import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion
 import org.jetbrains.kotlin.analysis.api.symbols.markers.KaDeclarationContainerSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.markers.KaNamedSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.markers.KaTypeParameterOwnerSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.pointers.KaSymbolPointer
 import org.jetbrains.kotlin.builtins.StandardNames
+import org.jetbrains.kotlin.descriptors.Visibilities
+import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.name.SpecialNames
@@ -77,19 +80,16 @@ public abstract class KaBackingFieldSymbol : KaVariableSymbol() {
      */
     public abstract val isNotDefault: Boolean
 
-    abstract override fun createPointer(): KaSymbolPointer<KaBackingFieldSymbol>
-
-    //region Implementation details
     final override val name: Name get() = withValidityAssertion { StandardNames.BACKING_FIELD }
 
     final override val location: KaSymbolLocation get() = withValidityAssertion { KaSymbolLocation.PROPERTY }
+    override val origin: KaSymbolOrigin get() = withValidityAssertion { KaSymbolOrigin.PROPERTY_BACKING_FIELD }
     final override val callableId: CallableId? get() = withValidityAssertion { null }
     final override val isExtension: Boolean get() = withValidityAssertion { false }
     final override val receiverParameter: KaReceiverParameterSymbol? get() = withValidityAssertion { null }
     final override val isDelegated: Boolean get() = withValidityAssertion { false }
     final override val modality: KaSymbolModality get() = withValidityAssertion { KaSymbolModality.FINAL }
     final override val visibility: KaSymbolVisibility get() = withValidityAssertion { KaSymbolVisibility.PRIVATE }
-    final override val typeParameters: List<KaTypeParameterSymbol> get() = withValidityAssertion { emptyList() }
 
     // KT-70767: for the backing field expect/action is meaningless as it doesn't have such a semantic
 
@@ -101,17 +101,22 @@ public abstract class KaBackingFieldSymbol : KaVariableSymbol() {
     final override val isCompanion: Boolean get() = withValidityAssertion { false }
 
     @KaExperimentalApi
+    @Deprecated("Use 'visibility' instead", level = DeprecationLevel.HIDDEN)
+    final override val compilerVisibility: Visibility get() = withValidityAssertion { Visibilities.Private }
+
+    @KaExperimentalApi
     final override val contextReceivers: List<KaContextReceiver> get() = withValidityAssertion { emptyList() }
 
     final override val contextParameters: List<KaContextParameterSymbol> get() = withValidityAssertion { emptyList() }
-    //endregion
+
+    abstract override fun createPointer(): KaSymbolPointer<KaBackingFieldSymbol>
 }
 
 /**
  * [KaEnumEntrySymbol] represents an [enum entry declaration](https://kotlinlang.org/docs/enum-classes.html).
  *
- * Note that even though the PSI representation [KtEnumEntry][org.jetbrains.kotlin.psi.KtEnumEntry] is a [KtClass][org.jetbrains.kotlin.psi.KtClass],
- * in Analysis API and the compiler an enum entry is seen as [KaVariableSymbol].
+ * In the Kotlin PSI, a [KtEnumEntry][org.jetbrains.kotlin.psi.KtEnumEntry] is a [KtClass][org.jetbrains.kotlin.psi.KtClass], which aligns
+ * with the old K1 compiler. In the Analysis API, though, similarly to the K2 compiler, an enum entry is a [KaVariableSymbol].
  *
  * ### Enum entry type & members
  *
@@ -161,15 +166,11 @@ public abstract class KaEnumEntrySymbol : KaVariableSymbol() {
     @Suppress("DEPRECATION")
     public abstract val enumEntryInitializer: KaEnumEntryInitializerSymbol?
 
-    abstract override fun createPointer(): KaSymbolPointer<KaEnumEntrySymbol>
-
-    //region Implementation details
     final override val location: KaSymbolLocation get() = withValidityAssertion { KaSymbolLocation.CLASS }
     final override val isExtension: Boolean get() = withValidityAssertion { false }
     final override val receiverParameter: KaReceiverParameterSymbol? get() = withValidityAssertion { null }
 
     final override val contextParameters: List<KaContextParameterSymbol> get() = withValidityAssertion { emptyList() }
-    final override val typeParameters: List<KaTypeParameterSymbol> get() = withValidityAssertion { emptyList() }
 
     @KaExperimentalApi
     final override val contextReceivers: List<KaContextReceiver> get() = withValidityAssertion { emptyList() }
@@ -178,11 +179,16 @@ public abstract class KaEnumEntrySymbol : KaVariableSymbol() {
     final override val modality: KaSymbolModality get() = withValidityAssertion { KaSymbolModality.FINAL }
     final override val visibility: KaSymbolVisibility get() = withValidityAssertion { KaSymbolVisibility.PUBLIC }
 
+    @KaExperimentalApi
+    @Deprecated("Use 'visibility' instead", level = DeprecationLevel.HIDDEN)
+    final override val compilerVisibility: Visibility get() = withValidityAssertion { Visibilities.Public }
+
     final override val isActual: Boolean get() = withValidityAssertion { false }
 
     @KaExperimentalApi
     final override val isCompanion: Boolean get() = withValidityAssertion { true }
-    //endregion
+
+    abstract override fun createPointer(): KaSymbolPointer<KaEnumEntrySymbol>
 }
 
 /**
@@ -225,9 +231,6 @@ public abstract class KaJavaFieldSymbol : KaVariableSymbol() {
      */
     public abstract val isStatic: Boolean
 
-    abstract override fun createPointer(): KaSymbolPointer<KaJavaFieldSymbol>
-
-    //region Implementation details
     final override val location: KaSymbolLocation get() = withValidityAssertion { KaSymbolLocation.CLASS }
     final override val isExtension: Boolean get() = withValidityAssertion { false }
     final override val receiverParameter: KaReceiverParameterSymbol? get() = withValidityAssertion { null }
@@ -242,14 +245,14 @@ public abstract class KaJavaFieldSymbol : KaVariableSymbol() {
 
     final override val contextParameters: List<KaContextParameterSymbol> get() = withValidityAssertion { emptyList() }
 
-    final override val typeParameters: List<KaTypeParameterSymbol> get() = withValidityAssertion { emptyList() }
-    //endregion
+    abstract override fun createPointer(): KaSymbolPointer<KaJavaFieldSymbol>
 }
 
 /**
  * [KaPropertySymbol] represents a [property declaration](https://kotlinlang.org/docs/properties.html).
  */
-public sealed class KaPropertySymbol : KaVariableSymbol() {
+@OptIn(KaImplementationDetail::class)
+public sealed class KaPropertySymbol : KaVariableSymbol(), KaTypeParameterOwnerSymbol {
     /**
      * Whether the property has a non-null [getter].
      *
@@ -357,14 +360,10 @@ public sealed class KaPropertySymbol : KaVariableSymbol() {
      *
      * `Foo.name` is declared in `Foo`'s primary constructor. The compiler generates a corresponding property which is accessible via the
      * class's [member scope][org.jetbrains.kotlin.analysis.api.components.KaScopeProvider.memberScope], as well as the primary
-     * constructor's value parameters via [KaValueParameterSymbol.primaryConstructorProperty].
+     * constructor's value parameters via [KaValueParameterSymbol.generatedPrimaryConstructorProperty].
      *
      * In contrast, `Foo.count` is not declared in the primary constructor.
      */
-    @Deprecated(
-        "Use `KaKotlinProperty.primaryConstructorParameter` instead.",
-        ReplaceWith("primaryConstructorParameter != null")
-    )
     public abstract val isFromPrimaryConstructor: Boolean
 
     /**
@@ -419,31 +418,6 @@ public abstract class KaKotlinPropertySymbol : KaPropertySymbol() {
      * Whether the property is a [compile-time constant](https://kotlinlang.org/docs/properties.html#compile-time-constants).
      */
     public abstract val isConst: Boolean
-
-    /**
-     * The associated [KaValueParameterSymbol] if this property is generated from a primary constructor parameter.
-     *
-     * Properties may be declared directly in the primary constructor of a class. The compiler generates a property from such a declaration,
-     * which is initialized with the argument passed to the corresponding primary constructor parameter.
-     *
-     * #### Example
-     *
-     * ```kotlin
-     * class Foo(val name: String) {
-     *     val count: Int = 5
-     * }
-     * ```
-     *
-     * `Foo.name` is declared in `Foo`'s primary constructor. The compiler generates a corresponding property which is accessible via the
-     * class's [member scope][org.jetbrains.kotlin.analysis.api.components.KaScopeProvider.memberScope], as well as the primary
-     * constructor's value parameters via [KaValueParameterSymbol.generatedPrimaryConstructorProperty].
-     *
-     * In contrast, `Foo.count` is not declared in the primary constructor.
-     *
-     * @see isFromPrimaryConstructor
-     * @see KaValueParameterSymbol.generatedPrimaryConstructorProperty
-     */
-    public abstract val primaryConstructorParameter: KaValueParameterSymbol?
 
     abstract override fun createPointer(): KaSymbolPointer<KaKotlinPropertySymbol>
 }
@@ -516,11 +490,6 @@ public abstract class KaSyntheticJavaPropertySymbol : KaPropertySymbol() {
      */
     public abstract val javaSetterSymbol: KaNamedFunctionSymbol?
 
-    abstract override val getter: KaPropertyGetterSymbol
-
-    abstract override fun createPointer(): KaSymbolPointer<KaSyntheticJavaPropertySymbol>
-
-    //region Implementation details
     final override val hasBackingField: Boolean get() = withValidityAssertion { true }
     final override val isDelegated: Boolean get() = withValidityAssertion { false }
     final override val hasGetter: Boolean get() = withValidityAssertion { true }
@@ -529,15 +498,14 @@ public abstract class KaSyntheticJavaPropertySymbol : KaPropertySymbol() {
     @KaExperimentalApi
     final override val contextReceivers: List<KaContextReceiver> get() = withValidityAssertion { emptyList() }
     final override val backingFieldSymbol: KaBackingFieldSymbol? get() = withValidityAssertion { null }
-
-    @Deprecated(
-        "Use `KaKotlinProperty.primaryConstructorParameter` instead.",
-        ReplaceWith("primaryConstructorParameter != null")
-    )
     final override val isFromPrimaryConstructor: Boolean get() = withValidityAssertion { false }
+    override val origin: KaSymbolOrigin get() = withValidityAssertion { KaSymbolOrigin.JAVA_SYNTHETIC_PROPERTY }
 
     final override val contextParameters: List<KaContextParameterSymbol> get() = withValidityAssertion { emptyList() }
-    //endregion
+
+    abstract override val getter: KaPropertyGetterSymbol
+
+    abstract override fun createPointer(): KaSymbolPointer<KaSyntheticJavaPropertySymbol>
 }
 
 /**
@@ -545,14 +513,6 @@ public abstract class KaSyntheticJavaPropertySymbol : KaPropertySymbol() {
  */
 @SubclassOptInRequired(KaImplementationDetail::class)
 public abstract class KaLocalVariableSymbol : KaVariableSymbol() {
-    /**
-     * Whether the variable is a [late-initialized variable](https://kotlinlang.org/docs/properties.html#late-initialized-properties-and-variables).
-     */
-    public abstract val isLateInit: Boolean
-
-    abstract override fun createPointer(): KaSymbolPointer<KaLocalVariableSymbol>
-
-    //region Implementation details
     final override val callableId: CallableId? get() = withValidityAssertion { null }
     final override val isExtension: Boolean get() = withValidityAssertion { false }
     final override val receiverParameter: KaReceiverParameterSymbol? get() = withValidityAssertion { null }
@@ -572,7 +532,16 @@ public abstract class KaLocalVariableSymbol : KaVariableSymbol() {
     @KaExperimentalApi
     final override val isCompanion: Boolean get() = withValidityAssertion { false }
 
-    //endregion
+    /**
+     * Whether the variable is a [late-initialized variable](https://kotlinlang.org/docs/properties.html#late-initialized-properties-and-variables).
+     */
+    public abstract val isLateInit: Boolean
+
+    @KaExperimentalApi
+    @Deprecated("Use 'visibility' instead", level = DeprecationLevel.HIDDEN)
+    final override val compilerVisibility: Visibility get() = withValidityAssertion { Visibilities.Local }
+
+    abstract override fun createPointer(): KaSymbolPointer<KaLocalVariableSymbol>
 }
 
 /**
@@ -583,11 +552,6 @@ public abstract class KaLocalVariableSymbol : KaVariableSymbol() {
  * @see KaContextParameterSymbol
  */
 public sealed class KaParameterSymbol : KaVariableSymbol() {
-    abstract override fun createPointer(): KaSymbolPointer<KaParameterSymbol>
-
-    //region Implementation details
-    final override val visibility: KaSymbolVisibility get() = withValidityAssertion { KaSymbolVisibility.PUBLIC }
-
     final override val location: KaSymbolLocation get() = withValidityAssertion { KaSymbolLocation.LOCAL }
 
     final override val callableId: CallableId? get() = withValidityAssertion { null }
@@ -598,7 +562,6 @@ public sealed class KaParameterSymbol : KaVariableSymbol() {
     final override val contextReceivers: List<KaContextReceiver> get() = withValidityAssertion { emptyList() }
 
     final override val contextParameters: List<KaContextParameterSymbol> get() = withValidityAssertion { emptyList() }
-    final override val typeParameters: List<KaTypeParameterSymbol> get() = withValidityAssertion { emptyList() }
 
     final override val isVal: Boolean get() = withValidityAssertion { true }
     final override val isDelegated: Boolean get() = withValidityAssertion { false }
@@ -609,7 +572,8 @@ public sealed class KaParameterSymbol : KaVariableSymbol() {
 
     @KaExperimentalApi
     final override val isCompanion: Boolean get() = withValidityAssertion { false }
-    //endregion
+
+    abstract override fun createPointer(): KaSymbolPointer<KaParameterSymbol>
 }
 
 /**
@@ -675,7 +639,7 @@ public abstract class KaValueParameterSymbol : KaParameterSymbol() {
      * The parameter has a default value if:
      * - For a regular function, a default value is explicitly declared for the parameter.
      * - For an overriding function, the corresponding parameter in the overridden function has a default value.
-     * - For an `actual` function or constructor, the corresponding parameter in the matched `expect` declaration has a default value.
+     * - For an `actual` function, the corresponding parameter in the `expect` function has a default value.
      *
      * @see hasDeclaredDefaultValue
      */
@@ -704,18 +668,9 @@ public abstract class KaValueParameterSymbol : KaParameterSymbol() {
      * The associated generated [KaPropertySymbol] if this value parameter corresponds to a `val` or `var` property declaration in a primary
      * constructor.
      *
-     * @see KaKotlinPropertySymbol.primaryConstructorParameter
+     * @see KaPropertySymbol.isFromPrimaryConstructor
      */
-    @Deprecated("Property was renamed. Use 'primaryConstructorProperty' instead.", ReplaceWith("primaryConstructorProperty"))
-    public open val generatedPrimaryConstructorProperty: KaKotlinPropertySymbol? get() = primaryConstructorProperty
-
-    /**
-     * The associated generated [KaPropertySymbol] if this value parameter corresponds to a `val` or `var` property declaration in a primary
-     * constructor.
-     *
-     * @see KaKotlinPropertySymbol.primaryConstructorParameter
-     */
-    public open val primaryConstructorProperty: KaKotlinPropertySymbol? get() = null
+    public open val generatedPrimaryConstructorProperty: KaKotlinPropertySymbol? get() = null
 
     abstract override fun createPointer(): KaSymbolPointer<KaValueParameterSymbol>
 }
@@ -746,10 +701,8 @@ public abstract class KaReceiverParameterSymbol : KaParameterSymbol() {
      */
     public abstract val owningCallableSymbol: KaCallableSymbol
 
-    abstract override fun createPointer(): KaSymbolPointer<KaReceiverParameterSymbol>
-
-    //region Implementation details
     final override val name: Name
         get() = withValidityAssertion { SpecialNames.RECEIVER }
-    //endregion
+
+    abstract override fun createPointer(): KaSymbolPointer<KaReceiverParameterSymbol>
 }

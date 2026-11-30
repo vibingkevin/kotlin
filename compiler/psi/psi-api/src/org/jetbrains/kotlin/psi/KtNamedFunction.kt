@@ -9,7 +9,7 @@ import com.intellij.navigation.ItemPresentation
 import com.intellij.navigation.ItemPresentationProviders
 import com.intellij.psi.PsiElement
 import com.intellij.psi.util.PsiTreeUtil
-import org.jetbrains.kotlin.KtNodeTypes
+import org.jetbrains.kotlin.KtStubBasedElementTypes
 import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.psi.psiUtil.isContractPresentPsiCheck
 import org.jetbrains.kotlin.psi.psiUtil.isKtFile
@@ -32,21 +32,13 @@ import org.jetbrains.kotlin.psi.typeRefHelpers.getTypeReference
  *
  * Note: this class is not intended to be extended and is marked `open` solely for backward compatibility.
  */
-@SubclassOptInRequired(KtImplementationDetail::class)
 open class KtNamedFunction : KtTypeParameterListOwnerStub<KotlinFunctionStub>, KtFunction, KtDeclarationWithInitializer {
-    @KtImplementationDetail
     constructor(node: ASTNode) : super(node)
-
-    @KtImplementationDetail
-    constructor(stub: KotlinFunctionStub) : super(stub, /* nodeType = */ KtNodeTypes.FUN)
+    constructor(stub: KotlinFunctionStub) : super(stub, /* nodeType = */ KtStubBasedElementTypes.FUNCTION)
 
     override fun <R, D> accept(visitor: KtVisitor<R, D>, data: D): R =
         visitor.visitNamedFunction(this, data)
 
-    /**
-     * Returns `true` if the type parameter list appears before the function name (`fun <T> foo()`), as opposed to a `where` clause or type
-     * parameters written after the name.
-     */
     open fun hasTypeParameterListBeforeFunctionName(): Boolean {
         greenStub?.let {
             return it.hasTypeParameterListBeforeFunctionName
@@ -64,11 +56,7 @@ open class KtNamedFunction : KtTypeParameterListOwnerStub<KotlinFunctionStub>, K
         return equalsToken == null
     }
 
-    /**
-     * The `fun` keyword, or `null` if it is absent (the parser produces a keyword-less function for a bare `{...}` at the top level or in a
-     * class body).
-     */
-    @get:IfNotParsed
+    @get:IfNotParsed // "function" with no "fun" keyword is created by parser for "{...}" on top-level or in the class body
     open val funKeyword: PsiElement?
         get() = findChildByType(KtTokens.FUN_KEYWORD)
 
@@ -85,19 +73,16 @@ open class KtNamedFunction : KtTypeParameterListOwnerStub<KotlinFunctionStub>, K
         ItemPresentationProviders.getItemPresentation(/* element = */ this)
 
     override fun getValueParameterList(): KtParameterList? =
-        getStubOrPsiChild(KtNodeTypes.VALUE_PARAMETER_LIST, KtParameterList::class.java)
+        @Suppress("DEPRECATION") // KT-78356
+        getStubOrPsiChild(KtStubBasedElementTypes.VALUE_PARAMETER_LIST)
 
     override fun getValueParameters(): List<KtParameter> =
         valueParameterList?.parameters.orEmpty()
 
     override fun getBodyExpression(): KtExpression? {
         val stub = greenStub
-        if (stub != null) {
-            if (!stub.hasBody) {
-                return null
-            }
-
-            expressionFromStub?.let { return it }
+        if (stub != null && !stub.hasBody) {
+            return null
         }
 
         return findChildByClass(KtExpression::class.java)
@@ -129,7 +114,7 @@ open class KtNamedFunction : KtTypeParameterListOwnerStub<KotlinFunctionStub>, K
         if (!stub.isExtension) {
             return null
         }
-        return typeReferences().firstOrNull()
+        return getStubOrPsiChildrenAsList(KtStubBasedElementTypes.TYPE_REFERENCE).firstOrNull()
     }
 
     private val receiverTypeRefByTree: KtTypeReference?
@@ -150,17 +135,14 @@ open class KtNamedFunction : KtTypeParameterListOwnerStub<KotlinFunctionStub>, K
     override fun getTypeReference(): KtTypeReference? {
         val stub = greenStub ?: return getTypeReference(declaration = this)
 
-        val typeReferences = typeReferences()
+        val typeReferences = getStubOrPsiChildrenAsList(KtStubBasedElementTypes.TYPE_REFERENCE)
         val returnTypeIndex = if (stub.isExtension) 1 else 0
         return if (returnTypeIndex < typeReferences.size) typeReferences[returnTypeIndex] else null
     }
 
-    private fun typeReferences(): Array<out KtTypeReference> =
-        getStubOrPsiChildren(KtNodeTypes.TYPE_REFERENCE, KtTypeReference.EMPTY_ARRAY)
-
     @Deprecated(
-        message = "Use setFunctionTypeReference(typeRef) instead",
-        replaceWith = ReplaceWith("this.setFunctionTypeReference(typeRef)", "org.jetbrains.kotlin.idea.base.psi.setFunctionTypeReference"),
+        "Use setFunctionTypeReference(typeRef) instead",
+        ReplaceWith("this.setFunctionTypeReference(typeRef)", "org.jetbrains.kotlin.idea.base.psi.setFunctionTypeReference"),
     )
     @OptIn(KtNonPublicApi::class)
     override fun setTypeReference(typeRef: KtTypeReference?): KtTypeReference? =
@@ -183,15 +165,9 @@ open class KtNamedFunction : KtTypeParameterListOwnerStub<KotlinFunctionStub>, K
         }
     }
 
-    /**
-     * `true` if this is an anonymous function (a local function without a name, `fun() { ... }`).
-     */
     open val isAnonymous: Boolean
         get() = name == null && isLocal
 
-    /**
-     * `true` if this function is declared directly at the top level of a file.
-     */
     open val isTopLevel: Boolean
         get() {
             greenStub?.let {
@@ -200,18 +176,14 @@ open class KtNamedFunction : KtTypeParameterListOwnerStub<KotlinFunctionStub>, K
             return isKtFile(parent)
         }
 
-    /**
-     * Always returns `false`: changes inside a function never affect the out-of-code-block modification count.
-     *
-     * Kept for compatibility with potential plugins.
-     */
     @Suppress("unused") // keep for compatibility with potential plugins
     open fun shouldChangeModificationCount(place: PsiElement?): Boolean =
         // Suppress Java check for out-of-block
         false
 
     override fun getContractDescription(): KtContractEffectList? =
-        getStubOrPsiChild(KtNodeTypes.CONTRACT_EFFECT_LIST, KtContractEffectList::class.java)
+        @Suppress("DEPRECATION") // KT-78356
+        getStubOrPsiChild(KtStubBasedElementTypes.CONTRACT_EFFECT_LIST)
 
     @OptIn(KtImplementationDetail::class)
     override fun mayHaveContract(): Boolean {
@@ -221,20 +193,10 @@ open class KtNamedFunction : KtTypeParameterListOwnerStub<KotlinFunctionStub>, K
         return isLegacyContractPresentPsiCheck()
     }
 
-    /**
-     * Returns whether this function may declare a contract, taking into account whether contracts are allowed on member functions via
-     * [isAllowedOnMembers]. As with [mayHaveContract], `false` is definitive but `true` is not a guarantee.
-     */
     open fun mayHaveContract(isAllowedOnMembers: Boolean): Boolean {
         greenStub?.let {
             return it.mayHaveContract
         }
         return isContractPresentPsiCheck(isAllowedOnMembers)
-    }
-
-    companion object {
-        /** A shared empty array, which can be reused to avoid unnecessary allocations. */
-        @JvmField
-        val EMPTY_ARRAY: Array<KtNamedFunction> = emptyArray()
     }
 }

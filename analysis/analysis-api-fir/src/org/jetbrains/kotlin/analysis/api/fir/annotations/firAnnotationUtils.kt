@@ -18,6 +18,7 @@ import org.jetbrains.kotlin.fir.FirAnnotationContainer
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.containingClassLookupTag
 import org.jetbrains.kotlin.fir.declarations.*
+import org.jetbrains.kotlin.fir.declarations.toAnnotationClassId
 import org.jetbrains.kotlin.fir.expressions.*
 import org.jetbrains.kotlin.fir.references.toResolvedCallableSymbol
 import org.jetbrains.kotlin.fir.symbols.FirBasedSymbol
@@ -59,7 +60,7 @@ internal fun annotationsByClassId(
         // - `transformAnnotations` theoretically may modify annotations, but it is not allowed due
         // to the compiler contract to change already published annotations – only their content can be changed
         return annotationContainer.resolvedCompilerRequiredAnnotations(firSymbol).mapNotNull { annotation ->
-            if (annotation.toAnnotationNonErrorClassId(session) != classId) {
+            if (annotation.toAnnotationClassIdSafe(session) != classId) {
                 return@mapNotNull null
             }
 
@@ -68,7 +69,7 @@ internal fun annotationsByClassId(
     }
 
     return annotationContainer.resolvedAnnotationsWithClassIds(firSymbol).mapNotNull { annotation ->
-        if (annotation.toAnnotationNonErrorClassId(session) != classId) {
+        if (annotation.toAnnotationClassId(session) != classId) {
             return@mapNotNull null
         }
 
@@ -105,7 +106,7 @@ private fun computeTargetAnnotationArguments(
     annotationParameterName: Name,
     nameMapper: (String) -> String?,
 ): List<KaNamedAnnotationValue> {
-    val rawValues = annotation.findFromArgumentMapping(expectedEnumClass = expectedEnumClassId, nameMapper)
+    val rawValues = annotation.findFromRawArguments(expectedEnumClass = expectedEnumClassId, nameMapper)
 
     if (rawValues.isNotEmpty()) {
         val token = builder.token
@@ -145,7 +146,7 @@ private fun computeJavaTargetAnnotationArguments(annotation: FirAnnotation, buil
     }
 }
 
-private fun <T> FirAnnotation.findFromArgumentMapping(expectedEnumClass: ClassId, transformer: (String) -> T?): Set<T> = buildSet {
+private fun <T> FirAnnotation.findFromRawArguments(expectedEnumClass: ClassId, transformer: (String) -> T?): Set<T> = buildSet {
     fun addIfMatching(arg: FirExpression) {
         if (arg !is FirQualifiedAccessExpression) return
         val callableSymbol = arg.calleeReference.toResolvedCallableSymbol() ?: return
@@ -154,8 +155,10 @@ private fun <T> FirAnnotation.findFromArgumentMapping(expectedEnumClass: ClassId
         transformer(identifier)?.let(::add)
     }
 
-    for (arg in argumentMapping.mapping.values) {
-        arg.unwrapAndFlattenArgument(flattenArrays = true).forEach(::addIfMatching)
+    if (this@findFromRawArguments is FirAnnotationCall) {
+        for (arg in argumentList.arguments) {
+            arg.unwrapAndFlattenArgument(flattenArrays = true).forEach(::addIfMatching)
+        }
     }
 }
 
@@ -172,7 +175,7 @@ internal fun annotationClassIds(
     useSiteSession: FirSession,
     annotationContainer: FirAnnotationContainer = firSymbol.fir,
 ): Collection<ClassId> = annotationContainer.resolvedAnnotationsWithClassIds(firSymbol).mapNotNull {
-    it.toAnnotationNonErrorClassId(useSiteSession)
+    it.toAnnotationClassId(useSiteSession)
 }
 
 internal fun hasAnnotation(
@@ -187,11 +190,11 @@ internal fun hasAnnotation(
     // - `transformAnnotations` theoretically may modify annotations, but it is not allowed due
     // to the compiler contract to change already published annotations – only their content can be changed
     annotationContainer.resolvedCompilerRequiredAnnotations(firSymbol).any {
-        it.toAnnotationNonErrorClassId(useSiteSession) == classId
+        it.toAnnotationClassIdSafe(useSiteSession) == classId
     }
 } else {
     annotationContainer.resolvedAnnotationsWithClassIds(firSymbol).any {
-        it.toAnnotationNonErrorClassId(useSiteSession) == classId
+        it.toAnnotationClassId(useSiteSession) == classId
     }
 }
 

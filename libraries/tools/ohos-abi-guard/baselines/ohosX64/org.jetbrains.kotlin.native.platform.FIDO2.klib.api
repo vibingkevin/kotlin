@@ -1,0 +1,569 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.FIDO2>
+final class platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var placeholder // platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs.placeholder|{}placeholder[100]
+        final fun <get-placeholder>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs.placeholder.<get-placeholder>|<get-placeholder>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-placeholder>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs.placeholder.<set-placeholder>|<set-placeholder>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=8) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var attestationFormats // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray.attestationFormats|{}attestationFormats[100]
+        final fun <get-attestationFormats>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray.attestationFormats.<get-attestationFormats>|<get-attestationFormats>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-attestationFormats>(kotlinx.cinterop/CPointer<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray.attestationFormats.<set-attestationFormats>|<set-attestationFormats>(kotlinx.cinterop.CPointer<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var attestationFormatsNum // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray.attestationFormatsNum|{}attestationFormatsNum[100]
+        final fun <get-attestationFormatsNum>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray.attestationFormatsNum.<get-attestationFormatsNum>|<get-attestationFormatsNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-attestationFormatsNum>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray.attestationFormatsNum.<set-attestationFormatsNum>|<set-attestationFormatsNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val attestationObject // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.attestationObject|{}attestationObject[100]
+        final fun <get-attestationObject>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.attestationObject.<get-attestationObject>|<get-attestationObject>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val authenticatorData // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.authenticatorData|{}authenticatorData[100]
+        final fun <get-authenticatorData>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.authenticatorData.<get-authenticatorData>|<get-authenticatorData>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final val clientDataJson // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.clientDataJson|{}clientDataJson[100]
+        final fun <get-clientDataJson>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.clientDataJson.<get-clientDataJson>|<get-clientDataJson>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val publicKey // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.publicKey|{}publicKey[100]
+        final fun <get-publicKey>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.publicKey.<get-publicKey>|<get-publicKey>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final val transports // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.transports|{}transports[100]
+        final fun <get-transports>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.transports.<get-transports>|<get-transports>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+
+    final var publicKeyAlgorithm // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.publicKeyAlgorithm|{}publicKeyAlgorithm[100]
+        final fun <get-publicKeyAlgorithm>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.publicKeyAlgorithm.<get-publicKeyAlgorithm>|<get-publicKeyAlgorithm>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-publicKeyAlgorithm>(kotlin/Int) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.publicKeyAlgorithm.<set-publicKeyAlgorithm>|<set-publicKeyAlgorithm>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=88) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val aaguid // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.aaguid|{}aaguid[100]
+        final fun <get-aaguid>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.aaguid.<get-aaguid>|<get-aaguid>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var isAvailable // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.isAvailable|{}isAvailable[100]
+        final fun <get-isAvailable>(): kotlin/Boolean // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.isAvailable.<get-isAvailable>|<get-isAvailable>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-isAvailable>(kotlin/Boolean) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.isAvailable.<set-isAvailable>|<set-isAvailable>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var uvm // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.uvm|{}uvm[100]
+        final fun <get-uvm>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.uvm.<get-uvm>|<get-uvm>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-uvm>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.uvm.<set-uvm>|<set-uvm>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var authenticators // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray.authenticators|{}authenticators[100]
+        final fun <get-authenticators>(): kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray.authenticators.<get-authenticators>|<get-authenticators>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-authenticators>(kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadata>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray.authenticators.<set-authenticators>|<set-authenticators>(kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_AuthenticatorMetadata>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var number // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray.number|{}number[100]
+        final fun <get-number>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray.number.<get-number>|<get-number>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-number>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray.number.<set-number>|<set-number>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val authenticatorData // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.authenticatorData|{}authenticatorData[100]
+        final fun <get-authenticatorData>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.authenticatorData.<get-authenticatorData>|<get-authenticatorData>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val clientDataJson // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.clientDataJson|{}clientDataJson[100]
+        final fun <get-clientDataJson>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.clientDataJson.<get-clientDataJson>|<get-clientDataJson>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final val signature // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.signature|{}signature[100]
+        final fun <get-signature>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.signature.<get-signature>|<get-signature>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final val userHandle // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.userHandle|{}userHandle[100]
+        final fun <get-userHandle>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.userHandle.<get-userHandle>|<get-userHandle>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=64) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var authenticatorAttachment // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.authenticatorAttachment|{}authenticatorAttachment[100]
+        final fun <get-authenticatorAttachment>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.authenticatorAttachment.<get-authenticatorAttachment>|<get-authenticatorAttachment>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-authenticatorAttachment>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.authenticatorAttachment.<set-authenticatorAttachment>|<set-authenticatorAttachment>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var requireResidentKey // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.requireResidentKey|{}requireResidentKey[100]
+        final fun <get-requireResidentKey>(): kotlin/Boolean // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.requireResidentKey.<get-requireResidentKey>|<get-requireResidentKey>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-requireResidentKey>(kotlin/Boolean) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.requireResidentKey.<set-requireResidentKey>|<set-requireResidentKey>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var residentKey // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.residentKey|{}residentKey[100]
+        final fun <get-residentKey>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.residentKey.<get-residentKey>|<get-residentKey>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-residentKey>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.residentKey.<set-residentKey>|<set-residentKey>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var userVerification // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.userVerification|{}userVerification[100]
+        final fun <get-userVerification>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.userVerification.<get-userVerification>|<get-userVerification>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-userVerification>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.userVerification.<set-userVerification>|<set-userVerification>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var transportNum // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray.transportNum|{}transportNum[100]
+        final fun <get-transportNum>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray.transportNum.<get-transportNum>|<get-transportNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-transportNum>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray.transportNum.<set-transportNum>|<set-transportNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var transports // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray.transports|{}transports[100]
+        final fun <get-transports>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray.transports.<get-transports>|<get-transports>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-transports>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray.transports.<set-transports>|<set-transports>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var capability // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability.capability|{}capability[100]
+        final fun <get-capability>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability.capability.<get-capability>|<get-capability>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-capability>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability.capability.<set-capability>|<set-capability>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var isSupported // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability.isSupported|{}isSupported[100]
+        final fun <get-isSupported>(): kotlin/Boolean // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability.isSupported.<get-isSupported>|<get-isSupported>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-isSupported>(kotlin/Boolean) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability.isSupported.<set-isSupported>|<set-isSupported>(kotlin.Boolean){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var capability // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray.capability|{}capability[100]
+        final fun <get-capability>(): kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray.capability.<get-capability>|<get-capability>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-capability>(kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_Capability>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray.capability.<set-capability>|<set-capability>(kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_Capability>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var number // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray.number|{}number[100]
+        final fun <get-number>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray.number.<get-number>|<get-number>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-number>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray.number.<set-number>|<set-number>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var pubKeyCredParamNum // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray.pubKeyCredParamNum|{}pubKeyCredParamNum[100]
+        final fun <get-pubKeyCredParamNum>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray.pubKeyCredParamNum.<get-pubKeyCredParamNum>|<get-pubKeyCredParamNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-pubKeyCredParamNum>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray.pubKeyCredParamNum.<set-pubKeyCredParamNum>|<set-pubKeyCredParamNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var pubKeyCredParams // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray.pubKeyCredParams|{}pubKeyCredParams[100]
+        final fun <get-pubKeyCredParams>(): kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray.pubKeyCredParams.<get-pubKeyCredParams>|<get-pubKeyCredParams>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-pubKeyCredParams>(kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray.pubKeyCredParams.<set-pubKeyCredParams>|<set-pubKeyCredParams>(kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_PublicKeyCredentialParameters>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val publicKey // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions.publicKey|{}publicKey[100]
+        final fun <get-publicKey>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions.publicKey.<get-publicKey>|<get-publicKey>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var mediation // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions.mediation|{}mediation[100]
+        final fun <get-mediation>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions.mediation.<get-mediation>|<get-mediation>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-mediation>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions.mediation.<set-mediation>|<set-mediation>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=184) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val publicKey // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions.publicKey|{}publicKey[100]
+        final fun <get-publicKey>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions.publicKey.<get-publicKey>|<get-publicKey>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var mediation // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions.mediation|{}mediation[100]
+        final fun <get-mediation>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions.mediation.<get-mediation>|<get-mediation>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-mediation>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions.mediation.<set-mediation>|<set-mediation>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=88) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val clientExtensionResults // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.clientExtensionResults|{}clientExtensionResults[100]
+        final fun <get-clientExtensionResults>(): platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.clientExtensionResults.<get-clientExtensionResults>|<get-clientExtensionResults>(){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+    final val rawId // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.rawId|{}rawId[100]
+        final fun <get-rawId>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.rawId.<get-rawId>|<get-rawId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val response // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.response|{}response[100]
+        final fun <get-response>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorResponse // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.response.<get-response>|<get-response>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+
+    final var authenticatorAttachment // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.authenticatorAttachment|{}authenticatorAttachment[100]
+        final fun <get-authenticatorAttachment>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.authenticatorAttachment.<get-authenticatorAttachment>|<get-authenticatorAttachment>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+        final fun <set-authenticatorAttachment>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.authenticatorAttachment.<set-authenticatorAttachment>|<set-authenticatorAttachment>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+    final var id // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.id|{}id[100]
+        final fun <get-id>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.id.<get-id>|<get-id>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-id>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.id.<set-id>|<set-id>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.type|{}type[100]
+        final fun <get-type>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-type>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.type.<set-type>|<set-type>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=112) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val clientExtensionResults // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.clientExtensionResults|{}clientExtensionResults[100]
+        final fun <get-clientExtensionResults>(): platform.OnlineAuthenticationKit.FIDO2/AuthenticationExtensionsClientOutputs // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.clientExtensionResults.<get-clientExtensionResults>|<get-clientExtensionResults>(){}[100] /* native-layout: CStruct.MemberAt(offset=128) */
+    final val rawId // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.rawId|{}rawId[100]
+        final fun <get-rawId>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.rawId.<get-rawId>|<get-rawId>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val response // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.response|{}response[100]
+        final fun <get-response>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorAttestationResponse // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.response.<get-response>|<get-response>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final var authenticatorAttachment // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.authenticatorAttachment|{}authenticatorAttachment[100]
+        final fun <get-authenticatorAttachment>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.authenticatorAttachment.<get-authenticatorAttachment>|<get-authenticatorAttachment>(){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+        final fun <set-authenticatorAttachment>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.authenticatorAttachment.<set-authenticatorAttachment>|<set-authenticatorAttachment>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+    final var id // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.id|{}id[100]
+        final fun <get-id>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.id.<get-id>|<get-id>(){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+        final fun <set-id>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.id.<set-id>|<set-id>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=112) */
+    final var type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.type|{}type[100]
+        final fun <get-type>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=120) */
+        final fun <set-type>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.type.<set-type>|<set-type>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=120) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=136) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val attestationFormats // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.attestationFormats|{}attestationFormats[100]
+        final fun <get-attestationFormats>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_AttestationFormatsArray // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.attestationFormats.<get-attestationFormats>|<get-attestationFormats>(){}[100] /* native-layout: CStruct.MemberAt(offset=152) */
+    final val authenticatorSelection // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.authenticatorSelection|{}authenticatorSelection[100]
+        final fun <get-authenticatorSelection>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorSelectionCriteria // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.authenticatorSelection.<get-authenticatorSelection>|<get-authenticatorSelection>(){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+    final val challenge // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.challenge|{}challenge[100]
+        final fun <get-challenge>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.challenge.<get-challenge>|<get-challenge>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final val excludeCredentials // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.excludeCredentials|{}excludeCredentials[100]
+        final fun <get-excludeCredentials>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.excludeCredentials.<get-excludeCredentials>|<get-excludeCredentials>(){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+    final val hints // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.hints|{}hints[100]
+        final fun <get-hints>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.hints.<get-hints>|<get-hints>(){}[100] /* native-layout: CStruct.MemberAt(offset=128) */
+    final val pubKeyCredParams // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.pubKeyCredParams|{}pubKeyCredParams[100]
+        final fun <get-pubKeyCredParams>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptionArray // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.pubKeyCredParams.<get-pubKeyCredParams>|<get-pubKeyCredParams>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final val rp // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.rp|{}rp[100]
+        final fun <get-rp>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.rp.<get-rp>|<get-rp>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val user // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.user|{}user[100]
+        final fun <get-user>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.user.<get-user>|<get-user>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+
+    final var attestation // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.attestation|{}attestation[100]
+        final fun <get-attestation>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.attestation.<get-attestation>|<get-attestation>(){}[100] /* native-layout: CStruct.MemberAt(offset=144) */
+        final fun <set-attestation>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.attestation.<set-attestation>|<set-attestation>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=144) */
+    final var extensions // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.extensions|{}extensions[100]
+        final fun <get-extensions>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.extensions.<get-extensions>|<get-extensions>(){}[100] /* native-layout: CStruct.MemberAt(offset=168) */
+        final fun <set-extensions>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.extensions.<set-extensions>|<set-extensions>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=168) */
+    final var timeout // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-timeout>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialCreationOptions.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=176) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val id // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.id|{}id[100]
+        final fun <get-id>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.id.<get-id>|<get-id>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final val transports // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.transports|{}transports[100]
+        final fun <get-transports>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorTransportArray // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.transports.<get-transports>|<get-transports>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final var type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=40) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var allowCredentiallNum // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray.allowCredentiallNum|{}allowCredentiallNum[100]
+        final fun <get-allowCredentiallNum>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray.allowCredentiallNum.<get-allowCredentiallNum>|<get-allowCredentiallNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-allowCredentiallNum>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray.allowCredentiallNum.<set-allowCredentiallNum>|<set-allowCredentiallNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var allowCredentials // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray.allowCredentials|{}allowCredentials[100]
+        final fun <get-allowCredentials>(): kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray.allowCredentials.<get-allowCredentials>|<get-allowCredentials>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-allowCredentials>(kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptor>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray.allowCredentials.<set-allowCredentials>|<set-allowCredentials>(kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_PublicKeyCredentialDescriptor>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var hintNum // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray.hintNum|{}hintNum[100]
+        final fun <get-hintNum>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray.hintNum.<get-hintNum>|<get-hintNum>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-hintNum>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray.hintNum.<set-hintNum>|<set-hintNum>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var hints // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray.hints|{}hints[100]
+        final fun <get-hints>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray.hints.<get-hints>|<get-hints>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-hints>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray.hints.<set-hints>|<set-hints>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var alg // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters.alg|{}alg[100]
+        final fun <get-alg>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters.alg.<get-alg>|<get-alg>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-alg>(kotlin/Int) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters.alg.<set-alg>|<set-alg>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters.type|{}type[100]
+        final fun <get-type>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters.type.<get-type>|<get-type>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-type>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters.type.<set-type>|<set-type>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialParameters.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val allowCredentials // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.allowCredentials|{}allowCredentials[100]
+        final fun <get-allowCredentials>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialDescriptorArray // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.allowCredentials.<get-allowCredentials>|<get-allowCredentials>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final val challenge // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.challenge|{}challenge[100]
+        final fun <get-challenge>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.challenge.<get-challenge>|<get-challenge>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final val hints // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.hints|{}hints[100]
+        final fun <get-hints>(): platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialHintArray // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.hints.<get-hints>|<get-hints>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+
+    final var extensions // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.extensions|{}extensions[100]
+        final fun <get-extensions>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.extensions.<get-extensions>|<get-extensions>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-extensions>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.extensions.<set-extensions>|<set-extensions>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var rpId // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.rpId|{}rpId[100]
+        final fun <get-rpId>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.rpId.<get-rpId>|<get-rpId>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-rpId>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.rpId.<set-rpId>|<set-rpId>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var timeout // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.timeout|{}timeout[100]
+        final fun <get-timeout>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.timeout.<get-timeout>|<get-timeout>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-timeout>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.timeout.<set-timeout>|<set-timeout>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var userVerification // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.userVerification|{}userVerification[100]
+        final fun <get-userVerification>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.userVerification.<get-userVerification>|<get-userVerification>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-userVerification>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.userVerification.<set-userVerification>|<set-userVerification>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRequestOptions.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=80) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var id // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity.id|{}id[100]
+        final fun <get-id>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity.id.<get-id>|<get-id>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-id>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity.id.<set-id>|<set-id>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var name // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity.name|{}name[100]
+        final fun <get-name>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity.name.<get-name>|<get-name>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-name>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity.name.<set-name>|<set-name>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialRpEntity.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val id // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.id|{}id[100]
+        final fun <get-id>(): platform.OnlineAuthenticationKit.FIDO2/Uint8Buff // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.id.<get-id>|<get-id>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final var displayName // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.displayName|{}displayName[100]
+        final fun <get-displayName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.displayName.<get-displayName>|<get-displayName>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-displayName>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.displayName.<set-displayName>|<set-displayName>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var name // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.name|{}name[100]
+        final fun <get-name>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.name.<get-name>|<get-name>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-name>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.name.<set-name>|<set-name>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyCredentialUserEntity.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var id // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding.id|{}id[100]
+        final fun <get-id>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding.id.<get-id>|<get-id>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-id>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding.id.<set-id>|<set-id>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var status // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding.status|{}status[100]
+        final fun <get-status>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding.status.<get-status>|<get-status>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-status>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding.status.<set-status>|<set-status>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final class platform.OnlineAuthenticationKit.FIDO2/Uint8Buff : kotlinx.cinterop/CStructVar { // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff.length|{}length[100]
+        final fun <get-length>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-length>(kotlin/UInt) // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff.length.<set-length>|<set-length>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var val // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff.val|{}val[100]
+        final fun <get-val>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff.val.<get-val>|<get-val>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-val>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff.val.<set-val>|<set-val>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.OnlineAuthenticationKit.FIDO2/Uint8Buff.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_BLE // platform.OnlineAuthenticationKit.FIDO2/FIDO2_BLE|{}FIDO2_BLE[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_BLE>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_BLE.<get-FIDO2_BLE>|<get-FIDO2_BLE>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_CLIENT_DEVICE // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CLIENT_DEVICE|{}FIDO2_CLIENT_DEVICE[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_CLIENT_DEVICE>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CLIENT_DEVICE.<get-FIDO2_CLIENT_DEVICE>|<get-FIDO2_CLIENT_DEVICE>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL|{}FIDO2_CONDITIONAL[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_CONDITIONAL>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL.<get-FIDO2_CONDITIONAL>|<get-FIDO2_CONDITIONAL>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL_CREATE // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL_CREATE|{}FIDO2_CONDITIONAL_CREATE[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_CONDITIONAL_CREATE>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL_CREATE.<get-FIDO2_CONDITIONAL_CREATE>|<get-FIDO2_CONDITIONAL_CREATE>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL_GET // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL_GET|{}FIDO2_CONDITIONAL_GET[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_CONDITIONAL_GET>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONDITIONAL_GET.<get-FIDO2_CONDITIONAL_GET>|<get-FIDO2_CONDITIONAL_GET>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONNECT_SERVICE_FAILED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONNECT_SERVICE_FAILED|{}FIDO2_CONNECT_SERVICE_FAILED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_CONNECT_SERVICE_FAILED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONNECT_SERVICE_FAILED.<get-FIDO2_CONNECT_SERVICE_FAILED>|<get-FIDO2_CONNECT_SERVICE_FAILED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONSTRAINT_ERROR // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONSTRAINT_ERROR|{}FIDO2_CONSTRAINT_ERROR[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_CONSTRAINT_ERROR>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CONSTRAINT_ERROR.<get-FIDO2_CONSTRAINT_ERROR>|<get-FIDO2_CONSTRAINT_ERROR>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_CROSS_PLATFORM // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CROSS_PLATFORM|{}FIDO2_CROSS_PLATFORM[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_CROSS_PLATFORM>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_CROSS_PLATFORM.<get-FIDO2_CROSS_PLATFORM>|<get-FIDO2_CROSS_PLATFORM>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_DATA_ERROR // platform.OnlineAuthenticationKit.FIDO2/FIDO2_DATA_ERROR|{}FIDO2_DATA_ERROR[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_DATA_ERROR>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_DATA_ERROR.<get-FIDO2_DATA_ERROR>|<get-FIDO2_DATA_ERROR>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_DEVICE_NOT_SUPPORT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_DEVICE_NOT_SUPPORT|{}FIDO2_DEVICE_NOT_SUPPORT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_DEVICE_NOT_SUPPORT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_DEVICE_NOT_SUPPORT.<get-FIDO2_DEVICE_NOT_SUPPORT>|<get-FIDO2_DEVICE_NOT_SUPPORT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_DIRECT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_DIRECT|{}FIDO2_DIRECT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_DIRECT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_DIRECT.<get-FIDO2_DIRECT>|<get-FIDO2_DIRECT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_DISCOURAGED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_DISCOURAGED|{}FIDO2_DISCOURAGED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_DISCOURAGED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_DISCOURAGED.<get-FIDO2_DISCOURAGED>|<get-FIDO2_DISCOURAGED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_ENCODING_ERROR // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ENCODING_ERROR|{}FIDO2_ENCODING_ERROR[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_ENCODING_ERROR>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ENCODING_ERROR.<get-FIDO2_ENCODING_ERROR>|<get-FIDO2_ENCODING_ERROR>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_ENTERPRISE // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ENTERPRISE|{}FIDO2_ENTERPRISE[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_ENTERPRISE>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ENTERPRISE.<get-FIDO2_ENTERPRISE>|<get-FIDO2_ENTERPRISE>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES256 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES256|{}FIDO2_ES256[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_ES256>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES256.<get-FIDO2_ES256>|<get-FIDO2_ES256>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES384 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES384|{}FIDO2_ES384[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_ES384>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES384.<get-FIDO2_ES384>|<get-FIDO2_ES384>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES512 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES512|{}FIDO2_ES512[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_ES512>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_ES512.<get-FIDO2_ES512>|<get-FIDO2_ES512>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_AUTH_TYPE_LIST // platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_AUTH_TYPE_LIST|{}FIDO2_EXTENSION_AUTH_TYPE_LIST[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_EXTENSION_AUTH_TYPE_LIST>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_AUTH_TYPE_LIST.<get-FIDO2_EXTENSION_AUTH_TYPE_LIST>|<get-FIDO2_EXTENSION_AUTH_TYPE_LIST>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_LARGEBLOB // platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_LARGEBLOB|{}FIDO2_EXTENSION_LARGEBLOB[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_EXTENSION_LARGEBLOB>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_LARGEBLOB.<get-FIDO2_EXTENSION_LARGEBLOB>|<get-FIDO2_EXTENSION_LARGEBLOB>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_UVI // platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_UVI|{}FIDO2_EXTENSION_UVI[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_EXTENSION_UVI>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_EXTENSION_UVI.<get-FIDO2_EXTENSION_UVI>|<get-FIDO2_EXTENSION_UVI>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_HINT_HYBRID // platform.OnlineAuthenticationKit.FIDO2/FIDO2_HINT_HYBRID|{}FIDO2_HINT_HYBRID[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_HINT_HYBRID>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_HINT_HYBRID.<get-FIDO2_HINT_HYBRID>|<get-FIDO2_HINT_HYBRID>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_HYBRID // platform.OnlineAuthenticationKit.FIDO2/FIDO2_HYBRID|{}FIDO2_HYBRID[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_HYBRID>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_HYBRID.<get-FIDO2_HYBRID>|<get-FIDO2_HYBRID>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_HYBRID_TRANSPORT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_HYBRID_TRANSPORT|{}FIDO2_HYBRID_TRANSPORT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_HYBRID_TRANSPORT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_HYBRID_TRANSPORT.<get-FIDO2_HYBRID_TRANSPORT>|<get-FIDO2_HYBRID_TRANSPORT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INDIRECT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INDIRECT|{}FIDO2_INDIRECT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INDIRECT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INDIRECT.<get-FIDO2_INDIRECT>|<get-FIDO2_INDIRECT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INTEGRITY_CHECK_FAILED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INTEGRITY_CHECK_FAILED|{}FIDO2_INTEGRITY_CHECK_FAILED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INTEGRITY_CHECK_FAILED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INTEGRITY_CHECK_FAILED.<get-FIDO2_INTEGRITY_CHECK_FAILED>|<get-FIDO2_INTEGRITY_CHECK_FAILED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INTERNAL // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INTERNAL|{}FIDO2_INTERNAL[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INTERNAL>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INTERNAL.<get-FIDO2_INTERNAL>|<get-FIDO2_INTERNAL>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CBOR_OR_UNPREDICTABLE // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CBOR_OR_UNPREDICTABLE|{}FIDO2_INVALID_CBOR_OR_UNPREDICTABLE[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INVALID_CBOR_OR_UNPREDICTABLE>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CBOR_OR_UNPREDICTABLE.<get-FIDO2_INVALID_CBOR_OR_UNPREDICTABLE>|<get-FIDO2_INVALID_CBOR_OR_UNPREDICTABLE>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CREDENTIALS // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CREDENTIALS|{}FIDO2_INVALID_CREDENTIALS[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INVALID_CREDENTIALS>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CREDENTIALS.<get-FIDO2_INVALID_CREDENTIALS>|<get-FIDO2_INVALID_CREDENTIALS>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CTAP_COMMAND // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CTAP_COMMAND|{}FIDO2_INVALID_CTAP_COMMAND[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INVALID_CTAP_COMMAND>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_CTAP_COMMAND.<get-FIDO2_INVALID_CTAP_COMMAND>|<get-FIDO2_INVALID_CTAP_COMMAND>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_MESSAGE_OR_ATTRIBUTE_LENGTH // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_MESSAGE_OR_ATTRIBUTE_LENGTH|{}FIDO2_INVALID_MESSAGE_OR_ATTRIBUTE_LENGTH[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INVALID_MESSAGE_OR_ATTRIBUTE_LENGTH>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_MESSAGE_OR_ATTRIBUTE_LENGTH.<get-FIDO2_INVALID_MESSAGE_OR_ATTRIBUTE_LENGTH>|<get-FIDO2_INVALID_MESSAGE_OR_ATTRIBUTE_LENGTH>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_PARAMETERS // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_PARAMETERS|{}FIDO2_INVALID_PARAMETERS[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INVALID_PARAMETERS>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_PARAMETERS.<get-FIDO2_INVALID_PARAMETERS>|<get-FIDO2_INVALID_PARAMETERS>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_STATE // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_STATE|{}FIDO2_INVALID_STATE[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_INVALID_STATE>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_INVALID_STATE.<get-FIDO2_INVALID_STATE>|<get-FIDO2_INVALID_STATE>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_MAX_CRED_NUM_REACHED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_MAX_CRED_NUM_REACHED|{}FIDO2_MAX_CRED_NUM_REACHED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_MAX_CRED_NUM_REACHED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_MAX_CRED_NUM_REACHED.<get-FIDO2_MAX_CRED_NUM_REACHED>|<get-FIDO2_MAX_CRED_NUM_REACHED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_MEDIATION_REQUIRED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_MEDIATION_REQUIRED|{}FIDO2_MEDIATION_REQUIRED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_MEDIATION_REQUIRED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_MEDIATION_REQUIRED.<get-FIDO2_MEDIATION_REQUIRED>|<get-FIDO2_MEDIATION_REQUIRED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_NFC // platform.OnlineAuthenticationKit.FIDO2/FIDO2_NFC|{}FIDO2_NFC[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_NFC>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_NFC.<get-FIDO2_NFC>|<get-FIDO2_NFC>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_NONE // platform.OnlineAuthenticationKit.FIDO2/FIDO2_NONE|{}FIDO2_NONE[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_NONE>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_NONE.<get-FIDO2_NONE>|<get-FIDO2_NONE>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_NOT_ALLOWED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_NOT_ALLOWED|{}FIDO2_NOT_ALLOWED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_NOT_ALLOWED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_NOT_ALLOWED.<get-FIDO2_NOT_ALLOWED>|<get-FIDO2_NOT_ALLOWED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_NOT_SUPPORT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_NOT_SUPPORT|{}FIDO2_NOT_SUPPORT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_NOT_SUPPORT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_NOT_SUPPORT.<get-FIDO2_NOT_SUPPORT>|<get-FIDO2_NOT_SUPPORT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_OPTIONAL // platform.OnlineAuthenticationKit.FIDO2/FIDO2_OPTIONAL|{}FIDO2_OPTIONAL[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_OPTIONAL>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_OPTIONAL.<get-FIDO2_OPTIONAL>|<get-FIDO2_OPTIONAL>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_OTHER_ERROR // platform.OnlineAuthenticationKit.FIDO2/FIDO2_OTHER_ERROR|{}FIDO2_OTHER_ERROR[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_OTHER_ERROR>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_OTHER_ERROR.<get-FIDO2_OTHER_ERROR>|<get-FIDO2_OTHER_ERROR>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PARSE_CBOR_FAILED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PARSE_CBOR_FAILED|{}FIDO2_PARSE_CBOR_FAILED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PARSE_CBOR_FAILED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PARSE_CBOR_FAILED.<get-FIDO2_PARSE_CBOR_FAILED>|<get-FIDO2_PARSE_CBOR_FAILED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PASSKEY_PLATFORM_AUTHENTICATOR // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PASSKEY_PLATFORM_AUTHENTICATOR|{}FIDO2_PASSKEY_PLATFORM_AUTHENTICATOR[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PASSKEY_PLATFORM_AUTHENTICATOR>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PASSKEY_PLATFORM_AUTHENTICATOR.<get-FIDO2_PASSKEY_PLATFORM_AUTHENTICATOR>|<get-FIDO2_PASSKEY_PLATFORM_AUTHENTICATOR>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PERMISSION_DENIED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PERMISSION_DENIED|{}FIDO2_PERMISSION_DENIED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PERMISSION_DENIED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PERMISSION_DENIED.<get-FIDO2_PERMISSION_DENIED>|<get-FIDO2_PERMISSION_DENIED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PLATFORM // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PLATFORM|{}FIDO2_PLATFORM[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PLATFORM>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PLATFORM.<get-FIDO2_PLATFORM>|<get-FIDO2_PLATFORM>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PREFERRED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PREFERRED|{}FIDO2_PREFERRED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PREFERRED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PREFERRED.<get-FIDO2_PREFERRED>|<get-FIDO2_PREFERRED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PRESENT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PRESENT|{}FIDO2_PRESENT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PRESENT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PRESENT.<get-FIDO2_PRESENT>|<get-FIDO2_PRESENT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS256 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS256|{}FIDO2_PS256[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PS256>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS256.<get-FIDO2_PS256>|<get-FIDO2_PS256>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS384 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS384|{}FIDO2_PS384[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PS384>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS384.<get-FIDO2_PS384>|<get-FIDO2_PS384>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS512 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS512|{}FIDO2_PS512[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PS512>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PS512.<get-FIDO2_PS512>|<get-FIDO2_PS512>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_PUBLIC_KEY // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PUBLIC_KEY|{}FIDO2_PUBLIC_KEY[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_PUBLIC_KEY>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_PUBLIC_KEY.<get-FIDO2_PUBLIC_KEY>|<get-FIDO2_PUBLIC_KEY>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_RELATED_ORIGINS // platform.OnlineAuthenticationKit.FIDO2/FIDO2_RELATED_ORIGINS|{}FIDO2_RELATED_ORIGINS[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_RELATED_ORIGINS>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_RELATED_ORIGINS.<get-FIDO2_RELATED_ORIGINS>|<get-FIDO2_RELATED_ORIGINS>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_REQUIRED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_REQUIRED|{}FIDO2_REQUIRED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_REQUIRED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_REQUIRED.<get-FIDO2_REQUIRED>|<get-FIDO2_REQUIRED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS256 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS256|{}FIDO2_RS256[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_RS256>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS256.<get-FIDO2_RS256>|<get-FIDO2_RS256>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS384 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS384|{}FIDO2_RS384[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_RS384>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS384.<get-FIDO2_RS384>|<get-FIDO2_RS384>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS512 // platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS512|{}FIDO2_RS512[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_RS512>(): kotlin/Int // platform.OnlineAuthenticationKit.FIDO2/FIDO2_RS512.<get-FIDO2_RS512>|<get-FIDO2_RS512>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_SECURITY_KEY // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SECURITY_KEY|{}FIDO2_SECURITY_KEY[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_SECURITY_KEY>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SECURITY_KEY.<get-FIDO2_SECURITY_KEY>|<get-FIDO2_SECURITY_KEY>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_ALL_ACCEPTED_CREDENTIALS // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_ALL_ACCEPTED_CREDENTIALS|{}FIDO2_SIGNAL_ALL_ACCEPTED_CREDENTIALS[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_SIGNAL_ALL_ACCEPTED_CREDENTIALS>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_ALL_ACCEPTED_CREDENTIALS.<get-FIDO2_SIGNAL_ALL_ACCEPTED_CREDENTIALS>|<get-FIDO2_SIGNAL_ALL_ACCEPTED_CREDENTIALS>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_CURRENT_USER_DETAILS // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_CURRENT_USER_DETAILS|{}FIDO2_SIGNAL_CURRENT_USER_DETAILS[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_SIGNAL_CURRENT_USER_DETAILS>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_CURRENT_USER_DETAILS.<get-FIDO2_SIGNAL_CURRENT_USER_DETAILS>|<get-FIDO2_SIGNAL_CURRENT_USER_DETAILS>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_UNKNOWN_CREDENTIAL // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_UNKNOWN_CREDENTIAL|{}FIDO2_SIGNAL_UNKNOWN_CREDENTIAL[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_SIGNAL_UNKNOWN_CREDENTIAL>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SIGNAL_UNKNOWN_CREDENTIAL.<get-FIDO2_SIGNAL_UNKNOWN_CREDENTIAL>|<get-FIDO2_SIGNAL_UNKNOWN_CREDENTIAL>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_SILENT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SILENT|{}FIDO2_SILENT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_SILENT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SILENT.<get-FIDO2_SILENT>|<get-FIDO2_SILENT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_SMART_CARD // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SMART_CARD|{}FIDO2_SMART_CARD[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_SMART_CARD>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SMART_CARD.<get-FIDO2_SMART_CARD>|<get-FIDO2_SMART_CARD>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_SUCCESS // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SUCCESS|{}FIDO2_SUCCESS[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_SUCCESS>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SUCCESS.<get-FIDO2_SUCCESS>|<get-FIDO2_SUCCESS>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_SUPPORTED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SUPPORTED|{}FIDO2_SUPPORTED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_SUPPORTED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_SUPPORTED.<get-FIDO2_SUPPORTED>|<get-FIDO2_SUPPORTED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_TIMEOUT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TIMEOUT|{}FIDO2_TIMEOUT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_TIMEOUT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_TIMEOUT.<get-FIDO2_TIMEOUT>|<get-FIDO2_TIMEOUT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_UNKNOWN_ERROR // platform.OnlineAuthenticationKit.FIDO2/FIDO2_UNKNOWN_ERROR|{}FIDO2_UNKNOWN_ERROR[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_UNKNOWN_ERROR>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_UNKNOWN_ERROR.<get-FIDO2_UNKNOWN_ERROR>|<get-FIDO2_UNKNOWN_ERROR>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_USB // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USB|{}FIDO2_USB[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_USB>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USB.<get-FIDO2_USB>|<get-FIDO2_USB>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_ABORT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_ABORT|{}FIDO2_USER_ABORT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_USER_ABORT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_ABORT.<get-FIDO2_USER_ABORT>|<get-FIDO2_USER_ABORT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_CANCELLED_SWITCHED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_CANCELLED_SWITCHED|{}FIDO2_USER_CANCELLED_SWITCHED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_USER_CANCELLED_SWITCHED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_CANCELLED_SWITCHED.<get-FIDO2_USER_CANCELLED_SWITCHED>|<get-FIDO2_USER_CANCELLED_SWITCHED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_REJECTS // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_REJECTS|{}FIDO2_USER_REJECTS[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_USER_REJECTS>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_REJECTS.<get-FIDO2_USER_REJECTS>|<get-FIDO2_USER_REJECTS>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_VERIFICATION_FAILED // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_VERIFICATION_FAILED|{}FIDO2_USER_VERIFICATION_FAILED[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_USER_VERIFICATION_FAILED>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_VERIFICATION_FAILED.<get-FIDO2_USER_VERIFICATION_FAILED>|<get-FIDO2_USER_VERIFICATION_FAILED>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_VERIFYING_PLATFORM_AUTHENTICATOR // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_VERIFYING_PLATFORM_AUTHENTICATOR|{}FIDO2_USER_VERIFYING_PLATFORM_AUTHENTICATOR[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_USER_VERIFYING_PLATFORM_AUTHENTICATOR>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_USER_VERIFYING_PLATFORM_AUTHENTICATOR.<get-FIDO2_USER_VERIFYING_PLATFORM_AUTHENTICATOR>|<get-FIDO2_USER_VERIFYING_PLATFORM_AUTHENTICATOR>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_FACEPRINT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_FACEPRINT|{}FIDO2_UVM_FACEPRINT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_UVM_FACEPRINT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_FACEPRINT.<get-FIDO2_UVM_FACEPRINT>|<get-FIDO2_UVM_FACEPRINT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_FINGERPRINT // platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_FINGERPRINT|{}FIDO2_UVM_FINGERPRINT[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_UVM_FINGERPRINT>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_FINGERPRINT.<get-FIDO2_UVM_FINGERPRINT>|<get-FIDO2_UVM_FINGERPRINT>(){}[100]
+final const val platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_PIN // platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_PIN|{}FIDO2_UVM_PIN[100]
+    final fun platform.OnlineAuthenticationKit.FIDO2/<get-FIDO2_UVM_PIN>(): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/FIDO2_UVM_PIN.<get-FIDO2_UVM_PIN>|<get-FIDO2_UVM_PIN>(){}[100]
+
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_AuthenticatorMetadataArray_Destroy(kotlinx.cinterop/CValuesRef<platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray>?) // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_AuthenticatorMetadataArray_Destroy|HMS_FIDO2_AuthenticatorMetadataArray_Destroy(kotlinx.cinterop.CValuesRef<platform.OnlineAuthenticationKit.FIDO2.FIDO2_AuthenticatorMetadataArray>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_CapabilityArray_Destroy(kotlinx.cinterop/CValuesRef<platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray>?) // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_CapabilityArray_Destroy|HMS_FIDO2_CapabilityArray_Destroy(kotlinx.cinterop.CValuesRef<platform.OnlineAuthenticationKit.FIDO2.FIDO2_CapabilityArray>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_PublicKeyAssertionCredential_Destroy(kotlinx.cinterop/CValuesRef<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential>?) // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_PublicKeyAssertionCredential_Destroy|HMS_FIDO2_PublicKeyAssertionCredential_Destroy(kotlinx.cinterop.CValuesRef<platform.OnlineAuthenticationKit.FIDO2.FIDO2_PublicKeyAssertionCredential>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_PublicKeyAttestationCredential_Destroy(kotlinx.cinterop/CValuesRef<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential>?) // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_PublicKeyAttestationCredential_Destroy|HMS_FIDO2_PublicKeyAttestationCredential_Destroy(kotlinx.cinterop.CValuesRef<platform.OnlineAuthenticationKit.FIDO2.FIDO2_PublicKeyAttestationCredential>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_authenticate(kotlinx.cinterop/CValue<platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions>, kotlinx.cinterop/CValue<platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding>, kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential>>>?): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_authenticate|HMS_FIDO2_authenticate(kotlinx.cinterop.CValue<platform.OnlineAuthenticationKit.FIDO2.FIDO2_CredentialRequestOptions>;kotlinx.cinterop.CValue<platform.OnlineAuthenticationKit.FIDO2.FIDO2_TokenBinding>;kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_PublicKeyAssertionCredential>>>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_authenticate(kotlinx.cinterop/CValue<platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions>, kotlinx.cinterop/CValue<platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding>, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAssertionCredential>>>?): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_authenticate|HMS_FIDO2_authenticate(kotlinx.cinterop.CValue<platform.OnlineAuthenticationKit.FIDO2.FIDO2_CredentialRequestOptions>;kotlinx.cinterop.CValue<platform.OnlineAuthenticationKit.FIDO2.FIDO2_TokenBinding>;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_PublicKeyAssertionCredential>>>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_getClientCapability(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_CapabilityArray>>>?): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_getClientCapability|HMS_FIDO2_getClientCapability(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_CapabilityArray>>>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_getPlatformAuthenticator(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_AuthenticatorMetadataArray>>>?): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_getPlatformAuthenticator|HMS_FIDO2_getPlatformAuthenticator(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_AuthenticatorMetadataArray>>>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_initCreationOptions(kotlinx.cinterop/CValuesRef<platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions>?) // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_initCreationOptions|HMS_FIDO2_initCreationOptions(kotlinx.cinterop.CValuesRef<platform.OnlineAuthenticationKit.FIDO2.FIDO2_CredentialCreationOptions>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_initRequestOptions(kotlinx.cinterop/CValuesRef<platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialRequestOptions>?) // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_initRequestOptions|HMS_FIDO2_initRequestOptions(kotlinx.cinterop.CValuesRef<platform.OnlineAuthenticationKit.FIDO2.FIDO2_CredentialRequestOptions>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_initTokenBinding(kotlinx.cinterop/CValuesRef<platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding>?) // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_initTokenBinding|HMS_FIDO2_initTokenBinding(kotlinx.cinterop.CValuesRef<platform.OnlineAuthenticationKit.FIDO2.FIDO2_TokenBinding>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_register(kotlinx.cinterop/CValue<platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions>, kotlinx.cinterop/CValue<platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding>, kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential>>>?): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_register|HMS_FIDO2_register(kotlinx.cinterop.CValue<platform.OnlineAuthenticationKit.FIDO2.FIDO2_CredentialCreationOptions>;kotlinx.cinterop.CValue<platform.OnlineAuthenticationKit.FIDO2.FIDO2_TokenBinding>;kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_PublicKeyAttestationCredential>>>?){}[100]
+final fun platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_register(kotlinx.cinterop/CValue<platform.OnlineAuthenticationKit.FIDO2/FIDO2_CredentialCreationOptions>, kotlinx.cinterop/CValue<platform.OnlineAuthenticationKit.FIDO2/FIDO2_TokenBinding>, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.OnlineAuthenticationKit.FIDO2/FIDO2_PublicKeyAttestationCredential>>>?): kotlin/UInt // platform.OnlineAuthenticationKit.FIDO2/HMS_FIDO2_register|HMS_FIDO2_register(kotlinx.cinterop.CValue<platform.OnlineAuthenticationKit.FIDO2.FIDO2_CredentialCreationOptions>;kotlinx.cinterop.CValue<platform.OnlineAuthenticationKit.FIDO2.FIDO2_TokenBinding>;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.OnlineAuthenticationKit.FIDO2.FIDO2_PublicKeyAttestationCredential>>>?){}[100]

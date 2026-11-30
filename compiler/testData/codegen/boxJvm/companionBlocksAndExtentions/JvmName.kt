@@ -1,6 +1,6 @@
 // TARGET_BACKEND: JVM
 // CHECK_BYTECODE_LISTING
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 
 
 // FILE: J.java

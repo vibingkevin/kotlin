@@ -35,11 +35,11 @@ val isWindows = hostOs.startsWith("Windows")
 
 val localRepo = rootProject.file("build/.m2-local")
 
-val clean = tasks.create("clean", Delete::class) {
+val clean by tasks.creating(Delete::class) {
     delete(localRepo)
 }
 
-val buildSamplesWithPlatformLibs = tasks.create("buildSamplesWithPlatformLibs") {
+val buildSamplesWithPlatformLibs by tasks.creating {
     dependsOn(":csvparser:assemble")
     if (!isWindows) {
         dependsOn(":curl:assemble")
@@ -50,9 +50,6 @@ val buildSamplesWithPlatformLibs = tasks.create("buildSamplesWithPlatformLibs") 
     if (isMacos || isLinux) {
         dependsOn(":echoServer:assemble") //https://youtrack.jetbrains.com/issue/KT-63721/
         dependsOn(":nonBlockingEchoServer:assemble")
-    }
-
-    if (isLinux) {
         dependsOn(":tensorflow:assemble")
     }
 

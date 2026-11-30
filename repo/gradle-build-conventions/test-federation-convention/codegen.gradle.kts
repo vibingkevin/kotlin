@@ -7,8 +7,6 @@ import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
-import org.gradle.api.file.Directory
-import org.gradle.api.file.RegularFile
 import kotlin.io.path.createParentDirectories
 import kotlin.io.path.writeText
 
@@ -37,12 +35,6 @@ tasks.register("generateDomainSources") {
     outputs.dir(outputDir)
 
     doLast {
-        DomainSourcesGenerator.generate(outputDir, declaredDomains)
-    }
-}
-
-private object DomainSourcesGenerator {
-    fun generate(outputDir: Directory, declaredDomains: RegularFile) {
         val mapper = ObjectMapper(YAMLFactory()).registerKotlinModule()
         val node = mapper.readTree(declaredDomains.asFile)
         val domains = node.properties().mapNotNull { (key, value) ->
@@ -71,13 +63,13 @@ private object DomainSourcesGenerator {
                     this += "|    override val domain = Domain.${domain.name}"
                     this += "|    override val include: List<String> = listOf(${domain.includes.joinToString { "\"$it\"" }})"
                     this += "|    override val exclude: List<String> = listOf(${domain.excludes.joinToString { "\"$it\"" }})"
-                    this += "|    override val mustRunAllTestsOnChangesIn: List<DomainInfo> by lazy { listOf(${domain.mustRunAllTestsOnChangesIn.joinToString { "${it}DomainInfo" }}) }"
+                    this += "|    override val fullyAffectedBy: List<DomainInfo> by lazy { listOf(${domain.fullyAffectedBy.joinToString { "${it}DomainInfo" }}) }"
                     this += "|}"
                     this += "|"
                 }
 
                 this += "|"
-                this += "|val allDomainInfos: List<DomainInfo> by lazy {"
+                this += "|internal val allDomainInfos: List<DomainInfo> by lazy {"
                 this += "|    listOf("
                 for (domain in domains) {
                     this += "|        ${domain.name}DomainInfo,"
@@ -87,24 +79,24 @@ private object DomainSourcesGenerator {
             }.trimMargin()
         )
     }
+}
 
-    private fun JsonNode.toDomainDTO(key: String): DomainDTO {
-        return DomainDTO(
-            name = key,
-            includes = get("include")?.valueStream()?.toList().orEmpty().map { it.asText() },
-            excludes = get("exclude")?.valueStream()?.toList().orEmpty().map { it.asText() },
-            mustRunAllTestsOnChangesIn = get("mustRunAllTestsOnChangesIn")?.valueStream()?.toList().orEmpty().map { it.asText() },
-        )
-    }
-
-    private data class DomainDTO(
-        val name: String,
-        val includes: List<String>,
-        val excludes: List<String>,
-        val mustRunAllTestsOnChangesIn: List<String>,
+private fun JsonNode.toDomainDTO(key: String): DomainDTO {
+    return DomainDTO(
+        name = key,
+        includes = get("include")?.valueStream()?.toList().orEmpty().map { it.asText() },
+        excludes = get("exclude")?.valueStream()?.toList().orEmpty().map { it.asText() },
+        fullyAffectedBy = get("fullyAffectedBy")?.valueStream()?.toList().orEmpty().map { it.asText() },
     )
+}
 
-    private operator fun StringBuilder.plusAssign(s: String) {
-        this.appendLine(s)
-    }
+private data class DomainDTO(
+    val name: String,
+    val includes: List<String>,
+    val excludes: List<String>,
+    val fullyAffectedBy: List<String>,
+)
+
+private operator fun StringBuilder.plusAssign(s: String) {
+    this.appendLine(s)
 }

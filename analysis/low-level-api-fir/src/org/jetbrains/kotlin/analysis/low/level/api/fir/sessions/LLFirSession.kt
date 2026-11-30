@@ -57,9 +57,9 @@ import kotlin.uuid.Uuid
 @KaImplementationDetail
 abstract class LLFirSession(
     val ktModule: KaModule,
-    builtinTypes: BuiltinTypes,
+    override val builtinTypes: BuiltinTypes,
     kind: Kind,
-) : FirSession(kind, builtinTypes) {
+) : FirSession(kind) {
     abstract fun getScopeSession(): ScopeSession
 
     val project: Project

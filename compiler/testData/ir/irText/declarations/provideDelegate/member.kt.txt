@@ -34,21 +34,9 @@ class DelegateProvider {
 
 class Host {
   val testMember: String /* by */
-    field = DelegateProvider(value = "OK").provideDelegate(thisRef = <this>, property = KProperty1<Host, String>(
-      /* bound = */ [],
-      /* getter = */      local fun(p0: Host): String {
-        return p0.<get-testMember>()
-      }
-    )
-)
+    field = DelegateProvider(value = "OK").provideDelegate(thisRef = <this>, property = Host::testMember)
     get(): String {
-      return <this>.#testMember$delegate.getValue(thisRef = <this>, property = KProperty1<Host, String>(
-        /* bound = */ [],
-        /* getter = */        local fun(p0: Host): String {
-          return p0.<get-testMember>()
-        }
-      )
-)
+      return <this>.#testMember$delegate.getValue(thisRef = <this>, property = Host::testMember)
     }
 
   constructor() /* primary */ {
@@ -58,4 +46,3 @@ class Host {
   }
 
 }
-

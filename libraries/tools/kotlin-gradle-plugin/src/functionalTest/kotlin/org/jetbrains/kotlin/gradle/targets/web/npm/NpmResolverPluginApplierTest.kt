@@ -3,22 +3,22 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
+@file:Suppress("FunctionName")
 @file:OptIn(ExperimentalWasmDsl::class)
 
 package org.jetbrains.kotlin.gradle.targets.web.npm
 
 import org.gradle.api.DomainObjectCollection
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.withType
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dependencyResolutionTests.configureRepositoriesForTests
 import org.jetbrains.kotlin.gradle.dsl.multiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinTarget
 import org.jetbrains.kotlin.gradle.targets.js.ir.npmToolingDir
 import org.jetbrains.kotlin.gradle.targets.js.npm.RequiresNpmDependenciesTask
-import org.jetbrains.kotlin.gradle.targets.js.testing.EsmBundleKotlinJsTests
 import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootPlugin
 import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNpmTooling
-import org.jetbrains.kotlin.gradle.tasks.withType
 import org.jetbrains.kotlin.gradle.testing.prettyPrinted
 import org.jetbrains.kotlin.gradle.util.buildProjectWithMPP
 import org.jetbrains.kotlin.gradle.util.kotlin
@@ -135,6 +135,7 @@ sealed class NpmResolverPluginApplierTest(
         testRequiresNpmDependenciesTasks(
             project.multiplatformExtension.wasmJs(),
             listOf(
+                "prepareWebpackBundleForKotlinJsTests",
                 "wasmJsBrowserDevelopmentRun",
                 "wasmJsBrowserDevelopmentWebpack",
                 "wasmJsBrowserProductionRun",
@@ -261,7 +262,7 @@ sealed class NpmResolverPluginApplierTest(
         val project = setupProject {
             val wasmJsNpmToolingDir = project.projectDir.resolve("customWasmJsNpmToolingDir").apply { mkdirs() }
 
-            project.rootProject.plugins.withType(WasmNodeJsRootPlugin::class.java).configureEach { _ ->
+            project.rootProject.plugins.withType<WasmNodeJsRootPlugin>().configureEach { _ ->
                 project.rootProject.extensions.getByType(WasmNpmTooling::class.java).apply {
                     installationDir.fileValue(project.projectDir.resolve(wasmJsNpmToolingDir))
                 }
@@ -346,12 +347,11 @@ sealed class NpmResolverPluginApplierTest(
         ): Stream<DynamicNode> {
             val project = target.project
 
-            val requiresNpmDependenciesTasks = project.getRequiresNpmDependenciesTasksFor(target)
-                .matching {
-                    // FIXME: KT-88683 fix EsmBundleKotlinJsTests fails NpmResolverPluginApplier tests
-                    it !is EsmBundleKotlinJsTests
+            val requiresNpmDependenciesTasks = buildList {
+                project.getRequiresNpmDependenciesTasksFor(target).all {
+                    add(it)
                 }
-                .toList()
+            }
 
             return requiresNpmDependenciesTasks.asSequence().map { task ->
                 dynamicContainer(

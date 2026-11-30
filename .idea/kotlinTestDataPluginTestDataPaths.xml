@@ -82,13 +82,6 @@
             </array>
           </value>
         </entry>
-        <entry key="$PROJECT_DIR$/plugins/kotlinx-serialization/testData/boxIr">
-          <value>
-            <array>
-              <option value="$PROJECT_DIR$/plugins/kotlinx-serialization/build/{out,out-min,out-per-module,out-per-module-min}/codegen/{serializationBoxFirWithInlinedFunInKlib,serializationBoxFir}/$TEST_DATA_FILE$_v5.js" />
-            </array>
-          </value>
-        </entry>
       </map>
     </option>
     <option name="testDataDirectories">
@@ -164,7 +157,7 @@
             </array>
           </value>
         </entry>
-        <entry key="(?!Wasm).*JsIrText.*">
+        <entry key="Fir.*JsIrText.*">
           <value>
             <array>
               <option value="JS" />
@@ -178,56 +171,31 @@
             </array>
           </value>
         </entry>
-        <entry key=".*NativeIrText.*">
+        <entry key="Fir.*NativeIrText.*">
           <value>
             <array>
               <option value="Native" />
             </array>
           </value>
         </entry>
-        <entry key=".*WasmIrText.*">
+        <entry key="Fir.*WasmIrText.*">
           <value>
             <array>
               <option value="WASM" />
             </array>
           </value>
         </entry>
-        <entry key=".*WasmJsIrText.*">
-          <value>
-            <array>
-              <option value="WASM" />
-            </array>
-          </value>
-        </entry>
-        <entry key="Js(?!ES6).*BoxCodegen.*">
+        <entry key="Js.*BoxCodegen.*">
           <value>
             <array>
               <option value="JS" />
-              <option value="ES5" />
             </array>
           </value>
         </entry>
-        <entry key="JsES6.*BoxCodegen.*">
+        <entry key="Js.*Codegen.*">
           <value>
             <array>
               <option value="JS" />
-              <option value="ES6" />
-            </array>
-          </value>
-        </entry>
-        <entry key="Js(?!ES6).*Codegen.*">
-          <value>
-            <array>
-              <option value="JS" />
-              <option value="ES5" />
-            </array>
-          </value>
-        </entry>
-        <entry key="JsES6.*Codegen.*">
-          <value>
-            <array>
-              <option value="JS" />
-              <option value="ES6" />
             </array>
           </value>
         </entry>
@@ -254,7 +222,7 @@
             </array>
           </value>
         </entry>
-        <entry key=".*Wasm.*.Codegen.*">
+        <entry key="FirWasm.*.Codegen.*">
           <value>
             <array>
               <option value="WASM" />
@@ -302,6 +270,7 @@
         <entry key="Native.*Codegen.*">
           <value>
             <array>
+              <option value="K1" />
               <option value="Native" />
             </array>
           </value>

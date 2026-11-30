@@ -1,12 +1,10 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.swiftexport.ide
 
-import org.jetbrains.kotlin.analysis.api.session.useSiteSession
-import org.jetbrains.kotlin.analysis.api.symbols.symbol
 import org.jetbrains.kotlin.analysis.test.framework.base.AbstractAnalysisApiBasedTest
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
 import org.jetbrains.kotlin.analysis.test.framework.services.expressionMarkerProvider
@@ -25,17 +23,14 @@ abstract class AbstractSymbolToSirTest : AbstractAnalysisApiBasedTest() {
         copyAwareAnalyzeForTest(mainFile) { contextFile ->
             val kaDeclaration = testServices
                 .expressionMarkerProvider.getBottommostElementOfTypeAtCaret<KtDeclaration>(contextFile).symbol
-            val actual: String = with(useSiteSession) {
-                withSirSession(moduleToTranslate = kaDeclaration.containingModule) {
-                    kaDeclaration
-                        .toSir()
-                        .allDeclarations
-                        .joinToString(separator = "\n") {
-                            it.print(into = kaDeclaration.containingModule.sirModule())
-                        }
-                }
+            val actual: String = withSirSession(moduleToTranslate = kaDeclaration.containingModule) {
+                kaDeclaration
+                    .toSir()
+                    .allDeclarations
+                    .joinToString(separator = "\n") {
+                        it.print(into = kaDeclaration.containingModule.sirModule())
+                    }
             }
-
             testServices.assertions.assertEqualsToTestOutputFile(actual)
         }
     }
@@ -43,6 +38,7 @@ abstract class AbstractSymbolToSirTest : AbstractAnalysisApiBasedTest() {
 
 private fun SirDeclaration.print(into: SirModule): String = SirPrinter(
     stableDeclarationsOrder = true,
+    renderDocComments = false,
 ).print(
     into.also {
         val parent = parent as? SirMutableDeclarationContainer

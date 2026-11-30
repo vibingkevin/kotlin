@@ -84,11 +84,10 @@ import org.jetbrains.kotlin.name.Name
  */
 class ComposableDefaultParamLowering(
     context: IrPluginContext,
-    irModule: IrModuleFragment,
     metrics: ModuleMetrics,
     stabilityInferencer: StabilityInferencer,
     featureFlags: FeatureFlags,
-) : AbstractComposeLowering(context, irModule, metrics, stabilityInferencer, featureFlags) {
+) : AbstractComposeLowering(context, metrics, stabilityInferencer, featureFlags) {
     private val originalToTransformed = mutableMapOf<IrSimpleFunction, IrSimpleFunction>()
 
     override fun lower(irModule: IrModuleFragment) {
@@ -295,7 +294,6 @@ class ComposableDefaultParamLowering(
         }.apply {
             parent.addChild(this)
             createThisReceiverParameter()
-            superTypes = listOf(context.irBuiltIns.anyType)
         }
     }
 

@@ -28,12 +28,15 @@ object NativeRuntimeOverridableConstants {
 
     const val CORE_SYMBOLICATION_USE_ONLY_KOTLIN_IMAGE: String = "Kotlin_CoreSymbolication_useOnlyKotlinImage"
     const val PRINT_TO_ANDROID_LOGCAT: String = "Kotlin_printToAndroidLogcat"
+    const val PRINT_TO_OHOS_HILOG: String = "Kotlin_printToOhosHiLog"
     const val APP_STATE_TRACKING: String = "Kotlin_appStateTracking"
 
     const val OBJC_DISPOSE_ON_MAIN: String = "Kotlin_objcDisposeOnMain"
     const val OBJC_DSIPOSE_WITH_RUN_LOOP: String = "Kotlin_objcDisposeWithRunLoop"
 
     const val ENABLE_SAFEPOINT_SIGNPOSTS: String = "Kotlin_enableSafepointSignposts"
+    const val GLOBAL_DATA_LAZY_INIT: String = "Kotlin_globalDataLazyInit"
+    const val VERIFY_KOTLIN_STACK: String = "Kotlin_verifyKotlinStack"
     const val SWIFT_EXPORT: String = "Kotlin_swiftExport"
     const val LATIN1_STRINGS: String = "Kotlin_latin1Strings"
     const val MMAP_TAG: String = "Kotlin_mmapTag"
@@ -42,4 +45,6 @@ object NativeRuntimeOverridableConstants {
     const val MINIDUMP_ON_SIGTERM: String = "Kotlin_minidumpOnSIGTERM"
 
     const val RUNTIME_LOGS: String = "Kotlin_runtimeLogs"
+
+    const val LOCK_REGISTRY: String = "Kotlin_lockRegistry"
 }

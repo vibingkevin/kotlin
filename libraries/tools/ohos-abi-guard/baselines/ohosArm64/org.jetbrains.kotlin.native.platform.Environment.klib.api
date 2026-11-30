@@ -1,0 +1,11 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Environment>
+final fun platform.CoreFileKit.Environment/OH_Environment_GetUserDesktopDir(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?): kotlin/UInt // platform.CoreFileKit.Environment/OH_Environment_GetUserDesktopDir|OH_Environment_GetUserDesktopDir(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100]
+final fun platform.CoreFileKit.Environment/OH_Environment_GetUserDocumentDir(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?): kotlin/UInt // platform.CoreFileKit.Environment/OH_Environment_GetUserDocumentDir|OH_Environment_GetUserDocumentDir(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100]
+final fun platform.CoreFileKit.Environment/OH_Environment_GetUserDownloadDir(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>>>?): kotlin/UInt // platform.CoreFileKit.Environment/OH_Environment_GetUserDownloadDir|OH_Environment_GetUserDownloadDir(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>>>?){}[100]

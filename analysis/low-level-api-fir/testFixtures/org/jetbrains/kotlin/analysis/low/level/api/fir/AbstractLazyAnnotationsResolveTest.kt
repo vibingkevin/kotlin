@@ -13,7 +13,6 @@ import org.jetbrains.kotlin.analysis.api.symbols.KaDebugRenderer
 import org.jetbrains.kotlin.analysis.api.symbols.KaPropertySymbol
 import org.jetbrains.kotlin.analysis.api.symbols.KaValueParameterSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.markers.KaAnnotatedSymbol
-import org.jetbrains.kotlin.analysis.api.symbols.symbol
 import org.jetbrains.kotlin.analysis.low.level.api.fir.test.configurators.LLSourceLikeTestConfigurator
 import org.jetbrains.kotlin.analysis.test.framework.projectStructure.KtTestModule
 import org.jetbrains.kotlin.analysis.test.framework.targets.getSingleTestTargetSymbolOfType
@@ -58,7 +57,7 @@ abstract class AbstractLazyAnnotationsResolveTest : AbstractFirLazyDeclarationRe
                     null if firElement is FirBackingField -> {
                         val variableSymbol = when (val psi = firElement.psi) {
                             is KtProperty -> psi.symbol as KaPropertySymbol
-                            is KtParameter -> (psi.symbol as KaValueParameterSymbol).primaryConstructorProperty!!
+                            is KtParameter -> (psi.symbol as KaValueParameterSymbol).generatedPrimaryConstructorProperty!!
                             else -> error("Unexpected psi element: $psi")
                         }
 
@@ -129,37 +128,30 @@ abstract class AbstractSourceLikeLazyAnnotationsResolveTest : AbstractLazyAnnota
  */
 @OptIn(KaNonPublicApi::class)
 private sealed class AnnotationQuery<O : Any> {
-    context(_: KaSession)
-    fun performAndRender(symbol: KaAnnotatedSymbol, intermediateStep: () -> Unit): String {
+    fun KaSession.performAndRender(symbol: KaAnnotatedSymbol, intermediateStep: () -> Unit): String {
         val output = perform(symbol)
         intermediateStep()
         return renderOutput(output)
     }
 
-    context(_: KaSession)
-    abstract fun perform(symbol: KaAnnotatedSymbol): O
+    abstract fun KaSession.perform(symbol: KaAnnotatedSymbol): O
 
     /**
      * Note: this method may trigger additional resolution, so it should be called
      * only after the resolution state check.
      */
-    context(_: KaSession)
-    abstract fun renderOutput(output: O): String
+    abstract fun KaSession.renderOutput(output: O): String
 
     /**
      * Represents [KaAnnotationList.contains]
      */
     class Contains(val classId: ClassId) : AnnotationQuery<Boolean>() {
-        context(_: KaSession)
-        override fun perform(symbol: KaAnnotatedSymbol): Boolean = classId in symbol.annotations
-
-        context(_: KaSession)
-        override fun renderOutput(output: Boolean): String = output.toString()
+        override fun KaSession.perform(symbol: KaAnnotatedSymbol): Boolean = classId in symbol.annotations
+        override fun KaSession.renderOutput(output: Boolean): String = output.toString()
     }
 
     sealed class CollectionQuery<O : Any> : AnnotationQuery<Collection<O>>() {
-        context(_: KaSession)
-        final override fun renderOutput(output: Collection<O>): String = prettyPrint {
+        final override fun KaSession.renderOutput(output: Collection<O>): String = prettyPrint {
             if (output.isEmpty()) {
                 append("[]")
                 return@prettyPrint
@@ -170,29 +162,25 @@ private sealed class AnnotationQuery<O : Any> {
             }
         }
 
-        context(session: KaSession)
-        abstract fun renderElementOutput(element: O): String
+        abstract fun KaSession.renderElementOutput(element: O): String
 
         sealed class AnnotationQuery : CollectionQuery<KaAnnotation>() {
-            context(session: KaSession)
-            final override fun renderElementOutput(element: KaAnnotation): String {
-                return KaDebugRenderer().renderAnnotationApplication(session, element)
+            final override fun KaSession.renderElementOutput(element: KaAnnotation): String {
+                return KaDebugRenderer().renderAnnotationApplication(this, element)
             }
 
             /**
              * Represents [KaAnnotationList]
              */
             object Annotations : AnnotationQuery() {
-                context(_: KaSession)
-                override fun perform(symbol: KaAnnotatedSymbol): List<KaAnnotation> = symbol.annotations
+                override fun KaSession.perform(symbol: KaAnnotatedSymbol): List<KaAnnotation> = symbol.annotations
             }
 
             /**
              * Represents [KaAnnotationList.get]
              */
             class Get(val classId: ClassId) : AnnotationQuery() {
-                context(_: KaSession)
-                override fun perform(symbol: KaAnnotatedSymbol): List<KaAnnotation> = symbol.annotations[classId]
+                override fun KaSession.perform(symbol: KaAnnotatedSymbol): List<KaAnnotation> = symbol.annotations[classId]
             }
         }
 
@@ -200,11 +188,8 @@ private sealed class AnnotationQuery<O : Any> {
          * Represents [KaAnnotationList.classIds]
          */
         object ClassIds : CollectionQuery<ClassId>() {
-            context(_: KaSession)
-            override fun perform(symbol: KaAnnotatedSymbol): Collection<ClassId> = symbol.annotations.classIds
-
-            context(session: KaSession)
-            override fun renderElementOutput(element: ClassId): String = element.toString()
+            override fun KaSession.perform(symbol: KaAnnotatedSymbol): Collection<ClassId> = symbol.annotations.classIds
+            override fun KaSession.renderElementOutput(element: ClassId): String = element.toString()
         }
     }
 

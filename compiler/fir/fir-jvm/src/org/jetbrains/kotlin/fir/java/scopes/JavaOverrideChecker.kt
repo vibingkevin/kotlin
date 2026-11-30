@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.descriptors.Visibility
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.SessionHolder
 import org.jetbrains.kotlin.fir.analysis.checkers.classKind
@@ -26,9 +27,7 @@ import org.jetbrains.kotlin.fir.java.toConeKotlinTypeProbablyFlexible
 import org.jetbrains.kotlin.fir.resolve.fullyExpandedType
 import org.jetbrains.kotlin.fir.resolve.substitution.ConeSubstitutor
 import org.jetbrains.kotlin.fir.resolve.substitution.substitutorByMap
-import org.jetbrains.kotlin.fir.resolve.symbol
 import org.jetbrains.kotlin.fir.resolve.toSymbol
-import org.jetbrains.kotlin.fir.resolve.typeParameterSymbol
 import org.jetbrains.kotlin.fir.scopes.FirTypeScope
 import org.jetbrains.kotlin.fir.scopes.ProcessorAction
 import org.jetbrains.kotlin.fir.scopes.ScopeFunctionRequiresPrewarm
@@ -182,7 +181,7 @@ class JavaOverrideChecker internal constructor(
             else -> false
         }
 
-    private fun Collection<FirTypeParameterRef>.buildErasure(): Map<FirTypeParameterSymbol, ConeKotlinType> = associate {
+    private fun Collection<FirTypeParameterRef>.buildErasure() = associate {
         val symbol = it.symbol
         symbol to symbol.findFirstBoundForErasure(hashSetOf())
     }
@@ -245,13 +244,7 @@ class JavaOverrideChecker internal constructor(
                     it.type.extractTypeParametersTo(result)
                 }
             }
-            // Non-denotable, so we shouldn't see it in declarations, but just in case we ever support it.
-            is ConeIntersectionType -> this.intersectedTypes.forEach { it.extractTypeParametersTo(result) }
-            is ConeCapturedType,
-            is ConeStubType,
-            is ConeIntegerLiteralType,
-            is ConeTypeVariableType
-                -> {
+            else -> {
             }
         }
     }

@@ -19,13 +19,13 @@ class SirInitBuilder {
     var origin: SirOrigin = SirOrigin.Unknown
     var visibility: SirVisibility = SirVisibility.PUBLIC
     var documentation: String? = null
-    val attributes: MutableList<SirAttribute> = []
-    val bridges: MutableList<SirBridge> = []
+    val attributes: MutableList<SirAttribute> = mutableListOf()
+    val bridges: MutableList<SirBridge> = mutableListOf()
     var body: SirFunctionBody? = null
     var errorType: SirType = SirType.never
     var isAsync: Boolean = false
     var isFailable: Boolean by kotlin.properties.Delegates.notNull<Boolean>()
-    val parameters: MutableList<SirParameter> = []
+    val parameters: MutableList<SirParameter> = mutableListOf()
     var isConvenience: Boolean = false
     var isRequired: Boolean = false
     var isOverride: Boolean = false

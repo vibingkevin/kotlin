@@ -9,6 +9,7 @@ import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.descriptors.ClassKind
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.SessionHolder
 import org.jetbrains.kotlin.fir.declarations.FirTowerDataContext
 import org.jetbrains.kotlin.fir.declarations.fullyExpandedClass
@@ -65,10 +66,9 @@ internal abstract class FirBaseTowerResolveTask(
 ) : SessionHolder by components {
     private val handler: TowerLevelHandler = TowerLevelHandler()
 
-    protected val companionBlocksEnabled = LanguageFeature.CompanionBlocks.isEnabled()
-    protected val companionExtensionsEnabled = LanguageFeature.CompanionExtensions.isEnabled()
+    protected val companionBlocksAndExtensionsEnabled = LanguageFeature.CompanionBlocksAndExtensions.isEnabled()
 
-    open fun interceptTowerGroup(towerGroup: TowerGroup): TowerGroup = towerGroup
+    open fun interceptTowerGroup(towerGroup: TowerGroup) = towerGroup
     open fun onSuccessfulLevel(towerGroup: TowerGroup) {}
 
     protected suspend inline fun processLevel(
@@ -139,7 +139,7 @@ internal abstract class FirBaseTowerResolveTask(
     protected fun ReceiverValue.toDispatchReceiverMemberScopeTowerLevel(
         extensionReceiver: ReceiverValue? = null,
         skipSynthetics: Boolean = false,
-    ): DispatchReceiverMemberScopeTowerLevel = DispatchReceiverMemberScopeTowerLevel(
+    ) = DispatchReceiverMemberScopeTowerLevel(
         components, this,
         givenExtensionReceiver = extensionReceiver?.receiverExpression,
         skipSynthetics = skipSynthetics,
@@ -306,7 +306,7 @@ internal open class FirTowerResolveTask(
         // - Searching for companion extensions triggers a bunch of resolution tasks.
         // We skip them for performance reasons when the LF is disabled.
         // - Collection literal must never resolve to companion extensions
-        if (companionExtensionsEnabled && !info.isNonTrivialCollectionLiteralCall) {
+        if (companionBlocksAndExtensionsEnabled && !info.isNonTrivialCollectionLiteralCall) {
             enumerateTowerLevelsForCompanionExtensions(
                 info,
                 resolvedQualifier,
@@ -421,7 +421,7 @@ internal open class FirTowerResolveTask(
             onImplicitCompanionExtensionReceiver = { staticScopeOwnerSymbol, group ->
                 // Searching for companion extensions triggers a bunch of resolution tasks.
                 // We skip them for performance reasons when the LF is disabled.
-                if (companionExtensionsEnabled) {
+                if (companionBlocksAndExtensionsEnabled) {
                     enumerateTowerLevelsForCompanionExtensionsForImplicitReceiver(
                         info,
                         staticScopeOwnerSymbol,

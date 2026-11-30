@@ -2,7 +2,6 @@ depends = CFCGTypes CFNetwork CoreFoundation CoreFoundationBase Foundation Secur
 language = Objective-C
 package = platform.CoreSpotlight
 modules = CoreSpotlight
-apiNotesSwiftName = true
 
 compilerOpts = -framework CoreSpotlight
 linkerOpts = -framework CoreSpotlight

@@ -420,16 +420,6 @@ open class ProtoCompareGenerated(
             if (!checkEquals(oldTypeTable.getType(old.receiverTypeId), newTypeTable.getType(new.receiverTypeId))) return false
         }
 
-        if (old.hasCompanionExtensionReceiverType() != new.hasCompanionExtensionReceiverType()) return false
-        if (old.hasCompanionExtensionReceiverType()) {
-            if (!checkEquals(old.companionExtensionReceiverType, new.companionExtensionReceiverType)) return false
-        }
-
-        if (old.hasCompanionExtensionReceiverTypeId() != new.hasCompanionExtensionReceiverTypeId()) return false
-        if (old.hasCompanionExtensionReceiverTypeId()) {
-            if (!checkEquals(oldTypeTable.getType(old.companionExtensionReceiverTypeId), newTypeTable.getType(new.companionExtensionReceiverTypeId))) return false
-        }
-
         if (!checkEqualsFunctionContextReceiverType(old, new)) return false
 
         if (!checkEqualsFunctionContextReceiverTypeId(old, new)) return false
@@ -534,16 +524,6 @@ open class ProtoCompareGenerated(
         if (old.hasReceiverTypeId() != new.hasReceiverTypeId()) return false
         if (old.hasReceiverTypeId()) {
             if (!checkEquals(oldTypeTable.getType(old.receiverTypeId), newTypeTable.getType(new.receiverTypeId))) return false
-        }
-
-        if (old.hasCompanionExtensionReceiverType() != new.hasCompanionExtensionReceiverType()) return false
-        if (old.hasCompanionExtensionReceiverType()) {
-            if (!checkEquals(old.companionExtensionReceiverType, new.companionExtensionReceiverType)) return false
-        }
-
-        if (old.hasCompanionExtensionReceiverTypeId() != new.hasCompanionExtensionReceiverTypeId()) return false
-        if (old.hasCompanionExtensionReceiverTypeId()) {
-            if (!checkEquals(oldTypeTable.getType(old.companionExtensionReceiverTypeId), newTypeTable.getType(new.companionExtensionReceiverTypeId))) return false
         }
 
         if (!checkEqualsPropertyContextReceiverType(old, new)) return false
@@ -1018,16 +998,6 @@ open class ProtoCompareGenerated(
         if (old.hasAnnotationParameterDefaultValue() != new.hasAnnotationParameterDefaultValue()) return false
         if (old.hasAnnotationParameterDefaultValue()) {
             if (!checkEquals(old.annotationParameterDefaultValue, new.annotationParameterDefaultValue)) return false
-        }
-
-        if (old.hasEqualityBoundType() != new.hasEqualityBoundType()) return false
-        if (old.hasEqualityBoundType()) {
-            if (!checkEquals(old.equalityBoundType, new.equalityBoundType)) return false
-        }
-
-        if (old.hasEqualityBoundTypeId() != new.hasEqualityBoundTypeId()) return false
-        if (old.hasEqualityBoundTypeId()) {
-            if (!checkEquals(oldTypeTable.getType(old.equalityBoundTypeId), newTypeTable.getType(new.equalityBoundTypeId))) return false
         }
 
         if (old.getExtensionCount(BuiltInsProtoBuf.parameterAnnotation) != new.getExtensionCount(BuiltInsProtoBuf.parameterAnnotation)) {
@@ -2125,14 +2095,6 @@ fun ProtoBuf.Function.hashCode(stringIndexes: (Int) -> Int, fqNameIndexes: (Int)
         hashCode = 31 * hashCode + typeById(receiverTypeId).hashCode(stringIndexes, fqNameIndexes, typeById)
     }
 
-    if (hasCompanionExtensionReceiverType()) {
-        hashCode = 31 * hashCode + companionExtensionReceiverType.hashCode(stringIndexes, fqNameIndexes, typeById)
-    }
-
-    if (hasCompanionExtensionReceiverTypeId()) {
-        hashCode = 31 * hashCode + typeById(companionExtensionReceiverTypeId).hashCode(stringIndexes, fqNameIndexes, typeById)
-    }
-
     for(i in 0..contextReceiverTypeCount - 1) {
         hashCode = 31 * hashCode + getContextReceiverType(i).hashCode(stringIndexes, fqNameIndexes, typeById)
     }
@@ -2231,14 +2193,6 @@ fun ProtoBuf.Property.hashCode(stringIndexes: (Int) -> Int, fqNameIndexes: (Int)
 
     if (hasReceiverTypeId()) {
         hashCode = 31 * hashCode + typeById(receiverTypeId).hashCode(stringIndexes, fqNameIndexes, typeById)
-    }
-
-    if (hasCompanionExtensionReceiverType()) {
-        hashCode = 31 * hashCode + companionExtensionReceiverType.hashCode(stringIndexes, fqNameIndexes, typeById)
-    }
-
-    if (hasCompanionExtensionReceiverTypeId()) {
-        hashCode = 31 * hashCode + typeById(companionExtensionReceiverTypeId).hashCode(stringIndexes, fqNameIndexes, typeById)
     }
 
     for(i in 0..contextReceiverTypeCount - 1) {
@@ -2659,14 +2613,6 @@ fun ProtoBuf.ValueParameter.hashCode(stringIndexes: (Int) -> Int, fqNameIndexes:
 
     if (hasAnnotationParameterDefaultValue()) {
         hashCode = 31 * hashCode + annotationParameterDefaultValue.hashCode(stringIndexes, fqNameIndexes, typeById)
-    }
-
-    if (hasEqualityBoundType()) {
-        hashCode = 31 * hashCode + equalityBoundType.hashCode(stringIndexes, fqNameIndexes, typeById)
-    }
-
-    if (hasEqualityBoundTypeId()) {
-        hashCode = 31 * hashCode + typeById(equalityBoundTypeId).hashCode(stringIndexes, fqNameIndexes, typeById)
     }
 
     for(i in 0..getExtensionCount(BuiltInsProtoBuf.parameterAnnotation) - 1) {

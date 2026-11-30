@@ -8,6 +8,7 @@ buildscript {
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
@@ -15,6 +16,9 @@ plugins {
 val isNativeBuildToolsProject = rootProject.name == "native-build-tools"
 val isPerformanceProject = rootProject.name == "performance"
 
+if (!isNativeBuildToolsProject && !isPerformanceProject) {
+    apply(plugin = "test-inputs-check")
+}
 
 dependencies {
     implementation(kotlinStdlib())
@@ -28,6 +32,11 @@ dependencies {
     } else {
         implementation(project(":native:kotlin-native-utils"))
     }
+
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.jupiter.api)
+    testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 group = "org.jetbrains.kotlin"
@@ -36,6 +45,10 @@ java {
     toolchain {
         languageVersion.set(JavaLanguageVersion.of(8))
     }
+}
+
+sourceSets {
+    "test" { projectDefault() }
 }
 
 tasks.withType<KotlinJvmCompile>().configureEach {
@@ -52,5 +65,13 @@ tasks.withType<KotlinJvmCompile>().configureEach {
                 "-Xsuppress-version-warnings",
             )
         )
+    }
+}
+
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
+    testLogging {
+        events("passed", "skipped", "failed")
+        showExceptions = true
     }
 }

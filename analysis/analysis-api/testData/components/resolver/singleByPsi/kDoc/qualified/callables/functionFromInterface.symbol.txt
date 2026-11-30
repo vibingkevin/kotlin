@@ -1,5 +1,5 @@
 KDocName(41,48): 'Foo.foo'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Foo.foo(<dispatch receiver>: Foo): kotlin.Unit
     ]

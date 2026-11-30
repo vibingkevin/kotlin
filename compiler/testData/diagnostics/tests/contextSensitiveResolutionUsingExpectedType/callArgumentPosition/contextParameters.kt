@@ -1,6 +1,6 @@
 // RUN_PIPELINE_TILL: BACKEND
 // ISSUE: KT-75315
-// LANGUAGE: +ContextParameters
+// LANGUAGE: +ContextSensitiveResolutionUsingExpectedType, +ContextParameters
 
 enum class MyEnum {
     EnumValue1;

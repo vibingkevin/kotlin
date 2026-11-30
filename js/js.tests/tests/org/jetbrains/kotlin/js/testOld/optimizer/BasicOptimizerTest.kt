@@ -5,6 +5,8 @@
 
 package org.jetbrains.kotlin.js.testOld.optimizer
 
+import org.jetbrains.kotlin.js.parser.CodePosition
+import org.jetbrains.kotlin.js.parser.ErrorReporter
 import com.intellij.openapi.util.io.FileUtil
 import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime
 import org.jetbrains.kotlin.js.backend.JsToStringGenerationVisitor
@@ -12,41 +14,41 @@ import org.jetbrains.kotlin.js.backend.ast.*
 import org.jetbrains.kotlin.js.backend.ast.metadata.synthetic
 import org.jetbrains.kotlin.js.engine.ScriptEngine
 import org.jetbrains.kotlin.js.inline.clean.FunctionPostProcessor
-import org.jetbrains.kotlin.js.parser.CodePosition
-import org.jetbrains.kotlin.js.parser.ErrorReporter
 import org.jetbrains.kotlin.js.parser.JsParser
 import org.jetbrains.kotlin.js.testOld.TEST_DATA_DIR_PATH
 import org.jetbrains.kotlin.js.testOld.createScriptEngine
 import org.jetbrains.kotlin.js.translate.utils.JsAstUtils
 import org.jetbrains.kotlin.js.util.TextOutputImpl
-import org.junit.jupiter.api.*
+import org.junit.AfterClass
+import org.junit.Assert
+import org.junit.BeforeClass
+import org.junit.Rule
+import org.junit.rules.TestName
+import java.io.File
 
 abstract class BasicOptimizerTest(private var basePath: String) {
     companion object {
         lateinit var engine: ScriptEngine
 
-        @BeforeAll
+        @BeforeClass
         @JvmStatic
         fun create() {
             engine = createScriptEngine()
         }
 
-        @AfterAll
+        @AfterClass
         @JvmStatic
         fun release() {
             engine.release()
         }
     }
 
-    private lateinit var testMethodName: String
-
-    @BeforeEach
-    fun captureTestName(testInfo: TestInfo) {
-        testMethodName = testInfo.testMethod.get().name
-    }
+    @Rule
+    @JvmField
+    var testName = TestName()
 
     protected fun box() {
-        val methodName = testMethodName
+        val methodName = testName.methodName
         val baseName = "${TEST_DATA_DIR_PATH}/js-optimizer/$basePath"
         val unoptimizedName = ForTestCompileRuntime.transformTestDataPath("$baseName/$methodName.original.js")
         val optimizedName = ForTestCompileRuntime.transformTestDataPath("$baseName/$methodName.optimized.js")
@@ -70,7 +72,7 @@ abstract class BasicOptimizerTest(private var basePath: String) {
         }
 
         val optimizedAst = JsParser.parse(optimizedCode, errorReporter, parserScope, "<unknown file>")
-        Assertions.assertEquals(astToString(optimizedAst), astToString(unoptimizedAst))
+        Assert.assertEquals(astToString(optimizedAst), astToString(unoptimizedAst))
     }
 
     protected open fun process(statement: JsStatement) {
@@ -88,7 +90,7 @@ abstract class BasicOptimizerTest(private var basePath: String) {
         for (stmt in ast) {
             object : RecursiveJsVisitor() {
                 override fun visitVars(x: JsVars) {
-                    x.synthetic = x.vars.flatMap { it.declarable.names }.any { isSyntheticId(it.ident) }
+                    x.synthetic = x.vars.flatMap { it.assignable.names }.any { isSyntheticId(it.ident) }
                     super.visitVars(x)
                 }
 
@@ -137,14 +139,14 @@ abstract class BasicOptimizerTest(private var basePath: String) {
         engine.eval(code)
         val result = engine.eval("box()")
 
-        Assertions.assertEquals("OK", result, "$fileName: box() function must return 'OK'")
+        Assert.assertEquals("$fileName: box() function must return 'OK'", "OK", result)
     }
 
     private val errorReporter = object : ErrorReporter {
         override fun warning(message: String, startPosition: CodePosition, endPosition: CodePosition) { }
 
         override fun error(message: String, startPosition: CodePosition, endPosition: CodePosition) {
-            Assertions.fail<Nothing>("Error parsing JS file: $message at $startPosition")
+            Assert.fail("Error parsing JS file: $message at $startPosition")
         }
     }
 }

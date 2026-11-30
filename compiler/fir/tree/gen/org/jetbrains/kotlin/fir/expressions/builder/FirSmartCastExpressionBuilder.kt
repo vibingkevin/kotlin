@@ -28,7 +28,7 @@ import org.jetbrains.kotlin.types.SmartcastStability
 @FirBuilderDsl
 class FirSmartCastExpressionBuilder : FirAnnotationContainerBuilder, FirExpressionBuilder {
     override var coneTypeOrNull: ConeKotlinType? = null
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
     lateinit var originalExpression: FirExpression
     lateinit var upperTypesFromSmartCast: Collection<ConeKotlinType>
     lateinit var lowerTypesFromSmartCast: Collection<DfaType>

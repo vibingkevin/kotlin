@@ -1,0 +1,115 @@
+KaReceiverParameterSymbol:
+  annotations: []
+  callableId: null
+  contextParameters: []
+  contextReceivers: []
+  isActual: false
+  isCompanion: false
+  isDelegated: false
+  isExpect: false
+  isExtension: false
+  isExternal: false
+  isVal: true
+  location: LOCAL
+  modality: FINAL
+  name: <receiver>
+  origin: SOURCE
+  owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
+  receiverParameter: null
+  returnType: KaUsualClassType:
+    annotations: []
+    typeArguments: []
+    type: kotlin/contracts/ContractBuilder
+  visibility: PUBLIC
+  getContainingFileSymbol: KaFileSymbol(baseConditions.kt)
+  getContainingJvmClassName: null
+  getContainingModule: KaSourceModule "Sources of main"
+  deprecation: null
+  importableFqName: null
+
+KaReceiverParameterSymbol:
+  annotations: []
+  callableId: null
+  contextParameters: []
+  contextReceivers: []
+  isActual: false
+  isCompanion: false
+  isDelegated: false
+  isExpect: false
+  isExtension: false
+  isExternal: false
+  isVal: true
+  location: LOCAL
+  modality: FINAL
+  name: <receiver>
+  origin: SOURCE
+  owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
+  receiverParameter: null
+  returnType: KaUsualClassType:
+    annotations: []
+    typeArguments: []
+    type: kotlin/contracts/ContractBuilder
+  visibility: PUBLIC
+  getContainingFileSymbol: KaFileSymbol(baseConditions.kt)
+  getContainingJvmClassName: null
+  getContainingModule: KaSourceModule "Sources of main"
+  deprecation: null
+  importableFqName: null
+
+KaReceiverParameterSymbol:
+  annotations: []
+  callableId: null
+  contextParameters: []
+  contextReceivers: []
+  isActual: false
+  isCompanion: false
+  isDelegated: false
+  isExpect: false
+  isExtension: false
+  isExternal: false
+  isVal: true
+  location: LOCAL
+  modality: FINAL
+  name: <receiver>
+  origin: SOURCE
+  owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
+  receiverParameter: null
+  returnType: KaUsualClassType:
+    annotations: []
+    typeArguments: []
+    type: kotlin/contracts/ContractBuilder
+  visibility: PUBLIC
+  getContainingFileSymbol: KaFileSymbol(baseConditions.kt)
+  getContainingJvmClassName: null
+  getContainingModule: KaSourceModule "Sources of main"
+  deprecation: null
+  importableFqName: null
+
+KaReceiverParameterSymbol:
+  annotations: []
+  callableId: null
+  contextParameters: []
+  contextReceivers: []
+  isActual: false
+  isCompanion: false
+  isDelegated: false
+  isExpect: false
+  isExtension: false
+  isExternal: false
+  isVal: true
+  location: LOCAL
+  modality: FINAL
+  name: <receiver>
+  origin: SOURCE
+  owningCallableSymbol: KaAnonymousFunctionSymbol(<local>/<no name provided>)
+  receiverParameter: null
+  returnType: KaUsualClassType:
+    annotations: []
+    typeArguments: []
+    type: kotlin/contracts/ContractBuilder
+  visibility: PUBLIC
+  getContainingFileSymbol: KaFileSymbol(baseConditions.kt)
+  getContainingJvmClassName: null
+  getContainingModule: KaSourceModule "Sources of main"
+  deprecation: null
+  importableFqName: null

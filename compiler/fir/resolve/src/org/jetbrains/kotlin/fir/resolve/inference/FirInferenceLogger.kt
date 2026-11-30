@@ -121,11 +121,11 @@ open class FirInferenceLogger : InferenceLogger(), FirSessionComponent {
     private val initialConstraintToKnownElement = mutableMapOf<InitialConstraint, ConstraintElement>()
     private val variableConstraintToKnownElement = mutableMapOf<Pair<TypeVariableMarker, Constraint>, ConstraintElement>()
 
-    private fun cachedElementFor(constraint: InitialConstraint): ConstraintElement =
+    private fun cachedElementFor(constraint: InitialConstraint) =
         initialConstraintToKnownElement[constraint]
             ?: error("This constraint has not yet been logged: $constraint")
 
-    private fun cachedElementFor(variable: TypeVariableMarker, constraint: Constraint): ConstraintElement =
+    private fun cachedElementFor(variable: TypeVariableMarker, constraint: Constraint) =
         variableConstraintToKnownElement[variable to constraint]
             ?: error("This constraint has not yet been logged: $variable with $constraint")
 
@@ -258,22 +258,6 @@ open class FirInferenceLogger : InferenceLogger(), FirSessionComponent {
             }
         }
     }
-
-    private inner class SnapshotImpl : Snapshot() {
-        private val savedTopLevelElementsCount = topLevelElements.size
-        private val savedCurrentBlockItemElementsCount = currentBlockItemElements.size
-
-        override fun rollback() {
-            while (topLevelElements.size > savedTopLevelElementsCount) {
-                topLevelElements.removeLast()
-            }
-            while (currentBlockItemElements.size > savedCurrentBlockItemElementsCount) {
-                currentBlockItemElements.removeLast()
-            }
-        }
-    }
-
-    override fun getSnapshot(): Snapshot = SnapshotImpl()
 
     companion object {
         @JvmStatic

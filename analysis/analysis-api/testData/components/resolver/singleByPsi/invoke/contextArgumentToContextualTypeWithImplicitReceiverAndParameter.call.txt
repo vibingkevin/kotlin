@@ -1,5 +1,5 @@
 KtCallExpression(117,140): 'block(regularParameter)'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaImplicitInvokeCall:
       contextArgumentMapping = {}
       contextArguments = [
@@ -13,7 +13,6 @@ KtCallExpression(117,140): 'block(regularParameter)'
         type = context(kotlin.String) kotlin.Int.(kotlin.Boolean) -> kotlin.Unit
       extensionReceiver = KaImplicitReceiverValue:
         symbol = KaReceiverParameterSymbol:
-          anchorPsi: KtTypeReference
           annotations: []
           callableId: null
           contextParameters: []
@@ -30,14 +29,11 @@ KtCallExpression(117,140): 'block(regularParameter)'
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaNamedFunctionSymbol(/foo)
-          psi: KtTypeReference
-          realPsi: KtTypeReference
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
             typeArguments: []
             type: kotlin/Int
-          typeParameters: []
           visibility: PUBLIC
         type = kotlin.Int
       signature = KaFunctionSignature:

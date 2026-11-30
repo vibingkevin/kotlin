@@ -11,7 +11,7 @@
 #include <new>
 
 #include "CustomLogging.hpp"
-#include "mm/ExtraObjectData.hpp"
+#include "ExtraObjectData.hpp"
 #include "KAssert.h"
 #include "NextFitPage.hpp"
 #include "Memory.h"
@@ -41,8 +41,17 @@ ObjHeader* CustomAllocator::CreateObject(const TypeInfo* typeInfo) noexcept {
         CustomAllocDebug("CustomAllocator: %p gets extraObject %p", object, extraObject);
         CustomAllocDebug("CustomAllocator: %p->BaseObject == %p", extraObject, extraObject->GetBaseObject());
     } else {
-        object->typeInfoOrMeta_ = const_cast<TypeInfo*>(typeInfo);
+        object->typeInfoOrMeta_ = clearPointerBits(const_cast<TypeInfo*>(typeInfo), OBJECT_TAG_MASK);
     }
+#ifdef KONAN_OHOS
+    if (OH_GetSdkApiVersion() >= OHOS_RESTRACE_MIN_API && restrace) {
+        CustomAllocInfo("restrace alloc object: addr=%p size=%" PRIu64, (void*)object, size.inBytes());
+        restrace(RES_KMP_HEAP_MASK, (void*)object, size.inBytes(), TAG_RES_KMP_HEAP_MASK, true);
+    }
+#endif
+#ifdef ENABLE_STACKMAP
+    reinterpret_cast<KNStateWord*>(object)->SetValid();
+#endif
     return object;
 }
 
@@ -53,8 +62,17 @@ ArrayHeader* CustomAllocator::CreateArray(const TypeInfo* typeInfo, uint32_t cou
     auto size = AllocationSize::bytesAtLeast(descriptor.size());
     auto& heapArray = *descriptor.construct(Allocate(size));
     ArrayHeader* array = heapArray.array();
-    array->typeInfoOrMeta_ = const_cast<TypeInfo*>(typeInfo);
+    array->typeInfoOrMeta_ = clearPointerBits(const_cast<TypeInfo*>(typeInfo), OBJECT_TAG_MASK);
     array->count_ = count;
+#ifdef KONAN_OHOS
+    if (OH_GetSdkApiVersion() >= OHOS_RESTRACE_MIN_API && restrace) {
+        CustomAllocInfo("restrace alloc array: addr=%p size=%" PRIu64, (void*)array, size.inBytes());
+        restrace(RES_KMP_HEAP_MASK, (void*)array, size.inBytes(), TAG_RES_KMP_HEAP_MASK, true);
+    }
+#endif
+#ifdef ENABLE_STACKMAP
+    reinterpret_cast<KNStateWord*>(array)->SetValid();
+#endif
     return array;
 }
 

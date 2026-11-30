@@ -23,7 +23,7 @@ import org.jetbrains.kotlin.fir.types.ConeKotlinType
 
 @FirBuilderDsl
 class FirMultiDelegatedConstructorCallBuilder : FirAnnotationContainerBuilder, FirExpressionBuilder {
-    val delegatedConstructorCalls: MutableList<FirDelegatedConstructorCall> = []
+    val delegatedConstructorCalls: MutableList<FirDelegatedConstructorCall> = mutableListOf()
 
     @OptIn(FirImplementationDetail::class)
     override fun build(): FirMultiDelegatedConstructorCall {
@@ -33,7 +33,7 @@ class FirMultiDelegatedConstructorCallBuilder : FirAnnotationContainerBuilder, F
     }
 
     @Deprecated("Modification of 'annotations' has no impact for FirMultiDelegatedConstructorCallBuilder", level = DeprecationLevel.HIDDEN)
-    override val annotations: MutableList<FirAnnotation> = []
+    override val annotations: MutableList<FirAnnotation> = mutableListOf()
 
     @Deprecated("Modification of 'coneTypeOrNull' has no impact for FirMultiDelegatedConstructorCallBuilder", level = DeprecationLevel.HIDDEN)
     override var coneTypeOrNull: ConeKotlinType?

@@ -38,6 +38,7 @@ private abstract class LlvmLinkJob : WorkAction<LlvmLinkJob.Parameters> {
         val inputFiles: ConfigurableFileCollection
         val outputFile: RegularFileProperty
         val arguments: ListProperty<String>
+        val targetName: Property<String>
         val platformManager: Property<PlatformManager>
         val reproducibilityRootsMap: MapProperty<File, String>
     }
@@ -47,7 +48,9 @@ private abstract class LlvmLinkJob : WorkAction<LlvmLinkJob.Parameters> {
 
     override fun execute() {
         with(parameters) {
-            execOperations.execLlvmUtility(platformManager.get(), "llvm-link") {
+            val platformManager = platformManager.get()
+            val target = platformManager.targetByName(targetName.get())
+            execOperations.execLlvmUtility(platformManager, "llvm-link", target) {
                 val sortedInputs = inputFiles.reproduciblySortedFilePaths(reproducibilityRootsMap.get()).map { it.absolutePath }
                 args = listOf("-o", outputFile.asFile.get().absolutePath) + arguments.get() + sortedInputs
             }
@@ -82,6 +85,13 @@ open class LlvmLink @Inject constructor(
     @get:Input
     val arguments: ListProperty<String> = objectFactory.listProperty(String::class.java)
 
+    /**
+     * Konan target name; selects which LLVM distribution provides `llvm-link`
+     * (e.g. cpf-llvm for OHOS vs community LLVM for host targets).
+     */
+    @get:Input
+    val targetName: Property<String> = objectFactory.property(String::class.java)
+
     @get:Internal
     val reproducibilityRootsMap: MapProperty<File, String> = objectFactory.mapProperty(File::class.java, String::class.java)
 
@@ -98,6 +108,7 @@ open class LlvmLink @Inject constructor(
             })
             outputFile.set(this@LlvmLink.outputFile)
             arguments.set(this@LlvmLink.arguments)
+            targetName.set(this@LlvmLink.targetName)
             platformManager.set(this@LlvmLink.platformManagerProvider.platformManager)
             reproducibilityRootsMap.set(this@LlvmLink.reproducibilityRootsMap)
         }

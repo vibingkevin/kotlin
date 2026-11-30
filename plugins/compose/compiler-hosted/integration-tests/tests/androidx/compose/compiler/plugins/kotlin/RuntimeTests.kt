@@ -6,85 +6,32 @@
 package androidx.compose.compiler.plugins.kotlin
 
 import androidx.compose.compiler.plugins.kotlin.facade.SourceFile
-import com.intellij.util.containers.orNull
+import androidx.compose.compiler.plugins.kotlin.lower.fastForEach
 import org.jetbrains.kotlin.config.CompilerConfiguration
-import org.jetbrains.kotlin.config.LanguageFeature
-import org.jetbrains.kotlin.config.LanguageVersionSettingsImpl
-import org.jetbrains.kotlin.config.languageVersionSettings
-import org.jetbrains.kotlin.testFederation.MustRunAlways
-import org.junit.jupiter.api.DynamicContainer.dynamicContainer
-import org.junit.jupiter.api.DynamicNode
-import org.junit.jupiter.api.DynamicTest
-import org.junit.jupiter.api.DynamicTest.dynamicTest
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.TestFactory
-import org.junit.platform.engine.TestExecutionResult
-import org.junit.platform.engine.TestExecutionResult.Status.SUCCESSFUL
-import org.junit.platform.engine.discovery.DiscoverySelectors.selectClass
-import org.junit.platform.launcher.TestExecutionListener
-import org.junit.platform.launcher.TestIdentifier
-import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder
-import org.junit.platform.launcher.core.LauncherFactory
+import org.jetbrains.kotlin.testFederation.SmokeTest
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runner.Runner
+import org.junit.runners.BlockJUnit4ClassRunner
+import org.junit.runners.Suite
+import org.junit.runners.model.FrameworkMethod
 import java.io.File
+import kotlin.test.Ignore
 
 private const val RUNTIME_TEST_ROOT = "plugins/compose/compiler-hosted/runtime-tests/src"
 
 /**
  * Takes Compose tests from runtime-tests module and runs them on compiler + plugin built from source.
  */
-@MustRunAlways
+@RunWith(RuntimeTestsK2.RuntimeTestRunner::class)
 class RuntimeTestsK2 {
-    @TestFactory
-    fun runtimeTests(): List<DynamicNode> = createRuntimeTestClasses().map { variant ->
-        val description = variant.first
-        val classes = variant.second
-        dynamicContainer(
-            description,
-            classes.map { cls ->
-                val testOutcomes = executeTestsFromClass(cls)
-                val dynamicTests = forwardTestOutcomesAsDynamicTests(testOutcomes)
-                dynamicContainer(cls.simpleName, dynamicTests.stream())
-            }
-        )
-    }
+    class RuntimeTestRunner(cls: Class<*>) : Suite(
+        cls,
+        createRuntimeRunners()
+    )
 }
 
-private fun executeTestsFromClass(testClass: Class<*>): List<TestOutcome> {
-    val launcher = LauncherFactory.create()
-    val request = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(testClass)).build()
-    val listener = RecordingExecutionListener()
-
-    launcher.execute(request, listener)
-
-    return listener.testOutcomes
-}
-
-private fun forwardTestOutcomesAsDynamicTests(testOutcomes: List<TestOutcome>): List<DynamicTest> =
-    testOutcomes.map { (testName, testResult) ->
-        dynamicTest(testName) {
-            if (testResult.status != SUCCESSFUL) {
-                throw testResult.throwable.orNull() ?: AssertionError("Test failed")
-            }
-        }
-    }
-
-private data class TestOutcome(
-    val testName: String,
-    val testResult: TestExecutionResult,
-)
-
-private class RecordingExecutionListener : TestExecutionListener {
-    val testOutcomes = mutableListOf<TestOutcome>()
-
-    override fun executionFinished(identifier: TestIdentifier, result: TestExecutionResult) {
-        when {
-            identifier.isTest -> testOutcomes.add(TestOutcome(identifier.displayName, result))
-            result.status != SUCCESSFUL -> testOutcomes.add(TestOutcome("[initialization]", result))
-        }
-    }
-}
-
-private fun createRuntimeTestClasses(): List<Pair<String, List<Class<*>>>> {
+private fun createRuntimeRunners(): List<Runner> {
     AbstractCompilerTest.setSystemProperties()
     val compilers = mutableListOf(
         RuntimeTestCompiler(sourceInformation = false, optimizeNonSkippingGroups = false),
@@ -94,22 +41,27 @@ private fun createRuntimeTestClasses(): List<Pair<String, List<Class<*>>>> {
     )
 
     val iterator = compilers.iterator()
-    val result = mutableListOf<Pair<String, List<Class<*>>>>()
+    val result = mutableListOf<Runner>()
     while (iterator.hasNext()) {
         val compiler = iterator.next()
         val classes = compiler.compileRuntimeClasses()
         val description = compiler.description
         compiler.disposeTestRootDisposable()
         iterator.remove()
-        result.add(description to classes.sortedBy { it.name })
+        classes.fastForEach { result.add(FirVariantRunner(it, description)) }
     }
-    return result.sortedBy { it.first }
+    return result
 }
 
+private class FirVariantRunner(private val cls: Class<*>, val type: String) : BlockJUnit4ClassRunner(cls) {
+    override fun testName(method: FrameworkMethod): String =
+        "${method.name} [${cls.simpleName}]$type"
+}
 
 private val runtimeTestSourceRoot = File(RUNTIME_TEST_ROOT)
 private val runtimeTestFiles = runtimeTestSourceRoot.walk().toSet()
 
+@Ignore
 private class RuntimeTestCompiler(
     private val sourceInformation: Boolean,
     private val optimizeNonSkippingGroups: Boolean,
@@ -127,14 +79,6 @@ private class RuntimeTestCompiler(
                 )
             )
         }
-        languageVersionSettings = LanguageVersionSettingsImpl(
-            languageVersion = languageVersionSettings.languageVersion,
-            apiVersion = languageVersionSettings.apiVersion,
-            specificFeatures = mapOf(
-                LanguageFeature.ContextParameters to LanguageFeature.State.ENABLED,
-                LanguageFeature.CallableReferencesToContextual to LanguageFeature.State.ENABLED,
-            )
-        )
     }
 
     fun compileRuntimeClasses() =
@@ -161,7 +105,7 @@ private class RuntimeTestCompiler(
                 Classpath.jarFor(kotlin.test.asserter::class.java.canonicalName), // kotlin-test metadata
                 Classpath.jarFor<kotlin.test.Asserter>(), // kotlin-test
                 Classpath.jarFor<Test>(), // junit
-                Classpath.jarFor<MustRunAlways>() // test-runtime
+                Classpath.jarFor<SmokeTest>() // test-federation-runtime
             )
         )
 

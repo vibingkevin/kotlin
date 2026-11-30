@@ -5,7 +5,7 @@
 
 #pragma once
 
-#include "gc/GC.hpp"
+#include "GC.hpp"
 #include "IntrusiveList.hpp"
 #include "ObjectData.hpp"
 

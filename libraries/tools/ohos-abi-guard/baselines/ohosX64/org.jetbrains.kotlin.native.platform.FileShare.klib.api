@@ -1,0 +1,59 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.FileShare>
+final class platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var code // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.code|{}code[100]
+        final fun <get-code>(): kotlin/UInt // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.code.<get-code>|<get-code>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-code>(kotlin/UInt) // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.code.<set-code>|<set-code>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var message // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.message|{}message[100]
+        final fun <get-message>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.message.<get-message>|<get-message>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-message>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.message.<set-message>|<set-message>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var uri // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.uri|{}uri[100]
+        final fun <get-uri>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.uri.<get-uri>|<get-uri>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-uri>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.uri.<set-uri>|<set-uri>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=24) */
+}
+
+final class platform.CoreFileKit.FileShare/FileShare_PolicyInfo : kotlinx.cinterop/CStructVar { // platform.CoreFileKit.FileShare/FileShare_PolicyInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var length // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.length|{}length[100]
+        final fun <get-length>(): kotlin/UInt // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.length.<get-length>|<get-length>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-length>(kotlin/UInt) // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.length.<set-length>|<set-length>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var operationMode // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.operationMode|{}operationMode[100]
+        final fun <get-operationMode>(): kotlin/UInt // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.operationMode.<get-operationMode>|<get-operationMode>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-operationMode>(kotlin/UInt) // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.operationMode.<set-operationMode>|<set-operationMode>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var uri // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.uri|{}uri[100]
+        final fun <get-uri>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.uri.<get-uri>|<get-uri>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-uri>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.uri.<set-uri>|<set-uri>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.CoreFileKit.FileShare/FileShare_PolicyInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=16) */
+}
+
+final const val platform.CoreFileKit.FileShare/INVALID_MODE // platform.CoreFileKit.FileShare/INVALID_MODE|{}INVALID_MODE[100]
+    final fun platform.CoreFileKit.FileShare/<get-INVALID_MODE>(): kotlin/UInt // platform.CoreFileKit.FileShare/INVALID_MODE.<get-INVALID_MODE>|<get-INVALID_MODE>(){}[100]
+final const val platform.CoreFileKit.FileShare/INVALID_PATH // platform.CoreFileKit.FileShare/INVALID_PATH|{}INVALID_PATH[100]
+    final fun platform.CoreFileKit.FileShare/<get-INVALID_PATH>(): kotlin/UInt // platform.CoreFileKit.FileShare/INVALID_PATH.<get-INVALID_PATH>|<get-INVALID_PATH>(){}[100]
+final const val platform.CoreFileKit.FileShare/PERMISSION_NOT_PERSISTED // platform.CoreFileKit.FileShare/PERMISSION_NOT_PERSISTED|{}PERMISSION_NOT_PERSISTED[100]
+    final fun platform.CoreFileKit.FileShare/<get-PERMISSION_NOT_PERSISTED>(): kotlin/UInt // platform.CoreFileKit.FileShare/PERMISSION_NOT_PERSISTED.<get-PERMISSION_NOT_PERSISTED>|<get-PERMISSION_NOT_PERSISTED>(){}[100]
+final const val platform.CoreFileKit.FileShare/PERSISTENCE_FORBIDDEN // platform.CoreFileKit.FileShare/PERSISTENCE_FORBIDDEN|{}PERSISTENCE_FORBIDDEN[100]
+    final fun platform.CoreFileKit.FileShare/<get-PERSISTENCE_FORBIDDEN>(): kotlin/UInt // platform.CoreFileKit.FileShare/PERSISTENCE_FORBIDDEN.<get-PERSISTENCE_FORBIDDEN>|<get-PERSISTENCE_FORBIDDEN>(){}[100]
+final const val platform.CoreFileKit.FileShare/READ_MODE // platform.CoreFileKit.FileShare/READ_MODE|{}READ_MODE[100]
+    final fun platform.CoreFileKit.FileShare/<get-READ_MODE>(): kotlin/UInt // platform.CoreFileKit.FileShare/READ_MODE.<get-READ_MODE>|<get-READ_MODE>(){}[100]
+final const val platform.CoreFileKit.FileShare/WRITE_MODE // platform.CoreFileKit.FileShare/WRITE_MODE|{}WRITE_MODE[100]
+    final fun platform.CoreFileKit.FileShare/<get-WRITE_MODE>(): kotlin/UInt // platform.CoreFileKit.FileShare/WRITE_MODE.<get-WRITE_MODE>|<get-WRITE_MODE>(){}[100]
+
+final fun platform.CoreFileKit.FileShare/OH_FileShare_ActivatePermission(kotlinx.cinterop/CValuesRef<platform.CoreFileKit.FileShare/FileShare_PolicyInfo>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.CoreFileKit.FileShare/OH_FileShare_ActivatePermission|OH_FileShare_ActivatePermission(kotlinx.cinterop.CValuesRef<platform.CoreFileKit.FileShare.FileShare_PolicyInfo>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.CoreFileKit.FileShare.FileShare_PolicyErrorResult>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.CoreFileKit.FileShare/OH_FileShare_CheckPersistentPermission(kotlinx.cinterop/CValuesRef<platform.CoreFileKit.FileShare/FileShare_PolicyInfo>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<kotlinx.cinterop/BooleanVarOf<kotlin/Boolean>>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.CoreFileKit.FileShare/OH_FileShare_CheckPersistentPermission|OH_FileShare_CheckPersistentPermission(kotlinx.cinterop.CValuesRef<platform.CoreFileKit.FileShare.FileShare_PolicyInfo>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<kotlinx.cinterop.BooleanVarOf<kotlin.Boolean>>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.CoreFileKit.FileShare/OH_FileShare_DeactivatePermission(kotlinx.cinterop/CValuesRef<platform.CoreFileKit.FileShare/FileShare_PolicyInfo>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.CoreFileKit.FileShare/OH_FileShare_DeactivatePermission|OH_FileShare_DeactivatePermission(kotlinx.cinterop.CValuesRef<platform.CoreFileKit.FileShare.FileShare_PolicyInfo>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.CoreFileKit.FileShare.FileShare_PolicyErrorResult>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.CoreFileKit.FileShare/OH_FileShare_PersistPermission(kotlinx.cinterop/CValuesRef<platform.CoreFileKit.FileShare/FileShare_PolicyInfo>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.CoreFileKit.FileShare/OH_FileShare_PersistPermission|OH_FileShare_PersistPermission(kotlinx.cinterop.CValuesRef<platform.CoreFileKit.FileShare.FileShare_PolicyInfo>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.CoreFileKit.FileShare.FileShare_PolicyErrorResult>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]
+final fun platform.CoreFileKit.FileShare/OH_FileShare_ReleasePolicyErrorResult(kotlinx.cinterop/CValuesRef<platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult>?, kotlin/UInt) // platform.CoreFileKit.FileShare/OH_FileShare_ReleasePolicyErrorResult|OH_FileShare_ReleasePolicyErrorResult(kotlinx.cinterop.CValuesRef<platform.CoreFileKit.FileShare.FileShare_PolicyErrorResult>?;kotlin.UInt){}[100]
+final fun platform.CoreFileKit.FileShare/OH_FileShare_RevokePermission(kotlinx.cinterop/CValuesRef<platform.CoreFileKit.FileShare/FileShare_PolicyInfo>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<platform.CoreFileKit.FileShare/FileShare_PolicyErrorResult>>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/UIntVarOf<kotlin/UInt>>?): kotlin/UInt // platform.CoreFileKit.FileShare/OH_FileShare_RevokePermission|OH_FileShare_RevokePermission(kotlinx.cinterop.CValuesRef<platform.CoreFileKit.FileShare.FileShare_PolicyInfo>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<platform.CoreFileKit.FileShare.FileShare_PolicyErrorResult>>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.UIntVarOf<kotlin.UInt>>?){}[100]

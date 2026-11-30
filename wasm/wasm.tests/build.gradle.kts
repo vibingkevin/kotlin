@@ -1,11 +1,13 @@
 import com.github.gradle.node.npm.task.NpmTask
 import org.gradle.internal.os.OperatingSystem
 import org.jetbrains.kotlin.testFederation.SmokeTestConfig
+import org.jetbrains.kotlin.testFederation.TemporaryTestFederationApi
 import org.jetbrains.kotlin.testFederation.smokeTestConfig
 import java.util.*
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     alias(libs.plugins.gradle.node)
@@ -13,8 +15,8 @@ plugins {
     id("binaryen-configuration")
     id("nodejs-configuration")
     id("java-test-fixtures")
-    id("test-inputs-check")
-    id("wasmtime-configuration")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 node {
@@ -108,7 +110,7 @@ val jsShellSuffix = when (currentOsType) {
     else -> error("unsupported os type $currentOsType")
 }
 
-val jsShell = configurations.create("jsShell") {
+val jsShell by configurations.creating {
     isCanBeResolved = true
     isCanBeConsumed = false
 }
@@ -123,7 +125,7 @@ val wasmEdgeSuffix = when (currentOsType) {
     else -> error("unsupported os type $currentOsType")
 }
 
-val wasmEdge = configurations.create("wasmEdge") {
+val wasmEdge by configurations.creating {
     isCanBeResolved = true
     isCanBeConsumed = false
 }
@@ -150,20 +152,33 @@ val jscOsDependentRevision = when (currentOsType.name) {
     else -> error("unsupported os type $currentOsType")
 }.get()
 
-val jsc = configurations.create("jsc") {
+val jsc by configurations.creating {
     isCanBeResolved = true
     isCanBeConsumed = false
 }
 
 val wasmtimeVersion = libs.versions.wasmtime
+val wasmtimePlatformSuffix = when (currentOsType) {
+    OsType(OsName.LINUX, OsArch.X86_64) -> "x86_64-linux"
+    OsType(OsName.MAC, OsArch.X86_64) -> "x86_64-macos"
+    OsType(OsName.MAC, OsArch.ARM64) -> "aarch64-macos"
+    OsType(OsName.WINDOWS, OsArch.X86_32),
+    OsType(OsName.WINDOWS, OsArch.X86_64) -> "x86_64-windows"
+    else -> error("unsupported os type $currentOsType")
+}
+val wasmtimeSuffix = wasmtimePlatformSuffix + "@" + when (currentOsType.name) {
+    OsName.LINUX -> "tar.xz"
+    OsName.MAC -> "tar.xz"
+    OsName.WINDOWS -> "zip"
+    else -> error("unsupported os type $currentOsType")
+}
 
-configurations.create("wasmtime") {
+val wasmtime by configurations.creating {
     isCanBeResolved = true
     isCanBeConsumed = false
 }
 
 dependencies {
-    testFixturesImplementation(commonDependency("org.jetbrains.kotlin:kotlin-reflect")) { isTransitive = false }
     testFixturesApi(testFixtures(project(":compiler:tests-common")))
     testFixturesApi(testFixtures(project(":compiler:tests-common-new")))
     testFixturesApi(testFixtures(project(":js:js.tests")))
@@ -198,9 +213,11 @@ dependencies {
     implicitDependencies("org.jsc:jsc:${libs.versions.jscLinux.get()}:linux64")
     implicitDependencies("org.jsc:jsc:${libs.versions.jscWindows.get()}:win64")
 
-    implicitDependencies("bytecodealliance.wasmtime:wasmtime:${wasmtimeVersion.get()}:x86_64-windows@zip")
-    implicitDependencies("bytecodealliance.wasmtime:wasmtime:${wasmtimeVersion.get()}:x86_64-linux@tar.xz")
-    implicitDependencies("bytecodealliance.wasmtime:wasmtime:${wasmtimeVersion.get()}:aarch64-macos@tar.xz")
+    wasmtime("dev.wasmtime:wasmtime:${wasmtimeVersion.get()}:$wasmtimeSuffix")
+
+    implicitDependencies("dev.wasmtime:wasmtime:${wasmtimeVersion.get()}:x86_64-windows@zip")
+    implicitDependencies("dev.wasmtime:wasmtime:${wasmtimeVersion.get()}:x86_64-linux@tar.xz")
+    implicitDependencies("dev.wasmtime:wasmtime:${wasmtimeVersion.get()}:aarch64-macos@tar.xz")
 }
 
 optInToExperimentalCompilerApi()
@@ -211,14 +228,14 @@ val testJsFile = testDataDir.resolve("test.js")
 val packageJsonFile = testDataDir.resolve("package.json")
 val packageLockJsonFile = testDataDir.resolve("package-lock.json")
 
-val prepareNpmTestData = tasks.register<Copy>("prepareNpmTestData") {
+val prepareNpmTestData by task<Copy> {
     from(testJsFile)
     from(packageJsonFile)
     from(packageLockJsonFile)
     into(node.nodeProjectDir)
 }
 
-val npmInstall = tasks.named("npmInstall", NpmTask::class) {
+val npmInstall by tasks.getting(NpmTask::class) {
     val packageLockFile = testDataDir.resolve("package-lock.json")
 
     inputs.file(node.nodeProjectDir.file("package.json"))
@@ -266,7 +283,7 @@ val toolsDirectory = layout.buildDirectory.dir("tools")
 
 val jsShellDirectory = toolsDirectory.map { it.dir("JsShell").asFile }
 val jsShellUnpackedDirectory = jsShellDirectory.map { it.resolve("jsshell-$jsShellSuffix-${jsShellVersion.get()}") }
-val unzipJsShell = tasks.register<Copy>("unzipJsShell") {
+val unzipJsShell by task<Copy> {
     dependsOn(jsShell)
     from {
         zipTree(jsShell.singleFile)
@@ -274,7 +291,7 @@ val unzipJsShell = tasks.register<Copy>("unzipJsShell") {
     into(jsShellUnpackedDirectory)
 }
 
-val unzipWasmEdge = tasks.register<UnzipWasmEdge>("unzipWasmEdge") {
+val unzipWasmEdge by task<UnzipWasmEdge> {
     from.setFrom(wasmEdge)
 
     val currentOsTypeForConfigurationCache = currentOsType.name
@@ -286,7 +303,7 @@ val unzipWasmEdge = tasks.register<UnzipWasmEdge>("unzipWasmEdge") {
 }
 
 val jscDirectory = toolsDirectory.map { it.dir("JavaScriptCore").asFile }
-val unzipJsc = tasks.register<UnzipJsc>("unzipJsc") {
+val unzipJsc by task<UnzipJsc> {
     from.setFrom(jsc)
 
     into.fileProvider(jscDirectory.map { it.resolve("jsc-$jscOsDependentClassifier-$jscOsDependentRevision") })
@@ -295,7 +312,7 @@ val unzipJsc = tasks.register<UnzipJsc>("unzipJsc") {
     getIsLinux.set(isLinux)
 }
 
-val createJscRunner = tasks.register<CreateJscRunner>("createJscRunner") {
+val createJscRunner by task<CreateJscRunner> {
     osTypeName.set(currentOsType.name)
 
     val runnerFileName = if (currentOsType.name == OsName.WINDOWS) "runJsc.cmd" else "runJsc"
@@ -305,17 +322,20 @@ val createJscRunner = tasks.register<CreateJscRunner>("createJscRunner") {
     inputDirectory.set(unzipJsc.flatMap { it.into })
 }
 
-val maybeCleanWasmTestOutputTask = tasks.register<Delete>("maybeCleanWasmTestOutput") {
-    description = "Clean the Wasm test output directory if needed"
-    delete(layout.buildDirectory.dir("out"))
+val unzipWasmtime by task<UnzipWasmtime> {
+    from.setFrom(wasmtime)
 
-    // see <repo-root>/gradle.properties which documents the possible values of fd.kotlin.wasm.debugMode, and fd.kotlin.wasm.neverCleanTestOutput
-    val debugMode = kotlinBuildProperties.stringProperty("fd.kotlin.wasm.debugMode").map { it !in listOf("none", "false", "0") }
-    val neverCleanTestOutput = kotlinBuildProperties.booleanProperty("fd.kotlin.wasm.neverCleanTestOutput")
+    val currentOsTypeForConfigurationCache = currentOsType.name
 
-    onlyIf("Only clean test output directory, if we're NOT in debug mode, and neverCleanTestOutput has NOT been specified") {
-        !debugMode.getOrElse(false) && !neverCleanTestOutput.getOrElse(false)
-    }
+    getIsWindows.set(currentOsTypeForConfigurationCache !in setOf(OsName.MAC, OsName.LINUX))
+
+    val wasmtimeDirectoryName: Provider<String> = wasmtimeVersion.map { version -> "wasmtime-$version-$wasmtimePlatformSuffix" }
+
+    into.set(
+        toolsDirectory.zip(wasmtimeDirectoryName) { toolsDir: Directory, wasmtimeDir: String ->
+            toolsDir.dir("Wasmtime").dir(wasmtimeDir)
+        }
+    )
 }
 
 fun Test.setupSpiderMonkey() {
@@ -349,11 +369,17 @@ fun Test.setupJsc() {
         classpath.from(jscRunnerExecutablePath)
         property.set("javascript.engine.path.JavaScriptCore")
     }
+}
 
-    systemProperty(
-        "javascript.engine.JavaScriptCore.EnableOnWindows",
-        kotlinBuildProperties.booleanProperty("kotlin.enable.tests.jsc.on.windows").get()
-    )
+fun Test.setupWasmtime() {
+    val wasmtime = unzipWasmtime
+        .flatMap { it.into.dir("wasmtime-v${wasmtimeVersion.get()}-$wasmtimePlatformSuffix") }
+        .map { it.file("wasmtime") }
+
+    jvmArgumentProviders += objects.newInstance<SystemPropertyClasspathProvider>().apply {
+        classpath.from(wasmtime)
+        property.set("wasm.engine.path.Wasmtime")
+    }
 }
 
 testsJar {}
@@ -364,23 +390,15 @@ projectTests {
         generateTestsInBuildDirectory = true,
     )
 
-    fun wasmProjectTest(
-        taskName: String,
-        tags: String? = null,
-        skipInLocalBuild: Boolean = true,
-        body: Test.() -> Unit = {},
-    ) {
+    fun wasmProjectTest(taskName: String, skipInLocalBuild: Boolean = false, body: Test.() -> Unit = {}) {
         testTask(
             taskName = taskName,
+            jUnitMode = JUnitMode.JUnit5,
             skipInLocalBuild = skipInLocalBuild,
-            enableGroupingTestEngine = true,
-            maxHeapSize = testMaxHeapSizeLarge,
+            maxHeapSizeMb = 6144
         ) {
             with(d8KotlinBuild) {
                 setupV8()
-            }
-            with(wasmtimeKotlinBuild) {
-                setupWasmtime()
             }
             with(wasmNodeJsKotlinBuild) {
                 setupNodeJs(nodejsVersion)
@@ -397,48 +415,32 @@ projectTests {
             setupSpiderMonkey()
             setupWasmEdge()
             setupJsc()
-            // Note: arbitrary JUnit tag expressions can be used here.
-            useJUnitPlatform {
-                tags?.let { includeTags(it) }
-            }
+            setupWasmtime()
+            useJUnitPlatform()
             setupGradlePropertiesForwarding()
             addAbsoluteDirectoryProperty(layout.buildDirectory, "kotlin.wasm.test.root.out.dir")
             addAbsoluteDirectoryProperty(node.nodeProjectDir, "kotlin.wasm.test.node.dir")
             body()
             dependsOn(npmInstall)
-
-            finalizedBy(maybeCleanWasmTestOutputTask)
         }
     }
 
-    // The tags are declared in testFixtures/org/jetbrains/kotlin/wasm/test/WasmTestGroups.kt
-    val icTag = "wasmIc"
-    val jsBoxTag = "wasmJsBox"
-    val jsSplittingTag = "wasmJsSplitting"
-    val jsMultiModuleTag = "wasmJsMultiModule"
-    val wasiBoxTag = "wasmWasiBox"
-    val extraTag = "wasmFirCompilerExtra"
-
-    val allTags = listOf(
-        icTag, jsBoxTag, jsSplittingTag,
-        jsMultiModuleTag, wasiBoxTag, extraTag
-    )
-
-    // Test everything, intended to use locally
-    wasmProjectTest("test", skipInLocalBuild = false) {
+    // Test everything
+    wasmProjectTest("test") {
+        include("**/*.class")
+        exclude("**/*SingleModule*TestGenerated.class")
+        exclude("**/*MultiModule*TestGenerated.class")
         smokeTestConfig = SmokeTestConfig.Enabled(autoSmokeTestPercentage = 1)
     }
 
-    // The nine tasks below split the content of the `test` task into disjoint groups.
-    // Tests without any of the group tags are run by the `wasmMiscTest` task.
-    // The `wasmFirCompilerExtraTest` task is excluded from aggregate `wasmFirCompilerTest` task.
-    wasmProjectTest("wasmFirCompilerExtraTest", tags = extraTag)
-    wasmProjectTest("wasmJsBoxTest", tags = jsBoxTag)
-    wasmProjectTest("wasmJsSplittingTest", tags = jsSplittingTag)
-    wasmProjectTest("wasmJsMultiModuleTest", tags = jsMultiModuleTag)
-    wasmProjectTest("wasmWasiBoxTest", tags = wasiBoxTag)
-    wasmProjectTest("wasmIcTest", tags = "$icTag & !$extraTag")
-    wasmProjectTest("wasmMiscTest", tags = allTags.joinToString(" & ") { "!$it" })
+    wasmProjectTest("diagnosticTest", skipInLocalBuild = true) {
+        include("**/Diagnostics*.class")
+    }
+
+    wasmProjectTest("wasmFirCompilerExtraTest") {
+        include("**/*SingleModule*TestGenerated.class")
+        include("**/*MultiModule*TestGenerated.class")
+    }
 
     testData(project(":compiler").isolated, "testData/diagnostics")
     testData(project(":compiler").isolated, "testData/codegen")
@@ -459,7 +461,7 @@ projectTests {
 
 tasks.processTestFixturesResources.configure {
     from(project.layout.projectDirectory.dir("_additionalFilesForTests"))
-    from(project(":compiler").isolated.projectDirectory.dir("testData/debug")) {
+    from(project(":compiler").layout.projectDirectory.dir("testData/debug")) {
         into("debugTestHelpers")
         include("wasmTestHelpers/")
     }

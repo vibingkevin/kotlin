@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2025 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
@@ -43,8 +43,8 @@ import org.jetbrains.kotlin.psi.KtPropertyDelegate
 import org.jetbrains.kotlin.psi.KtPsiFactory
 import org.jetbrains.kotlin.test.InTextDirectivesUtils
 import org.jetbrains.kotlin.test.TestDataAssertions
-import org.jetbrains.kotlin.test.services.JUnit5Assertions
 import org.jetbrains.kotlin.test.testFramework.KtParsingTestCase
+import org.jetbrains.kotlin.test.util.JUnit4Assertions
 import org.jetbrains.kotlin.utils.addToStdlib.joinToWithBuffer
 import java.io.File
 import kotlin.reflect.full.memberProperties
@@ -82,7 +82,7 @@ abstract class AbstractRawFirBuilderTestCase : KtParsingTestCase("", "kt") {
         val expectedFile = File(expectedPath)
         val annotations = firFile.collectAnnotations()
         if (annotations.isEmpty()) {
-            JUnit5Assertions.assertFileDoesntExist(expectedFile) {
+            JUnit4Assertions.assertFileDoesntExist(expectedFile) {
                 "No annotations found, but $expectedFile exists"
             }
 
@@ -118,7 +118,7 @@ abstract class AbstractRawFirBuilderTestCase : KtParsingTestCase("", "kt") {
     @OptIn(KtNonPublicApi::class)
     protected open fun createKtFile(filePath: String): KtFile {
         myFileExt = FileUtilRt.getExtension(PathUtil.getFileName(filePath))
-        return (createFile(filePath, KtNodeTypes.FILE) as KtFile).apply {
+        return (createFile(filePath, KtNodeTypes.KT_FILE) as KtFile).apply {
             myFile = this
         }
     }

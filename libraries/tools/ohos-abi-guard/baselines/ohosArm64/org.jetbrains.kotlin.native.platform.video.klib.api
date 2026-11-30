@@ -1,0 +1,414 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.video>
+final class platform.video/edid_info : kotlinx.cinterop/CStructVar { // platform.video/edid_info|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.video/edid_info.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val dummy // platform.video/edid_info.dummy|{}dummy[100]
+        final fun <get-dummy>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.video/edid_info.dummy.<get-dummy>|<get-dummy>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.video/edid_info.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=128) */
+}
+
+final class platform.video/sis_memreq : kotlinx.cinterop/CStructVar { // platform.video/sis_memreq|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.video/sis_memreq.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var offset // platform.video/sis_memreq.offset|{}offset[100]
+        final fun <get-offset>(): kotlin/UInt // platform.video/sis_memreq.offset.<get-offset>|<get-offset>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-offset>(kotlin/UInt) // platform.video/sis_memreq.offset.<set-offset>|<set-offset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var size // platform.video/sis_memreq.size|{}size[100]
+        final fun <get-size>(): kotlin/UInt // platform.video/sis_memreq.size.<get-size>|<get-size>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-size>(kotlin/UInt) // platform.video/sis_memreq.size.<set-size>|<set-size>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.video/sis_memreq.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8) */
+}
+
+final class platform.video/sisfb_cmd : kotlinx.cinterop/CStructVar { // platform.video/sisfb_cmd|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.video/sisfb_cmd.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val sisfb_arg // platform.video/sisfb_cmd.sisfb_arg|{}sisfb_arg[100]
+        final fun <get-sisfb_arg>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.video/sisfb_cmd.sisfb_arg.<get-sisfb_arg>|<get-sisfb_arg>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+    final val sisfb_result // platform.video/sisfb_cmd.sisfb_result|{}sisfb_result[100]
+        final fun <get-sisfb_result>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UIntVarOf<kotlin/UInt>> // platform.video/sisfb_cmd.sisfb_result.<get-sisfb_result>|<get-sisfb_result>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=68) */
+
+    final var sisfb_cmd // platform.video/sisfb_cmd.sisfb_cmd|{}sisfb_cmd[100]
+        final fun <get-sisfb_cmd>(): kotlin/UInt // platform.video/sisfb_cmd.sisfb_cmd.<get-sisfb_cmd>|<get-sisfb_cmd>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sisfb_cmd>(kotlin/UInt) // platform.video/sisfb_cmd.sisfb_cmd.<set-sisfb_cmd>|<set-sisfb_cmd>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.video/sisfb_cmd.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=84) */
+}
+
+final class platform.video/sisfb_info : kotlinx.cinterop/CStructVar { // platform.video/sisfb_info|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.video/sisfb_info.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val reserved // platform.video/sisfb_info.reserved|{}reserved[100]
+        final fun <get-reserved>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.video/sisfb_info.reserved.<get-reserved>|<get-reserved>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=99) */
+
+    final var chip_id // platform.video/sisfb_info.chip_id|{}chip_id[100]
+        final fun <get-chip_id>(): kotlin/UInt // platform.video/sisfb_info.chip_id.<get-chip_id>|<get-chip_id>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-chip_id>(kotlin/UInt) // platform.video/sisfb_info.chip_id.<set-chip_id>|<set-chip_id>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var fbvidmode // platform.video/sisfb_info.fbvidmode|{}fbvidmode[100]
+        final fun <get-fbvidmode>(): kotlin/UByte // platform.video/sisfb_info.fbvidmode.<get-fbvidmode>|<get-fbvidmode>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-fbvidmode>(kotlin/UByte) // platform.video/sisfb_info.fbvidmode.<set-fbvidmode>|<set-fbvidmode>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var heapstart // platform.video/sisfb_info.heapstart|{}heapstart[100]
+        final fun <get-heapstart>(): kotlin/UInt // platform.video/sisfb_info.heapstart.<get-heapstart>|<get-heapstart>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-heapstart>(kotlin/UInt) // platform.video/sisfb_info.heapstart.<set-heapstart>|<set-heapstart>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var memory // platform.video/sisfb_info.memory|{}memory[100]
+        final fun <get-memory>(): kotlin/UInt // platform.video/sisfb_info.memory.<get-memory>|<get-memory>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-memory>(kotlin/UInt) // platform.video/sisfb_info.memory.<set-memory>|<set-memory>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var sisfb_can_post // platform.video/sisfb_info.sisfb_can_post|{}sisfb_can_post[100]
+        final fun <get-sisfb_can_post>(): kotlin/UByte // platform.video/sisfb_info.sisfb_can_post.<get-sisfb_can_post>|<get-sisfb_can_post>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+        final fun <set-sisfb_can_post>(kotlin/UByte) // platform.video/sisfb_info.sisfb_can_post.<set-sisfb_can_post>|<set-sisfb_can_post>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+    final var sisfb_caps // platform.video/sisfb_info.sisfb_caps|{}sisfb_caps[100]
+        final fun <get-sisfb_caps>(): kotlin/UByte // platform.video/sisfb_info.sisfb_caps.<get-sisfb_caps>|<get-sisfb_caps>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-sisfb_caps>(kotlin/UByte) // platform.video/sisfb_info.sisfb_caps.<set-sisfb_caps>|<set-sisfb_caps>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var sisfb_card_posted // platform.video/sisfb_info.sisfb_card_posted|{}sisfb_card_posted[100]
+        final fun <get-sisfb_card_posted>(): kotlin/UByte // platform.video/sisfb_info.sisfb_card_posted.<get-sisfb_card_posted>|<get-sisfb_card_posted>(){}[100] /* native-layout: CStruct.MemberAt(offset=97) */
+        final fun <set-sisfb_card_posted>(kotlin/UByte) // platform.video/sisfb_info.sisfb_card_posted.<set-sisfb_card_posted>|<set-sisfb_card_posted>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=97) */
+    final var sisfb_curdstn // platform.video/sisfb_info.sisfb_curdstn|{}sisfb_curdstn[100]
+        final fun <get-sisfb_curdstn>(): kotlin/UInt // platform.video/sisfb_info.sisfb_curdstn.<get-sisfb_curdstn>|<get-sisfb_curdstn>(){}[100] /* native-layout: CStruct.MemberAt(offset=84) */
+        final fun <set-sisfb_curdstn>(kotlin/UInt) // platform.video/sisfb_info.sisfb_curdstn.<set-sisfb_curdstn>|<set-sisfb_curdstn>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=84) */
+    final var sisfb_curfstn // platform.video/sisfb_info.sisfb_curfstn|{}sisfb_curfstn[100]
+        final fun <get-sisfb_curfstn>(): kotlin/UInt // platform.video/sisfb_info.sisfb_curfstn.<get-sisfb_curfstn>|<get-sisfb_curfstn>(){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+        final fun <set-sisfb_curfstn>(kotlin/UInt) // platform.video/sisfb_info.sisfb_curfstn.<set-sisfb_curfstn>|<set-sisfb_curfstn>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=80) */
+    final var sisfb_currentvbflags // platform.video/sisfb_info.sisfb_currentvbflags|{}sisfb_currentvbflags[100]
+        final fun <get-sisfb_currentvbflags>(): kotlin/UInt // platform.video/sisfb_info.sisfb_currentvbflags.<get-sisfb_currentvbflags>|<get-sisfb_currentvbflags>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-sisfb_currentvbflags>(kotlin/UInt) // platform.video/sisfb_info.sisfb_currentvbflags.<set-sisfb_currentvbflags>|<set-sisfb_currentvbflags>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var sisfb_emi30 // platform.video/sisfb_info.sisfb_emi30|{}sisfb_emi30[100]
+        final fun <get-sisfb_emi30>(): kotlin/UByte // platform.video/sisfb_info.sisfb_emi30.<get-sisfb_emi30>|<get-sisfb_emi30>(){}[100] /* native-layout: CStruct.MemberAt(offset=61) */
+        final fun <set-sisfb_emi30>(kotlin/UByte) // platform.video/sisfb_info.sisfb_emi30.<set-sisfb_emi30>|<set-sisfb_emi30>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=61) */
+    final var sisfb_emi31 // platform.video/sisfb_info.sisfb_emi31|{}sisfb_emi31[100]
+        final fun <get-sisfb_emi31>(): kotlin/UByte // platform.video/sisfb_info.sisfb_emi31.<get-sisfb_emi31>|<get-sisfb_emi31>(){}[100] /* native-layout: CStruct.MemberAt(offset=62) */
+        final fun <set-sisfb_emi31>(kotlin/UByte) // platform.video/sisfb_info.sisfb_emi31.<set-sisfb_emi31>|<set-sisfb_emi31>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=62) */
+    final var sisfb_emi32 // platform.video/sisfb_info.sisfb_emi32|{}sisfb_emi32[100]
+        final fun <get-sisfb_emi32>(): kotlin/UByte // platform.video/sisfb_info.sisfb_emi32.<get-sisfb_emi32>|<get-sisfb_emi32>(){}[100] /* native-layout: CStruct.MemberAt(offset=63) */
+        final fun <set-sisfb_emi32>(kotlin/UByte) // platform.video/sisfb_info.sisfb_emi32.<set-sisfb_emi32>|<set-sisfb_emi32>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=63) */
+    final var sisfb_emi33 // platform.video/sisfb_info.sisfb_emi33|{}sisfb_emi33[100]
+        final fun <get-sisfb_emi33>(): kotlin/UByte // platform.video/sisfb_info.sisfb_emi33.<get-sisfb_emi33>|<get-sisfb_emi33>(){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+        final fun <set-sisfb_emi33>(kotlin/UByte) // platform.video/sisfb_info.sisfb_emi33.<set-sisfb_emi33>|<set-sisfb_emi33>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=64) */
+    final var sisfb_haveemi // platform.video/sisfb_info.sisfb_haveemi|{}sisfb_haveemi[100]
+        final fun <get-sisfb_haveemi>(): kotlin/UByte // platform.video/sisfb_info.sisfb_haveemi.<get-sisfb_haveemi>|<get-sisfb_haveemi>(){}[100] /* native-layout: CStruct.MemberAt(offset=60) */
+        final fun <set-sisfb_haveemi>(kotlin/UByte) // platform.video/sisfb_info.sisfb_haveemi.<set-sisfb_haveemi>|<set-sisfb_haveemi>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=60) */
+    final var sisfb_haveemilcd // platform.video/sisfb_info.sisfb_haveemilcd|{}sisfb_haveemilcd[100]
+        final fun <get-sisfb_haveemilcd>(): kotlin/UByte // platform.video/sisfb_info.sisfb_haveemilcd.<get-sisfb_haveemilcd>|<get-sisfb_haveemilcd>(){}[100] /* native-layout: CStruct.MemberAt(offset=65) */
+        final fun <set-sisfb_haveemilcd>(kotlin/UByte) // platform.video/sisfb_info.sisfb_haveemilcd.<set-sisfb_haveemilcd>|<set-sisfb_haveemilcd>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=65) */
+    final var sisfb_heapsize // platform.video/sisfb_info.sisfb_heapsize|{}sisfb_heapsize[100]
+        final fun <get-sisfb_heapsize>(): kotlin/UInt // platform.video/sisfb_info.sisfb_heapsize.<get-sisfb_heapsize>|<get-sisfb_heapsize>(){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+        final fun <set-sisfb_heapsize>(kotlin/UInt) // platform.video/sisfb_info.sisfb_heapsize.<set-sisfb_heapsize>|<set-sisfb_heapsize>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=72) */
+    final var sisfb_id // platform.video/sisfb_info.sisfb_id|{}sisfb_id[100]
+        final fun <get-sisfb_id>(): kotlin/UInt // platform.video/sisfb_info.sisfb_id.<get-sisfb_id>|<get-sisfb_id>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-sisfb_id>(kotlin/UInt) // platform.video/sisfb_info.sisfb_id.<set-sisfb_id>|<set-sisfb_id>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var sisfb_lcda // platform.video/sisfb_info.sisfb_lcda|{}sisfb_lcda[100]
+        final fun <get-sisfb_lcda>(): kotlin/UByte // platform.video/sisfb_info.sisfb_lcda.<get-sisfb_lcda>|<get-sisfb_lcda>(){}[100] /* native-layout: CStruct.MemberAt(offset=41) */
+        final fun <set-sisfb_lcda>(kotlin/UByte) // platform.video/sisfb_info.sisfb_lcda.<set-sisfb_lcda>|<set-sisfb_lcda>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=41) */
+    final var sisfb_lcdpdc // platform.video/sisfb_info.sisfb_lcdpdc|{}sisfb_lcdpdc[100]
+        final fun <get-sisfb_lcdpdc>(): kotlin/UByte // platform.video/sisfb_info.sisfb_lcdpdc.<get-sisfb_lcdpdc>|<get-sisfb_lcdpdc>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-sisfb_lcdpdc>(kotlin/UByte) // platform.video/sisfb_info.sisfb_lcdpdc.<set-sisfb_lcdpdc>|<set-sisfb_lcdpdc>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var sisfb_lcdpdca // platform.video/sisfb_info.sisfb_lcdpdca|{}sisfb_lcdpdca[100]
+        final fun <get-sisfb_lcdpdca>(): kotlin/UByte // platform.video/sisfb_info.sisfb_lcdpdca.<get-sisfb_lcdpdca>|<get-sisfb_lcdpdca>(){}[100] /* native-layout: CStruct.MemberAt(offset=66) */
+        final fun <set-sisfb_lcdpdca>(kotlin/UByte) // platform.video/sisfb_info.sisfb_lcdpdca.<set-sisfb_lcdpdca>|<set-sisfb_lcdpdca>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=66) */
+    final var sisfb_patchlevel // platform.video/sisfb_info.sisfb_patchlevel|{}sisfb_patchlevel[100]
+        final fun <get-sisfb_patchlevel>(): kotlin/UByte // platform.video/sisfb_info.sisfb_patchlevel.<get-sisfb_patchlevel>|<get-sisfb_patchlevel>(){}[100] /* native-layout: CStruct.MemberAt(offset=19) */
+        final fun <set-sisfb_patchlevel>(kotlin/UByte) // platform.video/sisfb_info.sisfb_patchlevel.<set-sisfb_patchlevel>|<set-sisfb_patchlevel>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=19) */
+    final var sisfb_pci_vendor // platform.video/sisfb_info.sisfb_pci_vendor|{}sisfb_pci_vendor[100]
+        final fun <get-sisfb_pci_vendor>(): kotlin/UShort // platform.video/sisfb_info.sisfb_pci_vendor.<get-sisfb_pci_vendor>|<get-sisfb_pci_vendor>(){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+        final fun <set-sisfb_pci_vendor>(kotlin/UShort) // platform.video/sisfb_info.sisfb_pci_vendor.<set-sisfb_pci_vendor>|<set-sisfb_pci_vendor>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+    final var sisfb_pcibus // platform.video/sisfb_info.sisfb_pcibus|{}sisfb_pcibus[100]
+        final fun <get-sisfb_pcibus>(): kotlin/UInt // platform.video/sisfb_info.sisfb_pcibus.<get-sisfb_pcibus>|<get-sisfb_pcibus>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-sisfb_pcibus>(kotlin/UInt) // platform.video/sisfb_info.sisfb_pcibus.<set-sisfb_pcibus>|<set-sisfb_pcibus>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final var sisfb_pcifunc // platform.video/sisfb_info.sisfb_pcifunc|{}sisfb_pcifunc[100]
+        final fun <get-sisfb_pcifunc>(): kotlin/UInt // platform.video/sisfb_info.sisfb_pcifunc.<get-sisfb_pcifunc>|<get-sisfb_pcifunc>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+        final fun <set-sisfb_pcifunc>(kotlin/UInt) // platform.video/sisfb_info.sisfb_pcifunc.<set-sisfb_pcifunc>|<set-sisfb_pcifunc>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+    final var sisfb_pcislot // platform.video/sisfb_info.sisfb_pcislot|{}sisfb_pcislot[100]
+        final fun <get-sisfb_pcislot>(): kotlin/UInt // platform.video/sisfb_info.sisfb_pcislot.<get-sisfb_pcislot>|<get-sisfb_pcislot>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-sisfb_pcislot>(kotlin/UInt) // platform.video/sisfb_info.sisfb_pcislot.<set-sisfb_pcislot>|<set-sisfb_pcislot>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var sisfb_revision // platform.video/sisfb_info.sisfb_revision|{}sisfb_revision[100]
+        final fun <get-sisfb_revision>(): kotlin/UByte // platform.video/sisfb_info.sisfb_revision.<get-sisfb_revision>|<get-sisfb_revision>(){}[100] /* native-layout: CStruct.MemberAt(offset=18) */
+        final fun <set-sisfb_revision>(kotlin/UByte) // platform.video/sisfb_info.sisfb_revision.<set-sisfb_revision>|<set-sisfb_revision>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=18) */
+    final var sisfb_scalelcd // platform.video/sisfb_info.sisfb_scalelcd|{}sisfb_scalelcd[100]
+        final fun <get-sisfb_scalelcd>(): kotlin/UInt // platform.video/sisfb_info.sisfb_scalelcd.<get-sisfb_scalelcd>|<get-sisfb_scalelcd>(){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+        final fun <set-sisfb_scalelcd>(kotlin/UInt) // platform.video/sisfb_info.sisfb_scalelcd.<set-sisfb_scalelcd>|<set-sisfb_scalelcd>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+    final var sisfb_specialtiming // platform.video/sisfb_info.sisfb_specialtiming|{}sisfb_specialtiming[100]
+        final fun <get-sisfb_specialtiming>(): kotlin/UInt // platform.video/sisfb_info.sisfb_specialtiming.<get-sisfb_specialtiming>|<get-sisfb_specialtiming>(){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+        final fun <set-sisfb_specialtiming>(kotlin/UInt) // platform.video/sisfb_info.sisfb_specialtiming.<set-sisfb_specialtiming>|<set-sisfb_specialtiming>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=56) */
+    final var sisfb_tqlen // platform.video/sisfb_info.sisfb_tqlen|{}sisfb_tqlen[100]
+        final fun <get-sisfb_tqlen>(): kotlin/UInt // platform.video/sisfb_info.sisfb_tqlen.<get-sisfb_tqlen>|<get-sisfb_tqlen>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-sisfb_tqlen>(kotlin/UInt) // platform.video/sisfb_info.sisfb_tqlen.<set-sisfb_tqlen>|<set-sisfb_tqlen>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var sisfb_tvxpos // platform.video/sisfb_info.sisfb_tvxpos|{}sisfb_tvxpos[100]
+        final fun <get-sisfb_tvxpos>(): kotlin/UShort // platform.video/sisfb_info.sisfb_tvxpos.<get-sisfb_tvxpos>|<get-sisfb_tvxpos>(){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+        final fun <set-sisfb_tvxpos>(kotlin/UShort) // platform.video/sisfb_info.sisfb_tvxpos.<set-sisfb_tvxpos>|<set-sisfb_tvxpos>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=68) */
+    final var sisfb_tvypos // platform.video/sisfb_info.sisfb_tvypos|{}sisfb_tvypos[100]
+        final fun <get-sisfb_tvypos>(): kotlin/UShort // platform.video/sisfb_info.sisfb_tvypos.<get-sisfb_tvypos>|<get-sisfb_tvypos>(){}[100] /* native-layout: CStruct.MemberAt(offset=70) */
+        final fun <set-sisfb_tvypos>(kotlin/UShort) // platform.video/sisfb_info.sisfb_tvypos.<set-sisfb_tvypos>|<set-sisfb_tvypos>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=70) */
+    final var sisfb_vbflags // platform.video/sisfb_info.sisfb_vbflags|{}sisfb_vbflags[100]
+        final fun <get-sisfb_vbflags>(): kotlin/UInt // platform.video/sisfb_info.sisfb_vbflags.<get-sisfb_vbflags>|<get-sisfb_vbflags>(){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+        final fun <set-sisfb_vbflags>(kotlin/UInt) // platform.video/sisfb_info.sisfb_vbflags.<set-sisfb_vbflags>|<set-sisfb_vbflags>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+    final var sisfb_vbflags2 // platform.video/sisfb_info.sisfb_vbflags2|{}sisfb_vbflags2[100]
+        final fun <get-sisfb_vbflags2>(): kotlin/UInt // platform.video/sisfb_info.sisfb_vbflags2.<get-sisfb_vbflags2>|<get-sisfb_vbflags2>(){}[100] /* native-layout: CStruct.MemberAt(offset=92) */
+        final fun <set-sisfb_vbflags2>(kotlin/UInt) // platform.video/sisfb_info.sisfb_vbflags2.<set-sisfb_vbflags2>|<set-sisfb_vbflags2>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=92) */
+    final var sisfb_version // platform.video/sisfb_info.sisfb_version|{}sisfb_version[100]
+        final fun <get-sisfb_version>(): kotlin/UByte // platform.video/sisfb_info.sisfb_version.<get-sisfb_version>|<get-sisfb_version>(){}[100] /* native-layout: CStruct.MemberAt(offset=17) */
+        final fun <set-sisfb_version>(kotlin/UByte) // platform.video/sisfb_info.sisfb_version.<set-sisfb_version>|<set-sisfb_version>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=17) */
+    final var sisfb_videooffset // platform.video/sisfb_info.sisfb_videooffset|{}sisfb_videooffset[100]
+        final fun <get-sisfb_videooffset>(): kotlin/UInt // platform.video/sisfb_info.sisfb_videooffset.<get-sisfb_videooffset>|<get-sisfb_videooffset>(){}[100] /* native-layout: CStruct.MemberAt(offset=76) */
+        final fun <set-sisfb_videooffset>(kotlin/UInt) // platform.video/sisfb_info.sisfb_videooffset.<set-sisfb_videooffset>|<set-sisfb_videooffset>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=76) */
+    final var sisfb_was_boot_device // platform.video/sisfb_info.sisfb_was_boot_device|{}sisfb_was_boot_device[100]
+        final fun <get-sisfb_was_boot_device>(): kotlin/UByte // platform.video/sisfb_info.sisfb_was_boot_device.<get-sisfb_was_boot_device>|<get-sisfb_was_boot_device>(){}[100] /* native-layout: CStruct.MemberAt(offset=98) */
+        final fun <set-sisfb_was_boot_device>(kotlin/UByte) // platform.video/sisfb_info.sisfb_was_boot_device.<set-sisfb_was_boot_device>|<set-sisfb_was_boot_device>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=98) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.video/sisfb_info.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=284) */
+}
+
+final class platform.video/uvesafb_task : kotlinx.cinterop/CStructVar { // platform.video/uvesafb_task|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.video/uvesafb_task.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val regs // platform.video/uvesafb_task.regs|{}regs[100]
+        final fun <get-regs>(): platform.video/v86_regs // platform.video/uvesafb_task.regs.<get-regs>|<get-regs>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+
+    final var buf_len // platform.video/uvesafb_task.buf_len|{}buf_len[100]
+        final fun <get-buf_len>(): kotlin/Int // platform.video/uvesafb_task.buf_len.<get-buf_len>|<get-buf_len>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-buf_len>(kotlin/Int) // platform.video/uvesafb_task.buf_len.<set-buf_len>|<set-buf_len>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var flags // platform.video/uvesafb_task.flags|{}flags[100]
+        final fun <get-flags>(): kotlin/UByte // platform.video/uvesafb_task.flags.<get-flags>|<get-flags>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-flags>(kotlin/UByte) // platform.video/uvesafb_task.flags.<set-flags>|<set-flags>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.video/uvesafb_task.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=60) */
+}
+
+final class platform.video/v86_regs : kotlinx.cinterop/CStructVar { // platform.video/v86_regs|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.video/v86_regs.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var cs // platform.video/v86_regs.cs|{}cs[100]
+        final fun <get-cs>(): kotlin/UShort // platform.video/v86_regs.cs.<get-cs>|<get-cs>(){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+        final fun <set-cs>(kotlin/UShort) // platform.video/v86_regs.cs.<set-cs>|<set-cs>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=40) */
+    final var ds // platform.video/v86_regs.ds|{}ds[100]
+        final fun <get-ds>(): kotlin/UShort // platform.video/v86_regs.ds.<get-ds>|<get-ds>(){}[100] /* native-layout: CStruct.MemberAt(offset=46) */
+        final fun <set-ds>(kotlin/UShort) // platform.video/v86_regs.ds.<set-ds>|<set-ds>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=46) */
+    final var eax // platform.video/v86_regs.eax|{}eax[100]
+        final fun <get-eax>(): kotlin/UInt // platform.video/v86_regs.eax.<get-eax>|<get-eax>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-eax>(kotlin/UInt) // platform.video/v86_regs.eax.<set-eax>|<set-eax>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+    final var ebp // platform.video/v86_regs.ebp|{}ebp[100]
+        final fun <get-ebp>(): kotlin/UInt // platform.video/v86_regs.ebp.<get-ebp>|<get-ebp>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-ebp>(kotlin/UInt) // platform.video/v86_regs.ebp.<set-ebp>|<set-ebp>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var ebx // platform.video/v86_regs.ebx|{}ebx[100]
+        final fun <get-ebx>(): kotlin/UInt // platform.video/v86_regs.ebx.<get-ebx>|<get-ebx>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-ebx>(kotlin/UInt) // platform.video/v86_regs.ebx.<set-ebx>|<set-ebx>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var ecx // platform.video/v86_regs.ecx|{}ecx[100]
+        final fun <get-ecx>(): kotlin/UInt // platform.video/v86_regs.ecx.<get-ecx>|<get-ecx>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-ecx>(kotlin/UInt) // platform.video/v86_regs.ecx.<set-ecx>|<set-ecx>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var edi // platform.video/v86_regs.edi|{}edi[100]
+        final fun <get-edi>(): kotlin/UInt // platform.video/v86_regs.edi.<get-edi>|<get-edi>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-edi>(kotlin/UInt) // platform.video/v86_regs.edi.<set-edi>|<set-edi>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var edx // platform.video/v86_regs.edx|{}edx[100]
+        final fun <get-edx>(): kotlin/UInt // platform.video/v86_regs.edx.<get-edx>|<get-edx>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-edx>(kotlin/UInt) // platform.video/v86_regs.edx.<set-edx>|<set-edx>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var eflags // platform.video/v86_regs.eflags|{}eflags[100]
+        final fun <get-eflags>(): kotlin/UInt // platform.video/v86_regs.eflags.<get-eflags>|<get-eflags>(){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+        final fun <set-eflags>(kotlin/UInt) // platform.video/v86_regs.eflags.<set-eflags>|<set-eflags>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=32) */
+    final var eip // platform.video/v86_regs.eip|{}eip[100]
+        final fun <get-eip>(): kotlin/UInt // platform.video/v86_regs.eip.<get-eip>|<get-eip>(){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+        final fun <set-eip>(kotlin/UInt) // platform.video/v86_regs.eip.<set-eip>|<set-eip>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=28) */
+    final var es // platform.video/v86_regs.es|{}es[100]
+        final fun <get-es>(): kotlin/UShort // platform.video/v86_regs.es.<get-es>|<get-es>(){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+        final fun <set-es>(kotlin/UShort) // platform.video/v86_regs.es.<set-es>|<set-es>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=44) */
+    final var esi // platform.video/v86_regs.esi|{}esi[100]
+        final fun <get-esi>(): kotlin/UInt // platform.video/v86_regs.esi.<get-esi>|<get-esi>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-esi>(kotlin/UInt) // platform.video/v86_regs.esi.<set-esi>|<set-esi>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var esp // platform.video/v86_regs.esp|{}esp[100]
+        final fun <get-esp>(): kotlin/UInt // platform.video/v86_regs.esp.<get-esp>|<get-esp>(){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+        final fun <set-esp>(kotlin/UInt) // platform.video/v86_regs.esp.<set-esp>|<set-esp>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=36) */
+    final var fs // platform.video/v86_regs.fs|{}fs[100]
+        final fun <get-fs>(): kotlin/UShort // platform.video/v86_regs.fs.<get-fs>|<get-fs>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-fs>(kotlin/UShort) // platform.video/v86_regs.fs.<set-fs>|<set-fs>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var gs // platform.video/v86_regs.gs|{}gs[100]
+        final fun <get-gs>(): kotlin/UShort // platform.video/v86_regs.gs.<get-gs>|<get-gs>(){}[100] /* native-layout: CStruct.MemberAt(offset=50) */
+        final fun <set-gs>(kotlin/UShort) // platform.video/v86_regs.gs.<set-gs>|<set-gs>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=50) */
+    final var ss // platform.video/v86_regs.ss|{}ss[100]
+        final fun <get-ss>(): kotlin/UShort // platform.video/v86_regs.ss.<get-ss>|<get-ss>(){}[100] /* native-layout: CStruct.MemberAt(offset=42) */
+        final fun <set-ss>(kotlin/UShort) // platform.video/v86_regs.ss.<set-ss>|<set-ss>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=42) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.video/v86_regs.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=52) */
+}
+
+final class platform.video/vbe_ib : kotlinx.cinterop/CStructVar { // platform.video/vbe_ib|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.video/vbe_ib.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val misc_data // platform.video/vbe_ib.misc_data|{}misc_data[100]
+        final fun <get-misc_data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.video/vbe_ib.misc_data.<get-misc_data>|<get-misc_data>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=512) */
+    final val oem_data // platform.video/vbe_ib.oem_data|{}oem_data[100]
+        final fun <get-oem_data>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.video/vbe_ib.oem_data.<get-oem_data>|<get-oem_data>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=256) */
+    final val reserved // platform.video/vbe_ib.reserved|{}reserved[100]
+        final fun <get-reserved>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>> // platform.video/vbe_ib.reserved.<get-reserved>|<get-reserved>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=34) */
+    final val vbe_signature // platform.video/vbe_ib.vbe_signature|{}vbe_signature[100]
+        final fun <get-vbe_signature>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.video/vbe_ib.vbe_signature.<get-vbe_signature>|<get-vbe_signature>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var capabilities // platform.video/vbe_ib.capabilities|{}capabilities[100]
+        final fun <get-capabilities>(): kotlin/UInt // platform.video/vbe_ib.capabilities.<get-capabilities>|<get-capabilities>(){}[100] /* native-layout: CStruct.MemberAt(offset=10) */
+        final fun <set-capabilities>(kotlin/UInt) // platform.video/vbe_ib.capabilities.<set-capabilities>|<set-capabilities>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=10) */
+    final var mode_list_ptr // platform.video/vbe_ib.mode_list_ptr|{}mode_list_ptr[100]
+        final fun <get-mode_list_ptr>(): kotlin/UInt // platform.video/vbe_ib.mode_list_ptr.<get-mode_list_ptr>|<get-mode_list_ptr>(){}[100] /* native-layout: CStruct.MemberAt(offset=14) */
+        final fun <set-mode_list_ptr>(kotlin/UInt) // platform.video/vbe_ib.mode_list_ptr.<set-mode_list_ptr>|<set-mode_list_ptr>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=14) */
+    final var oem_product_name_ptr // platform.video/vbe_ib.oem_product_name_ptr|{}oem_product_name_ptr[100]
+        final fun <get-oem_product_name_ptr>(): kotlin/UInt // platform.video/vbe_ib.oem_product_name_ptr.<get-oem_product_name_ptr>|<get-oem_product_name_ptr>(){}[100] /* native-layout: CStruct.MemberAt(offset=26) */
+        final fun <set-oem_product_name_ptr>(kotlin/UInt) // platform.video/vbe_ib.oem_product_name_ptr.<set-oem_product_name_ptr>|<set-oem_product_name_ptr>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=26) */
+    final var oem_product_rev_ptr // platform.video/vbe_ib.oem_product_rev_ptr|{}oem_product_rev_ptr[100]
+        final fun <get-oem_product_rev_ptr>(): kotlin/UInt // platform.video/vbe_ib.oem_product_rev_ptr.<get-oem_product_rev_ptr>|<get-oem_product_rev_ptr>(){}[100] /* native-layout: CStruct.MemberAt(offset=30) */
+        final fun <set-oem_product_rev_ptr>(kotlin/UInt) // platform.video/vbe_ib.oem_product_rev_ptr.<set-oem_product_rev_ptr>|<set-oem_product_rev_ptr>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=30) */
+    final var oem_software_rev // platform.video/vbe_ib.oem_software_rev|{}oem_software_rev[100]
+        final fun <get-oem_software_rev>(): kotlin/UShort // platform.video/vbe_ib.oem_software_rev.<get-oem_software_rev>|<get-oem_software_rev>(){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+        final fun <set-oem_software_rev>(kotlin/UShort) // platform.video/vbe_ib.oem_software_rev.<set-oem_software_rev>|<set-oem_software_rev>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=20) */
+    final var oem_string_ptr // platform.video/vbe_ib.oem_string_ptr|{}oem_string_ptr[100]
+        final fun <get-oem_string_ptr>(): kotlin/UInt // platform.video/vbe_ib.oem_string_ptr.<get-oem_string_ptr>|<get-oem_string_ptr>(){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+        final fun <set-oem_string_ptr>(kotlin/UInt) // platform.video/vbe_ib.oem_string_ptr.<set-oem_string_ptr>|<set-oem_string_ptr>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=6) */
+    final var oem_vendor_name_ptr // platform.video/vbe_ib.oem_vendor_name_ptr|{}oem_vendor_name_ptr[100]
+        final fun <get-oem_vendor_name_ptr>(): kotlin/UInt // platform.video/vbe_ib.oem_vendor_name_ptr.<get-oem_vendor_name_ptr>|<get-oem_vendor_name_ptr>(){}[100] /* native-layout: CStruct.MemberAt(offset=22) */
+        final fun <set-oem_vendor_name_ptr>(kotlin/UInt) // platform.video/vbe_ib.oem_vendor_name_ptr.<set-oem_vendor_name_ptr>|<set-oem_vendor_name_ptr>(kotlin.UInt){}[100] /* native-layout: CStruct.MemberAt(offset=22) */
+    final var total_memory // platform.video/vbe_ib.total_memory|{}total_memory[100]
+        final fun <get-total_memory>(): kotlin/UShort // platform.video/vbe_ib.total_memory.<get-total_memory>|<get-total_memory>(){}[100] /* native-layout: CStruct.MemberAt(offset=18) */
+        final fun <set-total_memory>(kotlin/UShort) // platform.video/vbe_ib.total_memory.<set-total_memory>|<set-total_memory>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=18) */
+    final var vbe_version // platform.video/vbe_ib.vbe_version|{}vbe_version[100]
+        final fun <get-vbe_version>(): kotlin/UShort // platform.video/vbe_ib.vbe_version.<get-vbe_version>|<get-vbe_version>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-vbe_version>(kotlin/UShort) // platform.video/vbe_ib.vbe_version.<set-vbe_version>|<set-vbe_version>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.video/vbe_ib.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=1024) */
+}
+
+final const val platform.video/CRT1_LCDA // platform.video/CRT1_LCDA|{}CRT1_LCDA[100]
+    final fun platform.video/<get-CRT1_LCDA>(): kotlin/Int // platform.video/CRT1_LCDA.<get-CRT1_LCDA>|<get-CRT1_LCDA>(){}[100]
+final const val platform.video/CRT1_VGA // platform.video/CRT1_VGA|{}CRT1_VGA[100]
+    final fun platform.video/<get-CRT1_VGA>(): kotlin/Int // platform.video/CRT1_VGA.<get-CRT1_VGA>|<get-CRT1_VGA>(){}[100]
+final const val platform.video/CRT2_DEFAULT // platform.video/CRT2_DEFAULT|{}CRT2_DEFAULT[100]
+    final fun platform.video/<get-CRT2_DEFAULT>(): kotlin/Int // platform.video/CRT2_DEFAULT.<get-CRT2_DEFAULT>|<get-CRT2_DEFAULT>(){}[100]
+final const val platform.video/CRT2_ENABLE // platform.video/CRT2_ENABLE|{}CRT2_ENABLE[100]
+    final fun platform.video/<get-CRT2_ENABLE>(): kotlin/Int // platform.video/CRT2_ENABLE.<get-CRT2_ENABLE>|<get-CRT2_ENABLE>(){}[100]
+final const val platform.video/CRT2_LCD // platform.video/CRT2_LCD|{}CRT2_LCD[100]
+    final fun platform.video/<get-CRT2_LCD>(): kotlin/Int // platform.video/CRT2_LCD.<get-CRT2_LCD>|<get-CRT2_LCD>(){}[100]
+final const val platform.video/CRT2_TV // platform.video/CRT2_TV|{}CRT2_TV[100]
+    final fun platform.video/<get-CRT2_TV>(): kotlin/Int // platform.video/CRT2_TV.<get-CRT2_TV>|<get-CRT2_TV>(){}[100]
+final const val platform.video/CRT2_VGA // platform.video/CRT2_VGA|{}CRT2_VGA[100]
+    final fun platform.video/<get-CRT2_VGA>(): kotlin/Int // platform.video/CRT2_VGA.<get-CRT2_VGA>|<get-CRT2_VGA>(){}[100]
+final const val platform.video/SISFB_CMD_ERR_EARLY // platform.video/SISFB_CMD_ERR_EARLY|{}SISFB_CMD_ERR_EARLY[100]
+    final fun platform.video/<get-SISFB_CMD_ERR_EARLY>(): kotlin/UInt // platform.video/SISFB_CMD_ERR_EARLY.<get-SISFB_CMD_ERR_EARLY>|<get-SISFB_CMD_ERR_EARLY>(){}[100]
+final const val platform.video/SISFB_CMD_ERR_LOCKED // platform.video/SISFB_CMD_ERR_LOCKED|{}SISFB_CMD_ERR_LOCKED[100]
+    final fun platform.video/<get-SISFB_CMD_ERR_LOCKED>(): kotlin/UInt // platform.video/SISFB_CMD_ERR_LOCKED.<get-SISFB_CMD_ERR_LOCKED>|<get-SISFB_CMD_ERR_LOCKED>(){}[100]
+final const val platform.video/SISFB_CMD_ERR_NOCRT2 // platform.video/SISFB_CMD_ERR_NOCRT2|{}SISFB_CMD_ERR_NOCRT2[100]
+    final fun platform.video/<get-SISFB_CMD_ERR_NOCRT2>(): kotlin/UInt // platform.video/SISFB_CMD_ERR_NOCRT2.<get-SISFB_CMD_ERR_NOCRT2>|<get-SISFB_CMD_ERR_NOCRT2>(){}[100]
+final const val platform.video/SISFB_CMD_ERR_NOVB // platform.video/SISFB_CMD_ERR_NOVB|{}SISFB_CMD_ERR_NOVB[100]
+    final fun platform.video/<get-SISFB_CMD_ERR_NOVB>(): kotlin/UInt // platform.video/SISFB_CMD_ERR_NOVB.<get-SISFB_CMD_ERR_NOVB>|<get-SISFB_CMD_ERR_NOVB>(){}[100]
+final const val platform.video/SISFB_CMD_ERR_OK // platform.video/SISFB_CMD_ERR_OK|{}SISFB_CMD_ERR_OK[100]
+    final fun platform.video/<get-SISFB_CMD_ERR_OK>(): kotlin/UInt // platform.video/SISFB_CMD_ERR_OK.<get-SISFB_CMD_ERR_OK>|<get-SISFB_CMD_ERR_OK>(){}[100]
+final const val platform.video/SISFB_CMD_ERR_OTHER // platform.video/SISFB_CMD_ERR_OTHER|{}SISFB_CMD_ERR_OTHER[100]
+    final fun platform.video/<get-SISFB_CMD_ERR_OTHER>(): kotlin/UInt // platform.video/SISFB_CMD_ERR_OTHER.<get-SISFB_CMD_ERR_OTHER>|<get-SISFB_CMD_ERR_OTHER>(){}[100]
+final const val platform.video/SISFB_CMD_ERR_UNKNOWN // platform.video/SISFB_CMD_ERR_UNKNOWN|{}SISFB_CMD_ERR_UNKNOWN[100]
+    final fun platform.video/<get-SISFB_CMD_ERR_UNKNOWN>(): kotlin/UInt // platform.video/SISFB_CMD_ERR_UNKNOWN.<get-SISFB_CMD_ERR_UNKNOWN>|<get-SISFB_CMD_ERR_UNKNOWN>(){}[100]
+final const val platform.video/SISFB_CMD_GETVBFLAGS // platform.video/SISFB_CMD_GETVBFLAGS|{}SISFB_CMD_GETVBFLAGS[100]
+    final fun platform.video/<get-SISFB_CMD_GETVBFLAGS>(): kotlin/Int // platform.video/SISFB_CMD_GETVBFLAGS.<get-SISFB_CMD_GETVBFLAGS>|<get-SISFB_CMD_GETVBFLAGS>(){}[100]
+final const val platform.video/SISFB_CMD_SWITCHCRT1 // platform.video/SISFB_CMD_SWITCHCRT1|{}SISFB_CMD_SWITCHCRT1[100]
+    final fun platform.video/<get-SISFB_CMD_SWITCHCRT1>(): kotlin/Int // platform.video/SISFB_CMD_SWITCHCRT1.<get-SISFB_CMD_SWITCHCRT1>|<get-SISFB_CMD_SWITCHCRT1>(){}[100]
+final const val platform.video/SISFB_COMMAND // platform.video/SISFB_COMMAND|{}SISFB_COMMAND[100]
+    final fun platform.video/<get-SISFB_COMMAND>(): kotlin/ULong // platform.video/SISFB_COMMAND.<get-SISFB_COMMAND>|<get-SISFB_COMMAND>(){}[100]
+final const val platform.video/SISFB_GET_AUTOMAXIMIZE // platform.video/SISFB_GET_AUTOMAXIMIZE|{}SISFB_GET_AUTOMAXIMIZE[100]
+    final fun platform.video/<get-SISFB_GET_AUTOMAXIMIZE>(): kotlin/ULong // platform.video/SISFB_GET_AUTOMAXIMIZE.<get-SISFB_GET_AUTOMAXIMIZE>|<get-SISFB_GET_AUTOMAXIMIZE>(){}[100]
+final const val platform.video/SISFB_GET_AUTOMAXIMIZE_OLD // platform.video/SISFB_GET_AUTOMAXIMIZE_OLD|{}SISFB_GET_AUTOMAXIMIZE_OLD[100]
+    final fun platform.video/<get-SISFB_GET_AUTOMAXIMIZE_OLD>(): kotlin/ULong // platform.video/SISFB_GET_AUTOMAXIMIZE_OLD.<get-SISFB_GET_AUTOMAXIMIZE_OLD>|<get-SISFB_GET_AUTOMAXIMIZE_OLD>(){}[100]
+final const val platform.video/SISFB_GET_INFO // platform.video/SISFB_GET_INFO|{}SISFB_GET_INFO[100]
+    final fun platform.video/<get-SISFB_GET_INFO>(): kotlin/ULong // platform.video/SISFB_GET_INFO.<get-SISFB_GET_INFO>|<get-SISFB_GET_INFO>(){}[100]
+final const val platform.video/SISFB_GET_INFO_OLD // platform.video/SISFB_GET_INFO_OLD|{}SISFB_GET_INFO_OLD[100]
+    final fun platform.video/<get-SISFB_GET_INFO_OLD>(): kotlin/ULong // platform.video/SISFB_GET_INFO_OLD.<get-SISFB_GET_INFO_OLD>|<get-SISFB_GET_INFO_OLD>(){}[100]
+final const val platform.video/SISFB_GET_INFO_SIZE // platform.video/SISFB_GET_INFO_SIZE|{}SISFB_GET_INFO_SIZE[100]
+    final fun platform.video/<get-SISFB_GET_INFO_SIZE>(): kotlin/ULong // platform.video/SISFB_GET_INFO_SIZE.<get-SISFB_GET_INFO_SIZE>|<get-SISFB_GET_INFO_SIZE>(){}[100]
+final const val platform.video/SISFB_GET_TVPOSOFFSET // platform.video/SISFB_GET_TVPOSOFFSET|{}SISFB_GET_TVPOSOFFSET[100]
+    final fun platform.video/<get-SISFB_GET_TVPOSOFFSET>(): kotlin/ULong // platform.video/SISFB_GET_TVPOSOFFSET.<get-SISFB_GET_TVPOSOFFSET>|<get-SISFB_GET_TVPOSOFFSET>(){}[100]
+final const val platform.video/SISFB_GET_VBRSTATUS // platform.video/SISFB_GET_VBRSTATUS|{}SISFB_GET_VBRSTATUS[100]
+    final fun platform.video/<get-SISFB_GET_VBRSTATUS>(): kotlin/ULong // platform.video/SISFB_GET_VBRSTATUS.<get-SISFB_GET_VBRSTATUS>|<get-SISFB_GET_VBRSTATUS>(){}[100]
+final const val platform.video/SISFB_GET_VBRSTATUS_OLD // platform.video/SISFB_GET_VBRSTATUS_OLD|{}SISFB_GET_VBRSTATUS_OLD[100]
+    final fun platform.video/<get-SISFB_GET_VBRSTATUS_OLD>(): kotlin/ULong // platform.video/SISFB_GET_VBRSTATUS_OLD.<get-SISFB_GET_VBRSTATUS_OLD>|<get-SISFB_GET_VBRSTATUS_OLD>(){}[100]
+final const val platform.video/SISFB_ID // platform.video/SISFB_ID|{}SISFB_ID[100]
+    final fun platform.video/<get-SISFB_ID>(): kotlin/Int // platform.video/SISFB_ID.<get-SISFB_ID>|<get-SISFB_ID>(){}[100]
+final const val platform.video/SISFB_SET_AUTOMAXIMIZE // platform.video/SISFB_SET_AUTOMAXIMIZE|{}SISFB_SET_AUTOMAXIMIZE[100]
+    final fun platform.video/<get-SISFB_SET_AUTOMAXIMIZE>(): kotlin/ULong // platform.video/SISFB_SET_AUTOMAXIMIZE.<get-SISFB_SET_AUTOMAXIMIZE>|<get-SISFB_SET_AUTOMAXIMIZE>(){}[100]
+final const val platform.video/SISFB_SET_AUTOMAXIMIZE_OLD // platform.video/SISFB_SET_AUTOMAXIMIZE_OLD|{}SISFB_SET_AUTOMAXIMIZE_OLD[100]
+    final fun platform.video/<get-SISFB_SET_AUTOMAXIMIZE_OLD>(): kotlin/ULong // platform.video/SISFB_SET_AUTOMAXIMIZE_OLD.<get-SISFB_SET_AUTOMAXIMIZE_OLD>|<get-SISFB_SET_AUTOMAXIMIZE_OLD>(){}[100]
+final const val platform.video/SISFB_SET_LOCK // platform.video/SISFB_SET_LOCK|{}SISFB_SET_LOCK[100]
+    final fun platform.video/<get-SISFB_SET_LOCK>(): kotlin/ULong // platform.video/SISFB_SET_LOCK.<get-SISFB_SET_LOCK>|<get-SISFB_SET_LOCK>(){}[100]
+final const val platform.video/SISFB_SET_TVPOSOFFSET // platform.video/SISFB_SET_TVPOSOFFSET|{}SISFB_SET_TVPOSOFFSET[100]
+    final fun platform.video/<get-SISFB_SET_TVPOSOFFSET>(): kotlin/ULong // platform.video/SISFB_SET_TVPOSOFFSET.<get-SISFB_SET_TVPOSOFFSET>|<get-SISFB_SET_TVPOSOFFSET>(){}[100]
+final const val platform.video/TF_BUF_ESBX // platform.video/TF_BUF_ESBX|{}TF_BUF_ESBX[100]
+    final fun platform.video/<get-TF_BUF_ESBX>(): kotlin/Int // platform.video/TF_BUF_ESBX.<get-TF_BUF_ESBX>|<get-TF_BUF_ESBX>(){}[100]
+final const val platform.video/TF_BUF_ESDI // platform.video/TF_BUF_ESDI|{}TF_BUF_ESDI[100]
+    final fun platform.video/<get-TF_BUF_ESDI>(): kotlin/Int // platform.video/TF_BUF_ESDI.<get-TF_BUF_ESDI>|<get-TF_BUF_ESDI>(){}[100]
+final const val platform.video/TF_BUF_RET // platform.video/TF_BUF_RET|{}TF_BUF_RET[100]
+    final fun platform.video/<get-TF_BUF_RET>(): kotlin/Int // platform.video/TF_BUF_RET.<get-TF_BUF_RET>|<get-TF_BUF_RET>(){}[100]
+final const val platform.video/TF_EXIT // platform.video/TF_EXIT|{}TF_EXIT[100]
+    final fun platform.video/<get-TF_EXIT>(): kotlin/Int // platform.video/TF_EXIT.<get-TF_EXIT>|<get-TF_EXIT>(){}[100]
+final const val platform.video/TF_VBEIB // platform.video/TF_VBEIB|{}TF_VBEIB[100]
+    final fun platform.video/<get-TF_VBEIB>(): kotlin/Int // platform.video/TF_VBEIB.<get-TF_VBEIB>|<get-TF_VBEIB>(){}[100]
+final const val platform.video/TV_AVIDEO // platform.video/TV_AVIDEO|{}TV_AVIDEO[100]
+    final fun platform.video/<get-TV_AVIDEO>(): kotlin/Int // platform.video/TV_AVIDEO.<get-TV_AVIDEO>|<get-TV_AVIDEO>(){}[100]
+final const val platform.video/TV_CHSCART // platform.video/TV_CHSCART|{}TV_CHSCART[100]
+    final fun platform.video/<get-TV_CHSCART>(): kotlin/Int // platform.video/TV_CHSCART.<get-TV_CHSCART>|<get-TV_CHSCART>(){}[100]
+final const val platform.video/TV_CHYPBPR525I // platform.video/TV_CHYPBPR525I|{}TV_CHYPBPR525I[100]
+    final fun platform.video/<get-TV_CHYPBPR525I>(): kotlin/Int // platform.video/TV_CHYPBPR525I.<get-TV_CHYPBPR525I>|<get-TV_CHYPBPR525I>(){}[100]
+final const val platform.video/TV_HIVISION // platform.video/TV_HIVISION|{}TV_HIVISION[100]
+    final fun platform.video/<get-TV_HIVISION>(): kotlin/Int // platform.video/TV_HIVISION.<get-TV_HIVISION>|<get-TV_HIVISION>(){}[100]
+final const val platform.video/TV_INTERFACE // platform.video/TV_INTERFACE|{}TV_INTERFACE[100]
+    final fun platform.video/<get-TV_INTERFACE>(): kotlin/Int // platform.video/TV_INTERFACE.<get-TV_INTERFACE>|<get-TV_INTERFACE>(){}[100]
+final const val platform.video/TV_NTSC // platform.video/TV_NTSC|{}TV_NTSC[100]
+    final fun platform.video/<get-TV_NTSC>(): kotlin/Int // platform.video/TV_NTSC.<get-TV_NTSC>|<get-TV_NTSC>(){}[100]
+final const val platform.video/TV_NTSCJ // platform.video/TV_NTSCJ|{}TV_NTSCJ[100]
+    final fun platform.video/<get-TV_NTSCJ>(): kotlin/Int // platform.video/TV_NTSCJ.<get-TV_NTSCJ>|<get-TV_NTSCJ>(){}[100]
+final const val platform.video/TV_PAL // platform.video/TV_PAL|{}TV_PAL[100]
+    final fun platform.video/<get-TV_PAL>(): kotlin/Int // platform.video/TV_PAL.<get-TV_PAL>|<get-TV_PAL>(){}[100]
+final const val platform.video/TV_PALM // platform.video/TV_PALM|{}TV_PALM[100]
+    final fun platform.video/<get-TV_PALM>(): kotlin/Int // platform.video/TV_PALM.<get-TV_PALM>|<get-TV_PALM>(){}[100]
+final const val platform.video/TV_PALN // platform.video/TV_PALN|{}TV_PALN[100]
+    final fun platform.video/<get-TV_PALN>(): kotlin/Int // platform.video/TV_PALN.<get-TV_PALN>|<get-TV_PALN>(){}[100]
+final const val platform.video/TV_SCART // platform.video/TV_SCART|{}TV_SCART[100]
+    final fun platform.video/<get-TV_SCART>(): kotlin/Int // platform.video/TV_SCART.<get-TV_SCART>|<get-TV_SCART>(){}[100]
+final const val platform.video/TV_STANDARD // platform.video/TV_STANDARD|{}TV_STANDARD[100]
+    final fun platform.video/<get-TV_STANDARD>(): kotlin/Int // platform.video/TV_STANDARD.<get-TV_STANDARD>|<get-TV_STANDARD>(){}[100]
+final const val platform.video/TV_SVIDEO // platform.video/TV_SVIDEO|{}TV_SVIDEO[100]
+    final fun platform.video/<get-TV_SVIDEO>(): kotlin/Int // platform.video/TV_SVIDEO.<get-TV_SVIDEO>|<get-TV_SVIDEO>(){}[100]
+final const val platform.video/TV_YPBPR // platform.video/TV_YPBPR|{}TV_YPBPR[100]
+    final fun platform.video/<get-TV_YPBPR>(): kotlin/Int // platform.video/TV_YPBPR.<get-TV_YPBPR>|<get-TV_YPBPR>(){}[100]
+final const val platform.video/TV_YPBPR1080I // platform.video/TV_YPBPR1080I|{}TV_YPBPR1080I[100]
+    final fun platform.video/<get-TV_YPBPR1080I>(): kotlin/Int // platform.video/TV_YPBPR1080I.<get-TV_YPBPR1080I>|<get-TV_YPBPR1080I>(){}[100]
+final const val platform.video/TV_YPBPR525I // platform.video/TV_YPBPR525I|{}TV_YPBPR525I[100]
+    final fun platform.video/<get-TV_YPBPR525I>(): kotlin/Int // platform.video/TV_YPBPR525I.<get-TV_YPBPR525I>|<get-TV_YPBPR525I>(){}[100]
+final const val platform.video/TV_YPBPR525P // platform.video/TV_YPBPR525P|{}TV_YPBPR525P[100]
+    final fun platform.video/<get-TV_YPBPR525P>(): kotlin/Int // platform.video/TV_YPBPR525P.<get-TV_YPBPR525P>|<get-TV_YPBPR525P>(){}[100]
+final const val platform.video/TV_YPBPR750P // platform.video/TV_YPBPR750P|{}TV_YPBPR750P[100]
+    final fun platform.video/<get-TV_YPBPR750P>(): kotlin/Int // platform.video/TV_YPBPR750P.<get-TV_YPBPR750P>|<get-TV_YPBPR750P>(){}[100]
+final const val platform.video/TV_YPBPRALL // platform.video/TV_YPBPRALL|{}TV_YPBPRALL[100]
+    final fun platform.video/<get-TV_YPBPRALL>(): kotlin/Int // platform.video/TV_YPBPRALL.<get-TV_YPBPRALL>|<get-TV_YPBPRALL>(){}[100]
+final const val platform.video/VBE_CAP_CAN_SWITCH_DAC // platform.video/VBE_CAP_CAN_SWITCH_DAC|{}VBE_CAP_CAN_SWITCH_DAC[100]
+    final fun platform.video/<get-VBE_CAP_CAN_SWITCH_DAC>(): kotlin/Int // platform.video/VBE_CAP_CAN_SWITCH_DAC.<get-VBE_CAP_CAN_SWITCH_DAC>|<get-VBE_CAP_CAN_SWITCH_DAC>(){}[100]
+final const val platform.video/VBE_CAP_VGACOMPAT // platform.video/VBE_CAP_VGACOMPAT|{}VBE_CAP_VGACOMPAT[100]
+    final fun platform.video/<get-VBE_CAP_VGACOMPAT>(): kotlin/Int // platform.video/VBE_CAP_VGACOMPAT.<get-VBE_CAP_VGACOMPAT>|<get-VBE_CAP_VGACOMPAT>(){}[100]
+final const val platform.video/VB_DISPMODE_DUAL // platform.video/VB_DISPMODE_DUAL|{}VB_DISPMODE_DUAL[100]
+    final fun platform.video/<get-VB_DISPMODE_DUAL>(): kotlin/UInt // platform.video/VB_DISPMODE_DUAL.<get-VB_DISPMODE_DUAL>|<get-VB_DISPMODE_DUAL>(){}[100]
+final const val platform.video/VB_DISPMODE_MIRROR // platform.video/VB_DISPMODE_MIRROR|{}VB_DISPMODE_MIRROR[100]
+    final fun platform.video/<get-VB_DISPMODE_MIRROR>(): kotlin/Int // platform.video/VB_DISPMODE_MIRROR.<get-VB_DISPMODE_MIRROR>|<get-VB_DISPMODE_MIRROR>(){}[100]
+final const val platform.video/VB_DISPMODE_SINGLE // platform.video/VB_DISPMODE_SINGLE|{}VB_DISPMODE_SINGLE[100]
+    final fun platform.video/<get-VB_DISPMODE_SINGLE>(): kotlin/Int // platform.video/VB_DISPMODE_SINGLE.<get-VB_DISPMODE_SINGLE>|<get-VB_DISPMODE_SINGLE>(){}[100]
+final const val platform.video/VB_DISPTYPE_CRT1 // platform.video/VB_DISPTYPE_CRT1|{}VB_DISPTYPE_CRT1[100]
+    final fun platform.video/<get-VB_DISPTYPE_CRT1>(): kotlin/Int // platform.video/VB_DISPTYPE_CRT1.<get-VB_DISPTYPE_CRT1>|<get-VB_DISPTYPE_CRT1>(){}[100]
+final const val platform.video/VB_DISPTYPE_CRT2 // platform.video/VB_DISPTYPE_CRT2|{}VB_DISPTYPE_CRT2[100]
+    final fun platform.video/<get-VB_DISPTYPE_CRT2>(): kotlin/Int // platform.video/VB_DISPTYPE_CRT2.<get-VB_DISPTYPE_CRT2>|<get-VB_DISPTYPE_CRT2>(){}[100]
+final const val platform.video/VB_DISPTYPE_DISP1 // platform.video/VB_DISPTYPE_DISP1|{}VB_DISPTYPE_DISP1[100]
+    final fun platform.video/<get-VB_DISPTYPE_DISP1>(): kotlin/Int // platform.video/VB_DISPTYPE_DISP1.<get-VB_DISPTYPE_DISP1>|<get-VB_DISPTYPE_DISP1>(){}[100]
+final const val platform.video/VB_DISPTYPE_DISP2 // platform.video/VB_DISPTYPE_DISP2|{}VB_DISPTYPE_DISP2[100]
+    final fun platform.video/<get-VB_DISPTYPE_DISP2>(): kotlin/Int // platform.video/VB_DISPTYPE_DISP2.<get-VB_DISPTYPE_DISP2>|<get-VB_DISPTYPE_DISP2>(){}[100]
+final const val platform.video/VB_DUALVIEW_MODE // platform.video/VB_DUALVIEW_MODE|{}VB_DUALVIEW_MODE[100]
+    final fun platform.video/<get-VB_DUALVIEW_MODE>(): kotlin/UInt // platform.video/VB_DUALVIEW_MODE.<get-VB_DUALVIEW_MODE>|<get-VB_DUALVIEW_MODE>(){}[100]
+final const val platform.video/VB_MIRROR_MODE // platform.video/VB_MIRROR_MODE|{}VB_MIRROR_MODE[100]
+    final fun platform.video/<get-VB_MIRROR_MODE>(): kotlin/Int // platform.video/VB_MIRROR_MODE.<get-VB_MIRROR_MODE>|<get-VB_MIRROR_MODE>(){}[100]
+final const val platform.video/VB_SINGLE_MODE // platform.video/VB_SINGLE_MODE|{}VB_SINGLE_MODE[100]
+    final fun platform.video/<get-VB_SINGLE_MODE>(): kotlin/Int // platform.video/VB_SINGLE_MODE.<get-VB_SINGLE_MODE>|<get-VB_SINGLE_MODE>(){}[100]
+final const val platform.video/VGA2_CONNECTED // platform.video/VGA2_CONNECTED|{}VGA2_CONNECTED[100]
+    final fun platform.video/<get-VGA2_CONNECTED>(): kotlin/Int // platform.video/VGA2_CONNECTED.<get-VGA2_CONNECTED>|<get-VGA2_CONNECTED>(){}[100]

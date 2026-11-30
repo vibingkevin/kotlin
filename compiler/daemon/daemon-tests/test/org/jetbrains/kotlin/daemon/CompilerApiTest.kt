@@ -91,7 +91,7 @@ class CompilerApiTest : KotlinIntegrationTestBase() {
     }
 
     private fun getHelloAppBaseDir(): File = ForTestCompileRuntime.transformTestDataPath("compiler/tests-integration/testData/integration/smoke/helloApp")
-    private fun getSimpleScriptBaseDir(): File = ForTestCompileRuntime.transformTestDataPath("plugins/scripting/scripting-tests/testData/cli/smoke/simpleScript")
+    private fun getSimpleScriptBaseDir(): File = ForTestCompileRuntime.transformTestDataPath("compiler/tests-integration/testData/integration/smoke/simpleScript")
 
 
     private fun run(baseDir: File, logName: String, vararg args: String): Int = runJava(baseDir, logName, *args)
@@ -172,6 +172,8 @@ class CompilerApiTest : KotlinIntegrationTestBase() {
             K2JVMCompilerArguments::destination.cliArgument,
             tmpdir.absolutePath,
             K2JVMCompilerArguments::reportOutputFiles.cliArgument,
+            @Suppress("DEPRECATION")
+            K2JVMCompilerArguments::useFirLT.cliArgument("false"),
             K2JVMCompilerArguments::allowAnyScriptsInSourceRoots.cliArgument
         )
         Assertions.assertEquals(0, code)
@@ -200,6 +202,8 @@ class CompilerApiTest : KotlinIntegrationTestBase() {
                     MessageCollectorImpl(),
                     File(getSimpleScriptBaseDir(), "script.kts").absolutePath,
                     K2JVMCompilerArguments::reportOutputFiles.cliArgument,
+                    @Suppress("DEPRECATION")
+                    K2JVMCompilerArguments::useFirLT.cliArgument("false"),
                     K2JVMCompilerArguments::allowAnyScriptsInSourceRoots.cliArgument,
                     K2JVMCompilerArguments::destination.cliArgument,
                     tmpdir.absolutePath

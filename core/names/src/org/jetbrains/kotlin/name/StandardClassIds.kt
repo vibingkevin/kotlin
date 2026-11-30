@@ -109,7 +109,6 @@ object StandardClassIds {
     val elementTypeByUnsignedArrayType = unsignedArrayTypeByElementType.inverseMap()
 
     val constantAllowedTypes = primitiveTypes + unsignedTypes + String
-    val allIntegerTypes = signedIntegerTypes + unsignedTypes
 
     val Continuation = "Continuation".coroutinesId()
     val CoroutineContext = "CoroutineContext".coroutinesId()
@@ -165,8 +164,6 @@ object StandardClassIds {
     val AnnotationTarget = "AnnotationTarget".annotationId()
     val DeprecationLevel = "DeprecationLevel".baseId()
 
-    val NumericVariant = "NumericClass".baseId().createNestedClassId(Name.identifier("Variant"))
-
     val EnumEntries = "EnumEntries".enumsId()
 
     val AtomicBoolean = "AtomicBoolean".atomicsId()
@@ -200,8 +197,6 @@ object StandardClassIds {
         val RequireKotlin = "RequireKotlin".internalId()
         val DslMarker = "DslMarker".baseId()
         val IntroducedAt = "IntroducedAt".baseId()
-
-        val NumericClass = "NumericClass".baseId()
 
         val LowPriorityInOverloadResolution = "LowPriorityInOverloadResolution".internalId()
 
@@ -271,25 +266,13 @@ object StandardClassIds {
 
         val UsedFromCompilerGeneratedCode = "UsedFromCompilerGeneratedCode".internalId()
 
-        /**
-         * `kotlin.internal.ReflectionPackageName`: a file annotation making the backend store the given package name
-         * in the reflective information of the classes declared in the file, instead of the real one.
-         *
-         * Used by the test infrastructure, which renames packages when compiling several tests into one batch.
-         */
-        val ReflectionPackageName = "ReflectionPackageName".internalId()
-
         object ParameterNames {
             val value = Name.identifier("value")
 
             val retentionValue = value
             val targetAllowedTargets = Name.identifier("allowedTargets")
 
-            val equalityBound = Name.identifier("bound")
-
             val sinceKotlinVersion = Name.identifier("version")
-
-            val actualizations = Name.identifier("actualizations")
 
             val deprecatedMessage = Name.identifier("message")
             val deprecatedLevel = Name.identifier("level")
@@ -318,8 +301,6 @@ object StandardClassIds {
         val atomicReferenceCompareAndExchange = "compareAndExchange".callableId(AtomicReference)
         val atomicArrayCompareAndSetAt = "compareAndSetAt".callableId(AtomicArray)
         val atomicArrayCompareAndExchangeAt = "compareAndExchangeAt".callableId(AtomicArray)
-
-        val throwNoWhenBranchMatchedException = "throwNoWhenBranchMatchedException".callableId(BASE_INTERNAL_PACKAGE)
     }
 
     object Collections {

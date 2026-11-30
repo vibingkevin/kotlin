@@ -1,73 +1,73 @@
 KtFile: 'companionBlockAndCompanionObject.kt'
   NO_CANDIDATES
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   NO_CANDIDATES
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   NO_CANDIDATES
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   NO_CANDIDATES
 
-KtClass(65,194): 'class C {'
+KtClass(57,186): 'class C {'
   NO_CANDIDATES
 
-KtClassBody(73,194): '{'
+KtClassBody(65,186): '{'
   NO_CANDIDATES
 
-KtCompanionBlock(79,140): 'companion {'
+KtCompanionBlock(71,132): 'companion {'
   NO_CANDIDATES
 
-KtDeclarationModifierList(79,88): 'companion'
+KtDeclarationModifierList(71,80): 'companion'
   NO_CANDIDATES
 
-KtClassBody(89,140): '{'
+KtClassBody(81,132): '{'
   NO_CANDIDATES
 
-KtNamedFunction(99,113): 'fun foo() = ""'
+KtNamedFunction(91,105): 'fun foo() = ""'
   NO_CANDIDATES
 
-KtParameterList(106,108): '()'
+KtParameterList(98,100): '()'
   NO_CANDIDATES
 
-KtStringTemplateExpression(111,113): '""'
+KtStringTemplateExpression(103,105): '""'
   NO_CANDIDATES
 
-KtProperty(122,134): 'val bar = ""'
+KtProperty(114,126): 'val bar = ""'
   NO_CANDIDATES
 
-KtStringTemplateExpression(132,134): '""'
+KtStringTemplateExpression(124,126): '""'
   NO_CANDIDATES
 
-KtObjectDeclaration(146,192): 'companion object {'
+KtObjectDeclaration(138,184): 'companion object {'
   NO_CANDIDATES
 
-KtDeclarationModifierList(146,155): 'companion'
+KtDeclarationModifierList(138,147): 'companion'
   NO_CANDIDATES
 
-KtClassBody(163,192): '{'
+KtClassBody(155,184): '{'
   NO_CANDIDATES
 
-KtNamedFunction(173,186): 'fun foo() = 1'
+KtNamedFunction(165,178): 'fun foo() = 1'
   NO_CANDIDATES
 
-KtParameterList(180,182): '()'
+KtParameterList(172,174): '()'
   NO_CANDIDATES
 
-KtConstantExpression(185,186): '1'
+KtConstantExpression(177,178): '1'
   NO_CANDIDATES
 
-KtNamedFunction(196,256): 'fun usage() {'
+KtNamedFunction(188,248): 'fun usage() {'
   NO_CANDIDATES
 
-KtParameterList(205,207): '()'
+KtParameterList(197,199): '()'
   NO_CANDIDATES
 
-KtBlockExpression(208,256): '{'
+KtBlockExpression(200,248): '{'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(214,221): 'C.foo()'
+KtDotQualifiedExpression(206,213): 'C.foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -108,7 +108,7 @@ KtDotQualifiedExpression(214,221): 'C.foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(214,215): 'C'
+KtNameReferenceExpression(206,207): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -127,7 +127,7 @@ KtNameReferenceExpression(214,215): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(216,221): 'foo()'
+KtCallExpression(208,213): 'foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -168,7 +168,7 @@ KtCallExpression(216,221): 'foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(216,219): 'foo'
+KtNameReferenceExpression(208,211): 'foo'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -209,10 +209,10 @@ KtNameReferenceExpression(216,219): 'foo'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(219,221): '()'
+KtValueArgumentList(211,213): '()'
   NO_CANDIDATES
 
-KtDotQualifiedExpression(226,231): 'C.bar'
+KtDotQualifiedExpression(218,223): 'C.bar'
   KaApplicableCallCandidate:
     candidate = KaSimpleVariableAccessCall:
       contextArguments = []
@@ -233,7 +233,7 @@ KtDotQualifiedExpression(226,231): 'C.bar'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(226,227): 'C'
+KtNameReferenceExpression(218,219): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -252,7 +252,7 @@ KtNameReferenceExpression(226,227): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtNameReferenceExpression(228,231): 'bar'
+KtNameReferenceExpression(220,223): 'bar'
   KaApplicableCallCandidate:
     candidate = KaSimpleVariableAccessCall:
       contextArguments = []
@@ -273,7 +273,7 @@ KtNameReferenceExpression(228,231): 'bar'
       typeArgumentsMapping = {}
     isInBestCandidates = true
 
-KtDotQualifiedExpression(237,254): 'C.Companion.foo()'
+KtDotQualifiedExpression(229,246): 'C.Companion.foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -294,7 +294,7 @@ KtDotQualifiedExpression(237,254): 'C.Companion.foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtDotQualifiedExpression(237,248): 'C.Companion'
+KtDotQualifiedExpression(229,240): 'C.Companion'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -313,7 +313,7 @@ KtDotQualifiedExpression(237,248): 'C.Companion'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtNameReferenceExpression(237,238): 'C'
+KtNameReferenceExpression(229,230): 'C'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -332,7 +332,7 @@ KtNameReferenceExpression(237,238): 'C'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtNameReferenceExpression(239,248): 'Companion'
+KtNameReferenceExpression(231,240): 'Companion'
   KaInapplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -351,7 +351,7 @@ KtNameReferenceExpression(239,248): 'Companion'
     diagnostic = ERROR<OTHER_ERROR: Inapplicable candidate>
     isInBestCandidates = false
 
-KtCallExpression(249,254): 'foo()'
+KtCallExpression(241,246): 'foo()'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -372,7 +372,7 @@ KtCallExpression(249,254): 'foo()'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtNameReferenceExpression(249,252): 'foo'
+KtNameReferenceExpression(241,244): 'foo'
   KaApplicableCallCandidate:
     candidate = KaSimpleFunctionCall:
       contextArgumentMapping = {}
@@ -393,5 +393,5 @@ KtNameReferenceExpression(249,252): 'foo'
       valueArgumentMapping = {}
     isInBestCandidates = true
 
-KtValueArgumentList(252,254): '()'
+KtValueArgumentList(244,246): '()'
   NO_CANDIDATES

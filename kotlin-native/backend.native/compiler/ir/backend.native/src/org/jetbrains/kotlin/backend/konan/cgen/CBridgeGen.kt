@@ -51,6 +51,9 @@ internal interface KotlinStubs {
 
     val isSwiftExportEnabled: Boolean
 
+    /** Whether the precise-stackmap pipeline is enabled for this compilation. */
+    val enableStackmap: Boolean
+
     fun addKotlin(declaration: IrDeclaration)
     fun getUniqueCName(prefix: String): String
     fun getUniqueKotlinFunctionReferenceClassName(prefix: String): String
@@ -454,7 +457,8 @@ private fun <R> KotlinToCCallBuilder.handleArgumentForVarargParameter(
 private fun KotlinToCCallBuilder.emitCBridge() {
     val cLines = mutableListOf<String>()
 
-    cLines += "${bridgeBuilder.buildCSignature(cBridgeName)} {"
+    val signatureSuffix = if (stubs.enableStackmap) " __attribute__((annotate(\"k2n\")))" else ""
+    cLines += "${bridgeBuilder.buildCSignature(cBridgeName)}$signatureSuffix {"
     cLines += cBridgeBodyLines
     cLines += "}"
 

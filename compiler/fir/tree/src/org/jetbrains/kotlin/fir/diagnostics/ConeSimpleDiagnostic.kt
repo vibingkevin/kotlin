@@ -125,15 +125,6 @@ class ConeCollectionLiteralAmbiguity(val candidatesWithOf: List<FirRegularClassS
     override val reason: String get() = "Ambiguous collection literal"
 }
 
-object ConeCannotResolveEqualityBoundType : ConeDiagnostic {
-    override val reason: String get() = "Cannot resolve argument of 'EqualityBound'"
-}
-
-object ConeSmartcastToTypeVariable : ConeDiagnostic {
-    override val reason: String
-        get() = "Type variable survived until DFA"
-}
-
 enum class DiagnosticKind {
     ExpressionExpected,
     NotLoopLabel,

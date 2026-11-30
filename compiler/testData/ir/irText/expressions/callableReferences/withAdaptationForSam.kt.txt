@@ -4,13 +4,13 @@ fun interface IFoo {
 }
 
 fun test() {
-  useFoo(foo = Function1<Int, Unit>(
-    /* bound = */ [],
-    /* invoke = */    local fun(p0: Int) {
-      return withVararg(xs = [p0]) /*~> Unit */
+  useFoo(foo = { // BLOCK
+    local fun withVararg(p0: Int) {
+      withVararg(xs = [p0]) /*~> Unit */
     }
-  )
- /*-> IFoo */)
+
+    ::withVararg /*-> IFoo */
+  })
 }
 
 fun useFoo(foo: IFoo) {

@@ -9,19 +9,16 @@ import org.jetbrains.kotlin.analysis.api.KaImplementationDetail
 import org.jetbrains.kotlin.analysis.api.lifetime.KaLifetimeToken
 import org.jetbrains.kotlin.analysis.api.lifetime.withValidityAssertion
 import org.jetbrains.kotlin.analysis.api.resolution.KaCompoundSymbolResolutionError
-import org.jetbrains.kotlin.analysis.api.resolution.KaSimpleSymbolResolutionAttempt
+import org.jetbrains.kotlin.analysis.api.resolution.KaSingleSymbolResolutionAttempt
 
 @KaImplementationDetail
 class KaBaseCompoundSymbolResolutionError(
-    private val backingAttempts: List<KaSimpleSymbolResolutionAttempt>,
+    private val backingAttempts: List<KaSingleSymbolResolutionAttempt>,
 ) : KaCompoundSymbolResolutionError {
     init {
         require(backingAttempts.isNotEmpty()) { "Empty list of attempts" }
     }
 
     override val token: KaLifetimeToken get() = backingAttempts.first().token
-    override val simpleAttempts: List<KaSimpleSymbolResolutionAttempt> get() = withValidityAssertion { backingAttempts }
-
-    @Deprecated("Use 'simpleAttempts' instead", ReplaceWith("simpleAttempts"))
-    override val attempts: List<KaSimpleSymbolResolutionAttempt> get() = simpleAttempts
+    override val attempts: List<KaSingleSymbolResolutionAttempt> get() = withValidityAssertion { backingAttempts }
 }

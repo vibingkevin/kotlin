@@ -25,14 +25,6 @@ internal class ClassF : SealedInterfaceA
 
 internal class ClassG : SealedClassA()
 
-enum class EnumClassA : SealedInterfaceA {
-    ONE, TWO, THREE
-}
-
-enum class EnumClassB : InterfaceC {
-    FOUR, FIVE, SIX
-}
-
 // FILE: deprecation.kt
 package org.kotlin.foo
 
@@ -93,14 +85,6 @@ class MyClassA {
 
 class MyClassB {
     sealed class Inner : MySealedClass()
-}
-
-// FILE: generic_interface.kt
-package org.kotlin.foo
-
-sealed interface QueryResult<T> {
-    class Value<T>(val value: T) : QueryResult<T>
-    class AsyncValue<T>(val value: T) : QueryResult<T>
 }
 
 // FIXME: platform test are not supported right now, enable in KT-86819

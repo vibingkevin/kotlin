@@ -9,14 +9,14 @@ import org.jetbrains.kotlin.statistics.metrics.BooleanMetrics
 import org.jetbrains.kotlin.statistics.metrics.NumericalMetrics
 import org.jetbrains.kotlin.statistics.metrics.StringListMetrics
 import org.jetbrains.kotlin.statistics.metrics.StringMetrics
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Test
+import org.junit.Test
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
 import java.security.MessageDigest
 import kotlin.reflect.KClass
+import kotlin.test.assertEquals
 
 private const val SOURCE_CODE_RELATIVE_PATH =
     "libraries/tools/kotlin-gradle-statistics/src/main/kotlin/org/jetbrains/kotlin/statistics/metrics"
@@ -25,10 +25,10 @@ private const val STRING_METRICS_RELATIVE_PATH = "$SOURCE_CODE_RELATIVE_PATH/Str
 private const val NUMERICAL_METRICS_RELATIVE_PATH = "$SOURCE_CODE_RELATIVE_PATH/NumericalMetrics.kt"
 private const val STRING_LIST_METRICS_RELATIVE_PATH = "$SOURCE_CODE_RELATIVE_PATH/StringListMetrics.kt"
 
-private val STRING_METRICS_EXPECTED_VERSION_AND_HASH = Pair(13, "f6d1d30105cafe24bdc33325c8465095")
-private val BOOLEAN_METRICS_EXPECTED_VERSION_AND_HASH = Pair(32, "86d88c53820cc202b6475d3914a5b825")
-private val NUMERICAL_METRICS_EXPECTED_VERSION_AND_HASH = Pair(4, "59f544b243ec583602fcfbedd7e6a700")
-private val STRING_LIST_METRICS_EXPECTED_VERSION_AND_HASH = Pair(5, "ef7bc09bb6c7d861d172b7c6af24fed8")
+private val STRING_METRICS_EXPECTED_VERSION_AND_HASH = Pair(12, "3ae4ad64e1d61f2627284d3f518e2d5e")
+private val BOOLEAN_METRICS_EXPECTED_VERSION_AND_HASH = Pair(29, "1996c736f9263217f073e662baf41373")
+private val NUMERICAL_METRICS_EXPECTED_VERSION_AND_HASH = Pair(3, "bcc6f0dba7d9db8e58408f8c0ff57965")
+private val STRING_LIST_METRICS_EXPECTED_VERSION_AND_HASH = Pair(2, "b1910313ebc71040c92edd6567ba5beb")
 private val SOURCE_FOLDER_EXPECTED_VERSION_AND_HASH =
     Pair(
         STRING_METRICS_EXPECTED_VERSION_AND_HASH.first +

@@ -110,22 +110,14 @@ fun RepositoryHandler.intellijDependencies() {
             }
         }
         exclusive.filter { content ->
-            content.includeModule("org.jetbrains.intellij.deps", "jdom")
-            content.includeModule("org.jetbrains.intellij.deps", "log4j")
-            content.includeModule("org.jetbrains.intellij.deps", "asm-all")
-            content.includeModule("org.jetbrains.intellij.deps", "gradle-api")
-            content.includeModule("org.jetbrains.intellij.deps", "rwmutex-idea")
-            content.includeGroupByRegex("org.jetbrains.intellij.deps.jflex.*")
-            content.includeGroupByRegex("org.jetbrains.intellij.deps.android.tools.*")
-            content.includeGroupByRegex("org.jetbrains.intellij.deps.fastutil.*")
-            content.includeGroupByRegex("org.jetbrains.intellij.deps.jna.*")
+            content.includeGroupByRegex("org\\.jetbrains\\.intellij\\.deps(\\..+)?")
             content.includeGroupByRegex("com.intellij.platform.*")
             content.includeGroupByRegex("org.jetbrains.jps.*")
             content.includeVersion("org.jetbrains.jps", "jps-javac-extension", "7")
             content.includeVersion("com.google.protobuf", "protobuf-parent", "3.24.4-jb.2")
             content.includeVersion("com.google.protobuf", "protobuf-java", "3.24.4-jb.2")
             content.includeVersion("com.google.protobuf", "protobuf-bom", "3.24.4-jb.2")
-            content.includeModuleByRegex("org\\.jetbrains", "(syntax\\-api|lang\\-syntax|multiplatform).*")
+            content.includeModuleByRegex("org\\.jetbrains", "(syntax\\-api|lang\\-syntax).*")
         }
     }
 }
@@ -145,29 +137,14 @@ fun RepositoryHandler.teamcityRepository() {
     }
 }
 
-fun RepositoryHandler.androidxSnapshotRepository(composeSnapshotId: String) {
-    maven { repository ->
-        repository.setUrl("https://androidx.dev/snapshots/builds/$composeSnapshotId/artifacts/repository")
-        repository.content { content ->
-            content.includeGroup("androidx.compose.runtime")
-            content.includeGroup("androidx.collection")
-            content.includeGroup("androidx.annotation")
-        }
-    }
-}
-
 fun RepositoryHandler.googleAndroidRepository() {
     exclusiveContent { exclusive ->
         exclusive.forRepository {
-            maven { repository ->
-                repository.url = google().url
-                repository.content { content ->
-                    content.includeGroupByRegex("""androidx(\..*)?""")
-                }
-            }
+            google()
         }
         exclusive.filter { content ->
             content.includeGroupByRegex("""com\.android(\..*)?""")
+            content.includeGroupByRegex("""androidx(\..*)?""")
             content.includeGroup("com.google.testing.platform")
         }
     }
@@ -333,24 +310,6 @@ fun RepositoryHandler.d8Distributions() {
         }
         exclusive.filter { content ->
             content.includeModule("google.d8", "v8")
-        }
-    }
-}
-
-fun RepositoryHandler.wasmtimeDistributions() {
-    exclusiveContent { exclusive ->
-        exclusive.forRepository {
-            ivy { repository ->
-                repository.name = "Wasmtime Distributions"
-                repository.setUrl("https://cache-redirector.jetbrains.com/github.com/bytecodealliance/wasmtime/releases/download")
-                repository.patternLayout { layout ->
-                    layout.artifact("v[revision]/[artifact]-v[revision]-[classifier].[ext]")
-                }
-                repository.metadataSources { sources -> sources.artifact() }
-            }
-        }
-        exclusive.filter { content ->
-            content.includeModule("bytecodealliance.wasmtime", "wasmtime")
         }
     }
 }

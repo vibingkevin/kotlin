@@ -16,10 +16,9 @@
 
 package androidx.compose.compiler.plugins.kotlin.inference
 
-import kotlin.random.Random
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Test
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 class TestInferApplier {
     private val resolutions = resolve(data)
@@ -78,7 +77,7 @@ class TestInferApplier {
     private fun errorReporter(): Pair<ErrorReporter<Node>, List<Call>> {
         val errors = mutableListOf<Call>()
         return object : ErrorReporter<Node> {
-            override fun reportCallError(node: Node, expected: Set<String>, received: Set<String>) {
+            override fun reportCallError(node: Node, expected: String, received: String) {
                 val call = node as? Call ?: (node as? ResolvedExpression)?.node as? Call ?: return
                 errors.add(call)
             }
@@ -86,8 +85,8 @@ class TestInferApplier {
             override fun reportParameterError(
                 node: Node,
                 index: Int,
-                expected: Set<String>,
-                received: Set<String>,
+                expected: String,
+                received: String
             ) {
                 val call = node as? Call ?: (node as? ResolvedExpression)?.node as? Call ?: return
                 errors.add(call)
@@ -140,15 +139,15 @@ class TestInferApplier {
         expect("Text", "[UI]")
         expect("Circle", "[Vector]")
         expect("Square", "[Vector]")
-        expect("Provider", "[Open(0), [Open(0)]]")
+        expect("Provider", "[0, [0]]")
         expect("Row", "[UI, [UI]]")
         expect("Button", "[UI, [UI]]")
         expect("Layer", "[Vector, [Vector]]")
         expect("Drawing", "[UI, [Vector]]")
-        expect("SimpleOpen", "[Open(_)]")
-        expect("OpenRecursive", "[Open(_)]")
+        expect("SimpleOpen", "[_]")
+        expect("OpenRecursive", "[_]")
         expect("ClosedRecursive", "[UI]")
-        expect("OpenIndirectRecursive", "[Open(_)]")
+        expect("OpenIndirectRecursive", "[_]")
         expect("p1", "[UI]")
         expect("p2", "[Vector]")
         expect("p3", "[UI]")
@@ -158,14 +157,10 @@ class TestInferApplier {
         expect("p7", "[UI]")
         expect("p8", "[UI]")
         expect("p9", "[UI, [UI, [UI]]]")
-        expect("useVar", "[Open(0), [Open(0)]]")
-        expect("useIdentity", "[Open(0), [Open(0)]]")
+        expect("useVar", "[0, [0]]")
+        expect("useIdentity", "[0, [0]]")
         expect("useRun", "[UI, [UI]]")
         expect("useVarAndIdentity", "[UI, [UI], [Vector]]")
-        expect("WX", "[Open(_, constrainedTo = {w, x})]")
-        expect("CallWX/0", "[Open(_, constrainedTo = {w, x})]")
-        expect("CallWX/1", "[Open(_, constrainedTo = {w, x}), [Open(_, constrainedTo = {y, z})]]")
-        expect("CallContent", "[Open(0, constrainedTo = {w, x}), [Open(0, constrainedTo = {w, x})]: [Open(_, constrainedTo = {y, z})]]")
 
         assertEquals(expectations.joinToString("\n"), results.joinToString("\n"))
     }
@@ -225,18 +220,14 @@ class TestInferApplier {
         }
 
         assertTrue(
-            findNode("e1", "Circle") in errors,
-            "Expected Circle in e1 to be in error"
+            "Expected Circle in e1 to be in error",
+            findNode("e1", "Circle") in errors
         )
         assertTrue(
-            findNode("e2", "Provider", "Circle") in errors,
-            "Expected Circle in e2 to be in error"
+            "Expected Circle in e2 to be in error",
+            findNode("e2", "Provider", "Circle") in errors
         )
-        assertTrue(
-            findNode("e3", "CallWX/1", "CallWX/0") in errors,
-            "Expected CallWX/0 in e3 to be in error"
-        )
-        assertEquals(3, errors.size, "Unexpected errors reported")
+        assertEquals("Unexpected errors reported", 2, errors.size)
     }
 
     @Test
@@ -251,16 +242,10 @@ class TestInferApplier {
         )
         val visitor = dataVisitor(inferApplier)
 
-        val seed = Random.nextInt()
-        randomlyWalkData(visitor, seed)
+        randomlyWalkData(visitor)
 
-        try {
-            expectCorrectInference {
-                inferApplier.toFinalScheme(it)
-            }
-        } catch (e: AssertionError) {
-            println("Test failed when using seed $seed")
-            throw e
+        expectCorrectInference {
+            inferApplier.toFinalScheme(it)
         }
 
         // Randomly walking the tree produces random errors as well for trees that can be interpreted multiple ways

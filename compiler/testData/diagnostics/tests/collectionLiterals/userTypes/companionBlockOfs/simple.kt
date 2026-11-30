@@ -1,4 +1,4 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions +CollectionLiterals
 // RUN_PIPELINE_TILL: FRONTEND
 
 class MyList<T> {

@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.backend.common.lower.AbstractSuspendFunctionsLowerin
 import org.jetbrains.kotlin.backend.common.lower.FinallyBlocksLowering
 import org.jetbrains.kotlin.ir.backend.js.JsStatementOrigins
 import org.jetbrains.kotlin.backend.common.lower.ReturnableBlockTransformer
+import org.jetbrains.kotlin.backend.common.lower.coroutines.defaultLoweredSuspendFunctionReturnType
 import org.jetbrains.kotlin.backend.common.lower.createIrBuilder
 import org.jetbrains.kotlin.backend.common.lower.optimizations.LivenessAnalysis
 import org.jetbrains.kotlin.ir.IrElement
@@ -54,6 +55,7 @@ open class JsSuspendFunctionsLowering<C : JsCommonBackendContext>(
     private val coroutineImplLabelPropertySetter = ctx.symbols.coroutineImplLabelPropertySetter.owner
     private val coroutineImplLabelPropertyGetter = ctx.symbols.coroutineImplLabelPropertyGetter.owner
     private val coroutineImplResultSymbolGetter = ctx.symbols.coroutineImplResultSymbolGetter.owner
+    private val coroutineImplResultSymbolSetter = ctx.symbols.coroutineImplResultSymbolSetter.owner
 
     override val stateMachineMethodName = Name.identifier("doResume")
 
@@ -144,7 +146,7 @@ open class JsSuspendFunctionsLowering<C : JsCommonBackendContext>(
             // This is done solely to improve the debugging experience. Otherwise, a breakpoint set to the closing brace of the function
             // cannot be hit.
             val tempVar = scope.createTemporaryVariable(
-                irExpression = returnValue,
+                generateDelegatedCall(irFunction.returnType, returnValue),
                 irType = context.irBuiltIns.anyType,
             )
             statements[statements.lastIndex] = tempVar
@@ -286,10 +288,10 @@ open class JsSuspendFunctionsLowering<C : JsCommonBackendContext>(
         val localToPropertyMap = hashMapOf<IrValueSymbol, IrFieldSymbol>()
         var localCounter = 0
         // TODO: optimize by using the same property for different locals.
-        liveLocals.forEach { liveLocal ->
-            if (liveLocal !== suspendState && liveLocal !== suspendResult && liveLocal !== stateVar) {
-                localToPropertyMap.computeIfAbsent(liveLocal.symbol) {
-                    coroutineClass.addField(Name.identifier("${liveLocal.name}${localCounter++}"), liveLocal.type, liveLocal.isVar)
+        liveLocals.forEach {
+            if (it !== suspendState && it !== suspendResult && it !== stateVar) {
+                localToPropertyMap.getOrPut(it.symbol) {
+                    coroutineClass.addField(Name.identifier("${it.name}${localCounter++}"), it.type, it.isVar)
                         .symbol
                 }
             }
@@ -297,7 +299,7 @@ open class JsSuspendFunctionsLowering<C : JsCommonBackendContext>(
         val isSuspendLambda = transformingFunction.parent === coroutineClass
         val parameters = if (isSuspendLambda) simplifiedFunction.nonDispatchParameters else simplifiedFunction.parameters
         for (parameter in parameters) {
-            localToPropertyMap.computeIfAbsent(parameter.symbol) {
+            localToPropertyMap.getOrPut(parameter.symbol) {
                 argumentToPropertiesMap.getValue(parameter).symbol
             }
         }
@@ -332,8 +334,45 @@ open class JsSuspendFunctionsLowering<C : JsCommonBackendContext>(
         rootLoop.transformChildrenVoid(dispatchPointTransformer)
     }
 
-    override fun IrBlockBodyBuilder.generateCoroutineStart(invokeSuspendFunction: IrFunction, receiver: IrExpression) =
-        +irReturn(irCall(invokeSuspendFunction.symbol).apply { arguments[0] = receiver })
+    private fun needUnboxingOrUnit(fromType: IrType, toType: IrType): Boolean {
+        val icUtils = context.inlineClassesUtils
+
+        return (icUtils.getInlinedClass(fromType) == null && icUtils.getInlinedClass(toType) != null) ||
+                (fromType.isUnit() && !toType.isUnit())
+    }
+
+    override fun IrBuilderWithScope.generateDelegatedCall(expectedType: IrType, delegatingCall: IrExpression): IrExpression {
+        val functionReturnType = (delegatingCall as? IrCall)?.symbol?.owner?.let { function ->
+            defaultLoweredSuspendFunctionReturnType(function.returnType, context.irBuiltIns)
+        } ?: delegatingCall.type
+
+        if (!needUnboxingOrUnit(functionReturnType, expectedType)) return delegatingCall
+
+        return irComposite(resultType = expectedType) {
+            val tmp = createTmpVariable(delegatingCall, irType = functionReturnType)
+            val coroutineSuspended = irCall(this@JsSuspendFunctionsLowering.context.symbols.coroutineSuspendedGetter)
+            val condition = irEqeqeq(irGet(tmp), coroutineSuspended)
+            +irIfThen(context.irBuiltIns.unitType, condition, irReturn(irGet(tmp)))
+            +irImplicitCast(irGet(tmp), expectedType)
+        }
+    }
+
+    override fun IrBlockBodyBuilder.generateCoroutineStart(invokeSuspendFunction: IrFunction, receiver: IrExpression) {
+        val dispatchReceiverVar = createTmpVariable(receiver, irType = receiver.type)
+        +irCall(coroutineImplResultSymbolSetter).apply {
+            arguments[0] = irGet(dispatchReceiverVar)
+            arguments[1] = irGetObject(context.irBuiltIns.unitClass)
+        }
+        +irCall(coroutineImplExceptionPropertySetter).apply {
+            arguments[0] = irGet(dispatchReceiverVar)
+            arguments[1] = irNull()
+        }
+        val call = irCall(invokeSuspendFunction.symbol).apply {
+            arguments[0] = irGet(dispatchReceiverVar)
+        }
+        val functionReturnType = scope.scopeOwnerSymbol.assertedCast<IrSimpleFunctionSymbol> { "Expected function symbol" }.owner.returnType
+        +irReturn(generateDelegatedCall(functionReturnType, call))
+    }
 }
 
 internal sealed class SuspendFunctionKind {
@@ -418,3 +457,4 @@ internal fun getSuspendFunctionKind(
 @Suppress("MemberVisibilityCanBePrivate")
 internal fun IrCall.isReturnIfSuspendedCall(context: JsCommonBackendContext) =
     symbol == context.symbols.returnIfSuspended
+

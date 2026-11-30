@@ -1,3 +1,5 @@
+@file:OptIn(kotlin.ExperimentalVersionOverloading::class)
+
 fun foo(x: Int, @IntroducedAt("1") y: Int = 1): Int = x + y
 
 class A {

@@ -3,10 +3,10 @@ package samples.collections
 import samples.*
 import kotlin.test.*
 
+@RunWith(Enclosed::class)
 class Sequences {
 
-    @Nested
-    inner class Building {
+    class Building {
 
         @Sample
         fun generateSequence() {
@@ -177,8 +177,7 @@ class Sequences {
 
     }
 
-    @Nested
-    inner class Usage {
+    class Usage {
 
         @Sample
         fun sequenceOrEmpty() {
@@ -203,8 +202,7 @@ class Sequences {
         }
     }
 
-    @Nested
-    inner class Transformations {
+    class Transformations {
 
         @Sample
         fun takeWindows() {
@@ -292,8 +290,7 @@ class Sequences {
         }
     }
 
-    @Nested
-    inner class Sorting {
+    class Sorting {
         @Sample
         fun sortedBy() {
             class Dish(val name: String, val calories: Int, val tasteRate: Float) {

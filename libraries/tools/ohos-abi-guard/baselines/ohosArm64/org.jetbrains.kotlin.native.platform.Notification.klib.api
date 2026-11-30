@@ -1,0 +1,9 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Notification>
+final fun platform.NotificationKit.NOTIFICATION/OH_Notification_IsNotificationEnabled(): kotlin/Boolean // platform.NotificationKit.NOTIFICATION/OH_Notification_IsNotificationEnabled|OH_Notification_IsNotificationEnabled(){}[100]

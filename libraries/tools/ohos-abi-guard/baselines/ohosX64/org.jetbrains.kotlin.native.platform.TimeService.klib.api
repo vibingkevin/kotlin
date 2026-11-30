@@ -1,0 +1,16 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.TimeService>
+final const val platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_INTERNAL_ERROR // platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_INTERNAL_ERROR|{}TIMESERVICE_ERR_INTERNAL_ERROR[100]
+    final fun platform.BasicServicesKit.TimeService/<get-TIMESERVICE_ERR_INTERNAL_ERROR>(): kotlin/UInt // platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_INTERNAL_ERROR.<get-TIMESERVICE_ERR_INTERNAL_ERROR>|<get-TIMESERVICE_ERR_INTERNAL_ERROR>(){}[100]
+final const val platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_INVALID_PARAMETER // platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_INVALID_PARAMETER|{}TIMESERVICE_ERR_INVALID_PARAMETER[100]
+    final fun platform.BasicServicesKit.TimeService/<get-TIMESERVICE_ERR_INVALID_PARAMETER>(): kotlin/UInt // platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_INVALID_PARAMETER.<get-TIMESERVICE_ERR_INVALID_PARAMETER>|<get-TIMESERVICE_ERR_INVALID_PARAMETER>(){}[100]
+final const val platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_OK // platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_OK|{}TIMESERVICE_ERR_OK[100]
+    final fun platform.BasicServicesKit.TimeService/<get-TIMESERVICE_ERR_OK>(): kotlin/UInt // platform.BasicServicesKit.TimeService/TIMESERVICE_ERR_OK.<get-TIMESERVICE_ERR_OK>|<get-TIMESERVICE_ERR_OK>(){}[100]
+
+final fun platform.BasicServicesKit.TimeService/OH_TimeService_GetTimeZone(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt): kotlin/UInt // platform.BasicServicesKit.TimeService/OH_TimeService_GetTimeZone|OH_TimeService_GetTimeZone(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.UInt){}[100]

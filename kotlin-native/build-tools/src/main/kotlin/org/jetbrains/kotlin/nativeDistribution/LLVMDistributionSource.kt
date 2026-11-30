@@ -55,13 +55,13 @@ sealed interface LLVMDistributionSource {
 
 private fun Project.getRemoteLLVMDistribution(source: String, kind: LLVMDistributionKind, host: KonanTarget): RemoteLLVMDistribution? {
     val addressPropertyName = "${ROOT_PROPERTY_NAME}.${source}.${host.name.lowercase()}.${kind.name.lowercase()}"
-    val address = providers.gradleProperty(addressPropertyName).orNull
+    val address = findProperty(addressPropertyName) as String?
     if (address == null) {
         logger.warn("Missing the $source LLVM distribution ($kind) for $host. Specify it with $addressPropertyName")
         return null
     }
     val versionPropertyName = "${ROOT_PROPERTY_NAME}.${source}.${host.name.lowercase()}.version"
-    val version = providers.gradleProperty(versionPropertyName).orNull
+    val version = findProperty(versionPropertyName) as String?
     if (version == null) {
         logger.warn("Missing the $source LLVM distribution version for $host. Specify it with $versionPropertyName")
         return null
@@ -86,7 +86,7 @@ private fun Project.getRemoteLLVMDistributions(source: String): List<RemoteLLVMD
  */
 val Project.llvmDistributionSource: LLVMDistributionSource
     get() {
-        val llvmProperty = providers.gradleProperty(ROOT_PROPERTY_NAME).get()
+        val llvmProperty = property(ROOT_PROPERTY_NAME) as String
         return when (llvmProperty) {
             "default" -> LLVMDistributionSource.Default(getRemoteLLVMDistributions("default"))
             "next" -> LLVMDistributionSource.Next(getRemoteLLVMDistributions("next"))
@@ -98,7 +98,7 @@ val Project.llvmDistributionSource: LLVMDistributionSource
                 check(path.isDirectory()) {
                     "The local LLVM distribution must be a directory. $ROOT_PROPERTY_NAME=`$path`"
                 }
-                val version = providers.gradleProperty("${ROOT_PROPERTY_NAME}.next.${HostManager.host.name}.version").get()
+                val version = property("${ROOT_PROPERTY_NAME}.next.${HostManager.host.name}.version") as String
                 LLVMDistributionSource.Local(path, version)
             }
         }
@@ -124,6 +124,24 @@ private val List<RemoteLLVMDistribution>.remoteAsProperties: Map<String, String>
         }
     }
 
+/**
+ * OHOS (cpf) LLVM channel as `llvmOhos.<host>` without overriding host `llvm.<host>.dev`.
+ */
+private val List<RemoteLLVMDistribution>.ohosAsProperties: Map<String, String>
+    get() = buildMap {
+        val names = mutableListOf<String>()
+        this@ohosAsProperties.forEach {
+            put("${it.name}.default", it.dir)
+            names += it.name
+            if (it.kind == LLVMDistributionKind.DEV) {
+                put("llvmOhos.${it.host.name}", it.name)
+            }
+        }
+        if (names.isNotEmpty()) {
+            put("predefinedLlvmOhosDistributions", names.distinct().joinToString(" "))
+        }
+    }
+
 private val LLVMDistributionSource.Local.localAsProperties: Map<String, String>
     get() = buildMap {
         val host = HostManager.host
@@ -143,3 +161,9 @@ val LLVMDistributionSource.asProperties: Map<String, String>
         is LLVMDistributionSource.Default -> this.distributions.remoteAsProperties
         is LLVMDistributionSource.Next -> this.distributions.remoteAsProperties
     }.toMap() // toMap() is required to work with Gradle/Java serialization for some reason.
+
+/**
+ * Always-on OHOS LLVM channel properties (`kotlin.native.llvm.ohos.*`).
+ */
+val Project.llvmOhosDistributionProperties: Map<String, String>
+    get() = getRemoteLLVMDistributions("ohos").ohosAsProperties

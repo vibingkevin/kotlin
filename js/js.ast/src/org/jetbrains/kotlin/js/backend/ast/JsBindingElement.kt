@@ -6,11 +6,11 @@
 package org.jetbrains.kotlin.js.backend.ast
 
 class JsBindingElement(
-    target: JsDeclarable,
+    target: JsAssignable,
     defaultValue: JsExpression?,
     val isSpread: Boolean
 ) : SourceInfoAwareJsNode() {
-    var target: JsDeclarable = target
+    var target: JsAssignable = target
         private set
 
     var defaultValue: JsExpression? = defaultValue

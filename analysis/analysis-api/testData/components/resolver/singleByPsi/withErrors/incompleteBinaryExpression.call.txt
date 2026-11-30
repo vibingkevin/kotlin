@@ -1,5 +1,5 @@
 KtBinaryExpression(17,24): '"dsd" +'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

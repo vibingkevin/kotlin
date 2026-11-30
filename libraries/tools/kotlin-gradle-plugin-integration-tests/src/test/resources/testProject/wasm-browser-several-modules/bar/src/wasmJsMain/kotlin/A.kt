@@ -4,7 +4,5 @@
  */
 
 fun main() {
-    bar()
+    println("Hello, world")
 }
-
-fun bar() = "Hello from bar"

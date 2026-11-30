@@ -1,7 +1,5 @@
 // TARGET_BACKEND: NATIVE
 // FILECHECK_STAGE: CStubs
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_ONLY_DIST
-// IGNORE_NATIVE: optimizationMode=OPT && cacheMode=STATIC_EVERYWHERE
 
 // CHECK-LABEL: define i32 @"kfun:#wrapString(kotlin.String){}kotlin.Int
 // CHECK-OPT: call {{zeroext i16|i16}} @Kotlin_String_get
@@ -23,7 +21,8 @@ inline fun ifaceHandler(seq: CharSequence): Int {
     return sum
 }
 
-// CHECK-LABEL: define ptr @"kfun:#box(){}kotlin.String"
+// CHECK-STACKMAP-LABEL: define ptr addrspace(1) @"kfun:#box(){}kotlin.String"
+// CHECK-NOSTACKMAP-LABEL: define ptr @"kfun:#box(){}kotlin.String"
 // CHECK-LABEL: epilogue:
 fun box(): String {
     val result1 = wrapString("OK")

@@ -1,6 +1,7 @@
 // TARGET_BACKEND: JVM
 // CHECK_BYTECODE_LISTING
 // WITH_STDLIB
+@file:OptIn(ExperimentalVersionOverloading::class)
 
 open class A(
     val a: Int = 1,

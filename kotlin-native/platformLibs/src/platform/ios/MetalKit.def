@@ -2,7 +2,6 @@ depends = CFCGTypes CFNetwork CoreFoundation CoreFoundationBase CoreGraphics Cor
 language = Objective-C
 package = platform.MetalKit
 modules = MetalKit
-apiNotesSwiftName = true
 
 compilerOpts = -framework MetalKit
 linkerOpts = -framework MetalKit

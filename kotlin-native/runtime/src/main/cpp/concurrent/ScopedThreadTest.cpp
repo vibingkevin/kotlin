@@ -60,7 +60,18 @@ TEST(ScopedThreadTest, DynamicThreadName) {
 }
 
 TEST(ScopedThreadTest, EmptyThreadName) {
+#if KONAN_OHOS
+    // OHOS may retain the inherited name when pthread_setname_np is given
+    // an empty name. Compare with the platform operation in a fresh thread.
+    std::string expected;
+    std::thread([&] {
+        pthread_setname_np(pthread_self(), "");
+        expected = threadName(pthread_self());
+    }).join();
+    ScopedThread thread(ScopedThread::attributes().name(""), [&] { EXPECT_EQ(expected, threadName(pthread_self())); });
+#else
     ScopedThread thread(ScopedThread::attributes().name(""), [] { EXPECT_THAT(threadName(pthread_self()), ""); });
+#endif
 }
 
 TEST(ScopedThreadTest, JoinsInDestructor) {

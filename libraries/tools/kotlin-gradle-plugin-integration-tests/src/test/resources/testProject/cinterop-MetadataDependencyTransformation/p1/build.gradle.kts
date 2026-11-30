@@ -16,7 +16,6 @@ plugins {
 }
 
 version = "1.0.0"
-group = "kotlin-multiplatform-projects"
 
 publishing {
     repositories {
@@ -30,7 +29,6 @@ kotlin {
     linuxX64()
     linuxArm64()
 
-    @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
     macosX64("macos")
     iosX64()
     iosArm64()

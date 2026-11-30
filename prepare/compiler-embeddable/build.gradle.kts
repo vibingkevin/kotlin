@@ -4,12 +4,14 @@ description = "Kotlin Compiler (embeddable)"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
+    id("project-tests-convention")
 }
 
-val testCompilationClasspath = configurations.create("testCompilationClasspath")
-val testCompilerClasspath = configurations.create("testCompilerClasspath") {
+val testCompilationClasspath by configurations.creating
+val testCompilerClasspath by configurations.creating {
     isCanBeConsumed = false
     extendsFrom(configurations["runtimeElements"])
     attributes {
@@ -25,12 +27,9 @@ dependencies {
     runtimeOnly(commonDependency("org.jetbrains.kotlin:kotlin-reflect")) { isTransitive = false }
     runtimeOnly(project(":kotlin-daemon-embeddable"))
     runtimeOnly(libs.kotlinx.coroutines.core) { isTransitive = false }
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter.api)
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
+    testImplementation(libs.junit4)
+    testImplementation(kotlinTest("junit"))
     testCompilationClasspath(kotlinStdlib())
-    testImplementation(kotlinStdlib())
 }
 
 sourceSets {
@@ -43,9 +42,6 @@ val runtimeJar = runtimeJar(embeddableCompiler()) {
     exclude("org/jetbrains/annotations/**")
     exclude("META-INF/native-image/**")
     mergeServiceFiles()
-    manifest {
-        attributes("Multi-Release" to true)
-    }
 }
 
 val sourcesJar = sourcesJar {
@@ -67,7 +63,7 @@ publish {
 }
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit4) {
         dependsOn(runtimeJar)
         val testCompilerClasspathProvider = project.provider { testCompilerClasspath.asPath }
         val testCompilationClasspathProvider = project.provider { testCompilationClasspath.asPath }
@@ -81,3 +77,4 @@ projectTests {
         }
     }
 }
+

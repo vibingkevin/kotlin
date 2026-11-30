@@ -1,5 +1,5 @@
 // WITH_STDLIB
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 // DUMP_KLIB_ABI: DEFAULT
 import kotlin.test.assertEquals
 import kotlin.reflect.*

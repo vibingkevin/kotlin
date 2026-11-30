@@ -9,12 +9,13 @@ import java.util.zip.ZipFile
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     base
     `java-base`
 }
 
-val runtimeElements = configurations.create("runtimeElements") {
+val runtimeElements by configurations.creating {
     isCanBeResolved = false
     isCanBeConsumed = true
     attributes {
@@ -22,7 +23,7 @@ val runtimeElements = configurations.create("runtimeElements") {
     }
 }
 
-val toolsJarStubs = tasks.register("toolsJarStubs") {
+val toolsJarStubs by tasks.registering {
     val toolsJarFile = toolsJar().singleFile
     inputs.file(toolsJarFile)
 
@@ -31,6 +32,13 @@ val toolsJarStubs = tasks.register("toolsJarStubs") {
 
     val includedNonExportedPackages = listOf(
         "com/sun/tools/javac" // javac is used in KAPT
+    )
+
+    val includedNonExportedClasses = listOf(
+        // some jdi classes are used in debugger tests
+        "com/sun/tools/jdi/SocketAttachingConnector",
+        "com/sun/tools/jdi/GenericAttachingConnector",
+        "com/sun/tools/jdi/ConnectorImpl"
     )
 
     doLast {
@@ -54,7 +62,9 @@ val toolsJarStubs = tasks.register("toolsJarStubs") {
                             interfaces: Array<out String>?
                         ) {
                             val isPublic = access and ACC_PUBLIC != 0
-                            if (isPublic && includedNonExportedPackages.any { name?.startsWith(it) == true }) {
+                            if ((isPublic && includedNonExportedPackages.any { name?.startsWith(it) == true }) ||
+                                name in includedNonExportedClasses
+                            ) {
                                 isExported = true
                             }
 

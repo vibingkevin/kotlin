@@ -7,7 +7,7 @@
 
 package test.io
 
-import kotlin.test.Test
+import org.junit.Test
 import java.nio.charset.Charset
 import kotlin.random.Random
 import kotlin.random.nextInt

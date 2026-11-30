@@ -30,7 +30,7 @@ abstract class AbstractProtoComparisonTest<PROTO_DATA> : TestWithWorkingDir() {
     protected open fun expectedOutputFile(testDir: File): File =
         File(testDir, "result.out")
 
-    fun runTest(testDataPath: String) {
+    fun doTest(testDataPath: String) {
         val testDir = File(testDataPath)
 
         val oldClassMap = classesForPrefixedSources(testDir, workingDir, "old")

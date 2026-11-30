@@ -3,6 +3,5 @@ language = Objective-C
 package = platform.ShazamKit
 
 modules = ShazamKit
-apiNotesSwiftName = true
 compilerOpts = -framework ShazamKit
 linkerOpts = -framework ShazamKit

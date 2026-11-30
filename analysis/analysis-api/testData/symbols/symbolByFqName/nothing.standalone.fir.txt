@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: null
   annotations: []
   classId: kotlin/Nothing
   classKind: CLASS
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: Nothing
   origin: LIBRARY
-  psi: null
-  realPsi: null
   superTypes: []
   typeParameters: []
   visibility: PUBLIC

@@ -11,7 +11,6 @@ import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
 import org.jetbrains.kotlin.backend.common.lower.createIrBuilder
 import org.jetbrains.kotlin.backend.wasm.WasmBackendContext
 import org.jetbrains.kotlin.backend.wasm.getJsClassForExternalClass
-import org.jetbrains.kotlin.backend.wasm.utils.getReflectionQualifier
 import org.jetbrains.kotlin.config.AnalysisFlags
 import org.jetbrains.kotlin.config.languageVersionSettings
 import org.jetbrains.kotlin.descriptors.ClassKind
@@ -25,15 +24,18 @@ import org.jetbrains.kotlin.ir.declarations.IrParameterKind
 import org.jetbrains.kotlin.ir.declarations.IrSimpleFunction
 import org.jetbrains.kotlin.ir.expressions.IrCall
 import org.jetbrains.kotlin.ir.expressions.IrExpression
-import org.jetbrains.kotlin.ir.expressions.IrGetValue
 import org.jetbrains.kotlin.ir.expressions.impl.IrConstructorCallImpl
 import org.jetbrains.kotlin.ir.expressions.putClassTypeArgument
+import org.jetbrains.kotlin.ir.util.toIrConst
 import org.jetbrains.kotlin.ir.symbols.IrSimpleFunctionSymbol
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.util.*
+import org.jetbrains.kotlin.ir.util.erasedUpperBound
 import org.jetbrains.kotlin.ir.util.getArrayElementType
 import org.jetbrains.kotlin.ir.util.isNullable
 import org.jetbrains.kotlin.ir.visitors.transformChildrenVoid
+import org.jetbrains.kotlin.name.parentOrNull
+import org.jetbrains.kotlin.ir.util.isSubtypeOf
 
 class BuiltInsLowering(val context: WasmBackendContext) : FileLoweringPass {
     private val irBuiltins = context.irBuiltIns
@@ -42,59 +44,6 @@ class BuiltInsLowering(val context: WasmBackendContext) : FileLoweringPass {
     private fun IrType.findEqualsMethod(): IrSimpleFunction {
         val klass = getClass() ?: irBuiltins.anyClass.owner
         return klass.functions.single { it.isEqualsInheritedFromAny() }
-    }
-
-    private fun generateStartCoroutineUninterceptedOrReturnIntrinsicStackSwitching(
-        arity: Int,
-        call: IrCall,
-        builder: DeclarationIrBuilder,
-    ): IrExpression {
-        val stackSwitchingIntrinsics = symbols.coroutinesStackSwitchingIntrinsics!!
-
-        val suspendFunctionToContrefImpl = when (arity) {
-            0 -> stackSwitchingIntrinsics.suspendFunction0ToContrefImpl
-            1 -> stackSwitchingIntrinsics.suspendFunction1ToContrefImpl
-            2 -> stackSwitchingIntrinsics.suspendFunction2ToContrefImpl
-            else -> error("Unsupported suspend function arity: $arity")
-        }
-
-        val wasmCont = builder.irCall(suspendFunctionToContrefImpl).apply {
-            copyTypeAndValueArgumentsFrom(call)
-        }
-        return builder.irCall(stackSwitchingIntrinsics.resumeWithImpl).apply {
-            arguments[0] = wasmCont
-        }
-    }
-
-    private fun generateStartCoroutineUninterceptedOrReturnIntrinsicStateMachine(
-        arity: Int,
-        call: IrCall,
-        builder: DeclarationIrBuilder,
-    ): IrExpression {
-        val createSymbol = symbols.coroutinesStateMachineIntrinsics!!.createSimpleCoroutineFromSuspendFunction
-        val invokeSymbol = irBuiltins.suspendFunctionN(arity).getSimpleFunction("invoke")!!
-        val coroutineImplType = symbols.coroutineImpl.starProjectedType
-
-        return builder.irComposite(resultType = call.type) {
-            val f = (call.arguments[0] as IrGetValue).symbol.owner
-            val completion = (call.arguments.last() as IrGetValue).symbol.owner
-
-            // If suspend function is not a CoroutineImpl, wrap Completion into CoroutineImpl.
-            val wrappedCompletion =
-                builder.irIfThenElse(
-                    type = completion.type,
-                    condition = irIs(irGet(f), coroutineImplType),
-                    thenPart = irGet(completion),
-                    elsePart = irCall(createSymbol).apply {
-                        typeArguments[0] = call.typeArguments.last()
-                        arguments[0] = irGet(completion)
-                    }
-                )
-
-            +irCall(call, invokeSymbol).apply {
-                arguments[arguments.lastIndex] = wrappedCompletion
-            }
-        }
     }
 
     private fun transformCall(
@@ -215,45 +164,40 @@ class BuiltInsLowering(val context: WasmBackendContext) : FileLoweringPass {
                     }
                 }
             }
-            symbols.startCoroutineUninterceptedOrReturnIntrinsic0,
-            symbols.startCoroutineUninterceptedOrReturnIntrinsic1,
-            symbols.startCoroutineUninterceptedOrReturnIntrinsic2 -> {
-                val arity = call.arguments.size - 2
-                return if (context.wasmUseStackSwitching)
-                    generateStartCoroutineUninterceptedOrReturnIntrinsicStackSwitching(arity, call, builder)
-                else
-                    generateStartCoroutineUninterceptedOrReturnIntrinsicStateMachine(arity, call, builder)
-            }
+            in symbols.startCoroutineUninterceptedOrReturnIntrinsics -> {
+                val arity = symbols.startCoroutineUninterceptedOrReturnIntrinsics.indexOf(symbol)
+                if (context.wasmUseStackSwitching) {
+                    val suspendFunctionToWasmCont = symbols.coroutinesStackSwitchingIntrinsics!!.suspendFunctionToContrefImpl[arity]
+                    val wasmCont = builder.irCall(suspendFunctionToWasmCont).apply {
+                        for (i in 0 until call.typeArguments.size) typeArguments[i] = call.typeArguments[i]
+                        for (i in 0 until call.arguments.size) arguments[i] = call.arguments[i]
+                    }
+                    val functionSymbol = symbols.coroutinesStackSwitchingIntrinsics.resumeWithImpl
+                    return builder.irCall(functionSymbol).apply {
+                        arguments[0] = wasmCont
+                    }
+                } else {
+                    val createSymbol = symbols.coroutinesStateMachineIntrinsics!!.createSimpleCoroutineFromSuspendFunction
+                    val createdCoroutine = builder.irCall(createSymbol).apply {
+                        typeArguments[0] = call.typeArguments.last()  // T
+                        arguments[0] = call.arguments.last()!!        // completion
+                    }
 
-            // For State Machine:   (cont as? CoroutineImpl)?.intercepted() ?: cont
-            // For Stack Switching: (cont as? CoroutineImplStackSwitching<*, *>)?.intercepted() ?: cont
-            symbols.interceptedIntrinsic -> {
-                val cont = call.arguments[0]!!
+                    val fType = call.arguments[0]!!.type
+                    val coroutineImplClass = symbols.coroutineImpl.owner  // CoroutineImplStateMachine
+                    val wrappedCompletion =
+                        if (fType.isSubtypeOf(coroutineImplClass.defaultType.type, context.typeSystem)) {
+                            call.arguments.last()!!  // f is already a CoroutineImpl — pass completion directly
+                        } else {
+                            createdCoroutine
+                        }
 
-                val coroutineImpl =
-                    if (context.wasmUseStackSwitching)
-                        symbols.coroutinesStackSwitchingIntrinsics!!.coroutineImplStackSwitching
-                    else
-                        symbols.coroutineImpl
-
-                val interceptedFun =
-                    if (context.wasmUseStackSwitching)
-                        symbols.coroutinesStackSwitchingIntrinsics!!.intercepted
-                    else
-                        symbols.coroutinesStateMachineIntrinsics!!.intercepted
-
-                val coroutineImplType = coroutineImpl.starProjectedType
-
-                return builder.irComposite {
-                    val temporary = irTemporary(cont)
-                    +irIfThenElse(
-                        type = call.type,
-                        condition = irIs(irGet(temporary), coroutineImplType),
-                        thenPart = irCall(interceptedFun, call.type).apply {
-                            arguments[0] = irImplicitCast(irGet(temporary), coroutineImplType)
-                        },
-                        elsePart = irGet(temporary),
-                    )
+                    val functionSymbol = irBuiltins.suspendFunctionN(arity).getSimpleFunction("invoke")!!
+                    return irCall(call, functionSymbol).apply {
+                        for (i in 0 until call.typeArguments.size) typeArguments[i] = call.typeArguments[i]
+                        for (i in 0 until call.arguments.size - 1) arguments[i] = call.arguments[i]
+                        arguments[call.arguments.size - 1] = wrappedCompletion
+                    }
                 }
             }
             context.reflectionSymbols.getKClass -> {
@@ -314,7 +258,7 @@ class BuiltInsLowering(val context: WasmBackendContext) : FileLoweringPass {
             val fqName = type.classFqName!!
             val fqnShouldBeEmitted =
                 context.configuration.languageVersionSettings.getFlag(AnalysisFlags.allowFullyQualifiedNameInKClass)
-            val packageName = if (fqnShouldBeEmitted) klass.getReflectionQualifier(fqName) else ""
+            val packageName = if (fqnShouldBeEmitted) fqName.parentOrNull()?.asString() ?: "" else ""
             val typeName = fqName.shortName().asString()
 
             return builder.irCallConstructor(symbols.reflectionSymbols.wasmTypeInfoData.constructors.first(), emptyList()).also {

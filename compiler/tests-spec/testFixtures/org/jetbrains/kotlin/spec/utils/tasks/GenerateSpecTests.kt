@@ -18,7 +18,7 @@ fun generateTests() {
             testClass<AbstractParsingTestSpec> {
                 model(
                     relativeRootPath = "psi",
-                    testMethod = "doParsingTest",
+                    testMethod = "runTest",
                     excludeDirs = listOf("helpers", "templates") + detectDirsWithTestsMapFileOnly("psi")
                 )
             }

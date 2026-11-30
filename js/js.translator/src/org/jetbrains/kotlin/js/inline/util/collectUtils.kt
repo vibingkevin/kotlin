@@ -1,13 +1,24 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
- * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
+ * Copyright 2010-2016 JetBrains s.r.o.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 package org.jetbrains.kotlin.js.inline.util
 
 import org.jetbrains.kotlin.js.backend.ast.*
 import org.jetbrains.kotlin.js.inline.util.collectors.InstanceCollector
-import kotlin.reflect.KClass
+import org.jetbrains.kotlin.js.translate.utils.JsAstUtils
 
 fun collectUsedNames(scope: JsNode): Set<JsName> {
     val references = mutableSetOf<JsName>()
@@ -51,7 +62,7 @@ fun collectDefinedNames(scope: JsNode, skipLabelsAndCatches: Boolean): Set<JsNam
             if (initializer != null) {
                 accept(initializer)
             }
-            names += x.declarable.names
+            names += x.assignable.names
         }
 
         override fun visitExpressionStatement(x: JsExpressionStatement) {
@@ -74,7 +85,7 @@ fun collectDefinedNames(scope: JsNode, skipLabelsAndCatches: Boolean): Set<JsNam
 
         override fun visitCatch(x: JsCatch) {
             if (!skipLabelsAndCatches) {
-                names += x.parameter.declarable.names
+                names += x.parameter.assignable.names
             }
             super.visitCatch(x)
         }
@@ -97,18 +108,20 @@ private fun collectNamedFunctionsAndMetadata(scope: JsNode): Map<JsName, Pair<Fu
     val namedFunctions = mutableMapOf<JsName, Pair<FunctionWithWrapper, JsExpression>>()
 
     scope.accept(object : RecursiveJsVisitor() {
-        override fun visitSimpleAssignment(x: JsAssignmentOperation.Simple) {
-            val left = x.target
-            val right = x.value
-            if (left is JsNameRef) {
-                val name = left.name
-                if (name != null) {
-                    extractFunction(right)?.let { (val function, val wrapper = wrapperBody) ->
-                        namedFunctions[name] = Pair(FunctionWithWrapper(function, wrapper), right)
+        override fun visitBinaryExpression(x: JsBinaryOperation) {
+            val assignment = JsAstUtils.decomposeAssignment(x)
+            if (assignment != null) {
+                val [left, right] = assignment
+                if (left is JsNameRef) {
+                    val name = left.name
+                    if (name != null) {
+                        extractFunction(right)?.let { (val function, val wrapper = wrapperBody) ->
+                            namedFunctions[name] = Pair(FunctionWithWrapper(function, wrapper), right)
+                        }
                     }
                 }
             }
-            super.visitSimpleAssignment(x)
+            super.visitBinaryExpression(x)
         }
 
         override fun visit(x: JsVars.JsVar) {
@@ -141,7 +154,7 @@ private fun extractFunction(expression: JsExpression) = when (expression) {
     else -> null
 }
 
-fun <T : JsNode> collectInstances(klass: KClass<T>, scope: JsNode, visitNestedDeclarations: Boolean = false): List<T> {
+fun <T : JsNode> collectInstances(klass: Class<T>, scope: JsNode, visitNestedDeclarations: Boolean = false): List<T> {
     return with(InstanceCollector(klass, visitNestedDeclarations)) {
         accept(scope)
         collected

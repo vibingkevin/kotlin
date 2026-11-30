@@ -12,40 +12,36 @@ import org.jetbrains.kotlin.lexer.KtTokens.*
 import org.jetbrains.kotlin.psi.*
 
 @Deprecated(
-    message = "Use setModifierList(newModifierList) instead",
-    replaceWith = ReplaceWith("this.setModifierList(newModifierList)", "org.jetbrains.kotlin.idea.base.psi.setModifierList"),
+    "Use setModifierList(newModifierList) instead",
+    ReplaceWith("this.setModifierList(newModifierList)", "org.jetbrains.kotlin.idea.base.psi.setModifierList"),
 )
 fun KtModifierListOwner.setModifierList(newModifierList: KtModifierList) {
     KtPsiMutationService.getInstance().setModifierList(this, newModifierList)
 }
 
 @Deprecated(
-    message = "Use owner.addModifierKeyword(modifier) instead",
-    replaceWith = ReplaceWith("owner.addModifierKeyword(modifier)", "org.jetbrains.kotlin.idea.base.psi.addModifierKeyword"),
+    "Use owner.addModifierKeyword(modifier) instead",
+    ReplaceWith("owner.addModifierKeyword(modifier)", "org.jetbrains.kotlin.idea.base.psi.addModifierKeyword"),
 )
 fun addModifier(owner: KtModifierListOwner, modifier: KtModifierKeywordToken) {
     KtPsiMutationService.getInstance().addModifierKeyword(owner, modifier)
 }
 
 @Deprecated(
-    message = "Use owner.addAnnotation(annotationEntry) instead",
-    replaceWith = ReplaceWith("owner.addAnnotation(annotationEntry)", "org.jetbrains.kotlin.idea.base.psi.addAnnotation"),
+    "Use owner.addAnnotation(annotationEntry) instead",
+    ReplaceWith("owner.addAnnotation(annotationEntry)", "org.jetbrains.kotlin.idea.base.psi.addAnnotation"),
 )
 fun addAnnotationEntry(owner: KtModifierListOwner, annotationEntry: KtAnnotationEntry): KtAnnotationEntry =
     KtPsiMutationService.getInstance().addAnnotation(owner, annotationEntry)
 
 @Deprecated(
-    message = "Use owner.removeModifierKeyword(modifier) instead",
-    replaceWith = ReplaceWith("owner.removeModifierKeyword(modifier)", "org.jetbrains.kotlin.idea.base.psi.removeModifierKeyword"),
+    "Use owner.removeModifierKeyword(modifier) instead",
+    ReplaceWith("owner.removeModifierKeyword(modifier)", "org.jetbrains.kotlin.idea.base.psi.removeModifierKeyword"),
 )
 fun removeModifier(owner: KtModifierListOwner, modifier: KtModifierKeywordToken) {
     KtPsiMutationService.getInstance().removeModifierKeyword(owner, modifier)
 }
 
-/**
- * Returns the given [modifiers] reordered into the canonical order used by the Kotlin code style. Tokens that are not recognized as
- * modifier keywords are placed at the end.
- */
 fun sortModifiers(modifiers: List<KtModifierKeywordToken>): List<KtModifierKeywordToken> {
     return modifiers.sortedBy {
         val index = MODIFIER_KEYWORDS_ARRAY.indexOf(it)
@@ -54,7 +50,7 @@ fun sortModifiers(modifiers: List<KtModifierKeywordToken>): List<KtModifierKeywo
 }
 
 @Deprecated(
-    message = "Use `KtTokens.MODIFIER_KEYWORDS_ARRAY` directly",
-    replaceWith = ReplaceWith("KtTokens.MODIFIER_KEYWORDS_ARRAY", "org.jetbrains.kotlin.lexer.KtTokens"),
+    "Use `KtTokens.MODIFIER_KEYWORDS_ARRAY` directly",
+    ReplaceWith("KtTokens.MODIFIER_KEYWORDS_ARRAY", "org.jetbrains.kotlin.lexer.KtTokens"),
 )
 val MODIFIERS_ORDER: List<KtModifierKeywordToken> get() = MODIFIER_KEYWORDS_ARRAY.asList()

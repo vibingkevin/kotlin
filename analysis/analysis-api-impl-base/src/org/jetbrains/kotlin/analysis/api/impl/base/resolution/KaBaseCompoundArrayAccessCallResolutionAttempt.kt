@@ -14,42 +14,34 @@ import org.jetbrains.kotlin.psi.KtExpression
 
 @KaImplementationDetail
 class KaBaseCompoundArrayAccessCallResolutionAttempt(
-    backingCompoundOperationProvider: (KaFunctionCall<KaNamedFunctionSymbol>) -> KaCompoundOperation,
+    private val backingCompoundOperation: KaCompoundOperation?,
     private val backingIndexArguments: List<KtExpression>,
-    private val backingGetterCallAttempt: KaSimpleCallResolutionAttempt,
-    private val backingOperationCallAttempt: KaSimpleCallResolutionAttempt,
-    private val backingSetterCallAttempt: KaSimpleCallResolutionAttempt,
+    private val backingGetterCallAttempt: KaSingleCallResolutionAttempt,
+    private val backingOperationCallAttempt: KaSingleCallResolutionAttempt,
+    private val backingSetterCallAttempt: KaSingleCallResolutionAttempt,
 ) : KaCompoundArrayAccessCallResolutionAttempt {
-    private val backingCompoundOperation: KaCompoundOperation? =
-        backingOperationCallAttempt.toCompoundOperation(backingCompoundOperationProvider)
-
     override val token: KaLifetimeToken get() = backingGetterCallAttempt.token
 
     @Suppress("UNCHECKED_CAST")
     override val call: KaCompoundArrayAccessCall?
         get() = withValidityAssertion {
-            backingCompoundOperation?.let { compoundOperation ->
-                assembleMultiCall(
-                    backingGetterCallAttempt,
-                    backingOperationCallAttempt,
-                    backingSetterCallAttempt,
-                ) { getter, _, setter ->
+            if (backingCompoundOperation != null) {
+                assembleMultiCall(backingGetterCallAttempt, backingOperationCallAttempt, backingSetterCallAttempt) { getter, _, setter ->
                     KaBaseCompoundArrayAccessCall(
-                        compoundOperation,
+                        backingCompoundOperation,
                         backingIndexArguments,
                         getter.call as KaFunctionCall<KaNamedFunctionSymbol>,
                         setter.call as KaFunctionCall<KaNamedFunctionSymbol>,
                     )
                 }
+            } else {
+                null
             }
         }
 
-    override val getterCallAttempt: KaSimpleCallResolutionAttempt get() = withValidityAssertion { backingGetterCallAttempt }
-    override val operationCallAttempt: KaSimpleCallResolutionAttempt get() = withValidityAssertion { backingOperationCallAttempt }
-    override val setterCallAttempt: KaSimpleCallResolutionAttempt get() = withValidityAssertion { backingSetterCallAttempt }
-    override val simpleAttempts: List<KaSimpleCallResolutionAttempt>
+    override val getterCallAttempt: KaSingleCallResolutionAttempt get() = withValidityAssertion { backingGetterCallAttempt }
+    override val operationCallAttempt: KaSingleCallResolutionAttempt get() = withValidityAssertion { backingOperationCallAttempt }
+    override val setterCallAttempt: KaSingleCallResolutionAttempt get() = withValidityAssertion { backingSetterCallAttempt }
+    override val attempts: List<KaSingleCallResolutionAttempt>
         get() = withValidityAssertion { listOf(backingGetterCallAttempt, backingOperationCallAttempt, backingSetterCallAttempt) }
-
-    @Deprecated("Use 'simpleAttempts' instead", ReplaceWith("simpleAttempts"))
-    override val attempts: List<KaSimpleCallResolutionAttempt> get() = simpleAttempts
 }

@@ -42,7 +42,9 @@ object FirUnusedExpressionChecker : FirUnusedCheckerBase() {
         ) {
             if (!data.isUnused()) return
             if (expression.hasSideEffect()) return
-            reportUnused(expression, expression.source, context = context, reporter = reporter)
+            context(context, reporter) {
+                reportUnused(expression, expression.source)
+            }
         }
     }
 }

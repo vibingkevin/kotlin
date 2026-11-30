@@ -93,10 +93,9 @@ fun FirLookupTrackerComponent.recordTypeResolveAsLookup(typeRef: FirTypeRef, sou
 
 fun FirLookupTrackerComponent.recordUserTypeRefLookup(typeRef: FirUserTypeRef, inScopes: Iterable<String>, fileSource: KtSourceElement?) {
     inScopes.forEach { scope ->
-        var result = FqName(scope)
-        for (suffix in typeRef.qualifier) {
+        typeRef.qualifier.fold(FqName(scope)) { result, suffix ->
             recordLookup(suffix.name.asString(), result.asString(), typeRef.source, fileSource)
-            result = result.child(suffix.name)
+            result.child(suffix.name)
         }
     }
 }

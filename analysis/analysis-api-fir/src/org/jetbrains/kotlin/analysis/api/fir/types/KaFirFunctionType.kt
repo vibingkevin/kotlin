@@ -27,7 +27,7 @@ import org.jetbrains.kotlin.analysis.low.level.api.fir.util.errorWithFirSpecific
 import org.jetbrains.kotlin.fir.declarations.FirResolvePhase
 import org.jetbrains.kotlin.fir.resolve.transformers.ensureResolvedTypeDeclaration
 import org.jetbrains.kotlin.fir.types.*
-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
 import org.jetbrains.kotlin.name.ClassId
 
 internal class KaFirFunctionType(
@@ -59,13 +59,10 @@ internal class KaFirFunctionType(
     @Deprecated(
         "Use `isMarkedNullable`, `isNullable` or `hasFlexibleNullability` instead. See KDocs for the migration guide",
         replaceWith = ReplaceWith("this.isMarkedNullable"),
-        level = DeprecationLevel.HIDDEN,
+        level = DeprecationLevel.ERROR
     )
     @Suppress("DEPRECATION_ERROR")
-    override val nullability: KaTypeNullability
-        get() = withValidityAssertion {
-            if (coneType.isMarkedNullable) KaTypeNullability.NULLABLE else KaTypeNullability.NON_NULLABLE
-        }
+    override val nullability: KaTypeNullability get() = withValidityAssertion { KaTypeNullability.create(coneType.isMarkedNullable) }
 
     override val abbreviation: KaUsualClassType?
         get() = withValidityAssertion {
@@ -80,21 +77,17 @@ internal class KaFirFunctionType(
     @Deprecated("Use `parameters.size` instead. See KT-80545", replaceWith = ReplaceWith("parameters.size"))
     override val arity: Int get() = withValidityAssertion { parameterTypes.size }
 
-    override val contextParameterTypes: List<KaType>
-        get() = withValidityAssertion {
-            coneType.contextParameterTypes(builder.rootSession).map { it.buildKtType() }
-        }
-
-    @Deprecated("Context receivers in function types are deprecated. Use `contextParameterTypes` instead.")
     @KaExperimentalApi
     override val contextReceivers: List<KaContextReceiver>
         get() = withValidityAssertion {
-            // Context receivers in function types may not have labels, hence the `null` label.
-            contextParameterTypes.map { KaBaseContextReceiver(it, label = null, token) }
+            coneType.contextParameterTypes(builder.rootSession)
+                .map {
+                    // Context receivers in function types may not have labels, hence the `null` label.
+                    KaBaseContextReceiver(it.buildKtType(), label = null, token)
+                }
         }
 
-    @Deprecated("Use `hasContextParameters` instead.", ReplaceWith("hasContextParameters"))
-    override val hasContextReceivers: Boolean get() = withValidityAssertion { contextParameterTypes.isNotEmpty() }
+    override val hasContextReceivers: Boolean get() = withValidityAssertion { contextReceivers.isNotEmpty() }
 
     override val receiverType: KaType?
         get() = withValidityAssertion {

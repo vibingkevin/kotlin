@@ -14,6 +14,7 @@ import org.jetbrains.kotlin.gradle.dsl.usesK2
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.Companion.kotlinPropertiesProvider
 import org.jetbrains.kotlin.gradle.plugin.mpp.AbstractKotlinNativeCompilation
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinSharedNativeCompilation
 import org.jetbrains.kotlin.gradle.plugin.mpp.compilationImpl.factory.KotlinCompilationImplFactory
 import org.jetbrains.kotlin.gradle.plugin.sources.android.androidSourceSetInfoOrNull
 import org.jetbrains.kotlin.gradle.plugin.sources.awaitPlatformCompilations
@@ -23,8 +24,10 @@ import org.jetbrains.kotlin.gradle.plugin.sources.internal
 import org.jetbrains.kotlin.gradle.plugin.sources.isSharedSourceSet
 import org.jetbrains.kotlin.gradle.targets.metadata.isNativeSourceSet
 import org.jetbrains.kotlin.gradle.targets.metadata.retrieveExternalDependencies
-import org.jetbrains.kotlin.gradle.targets.native.internal.cinteropCommonizerDependencies
-import org.jetbrains.kotlin.gradle.targets.native.internal.commonizerTarget
+import org.jetbrains.kotlin.gradle.targets.native.internal.CInteropCommonizerDependent
+import org.jetbrains.kotlin.gradle.targets.native.internal.commonizeCInteropTask
+import org.jetbrains.kotlin.gradle.targets.native.internal.commonizedOutputLibraries
+import org.jetbrains.kotlin.gradle.targets.native.internal.from
 import org.jetbrains.kotlin.gradle.targets.native.internal.retrievePlatformDependenciesWithNativeDistribution
 import org.jetbrains.kotlin.gradle.tasks.K2MultiplatformCompilationTask
 import org.jetbrains.kotlin.gradle.tasks.K2MultiplatformStructure
@@ -106,8 +109,7 @@ internal object KotlinCompilationK2MultiplatformConfigurator : KotlinCompilation
                                 compilation.project.retrieveFragmentDependencies(
                                     sourceSets,
                                     fragmentName,
-                                    mostCommonFragmentPerNativePlatforms,
-                                    compilation.kotlinSourceSets,
+                                    mostCommonFragmentPerNativePlatforms
                                 )
                             } else project.files(),
                             friends = if (project.kotlinPropertiesProvider.separateKmpCompilation.get()) {
@@ -125,28 +127,33 @@ internal object KotlinCompilationK2MultiplatformConfigurator : KotlinCompilation
         sourceSets: List<KotlinSourceSet>,
         fragmentName: String,
         mostCommonFragmentPerNativePlatformsFuture: Future<Map<Set<String>, String>>,
-        directlyCompiledSourceSets: Set<KotlinSourceSet>,
     ): FileCollection = filesProvider {
         future {
             buildSet {
                 for (sourceSet in sourceSets) {
-                    // Skip leaf source-set
-                    if (sourceSet in directlyCompiledSourceSets) continue
                     val internalSourceSet = sourceSet.internal
+                    if (!internalSourceSet.isSharedSourceSet()) continue
                     if (internalSourceSet.isNativeSourceSet.await()) {
                         val mostCommonFragmentPerNativePlatforms = mostCommonFragmentPerNativePlatformsFuture.await()
-                        val mostCommonNativeFragment = mostCommonFragmentPerNativePlatforms.maxByOrNull { it.key.size }?.value
-                        // 'null' could happen in case of a project with only native target
-                        // and, essentially, "common" source set becomes native one.
-                        if (mostCommonNativeFragment == null || mostCommonNativeFragment == fragmentName) {
+                        val mostCommonNativeFragment = mostCommonFragmentPerNativePlatforms.maxBy { it.key.size }.value
+                        if (mostCommonNativeFragment == fragmentName) {
                             add(project.konanDistribution.stdlib)
                         }
+                        val metadataCompilation = internalSourceSet.compilations.filterIsInstance<KotlinSharedNativeCompilation>()
+                            .find { it.defaultSourceSet.name == sourceSet.name }
+                        if (metadataCompilation != null) {
+                            val nativePlatforms = internalSourceSet.awaitPlatformCompilations()
+                                .filterIsInstance<AbstractKotlinNativeCompilation>()
+                                .map { compilation -> compilation.konanTarget.name }.toSet()
+                            if (mostCommonFragmentPerNativePlatforms[nativePlatforms] == fragmentName) {
+                                add(metadataCompilation.retrievePlatformDependenciesWithNativeDistribution())
+                            }
 
-                        sourceSet.commonizerTarget.await()?.let {
-                            add(it.retrievePlatformDependenciesWithNativeDistribution(project))
+                            commonizeCInteropTask()?.let { task ->
+                                val cinteropCommonizerDependent = CInteropCommonizerDependent.from(metadataCompilation) ?: return@let
+                                add(task.map { it.commonizedOutputLibraries(cinteropCommonizerDependent) })
+                            }
                         }
-
-                        add(cinteropCommonizerDependencies(sourceSet))
                     }
                     // We do not need transitive dependencies defined on higher levels of the hierarchy here
                     add(sourceSet.retrieveExternalDependencies(transitive = false))

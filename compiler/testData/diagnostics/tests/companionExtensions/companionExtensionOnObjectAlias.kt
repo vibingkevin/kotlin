@@ -1,6 +1,6 @@
 // ISSUE: KT-87226
 // RUN_PIPELINE_TILL: FRONTEND
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 
 object SingletonObject
 typealias AliasToObject = SingletonObject

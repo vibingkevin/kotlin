@@ -10,6 +10,7 @@ import org.gradle.api.Project
 import org.gradle.api.plugins.BasePlugin
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.logging.kotlinInfo
+import org.jetbrains.kotlin.gradle.targets.js.MultiplePluginDeclarationDetector
 import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmPlatformDisambiguator
 import org.jetbrains.kotlin.gradle.targets.web.HasPlatformDisambiguator
 import org.jetbrains.kotlin.gradle.tasks.registerTask
@@ -17,6 +18,8 @@ import org.jetbrains.kotlin.gradle.tasks.registerTask
 @ExperimentalWasmDsl
 abstract class WasmtimePlugin internal constructor() : Plugin<Project> {
     override fun apply(project: Project) {
+        MultiplePluginDeclarationDetector.detect(project)
+
         project.plugins.apply(BasePlugin::class.java)
 
         val spec = project.createWasmtimeEnvSpec()
@@ -32,6 +35,14 @@ abstract class WasmtimePlugin internal constructor() : Plugin<Project> {
                     .also { conf -> conf.isTransitive = false }
             }
         }
+
+        @Suppress("DEPRECATION_ERROR")
+        project.registerTask<org.jetbrains.kotlin.gradle.tasks.CleanDataTask>(
+            WasmPlatformDisambiguator.extensionName(
+                "wasmtime" + org.jetbrains.kotlin.gradle.tasks.CleanDataTask.NAME_SUFFIX,
+                prefix = null,
+            )
+        ) {}
     }
 
     private fun Project.createWasmtimeEnvSpec(): WasmtimeEnvSpec {
@@ -51,7 +62,7 @@ abstract class WasmtimePlugin internal constructor() : Plugin<Project> {
             installationDirectory.convention(
                 gradleHome.dir("wasmtime")
             )
-            version.convention("47.0.2")
+            version.convention("46.0.1")
             command.convention("wasmtime")
         }
     }

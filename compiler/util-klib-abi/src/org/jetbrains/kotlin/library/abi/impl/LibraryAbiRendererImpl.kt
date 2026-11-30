@@ -80,12 +80,26 @@ internal class AbiRendererImpl(
             append(renderedDeclaration.text)
             if (printOpeningBrace) append(" {")
             appendSignature(renderedDeclaration.declaration)
+            appendNativeLayout(renderedDeclaration.declaration)
             appendLine()
         }
 
         fun printClosingBrace(): Unit = with(output) {
             appendIndent()
             appendLine('}')
+        }
+
+        private fun appendNativeLayout(declaration: AbiDeclaration) {
+            val layout = declaration.annotatedWith().filterIsInstance<AbiNativeLayoutAnnotationImpl>()
+                .map { annotation ->
+                    val arguments = annotation.arguments.toSortedMap().entries.joinToString { entry ->
+                        "${entry.key}=${entry.value}"
+                    }
+                    "${annotation.qualifiedName.relativeName}($arguments)"
+                }.distinct().sorted()
+            if (layout.isNotEmpty()) {
+                output.append(" /* native-layout: ").append(layout.joinToString("; ")).append(" */")
+            }
         }
 
         private fun appendIndent() {

@@ -2,23 +2,22 @@ description = "Kotlin JKlib Stdlib for Tests"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     base
 }
 
-jvmToolchains {
-    targetBytecodeVersion = JdkMajorVersion.JDK_1_8
-}
+project.configureJvmToolchain(JdkMajorVersion.JDK_1_8)
 
 val stdlibProjectDir = file("$rootDir/libraries/stdlib")
 
-val jklibCompilerClasspath = configurations.create("jklibCompilerClasspath") {
+val jklibCompilerClasspath by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
 }
 
-val substrateStdlibCompilerDependencies = configurations.create("substrateStdlibCompilerDependencies") {
+val substrateStdlibCompilerDependencies by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
 }
@@ -32,8 +31,6 @@ dependencies {
     substrateStdlibCompilerDependencies(intellijCore())
 
     // Transitive dependencies pulled by IntellijCore
-    // Required by 'NoopTelemetryManager', queried through 'CoreProgressManager'
-    substrateStdlibCompilerDependencies(libs.opentelemetry.api)
     // Used for IR interning and seriliazation and other things
     substrateStdlibCompilerDependencies(libs.intellij.fastutil)
     // Used to read XML metadata files inside META-INF
@@ -43,7 +40,7 @@ dependencies {
 
 val outputKlib = layout.buildDirectory.file("libs/kotlin-stdlib-jklib-for-test.klib")
 
-val copyMinimalSources = tasks.register("copyMinimalSources", Sync::class) {
+val copyMinimalSources by tasks.registering(Sync::class) {
     dependsOn(":prepare:build.version:writeStdlibVersion")
     into(layout.buildDirectory.dir("src/genesis-minimal"))
 
@@ -93,7 +90,6 @@ val copyMinimalSources = tasks.register("copyMinimalSources", Sync::class) {
             "kotlin/internal/Annotations.kt",
             "kotlin/internal/AnnotationsBuiltin.kt",
             "kotlin/internal/progressionUtil.kt",
-            "kotlin/internal/throwNoWhenBranchMatchedException.kt",
             "kotlin/concurrent/atomics/AtomicArrays.common.kt",
             "kotlin/concurrent/atomics/Atomics.common.kt",
             "kotlin/contextParameters/Context.kt",
@@ -138,7 +134,6 @@ val copyMinimalSources = tasks.register("copyMinimalSources", Sync::class) {
             "runtime/kotlin/jvm/internal/Lambda.kt",
             "runtime/kotlin/jvm/internal/FunctionBase.kt",
             "runtime/kotlin/jvm/annotations/JvmPlatformAnnotations.kt",
-            "src/kotlin/internal/throwNoWhenBranchMatchedException.kt",
         )
         into("src/jvm")
     }
@@ -210,7 +205,7 @@ fun JavaExec.configureJklibCompilation(
 
 
 
-val compileStdlib = tasks.register("compileStdlib", JavaExec::class) {
+val compileStdlib by tasks.registering(JavaExec::class) {
     val javaToolchains = project.extensions.getByType(JavaToolchainService::class.java)
     javaLauncher.set(javaToolchains.launcherFor {
         languageVersion.set(JavaLanguageVersion.of(8))
@@ -220,15 +215,15 @@ val compileStdlib = tasks.register("compileStdlib", JavaExec::class) {
     args("-nowarn")
 }
 
-val compileMinimalStdlib = tasks.register("compileMinimalStdlib") {
+val compileMinimalStdlib by tasks.registering {
     dependsOn(compileStdlib)
 }
 
-val distJKlib = configurations.create("distJKlib") {
+val distJKlib by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
 }
-val distMinimalJKlib = configurations.create("distMinimalJKlib") {
+val distMinimalJKlib by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
     extendsFrom(distJKlib)

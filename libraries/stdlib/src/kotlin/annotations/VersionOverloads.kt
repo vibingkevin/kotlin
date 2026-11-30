@@ -77,7 +77,6 @@ public annotation class ExperimentalVersionOverloading
  */
 @Target(AnnotationTarget.VALUE_PARAMETER)
 @MustBeDocumented
-@WasExperimental(ExperimentalVersionOverloading::class)
-@SinceKotlin("2.5")
-@Suppress("NEWER_VERSION_IN_SINCE_KOTLIN")
+@SinceKotlin("2.3")
+@ExperimentalVersionOverloading
 public annotation class IntroducedAt(val version: String)

@@ -56,13 +56,13 @@ KtParameter(146,158): 'val error: E'
   null
 
 KtTypeReference(157,158): 'E'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
 
 KtUserType(157,158): 'E'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
@@ -70,8 +70,7 @@ KtUserType(157,158): 'E'
 KtNameReferenceExpression(157,158): 'E'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
@@ -80,19 +79,19 @@ KtSuperTypeList(161,179): 'Either<E, Nothing>'
   null
 
 KtSuperTypeEntry(161,179): 'Either<E, Nothing>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
 
 KtTypeReference(161,179): 'Either<E, Nothing>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
 
 KtUserType(161,179): 'Either<E, Nothing>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
@@ -100,8 +99,7 @@ KtUserType(161,179): 'Either<E, Nothing>'
 KtNameReferenceExpression(161,167): 'Either'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
@@ -113,13 +111,13 @@ KtTypeProjection(168,169): 'E'
   null
 
 KtTypeReference(168,169): 'E'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
 
 KtUserType(168,169): 'E'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
@@ -127,8 +125,7 @@ KtUserType(168,169): 'E'
 KtNameReferenceExpression(168,169): 'E'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
@@ -137,13 +134,13 @@ KtTypeProjection(171,178): 'Nothing'
   null
 
 KtTypeReference(171,178): 'Nothing'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Nothing
     ]
 
 KtUserType(171,178): 'Nothing'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Nothing
     ]
@@ -151,8 +148,7 @@ KtUserType(171,178): 'Nothing'
 KtNameReferenceExpression(171,178): 'Nothing'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Nothing
     ]
@@ -182,13 +178,13 @@ KtParameter(208,220): 'val value: A'
   null
 
 KtTypeReference(219,220): 'A'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
 
 KtUserType(219,220): 'A'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
@@ -196,8 +192,7 @@ KtUserType(219,220): 'A'
 KtNameReferenceExpression(219,220): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
@@ -206,19 +201,19 @@ KtSuperTypeList(223,241): 'Either<Nothing, A>'
   null
 
 KtSuperTypeEntry(223,241): 'Either<Nothing, A>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
 
 KtTypeReference(223,241): 'Either<Nothing, A>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
 
 KtUserType(223,241): 'Either<Nothing, A>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
@@ -226,8 +221,7 @@ KtUserType(223,241): 'Either<Nothing, A>'
 KtNameReferenceExpression(223,229): 'Either'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
@@ -239,13 +233,13 @@ KtTypeProjection(230,237): 'Nothing'
   null
 
 KtTypeReference(230,237): 'Nothing'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Nothing
     ]
 
 KtUserType(230,237): 'Nothing'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Nothing
     ]
@@ -253,8 +247,7 @@ KtUserType(230,237): 'Nothing'
 KtNameReferenceExpression(230,237): 'Nothing'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Nothing
     ]
@@ -263,13 +256,13 @@ KtTypeProjection(239,240): 'A'
   null
 
 KtTypeReference(239,240): 'A'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
 
 KtUserType(239,240): 'A'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
@@ -277,8 +270,7 @@ KtUserType(239,240): 'A'
 KtNameReferenceExpression(239,240): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
@@ -296,13 +288,13 @@ KtTypeParameter(253,254): 'A'
   null
 
 KtTypeReference(256,268): 'Either<E, A>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
 
 KtUserType(256,268): 'Either<E, A>'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
@@ -310,8 +302,7 @@ KtUserType(256,268): 'Either<E, A>'
 KtNameReferenceExpression(256,262): 'Either'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either
     ]
@@ -323,13 +314,13 @@ KtTypeProjection(263,264): 'E'
   null
 
 KtTypeReference(263,264): 'E'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
 
 KtUserType(263,264): 'E'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
@@ -337,8 +328,7 @@ KtUserType(263,264): 'E'
 KtNameReferenceExpression(263,264): 'E'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       E
     ]
@@ -347,13 +337,13 @@ KtTypeProjection(266,267): 'A'
   null
 
 KtTypeReference(266,267): 'A'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
 
 KtUserType(266,267): 'A'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
@@ -361,8 +351,7 @@ KtUserType(266,267): 'A'
 KtNameReferenceExpression(266,267): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
@@ -374,13 +363,13 @@ KtParameter(279,289): 'default: A'
   null
 
 KtTypeReference(288,289): 'A'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
 
 KtUserType(288,289): 'A'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
@@ -388,8 +377,7 @@ KtUserType(288,289): 'A'
 KtNameReferenceExpression(288,289): 'A'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       A
     ]
@@ -398,10 +386,9 @@ KtWhenExpression(293,353): 'when (this) {'
   null
 
 KtThisExpression(299,303): 'this'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       KaReceiverParameterSymbol:
-        anchorPsi: KtTypeReference
         annotations: []
         callableId: null
         contextParameters: []
@@ -418,8 +405,6 @@ KtThisExpression(299,303): 'this'
         name: <receiver>
         origin: SOURCE
         owningCallableSymbol: KaNamedFunctionSymbol(/getOrElse)
-        psi: KtTypeReference
-        realPsi: KtTypeReference
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -432,18 +417,15 @@ KtThisExpression(299,303): 'this'
               type: A
           ]
           type: Either<E, A>
-        typeParameters: []
         visibility: PUBLIC
     ]
 
 KtNameReferenceExpression(299,303): 'this'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       KaReceiverParameterSymbol:
-        anchorPsi: KtTypeReference
         annotations: []
         callableId: null
         contextParameters: []
@@ -460,8 +442,6 @@ KtNameReferenceExpression(299,303): 'this'
         name: <receiver>
         origin: SOURCE
         owningCallableSymbol: KaNamedFunctionSymbol(/getOrElse)
-        psi: KtTypeReference
-        realPsi: KtTypeReference
         receiverParameter: null
         returnType: KaUsualClassType:
           annotations: []
@@ -474,7 +454,6 @@ KtNameReferenceExpression(299,303): 'this'
               type: A
           ]
           type: Either<E, A>
-        typeParameters: []
         visibility: PUBLIC
     ]
 
@@ -485,13 +464,13 @@ KtWhenConditionIsPattern(311,318): 'is Left'
   null
 
 KtTypeReference(314,318): 'Left'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either.Left
     ]
 
 KtUserType(314,318): 'Left'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either.Left
     ]
@@ -499,8 +478,7 @@ KtUserType(314,318): 'Left'
 KtNameReferenceExpression(314,318): 'Left'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either.Left
     ]
@@ -508,8 +486,7 @@ KtNameReferenceExpression(314,318): 'Left'
 KtNameReferenceExpression(322,329): 'default'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       default: A
     ]
@@ -521,13 +498,13 @@ KtWhenConditionIsPattern(334,342): 'is Right'
   null
 
 KtTypeReference(337,342): 'Right'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either.Right
     ]
 
 KtUserType(337,342): 'Right'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either.Right
     ]
@@ -535,8 +512,7 @@ KtUserType(337,342): 'Right'
 KtNameReferenceExpression(337,342): 'Right'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Either.Right
     ]
@@ -544,8 +520,7 @@ KtNameReferenceExpression(337,342): 'Right'
 KtNameReferenceExpression(346,351): 'value'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val value: A
     ]

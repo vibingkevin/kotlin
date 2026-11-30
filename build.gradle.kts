@@ -1,8 +1,5 @@
-import TestLifecycleTask.QualityGate
 import org.gradle.crypto.checksum.Checksum
 import org.gradle.plugins.ide.idea.model.IdeaModel
-import org.jetbrains.gradle.ext.ProjectSettings
-import org.jetbrains.gradle.ext.TaskTriggersConfig
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootEnvSpec
 import org.jetbrains.kotlin.gradle.targets.wasm.yarn.WasmYarnPlugin
@@ -76,8 +73,9 @@ plugins {
     id("com.autonomousapps.dependency-analysis")
     id("project-tests-convention") apply false
     id("test-federation-convention") apply false
+    id("test-data-manager-root")
     id("nodejs-configuration") apply false
-    id("d8-root-configuration")
+    id("org.jetbrains.kotlin.benchmarks.report")
 }
 
 val isTeamcityBuild = project.kotlinBuildProperties.isTeamcityBuild
@@ -86,17 +84,16 @@ findProperty("deployVersion")?.let {
     assert(findProperty("build.number") != null) { "`build.number` parameter is expected to be explicitly set with the `deployVersion`" }
 }
 
-val kotlinApiVersionForModulesUsedInIDE: String get() = extra["kotlinApiVersionForModulesUsedInIDE"] as String
+val kotlinLanguageVersion: String by extra
+val kotlinApiVersionForModulesUsedInIDE: String by extra
 
 extra["kotlin_root"] = rootDir
 
-val jpsBootstrap = configurations.create("jpsBootstrap")
+val jpsBootstrap by configurations.creating
 
 val commonBuildDir = File(rootDir, "build")
-val distDir = "$rootDir/dist"
-extra["distDir"] = distDir
-val distKotlinHomeDir = "$distDir/kotlinc"
-extra["distKotlinHomeDir"] = distKotlinHomeDir
+val distDir by extra("$rootDir/dist")
+val distKotlinHomeDir by extra("$distDir/kotlinc")
 val distLibDir = "$distKotlinHomeDir/lib"
 val commonLocalDataDir = "$rootDir/local"
 val ideaSandboxDir = "$commonLocalDataDir/ideaSandbox"
@@ -119,27 +116,62 @@ pluginManager.apply("nodejs-configuration")
 
 IdeVersionConfigurator.setCurrentIde(project)
 
-val coreLibProjects = listOfNotNull(
-    ":kotlin-stdlib",
-    ":kotlin-stdlib-jdk7",
-    ":kotlin-stdlib-jdk8",
-    ":kotlin-test",
-    ":kotlin-reflect",
-    ":kotlin-metadata-jvm",
+if (!project.hasProperty("versions.kotlin-native")) {
+    /**
+     * "versions.kotlin-native" is the version of K/N dist that will be baked into KGP and that KGP will try to resolve to run K/N
+     * compilations (including in KGP tests).
+     */
+    extra["versions.kotlin-native"] = if (kotlinBuildProperties.alignKotlinNativeVersionInTCBuilds) {
+        kotlinBuildProperties.kotlinVersion.get()
+    } else if (kotlinBuildProperties.isKotlinNativeEnabled.get()) {
+        kotlinBuildProperties.defaultSnapshotVersion.get()
+    } else {
+        "2.4.20-dev-7680"
+    }
+}
+
+extra["kotlinJpsPluginMavenDependenciesNonTransitiveLibs"] = listOf(
+    commonDependency("org.jetbrains.kotlin:kotlin-reflect")
 )
-extra["coreLibProjects"] = coreLibProjects
-val mppProjects = listOf(
-    ":kotlin-stdlib",
-    ":kotlin-test",
-)
-extra["mppProjects"] = mppProjects
+
+val coreLibProjects by extra {
+    listOfNotNull(
+        ":kotlin-stdlib",
+        ":kotlin-stdlib-jdk7",
+        ":kotlin-stdlib-jdk8",
+        ":kotlin-test",
+        ":kotlin-reflect",
+        ":kotlin-metadata-jvm",
+    )
+}
+val mppProjects by extra {
+    listOf(
+        ":kotlin-stdlib",
+        ":kotlin-test",
+    )
+}
+
+val projectsWithOptInToUnsafeCastFunctionsFromAddToStdLib by extra {
+    listOf(
+        ":analysis:analysis-api-fir",
+        ":analysis:decompiled:light-classes-for-decompiled",
+        ":analysis:symbol-light-classes",
+        ":compiler",
+        ":compiler:backend.js",
+        ":jps:jps-common",
+        ":js:js.tests",
+        ":kotlin-build-common",
+        ":kotlin-gradle-plugin",
+        ":kotlin-scripting-jvm-host-test",
+        ":native:kotlin-klib-commonizer",
+    )
+}
 
 val gradlePluginProjects = listOf(
     ":kotlin-gradle-plugin",
     ":kotlin-gradle-plugin-api",
     ":kotlin-gradle-plugin-annotations",
     ":kotlin-gradle-plugin-idea",
-    ":kotlin-gradle-plugin-idea-browser-debug",
     ":kotlin-gradle-plugin-idea-proto",
     ":kotlin-gradle-plugin-tcs-android",
     ":compose-compiler-gradle-plugin",
@@ -167,13 +199,20 @@ gradle.taskGraph.whenReady {
         "$profile build profile is active ($proguardMessage, $jarCompressionMessage). " +
                 "Use -Pteamcity=<true|false> to reproduce CI/local build"
     )
+
+    allTasks.filterIsInstance<org.gradle.jvm.tasks.Jar>().forEach { task ->
+        task.entryCompression = if (kotlinBuildProperties.jarCompression)
+            ZipEntryCompression.DEFLATED
+        else
+            ZipEntryCompression.STORED
+    }
 }
 
 val dist = tasks.register("dist") {
     dependsOn(":kotlin-compiler:dist")
 }
 
-val createIdeaHomeForTests = tasks.register("createIdeaHomeForTests") {
+tasks.register("createIdeaHomeForTests") {
     val ideaBuildNumberFileForTests = ideaBuildNumberFileForTests()
     val intellijSdkVersion = kotlinBuildProperties.versionsProperty("intellijSdk").get()
     outputs.dir(ideaHomePathForTests())
@@ -184,20 +223,15 @@ val createIdeaHomeForTests = tasks.register("createIdeaHomeForTests") {
         }
     }
 }
-val ideaHomeForTests = configurations.consumable("ideaHomeForTests")
-artifacts {
-    add(ideaHomeForTests.name, createIdeaHomeForTests)
-}
 
 val publishedMark: NamedDomainObjectProvider<DependencyScopeConfiguration> = configurations.dependencyScope("publishedMark")
 val publishedMarkElements: NamedDomainObjectProvider<ResolvableConfiguration> = configurations.resolvable("publishedMarkClasspath").apply {
     configure { extendsFrom(publishedMark) }
 }
 val localPublishedMark: NamedDomainObjectProvider<DependencyScopeConfiguration> = configurations.dependencyScope("localPublishedMark")
-val localPublishedMarkElements: NamedDomainObjectProvider<ResolvableConfiguration> =
-    configurations.resolvable("localPublishedMarkClasspath").apply {
-        configure { extendsFrom(localPublishedMark) }
-    }
+val localPublishedMarkElements: NamedDomainObjectProvider<ResolvableConfiguration> = configurations.resolvable("localPublishedMarkClasspath").apply {
+    configure { extendsFrom(publishedMark) }
+}
 dependencies {
     allprojects.forEach { p ->
         add(publishedMark.name, project(p.path, configuration = "publishedMark"))
@@ -261,7 +295,7 @@ tasks {
         dependsOnAll("publish", coreLibsPublishable)
     }
 
-    val coreLibsTest = testLifecycleTask("coreLibsTest", QualityGate.Master) {
+    testLifecycleTask("coreLibsTest") {
         dependsOnAll(
             task = "check",
             projects = coreLibsBuildable + listOf(
@@ -273,82 +307,50 @@ tasks {
         )
     }
 
-    testLifecycleTask("gradlePluginTest", QualityGate.Master) {
+    testLifecycleTask("gradlePluginTest") {
         gradlePluginProjects.forEach {
             dependsOn("$it:check")
         }
     }
 
-    testLifecycleTask("gradlePluginIntegrationSmokeTest", QualityGate.None) {
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpAllParallelTests")
-    }
-
-    testLifecycleTask("gradlePluginIntegrationMasterTest", QualityGate.Master) {
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpNativeTestsGroupedByGradleVersion")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpAndroidTestsGroupedByGradleVersion")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpDaemonsTestsGroupedByGradleVersion")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpJvmTestsGroupedByGradleVersion")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpJsTestsGroupedByGradleVersion")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpMppTestsGroupedByGradleVersion")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpOtherTestsGroupedByGradleVersion")
-    }
-
-
-    // === Build: CheckBuildTest (used only in `configurationCacheSmokeTests`) ==/
-    register("gradlePluginIntegrationTest") {
+    testLifecycleTask("gradlePluginIntegrationTest") {
         dependsOn(":kotlin-gradle-plugin-integration-tests:check")
     }
 
-    testLifecycleTask("gradlePluginIntegrationNightlyTest", QualityGate.Nightly) {
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpNativeTests")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpSwiftExportTests")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpSwiftPMImportTests")
-        dependsOn(":kotlin-gradle-plugin-integration-tests:kgpJsBrowserTestsGroupedByGradleVersion")
+    testLifecycleTask("jvmCompilerTest") {
+        dependsOn(
+            ":compiler:tests-common-new:test",
+            ":compiler:container:test",
+            ":compiler:tests-java8:test",
+            ":compiler:tests-spec:test",
+        )
     }
 
-    testLifecycleTask("jvmCompilerTest", QualityGate.Master) {
-        dependsOn(":compiler:tests-common-new:test")
-        dependsOn(":compiler:container:test")
-        dependsOn(":compiler:tests-java8:test")
-        dependsOn(":compiler:tests-spec:test")
-    }
-
-    testLifecycleTask("jvmCodegenTest", QualityGate.Master) {
-        dependsOn(":compiler:fir:fir2ir:aggregateTests")
-    }
-
-    testLifecycleTask("testsForBootstrapBuildTest", QualityGate.Master) {
+    testLifecycleTask("testsForBootstrapBuildTest") {
         dependsOn(":compiler:tests-common-new:test")
     }
 
-    val jvmCompilerIntegrationTest = testLifecycleTask("jvmCompilerIntegrationTest", QualityGate.Master) {
+    testLifecycleTask("jvmCompilerIntegrationTest") {
         dependsOn(
             ":kotlin-compiler-embeddable:test",
             ":kotlin-compiler-client-embeddable:test"
         )
     }
 
-    // === Used by Native Image builds (in a separate TC project) ===
-    testLifecycleTask("nativeImageCompilerTest", QualityGate.None) {
+    testLifecycleTask("nativeImageCompilerTest") {
         dependsOn(":kotlin-compiler-native-image:nativeImageBoxTest")
         dependsOn(":kotlin-compiler-native-image:nativeImageSmokeTest")
     }
 
-    testLifecycleTask("jsCompilerTest", QualityGate.Master) {
+    testLifecycleTask("jsCompilerTest") {
         dependsOn(":js:js.tests:jsTest")
-        dependsOn(":js:js.parser:test")
-        dependsOn(":compiler:ir.serialization.js:test")
     }
 
-    testLifecycleTask("jsES6Test", QualityGate.Master) {
-        dependsOn(":js:js.tests:jsES6Test")
+    testLifecycleTask("wasmCompilerTest") {
+        // KTI-2670: TODO: don't invoke this obsolete task in KTI
     }
 
-    testLifecycleTask("jsKlibCompatibilityTest", QualityGate.Master) {
-        dependsOn(":js:js.tests:klib-compatibility:testMinimalInAggregate")
-    }
-
-    testLifecycleTask("wasmFirCompilerTest", QualityGate.Master) {
+    testLifecycleTask("wasmFirCompilerTest") {
         dependsOn(":wasm:wasm.tests:test")
         // Windows WABT release requires Visual C++ Redistributable
         if (!kotlinBuildProperties.isTeamcityBuild.get() || !org.gradle.internal.os.OperatingSystem.current().isWindows) {
@@ -356,69 +358,12 @@ tasks {
         }
     }
 
-    testLifecycleTask("wasmJsBoxTest", QualityGate.Master) {
-        dependsOn(":wasm:wasm.tests:wasmJsBoxTest")
-    }
-
-    testLifecycleTask("wasmJsSplittingTest", QualityGate.Master) {
-        dependsOn(":wasm:wasm.tests:wasmJsSplittingTest")
-    }
-
-    testLifecycleTask("wasmJsMultiModuleTest", QualityGate.Nightly) {
-        dependsOn(":wasm:wasm.tests:wasmJsMultiModuleTest")
-    }
-
-    testLifecycleTask("wasmWasiBoxTest", QualityGate.Master) {
-        dependsOn(":wasm:wasm.tests:wasmWasiBoxTest")
-    }
-
-    testLifecycleTask("wasmIcTest", QualityGate.Master) {
-        dependsOn(":wasm:wasm.tests:wasmIcTest")
-    }
-
-    testLifecycleTask("wasmMiscTest", QualityGate.Master) {
-        dependsOn(":wasm:wasm.tests:wasmMiscTest")
-    }
-
-    testLifecycleTask("wasmFirCompilerExtraTest", QualityGate.Nightly) {
-        dependsOn(":wasm:wasm.tests:wasmFirCompilerExtraTest")
-    }
-
-    testLifecycleTask("wasmKlibCompatibilityTest", QualityGate.Master) {
-        dependsOn(":wasm:wasm.tests:klib-compatibility:testMinimalInAggregate")
-    }
-
-    testLifecycleTask("commonBackendTest", QualityGate.Master) {
-        dependsOn(":compiler:ir.backend.common:test")
-    }
-
-    testLifecycleTask("codegenTarget8Jvm11Test", QualityGate.Master) {
-        dependsOn(":compiler:tests-different-jdk:codegenTarget8Jvm11Test")
-    }
-
-    testLifecycleTask("codegenTarget8Jvm17Test", QualityGate.Master) {
-        dependsOn(":compiler:tests-different-jdk:codegenTarget8Jvm17Test")
-    }
-
-    testLifecycleTask("codegenTarget11Jvm11Test", QualityGate.Master) {
-        dependsOn(":compiler:tests-different-jdk:codegenTarget11Jvm11Test")
-    }
-
-    testLifecycleTask("codegenTarget17Jvm17Test", QualityGate.Master) {
-        dependsOn(":compiler:tests-different-jdk:codegenTarget17Jvm17Test")
-    }
-
-    testLifecycleTask("androidCodegenTest", QualityGate.Master) {
-        dependsOn(":compiler:android-tests:test")
-    }
-
     // These tests run Native compiler and will be run in many different compilation modes that the compiler supports:
     // - different optimization modes
     // - different cache policies
     // - different GCs
     // ...
-    testLifecycleTask("nativeCompilerTest", QualityGate.Master) {
-        dependsOn(":compiler:ir.serialization.native:test")
+    testLifecycleTask("nativeCompilerTest") {
         dependsOn(":kotlin-atomicfu-compiler-plugin:nativeTest")
         dependsOn(":plugins:plugin-sandbox:nativeTest")
         dependsOn(":libraries:tools:analysis-api-based-klib-reader:check")
@@ -431,14 +376,9 @@ tasks {
         dependsOn(":native:native.tests:litmus-tests:check")
     }
 
-    testLifecycleTask("nativeCompilerTestXCTestEnabled", QualityGate.Master) {
-        dependsOn(":native:native.tests:test")
-        dependsOn(":native:native.tests:codegen-box:test")
-    }
-
     // Similar to nativeCompilerTest, but should be executed only on macOS host as these tests
     // technically or semantically depend on Xcode SDK.
-    testLifecycleTask("nativeAppleSpecificTests", QualityGate.Master) {
+    testLifecycleTask("nativeAppleSpecificTests") {
         dependsOn(":native:objcexport-header-generator:check")
         dependsOn(":native:swift:swift-export-embeddable:check")
         dependsOn(":native:swift:swift-export-standalone:check")
@@ -446,12 +386,8 @@ tasks {
         dependsOn(":native:swift:sir-light-classes:check")
     }
 
-    testLifecycleTask("swiftExportTest", QualityGate.Master) {
-        dependsOn("native:swift:sirAllTests")
-    }
-
     // These are unit tests of Native compiler
-    testLifecycleTask("nativeCompilerUnitTest", QualityGate.Master) {
+    testLifecycleTask("nativeCompilerUnitTest") {
         dependsOn(":native:kotlin-native-utils:check")
         dependsOn(":native:unsafe-mem:check")
         if (kotlinBuildProperties.isKotlinNativeEnabled.get()) {
@@ -467,37 +403,25 @@ tasks {
         }
     }
 
-    testLifecycleTask("nativeHostRuntimeTest", QualityGate.Master) {
-        dependsOn(":kotlin-native:runtime:hostRuntimeTests")
-    }
-
-    testLifecycleTask("nativeKlibCompatibilityTest_firstStage", QualityGate.Master) {
-        dependsOn(":native:native.tests:klib-compatibility:testMinimalInAggregate_firstStage")
-    }
-
-    testLifecycleTask("nativeKlibCompatibilityTest_secondStage", QualityGate.Master) {
-        dependsOn(":native:native.tests:klib-compatibility:testMinimalInAggregate_secondStage")
-    }
-
-    testLifecycleTask("klibIrTest", QualityGate.Master) {
+    testLifecycleTask("klibIrTest") {
         dependsOn(":tools:binary-compatibility-validator:check")
         dependsOn(":native:native.tests:klib-ir-inliner:check")
     }
 
-    testLifecycleTask("compilerFrontendTest", QualityGate.Master) {
+    testLifecycleTask("firCompilerTest") {
         dependsOn(":compiler:fir:raw-fir:psi2fir:test")
         dependsOn(":compiler:fir:raw-fir:light-tree2fir:test")
         dependsOn(":compiler:fir:analysis-tests:test")
         dependsOn(":compiler:fir:analysis-tests:legacy-fir-tests:test")
+        dependsOn(":compiler:fir:fir2ir:aggregateTests")
     }
 
-    testLifecycleTask("nightlyFirCompilerTest", QualityGate.Nightly) {
+    testLifecycleTask("nightlyFirCompilerTest") {
         dependsOn(":compiler:fir:fir2ir:nightlyTests")
         dependsOn(":compiler:fastJarFSLongTests")
     }
 
-    // === Build: CheckBuildTest (used only in `configurationCacheSmokeTests`) ===
-    val scriptingTest = testLifecycleTask("scriptingJvmTest", QualityGate.Master) {
+    testLifecycleTask("scriptingJvmTest") {
         dependsOn(":kotlin-scripting-compiler:test")
         dependsOn(":kotlin-scripting-common:test")
         dependsOn(":kotlin-scripting-jvm:test")
@@ -512,12 +436,60 @@ tasks {
         dependsOn(":kotlin-scripting-jsr223-test:test")
     }
 
-    val incrementalCompilationTest = testLifecycleTask("incrementalCompilationTest", QualityGate.Master) {
+    testLifecycleTask("scriptingTest") {
+        dependsOn("scriptingJvmTest")
+    }
+
+    testLifecycleTask("compilerTest") {
+        dependsOn("jvmCompilerTest")
+        dependsOn("miscCompilerTest")
+    }
+
+    testLifecycleTask("miscCompilerTest") {
+        dependsOn(":compiler:test")
+        dependsOn(":compiler:tests-integration:test")
+        dependsOn(":kotlin-compiler-embeddable:test")
+        dependsOn("incrementalCompilationTest")
+        dependsOn("scriptingTest")
+        dependsOn("jvmCompilerIntegrationTest")
+        dependsOn("compilerPluginTest")
+        dependsOn(":kotlin-daemon-tests:test")
+        dependsOn(":compiler:arguments:check")
+        dependsOn(":compiler:multiplatform-parsing:jvmTest")
+        dependsOn(":compiler:fir:modularized-tests:test")
+        dependsOn(":compiler:util:test")
+        dependsOn(":core:names:check")
+        dependsOn(":core:language.model:check")
+        dependsOn(":core:language.targets:check")
+        dependsOn(":core:language.targets.jvm:check")
+        dependsOn(":core:language.version-settings:check")
+        dependsOn(":core:language.version-settings:test")
+    }
+
+    testLifecycleTask("miscTest") {
+        dependsOn("coreLibsTest")
+        dependsOn("toolsTest")
+        dependsOn("examplesTest")
+        dependsOn(":kotlin-build-common:test")
+        dependsOn(":kotlin-build-common:testJUnit5")
+        dependsOn(":core:descriptors.runtime:test")
+        dependsOn(":kotlin-util-io:test")
+        dependsOn(":kotlin-util-klib:test")
+        dependsOn(":kotlin-util-klib-abi:test")
+        dependsOn(":kotlinx-metadata-klib:test")
+        dependsOn(":compiler:ir.validation:test")
+        dependsOn(":compiler:ir.serialization.js:test")
+        dependsOn(":compiler:ir.serialization.native:test")
+        dependsOn(":generators:test")
+        dependsOn(":kotlin-gradle-plugin-dsl-codegen:test")
+    }
+
+    testLifecycleTask("incrementalCompilationTest") {
         dependsOn(":compiler:incremental-compilation-impl:test")
         dependsOn(":compiler:incremental-compilation-impl:testJvmICWithJdk11")
     }
 
-    val compilerPluginTest = testLifecycleTask("compilerPluginTest", QualityGate.Master) {
+    testLifecycleTask("compilerPluginTest") {
         dependsOn(":kotlin-allopen-compiler-plugin:test")
         dependsOn(":kotlin-assignment-compiler-plugin:test")
         dependsOn(":kotlin-atomicfu-compiler-plugin:test")
@@ -532,52 +504,17 @@ tasks {
         dependsOn(":kotlin-power-assert-compiler-plugin:test")
         dependsOn(":plugins:plugins-interactions-testing:test")
         dependsOn(":kotlin-dataframe-compiler-plugin:test")
-        dependsOn(scriptingTest)
     }
 
-    testLifecycleTask("composePluginTest", QualityGate.Master) {
-        dependsOn(":plugins:compose-compiler-plugin:test")
-        dependsOn(":plugins:compose-compiler-plugin:compiler:test")
-        dependsOn(":plugins:compose-compiler-plugin:group-mapping:test")
-        dependsOn(":plugins:compose-compiler-plugin:compiler-hosted:test")
-        dependsOn(":plugins:compose-compiler-plugin:compiler-hosted:runtime-test-utils:jvmTest")
-        dependsOn(":plugins:compose-compiler-plugin:compiler-hosted:integration-tests:jvmTest")
-        dependsOn(":plugins:compose-compiler-plugin:compiler-hosted:integration-tests:protobuf-test-classes:test")
-        dependsOn(":plugins:compose-compiler-plugin:compiler-hosted:integration-tests:test")
-    }
-
-    testLifecycleTask("jklibTest", QualityGate.Master) {
-        dependsOn(":compiler:jklib.tests:test")
-    }
-
-    // === Build: CheckBuildTest (used only in `configurationCacheSmokeTests`) ===
-    testLifecycleTask("miscCompilerTest", QualityGate.Master) {
-        dependsOn(":compiler:test")
-        dependsOn(":compiler:tests-integration:test")
-        dependsOn(":compiler:java-direct:test")
-        dependsOn(":kotlin-compiler-embeddable:test")
-        dependsOn(incrementalCompilationTest)
-        dependsOn(jvmCompilerIntegrationTest)
-        dependsOn(compilerPluginTest)
-        dependsOn(":kotlin-daemon-tests:test")
-        dependsOn(":compiler:arguments:check")
-        dependsOn(":compiler:multiplatform-parsing:jvmTest")
-        dependsOn(":compiler:fir:modularized-tests:test")
-        dependsOn(":compiler:util:test")
-        dependsOn(":core:names:check")
-        dependsOn(":core:language.model:check")
-        dependsOn(":core:language.targets:check")
-        dependsOn(":core:language.targets.jvm:check")
-        dependsOn(":core:language.version-settings:check")
-        dependsOn(":core:language.version-settings:test")
-    }
-
-    val toolsTest = testLifecycleTask("toolsTest", QualityGate.Master) {
+    testLifecycleTask("toolsTest") {
         dependsOn(":tools:kotlinp-jvm:test")
         dependsOn(":native:kotlin-klib-commonizer:test")
         dependsOn(":native:kotlin-klib-commonizer-api:test")
         dependsOn(":kotlin-tooling-core:check")
         dependsOn(":kotlin-tooling-metadata:check")
+        dependsOn(":compiler:build-tools:kotlin-build-tools-api:check")
+        dependsOn(":compiler:build-tools:kotlin-build-tools-api-tests:check")
+        dependsOn(":compiler:build-tools:kotlin-build-tools-api-forward-compatibility-tests:check")
         dependsOn(":tools:ide-plugin-dependencies-validator:test")
         dependsOn(":tools:stats-analyser:test")
         dependsOn(":libraries:tools:abi-validation:abi-tools:check")
@@ -586,84 +523,66 @@ tasks {
         dependsOn(":libraries:tools:abi-validation:abi-tools-tests:check")
     }
 
-    val examplesTest = testLifecycleTask("examplesTest", QualityGate.Master) {
-        dependsOn(dist)
+    testLifecycleTask("examplesTest") {
+        dependsOn("dist")
         project(":examples").subprojects.forEach { p ->
             dependsOn("${p.path}:check")
         }
     }
 
-    testLifecycleTask("miscTest", QualityGate.Master) {
-        dependsOn(coreLibsTest)
-        dependsOn(toolsTest)
-        dependsOn(examplesTest)
-        dependsOn(":kotlin-build-common:test")
-        dependsOn(":core:descriptors.runtime:test")
-        dependsOn(":kotlin-util-io:test")
-        dependsOn(":kotlin-util-klib:test")
-        dependsOn(":kotlin-util-klib-abi:test")
-        dependsOn(":kotlinx-metadata-klib:test")
-        dependsOn(":compiler:ir.validation:test")
-        dependsOn(":generators:test")
-        dependsOn(":kotlin-gradle-plugin-dsl-codegen:test")
+    testLifecycleTask("distTest") {
+        dependsOn("compilerTest")
+        dependsOn("frontendApiTests")
+        dependsOn("toolsTest")
+        dependsOn("gradlePluginTest")
+        dependsOn("examplesTest")
     }
 
-    testLifecycleTask("buildToolsApiTest", QualityGate.Master) {
-        dependsOn(":compiler:build-tools:kotlin-build-tools-api:check")
-        dependsOn(":compiler:build-tools:kotlin-build-tools-api-tests:check")
-        dependsOn(":compiler:build-tools:kotlin-build-tools-api-forward-tests:check")
+    testLifecycleTask("specTest") {
+        dependsOn("dist")
+        dependsOn(":compiler:tests-spec:test")
     }
 
-    testLifecycleTask("buildToolsApiKotlinVersionCheck", QualityGate.None) {
-        dependsOn(":compiler:build-tools:kotlin-build-tools-api-tests:checkCompatibilityCoverage")
+    testLifecycleTask("androidCodegenTest") {
+        dependsOn(":compiler:android-tests:test")
     }
 
-    testLifecycleTask("frontendApiTests", QualityGate.Master) {
-        dependsOn(":analysis:analysisAllTests")
-    }
-
-    // === Build: CheckBuildTest (used only in `configurationCacheSmokeTests`) ===
-    testLifecycleTask("jps-tests", QualityGate.Master) {
-        dependsOn(dist)
+    testLifecycleTask("jps-tests") {
+        dependsOn("dist")
         dependsOn(":jps:jps-plugin:test")
     }
 
-    testLifecycleTask("kaptTests", QualityGate.Master) {
+    testLifecycleTask("frontendApiTests") {
+        dependsOn(":analysis:analysisAllTests")
+    }
+
+    testLifecycleTask("kaptTests") {
         dependsOn(":kotlin-annotation-processing:test")
         dependsOn(":kotlin-annotation-processing:testJdk11")
         dependsOn(":kotlin-annotation-processing-base:test")
         dependsOn(":kotlin-annotation-processing-cli:test")
     }
 
-    testLifecycleTask("parcelizeTests", QualityGate.Master) {
+    testLifecycleTask("parcelizeTests") {
         dependsOn(":plugins:parcelize:parcelize-compiler:test")
     }
 
-    testLifecycleTask("codebaseTests", QualityGate.Master) {
-        dependsOn(":repo:auto-code-review:test")
+    testLifecycleTask("codebaseTests") {
         dependsOn(":repo:codebase-tests:test")
     }
 
-    testLifecycleTask("artifactsTest", QualityGate.Master) {
-        dependsOn(":repo:artifacts-tests:test")
-    }
-
-    testLifecycleTask("statisticsTests", QualityGate.Master) {
+    testLifecycleTask("statisticsTests") {
         dependsOn(":kotlin-gradle-statistics:test")
     }
 
-    testLifecycleTask("validateIdePluginDependencies", QualityGate.Master) {
-        dependsOn(":tools:ide-plugin-dependencies-validator:checkIdeDependenciesConfiguration")
-    }
-
-    val test = register("test") {
+    register("test") {
         doLast {
             throw GradleException("Don't use directly, use aggregate '*Test' tasks instead")
         }
     }
 
     named("check") {
-        dependsOn(test)
+        dependsOn("test")
     }
 
     named("checkBuild") {
@@ -681,23 +600,17 @@ tasks {
         }
     }
 
-    register("publishKotlinDistForIde") {
-        dependsOn(":prepare:ide-plugin-dependencies:kotlin-dist-for-ide:publish")
-    }
-
-    register("publishNativeEmbeddable") {
-        dependsOn(":kotlin-native:prepare:kotlin-native-compiler-embeddable:publish")
-    }
-
     fun registerSpecialPublishingTasks(nameSuffix: String, artifactProjectList: List<String>, latch: Project.(() -> Unit) -> Unit) {
         register("publish$nameSuffix") {
             latch {
+                @Suppress("UNCHECKED_CAST")
                 dependsOn(artifactProjectList.map { "$it:publish" })
             }
         }
 
         register("install$nameSuffix") {
             latch {
+                @Suppress("UNCHECKED_CAST")
                 dependsOn(artifactProjectList.map { "$it:install" })
             }
         }
@@ -705,13 +618,13 @@ tasks {
 
     registerSpecialPublishingTasks(
         nameSuffix = "IdeArtifacts",
-        artifactProjectList = CompilerModules.compilerArtifactsForIde,
+        artifactProjectList = @Suppress("UNCHECKED_CAST") (CompilerModules.compilerArtifactsForIde),
         latch = Project::idePluginPublishingLatch
     )
 
     registerSpecialPublishingTasks(
         nameSuffix = "AnalysisApiArtifacts",
-        artifactProjectList = CompilerModules.analysisApiArtifacts,
+        artifactProjectList = @Suppress("UNCHECKED_CAST") (CompilerModules.analysisApiArtifacts),
         latch = Project::analysisApiPublishingLatch
     )
 
@@ -755,9 +668,12 @@ tasks {
     }
 
     register<Exec>("installJps") {
-        inputs.files(localPublishedMarkElements.get().incoming.artifactView { lenient(true) }.files)
-            .withPathSensitivity(PathSensitivity.NONE)
-            .withPropertyName("localPublishedMarks")
+        val installTask = this
+        allprojects {
+            plugins.withType<MavenPublishPlugin> {
+                installTask.dependsOn(tasks.named("publishToMavenLocal"))
+            }
+        }
         group = "publishing"
         workingDir = rootProject.projectDir.resolve("libraries")
         commandLine = getMvnwCmd() + listOf("clean", "install", "-DskipTests", "-DexcludeTestModules=true")
@@ -768,7 +684,7 @@ tasks {
     }
 }
 
-val zipCompiler = tasks.register("zipCompiler", Zip::class) {
+val zipCompiler by tasks.registering(Zip::class) {
     dependsOn(dist)
     destinationDirectory.set(file(distDir))
     archiveFileName.set("kotlin-compiler-${project.version}.zip")
@@ -781,7 +697,7 @@ val zipCompiler = tasks.register("zipCompiler", Zip::class) {
     }
 }
 
-fun Project.secureZipTask(name: String, zipTask: TaskProvider<Zip>): TaskProvider<Task> {
+fun Project.secureZipTask(zipTask: TaskProvider<Zip>): RegisteringDomainObjectDelegateProviderWithAction<out TaskContainer, Task> {
     val checkSumTask: TaskProvider<Checksum> = tasks.register("${zipTask.name}Checksum", Checksum::class) {
         dependsOn(zipTask)
         inputFiles.setFrom(zipTask.map { it.outputs.files.singleFile })
@@ -810,7 +726,7 @@ fun Project.secureZipTask(name: String, zipTask: TaskProvider<Zip>): TaskProvide
         sign(zipTask.get())
     }
 
-    return tasks.register(name) {
+    return tasks.registering {
         dependsOn(copyChecksumTask)
         dependsOn(signTask)
     }
@@ -820,7 +736,7 @@ signing {
     useGpgCmd()
 }
 
-val zipCompilerWithSignature = secureZipTask("zipCompilerWithSignature", zipCompiler)
+val zipCompilerWithSignature by secureZipTask(zipCompiler)
 
 configure<IdeaModel> {
     module {
@@ -835,23 +751,10 @@ configure<IdeaModel> {
             )
         )
     }
-
-    project {
-        // Patched IntelliJ classes are consumed as fat-JAR artifacts of the ':dependencies:intellij-*' projects,
-        // so on a clean checkout the IDE cannot resolve IntelliJ PSI references until those JARs are built.
-        // Build them (together with sources for navigation) right after every Gradle import.
-        (this as ExtensionAware).configure<ProjectSettings> {
-            (this as ExtensionAware).configure<TaskTriggersConfig> {
-                afterSync(
-                    ":dependencies:intellij-java-psi-api:jar",
-                    ":dependencies:intellij-java-psi-api:sourcesJar",
-                    ":dependencies:intellij-core-implementation:jar",
-                    ":dependencies:intellij-core-implementation:sourcesJar",
-                )
-            }
-        }
-    }
 }
+
+
+gradle.taskGraph.whenReady(checkYarnAndNPMSuppressed)
 
 plugins.withType(org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootPlugin::class) {
     extensions.configure(org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsRootExtension::class.java) {

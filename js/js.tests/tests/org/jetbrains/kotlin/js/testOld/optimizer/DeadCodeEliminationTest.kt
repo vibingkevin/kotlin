@@ -16,7 +16,7 @@
 
 package org.jetbrains.kotlin.js.testOld.optimizer
 
-import org.junit.jupiter.api.Test
+import org.junit.Test
 
 class DeadCodeEliminationTest : BasicOptimizerTest("dead-code-elimination") {
     @Test

@@ -18,15 +18,16 @@ import org.jetbrains.kotlin.konan.config.NativeConfigurationKeys
 import org.jetbrains.kotlin.konan.config.filesToCache
 import org.jetbrains.kotlin.konan.config.konanLibraryToAddToCache
 import org.jetbrains.kotlin.konan.config.preLinkCaches
+import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.konan.target.CompilerOutputKind
 import org.jetbrains.kotlin.konan.target.KonanTarget
 import org.jetbrains.kotlin.library.KotlinLibrary
 import org.jetbrains.kotlin.library.components.irOrFail
+import org.jetbrains.kotlin.library.metadata.resolver.KotlinLibraryResolveResult
 import org.jetbrains.kotlin.protobuf.ExtensionRegistryLite
 import java.nio.file.Path
 import kotlin.io.path.Path
 import kotlin.io.path.absolutePathString
-import kotlin.io.path.isDirectory
 import org.jetbrains.kotlin.backend.common.serialization.proto.IrFile as ProtoFile
 
 data class FileWithFqName(val filePath: String, val fqName: String)
@@ -64,26 +65,28 @@ fun KotlinLibrary.getFileFqNames(filePaths: List<String>): List<String> {
 
 class CacheSupport(
         private val configuration: CompilerConfiguration,
-        private val allLibraries: List<KotlinLibrary>,
+        private val resolvedLibraries: KotlinLibraryResolveResult,
         ignoreCacheReason: String?,
-        systemCacheDirectory: Path,
-        autoCacheDirectory: Path,
-        incrementalCacheDirectory: Path?,
+        systemCacheDirectory: File,
+        autoCacheDirectory: File,
+        incrementalCacheDirectory: File?,
         target: KonanTarget,
         val produce: CompilerOutputKind
 ) {
-    // Note: The order of libraries is not important here.
+    private val allLibraries = resolvedLibraries.getFullList()
+
+    // TODO: consider using [FeaturedLibraries.kt].
     private val pathToLibrary = allLibraries.associateBy { it.path }
 
     private val autoCacheableFrom = configuration[NativeConfigurationKeys.AUTO_CACHEABLE_FROM]!!
             .map {
-                Path(it).takeIf { it.isDirectory() }
+                File(it).takeIf { it.isDirectory }
                         ?: configuration.reportCompilationErrorAndThrow("auto cacheable root $it is not found or is not a directory")
             }
 
     private val implicitCacheDirectories = buildList {
         configuration[NativeConfigurationKeys.CACHE_DIRECTORIES]!!.forEach {
-            add(Path(it).takeIf { it.isDirectory() }
+            add(File(it).takeIf { it.isDirectory }
                     ?: configuration.reportCompilationErrorAndThrow("cache directory $it is not found or is not a directory"))
         }
         systemCacheDirectory.takeIf { autoCacheableFrom.isNotEmpty() || incrementalCacheDirectory != null }?.let { add(it) }
@@ -96,17 +99,17 @@ class CacheSupport(
         // Put the resulting library in the first cache directory.
         val cacheDirectory = implicitCacheDirectories.firstOrNull() ?: return null
         val singleFileStrategy = cacheDeserializationStrategy as? CacheDeserializationStrategy.SingleFile
-        val baseLibraryCacheDirectory = cacheDirectory.resolve(
+        val baseLibraryCacheDirectory = cacheDirectory.child(
                 if (singleFileStrategy == null)
                     CachedLibraries.getCachedLibraryName(libraryToCache.klib)
                 else
                     CachedLibraries.getPerFileCachedLibraryName(libraryToCache.klib)
         )
         val singleFilePath = singleFileStrategy?.filePath
-                ?: return baseLibraryCacheDirectory.absolutePathString()
+                ?: return baseLibraryCacheDirectory.absolutePath
 
-        val fileCacheDirectory = baseLibraryCacheDirectory.resolve(cacheFileId(singleFileStrategy.fqName, singleFilePath))
-        return fileCacheDirectory.absolutePathString()
+        val fileCacheDirectory = baseLibraryCacheDirectory.child(cacheFileId(singleFileStrategy.fqName, singleFilePath))
+        return fileCacheDirectory.absolutePath
     }
 
     internal val cachedLibraries: CachedLibraries = run {
@@ -171,11 +174,10 @@ class CacheSupport(
 
     fun checkConsistency() {
         // Ensure dependencies of every cached library are cached too:
-        val dependenciesMap = LegacyKlibDependencies(allLibraries)
+        val libraries = resolvedLibraries.getFullList()
+        val dependenciesMap = LegacyKlibDependencies(libraries)
 
-        // Note: The libraries should be in the reverse topo-order here.
-        // TODO(KT-61096): Use RTO of libraries here after switching to KlibLoader.
-        for (library in allLibraries) {
+        for (library in libraries) {
             val cache = cachedLibraries.getLibraryCache(library)
             if (cache != null || library == libraryToCache?.klib) {
                 val dependencies = dependenciesMap.getDependenciesFor(library)

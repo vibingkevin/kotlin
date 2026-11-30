@@ -11,10 +11,10 @@ import org.jetbrains.kotlin.analysis.api.KaImplementationDetail
 import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.annotations.KaAnnotation
 import org.jetbrains.kotlin.analysis.api.annotations.KaAnnotationValue
-import org.jetbrains.kotlin.analysis.api.components.asPsiType
-import org.jetbrains.kotlin.analysis.api.javaInterop.isPrimitiveBacked
-import org.jetbrains.kotlin.analysis.api.session.useSiteModule
-import org.jetbrains.kotlin.analysis.api.symbols.*
+import org.jetbrains.kotlin.analysis.api.components.KaDeprecationLevel
+import org.jetbrains.kotlin.analysis.api.symbols.KaDeclarationSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaNamedFunctionSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.KaPropertySymbol
 import org.jetbrains.kotlin.analysis.api.symbols.markers.KaAnnotatedSymbol
 import org.jetbrains.kotlin.analysis.api.types.*
 import org.jetbrains.kotlin.asJava.classes.annotateByTypeAnnotationProvider
@@ -54,20 +54,20 @@ private fun KaAnnotatedSymbol.stringArgumentFromAnnotation(annotationClassId: Cl
     }
 }
 
-context(session: KaSession)
-internal fun isHiddenByDeprecation(symbol: KaAnnotatedSymbol): Boolean {
+internal fun KaSession.isHiddenByDeprecation(symbol: KaAnnotatedSymbol): Boolean {
     val deprecation = symbol.deprecation
     return deprecation?.level == KaDeprecationLevel.HIDDEN &&
             // see KT-80649
             !symbol.annotations.contains(JvmStandardClassIds.Annotations.Java.Deprecated)
 }
 
-context(_: KaSession)
-internal fun isHiddenOrSynthetic(symbol: KaAnnotatedSymbol): Boolean {
+internal fun KaSession.isHiddenOrSynthetic(symbol: KaAnnotatedSymbol): Boolean {
     return isHiddenByDeprecation(symbol) || symbol.hasJvmSyntheticAnnotation()
 }
 
 internal fun KaAnnotatedSymbol.hasJvmFieldAnnotation(): Boolean = JvmStandardClassIds.Annotations.JvmField in annotations
+
+internal fun KaAnnotatedSymbol.hasPublishedApiAnnotation(): Boolean = StandardClassIds.Annotations.PublishedApi in annotations
 
 internal fun KaAnnotatedSymbol.hasDeprecatedAnnotation(): Boolean = StandardClassIds.Annotations.Deprecated in annotations
 
@@ -86,8 +86,7 @@ internal fun KaAnnotatedSymbol.hasJvmStaticAnnotation(): Boolean = JvmStandardCl
 
 internal fun KaAnnotatedSymbol.hasInlineOnlyAnnotation(): Boolean = StandardClassIds.Annotations.InlineOnly in annotations
 
-context(_: KaSession)
-internal fun suppressWildcardMode(
+internal fun KaSession.suppressWildcardMode(
     symbol: KaDeclarationSymbol,
     declarationFilter: (KaDeclarationSymbol) -> Boolean = { true },
 ): Boolean? = getContainingSymbolsWithSelf(symbol).firstNotNullOfOrNull { symbol ->
@@ -110,8 +109,7 @@ internal fun KaAnnotatedSymbol.hasJvmWildcardAnnotation(): Boolean = JvmStandard
 
 internal fun KaAnnotatedSymbol.findAnnotation(classId: ClassId): KaAnnotation? = annotations[classId].firstOrNull()
 
-context(session: KaSession)
-internal fun computeThrowsList(
+internal fun KaSession.computeThrowsList(
     symbol: KaAnnotatedSymbol,
     builder: LightReferenceListBuilder,
     useSitePosition: PsiElement,
@@ -153,8 +151,7 @@ internal fun computeThrowsList(
 }
 
 @KaImplementationDetail
-context(session: KaSession)
-fun annotateByKtType(
+fun KaSession.annotateByKtType(
     psiType: PsiType,
     ktType: KaType,
     annotationParent: PsiElement,
@@ -168,10 +165,9 @@ fun annotateByKtType(
             else -> type
         }
 
-        val explicitTypeAnnotations = unwrappedType.annotations.mapNotNull { annotationApplication ->
-            val classId = annotationApplication.classId ?: return@mapNotNull null
+        val explicitTypeAnnotations = unwrappedType.annotations.map { annotationApplication ->
             SymbolLightSimpleAnnotation(
-                classId.asFqNameString(),
+                annotationApplication.classId?.asFqNameString(),
                 annotationParent,
                 annotationApplication.arguments.map { it.toLightClassAnnotationArgument(useSiteModule) },
                 annotationApplication.psi,

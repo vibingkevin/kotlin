@@ -24,6 +24,8 @@
  */
 extern "C" const int32_t Kotlin_needDebugInfo;
 extern "C" const int32_t Kotlin_runtimeAssertsMode;
+extern "C" const int32_t Kotlin_memoryManagerMode;
+extern "C" const int32_t Kotlin_isHwasanEnabled;
 extern "C" const int32_t Kotlin_disableMmap;
 extern "C" const int32_t Kotlin_runtimeLogsEnabled;
 extern "C" const int32_t Kotlin_concurrentWeakSweep;
@@ -43,6 +45,13 @@ enum class RuntimeAssertsMode : int32_t {
     kPanic = 2,
 };
 
+// Must match MemoryManagerMode in MemoryManagerMode.kt.
+enum class MemoryManagerMode : int32_t {
+    kNative = 0,
+    kCRT = 1,
+    kRuntimeSwitch = 2,
+};
+
 // Must match AppStateTracking in AppStateTracking.kt
 enum class AppStateTracking {
     kDisabled = 0,
@@ -57,8 +66,17 @@ ALWAYS_INLINE inline RuntimeAssertsMode runtimeAssertsMode() noexcept {
     return static_cast<RuntimeAssertsMode>(Kotlin_runtimeAssertsMode);
 }
 
+ALWAYS_INLINE inline MemoryManagerMode memoryManagerMode() noexcept {
+    return static_cast<MemoryManagerMode>(Kotlin_memoryManagerMode);
+}
+
+
 ALWAYS_INLINE inline bool runtimeAssertsEnabled() noexcept {
     return runtimeAssertsMode() != RuntimeAssertsMode::kIgnore;
+}
+
+ALWAYS_INLINE inline bool isHwasanEnabled() noexcept {
+    return static_cast<bool>(Kotlin_isHwasanEnabled);
 }
 
 ALWAYS_INLINE inline bool disableMmap() noexcept {
@@ -95,15 +113,23 @@ bool coreSymbolicationUseOnlyKotlinImage() noexcept;
 bool objcDisposeOnMain() noexcept;
 bool objcDisposeWithRunLoop() noexcept;
 bool enableSafepointSignposts() noexcept;
+bool globalDataLazyInit() noexcept;
+// DFX: -Xbinary=verifyKotlinStack=true baked into the binary; read by fp-unwind verification.
+bool verifyKotlinStackCompileTime() noexcept;
 bool swiftExport() noexcept;
 bool latin1Strings() noexcept;
 uint8_t mmapTag() noexcept;
 const char* minidumpLocation() noexcept;
 bool minidumpOnSIGTERM() noexcept;
 const int32_t* runtimeLogs() noexcept;
+bool lockRegistry() noexcept;
 
 #ifdef KONAN_ANDROID
 bool printToAndroidLogcat() noexcept;
+#endif
+
+#ifdef KONAN_OHOS
+bool printToOhosHiLog() noexcept;
 #endif
 
 } // namespace compiler

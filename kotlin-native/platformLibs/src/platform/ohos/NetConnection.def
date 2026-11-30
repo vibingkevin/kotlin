@@ -1,0 +1,8 @@
+package = platform.NetworkKit.NetConnection
+headers = network/netmanager/net_connection.h network/netmanager/net_connection_type.h
+headerFilter = network/netmanager/**
+depends = posix
+linkerOpts = -lnet_connection
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

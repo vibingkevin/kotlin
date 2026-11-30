@@ -8,11 +8,12 @@ import org.jetbrains.kotlin.mainKts.COMPILED_SCRIPTS_CACHE_DIR_PROPERTY
 import org.jetbrains.kotlin.mainKts.MainKtsScript
 import org.jetbrains.kotlin.mainKts.SCRIPT_FILE_LOCATION_DEFAULT_VARIABLE_NAME
 import org.jetbrains.kotlin.mainKts.impl.Directories
-import org.jetbrains.kotlin.testFederation.MustRunAlways
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.Disabled
-import org.junit.jupiter.api.Test
+import org.jetbrains.kotlin.scripting.compiler.plugin.assertTrue
+import org.jetbrains.kotlin.testFederation.SmokeTest
+import org.junit.Assert
+import org.junit.Assert.assertEquals
+import org.junit.Ignore
+import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.PrintStream
@@ -24,6 +25,10 @@ import kotlin.script.experimental.jvm.baseClassLoader
 import kotlin.script.experimental.jvm.jvm
 import kotlin.script.experimental.jvmhost.BasicJvmScriptingHost
 import kotlin.script.experimental.jvmhost.createJvmScriptDefinitionFromTemplate
+import kotlin.test.assertEquals
+
+internal const val SCRIPT_BASE_COMPILER_ARGUMENTS_PROPERTY = "kotlin.script.base.compiler.arguments"
+internal val isRunningTestOnK2 = System.getProperty(SCRIPT_BASE_COMPILER_ARGUMENTS_PROPERTY)?.contains("-language-version 1.9") != true
 
 fun evalFile(
     scriptFile: File,
@@ -52,7 +57,10 @@ fun evalFileWithConfigurations(
         }
     )
 
-    val host = BasicJvmScriptingHost()
+    val host =
+        if (isRunningTestOnK2) BasicJvmScriptingHost()
+        else BasicJvmScriptingHost.createLegacy()
+
     return host.eval(scriptFile.toScriptSource(), scriptDefinition.compilationConfiguration, scriptDefinition.evaluationConfiguration)
 }
 
@@ -61,7 +69,7 @@ const val TEST_DATA_ROOT = "libraries/tools/kotlin-main-kts-test/testData"
 val OUT_FROM_IMPORT_TEST = listOf("Hi from common", "Hi from middle", "Hi from main", "sharedVar == 5")
 
 
-@MustRunAlways
+@SmokeTest
 class MainKtsTest {
 
     @Test
@@ -82,7 +90,7 @@ class MainKtsTest {
         assertSucceeded(resOk)
 
         val resErr = evalFile(File("$TEST_DATA_ROOT/resolve-error-hamcrest-via-junit.main.kts"))
-        assertTrue(
+        Assert.assertTrue(
             resErr is ResultWithDiagnostics.Failure &&
                     resErr.reports.any { it.message.contains("Unresolved reference") && it.message.contains("hamcrest") }
         )
@@ -99,12 +107,11 @@ class MainKtsTest {
         assertEquals("MimeTypedResult", value::class.simpleName)
     }
 
-    @Test
+//    @Test
     // this test is disabled: the resolving works fine, but ivy resolver is not processing "pom"-type dependencies correctly (
     //  as far as I can tell)
     // TODO: 1. find non-default but non-pom dependency suitable for an example to test resolving
     // TODO: 2. implement proper handling of pom-typed dependencies (e.g. consider to reimplement it on aether as in JarRepositoryManager (from IDEA))
-    @Disabled
     fun testResolveWithArtifactType() {
         val res = evalFile(File("$TEST_DATA_ROOT/resolve-moneta.main.kts"))
         assertSucceeded(res)
@@ -156,7 +163,7 @@ class MainKtsTest {
             assertSucceeded(res)
         }.lines()
 
-        assertEquals(OUT_FROM_IMPORT_TEST, out)
+        Assert.assertEquals(OUT_FROM_IMPORT_TEST, out)
     }
 
     @Test
@@ -167,7 +174,7 @@ class MainKtsTest {
             assertSucceeded(res)
         }.lines()
 
-        assertEquals(OUT_FROM_IMPORT_TEST, out)
+        Assert.assertEquals(OUT_FROM_IMPORT_TEST, out)
     }
 
     @Test
@@ -212,7 +219,7 @@ class MainKtsTest {
             assertSucceeded(res)
         }.lines()
 
-        assertEquals(listOf("result = MyData"), out)
+        Assert.assertEquals(listOf("result = MyData"), out)
     }
 
     @Test
@@ -282,7 +289,7 @@ class MainKtsTest {
     }
 
     @Test
-    @Disabled // Overriding provided properties is no supported yet, the test was working by errorneous coincidence. See #KT-52986
+    @Ignore // Overriding provided properties is no supported yet, the test was working by errorneous coincidence. See #KT-52986
     fun ignore_testScriptFileLocationDefaultVariableRedefinition() {
         val resOk = evalFile(File("$TEST_DATA_ROOT/script-file-location-redefine-variable.kts"))
         assertSucceeded(resOk)
@@ -323,7 +330,7 @@ class MainKtsTest {
     @Test
     fun testUtf8Bom() {
         val scriptPath = "$TEST_DATA_ROOT/utf8bom.main.kts"
-        assertTrue(File(scriptPath).readText().startsWith(UTF8_BOM), "Expect file '$scriptPath' to start with UTF-8 BOM")
+        Assert.assertTrue("Expect file '$scriptPath' to start with UTF-8 BOM", File(scriptPath).readText().startsWith(UTF8_BOM))
         val res = evalFile(File(scriptPath))
         assertSucceeded(res)
     }
@@ -334,16 +341,16 @@ class MainKtsTest {
             val res = evalFile(File("$TEST_DATA_ROOT/use-slf4j.main.kts"))
             assertSucceeded(res)
         }.second
-        assertTrue(
-            err.contains("INFO  - test-slf4j"),
-            "Expect info log line with \"test-slf4j\" text, got:\n$err"
+        Assert.assertTrue(
+            "Expect info log line with \"test-slf4j\" text, got:\n$err",
+            err.contains("INFO  - test-slf4j")
         )
     }
 
     private fun assertSucceeded(res: ResultWithDiagnostics<EvaluationResult>) {
-        assertTrue(
-            res is ResultWithDiagnostics.Success,
-            "test failed:\n  ${res.reports.joinToString("\n  ") { it.severity.name + ": " + it.message + if (it.exception == null) "" else ": ${it.exception}" }}"
+        Assert.assertTrue(
+            "test failed:\n  ${res.reports.joinToString("\n  ") { it.severity.name + ": " + it.message + if (it.exception == null) "" else ": ${it.exception}" }}",
+            res is ResultWithDiagnostics.Success
         )
     }
 
@@ -363,11 +370,11 @@ class MainKtsTest {
             1 -> " with the message \"${expectedErrors[0]}\""
             else -> " with any of the messages: ${expectedErrors.joinToString("\", \"", "\"", "\";")}"
         }
-        assertTrue(
-            res is ResultWithDiagnostics.Failure && reports.any { report -> expectedErrors.any { report.containsIgnoringPunctuation(it) } },
+        Assert.assertTrue(
             "test failed - expecting a failure$expected but received " +
                     (if (res is ResultWithDiagnostics.Failure) "failure" else "success") +
-                    ":\n  ${reports.joinToString("\n  ")}"
+                    ":\n  ${reports.joinToString("\n  ")}",
+            res is ResultWithDiagnostics.Failure && reports.any { report -> expectedErrors.any { report.containsIgnoringPunctuation(it) } }
         )
     }
 
@@ -375,6 +382,12 @@ class MainKtsTest {
     private fun String.containsIgnoringPunctuation(it: String): Boolean {
         return this.replace(regexNonWord, "").contains(it.replace(regexNonWord, ""))
     }
+
+    private fun evalSuccessWithOut(scriptFile: File, cacheDir: File? = null): List<String> =
+        captureOut {
+            val res = evalFile(scriptFile, cacheDir)
+            assertSucceeded(res)
+        }.lines()
 }
 
 class CacheDirectoryDetectorTest {
@@ -447,7 +460,7 @@ class CacheDirectoryDetectorTest {
 
     private fun assertCacheDir(path: String?) {
         val file = path?.let(::File)
-        assertEquals(file, directories.cache)
+        Assert.assertEquals(file, directories.cache)
     }
 
     private val systemProperties = Properties().apply {

@@ -21,23 +21,23 @@ class IrConstImpl internal constructor(
     override var startOffset: Int,
     override var endOffset: Int,
     override var type: IrType,
-    override val kind: IrConstKind,
-    override val value: Any?,
+    override var kind: IrConstKind,
+    override var value: Any?,
 ) : IrConst() {
     override var attributeOwnerId: IrElement = this
 
     companion object {
         fun string(startOffset: Int, endOffset: Int, type: IrType, value: String): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.String, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.String, value)
 
         fun int(startOffset: Int, endOffset: Int, type: IrType, value: Int): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Int, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Int, value)
 
         fun constNull(startOffset: Int, endOffset: Int, type: IrType): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Null, null)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Null, null)
 
         fun boolean(startOffset: Int, endOffset: Int, type: IrType, value: Boolean): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Boolean, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Boolean, value)
 
         fun constTrue(startOffset: Int, endOffset: Int, type: IrType): IrConstImpl =
             boolean(startOffset, endOffset, type, true)
@@ -46,21 +46,21 @@ class IrConstImpl internal constructor(
             boolean(startOffset, endOffset, type, false)
 
         fun long(startOffset: Int, endOffset: Int, type: IrType, value: Long): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Long, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Long, value)
 
         fun float(startOffset: Int, endOffset: Int, type: IrType, value: Float): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Float, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Float, value)
 
         fun double(startOffset: Int, endOffset: Int, type: IrType, value: Double): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Double, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Double, value)
 
         fun char(startOffset: Int, endOffset: Int, type: IrType, value: Char): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Char, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Char, value)
 
         fun byte(startOffset: Int, endOffset: Int, type: IrType, value: Byte): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Byte, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Byte, value)
 
         fun short(startOffset: Int, endOffset: Int, type: IrType, value: Short): IrConstImpl =
-            IrConstImpl(null, startOffset, endOffset, type, IrConstKind.Short, value)
+            IrConstImpl(startOffset, endOffset, type, IrConstKind.Short, value)
     }
 }

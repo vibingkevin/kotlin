@@ -7,6 +7,7 @@ package org.jetbrains.sir.lightclasses.utils
 
 import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.KaSession
+import org.jetbrains.kotlin.analysis.api.components.containingModule
 import org.jetbrains.kotlin.analysis.api.renderer.render
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.sir.*
@@ -57,7 +58,6 @@ internal inline fun <reified T : KaFunctionSymbol> SirFromKtSymbol<T>.translateP
                 type = sirType,
                 origin = KotlinParameterOrigin.ValueParameter(parameter),
                 isVariadic = parameter.isVararg,
-                kotlinName = parameter.name.asString(),
             )
         }
     }
@@ -87,7 +87,6 @@ internal inline fun <reified T : KaCallableSymbol> SirFromKtSymbol<T>.translateC
             SirParameter(
                 parameterName = parameter.name.identifierOrNullIfSpecial,
                 type = sirType,
-                kotlinName = parameter.name.asString(),
             )
         }
     }

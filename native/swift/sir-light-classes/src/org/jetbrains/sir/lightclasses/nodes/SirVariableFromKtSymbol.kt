@@ -10,7 +10,6 @@ import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.analysis.api.symbols.allOverriddenSymbols
 import org.jetbrains.kotlin.analysis.api.symbols.containingSymbol
 import org.jetbrains.kotlin.name.FqName
-import org.jetbrains.kotlin.name.render
 import org.jetbrains.kotlin.sir.*
 import org.jetbrains.kotlin.sir.builder.buildGetterCopy
 import org.jetbrains.kotlin.sir.builder.buildSetterCopy
@@ -20,12 +19,10 @@ import org.jetbrains.kotlin.sir.providers.generateFunctionBridge
 import org.jetbrains.kotlin.sir.providers.getSirParent
 import org.jetbrains.kotlin.sir.providers.impl.BridgeProvider.BridgeFunctionBuilder
 import org.jetbrains.kotlin.sir.providers.impl.BridgeProvider.BridgeFunctionProxy
-import org.jetbrains.kotlin.sir.providers.sirAvailability
 import org.jetbrains.kotlin.sir.providers.sirDeclarationName
 import org.jetbrains.kotlin.sir.providers.source.KotlinSource
 import org.jetbrains.kotlin.sir.providers.source.kaSymbolOrNull
 import org.jetbrains.kotlin.sir.providers.utils.allRequiredOptIns
-import org.jetbrains.kotlin.sir.providers.utils.deprecatedAnnotation
 import org.jetbrains.kotlin.sir.providers.utils.throwsAnnotation
 import org.jetbrains.kotlin.sir.providers.withSessions
 import org.jetbrains.kotlin.sir.util.SirSwiftModule
@@ -37,6 +34,7 @@ import org.jetbrains.kotlin.utils.addToStdlib.firstIsInstanceOrNull
 import org.jetbrains.kotlin.utils.addToStdlib.ifTrue
 import org.jetbrains.sir.lightclasses.SirFromKtSymbol
 import org.jetbrains.sir.lightclasses.extensions.*
+import org.jetbrains.sir.lightclasses.extensions.documentation
 import org.jetbrains.sir.lightclasses.utils.*
 import org.jetbrains.sir.lightclasses.utils.translateReturnType
 import org.jetbrains.sir.lightclasses.utils.translatedAttributes
@@ -88,21 +86,17 @@ internal abstract class SirAbstractVariableFromKtSymbol(
             it.parent = this@SirAbstractVariableFromKtSymbol
         }
     }
-    override val setter: SirSetter? by lazyWithSessions {
+    override val setter: SirSetter? by lazy {
         (ktSymbol as? KaPropertySymbol)
-            ?.takeIf { it.setter?.sirAvailability()?.visibility == SirVisibility.PUBLIC }
-            ?.takeUnless { it.setter?.deprecatedAnnotation?.level == DeprecationLevel.HIDDEN }
+            ?.takeIf { it.setter?.visibility == KaSymbolVisibility.PUBLIC }
             ?.let {
                 it.setter?.let { SirSetterFromKtSymbol(it, sirSession) }
                     ?: if (!it.isVal) DefaultSetter(it, sirSession) else null
             }
-            ?.apply { parent = this@SirAbstractVariableFromKtSymbol } as SirSetter?
+            ?.apply { parent = this@SirAbstractVariableFromKtSymbol }
     }
-    private val kdocElements: KDocElements? by lazyWithSessions {
-        KDocElements(this)
-    }
-    override val documentation: String? by lazyWithSessions {
-        translateDocumentation(kdocElements)
+    override val documentation: String? by lazy {
+        ktSymbol.documentation()
     }
 
     override var parent: SirDeclarationParent
@@ -118,7 +112,6 @@ internal abstract class SirAbstractVariableFromKtSymbol(
                 add(SirAttribute.NonOverride)
             }
             replaceOrAddPropagatedUnavailability { type.unavailableTypes }
-            addDocumentationVisibility(kdocElements)
         }
     }
 
@@ -230,14 +223,14 @@ internal abstract class SirAbstractGetter(
         val variable = variable
         val propName = variable?.kotlinPropertyName
         buildList {
-            addAll(proxy.createSirBridges(nonVirtualTargetMethod = null, forwardCall))
+            addAll(proxy.createSirBridges(forwardCall))
 
             if (variable != null && propName != null && !isUnavailable) {
                 if (variable.accessorNeedsNonVirtualForwardBridge() && !variable.isAbstractKotlinProperty) {
                     add(proxy.createDirectDispatchForwardBridge("<get-$propName>", forwardCall))
                 }
                 if (variable.accessorNeedsReverseBridge()) {
-                    val tryPrefix = if (errorType != SirType.never) "try " else ""
+                    val tryPrefix = if (errorType != SirType.never) "try! " else ""
                     val swiftName = variable.name
                     addAll(
                         proxy.createReverseSirBridges(
@@ -277,7 +270,7 @@ internal class SirGetterFromKtSymbol(
     sirSession: SirSession,
 ) : SirAbstractGetter(sirSession), SirFromKtSymbol<KaPropertyGetterSymbol> {
     override val origin: SirOrigin by lazy { KotlinSource(ktSymbol) }
-    override val documentation: String? get() = null
+    override val documentation: String? by lazy { ktSymbol.documentation() }
     override val attributes: List<SirAttribute> by lazy { this.translatedAttributes }
     override val errorType: SirType get() = if (ktSymbol.throwsAnnotation != null) SirType.any else SirType.never
 }
@@ -337,7 +330,7 @@ internal abstract class SirAbstractSetter(
         val variable = variable
         val propName = variable?.kotlinPropertyName
         buildList {
-            addAll(proxy.createSirBridges(nonVirtualTargetMethod = null, forwardCall))
+            addAll(proxy.createSirBridges(forwardCall))
 
             if (variable != null && propName != null && !isUnavailable) {
                 if (variable.accessorNeedsNonVirtualForwardBridge() && !variable.isAbstractKotlinProperty) {
@@ -383,7 +376,7 @@ internal class SirSetterFromKtSymbol(
     sirSession: SirSession,
 ) : SirAbstractSetter(sirSession), SirFromKtSymbol<KaPropertySetterSymbol> {
     override val origin: SirOrigin by lazy { KotlinSource(ktSymbol) }
-    override val documentation: String? get() = null
+    override val documentation: String? by lazy { ktSymbol.documentation() }
     override val attributes: List<SirAttribute> by lazy { this.translatedAttributes }
 }
 
@@ -418,7 +411,7 @@ context(_: KaSession, _: SirSession)
 private fun SirVariable.reverseBridgeTargetClassFqName(): String =
     kaSymbolOrNull<KaVariableSymbol>()
         ?.containingSymbol
-        ?.let { (it as? KaNamedClassSymbol)?.classId?.asSingleFqName()?.render() }
+        ?.let { (it as? KaNamedClassSymbol)?.classId?.asSingleFqName()?.asString() }
         ?: ""
 
 context(_: KaSession, sirSession: SirSession)

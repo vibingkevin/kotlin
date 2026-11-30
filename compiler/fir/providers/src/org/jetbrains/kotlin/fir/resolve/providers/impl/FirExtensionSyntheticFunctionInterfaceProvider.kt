@@ -34,6 +34,7 @@ import org.jetbrains.kotlin.fir.scopes.FirKotlinScopeProvider
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.toFirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.*
+import org.jetbrains.kotlin.fir.types.impl.ConeTypeParameterTypeImpl
 import org.jetbrains.kotlin.name.*
 import org.jetbrains.kotlin.resolve.ReturnValueStatus
 import org.jetbrains.kotlin.types.Variance
@@ -230,7 +231,7 @@ abstract class FirSyntheticFunctionInterfaceProviderBase(
                         returnValueStatus = ReturnValueStatus.MustUse
                     }
                     val typeArguments = typeParameters.map {
-                        ConeTypeParameterType(it.symbol.toLookupTag(), false).toFirResolvedTypeRef()
+                        ConeTypeParameterTypeImpl(it.symbol.toLookupTag(), false).toFirResolvedTypeRef()
                     }
 
                     fun createSuperType(kind: FunctionTypeKind): FirResolvedTypeRef {
@@ -297,7 +298,7 @@ abstract class FirSyntheticFunctionInterfaceProviderBase(
         }
     }
 
-    private fun FunctionTypeKind.classId(arity: Int): ClassId = ClassId(packageFqName, numberedClassName(arity))
+    private fun FunctionTypeKind.classId(arity: Int) = ClassId(packageFqName, numberedClassName(arity))
 
     companion object {
         @FirSymbolProviderInternals

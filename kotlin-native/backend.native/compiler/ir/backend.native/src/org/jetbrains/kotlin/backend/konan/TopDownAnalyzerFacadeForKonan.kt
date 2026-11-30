@@ -5,7 +5,6 @@
 
 package org.jetbrains.kotlin.backend.konan
 
-import org.jetbrains.kotlin.K1Deprecation
 import org.jetbrains.kotlin.analyzer.AnalysisResult
 import org.jetbrains.kotlin.backend.konan.driver.phases.FrontendContext
 import org.jetbrains.kotlin.builtins.functions.functionInterfacePackageFragmentProvider
@@ -17,16 +16,17 @@ import org.jetbrains.kotlin.context.MutableModuleContextImpl
 import org.jetbrains.kotlin.context.ProjectContext
 import org.jetbrains.kotlin.descriptors.PackageFragmentProvider
 import org.jetbrains.kotlin.descriptors.impl.ModuleDependenciesImpl
-import org.jetbrains.kotlin.descriptors.impl.ModuleDescriptorImpl
 import org.jetbrains.kotlin.descriptors.konan.isNativeStdlib
-import org.jetbrains.kotlin.library.metadata.*
-import org.jetbrains.kotlin.library.metadata.impl.KlibResolvedModuleDescriptorsFactoryImpl
+import org.jetbrains.kotlin.library.metadata.CurrentKlibModuleOrigin
+import org.jetbrains.kotlin.library.metadata.KlibMetadataFactories
+import org.jetbrains.kotlin.library.metadata.NullFlexibleTypeDeserializer
 import org.jetbrains.kotlin.name.Name
-import org.jetbrains.kotlin.platform.konan.NativePlatforms
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.resolve.*
 import org.jetbrains.kotlin.resolve.extensions.AnalysisHandlerExtension
+import org.jetbrains.kotlin.K1Deprecation
 import org.jetbrains.kotlin.resolve.lazy.declarations.FileBasedDeclarationProviderFactory
+import org.jetbrains.kotlin.konan.file.File as KlibFile
 
 @OptIn(K1Deprecation::class)
 internal object TopDownAnalyzerFacadeForKonan {
@@ -39,33 +39,15 @@ internal object TopDownAnalyzerFacadeForKonan {
 
         val projectContext = ProjectContext(config.project, "TopDownAnalyzer for Konan")
 
-        val builtIns = KonanBuiltIns(projectContext.storageManager)
-        val module = ModuleDescriptorImpl(
-                moduleName,
-                projectContext.storageManager,
-                builtIns,
-                capabilities = mapOf(
-                        KlibModuleOrigin.CAPABILITY to CurrentKlibModuleOrigin,
-                        @OptIn(K1Deprecation::class)
-                        ImplicitIntegerCoercion.MODULE_CAPABILITY to CurrentKlibModuleOrigin.isCInteropLibrary()
-                ),
-                platform = NativePlatforms.unspecifiedNativePlatform
-        )
-        builtIns.builtInsModule = module
+        val module = nativeFactories.DefaultDescriptorFactory.createDescriptorAndNewBuiltIns(
+                moduleName, projectContext.storageManager, origin = CurrentKlibModuleOrigin)
         val moduleContext = MutableModuleContextImpl(module, projectContext)
 
-        val resolvedModuleDescriptors = KlibResolvedModuleDescriptorsFactoryImpl(nativeFactories.DefaultDeserializedDescriptorFactory).createResolved2(
-                // Note: The order of libraries is not important except for stdlib, which should go the first.
-                libraries = config.resolvedLibraries.getFullList(),
-                storageManager = projectContext.storageManager,
-                builtIns = module.builtIns,
-                languageVersionSettings = config.languageVersionSettings,
-                friendModuleFiles = config.friendModuleFiles, // TODO(KT-61096): Read friend paths from `LoadedNativeKlibs.friends`
-                refinesModuleFiles = config.refinesModuleFiles,
-                includedLibraryFiles = config.loadedKlibs.included.map { it.path }.toSet(),
-                additionalDependencyModules = listOf(module),
-                isForMetadataCompilation = config.metadataKlib
-        )
+        val resolvedModuleDescriptors = nativeFactories.DefaultResolvedDescriptorsFactory.createResolved(
+                config.resolvedLibraries, projectContext.storageManager, module.builtIns, config.languageVersionSettings,
+                config.friendModuleFiles, config.refinesModuleFiles,
+                config.includedLibraries.map { KlibFile(it.path) }.toSet(), listOf(module),
+                isForMetadataCompilation = config.metadataKlib)
 
         val additionalPackages = mutableListOf<PackageFragmentProvider>()
         if (!module.isNativeStdlib()) {

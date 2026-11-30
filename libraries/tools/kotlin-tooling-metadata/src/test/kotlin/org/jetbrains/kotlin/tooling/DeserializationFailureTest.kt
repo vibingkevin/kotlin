@@ -6,7 +6,7 @@
 package org.jetbrains.kotlin.tooling
 
 import org.intellij.lang.annotations.Language
-import kotlin.test.Test
+import org.junit.Test
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 

@@ -9,6 +9,7 @@ import org.jetbrains.kotlin.analysis.api.KaExperimentalApi
 import org.jetbrains.kotlin.analysis.api.KaIdeApi
 import org.jetbrains.kotlin.analysis.api.KaImplementationDetail
 import org.jetbrains.kotlin.analysis.api.KaSession
+import org.jetbrains.kotlin.analysis.api.components.buildSubstitutor
 import org.jetbrains.kotlin.analysis.api.internals.internals
 import org.jetbrains.kotlin.analysis.api.symbols.KaClassSymbol
 import org.jetbrains.kotlin.analysis.api.symbols.KaTypeParameterSymbol
@@ -18,9 +19,6 @@ import org.jetbrains.kotlin.analysis.api.symbols.KaTypeParameterSymbol
  *
  * Usually, [buildSubstitutor] should be preferred to build a new substitutor from scratch.
  *
- * When [mappings] is empty, returns [KaSubstitutor.Empty].
- * To build [KaSubstitutor.Empty] specifically, use [emptySubstitutor].
- *
  * @see KaSubstitutor
  */
 @KaExperimentalApi
@@ -29,30 +27,6 @@ public fun createSubstitutor(mappings: Map<KaTypeParameterSymbol, KaType>): KaSu
     @OptIn(KaImplementationDetail::class)
     return internals.substitutorProvider.createSubstitutor(mappings)
 }
-
-/**
- * Builds a new [KaSubstitutor] from substitutions specified inside [build].
- *
- * When no mappings are provided in [build], returns [KaSubstitutor.Empty].
- * To build [KaSubstitutor.Empty] specifically, use [emptySubstitutor].
- */
-@KaExperimentalApi
-context(session: KaSession)
-public fun buildSubstitutor(build: KaSubstitutorBuilder.() -> Unit): KaSubstitutor {
-    @OptIn(KaImplementationDetail::class)
-    return internals.substitutorProvider.buildSubstitutor(build)
-}
-
-/**
- * Creates [KaSubstitutor.Empty], i.e., a substitutor without any mappings.
- */
-@KaExperimentalApi
-context(session: KaSession)
-public val emptySubstitutor: KaSubstitutor.Empty
-    get() {
-        @OptIn(KaImplementationDetail::class)
-        return internals.substitutorProvider.emptySubstitutor()
-    }
 
 /**
  * Creates a [KaSubstitutor] based on the inheritance relationship between [subClass] and [superClass]. [subClass] must inherit from

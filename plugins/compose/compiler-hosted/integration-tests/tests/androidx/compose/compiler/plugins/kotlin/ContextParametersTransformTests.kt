@@ -21,8 +21,11 @@ import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.config.LanguageVersionSettingsImpl
 import org.jetbrains.kotlin.config.languageVersionSettings
-import org.junit.jupiter.api.Test
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.JUnit4
 
+@RunWith(JUnit4::class)
 class ContextParametersTransformTests : AbstractIrTransformTest() {
     override fun CompilerConfiguration.updateConfiguration() {
         put(ComposeConfiguration.SOURCE_INFORMATION_ENABLED_KEY, true)
@@ -30,8 +33,7 @@ class ContextParametersTransformTests : AbstractIrTransformTest() {
             languageVersion = languageVersionSettings.languageVersion,
             apiVersion = languageVersionSettings.apiVersion,
             specificFeatures = mapOf(
-                LanguageFeature.ContextParameters to LanguageFeature.State.ENABLED,
-                LanguageFeature.CallableReferencesToContextual to LanguageFeature.State.ENABLED,
+                LanguageFeature.ContextParameters to LanguageFeature.State.ENABLED
             )
         )
     }
@@ -317,44 +319,6 @@ class ContextParametersTransformTests : AbstractIrTransformTest() {
                 state: T,
                 content: @Composable (T) -> Unit
             ) {
-            }
-        """
-    )
-
-    @Test
-    fun testFunctionReference() = contextReceivers(
-        """
-            class Foo { }
-
-            context(foo: Foo)
-            @Composable
-            fun A(a: Int) { }
-
-            context(foo: Foo)
-            @Composable
-            fun String.B(a: Int) { }
-
-            @Composable
-            fun Foo.ExtA(a: Int) { }
-
-            @Composable
-            fun Caller(foo: Foo, block: @Composable context(Foo) (Int) -> Unit) {
-                with(foo) {
-                    block(10)
-                }
-            }
-        """,
-        """
-            @Composable
-            fun Test(foo: Foo) {
-                with(foo) {
-                    val refA: @Composable (Int) -> Unit = ::A
-                    refA(42)
-                    Caller(foo, Foo::ExtA)
-
-                    val refB: @Composable String.(Int) -> Unit = String::B
-                    "Hello".refB(42)
-                }
             }
         """
     )

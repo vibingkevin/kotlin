@@ -7,7 +7,7 @@
 
 package org.jetbrains.kotlin.tooling.core
 
-import kotlin.test.Test
+import org.junit.Test
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
 

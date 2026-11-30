@@ -185,25 +185,27 @@ fun refineScriptCompilationConfiguration(
         script,
         collectedData,
         knownVirtualFileSources,
+        ktFileSource,
         definition
     )
 }
 
 fun refineScriptCompilationConfiguration(
     compilationConfiguration: ScriptCompilationConfiguration,
-    sourceCode: SourceCode,
+    script: SourceCode,
     collectedData: ScriptCollectedData,
     knownVirtualFileSources: MutableMap<String, VirtualFileScriptSource>?,
+    ktFileSource: KtFileScriptSource,
     definition: ScriptDefinition,
 ): ResultWithDiagnostics<ScriptCompilationConfigurationWrapper> =
-    compilationConfiguration.refineOnAnnotations(sourceCode, collectedData)
+    compilationConfiguration.refineOnAnnotations(script, collectedData)
         .onSuccess {
-            it.refineBeforeCompiling(sourceCode, collectedData)
+            it.refineBeforeCompiling(script, collectedData)
         }.onSuccess {
             it.resolveImportsToVirtualFiles(knownVirtualFileSources)
         }.onSuccess {
             ScriptCompilationConfigurationWrapper(
-                sourceCode,
+                ktFileSource,
                 it.adjustByDefinition(definition)
             ).asSuccess()
         }

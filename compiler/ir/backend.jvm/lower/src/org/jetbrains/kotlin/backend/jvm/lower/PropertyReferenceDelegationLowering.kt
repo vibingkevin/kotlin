@@ -24,7 +24,6 @@ import org.jetbrains.kotlin.ir.builders.irBlock
 import org.jetbrains.kotlin.ir.builders.irExprBody
 import org.jetbrains.kotlin.ir.builders.irGet
 import org.jetbrains.kotlin.ir.builders.irGetField
-import org.jetbrains.kotlin.ir.builders.typeOperator
 import org.jetbrains.kotlin.ir.declarations.*
 import org.jetbrains.kotlin.ir.expressions.*
 import org.jetbrains.kotlin.ir.expressions.impl.IrCompositeImpl
@@ -59,14 +58,9 @@ internal class PropertyReferenceDelegationLowering(val context: JvmBackendContex
     }
 }
 
-// For now, the lowering does nothing with contextual references
-private val IrRichPropertyReference.isContextual: Boolean
-    get() = contextParametersCount > 0
-
 private class PropertyReferenceDelegationTransformer(val context: JvmBackendContext) : IrElementTransformerVoid() {
 
-    // A stable bound receiver doesn't need to be stored in a field and can be reevaluated every time an accessor is called.
-    // Every expression shape accepted here must be copyable by `IrExpression.remapReceiver`:
+    // Some receivers don't need to be stored in fields and can be reevaluated every time an accessor is called:
     private fun IrExpression?.canInline(visibleScopes: Set<IrDeclarationParent>): Boolean = when (this) {
         null -> true
         is IrGetValue -> {
@@ -85,12 +79,6 @@ private class PropertyReferenceDelegationTransformer(val context: JvmBackendCont
             val callee = symbol.owner
             callee.isFinalDefaultValGetter && callee.fileParentOrNull.let { it != null && it in visibleScopes }
                     && arguments.all { it.canInline(visibleScopes) }
-        }
-        is IrTypeOperatorCall -> {
-            // Implicit casts (e.g. coming from smart casts) cannot fail and have no side effects. Unsafe casts of stable
-            // arguments are deterministic, and the initializer block generated below evaluates them once at the position of
-            // the original delegate construction, so reevaluations in accessors cannot fail if initialization succeeded:
-            (operator == IrTypeOperator.IMPLICIT_CAST || operator == IrTypeOperator.CAST) && argument.canInline(visibleScopes)
         }
         else -> {
             // Constants and singleton object accesses are always stable:
@@ -124,8 +112,7 @@ private class PropertyReferenceDelegationTransformer(val context: JvmBackendCont
             irExprBody(irBlock {
                 +delegateReference.getterFunction.inline(
                     getter,
-                    createAccessorArgumentsList(getter, delegateReference.getterFunction, isGetter = true, receiverProvider),
-                    moveBody = false,
+                    createAccessorArgumentsList(getter, delegateReference.getterFunction, isGetter = true, receiverProvider)
                 )
             })
         }
@@ -140,8 +127,7 @@ private class PropertyReferenceDelegationTransformer(val context: JvmBackendCont
         return irExprBody(irBlock {
             +delegateSetter.inline(
                 setter,
-                createAccessorArgumentsList(setter, delegateSetter, isGetter = false, receiverProvider),
-                moveBody = false,
+                createAccessorArgumentsList(setter, delegateSetter, isGetter = false, receiverProvider)
             )
         })
     }
@@ -161,22 +147,7 @@ private class PropertyReferenceDelegationTransformer(val context: JvmBackendCont
             if (boundReceiverOrNull != null) add(createTmpVariable(boundReceiverOrNull.deepCopyWithSymbols(accessor)))
             if (size + (if (isGetter) 0 else 1) < delegateAccessor.parameters.size) {
                 val unboundReceiver = accessor.getReceiverParameterOrNull()
-                if (unboundReceiver != null) {
-                    add(
-                        createTmpVariable(
-                            /**
-                             * This implicit cast is needed so that [org.jetbrains.kotlin.backend.jvm.lower.SyntheticAccessorLowering]
-                             * correctly selects the parent class for the synthetic accessor.
-                             */
-                            typeOperator(
-                                delegateAccessor.parameters.first().type,
-                                irGet(unboundReceiver),
-                                IrTypeOperator.IMPLICIT_CAST,
-                                unboundReceiver.type
-                            )
-                        )
-                    )
-                }
+                if (unboundReceiver != null) add(unboundReceiver)
             }
             if (setterParam != null) add(setterParam)
         }.also {
@@ -187,9 +158,9 @@ private class PropertyReferenceDelegationTransformer(val context: JvmBackendCont
     }
 
     private fun IrProperty.transform(): List<IrDeclaration>? {
-        val delegate = getRichPropertyReferenceForOptimizableDelegatedProperty()?.takeUnless { it.isContextual } ?: return null
+        val delegate = getRichPropertyReferenceForOptimizableDelegatedProperty() ?: return null
         val oldField = backingField ?: return null
-        val boundValueOrNull = delegate.boundValues.singleOrNull()?.transform(this@PropertyReferenceDelegationTransformer, null)
+        val boundValueOrNull = delegate.singleBoundValueOrNull?.transform(this@PropertyReferenceDelegationTransformer, null)
         backingField = boundValueOrNull?.takeIf { !it.canInline(parents.toSet()) }?.let {
             context.irFactory.buildField {
                 updateFrom(oldField)
@@ -270,11 +241,10 @@ private class PropertyReferenceDelegationTransformer(val context: JvmBackendCont
         val delegate = declaration.delegate
         val delegateInitializer = delegate?.initializer
         if (delegateInitializer !is IrRichPropertyReference ||
-            delegateInitializer.isContextual ||
             !declaration.getter.returnsResultOfStdlibCall ||
             declaration.setter?.returnsResultOfStdlibCall == false
         ) return super.visitLocalDelegatedProperty(declaration)
-        val receiver = delegateInitializer.boundValues.singleOrNull()?.let { receiver ->
+        val receiver = delegateInitializer.singleBoundValueOrNull?.let { receiver ->
             with(delegate) {
                 buildVariable(parent, startOffset, endOffset, origin, name, receiver.type)
             }.apply {

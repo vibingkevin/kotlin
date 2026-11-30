@@ -3,8 +3,6 @@
 
 FROM debian:12.11-slim
 
-ARG MAVEN_VERSION="3.9.12"
-
 RUN apt-get update \
     && apt-get install -y locales \
     && localedef -i en_US -c -f UTF-8 -A /usr/share/locale/locale.alias en_US.UTF-8
@@ -17,19 +15,11 @@ RUN apt-get install -y git \
     && apt-get install -y libnspr4 \
     && apt-get install -y libatomic1 # native library for nodejs
 
-RUN apt-get update && apt-get install -y \
-    libgl1 \
-    libgl1-mesa-glx \
-    libx11-6 \
-    libxcb1 \
-    libxext6 \
-    libxrender1
-
 RUN rm -rf /var/lib/apt/lists/*
 
 RUN mkdir -p /usr/lib/jvm
 
-RUN curl https://corretto.aws/downloads/resources/8.502.07.1/amazon-corretto-8.502.07.1-linux-x64.tar.gz | tar -xz -C /usr/lib/jvm
+RUN curl https://corretto.aws/downloads/resources/8.392.08.1/amazon-corretto-8.392.08.1-linux-x64.tar.gz | tar -xz -C /usr/lib/jvm
 
 RUN curl https://corretto.aws/downloads/resources/11.0.26.4.1/amazon-corretto-11.0.26.4.1-linux-x64.tar.gz | tar -xz -C /usr/lib/jvm
 
@@ -39,12 +29,8 @@ RUN curl https://corretto.aws/downloads/resources/21.0.1.12.1/amazon-corretto-21
 
 RUN curl https://corretto.aws/downloads/resources/25.0.2.10.1/amazon-corretto-25.0.2.10.1-linux-x64.tar.gz | tar -xz -C /usr/lib/jvm
 
-RUN curl https://download.java.net/java/early_access/valhalla/27/1/openjdk-27-jep401ea3+1-1_linux-x64_bin.tar.gz | tar -xz -C /usr/lib/jvm
-
-RUN curl -L https://gds.oracle.com/download/graal/25i2/latest/graalvm-jdk-25i2-25_linux-x64_bin.tar.gz | tar -xz -C /usr/lib/jvm
-
 # New naming conventions
-ENV JDK8=/usr/lib/jvm/amazon-corretto-8.502.07.1-linux-x64 \
+ENV JDK8=/usr/lib/jvm/amazon-corretto-8.392.08.1-linux-x64 \
     JDK11=/usr/lib/jvm/amazon-corretto-11.0.26.4.1-linux-x64 \
     JDK17=/usr/lib/jvm/amazon-corretto-17.0.9.8.1-linux-x64 \
     JDK21=/usr/lib/jvm/amazon-corretto-21.0.1.12.1-linux-x64 \
@@ -62,17 +48,14 @@ ENV JDK_11_0=$JDK11 \
     JDK_21_0=$JDK21 \
     JDK_25_0=$JDK25
 
-ENV JDK_VALHALLA=/usr/lib/jvm/jdk-27
-ENV JDK_NATIVE_IMAGE=/usr/lib/jvm/graalvm-25.2.4+7.1
-
 ENV JAVA_HOME=$JDK_17_0
 ENV PATH="$PATH:$JAVA_HOME/bin"
 # this affects Maven builds in scripts/build-kotlin-maven.sh
 ENV MAVEN_JAVA_HOME=$JDK_11_0
 
-RUN curl "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz" | tar -xz -C /usr/lib
+RUN curl "https://archive.apache.org/dist/maven/maven-3/3.8.1/binaries/apache-maven-3.8.1-bin.tar.gz" | tar -xz -C /usr/lib
 
-ENV M2_HOME=/usr/lib/apache-maven-${MAVEN_VERSION} \
+ENV M2_HOME=/usr/lib/apache-maven-3.8.1 \
     MAVEN_OPTS="-Xmx2G"
 
 ENV MAVEN_HOME=$M2_HOME

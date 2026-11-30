@@ -19,20 +19,20 @@ import org.jetbrains.kotlin.fir.resolve.providers.firProvider
 import org.jetbrains.kotlin.fir.serialization.FirKLibSerializerExtension
 import org.jetbrains.kotlin.fir.serialization.serializeSingleFirFile
 import org.jetbrains.kotlin.library.*
+import org.jetbrains.kotlin.library.metadata.KlibMetadataHeaderFlags
 import org.jetbrains.kotlin.library.metadata.KlibMetadataProtoBuf
-import org.jetbrains.kotlin.library.metadata.addMetadataFlagsToHeader
 import org.jetbrains.kotlin.util.metadataVersion
 import kotlin.io.path.absolute
 
 object MetadataKlibInMemorySerializerPhase : PipelinePhase<MetadataFrontendPipelineArtifact, MetadataInMemorySerializationArtifact>(
     name = "MetadataKlibInMemorySerializerPhase",
-    preActions = setOf(PerformanceNotifications.KlibMetadataWritingStarted),
+    preActions = setOf(PerformanceNotifications.KlibWritingStarted),
     postActions = setOf(CheckCompilationErrors.CheckDiagnosticCollector)
 ) {
     override fun executePhase(input: MetadataFrontendPipelineArtifact): MetadataInMemorySerializationArtifact {
         (val firResult = frontendOutput, val configuration, val _ = sourceFiles) = input
         val metadataVersion = configuration.metadataVersion()
-        val fragments = mutableMapOf<String, MutableList<ByteArray>>()
+        val fragments = mutableMapOf<String, MutableList<SerializedFirFile>>()
 
         val analysisResult = firResult.outputs
         for (output in analysisResult) {
@@ -53,17 +53,19 @@ object MetadataKlibInMemorySerializerPhase : PipelinePhase<MetadataFrontendPipel
                     languageVersionSettings,
                 )
                 fragments.getOrPut(firFile.packageFqName.asString()) { mutableListOf() }
-                    .add(packageFragment.toByteArray())
+                    .add(SerializedFirFile(firFile.name, packageFragment.toByteArray(), firFile.sourceFile?.path))
             }
         }
 
         val header = KlibMetadataProtoBuf.Header.newBuilder()
         header.moduleName = analysisResult.last().session.moduleData.name.asString()
 
-        addMetadataFlagsToHeader(header, configuration.languageVersionSettings)
+        if (configuration.languageVersionSettings.isPreRelease()) {
+            header.flags = KlibMetadataHeaderFlags.PRE_RELEASE
+        }
 
         val fragmentNames = mutableListOf<String>()
-        val fragmentParts = mutableListOf<List<ByteArray>>()
+        val fragmentParts = mutableListOf<List<SerializedFirFile>>()
 
         for ([fqName, fragment] in fragments.entries.sortedBy { it.key }) {
             fragmentNames += fqName
@@ -72,7 +74,7 @@ object MetadataKlibInMemorySerializerPhase : PipelinePhase<MetadataFrontendPipel
         }
 
         val module = header.build().toByteArray()
-        val serializedMetadata = SerializedMetadata(module, fragmentParts, fragmentNames, metadataVersion.toArray())
+        val serializedMetadata = SerializedFirMetadata(module, fragmentParts, fragmentNames, metadataVersion.toArray())
         return MetadataInMemorySerializationArtifact(serializedMetadata, configuration)
     }
 }
@@ -80,7 +82,7 @@ object MetadataKlibInMemorySerializerPhase : PipelinePhase<MetadataFrontendPipel
 object MetadataKlibFileWriterPhase : PipelinePhase<MetadataInMemorySerializationArtifact, MetadataSerializationArtifact>(
     name = "MetadataKlibFileWriterPhase",
     preActions = setOf(),
-    postActions = setOf(PerformanceNotifications.KlibMetadataWritingFinished, CheckCompilationErrors.CheckDiagnosticCollector)
+    postActions = setOf(PerformanceNotifications.KlibWritingFinished, CheckCompilationErrors.CheckDiagnosticCollector)
 ) {
     override fun executePhase(input: MetadataInMemorySerializationArtifact): MetadataSerializationArtifact {
         val destDir = input.configuration.metadataDestinationDirectory!!

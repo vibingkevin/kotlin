@@ -5,8 +5,7 @@
 
 package org.jetbrains.kotlin.backend.konan.objcexport
 
-import java.nio.file.Path
-import kotlin.io.path.writeLines
+import org.jetbrains.kotlin.konan.file.File
 
 // For now, the object is pretty dumb.
 // Later it will accept an object with ObjC declarations instead of lines.
@@ -14,8 +13,8 @@ class ObjCHeaderWriter {
     fun write(
         headerName: String,
         headerLines: List<String>,
-        headersDirectory: Path,
+        headersDirectory: File,
     ) {
-        headersDirectory.resolve(headerName).writeLines(headerLines)
+        headersDirectory.child(headerName).writeLines(headerLines)
     }
 }

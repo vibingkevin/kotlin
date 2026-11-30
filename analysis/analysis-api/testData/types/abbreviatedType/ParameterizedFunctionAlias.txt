@@ -134,7 +134,8 @@ KaFunctionType:
     hasFlexibleNullability: false
   annotations: []
   classId: kotlin/Function1
-  contextParameterTypes: []
+  contextReceivers: []
+  hasContextReceivers: false
   hasReceiver: false
   isReflectType: false
   isSuspend: false

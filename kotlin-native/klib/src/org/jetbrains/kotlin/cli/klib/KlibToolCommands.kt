@@ -5,21 +5,21 @@
 
 package org.jetbrains.kotlin.cli.klib
 
+import org.jetbrains.kotlin.K1Deprecation
 import org.jetbrains.kotlin.backend.common.DumpIrReferenceRenderingAsSignatureStrategy
-import org.jetbrains.kotlin.backend.common.IdSignaturesExtractorFromRegularKlib
+import org.jetbrains.kotlin.backend.common.IrSignaturesExtractor
 import org.jetbrains.kotlin.backend.common.serialization.IrInterningService
 import org.jetbrains.kotlin.backend.common.serialization.IrModuleDeserializer
 import org.jetbrains.kotlin.backend.common.serialization.NonLinkingIrInlineFunctionDeserializer
-import org.jetbrains.kotlin.backend.konan.serialization.IdSignaturesExtractorFromCInteropKlib
 import org.jetbrains.kotlin.backend.konan.serialization.KonanIdSignaturer
 import org.jetbrains.kotlin.backend.konan.serialization.KonanManglerDesc
 import org.jetbrains.kotlin.backend.konan.serialization.KonanManglerIr
 import org.jetbrains.kotlin.cli.klib.KlibToolArgumentsParserResult.ParsedArguments
+import org.jetbrains.kotlin.ir.ObsoleteDescriptorBasedAPI
 import org.jetbrains.kotlin.ir.declarations.impl.IrFactoryImpl
 import org.jetbrains.kotlin.ir.declarations.impl.IrFileImpl
+import org.jetbrains.kotlin.ir.declarations.impl.IrModuleFragmentImpl
 import org.jetbrains.kotlin.ir.symbols.impl.IrFileSymbolImpl
-import org.jetbrains.kotlin.ir.types.defaultTypeWithoutArguments
-import org.jetbrains.kotlin.ir.types.makeNullable
 import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.konan.library.components.bitcode
 import org.jetbrains.kotlin.konan.target.KonanTarget
@@ -28,11 +28,13 @@ import org.jetbrains.kotlin.library.abi.*
 import org.jetbrains.kotlin.library.components.inlinableFunctionsIr
 import org.jetbrains.kotlin.library.components.ir
 import org.jetbrains.kotlin.library.components.metadata
-import org.jetbrains.kotlin.library.metadata.isCInteropLibrary
+import org.jetbrains.kotlin.library.metadata.kotlinLibrary
 import org.jetbrains.kotlin.library.metadata.parseModuleHeader
 import org.jetbrains.kotlin.library.metadata.parsePackageFragment
 import org.jetbrains.kotlin.name.FqName
-import org.jetbrains.kotlin.name.StandardClassIds
+import org.jetbrains.kotlin.psi2ir.descriptors.IrBuiltInsOverDescriptors
+import org.jetbrains.kotlin.psi2ir.generators.TypeTranslatorImpl
+import org.jetbrains.kotlin.types.error.ErrorModuleDescriptor
 import org.jetbrains.kotlin.utils.Printer
 import org.jetbrains.kotlin.utils.addToStdlib.runIf
 import java.util.*
@@ -54,17 +56,11 @@ internal sealed class KlibToolCommand(
 
     protected fun KotlinIrSignatureVersion?.checkSupportedInLibrary(library: KotlinLibrary): Boolean {
         if (this != null) {
-            if (library.isCInteropLibrary()) {
-                // C-interop libraries basically support all versions of signatures,
-                // as the signatures are anyway generated on the fly.
-                return true
-            }
-
             val supportedSignatureVersions = library.versions.irSignatureVersions
             if (this !in supportedSignatureVersions) {
                 output.logError(
-                        "Signature version ${this.number} is not supported in library ${library.path}." +
-                                " Supported versions: ${supportedSignatureVersions.joinToString { it.number.toString() }}"
+                    "Signature version ${this.number} is not supported in library ${library.path}." +
+                                        " Supported versions: ${supportedSignatureVersions.joinToString { it.number.toString() }}"
                 )
                 return false
             }
@@ -103,7 +99,7 @@ internal class Info(output: KlibToolOutput, args: ParsedArguments) : KlibToolCom
         }.sorted()
 
         val manifestProperties: SortedMap<String, String> = args.library.manifestProperties.entries
-                .associateTo(sortedMapOf()) { it.key.toString() to it.value.toString() }
+            .associateTo(sortedMapOf()) { it.key.toString() to it.value.toString() }
 
         output.appendLine("Full path: ${args.library.path.toRealPath()}")
         output.appendLine("Module name (metadata): ${metadataHeader.moduleName}")
@@ -151,6 +147,7 @@ internal class Info(output: KlibToolOutput, args: ParsedArguments) : KlibToolCom
 }
 
 internal class DumpIr(output: KlibToolOutput, args: ParsedArguments) : KlibToolCommand(output, args) {
+    @OptIn(ObsoleteDescriptorBasedAPI::class, K1Deprecation::class)
     override fun execute() {
         if (!checkLibraryHasIr(args.library)) return
 
@@ -159,29 +156,38 @@ internal class DumpIr(output: KlibToolOutput, args: ParsedArguments) : KlibToolC
             output.logWarning("using a non-default signature version in \"dump-ir\" is not supported yet")
         }
 
-        val moduleDescriptor = createFakeModuleDescriptor(args.library)
-        val symbolTable = SymbolTable(KonanIdSignaturer(KonanManglerDesc), IrFactoryImpl)
+        val module = ModuleDescriptorLoader(output).load(args.library) ?: return
 
-        val linker = KlibToolIrLinker(output, symbolTable)
-        val irFragment = linker.deserializeFullModule(moduleDescriptor, args.library)
+        val idSignaturer = KonanIdSignaturer(KonanManglerDesc)
+        val symbolTable = SymbolTable(idSignaturer, IrFactoryImpl)
+        val typeTranslator = TypeTranslatorImpl(symbolTable, ModuleDescriptorLoader.languageVersionSettings, module)
+        val irBuiltIns = IrBuiltInsOverDescriptors(module.builtIns, typeTranslator, symbolTable)
+
+        val linker = KlibToolIrLinker(output, module, symbolTable)
+        module.allDependencyModules.forEach {
+            linker.deserializeOnlyHeaderModule(it, it.kotlinLibrary)
+        }
+        val irFragment = linker.deserializeFullModule(module, args.library)
+        linker.init(null)
         linker.modulesWithReachableTopLevels.forEach(IrModuleDeserializer::deserializeReachableDeclarations)
 
         val dumpOptions = DumpIrTreeOptions(
-                printSignatures = true,
-                filePathRenderer = { _, fullPath ->
-                    // Similar to logic in IrFileEntryPathRelativizer.getRelativePath()
-                    args.relativePathBases.firstNotNullOfOrNull { pathPrefix ->
-                        runIf(fullPath.startsWith(pathPrefix)) { fullPath.removePrefix(pathPrefix) }
-                    } ?: fullPath
-                },
-                referenceRenderingStrategy = DumpIrReferenceRenderingAsSignatureStrategy(KonanManglerIr)
+            printSignatures = true,
+            filePathRenderer = { _, fullPath ->
+                // Similar to logic in IrFileEntryPathRelativizer.getRelativePath()
+                args.relativePathBases.firstNotNullOfOrNull { pathPrefix ->
+                    runIf(fullPath.startsWith(pathPrefix)) { fullPath.removePrefix(pathPrefix) }
+                } ?: fullPath
+            },
+            referenceRenderingStrategy = DumpIrReferenceRenderingAsSignatureStrategy(KonanManglerIr)
         )
 
-        output.append(irFragment.dumpOrFail(dumpOptions))
+        output.append(irFragment.dump(dumpOptions))
     }
 }
 
 internal class DumpIrInlinableFunctions(output: KlibToolOutput, args: ParsedArguments) : KlibToolCommand(output, args) {
+    @OptIn(ObsoleteDescriptorBasedAPI::class, K1Deprecation::class)
     override fun execute() {
         if (!checkLibraryHasIr(args.library)) return
 
@@ -196,24 +202,25 @@ internal class DumpIrInlinableFunctions(output: KlibToolOutput, args: ParsedArgu
             output.logWarning("using a non-default signature version in \"dump-ir-inlinable-functions\" is not supported yet")
         }
 
+        val module = ModuleDescriptorLoader(output).load(args.library) ?: return
+
         val idSignaturer = KonanIdSignaturer(KonanManglerDesc)
         val symbolTable = SymbolTable(idSignaturer, IrFactoryImpl)
+        val typeTranslator = TypeTranslatorImpl(symbolTable, ModuleDescriptorLoader.languageVersionSettings, module)
+        val irBuiltIns = IrBuiltInsOverDescriptors(module.builtIns, typeTranslator, symbolTable)
 
         val moduleDeserializer = NonLinkingIrInlineFunctionDeserializer.ModuleDeserializer(
                 inlinableFunctionsIr = inlinableFunctionsIr,
                 detachedSymbolTable = symbolTable,
                 irInterner = IrInterningService(),
-                irFactory = symbolTable.irFactory,
-                anyNType = symbolTable.referenceClass(StandardClassIds.Any.toIdSignature()).defaultTypeWithoutArguments.makeNullable(),
-                unitType = symbolTable.referenceClass(StandardClassIds.Unit.toIdSignature()).defaultTypeWithoutArguments,
-                nothingType = symbolTable.referenceClass(StandardClassIds.Nothing.toIdSignature()).defaultTypeWithoutArguments,
+                irBuiltIns = irBuiltIns,
         )
 
         val dummyIrFile = IrFileImpl(
                 fileEntry = NaiveSourceBasedFileEntryImpl(name = "<unknown>"),
                 symbol = IrFileSymbolImpl(),
                 packageFqName = FqName.ROOT,
-                module = IrErrorModuleFragment
+                module = IrModuleFragmentImpl(ErrorModuleDescriptor)
         )
 
         val dumpOptions = DumpIrTreeOptions(
@@ -224,7 +231,7 @@ internal class DumpIrInlinableFunctions(output: KlibToolOutput, args: ParsedArgu
         val irDumps: List<String> = moduleDeserializer.reversedSignatureIndex.keys.mapNotNull { signature: IdSignature ->
             val preprocessedFunction = moduleDeserializer.deserializeInlineFunction(signature, dummyIrFile, dummyIrFile.module)
                     ?: return@mapNotNull null
-            val irDump = preprocessedFunction.dumpOrFail(dumpOptions)
+            val irDump = preprocessedFunction.dump(dumpOptions)
             val irDumpFirstLine = irDump.substringBefore(Printer.LINE_SEPARATOR)
             irDumpFirstLine to irDump
         }.sortedBy { /* irDumpFirstLine */ it.first }.map { /* irDump */ it.second }
@@ -248,8 +255,8 @@ internal class DumpAbi(output: KlibToolOutput, args: ParsedArguments) : KlibTool
             val abiSignatureVersion = AbiSignatureVersion.resolveByVersionNumber(signatureVersion.number)
             if (!abiSignatureVersion.isSupportedByAbiReader) {
                 output.logError(
-                        "Signature version ${signatureVersion.number} is not supported by the KLIB ABI reader." +
-                                " Supported versions: ${AbiSignatureVersion.allSupportedByAbiReader.joinToString { it.versionNumber.toString() }}"
+                    "Signature version ${signatureVersion.number} is not supported by the KLIB ABI reader." +
+                            " Supported versions: ${AbiSignatureVersion.allSupportedByAbiReader.joinToString { it.versionNumber.toString() }}"
                 )
                 return
             }
@@ -257,19 +264,19 @@ internal class DumpAbi(output: KlibToolOutput, args: ParsedArguments) : KlibTool
             abiSignatureVersion
         } ?: run {
             val versionsSupportedByAbiReader: Map<Int, AbiSignatureVersion> = AbiSignatureVersion.allSupportedByAbiReader
-                    .associateBy { it.versionNumber }
+                .associateBy { it.versionNumber }
 
             val abiSignatureVersion = args.library.versions.irSignatureVersions
-                    .map { it.number }
-                    .sortedDescending()
-                    .firstNotNullOfOrNull { versionsSupportedByAbiReader[it] }
+                .map { it.number }
+                .sortedDescending()
+                .firstNotNullOfOrNull { versionsSupportedByAbiReader[it] }
 
             if (abiSignatureVersion == null) {
                 output.logError(
-                        "There is no signature version that would be both supported in library ${args.library.path}" +
-                                " and by the KLIB ABI reader. Supported versions in the library:" +
-                                " ${args.library.versions.irSignatureVersions.joinToString { it.number.toString() }}" +
-                                ". Supported versions by the KLIB ABI reader: ${AbiSignatureVersion.allSupportedByAbiReader.joinToString { it.versionNumber.toString() }}"
+                    "There is no signature version that would be both supported in library ${args.library.path}" +
+                            " and by the KLIB ABI reader. Supported versions in the library:" +
+                            " ${args.library.versions.irSignatureVersions.joinToString { it.number.toString() }}" +
+                            ". Supported versions by the KLIB ABI reader: ${AbiSignatureVersion.allSupportedByAbiReader.joinToString { it.versionNumber.toString() }}"
                 )
                 return
             }
@@ -278,15 +285,15 @@ internal class DumpAbi(output: KlibToolOutput, args: ParsedArguments) : KlibTool
         }
 
         LibraryAbiRenderer.render(
-                libraryAbi = LibraryAbiReader.readAbiInfo(args.library.path.absolute().toFile()),
-                output = output,
-                settings = AbiRenderingSettings(
-                        renderedSignatureVersion = abiSignatureVersion,
-                        renderManifest = false,
-                        renderDeclarations = true,
-                        indentationString = "    ",
+            libraryAbi = LibraryAbiReader.readAbiInfo(args.library.path.absolute().toFile()),
+            output = output,
+            settings = AbiRenderingSettings(
+                renderedSignatureVersion = abiSignatureVersion,
+                renderManifest = false,
+                renderDeclarations = true,
+                indentationString = "    ",
 
-                        )
+                )
         )
     }
 }
@@ -297,22 +304,25 @@ internal class DumpMetadata(output: KlibToolOutput, args: ParsedArguments) : Kli
     }
 }
 
-internal class DumpSignatures(output: KlibToolOutput, args: ParsedArguments) : KlibToolCommand(output, args) {
+internal class DumpMetadataSignatures(output: KlibToolOutput, args: ParsedArguments) : KlibToolCommand(output, args) {
     override fun execute() {
-        if (!args.signatureVersion.checkSupportedInLibrary(args.library)) return
+        // Don't call `checkSupportedInLibrary()` - the signatures are anyway generated on the fly.
 
         val idSignatureRenderer = args.signatureVersion.getMostSuitableSignatureRenderer() ?: return
 
-        val signaturesExtractor = when {
-            args.library.isCInteropLibrary() -> IdSignaturesExtractorFromCInteropKlib(args.library)
-            args.library.ir != null -> IdSignaturesExtractorFromRegularKlib(args.library)
-            else -> {
-                output.logError("This library does not have IR and is not a C-interop library: ${args.library.path}")
-                return
-            }
-        }
+        val module = ModuleDescriptorLoader(output).load(args.library) ?: return
 
-        val signatures = with(signaturesExtractor) {
+        DescriptorSignaturesRenderer(output, idSignatureRenderer).render(module)
+    }
+}
+
+internal class DumpIrSignatures(output: KlibToolOutput, args: ParsedArguments) : KlibToolCommand(output, args) {
+    override fun execute() {
+        if (!checkLibraryHasIr(args.library) || !args.signatureVersion.checkSupportedInLibrary(args.library)) return
+
+        val idSignatureRenderer = args.signatureVersion.getMostSuitableSignatureRenderer() ?: return
+
+        val signatures = with(IrSignaturesExtractor(args.library)) {
             if (args.onlyTopLevelSignatures) extractOnlyTopLevelPublicSignatures() else extractAllPublicSignatures()
         }
 

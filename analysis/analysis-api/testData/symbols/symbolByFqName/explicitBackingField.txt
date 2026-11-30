@@ -1,5 +1,4 @@
 KaBackingFieldSymbol:
-  anchorPsi: KtBackingField
   annotations: []
   callableId: null
   contextParameters: []
@@ -17,8 +16,6 @@ KaBackingFieldSymbol:
   name: field
   origin: PROPERTY_BACKING_FIELD
   owningProperty: KaKotlinPropertySymbol(one/Test.foo)
-  psi: KtBackingField
-  realPsi: KtBackingField
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -29,7 +26,6 @@ KaBackingFieldSymbol:
         type: kotlin/String
     ]
     type: kotlin/collections/MutableList<kotlin/String>
-  typeParameters: []
   visibility: PRIVATE
   getDispatchReceiver(): KaUsualClassType:
     annotations: []

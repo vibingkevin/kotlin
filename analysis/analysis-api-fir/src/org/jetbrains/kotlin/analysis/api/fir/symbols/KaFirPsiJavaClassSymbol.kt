@@ -1,11 +1,12 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. and Kotlin Programming Language contributors.
+ * Copyright 2010-2024 JetBrains s.r.o. and Kotlin Programming Language contributors.
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
 package org.jetbrains.kotlin.analysis.api.fir.symbols
 
 import com.intellij.psi.PsiClass
+import com.intellij.psi.PsiElement
 import org.jetbrains.kotlin.analysis.api.annotations.KaAnnotationList
 import org.jetbrains.kotlin.analysis.api.base.KaContextReceiver
 import org.jetbrains.kotlin.analysis.api.fir.KaFirSession
@@ -20,6 +21,7 @@ import org.jetbrains.kotlin.analysis.api.types.KaType
 import org.jetbrains.kotlin.analysis.low.level.api.fir.api.resolveToFirSymbol
 import org.jetbrains.kotlin.analysis.low.level.api.fir.util.classId
 import org.jetbrains.kotlin.asJava.classes.lazyPub
+import org.jetbrains.kotlin.descriptors.Visibility
 import org.jetbrains.kotlin.fir.declarations.FirTypeParameter
 import org.jetbrains.kotlin.fir.java.classKind
 import org.jetbrains.kotlin.fir.java.modality
@@ -34,33 +36,19 @@ import org.jetbrains.kotlin.name.Name
  * Implements [KaNamedClassSymbol] for a Java class. The underlying [firSymbol] is built lazily and only when needed. Many simple
  * properties are computed from the given [PsiClass] instead of [firSymbol]. This improves performance when "slow" properties don't need to
  * be accessed.
- *
- * **Note**: the class is designed only for [org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin.Java]
- * and not for [org.jetbrains.kotlin.fir.declarations.FirDeclarationOrigin.Enhancement]
  */
-internal class KaFirPsiJavaClassSymbol private constructor(
+internal class KaFirPsiJavaClassSymbol(
     override val backingPsi: PsiClass,
     override val analysisSession: KaFirSession,
-    override val lazyFirSymbol: Lazy<FirRegularClassSymbol>,
 ) : KaFirNamedClassSymbolBase<PsiClass>() {
-    constructor(
-        backingPsi: PsiClass,
-        analysisSession: KaFirSession,
-        firSymbol: FirRegularClassSymbol? = null,
-    ) : this(
-        backingPsi = backingPsi,
-        analysisSession = analysisSession,
-        lazyFirSymbol = firSymbol?.let(::lazyOf) ?: lazyPub {
-            backingPsi.resolveToFirSymbol(analysisSession.resolutionFacade)
-        }
-    )
-
     /**
      * [javaClass] is used to defer some properties to the compiler's view of a Java class.
      */
     private val javaClass: JavaClass = JavaClassImpl(
         JavaElementSourceFactory.getInstance(analysisSession.project).createPsiSource(backingPsi)
     )
+
+    override val psi: PsiElement get() = withValidityAssertion { backingPsi }
 
     override val name: Name get() = withValidityAssertion { javaClass.name }
 
@@ -90,6 +78,10 @@ internal class KaFirPsiJavaClassSymbol private constructor(
 
     override val visibility: KaSymbolVisibility
         get() = withValidityAssertion { javaClass.visibility.asKaSymbolVisibility }
+
+    @Deprecated("Use 'visibility' instead", level = DeprecationLevel.HIDDEN)
+    override val compilerVisibility: Visibility
+        get() = withValidityAssertion { javaClass.visibility }
 
     override val isInner: Boolean
         get() = withValidityAssertion { classId.outerClassId != null && !javaClass.isStatic }
@@ -145,6 +137,10 @@ internal class KaFirPsiJavaClassSymbol private constructor(
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
     // Slow Operations (requiring access to the underlying FIR class symbol)
     ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    override val lazyFirSymbol: Lazy<FirRegularClassSymbol> = lazyPub {
+        backingPsi.resolveToFirSymbol(analysisSession.resolutionFacade)
+    }
+
     override val annotations: KaAnnotationList
         get() = withValidityAssertion {
             if (hasAnnotations) KaFirAnnotationListForDeclaration.create(firSymbol, builder)

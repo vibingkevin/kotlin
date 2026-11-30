@@ -1,5 +1,5 @@
 KtArrayAccessExpression(128,134): 'm["a"]'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

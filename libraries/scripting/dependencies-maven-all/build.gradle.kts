@@ -7,7 +7,7 @@ description = "Shaded Maven dependencies resolver"
 
 val jarBaseName = the<BasePluginExtension>().archivesName
 
-val embedded = configurations.embedded.get()
+val embedded by configurations
 
 embedded.apply {
     exclude("org.slf4j", "slf4j-api")
@@ -15,11 +15,12 @@ embedded.apply {
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
 
-val proguardLibraryJars = configurations.create("proguardLibraryJars") {
+val proguardLibraryJars by configurations.creating {
     attributes {
         attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage.JAVA_RUNTIME))
         attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements.JAR))
@@ -41,11 +42,7 @@ dependencies {
     embedded("org.apache.maven:maven-core:3.9.16")
     embedded(libs.apache.commons.io)
 
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter.api)
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
-
+    testImplementation(libs.junit4)
     testRuntimeOnly("org.slf4j:slf4j-nop:1.7.36")
     testImplementation(project(":kotlin-scripting-dependencies-maven-all"))
 
@@ -64,10 +61,6 @@ publish()
 sourcesJar()
 javadocJar()
 
-tasks.test {
-    useJUnitPlatform()
-}
-
 val mavenPackagesToRelocate = listOf(
     "org.eclipse",
     "org.codehaus",
@@ -78,7 +71,7 @@ val mavenPackagesToRelocate = listOf(
     "org.sonatype"
 )
 
-val relocatedJar = tasks.register<ShadowJar>("relocatedJar") {
+val relocatedJar by task<ShadowJar> {
     configurations = listOf(embedded)
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     destinationDirectory.set(layout.buildDirectory.dir("libs"))
@@ -93,7 +86,7 @@ val relocatedJar = tasks.register<ShadowJar>("relocatedJar") {
     }
 }
 
-val normalizeComponentsXmlEndings = tasks.register("normalizeComponentsXmlEndings") {
+val normalizeComponentsXmlEndings by tasks.registering {
     dependsOn(relocatedJar)
     val outputFile = layout.buildDirectory.file("$name/${ComponentsXmlResourceTransformer.COMPONENTS_XML_PATH}")
     val relocatedJarFile = relocatedJar.map { it.singleOutputFile(layout) }
@@ -111,7 +104,7 @@ val normalizeComponentsXmlEndings = tasks.register("normalizeComponentsXmlEnding
     }
 }
 
-val normalizedJar = tasks.register<Jar>("normalizeJar") {
+val normalizedJar by task<Jar> {
     dependsOn(relocatedJar)
     dependsOn(normalizeComponentsXmlEndings)
 
@@ -130,7 +123,7 @@ val normalizedJar = tasks.register<Jar>("normalizeJar") {
     }
 }
 
-val proguard = tasks.register<CacheableProguardTask>("proguard") {
+val proguard by task<CacheableProguardTask> {
     dependsOn(normalizedJar)
     configuration("dependencies-maven.pro")
 
@@ -164,7 +157,7 @@ val proguard = tasks.register<CacheableProguardTask>("proguard") {
     )
 }
 
-val resultJar = tasks.register<Jar>("resultJar") {
+val resultJar by task<Jar> {
     val pack = if (kotlinBuildProperties.proguard) proguard else normalizedJar
     dependsOn(pack)
     setupPublicJar(jarBaseName)

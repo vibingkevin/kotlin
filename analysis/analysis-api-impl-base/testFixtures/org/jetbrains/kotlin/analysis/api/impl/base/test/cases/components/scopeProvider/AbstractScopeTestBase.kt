@@ -33,7 +33,6 @@ abstract class AbstractScopeTestBase : AbstractSymbolByFqNameTest() {
         }
     }
 
-    context(_: KaSession)
-    override fun collectSymbols(ktFile: KtFile, testServices: TestServices): SymbolsData =
+    override fun KaSession.collectSymbols(ktFile: KtFile, testServices: TestServices): SymbolsData =
         SymbolsData(getSymbolsFromScope(getScope(ktFile, testServices)).toList())
 }

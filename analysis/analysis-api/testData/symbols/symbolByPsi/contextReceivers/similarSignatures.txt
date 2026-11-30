@@ -1,5 +1,4 @@
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: A
   classKind: CLASS
@@ -16,8 +15,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: A
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -33,7 +30,6 @@ KaNamedClassSymbol:
   importableFqName: A
 
 KaNamedClassSymbol:
-  anchorPsi: KtClass
   annotations: []
   classId: B
   classKind: CLASS
@@ -50,8 +46,6 @@ KaNamedClassSymbol:
   modality: FINAL
   name: B
   origin: SOURCE
-  psi: KtClass
-  realPsi: KtClass
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -67,12 +61,10 @@ KaNamedClassSymbol:
   importableFqName: B
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /tooo
   contextParameters: [
     KaContextParameterSymbol:
-      anchorPsi: KtContextReceiver
       annotations: []
       callableId: null
       contextParameters: []
@@ -88,14 +80,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: A
       origin: SOURCE
-      psi: KtContextReceiver
-      realPsi: KtContextReceiver
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: A
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(similarSignatures.kt)
       getContainingJvmClassName: SimilarSignaturesKt
@@ -130,8 +119,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: tooo
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -146,16 +133,13 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: tooo
   importableFqName: tooo
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /tooo
   contextParameters: [
     KaContextParameterSymbol:
-      anchorPsi: KtContextReceiver
       annotations: []
       callableId: null
       contextParameters: []
@@ -171,14 +155,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: B
       origin: SOURCE
-      psi: KtContextReceiver
-      realPsi: KtContextReceiver
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: B
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(similarSignatures.kt)
       getContainingJvmClassName: SimilarSignaturesKt
@@ -213,8 +194,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: tooo
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -229,16 +208,13 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: tooo
   importableFqName: tooo
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /tooo
   contextParameters: [
     KaContextParameterSymbol:
-      anchorPsi: KtContextReceiver
       annotations: []
       callableId: null
       contextParameters: []
@@ -254,14 +230,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: A
       origin: SOURCE
-      psi: KtContextReceiver
-      realPsi: KtContextReceiver
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: A
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(similarSignatures.kt)
       getContainingJvmClassName: SimilarSignaturesKt
@@ -269,7 +242,6 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaContextParameterSymbol:
-      anchorPsi: KtContextReceiver
       annotations: []
       callableId: null
       contextParameters: []
@@ -285,14 +257,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: B
       origin: SOURCE
-      psi: KtContextReceiver
-      realPsi: KtContextReceiver
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: B
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(similarSignatures.kt)
       getContainingJvmClassName: SimilarSignaturesKt
@@ -333,8 +302,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: tooo
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -349,16 +316,13 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: tooo
   importableFqName: tooo
 
 KaNamedFunctionSymbol:
-  anchorPsi: KtNamedFunction
   annotations: []
   callableId: /tooo
   contextParameters: [
     KaContextParameterSymbol:
-      anchorPsi: KtContextReceiver
       annotations: []
       callableId: null
       contextParameters: []
@@ -374,14 +338,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: B
       origin: SOURCE
-      psi: KtContextReceiver
-      realPsi: KtContextReceiver
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: B
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(similarSignatures.kt)
       getContainingJvmClassName: SimilarSignaturesKt
@@ -389,7 +350,6 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaContextParameterSymbol:
-      anchorPsi: KtContextReceiver
       annotations: []
       callableId: null
       contextParameters: []
@@ -405,14 +365,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: A
       origin: SOURCE
-      psi: KtContextReceiver
-      realPsi: KtContextReceiver
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: A
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: KaFileSymbol(similarSignatures.kt)
       getContainingJvmClassName: SimilarSignaturesKt
@@ -453,8 +410,6 @@ KaNamedFunctionSymbol:
   modality: FINAL
   name: tooo
   origin: SOURCE
-  psi: KtNamedFunction
-  realPsi: KtNamedFunction
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -469,5 +424,4 @@ KaNamedFunctionSymbol:
   getContainingModule: KaSourceModule "Sources of main"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: tooo
   importableFqName: tooo

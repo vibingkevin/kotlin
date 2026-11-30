@@ -24,27 +24,28 @@ import org.jetbrains.kotlin.native.interop.indexer.*
  *
  * TODO: use libclang to implement?
  */
-fun Type.getStringRepresentation(): String = when (this) {
+fun Type.getStringRepresentation(language: Language? = null): String = when (this) {
     VoidType -> "void"
     CharType -> "char"
     CBoolType -> "_Bool"
+    CPPBoolType -> "bool"
     ObjCBoolType -> "BOOL"
     is IntegerType -> this.spelling
     is FloatingType -> this.spelling
 
     is VectorType -> this.spelling
-    is PointerType -> getPointerTypeStringRepresentation(this.pointeeType)
-    is ArrayType -> getPointerTypeStringRepresentation(this.elemType)
+    is PointerType -> getPointerTypeStringRepresentation(this.pointeeType, language)
+    is ArrayType -> getPointerTypeStringRepresentation(this.elemType, language)
 
     is RecordType -> this.decl.spelling
 
     is EnumType -> if (this.def.isAnonymous) {
-        this.def.baseType.getStringRepresentation()
+        this.def.baseType.getStringRepresentation(language)
     } else {
         this.def.spelling
     }
 
-    is Typedef -> this.def.aliased.getStringRepresentation()
+    is Typedef -> this.def.aliased.getStringRepresentation(language)
 
     is ObjCPointer -> when (this) {
         is ObjCIdType -> "id$protocolQualifier"
@@ -57,19 +58,26 @@ fun Type.getStringRepresentation(): String = when (this) {
     else -> throw NotImplementedError()
 }
 
-fun getPointerTypeStringRepresentation(pointee: Type): String =
-        (getStringRepresentationOfPointee(pointee) ?: "void") + "*"
+fun getPointerTypeStringRepresentation(pointee: Type, language: Language? = null): String =
+        (getStringRepresentationOfPointee(pointee, language) ?: "void") + "*"
 
-private fun getStringRepresentationOfPointee(type: Type): String? {
+private fun getStringRepresentationOfPointee(type: Type, language: Language? = null): String? {
     val unwrapped = type.unwrapTypedefs()
 
     return when (unwrapped) {
         is PrimitiveType -> unwrapped.getStringRepresentation()
-        is PointerType -> getStringRepresentationOfPointee(unwrapped.pointeeType)?.plus("*")
+        is PointerType -> getStringRepresentationOfPointee(unwrapped.pointeeType, language)?.plus("*")
         is RecordType -> if (unwrapped.decl.isAnonymous || unwrapped.decl.spelling == "struct __va_list_tag") {
             null
         } else {
             unwrapped.decl.spelling
+        }
+        // cpp support:
+        // Enum pointer and enum reference types are converted to enum pointer instead of Void*
+        is EnumType -> {
+            if (language != Language.CPP) null
+            else if (unwrapped.def.isAnonymous) unwrapped.def.baseType.getStringRepresentation()
+            else unwrapped.def.spelling
         }
         else -> null
     }

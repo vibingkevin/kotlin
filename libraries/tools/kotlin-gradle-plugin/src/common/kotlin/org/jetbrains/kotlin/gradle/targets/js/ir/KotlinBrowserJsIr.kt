@@ -14,6 +14,8 @@ import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
 import org.jetbrains.kotlin.gradle.targets.js.testing.karma.KotlinKarma
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpack
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
+import org.jetbrains.kotlin.gradle.targets.wasm.internal.isWasm
+import org.jetbrains.kotlin.gradle.targets.wasm.nodejs.WasmNodeJsRootExtension
 import org.jetbrains.kotlin.gradle.utils.withType
 import javax.inject.Inject
 
@@ -25,7 +27,17 @@ abstract class KotlinBrowserJsIr @Inject constructor(target: KotlinJsIrTarget) :
         get() = "Run all ${target.name} tests inside browser using karma and webpack"
 
     override fun configureTestDependencies(test: KotlinJsTest, binary: JsIrBinary) {
-        test.dependsOnNpmTooling(binary.compilation)
+        with(nodeJsEnvSpec) {
+            test.dependsOn(project.nodeJsSetupTaskProvider)
+        }
+        test.dependsOn(nodeJsRoot.packageManagerExtension.map { it.postInstallTasks })
+        test.dependsOn(
+            nodeJsRoot.npmInstallTaskProvider,
+        )
+        if (target.isWasm) {
+            test.dependsOn((nodeJsRoot as WasmNodeJsRootExtension).toolingInstallTaskProvider)
+        }
+
         test.dependsOn(binary.linkSyncTask)
     }
 
@@ -73,15 +85,10 @@ abstract class KotlinBrowserJsIr @Inject constructor(target: KotlinJsIrTarget) :
             }
     }
 
-    private val testDsl: Lazy<KotlinJsBrowserTestImpl> = lazy {
-        project.objects.createKotlinJsBrowserTestImpl(target.compilations.getByName(TEST_COMPILATION_NAME))
-    }
-
-    override val test: KotlinJsBrowserTestDsl get() = testDsl.value
+    override val test: KotlinJsBrowserTestDsl = project.objects
+        .createKotlinJsBrowserTestImpl(target.compilations.getByName(TEST_COMPILATION_NAME))
 
     override fun test(body: Action<KotlinJsBrowserTestDsl>) = body.execute(test)
-
-    internal fun usedJsBrowserTestDsl() = testDsl.isInitialized()
 
     companion object {
         internal const val WEBPACK_TASK_NAME = "webpack"

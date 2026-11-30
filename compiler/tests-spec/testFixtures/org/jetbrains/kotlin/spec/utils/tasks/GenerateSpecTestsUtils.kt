@@ -13,12 +13,18 @@ import java.nio.file.Files
 // `baseDir` is used in Kotlin plugin from IJ infra
 fun detectDirsWithTestsMapFileOnly(dirName: String, baseDir: String = "."): List<String> {
     val excludedDirs = mutableListOf<String>()
+    val root = File("${baseDir}/$SPEC_TESTDATA_PATH/$dirName")
 
-    File("${baseDir}/$SPEC_TESTDATA_PATH/$dirName").walkTopDown().forEach { file ->
-        val listFiles = Files.walk(file.toPath()).filter(Files::isRegularFile)
+    root.walkTopDown().forEach { file ->
+        if (!file.isDirectory) return@forEach
 
-        if (file.isDirectory && listFiles?.allMatch { it.endsWith(TESTS_MAP_FILENAME) } == true) {
-            val relativePath = file.relativeTo(File("${baseDir}/$SPEC_TESTDATA_PATH/$dirName")).path
+        // Files.walk must be closed; otherwise directory streams leak and can hit "Too many open files".
+        val onlyTestsMap = Files.walk(file.toPath()).use { stream ->
+            stream.filter(Files::isRegularFile).allMatch { it.endsWith(TESTS_MAP_FILENAME) }
+        }
+
+        if (onlyTestsMap) {
+            val relativePath = file.relativeTo(root).path
 
             if (!excludedDirs.any { relativePath.startsWith(it) }) {
                 excludedDirs.add(relativePath)

@@ -1,0 +1,125 @@
+{
+  "excludedHeaders": [
+    "multimedia/image_framework/image_pixel_map_napi.h",
+    "IPCKit/ipc_kit.h",
+    "StoreKit/module_install.h",
+    "CryptoArchitectureKit/crypto_architecture_kit.h",
+    "hiai_foundation/hiai_aipp_param.h",
+    "hiai_foundation/hiai_helper.h",
+    "hiai_foundation/hiai_options.h",
+    "hiai_foundation/hiai_single_op.h",
+    "hiai_foundation/hiai_tensor.h",
+    "tss2/tss2_common.h",
+    "tss2/tss2_mu.h",
+    "tss2/tss2_sys.h",
+    "tss2/tss2_tcti.h",
+    "tss2/tss2_tpm2_types.h",
+    "tss2/tss2_tctildr.h",
+    "TEEKit/tee/tee_defines.h",
+    "TEEKit/tee/pthread_attr.h",
+    "TEEKit/tee/tee_sharemem_ops.h",
+    "TEEKit/tee/tee_mem_mgmt_api.h",
+    "TEEKit/tee/tee_log.h",
+    "TEEKit/tee/tee_crypto_api.h",
+    "TEEKit/tee/tee_drv_client.h",
+    "TEEKit/tee/tee_time_api.h",
+    "TEEKit/tee/tee_core_api.h",
+    "TEEKit/tee/tee_ext_api.h",
+    "TEEKit/tee/tee_arith_api.h",
+    "TEEKit/tee/tee_trusted_storage_api.h",
+    "TEEKit/tee/tee_object_api.h",
+    "TEEKit/tee/tee_agent.h",
+    "TEEKit/tee/tee_crypto_hal.h",
+    "TEEKit/tee/tee_property_api.h",
+    "vulkan/vulkan_ohos.h"
+  ],
+  "headerToModuleOverride": {
+    "syscap_ndk.h": "Init",
+    "native_buffer/buffer_common.h": "BufferCommon",
+    "arkui/ui_input_event.h": "ArkUI_NativeModule",
+    "network/netmanager_ext/net_ethernet.h": "NetEthernet",
+    "network/netmanager_ext/net_ethernet_type.h": "NetEthernet",
+    "multimedia/player_framework/avmetakeys.h": "AVMediaBase"
+  },
+  "moduleRemap": {
+    "NOTIFICATION": "Notification",
+    "Rcp": "RemoteCommunication"
+  },
+  "moduleNameNormalize": {
+    "resourcemanager": "ResourceManager",
+    "DeviceSecurity": "DeviceSecurityMode",
+    "UsbDdk": "UsbDDK",
+    "ScsiPeripheralDDK": "SCSIPeripheralDDK",
+    "handwrite": "HandWrite",
+    "rawfile": "RawFile",
+    "avmedia_source": "AVMediaSource",
+    "Print": "OH_Print"
+  },
+  "packageOverride": {
+    "JSVM": "platform.ArkRuntime.JSVM",
+    "MuslMalloc": "platform.CStandardLibrary.MuslMalloc",
+    "Notification": "platform.NotificationKit.NOTIFICATION",
+    "ResourceManager": "platform.LocalizationKit.Resourcemanager",
+    "GlobalColorPicker": "platform.PenKit.GlobalColorPicker",
+    "HandWrite": "platform.PenKit.HandWrite",
+    "Drm": "platform.DRMKit.Drm"
+  },
+  "libraryLinkerOptsMap": {
+    "-lnative_aip_retrieval_ndk": "-lnative_aip_retrieval_ndk.z",
+    "-lnative_drm.z": "-lnative_drm",
+    "-lrcp_quic_c": "-lrcp_quic"
+  },
+  "modulesWithoutStandardConfig": [],
+  "moduleLinkerOptsOverride": {
+    "AbilityAccessControl": "-lability_access_control",
+    "Init": "-ldeviceinfo_ndk.z"
+  },
+  "moduleHeadersOverride": {
+    "ArkTS_Napi_NativeModule": [
+      "napi/common.h",
+      "napi/native_api.h",
+      "node_api.h",
+      "node_api_types.h",
+      "js_native_api.h",
+      "js_native_api_types.h"
+    ]
+  },
+  "moduleHeaderFilterOverride": {
+    "ArkTS_Napi_NativeModule": "napi/** node_api.h node_api_types.h js_native_api.h js_native_api_types.h"
+  },
+  "moduleStrictEnums": {
+    "ArkUI_NativeModule": "ArkUI_AnimationStatus",
+    "OH_DisplayManager": "NativeDisplayManager_Rotation",
+    "Input": "InputEvent_AxisType",
+    "HiAppEvent": "OH_HiAppEvent_FrameworkType"
+  },
+  "moduleDefaultDependencies": {
+    "NetConnection": ["posix"],
+    "FFRT": ["posix"],
+    "JSVM": ["posix"],
+    "CloudDisk": ["posix"],
+    "XEngine": ["vulkan", "gles3"],
+    "OHAudio": ["posix"],
+    "GraphicsAccelerate": ["vulkan"],
+    "TeeClient": ["posix"]
+  },
+  "dependencyAllowlist": [
+    "posix",
+    "vulkan",
+    "gles3",
+    "glesCommon",
+    "gles31",
+    "gles32",
+    "egl",
+    "linux",
+    "zlib",
+    "builtin",
+    "iconv",
+    "uv",
+    "direct_render",
+    "video",
+    "sound",
+    "sles",
+    "mtd"
+  ]
+}

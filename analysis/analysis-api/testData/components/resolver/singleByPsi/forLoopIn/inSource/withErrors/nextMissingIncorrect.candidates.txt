@@ -60,10 +60,10 @@ KtForExpression(23,37): 'for(i in f) {}'
     diagnostic = ERROR<NONE_APPLICABLE: None of the following candidates is applicable:
 
     fun Int.next(): Any:
-      Candidate 'fun Int.next(): Any' is inapplicable because of a receiver type mismatch. Actual receiver type is 'Iterator'.
+      Candidate 'fun Int.next(): Any' is inapplicable because of a receiver type mismatch.
 
     fun String.next(): Any:
-      Candidate 'fun String.next(): Any' is inapplicable because of a receiver type mismatch. Actual receiver type is 'Iterator'.>
+      Candidate 'fun String.next(): Any' is inapplicable because of a receiver type mismatch.>
     isInBestCandidates = true
 
   KaInapplicableCallCandidate:
@@ -87,8 +87,8 @@ KtForExpression(23,37): 'for(i in f) {}'
     diagnostic = ERROR<NONE_APPLICABLE: None of the following candidates is applicable:
 
     fun Int.next(): Any:
-      Candidate 'fun Int.next(): Any' is inapplicable because of a receiver type mismatch. Actual receiver type is 'Iterator'.
+      Candidate 'fun Int.next(): Any' is inapplicable because of a receiver type mismatch.
 
     fun String.next(): Any:
-      Candidate 'fun String.next(): Any' is inapplicable because of a receiver type mismatch. Actual receiver type is 'Iterator'.>
+      Candidate 'fun String.next(): Any' is inapplicable because of a receiver type mismatch.>
     isInBestCandidates = true

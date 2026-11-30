@@ -7,11 +7,11 @@
 
 #include "AuxiliaryGCThreads.hpp"
 
-#include "alloc/Allocator.hpp"
+#include "Allocator.hpp"
 #include "Barriers.hpp"
-#include "gcScheduler/GCScheduler.hpp"
-#include "gc/GCState.hpp"
-#include "gc/MarkAndSweepUtils.hpp"
+#include "GCScheduler.hpp"
+#include "GCState.hpp"
+#include "MarkAndSweepUtils.hpp"
 #include "ParallelMark.hpp"
 
 using namespace kotlin;

@@ -196,10 +196,19 @@ class Converter(
                 newHProfObjectId(64)
             }
 
-    fun hprofObjectReferenceId(id: Id): HProfId =
-            hprofObjectId(id).let { hprofId ->
-                kotlinToJavaHprofIdMutableMap.getOrDefault(hprofId, hprofId)
-            }
+    /**
+     * Maps a Kotlin/Native object id to an HProf reference.
+     * A null id or an object missing from the dump becomes NULL.
+     */
+    fun hprofObjectReferenceId(id: Id): HProfId {
+        if (id.long == 0L) return HProfId.NULL
+        if (itemOrNull(id) == null) {
+            return HProfId.NULL
+        }
+        return hprofObjectId(id).let { hprofId ->
+            kotlinToJavaHprofIdMutableMap.getOrDefault(hprofId, hprofId)
+        }
+    }
 
     fun newHProfObjectId(size: Int): HProfId =
             nextFreeHProfObjectAddress
@@ -256,6 +265,8 @@ class Converter(
             hprofIdToStringMutableMap.map { [id, string] -> HProfStringConstant(id, string) }
 
     fun type(id: Id): Type = item(id) as Type
+
+    fun itemOrNull(id: Id): Item? = idToItemMap[id]
 
     fun item(id: Id): Item =
             idToItemMap[id] ?: throw IllegalArgumentException("No item for id: $id")
@@ -329,6 +340,16 @@ class Converter(
         if (SYNTHESIZE_JAVA_LANG_STRINGS) {
             addJavaLangStringIds(memoryDump)
         }
+        addSyntheticClass(
+            ClassName.STABLE_REF,
+            extraClassObjectId(ClassName.OBJECT),
+            listOf(
+                HProfInstanceField(
+                    nameStringId = hprofId("reference"),
+                    type = HProfType.OBJECT
+                )
+            )
+        )
 
         memoryDump.items.forEach { add(it) }
     }
@@ -391,7 +412,26 @@ class Converter(
             is Thread -> addItem(item)
             is GlobalRoot -> addItem(item)
             is ThreadRoot -> addItem(item)
+            is StableRef -> addItem(item)
         }
+    }
+
+    fun addItem(stableRef: StableRef) {
+        // Keep the StableRef address unchanged so it can be matched across languages.
+        val stableRefId = HProfId(stableRef.id.long)
+        hprofHeapDumpRecords.add(
+                HProfInstanceDump(
+                        objectId = stableRefId,
+                        classObjectId = extraClassObjectId(ClassName.STABLE_REF),
+                        byteArray = hprofByteArray {
+                            write(hprofObjectReferenceId(stableRef.objectId))
+                        }))
+        hprofHeapDumpRecords.add(
+                HProfRootJniGlobal(
+                        objectId = stableRefId,
+                        refId = stableRefId
+                )
+        )
     }
 
     fun addItem(extraObject: ExtraObject) {
@@ -556,8 +596,32 @@ class Converter(
     fun hprofDumpRecord(objectItem: ObjectItem): HProfHeapDump.Record {
         val objectId = hprofObjectId(objectItem.id)
         val type = type(objectItem.typeId)
-        val byteArray = objectItem.byteArray
+        val objectBody = type.body as Type.Body.Object
+        val byteArray = if (objectItem.byteArray.size < objectBody.instanceSize) {
+            // After strip, byteArray only contains pointer values in objOffsets order.
+            // Reconstruct the full zero-filled layout with pointers at the correct offsets.
+            reconstructObjectByteArray(objectItem.byteArray, objectBody)
+        } else {
+            objectItem.byteArray
+        }
         return hprofInstanceDump(objectId, type, byteArray)
+    }
+
+    private fun reconstructObjectByteArray(
+            strippedData: ByteArray,
+            objectBody: Type.Body.Object,
+    ): ByteArray {
+        val fullSize = objectBody.instanceSize
+        val result = ByteArray(fullSize) // zero-filled
+        val ptrSize = idSize.byteCount
+        for (i in objectBody.objectOffsets.indices) {
+            val srcOffset = i * ptrSize
+            val dstOffset = objectBody.objectOffsets[i]
+            if (srcOffset + ptrSize <= strippedData.size && dstOffset + ptrSize <= fullSize) {
+                System.arraycopy(strippedData, srcOffset, result, dstOffset, ptrSize)
+            }
+        }
+        return result
     }
 
     fun hprofDumpRecord(arrayItem: ArrayItem): HProfHeapDump.Record {
@@ -568,7 +632,7 @@ class Converter(
 
         val offset = 0
 
-        return if (type.packageName != "kotlin") {
+        return if (!type.packageName.startsWith("kotlin")) {
             throw IllegalArgumentException("Unknown array type package name: ${type.packageName}")
         } else when (type.relativeName) {
             "Array" ->
@@ -577,14 +641,23 @@ class Converter(
             else -> {
                 val [runtimeElementType, hprofElementType] =
                         type.relativeName.primitiveArrayClassNameToElementTypePair()
-                hprofPrimitiveArrayDump(
-                        objectId,
-                        hprofElementType,
-                        byteArray,
-                        offset,
-                        count,
-                        runtimeElementType
-                )
+                if (byteArray.isEmpty() && count > 0) {
+                    HProfPrimitiveArrayDump(
+                            arrayObjectId = objectId,
+                            numberOfElements = count,
+                            arrayElementType = hprofElementType,
+                            byteArray = ByteArray(count * hprofElementType.size),
+                    )
+                } else {
+                    hprofPrimitiveArrayDump(
+                            objectId,
+                            hprofElementType,
+                            byteArray,
+                            offset,
+                            count,
+                            runtimeElementType
+                    )
+                }
             }
         }
     }

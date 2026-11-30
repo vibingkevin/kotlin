@@ -3,7 +3,7 @@
  * Use of this source code is governed by the Apache 2.0 license that can be found in the license/LICENSE.txt file.
  */
 
-@file:Suppress("JUnitTestCaseWithNoTests")
+@file:Suppress("FunctionName", "JUnitTestCaseWithNoTests")
 @file:OptIn(ExperimentalWasmDsl::class)
 
 package org.jetbrains.kotlin.gradle.unitTests
@@ -41,12 +41,12 @@ class KotlinHierarchyDslTest {
         )
 
         assertEquals(
-            stringSetOf("appleMain", "linuxMain", "mingwMain"),
+            stringSetOf("androidNativeMain", "appleMain", "linuxMain", "mingwMain"),
             kotlin.dependingSourceSetNames("nativeMain")
         )
 
         assertEquals(
-            stringSetOf("appleTest", "linuxTest", "mingwTest"),
+            stringSetOf("androidNativeTest", "appleTest", "linuxTest", "mingwTest"),
             kotlin.dependingSourceSetNames("nativeTest")
         )
 
@@ -81,12 +81,12 @@ class KotlinHierarchyDslTest {
         )
 
         assertEquals(
-            stringSetOf("watchosArm64Main", "watchosDeviceArm64Main", "watchosSimulatorArm64Main"),
+            stringSetOf("watchosArm32Main", "watchosArm64Main", "watchosDeviceArm64Main", "watchosSimulatorArm64Main"),
             kotlin.dependingSourceSetNames("watchosMain")
         )
 
         assertEquals(
-            stringSetOf("watchosArm64Test", "watchosDeviceArm64Test", "watchosSimulatorArm64Test"),
+            stringSetOf("watchosArm32Test", "watchosArm64Test", "watchosDeviceArm64Test", "watchosSimulatorArm64Test"),
             kotlin.dependingSourceSetNames("watchosTest")
         )
 
@@ -121,6 +121,16 @@ class KotlinHierarchyDslTest {
         )
 
         assertEquals(
+            stringSetOf("androidNativeArm32Main", "androidNativeArm64Main", "androidNativeX64Main", "androidNativeX86Main"),
+            kotlin.dependingSourceSetNames("androidNativeMain")
+        )
+
+        assertEquals(
+            stringSetOf("androidNativeArm32Test", "androidNativeArm64Test", "androidNativeX64Test", "androidNativeX86Test"),
+            kotlin.dependingSourceSetNames("androidNativeTest")
+        )
+
+        assertEquals(
             stringSetOf("jsMain", "wasmJsMain"),
             kotlin.dependingSourceSetNames("webMain")
         )
@@ -144,6 +154,11 @@ class KotlinHierarchyDslTest {
             commonMain
                 ├── jvmMain
                 ├── nativeMain
+                │   ├── androidNativeMain
+                │   │   ├── androidNativeArm32Main
+                │   │   ├── androidNativeArm64Main
+                │   │   ├── androidNativeX64Main
+                │   │   └── androidNativeX86Main
                 │   ├── appleMain
                 │   │   ├── iosMain
                 │   │   │   ├── iosArm64Main
@@ -155,6 +170,7 @@ class KotlinHierarchyDslTest {
                 │   │   │   ├── tvosArm64Main
                 │   │   │   └── tvosSimulatorArm64Main
                 │   │   └── watchosMain
+                │   │       ├── watchosArm32Main
                 │   │       ├── watchosArm64Main
                 │   │       ├── watchosDeviceArm64Main
                 │   │       └── watchosSimulatorArm64Main
@@ -176,6 +192,11 @@ class KotlinHierarchyDslTest {
             commonTest
                 ├── jvmTest
                 ├── nativeTest
+                │   ├── androidNativeTest
+                │   │   ├── androidNativeArm32Test
+                │   │   ├── androidNativeArm64Test
+                │   │   ├── androidNativeX64Test
+                │   │   └── androidNativeX86Test
                 │   ├── appleTest
                 │   │   ├── iosTest
                 │   │   │   ├── iosArm64Test
@@ -187,6 +208,7 @@ class KotlinHierarchyDslTest {
                 │   │   │   ├── tvosArm64Test
                 │   │   │   └── tvosSimulatorArm64Test
                 │   │   └── watchosTest
+                │   │       ├── watchosArm32Test
                 │   │       ├── watchosArm64Test
                 │   │       ├── watchosDeviceArm64Test
                 │   │       └── watchosSimulatorArm64Test
@@ -282,7 +304,7 @@ class KotlinHierarchyDslTest {
         )
 
         assertEquals(
-            stringSetOf("androidUnitTest", "androidUnitTestDebug", "jvmTest"),
+            stringSetOf("androidUnitTest", "androidUnitTestDebug", "androidUnitTestRelease", "jvmTest"),
             kotlin.dependingSourceSetNames("jvmAndAndroidTest")
         )
 
@@ -349,7 +371,7 @@ class KotlinHierarchyDslTest {
         }
 
         kotlin.linuxX64()
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         kotlin.macosX64()
         kotlin.mingwX64()
 
@@ -510,10 +532,10 @@ class KotlinHierarchyDslTest {
             }
         }
 
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         kotlin.iosX64()
         kotlin.iosArm64()
-        @Suppress("DEPRECATION_ERROR") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
+        @Suppress("DEPRECATION") // fixme: KT-81704 Cleanup tests after apple x64 family deprecation
         kotlin.macosX64()
         kotlin.jvm()
 
@@ -550,6 +572,11 @@ class KotlinHierarchyDslTest {
                         commonMain,
                         jvmMain,
                         nativeMain,
+                        androidNativeMain,
+                        androidNativeArm32Main,
+                        androidNativeArm64Main,
+                        androidNativeX64Main,
+                        androidNativeX86Main,
                         appleMain,
                         iosMain,
                         iosArm64Main,
@@ -561,6 +588,7 @@ class KotlinHierarchyDslTest {
                         tvosArm64Main,
                         tvosSimulatorArm64Main,
                         watchosMain,
+                        watchosArm32Main,
                         watchosArm64Main,
                         watchosDeviceArm64Main,
                         watchosSimulatorArm64Main,
@@ -577,6 +605,11 @@ class KotlinHierarchyDslTest {
                         commonTest,
                         jvmTest,
                         nativeTest,
+                        androidNativeTest,
+                        androidNativeArm32Test,
+                        androidNativeArm64Test,
+                        androidNativeX64Test,
+                        androidNativeX86Test,
                         appleTest,
                         iosTest,
                         iosArm64Test,
@@ -588,6 +621,7 @@ class KotlinHierarchyDslTest {
                         tvosArm64Test,
                         tvosSimulatorArm64Test,
                         watchosTest,
+                        watchosArm32Test,
                         watchosArm64Test,
                         watchosDeviceArm64Test,
                         watchosSimulatorArm64Test,

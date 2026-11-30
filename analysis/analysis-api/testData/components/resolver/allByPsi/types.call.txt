@@ -119,13 +119,12 @@ KtNameReferenceExpression(238,248): 'InnerAlias'
   null
 
 KtCallExpression(251,263): 'InnerClass()'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
       dispatchReceiver = KaImplicitReceiverValue:
         symbol = KaReceiverParameterSymbol:
-          anchorPsi: KtTypeReference
           annotations: []
           callableId: null
           contextParameters: []
@@ -142,14 +141,11 @@ KtCallExpression(251,263): 'InnerClass()'
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaNamedFunctionSymbol(one/two/foo)
-          psi: KtTypeReference
-          realPsi: KtTypeReference
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
             typeArguments: []
             type: one/two/TopLevelClass
-          typeParameters: []
           visibility: PUBLIC
         type = one.two.TopLevelClass
       extensionReceiver = null
@@ -164,13 +160,12 @@ KtCallExpression(251,263): 'InnerClass()'
       valueArgumentMapping = {}
 
 KtNameReferenceExpression(251,261): 'InnerClass'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
       dispatchReceiver = KaImplicitReceiverValue:
         symbol = KaReceiverParameterSymbol:
-          anchorPsi: KtTypeReference
           annotations: []
           callableId: null
           contextParameters: []
@@ -187,14 +182,11 @@ KtNameReferenceExpression(251,261): 'InnerClass'
           name: <receiver>
           origin: SOURCE
           owningCallableSymbol: KaNamedFunctionSymbol(one/two/foo)
-          psi: KtTypeReference
-          realPsi: KtTypeReference
           receiverParameter: null
           returnType: KaUsualClassType:
             annotations: []
             typeArguments: []
             type: one/two/TopLevelClass
-          typeParameters: []
           visibility: PUBLIC
         type = one.two.TopLevelClass
       extensionReceiver = null

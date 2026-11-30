@@ -26,25 +26,25 @@ KtSuperTypeList(122,132): 'MySealed()'
   null
 
 KtSuperTypeCallEntry(122,132): 'MySealed()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): MySealed
     ]
 
 KtConstructorCalleeExpression(122,130): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): MySealed
     ]
 
 KtTypeReference(122,130): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
 
 KtUserType(122,130): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -52,8 +52,7 @@ KtUserType(122,130): 'MySealed'
 KtNameReferenceExpression(122,130): 'MySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -71,25 +70,25 @@ KtSuperTypeList(153,163): 'MySealed()'
   null
 
 KtSuperTypeCallEntry(153,163): 'MySealed()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): MySealed
     ]
 
 KtConstructorCalleeExpression(153,161): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): MySealed
     ]
 
 KtTypeReference(153,161): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
 
 KtUserType(153,161): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -97,8 +96,7 @@ KtUserType(153,161): 'MySealed'
 KtNameReferenceExpression(153,161): 'MySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -116,13 +114,13 @@ KtParameter(175,186): 'a: MySealed'
   null
 
 KtTypeReference(178,186): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
 
 KtUserType(178,186): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -130,8 +128,7 @@ KtUserType(178,186): 'MySealed'
 KtNameReferenceExpression(178,186): 'MySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -149,13 +146,13 @@ KtParameter(214,231): 'b: () -> MySealed'
   null
 
 KtTypeReference(217,231): '() -> MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function0
     ]
 
 KtFunctionType(217,231): '() -> MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function0
     ]
@@ -164,13 +161,13 @@ KtParameterList(217,219): '()'
   null
 
 KtTypeReference(223,231): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
 
 KtUserType(223,231): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -178,8 +175,7 @@ KtUserType(223,231): 'MySealed'
 KtNameReferenceExpression(223,231): 'MySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -203,13 +199,13 @@ KtParameter(250,260): 'b: () -> T'
   null
 
 KtTypeReference(253,260): '() -> T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function0
     ]
 
 KtFunctionType(253,260): '() -> T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Function0
     ]
@@ -218,13 +214,13 @@ KtParameterList(253,255): '()'
   null
 
 KtTypeReference(259,260): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(259,260): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -232,20 +228,19 @@ KtUserType(259,260): 'T'
 KtNameReferenceExpression(259,260): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtTypeReference(263,264): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtUserType(263,264): 'T'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
@@ -253,14 +248,13 @@ KtUserType(263,264): 'T'
 KtNameReferenceExpression(263,264): 'T'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       T
     ]
 
 KtCallExpression(267,273): 'TODO()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -268,8 +262,7 @@ KtCallExpression(267,273): 'TODO()'
 KtNameReferenceExpression(267,271): 'TODO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -293,13 +286,13 @@ KtParameter(286,290): 'x: X'
   null
 
 KtTypeReference(289,290): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtUserType(289,290): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
@@ -307,20 +300,19 @@ KtUserType(289,290): 'X'
 KtNameReferenceExpression(289,290): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtTypeReference(293,294): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtUserType(293,294): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
@@ -328,14 +320,13 @@ KtUserType(293,294): 'X'
 KtNameReferenceExpression(293,294): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtCallExpression(297,303): 'TODO()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -343,8 +334,7 @@ KtCallExpression(297,303): 'TODO()'
 KtNameReferenceExpression(297,301): 'TODO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -362,13 +352,13 @@ KtParameter(314,324): 'b: Boolean'
   null
 
 KtTypeReference(317,324): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
 
 KtUserType(317,324): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -376,8 +366,7 @@ KtUserType(317,324): 'Boolean'
 KtNameReferenceExpression(317,324): 'Boolean'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -394,8 +383,7 @@ KtDotQualifiedExpression(340,350): 'MySealed.X'
 KtNameReferenceExpression(340,348): 'MySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -403,14 +391,13 @@ KtNameReferenceExpression(340,348): 'MySealed'
 KtNameReferenceExpression(349,350): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.X
     ]
 
 KtCallExpression(356,433): 'myRunWithMySealed {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRunWithMySealed(b: () -> MySealed): kotlin.Unit
     ]
@@ -418,8 +405,7 @@ KtCallExpression(356,433): 'myRunWithMySealed {'
 KtNameReferenceExpression(356,373): 'myRunWithMySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRunWithMySealed(b: () -> MySealed): kotlin.Unit
     ]
@@ -445,8 +431,7 @@ KtContainerNode(388,389): 'b'
 KtNameReferenceExpression(388,389): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: kotlin.Boolean
     ]
@@ -455,7 +440,7 @@ KtContainerNodeForControlStructureBody(391,417): 'return@myRunWithMySealed X'
   null
 
 KtReturnExpression(391,417): 'return@myRunWithMySealed X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -466,8 +451,7 @@ KtContainerNode(397,415): '@myRunWithMySealed'
 KtLabelReferenceExpression(397,415): '@myRunWithMySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -475,8 +459,7 @@ KtLabelReferenceExpression(397,415): '@myRunWithMySealed'
 KtNameReferenceExpression(416,417): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.X
     ]
@@ -484,14 +467,13 @@ KtNameReferenceExpression(416,417): 'X'
 KtNameReferenceExpression(426,427): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.Y
     ]
 
 KtCallExpression(439,524): 'myRunWithMySealed {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRunWithMySealed(b: () -> MySealed): kotlin.Unit
     ]
@@ -499,8 +481,7 @@ KtCallExpression(439,524): 'myRunWithMySealed {'
 KtNameReferenceExpression(439,456): 'myRunWithMySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRunWithMySealed(b: () -> MySealed): kotlin.Unit
     ]
@@ -526,8 +507,7 @@ KtContainerNode(471,472): 'b'
 KtNameReferenceExpression(471,472): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: kotlin.Boolean
     ]
@@ -536,7 +516,7 @@ KtContainerNodeForControlStructureBody(474,504): 'return@myRunWithMySealed id(X)
   null
 
 KtReturnExpression(474,504): 'return@myRunWithMySealed id(X)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -547,14 +527,13 @@ KtContainerNode(480,498): '@myRunWithMySealed'
 KtLabelReferenceExpression(480,498): '@myRunWithMySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
 
 KtCallExpression(499,504): 'id(X)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -562,8 +541,7 @@ KtCallExpression(499,504): 'id(X)'
 KtNameReferenceExpression(499,501): 'id'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -577,14 +555,13 @@ KtValueArgument(502,503): 'X'
 KtNameReferenceExpression(502,503): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.X
     ]
 
 KtCallExpression(513,518): 'id(Y)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -592,8 +569,7 @@ KtCallExpression(513,518): 'id(Y)'
 KtNameReferenceExpression(513,515): 'id'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -607,14 +583,13 @@ KtValueArgument(516,517): 'Y'
 KtNameReferenceExpression(516,517): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.Y
     ]
 
 KtCallExpression(530,593): 'myRun<MySealed> {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRun(b: () -> T): T
     ]
@@ -622,8 +597,7 @@ KtCallExpression(530,593): 'myRun<MySealed> {'
 KtNameReferenceExpression(530,535): 'myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRun(b: () -> T): T
     ]
@@ -635,13 +609,13 @@ KtTypeProjection(536,544): 'MySealed'
   null
 
 KtTypeReference(536,544): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
 
 KtUserType(536,544): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -649,8 +623,7 @@ KtUserType(536,544): 'MySealed'
 KtNameReferenceExpression(536,544): 'MySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -676,8 +649,7 @@ KtContainerNode(560,561): 'b'
 KtNameReferenceExpression(560,561): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: kotlin.Boolean
     ]
@@ -686,7 +658,7 @@ KtContainerNodeForControlStructureBody(563,577): 'return@myRun X'
   null
 
 KtReturnExpression(563,577): 'return@myRun X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -697,8 +669,7 @@ KtContainerNode(569,575): '@myRun'
 KtLabelReferenceExpression(569,575): '@myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -706,8 +677,7 @@ KtLabelReferenceExpression(569,575): '@myRun'
 KtNameReferenceExpression(576,577): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.X
     ]
@@ -715,14 +685,13 @@ KtNameReferenceExpression(576,577): 'X'
 KtNameReferenceExpression(586,587): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.Y
     ]
 
 KtCallExpression(598,682): 'foo('
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo(a: MySealed): kotlin.Unit
     ]
@@ -730,8 +699,7 @@ KtCallExpression(598,682): 'foo('
 KtNameReferenceExpression(598,601): 'foo'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /foo(a: MySealed): kotlin.Unit
     ]
@@ -743,7 +711,7 @@ KtValueArgument(611,676): 'myRun {'
   null
 
 KtCallExpression(611,676): 'myRun {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRun(b: () -> T): T
     ]
@@ -751,8 +719,7 @@ KtCallExpression(611,676): 'myRun {'
 KtNameReferenceExpression(611,616): 'myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRun(b: () -> T): T
     ]
@@ -778,8 +745,7 @@ KtContainerNode(635,636): 'b'
 KtNameReferenceExpression(635,636): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: kotlin.Boolean
     ]
@@ -788,7 +754,7 @@ KtContainerNodeForControlStructureBody(638,652): 'return@myRun X'
   null
 
 KtReturnExpression(638,652): 'return@myRun X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -799,8 +765,7 @@ KtContainerNode(644,650): '@myRun'
 KtLabelReferenceExpression(644,650): '@myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -808,8 +773,7 @@ KtLabelReferenceExpression(644,650): '@myRun'
 KtNameReferenceExpression(651,652): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.X
     ]
@@ -817,8 +781,7 @@ KtNameReferenceExpression(651,652): 'X'
 KtNameReferenceExpression(665,666): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.Y
     ]
@@ -827,13 +790,13 @@ KtProperty(688,759): 'val z: MySealed = myRun {'
   null
 
 KtTypeReference(695,703): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
 
 KtUserType(695,703): 'MySealed'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -841,14 +804,13 @@ KtUserType(695,703): 'MySealed'
 KtNameReferenceExpression(695,703): 'MySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
 
 KtCallExpression(706,759): 'myRun {'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRun(b: () -> T): T
     ]
@@ -856,8 +818,7 @@ KtCallExpression(706,759): 'myRun {'
 KtNameReferenceExpression(706,711): 'myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /myRun(b: () -> T): T
     ]
@@ -883,8 +844,7 @@ KtContainerNode(726,727): 'b'
 KtNameReferenceExpression(726,727): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: kotlin.Boolean
     ]
@@ -893,7 +853,7 @@ KtContainerNodeForControlStructureBody(729,743): 'return@myRun X'
   null
 
 KtReturnExpression(729,743): 'return@myRun X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -904,8 +864,7 @@ KtContainerNode(735,741): '@myRun'
 KtLabelReferenceExpression(735,741): '@myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed
     ]
@@ -913,8 +872,7 @@ KtLabelReferenceExpression(735,741): '@myRun'
 KtNameReferenceExpression(742,743): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.X
     ]
@@ -922,14 +880,13 @@ KtNameReferenceExpression(742,743): 'X'
 KtNameReferenceExpression(752,753): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.Y
     ]
 
 KtCallExpression(765,818): 'myRun {'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /myRun(b: () -> T): T
     ]
@@ -938,8 +895,7 @@ KtCallExpression(765,818): 'myRun {'
 KtNameReferenceExpression(765,770): 'myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /myRun(b: () -> T): T
     ]
@@ -966,8 +922,7 @@ KtContainerNode(785,786): 'b'
 KtNameReferenceExpression(785,786): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: kotlin.Boolean
     ]
@@ -976,7 +931,7 @@ KtContainerNodeForControlStructureBody(788,802): 'return@myRun X'
   null
 
 KtReturnExpression(788,802): 'return@myRun X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): ERROR CLASS: CST(ERROR CLASS: Unresolved name: X, ERROR CLASS: Unresolved name: Y
     ]
@@ -987,8 +942,7 @@ KtContainerNode(794,800): '@myRun'
 KtLabelReferenceExpression(794,800): '@myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): ERROR CLASS: CST(ERROR CLASS: Unresolved name: X, ERROR CLASS: Unresolved name: Y
     ]
@@ -996,21 +950,19 @@ KtLabelReferenceExpression(794,800): '@myRun'
 KtNameReferenceExpression(801,802): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'X'.>
 
 KtNameReferenceExpression(811,812): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = []
     diagnostic = ERROR<UNRESOLVED_REFERENCE: Unresolved reference 'Y'.>
 
 KtCallExpression(823,885): 'myRun {'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /myRun(b: () -> T): T
     ]
@@ -1019,8 +971,7 @@ KtCallExpression(823,885): 'myRun {'
 KtNameReferenceExpression(823,828): 'myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /myRun(b: () -> T): T
     ]
@@ -1047,8 +998,7 @@ KtContainerNode(843,844): 'b'
 KtNameReferenceExpression(843,844): 'b'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       b: kotlin.Boolean
     ]
@@ -1057,7 +1007,7 @@ KtContainerNodeForControlStructureBody(846,869): 'return@myRun MySealed.X'
   null
 
 KtReturnExpression(846,869): 'return@myRun MySealed.X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed.X
     ]
@@ -1068,8 +1018,7 @@ KtContainerNode(852,858): '@myRun'
 KtLabelReferenceExpression(852,858): '@myRun'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <anonymous function>(): MySealed.X
     ]
@@ -1080,8 +1029,7 @@ KtDotQualifiedExpression(859,869): 'MySealed.X'
 KtNameReferenceExpression(859,867): 'MySealed'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed
     ]
@@ -1089,8 +1037,7 @@ KtNameReferenceExpression(859,867): 'MySealed'
 KtNameReferenceExpression(868,869): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.X
     ]
@@ -1098,8 +1045,7 @@ KtNameReferenceExpression(868,869): 'X'
 KtNameReferenceExpression(878,879): 'Y'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MySealed.Y
     ]

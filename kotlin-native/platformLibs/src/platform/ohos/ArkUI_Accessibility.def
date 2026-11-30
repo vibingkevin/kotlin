@@ -1,0 +1,8 @@
+package = platform.ArkUI.ArkUI_Accessibility
+headers = arkui/native_interface_accessibility.h
+headerFilter = arkui/native_interface_accessibility.h
+depends = ArkUI_NativeModule
+linkerOpts = -lace_ndk.z
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

@@ -1,0 +1,14 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.DeviceSecurityMode>
+final const val platform.DeviceSecurityKit.DeviceSecurityMode/DSM_NORMAL_MODE // platform.DeviceSecurityKit.DeviceSecurityMode/DSM_NORMAL_MODE|{}DSM_NORMAL_MODE[100]
+    final fun platform.DeviceSecurityKit.DeviceSecurityMode/<get-DSM_NORMAL_MODE>(): kotlin/UInt // platform.DeviceSecurityKit.DeviceSecurityMode/DSM_NORMAL_MODE.<get-DSM_NORMAL_MODE>|<get-DSM_NORMAL_MODE>(){}[100]
+final const val platform.DeviceSecurityKit.DeviceSecurityMode/DSM_SECURE_SHIELD_MODE // platform.DeviceSecurityKit.DeviceSecurityMode/DSM_SECURE_SHIELD_MODE|{}DSM_SECURE_SHIELD_MODE[100]
+    final fun platform.DeviceSecurityKit.DeviceSecurityMode/<get-DSM_SECURE_SHIELD_MODE>(): kotlin/UInt // platform.DeviceSecurityKit.DeviceSecurityMode/DSM_SECURE_SHIELD_MODE.<get-DSM_SECURE_SHIELD_MODE>|<get-DSM_SECURE_SHIELD_MODE>(){}[100]
+
+final fun platform.DeviceSecurityKit.DeviceSecurityMode/HMS_DSM_GetDeviceSecurityMode(): kotlin/UInt // platform.DeviceSecurityKit.DeviceSecurityMode/HMS_DSM_GetDeviceSecurityMode|HMS_DSM_GetDeviceSecurityMode(){}[100]

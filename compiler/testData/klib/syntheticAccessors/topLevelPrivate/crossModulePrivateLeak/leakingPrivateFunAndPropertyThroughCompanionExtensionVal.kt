@@ -1,5 +1,7 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 // IGNORE_KLIB_SYNTHETIC_ACCESSORS_CHECKS: ANY
+// IGNORE_BACKEND: ANY
+// Should be unmuted when KT-86578 is fixed
 // MODULE: lib
 // FILE: A.kt
 class A

@@ -40,16 +40,14 @@ class IntBaseline : SkipWhenBaseOnly() {
         bh.consume(list)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun allocateArray(bh: Blackhole) {
         skipWhenBaseOnly()
         val list = IntArray(BENCHMARK_SIZE)
         bh.consume(list)
     }
 
-    // TODO(KT-86736): Volatile benchmark; try to stabilize
-    // @Benchmark
+    @Benchmark
     fun allocateListAndFill(bh: Blackhole) {
         skipWhenBaseOnly()
         val list = ArrayList<Int>(BENCHMARK_SIZE)

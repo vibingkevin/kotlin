@@ -9,9 +9,17 @@ import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider
 
 internal fun Project.isKonanIncrementalCompilationEnabled(): Boolean {
-    return PropertiesProvider(this).incrementalNative ?: true
+    return PropertiesProvider(this).incrementalNative ?: false
+}
+
+internal fun Project.isKonanRemoteIcEnabled(): Boolean {
+    return PropertiesProvider(this).nativeIcRemote ?: false
 }
 
 internal fun Project.getKonanParallelThreads(): Int {
     return PropertiesProvider(this).nativeParallelThreads ?: 4
+}
+
+internal fun Project.getNativeDebuginfoMinify(): Boolean? {
+    return PropertiesProvider(this).nativeDebuginfoMinify
 }

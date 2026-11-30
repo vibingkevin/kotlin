@@ -1,0 +1,34 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.NativeVsync>
+final class platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange : kotlinx.cinterop/CStructVar { // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var expected // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.expected|{}expected[100]
+        final fun <get-expected>(): kotlin/Int // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.expected.<get-expected>|<get-expected>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-expected>(kotlin/Int) // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.expected.<set-expected>|<set-expected>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var max // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.max|{}max[100]
+        final fun <get-max>(): kotlin/Int // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.max.<get-max>|<get-max>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-max>(kotlin/Int) // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.max.<set-max>|<set-max>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var min // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.min|{}min[100]
+        final fun <get-min>(): kotlin/Int // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.min.<get-min>|<get-min>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-min>(kotlin/Int) // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.min.<set-min>|<set-min>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=12) */
+}
+
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Create(kotlin/String?, kotlin/UInt): kotlinx.cinterop/CPointer<cnames.structs/OH_NativeVSync>? // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Create|OH_NativeVSync_Create(kotlin.String?;kotlin.UInt){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Create(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt): kotlinx.cinterop/CPointer<cnames.structs/OH_NativeVSync>? // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Create|OH_NativeVSync_Create(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.UInt){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Create_ForAssociatedWindow(kotlin/ULong, kotlin/String?, kotlin/UInt): kotlinx.cinterop/CPointer<cnames.structs/OH_NativeVSync>? // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Create_ForAssociatedWindow|OH_NativeVSync_Create_ForAssociatedWindow(kotlin.ULong;kotlin.String?;kotlin.UInt){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Create_ForAssociatedWindow(kotlin/ULong, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlin/UInt): kotlinx.cinterop/CPointer<cnames.structs/OH_NativeVSync>? // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Create_ForAssociatedWindow|OH_NativeVSync_Create_ForAssociatedWindow(kotlin.ULong;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlin.UInt){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_DVSyncSwitch(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeVSync>?, kotlin/Boolean): kotlin/Int // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_DVSyncSwitch|OH_NativeVSync_DVSyncSwitch(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeVSync>?;kotlin.Boolean){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeVSync>?) // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_Destroy|OH_NativeVSync_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeVSync>?){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_GetPeriod(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeVSync>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/LongVarOf<kotlin/Long>>?): kotlin/Int // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_GetPeriod|OH_NativeVSync_GetPeriod(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeVSync>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.LongVarOf<kotlin.Long>>?){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_RequestFrame(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeVSync>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/Long, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_RequestFrame|OH_NativeVSync_RequestFrame(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeVSync>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.Long,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_RequestFrameWithMultiCallback(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeVSync>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/Long, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/Int // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_RequestFrameWithMultiCallback|OH_NativeVSync_RequestFrameWithMultiCallback(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeVSync>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.Long,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_SetExpectedFrameRateRange(kotlinx.cinterop/CValuesRef<cnames.structs/OH_NativeVSync>?, kotlinx.cinterop/CValuesRef<platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_ExpectedRateRange>?): kotlin/Int // platform.ArkGraphics2D.NativeVsync/OH_NativeVSync_SetExpectedFrameRateRange|OH_NativeVSync_SetExpectedFrameRateRange(kotlinx.cinterop.CValuesRef<cnames.structs.OH_NativeVSync>?;kotlinx.cinterop.CValuesRef<platform.ArkGraphics2D.NativeVsync.OH_NativeVSync_ExpectedRateRange>?){}[100]

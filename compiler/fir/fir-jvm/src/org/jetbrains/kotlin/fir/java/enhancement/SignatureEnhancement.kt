@@ -8,11 +8,10 @@ package org.jetbrains.kotlin.fir.java.enhancement
 import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.builtins.StandardNames.DEFAULT_VALUE_PARAMETER
-import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.config.LanguageVersion
-import org.jetbrains.kotlin.config.LanguageVersionSettings
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.Modality
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.caches.FirCache
 import org.jetbrains.kotlin.fir.caches.FirCachesFactory
@@ -25,7 +24,6 @@ import org.jetbrains.kotlin.fir.declarations.synthetic.FirSyntheticProperty
 import org.jetbrains.kotlin.fir.declarations.synthetic.buildSyntheticProperty
 import org.jetbrains.kotlin.fir.declarations.utils.*
 import org.jetbrains.kotlin.fir.diagnostics.ConeSimpleDiagnostic
-import org.jetbrains.kotlin.fir.expressions.ExplicitTypeArgumentIfMadeFlexibleSyntheticallyTypeAttribute
 import org.jetbrains.kotlin.fir.expressions.FirAnnotation
 import org.jetbrains.kotlin.fir.expressions.FirErrorExpression
 import org.jetbrains.kotlin.fir.expressions.FirLiteralExpression
@@ -39,19 +37,19 @@ import org.jetbrains.kotlin.fir.resolve.getSuperTypes
 import org.jetbrains.kotlin.fir.resolve.providers.symbolProvider
 import org.jetbrains.kotlin.fir.resolve.substitution.ConeSubstitutor
 import org.jetbrains.kotlin.fir.resolve.substitution.substitutorByMap
-import org.jetbrains.kotlin.fir.resolve.symbol
 import org.jetbrains.kotlin.fir.resolve.toSymbol
 import org.jetbrains.kotlin.fir.scopes.CallableCopyTypeCalculator
 import org.jetbrains.kotlin.fir.scopes.DeferredCallableCopyReturnType
 import org.jetbrains.kotlin.fir.scopes.deferredCallableCopyReturnType
 import org.jetbrains.kotlin.fir.scopes.jvm.computeJvmDescriptor
-import org.jetbrains.kotlin.fir.types.ConeTypeParameterLookupTag
+import org.jetbrains.kotlin.fir.symbols.ConeTypeParameterLookupTag
 import org.jetbrains.kotlin.fir.symbols.asCone
 import org.jetbrains.kotlin.fir.symbols.impl.*
 import org.jetbrains.kotlin.fir.types.*
 import org.jetbrains.kotlin.fir.types.builder.buildErrorTypeRef
 import org.jetbrains.kotlin.fir.types.builder.buildResolvedTypeRef
-import org.jetbrains.kotlin.fir.types.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeClassLikeTypeImpl
+import org.jetbrains.kotlin.fir.types.impl.ConeTypeParameterTypeImpl
 import org.jetbrains.kotlin.fir.types.impl.FirImplicitTypeRefImplWithoutSource
 import org.jetbrains.kotlin.fir.types.jvm.FirJavaTypeRef
 import org.jetbrains.kotlin.fir.utils.exceptions.withFirEntry
@@ -74,7 +72,6 @@ import org.jetbrains.kotlin.types.model.TypeSystemContext
 import org.jetbrains.kotlin.util.PrivateForInline
 import org.jetbrains.kotlin.utils.exceptions.checkWithAttachment
 import org.jetbrains.kotlin.utils.exceptions.errorWithAttachment
-import java.util.EnumMap
 
 class FirSignatureEnhancement(
     private val owner: FirJavaClass,
@@ -193,10 +190,8 @@ class FirSignatureEnhancement(
                     if (firElement is FirJavaField) {
                         lazyInitializer = firElement.lazyInitializer
                         lazyHasConstantInitializer = firElement.lazyHasConstantInitializer
-                        lazyHasInitializer = firElement.lazyHasInitializer
                     } else {
                         initializer = firElement.initializer
-                        lazyHasInitializer = lazy { firElement.initializer != null }
                     }
 
                     dispatchReceiverType = firElement.dispatchReceiverType
@@ -503,7 +498,6 @@ class FirSignatureEnhancement(
             if (isJavaRecordComponent) {
                 this.isJavaRecordComponent = true
             }
-            (this as? FirNamedFunction)?.setEqualityBoundTypeFromOverridden(overriddenMembers, session)
             updateIsOperatorFlagIfNeeded(this)
         }
 
@@ -585,7 +579,7 @@ class FirSignatureEnhancement(
                 containingDeclarationSymbol = functionSymbol
             } else typeParameter
             if (typeParameter is FirTypeParameter) {
-                typeParameterSubstitutionMap[typeParameter.symbol] = ConeTypeParameterType(
+                typeParameterSubstitutionMap[typeParameter.symbol] = ConeTypeParameterTypeImpl(
                     newTypeParameter.symbol.toLookupTag(), isMarkedNullable = false
                 )
             }
@@ -803,153 +797,51 @@ class FirSignatureEnhancement(
 
 
     fun enhanceSuperTypes(nonEnhancedSuperTypes: List<FirTypeRef>): List<FirTypeRef> {
-        val purelyImplementedSupertypeWithEnhancement = getPurelyImplementedSupertypesWithEnhancement(moduleData.session)
-        val purelyImplementedSupertypeClassIds = purelyImplementedSupertypeWithEnhancement.types.map { it.classId }
-        val purelyImplementedSupertypeClassIdForWarning = purelyImplementedSupertypeWithEnhancement.enhancedTypeForWarning?.classId
+        val purelyImplementedSupertype = getPurelyImplementedSupertype(moduleData.session)
+        val purelyImplementedSupertypeClassId = purelyImplementedSupertype?.classId
         return buildList {
             nonEnhancedSuperTypes.mapNotNullTo(this) { superType ->
                 enhanceSuperType(superType).takeUnless {
-                    it.coneType.classId in purelyImplementedSupertypeClassIds ||
-                            it.coneType.classId == purelyImplementedSupertypeClassIdForWarning
+                    purelyImplementedSupertypeClassId != null && it.coneType.classId == purelyImplementedSupertypeClassId
                 }
             }
-            purelyImplementedSupertypeWithEnhancement.types.forEach {
-                add(buildResolvedTypeRef { coneType = it })
-            }
-            purelyImplementedSupertypeWithEnhancement.enhancedTypeForWarning?.let {
+            purelyImplementedSupertype?.let {
                 add(buildResolvedTypeRef { coneType = it })
             }
         }
     }
 
-    private data class TypesWithEnhancement(val types: List<ConeKotlinType>, val enhancedTypeForWarning: ConeKotlinType?)
-
-    private fun getPurelyImplementedSupertypesWithEnhancement(session: FirSession): TypesWithEnhancement {
+    private fun getPurelyImplementedSupertype(session: FirSession): ConeKotlinType? {
         val purelyImplementedClassIdFromAnnotation = owner.annotations
             .firstOrNull { it.unexpandedClassId?.asSingleFqName() == JvmAnnotationNames.PURELY_IMPLEMENTS_ANNOTATION }
             ?.let { (it.argumentMapping.mapping.values.firstOrNull() as? FirLiteralExpression) }
             ?.let { it.value as? String }
             ?.takeIf { it.isNotBlank() && isValidJavaFqName(it) }
             ?.let { ClassId.topLevel(FqName(it)) }
-        val purelyImplementedClassIds = listOfNotNull(
-            purelyImplementedClassIdFromAnnotation,
-            FakePureImplementationsProviderWithUpdates.getPurelyImplementedInterface(
-                owner.symbol.classId,
-                languageVersionSettings = session.languageVersionSettings
-            ),
-            FakePureImplementationsProvider.getPurelyImplementedInterface(owner.symbol.classId),
-        )
-        val purelyImplementedClassIdForWarnings =
-            FakePureImplementationsProviderWithUpdates.getPurelyImplementedInterfaceForWarnings(
-                owner.symbol.classId,
-                languageVersionSettings = session.languageVersionSettings
-            )
-        return TypesWithEnhancement(
-            types = purelyImplementedClassIds.mapNotNull {
-                it.buildPurelyImplementedSupertypeWithEnhancement(session, purelyImplementedClassIdFromAnnotation)
-            },
-            enhancedTypeForWarning = purelyImplementedClassIdForWarnings?.buildPurelyImplementedSupertypeWithEnhancement(
-                session,
-                purelyImplementedClassIdFromAnnotation,
-                relevantFeatureForAttributeIfNeeded = LanguageFeature.ConcurrentMapPurelyImplemented
-            )
-        )
-    }
-
-    private fun ClassId.buildPurelyImplementedSupertypeWithEnhancement(
-        session: FirSession,
-        purelyImplementedClassIdFromAnnotation: ClassId?,
-        relevantFeatureForAttributeIfNeeded: LanguageFeature? = null,
-    ): ConeKotlinType? {
-        val superTypeSymbol = session.symbolProvider.getClassLikeSymbolByClassId(this) ?: return null
+        val purelyImplementedClassId = purelyImplementedClassIdFromAnnotation
+            ?: FakePureImplementationsProvider.getPurelyImplementedInterface(owner.symbol.classId)
+            ?: return null
+        val superTypeSymbol = session.symbolProvider.getClassLikeSymbolByClassId(purelyImplementedClassId) ?: return null
         val superTypeParameterSymbols = superTypeSymbol.typeParameterSymbols
         val typeParameters = owner.typeParameters
         val supertypeParameterCount = superTypeParameterSymbols.size
         val typeParameterCount = typeParameters.size
         val parametersAsTypeProjections = when {
             typeParameterCount == supertypeParameterCount ->
-                typeParameters.map { ConeTypeParameterType(ConeTypeParameterLookupTag(it.symbol), isMarkedNullable = false) }
+                typeParameters.map { ConeTypeParameterTypeImpl(ConeTypeParameterLookupTag(it.symbol), isMarkedNullable = false) }
             typeParameterCount == 1 && supertypeParameterCount > 1 && purelyImplementedClassIdFromAnnotation == null -> {
                 val projection =
-                    ConeTypeParameterType(ConeTypeParameterLookupTag(typeParameters.first().symbol), isMarkedNullable = false)
+                    ConeTypeParameterTypeImpl(ConeTypeParameterLookupTag(typeParameters.first().symbol), isMarkedNullable = false)
                 (1..supertypeParameterCount).map { projection }
             }
             else -> return null
         }
         return ConeClassLikeTypeImpl(
-            toLookupTag(),
-            if (relevantFeatureForAttributeIfNeeded == null) {
-                parametersAsTypeProjections.toTypedArray()
-            } else {
-                parametersAsTypeProjections.map { type ->
-                    ConeFlexibleType(
-                        lowerBound = type.withAttributes(
-                            type.attributes.add(
-                                ExplicitTypeArgumentIfMadeFlexibleSyntheticallyTypeAttribute(
-                                    coneType = type,
-                                    relevantFeature = relevantFeatureForAttributeIfNeeded
-                                )
-                            )
-                        ),
-                        upperBound = ConeTypeParameterType(type.lookupTag, isMarkedNullable = true),
-                        isTrivial = true,
-                    )
-                }.toTypedArray()
-            },
+            purelyImplementedClassId.toLookupTag(),
+            parametersAsTypeProjections.toTypedArray(),
             isMarkedNullable = false
         )
     }
-
-    object FakePureImplementationsProviderWithUpdates {
-        fun getPurelyImplementedInterface(classFqName: ClassId, languageVersionSettings: LanguageVersionSettings): ClassId? {
-            for ([feature, map] in pureImplementationsClassIds.entries) {
-                if (!languageVersionSettings.supportsFeature(feature)) continue
-                map[classFqName]?.let { return it }
-            }
-            return null
-        }
-
-        fun getPurelyImplementedInterfaceForWarnings(classFqName: ClassId, languageVersionSettings: LanguageVersionSettings): ClassId? {
-            for ([feature, map] in pureImplementationsClassIds.entries) {
-                if (languageVersionSettings.supportsFeature(feature)) continue
-                map[classFqName]?.let { return it }
-            }
-            return null
-        }
-
-        private val pureImplementationsClassIds: EnumMap<LanguageFeature, MutableMap<ClassId, ClassId>> =
-            EnumMap(LanguageFeature::class.java)
-
-        context(feature: LanguageFeature)
-        private infix fun ClassId.implementedWith(implementations: List<ClassId>) {
-            val destination = pureImplementationsClassIds[feature]!!
-            implementations.forEach {
-                require(it !in destination)
-                destination[it] = this
-            }
-        }
-
-        @Suppress("SameParameterValue")
-        private fun withFeature(feature: LanguageFeature, action: context(LanguageFeature) () -> Unit) {
-            if (pureImplementationsClassIds[feature] == null) {
-                pureImplementationsClassIds[feature] = mutableMapOf()
-            }
-            context(feature) { action() }
-        }
-
-        init {
-            withFeature(LanguageFeature.ConcurrentMapPurelyImplemented) {
-                // See KT-8761
-                ClassId.topLevel(FqName("java.util.concurrent.ConcurrentMap")) implementedWith fqNameListOf(
-                    "java.util.concurrent.ConcurrentHashMap", "java.util.concurrent.ConcurrentSkipListMap",
-                )
-            }
-        }
-
-        @Suppress("SameParameterValue")
-        private fun fqNameListOf(vararg names: String): List<ClassId> = names.map { ClassId.topLevel(FqName(it)) }
-    }
-
 
     private fun enhanceSuperType(type: FirTypeRef): FirTypeRef =
         EnhancementSignatureParts(

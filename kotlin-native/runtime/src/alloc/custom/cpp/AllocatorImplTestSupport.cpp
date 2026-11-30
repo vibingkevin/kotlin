@@ -3,7 +3,7 @@
  * that can be found in the LICENSE file.
  */
 
-#include "alloc/AllocatorTestSupport.hpp"
+#include "AllocatorTestSupport.hpp"
 
 #include "gtest/gtest.h"
 #include "gmock/gmock.h"

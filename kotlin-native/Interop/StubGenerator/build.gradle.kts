@@ -2,22 +2,25 @@ import org.jetbrains.kotlin.cpp.CppUsage
 import org.jetbrains.kotlin.konan.target.TargetWithSanitizer
 import org.jetbrains.kotlin.nativeDistribution.asProperties
 import org.jetbrains.kotlin.nativeDistribution.llvmDistributionSource
+import org.jetbrains.kotlin.nativeDistribution.llvmOhosDistributionProperties
 import org.jetbrains.kotlin.nativeDistribution.nativeProtoDistribution
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
     application
     id("native-dependencies")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 application {
     mainClass.set("org.jetbrains.kotlin.native.interop.gen.jvm.MainKt")
 }
 
-val testCppRuntime = configurations.create("testCppRuntime") {
+val testCppRuntime by configurations.creating {
     isCanBeConsumed = false
     isCanBeResolved = true
     attributes {
@@ -65,7 +68,7 @@ open class TestArgumentProvider @Inject constructor(
 }
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         // konan.home points to the kotlin-native project directory for konan.properties; declare it
         // as an input so the cache is properly invalidated when it changes.
         inputs.dir(project(":kotlin-native").isolated.projectDirectory.dir("konan"))
@@ -86,7 +89,7 @@ projectTests {
         // Set the konan.home property because we run the cinterop tool not from a distribution jar
         // so it will not be able to determine this path by itself.
         systemProperty("konan.home", nativeProtoDistribution.root.asFile) // at most target description is required in the distribution.
-        systemProperty("kotlin.native.propertyOverrides", llvmDistributionSource.asProperties.entries.joinToString(separator = ";") {
+        systemProperty("kotlin.native.propertyOverrides", (llvmDistributionSource.asProperties + llvmOhosDistributionProperties).entries.joinToString(separator = ";") {
             "${it.key}=${it.value}"
         })
         environment["LIBCLANG_DISABLE_CRASH_RECOVERY"] = "1"

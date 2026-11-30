@@ -14,7 +14,7 @@
 #include "AnyPage.hpp"
 #include "AtomicStack.hpp"
 #include "Cell.hpp"
-#include "gc/GCStatistics.hpp"
+#include "GCStatistics.hpp"
 #include "AllocationSize.hpp"
 #include "CustomLogging.hpp"
 #include "CustomFinalizerProcessor.hpp"
@@ -65,6 +65,7 @@ public:
                 memset(next, 0, sizeof(*next));
             }
             if (block->size_ > maxBlock->size_) maxBlock = block;
+            block->ReleasePages();
         }
         curBlock_ = maxBlock;
 

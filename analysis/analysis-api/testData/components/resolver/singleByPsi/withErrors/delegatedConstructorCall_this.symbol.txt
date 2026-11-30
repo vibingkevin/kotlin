@@ -1,5 +1,5 @@
 KtConstructorDelegationCall(111,125): 'this(s.length)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(p1: kotlin.Int): Sub
     ]

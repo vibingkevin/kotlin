@@ -2,7 +2,6 @@ depends = AVFAudio AVFoundation CFCGTypes CoreAudio CoreAudioTypes CoreFoundatio
 language = Objective-C
 package = platform.MediaPlayer
 modules = MediaPlayer
-apiNotesSwiftName = true
 
 compilerOpts = -framework MediaPlayer
 linkerOpts = -framework MediaPlayer

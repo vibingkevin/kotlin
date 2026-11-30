@@ -2,7 +2,6 @@ depends = AVFAudio AVFoundation AVRouting AudioToolbox CFCGTypes CFNetwork CoreA
 language = Objective-C
 package = platform.Photos
 modules = Photos
-apiNotesSwiftName = true
 
 compilerOpts = -framework Photos
 linkerOpts = -framework Photos

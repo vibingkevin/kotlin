@@ -501,7 +501,6 @@ public final class kotlin/metadata/KmEffectType : java/lang/Enum {
 	public static final field CALLS Lkotlin/metadata/KmEffectType;
 	public static final field RETURNS_CONSTANT Lkotlin/metadata/KmEffectType;
 	public static final field RETURNS_NOT_NULL Lkotlin/metadata/KmEffectType;
-	public static final field RETURNS_PARAMETER Lkotlin/metadata/KmEffectType;
 	public static final field RETURNS_RESULT_OF Lkotlin/metadata/KmEffectType;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lkotlin/metadata/KmEffectType;
@@ -539,7 +538,6 @@ public final class kotlin/metadata/KmFunction {
 	public field returnType Lkotlin/metadata/KmType;
 	public fun <init> (Ljava/lang/String;)V
 	public final fun getAnnotations ()Ljava/util/List;
-	public final fun getCompanionExtensionReceiverType ()Lkotlin/metadata/KmType;
 	public final fun getCompilerPluginMetadata ()Ljava/util/Map;
 	public final fun getContextParameters ()Ljava/util/List;
 	public final fun getContextReceiverTypes ()Ljava/util/List;
@@ -551,7 +549,6 @@ public final class kotlin/metadata/KmFunction {
 	public final fun getTypeParameters ()Ljava/util/List;
 	public final fun getValueParameters ()Ljava/util/List;
 	public final fun getVersionRequirements ()Ljava/util/List;
-	public final fun setCompanionExtensionReceiverType (Lkotlin/metadata/KmType;)V
 	public final fun setContract (Lkotlin/metadata/KmContract;)V
 	public final fun setName (Ljava/lang/String;)V
 	public final fun setReceiverParameterType (Lkotlin/metadata/KmType;)V
@@ -577,7 +574,6 @@ public final class kotlin/metadata/KmProperty {
 	public fun <init> (Ljava/lang/String;)V
 	public final fun getAnnotations ()Ljava/util/List;
 	public final fun getBackingFieldAnnotations ()Ljava/util/List;
-	public final fun getCompanionExtensionReceiverType ()Lkotlin/metadata/KmType;
 	public final fun getCompilerPluginMetadata ()Ljava/util/Map;
 	public final fun getContextParameters ()Ljava/util/List;
 	public final fun getContextReceiverTypes ()Ljava/util/List;
@@ -591,7 +587,6 @@ public final class kotlin/metadata/KmProperty {
 	public final fun getSetterParameter ()Lkotlin/metadata/KmValueParameter;
 	public final fun getTypeParameters ()Ljava/util/List;
 	public final fun getVersionRequirements ()Ljava/util/List;
-	public final fun setCompanionExtensionReceiverType (Lkotlin/metadata/KmType;)V
 	public final fun setName (Ljava/lang/String;)V
 	public final fun setReceiverParameterType (Lkotlin/metadata/KmType;)V
 	public final fun setReturnType (Lkotlin/metadata/KmType;)V
@@ -1011,8 +1006,6 @@ public final class kotlin/metadata/jvm/KotlinModuleMetadata {
 	public final fun getKmModule ()Lkotlin/metadata/jvm/KmModule;
 	public final fun getVersion ()Lkotlin/metadata/jvm/JvmMetadataVersion;
 	public static final fun read ([B)Lkotlin/metadata/jvm/KotlinModuleMetadata;
-	public static final fun readLenient ([B)Lkotlin/metadata/jvm/KotlinModuleMetadata;
-	public static final fun readStrict ([B)Lkotlin/metadata/jvm/KotlinModuleMetadata;
 	public final fun setKmModule (Lkotlin/metadata/jvm/KmModule;)V
 	public final fun setVersion (Lkotlin/metadata/jvm/JvmMetadataVersion;)V
 	public final fun write ()[B
@@ -1020,8 +1013,6 @@ public final class kotlin/metadata/jvm/KotlinModuleMetadata {
 
 public final class kotlin/metadata/jvm/KotlinModuleMetadata$Companion {
 	public final fun read ([B)Lkotlin/metadata/jvm/KotlinModuleMetadata;
-	public final fun readLenient ([B)Lkotlin/metadata/jvm/KotlinModuleMetadata;
-	public final fun readStrict ([B)Lkotlin/metadata/jvm/KotlinModuleMetadata;
 }
 
 public abstract interface annotation class kotlin/metadata/jvm/UnstableMetadataApi : java/lang/annotation/Annotation {

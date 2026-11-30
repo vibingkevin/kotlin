@@ -35,38 +35,8 @@ FILE[kind=File[packageFqName=<root>]]
     CLASS_BODY
       PROPERTY[fqName=Graph.mutableEdges, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=false, isExtension=false, isTopLevel=false, isVar=false, name=mutableEdges]
         MODIFIER_LIST[private]
-        CALL_EXPRESSION
-          REFERENCE_EXPRESSION[referencedName=ArrayList]
-          TYPE_ARGUMENT_LIST
-            TYPE_PROJECTION[projectionKind=NONE]
-              TYPE_REFERENCE
-                USER_TYPE
-                  REFERENCE_EXPRESSION[referencedName=Edge]
-                  TYPE_ARGUMENT_LIST
-                    TYPE_PROJECTION[projectionKind=NONE]
-                      TYPE_REFERENCE
-                        USER_TYPE
-                          REFERENCE_EXPRESSION[referencedName=V]
-                    TYPE_PROJECTION[projectionKind=NONE]
-                      TYPE_REFERENCE
-                        USER_TYPE
-                          REFERENCE_EXPRESSION[referencedName=E]
-          VALUE_ARGUMENT_LIST
       PROPERTY[fqName=Graph.mutableVertices, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=false, isExtension=false, isTopLevel=false, isVar=false, name=mutableVertices]
         MODIFIER_LIST[private]
-        CALL_EXPRESSION
-          REFERENCE_EXPRESSION[referencedName=HashSet]
-          TYPE_ARGUMENT_LIST
-            TYPE_PROJECTION[projectionKind=NONE]
-              TYPE_REFERENCE
-                USER_TYPE
-                  REFERENCE_EXPRESSION[referencedName=Vertex]
-                  TYPE_ARGUMENT_LIST
-                    TYPE_PROJECTION[projectionKind=NONE]
-                      TYPE_REFERENCE
-                        USER_TYPE
-                          REFERENCE_EXPRESSION[referencedName=V]
-          VALUE_ARGUMENT_LIST
       PROPERTY[fqName=Graph.edges, hasBackingField=null, hasDelegate=false, hasDelegateExpression=false, hasInitializer=true, hasReturnTypeRef=true, isExtension=false, isTopLevel=false, isVar=false, name=edges]
         TYPE_REFERENCE
           USER_TYPE
@@ -105,7 +75,7 @@ FILE[kind=File[packageFqName=<root>]]
                           USER_TYPE
                             REFERENCE_EXPRESSION[referencedName=E]
         REFERENCE_EXPRESSION[referencedName=mutableVertices]
-      FUNCTION[fqName=Graph.addEdge, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=addEdge]
+      FUN[fqName=Graph.addEdge, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=addEdge]
         VALUE_PARAMETER_LIST
           VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=from]
             TYPE_REFERENCE
@@ -119,13 +89,13 @@ FILE[kind=File[packageFqName=<root>]]
             TYPE_REFERENCE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=V]
-      FUNCTION[fqName=Graph.addVertex, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=addVertex]
+      FUN[fqName=Graph.addVertex, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=addVertex]
         VALUE_PARAMETER_LIST
           VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=v]
             TYPE_REFERENCE
               USER_TYPE
                 REFERENCE_EXPRESSION[referencedName=V]
-      FUNCTION[fqName=Graph.neighbours, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=neighbours]
+      FUN[fqName=Graph.neighbours, hasBody=true, hasNoExpressionBody=false, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=neighbours]
         VALUE_PARAMETER_LIST
           VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=v]
             TYPE_REFERENCE
@@ -136,16 +106,7 @@ FILE[kind=File[packageFqName=<root>]]
                     TYPE_REFERENCE
                       USER_TYPE
                         REFERENCE_EXPRESSION[referencedName=V]
-        DOT_QUALIFIED_EXPRESSION
-          DOT_QUALIFIED_EXPRESSION
-            REFERENCE_EXPRESSION[referencedName=edges]
-            CALL_EXPRESSION
-              REFERENCE_EXPRESSION[referencedName=filter]
-              LAMBDA_ARGUMENT[isSpread=false]
-          CALL_EXPRESSION
-            REFERENCE_EXPRESSION[referencedName=map]
-            LAMBDA_ARGUMENT[isSpread=false]
-      FUNCTION[fqName=Graph.dfs, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=dfs]
+      FUN[fqName=Graph.dfs, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=dfs]
         VALUE_PARAMETER_LIST
           VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=handler]
             TYPE_REFERENCE
@@ -158,7 +119,7 @@ FILE[kind=File[packageFqName=<root>]]
                 TYPE_REFERENCE
                   USER_TYPE
                     REFERENCE_EXPRESSION[referencedName=Unit]
-        FUNCTION[fqName=null, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=dfs]
+        FUN[fqName=null, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=dfs]
           VALUE_PARAMETER_LIST
             VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=current]
               TYPE_REFERENCE
@@ -194,7 +155,7 @@ FILE[kind=File[packageFqName=<root>]]
                   TYPE_REFERENCE
                     USER_TYPE
                       REFERENCE_EXPRESSION[referencedName=Unit]
-      FUNCTION[fqName=Graph.traverse, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=traverse]
+      FUN[fqName=Graph.traverse, hasBody=true, hasNoExpressionBody=true, hasTypeParameterListBeforeFunctionName=false, isExtension=false, isTopLevel=false, mayHaveContract=false, name=traverse]
         MODIFIER_LIST[public]
         VALUE_PARAMETER_LIST
           VALUE_PARAMETER[fqName=null, hasDefaultValue=false, hasValOrVar=false, isMutable=false, name=pending]

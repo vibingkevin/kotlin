@@ -1,4 +1,5 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
+// IGNORE_FIR_METADATA_LOADING_K1
 
 package test
 

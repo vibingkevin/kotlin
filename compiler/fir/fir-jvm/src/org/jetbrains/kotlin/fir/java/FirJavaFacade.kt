@@ -9,7 +9,6 @@ import com.intellij.psi.PsiMethod
 import com.intellij.psi.util.JavaPsiRecordUtil
 import org.jetbrains.kotlin.*
 import org.jetbrains.kotlin.builtins.jvm.JavaToKotlinClassMap
-import org.jetbrains.kotlin.config.isValhallaSupportEnabled
 import org.jetbrains.kotlin.descriptors.ClassKind
 import org.jetbrains.kotlin.descriptors.EffectiveVisibility
 import org.jetbrains.kotlin.descriptors.Modality
@@ -110,6 +109,8 @@ abstract class FirJavaFacade(session: FirSession, private val classFinder: JavaC
             javaTypeParameterStack.addStack(parentStack)
         }
 
+        val firJavaClass = createFirJavaClass(javaClass, classSymbol, parentClassSymbol, classId, javaTypeParameterStack)
+
         /**
          * This is where the problems begin. We need to enhance nullability of super types and type parameter bounds,
          * for which we need the annotations of this class as they may specify default nullability.
@@ -121,11 +122,11 @@ abstract class FirJavaFacade(session: FirSession, private val classFinder: JavaC
          * or else FIR may crash upon encountering a [org.jetbrains.kotlin.fir.types.jvm.FirJavaTypeRef]
          * where [FirResolvedTypeRef] is expected.
          *
-         * 1. (will happen lazily in [FirJavaClass.annotations]) Resolve annotations
+         * 1. (will happen lazily in [FirJavaClass.annotations]]) Resolve annotations
          * 2. (will happen lazily in [FirJavaClass.typeParameters]) Enhance type parameter bounds in [FirJavaTypeParameter] - may refer to each other, take default nullability from annotations
          * 3. (will happen lazily in [FirJavaClass.superTypeRefs]) Enhance super types - may refer to type parameter bounds, take default nullability from annotations
          */
-        return createFirJavaClass(javaClass, classSymbol, parentClassSymbol, classId, javaTypeParameterStack)
+        return firJavaClass
     }
 
     @OptIn(FirImplementationDetail::class)
@@ -182,7 +183,7 @@ abstract class FirJavaFacade(session: FirSession, private val classFinder: JavaC
                 effectiveVisibility
             ).apply {
                 this.isInner = classId.isNestedClass && !isStatic
-                isFun = classKind == ClassKind.INTERFACE && !javaClass.isSealed
+                isFun = classKind == ClassKind.INTERFACE
             }
 
             declarationList = FirLazyJavaDeclarationList(javaClass, classSymbol)
@@ -190,24 +191,18 @@ abstract class FirJavaFacade(session: FirSession, private val classFinder: JavaC
             if (originalStatus.modality == Modality.SEALED) {
                 setSealedClassInheritors {
                     javaClass.permittedTypes.mapNotNullTo(mutableListOf()) { classifierType ->
-                        val classifier = classifierType.classifier as? JavaClass ?: return@mapNotNullTo null
-                        JavaToKotlinClassMap.mapJavaToKotlin(classifier.fqName!!) ?: classifier.classId
+                        val classifier = classifierType.classifier as? JavaClass
+                        classifier?.let { JavaToKotlinClassMap.mapJavaToKotlin(it.fqName!!) ?: it.classId }
                     }
                 }
 
                 if (classKind == ClassKind.CLASS && !javaClass.isAbstract) {
-                    // Java permits `sealed non-abstract class`; Kotlin needs the flag to relax its
-                    // "sealed ⇒ abstract" expectation when consuming such classes at use sites.
                     isJavaNonAbstractSealed = true
                 }
             }
 
             if (javaClass.isRecord) {
                 this.isJavaRecord = true
-            }
-
-            if (session.languageVersionSettings.isValhallaSupportEnabled() && javaClass.isValue) {
-                this.isJavaValueClass = true
             }
 
             if (javaClass is VirtualFileBoundJavaClass) {
@@ -504,31 +499,28 @@ private fun convertJavaFieldToFir(
     val returnType = javaField.type
     val fakeSource = javaField.toSourceElement()?.fakeElement(KtFakeSourceElementKind.Enhancement)
     return when {
-        javaField.isEnumEntry -> {
-            // Deferred to avoid re-entering the in-flight ClassId while FirJavaClass.declarations is materialized (KT-74097).
-            val lazyAnnotations = FirLazyJavaAnnotationList(javaField, moduleData)
-            buildEnumEntry {
-                source = javaField.toSourceElement()
-                this.moduleData = moduleData
-                symbol = FirEnumEntrySymbol(fieldId)
-                name = fieldName
-                status = FirResolvedDeclarationStatusImpl(
-                    javaField.visibility,
-                    javaField.modality,
-                    javaField.visibility.toEffectiveVisibility(dispatchReceiver.lookupTag)
-                ).apply {
-                    isStatic = javaField.isStatic
-                }
-                isLocal = false
-                returnTypeRef = returnType.toFirJavaTypeRef(session, fakeSource)
-                    .resolveIfJavaType(session, javaTypeParameterStack, fakeSource, mode = FirJavaTypeConversionMode.ANNOTATION_MEMBER)
-                resolvePhase = FirResolvePhase.ANALYZED_DEPENDENCIES
-                origin = javaOrigin(javaField.isFromSource)
-                deprecationsProvider = FirJavaLazyDeprecationsProvider(lazyAnnotations, session)
-            }.apply {
-                replaceAnnotations(lazyAnnotations)
-                containingClassForStaticMemberAttr = classId.toLookupTag()
+        javaField.isEnumEntry -> buildEnumEntry {
+            source = javaField.toSourceElement()
+            this.moduleData = moduleData
+            symbol = FirEnumEntrySymbol(fieldId)
+            name = fieldName
+            status = FirResolvedDeclarationStatusImpl(
+                javaField.visibility,
+                javaField.modality,
+                javaField.visibility.toEffectiveVisibility(dispatchReceiver.lookupTag)
+            ).apply {
+                isStatic = javaField.isStatic
             }
+            isLocal = false
+            returnTypeRef = returnType.toFirJavaTypeRef(session, fakeSource)
+                .resolveIfJavaType(session, javaTypeParameterStack, fakeSource, mode = FirJavaTypeConversionMode.ANNOTATION_MEMBER)
+            resolvePhase = FirResolvePhase.ANALYZED_DEPENDENCIES
+            origin = javaOrigin(javaField.isFromSource)
+        }.apply {
+            containingClassForStaticMemberAttr = classId.toLookupTag()
+            // TODO: check if this works properly with annotations that take the enum class as an argument
+            setAnnotationsFromJava(session, fakeSource, javaField)
+            replaceDeprecationsProvider(annotations.getDeprecationsProviderFromAnnotations(session, fromJava = true))
         }
         else -> buildJavaField {
             this.containingClassSymbol = containingClassSymbol
@@ -549,15 +541,12 @@ private fun convertJavaFieldToFir(
             annotationList = FirLazyJavaAnnotationList(javaField, moduleData)
 
             lazyInitializer = lazy {
+                // NB: null should be converted to null
                 javaField.initializerValue?.createConstantIfAny(session)
             }
 
             lazyHasConstantInitializer = lazy {
                 javaField.hasConstantNotNullInitializer
-            }
-
-            lazyHasInitializer = lazy {
-                javaField.hasInitializer
             }
 
             if (!javaField.isStatic) {
@@ -675,11 +664,7 @@ private fun convertJavaConstructorToFir(
         symbol = constructorSymbol
         status = methodStatus
         // TODO get rid of dependency on PSI KT-63046
-        isPrimary = javaConstructor == null
-                || source?.psi.let { it is PsiMethod && JavaPsiRecordUtil.isCanonicalConstructor(it) }
-                // For non-PSI (java-direct) sources `source?.psi` is null, so detect the canonical
-                // record constructor structurally instead of via PSI.
-                || (source?.psi == null && javaClass.isRecord && isCanonicalRecordConstructorForSource(javaConstructor, javaClass))
+        isPrimary = javaConstructor == null || source?.psi.let { it is PsiMethod && JavaPsiRecordUtil.isCanonicalConstructor(it) }
         returnTypeRef = buildResolvedTypeRef {
             coneType = classSymbol.defaultType()
         }
@@ -733,20 +718,10 @@ private fun buildConstructorForAnnotationClass(
     }
 }
 
-// For source-based (non-PSI) Java class finders: detect canonical record constructor by matching
-// parameter names to record component names in order (JLS requires identical names for explicit canonical ctors).
-private fun isCanonicalRecordConstructorForSource(constructor: JavaConstructor, javaClass: JavaClass): Boolean {
-    val components = javaClass.recordComponents.toList()
-    val params = constructor.valueParameters
-    if (params.size != components.size) return false
-    return params.zip(components).all { [param, component] -> param.name == component.name }
-}
-
-private fun FqName.topLevelName(): String = asString().substringBefore(".")
+private fun FqName.topLevelName() = asString().substringBefore(".")
 
 internal fun JavaElement.toSourceElement(sourceElementKind: KtSourceElementKind = KtRealSourceElementKind): KtSourceElement? {
     return (this as? JavaElementImpl<*>)?.psi?.toKtPsiSourceElement(sourceElementKind)
-        ?: (this as? JavaDirectSourceElementOwner)?.toKtSourceElement(sourceElementKind)
 }
 
 private fun List<FirTypeParameter>.toRefs(): List<FirTypeParameterRef> {

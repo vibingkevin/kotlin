@@ -1,0 +1,241 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.SpatialRecon>
+final enum class platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat : kotlin/Enum<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat>, kotlinx.cinterop/CEnum { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat|null[100]
+    enum entry SPATIAL_RECON_IMAGEDATA_FORMAT_RGB // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.SPATIAL_RECON_IMAGEDATA_FORMAT_RGB|null[100]
+
+    final val entries // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.Var.value|{}value[100]
+            final fun <get-value>(): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.Var.value.<set-value>|<set-value>(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconImageDataFormat){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType : kotlin/Enum<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType>, kotlinx.cinterop/CEnum { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType|null[100]
+    enum entry SPATIAL_RECON_MODEL_TYPE_GS // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.SPATIAL_RECON_MODEL_TYPE_GS|null[100]
+
+    final val entries // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.Var.value|{}value[100]
+            final fun <get-value>(): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.Var.value.<set-value>|<set-value>(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconModelType){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat : kotlin/Enum<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat>, kotlinx.cinterop/CEnum { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat|null[100]
+    enum entry SPATIAL_RECON_OUTPUT_FORMAT_MP4 // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.SPATIAL_RECON_OUTPUT_FORMAT_MP4|null[100]
+    enum entry SPATIAL_RECON_OUTPUT_FORMAT_PLY // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.SPATIAL_RECON_OUTPUT_FORMAT_PLY|null[100]
+
+    final val entries // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.Var.value|{}value[100]
+            final fun <get-value>(): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.Var.value.<set-value>|<set-value>(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconOutputFormat){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode : kotlin/Enum<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode>, kotlinx.cinterop/CEnum { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode|null[100]
+    enum entry SPATIAL_RECON_RUNNING_BACKGROUND_MODE // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.SPATIAL_RECON_RUNNING_BACKGROUND_MODE|null[100]
+    enum entry SPATIAL_RECON_RUNNING_FOREGROUND_MODE // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.SPATIAL_RECON_RUNNING_FOREGROUND_MODE|null[100]
+
+    final val entries // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.Var.value|{}value[100]
+            final fun <get-value>(): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.Var.value.<set-value>|<set-value>(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconRunningMode){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final enum class platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage : kotlin/Enum<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage>, kotlinx.cinterop/CEnum { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage|null[100]
+    enum entry SPATIAL_RECON_STAGE_BUILDING // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.SPATIAL_RECON_STAGE_BUILDING|null[100]
+    enum entry SPATIAL_RECON_STAGE_FINISHED // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.SPATIAL_RECON_STAGE_FINISHED|null[100]
+    enum entry SPATIAL_RECON_STAGE_INIT // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.SPATIAL_RECON_STAGE_INIT|null[100]
+    enum entry SPATIAL_RECON_STAGE_PAUSED // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.SPATIAL_RECON_STAGE_PAUSED|null[100]
+    enum entry SPATIAL_RECON_STAGE_SAVING // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.SPATIAL_RECON_STAGE_SAVING|null[100]
+    enum entry SPATIAL_RECON_STAGE_UNKNOWN // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.SPATIAL_RECON_STAGE_UNKNOWN|null[100]
+
+    final val entries // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Var.value|{}value[100]
+            final fun <get-value>(): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Var.value.<set-value>|<set-value>(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconStage){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage // platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final class platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame : kotlinx.cinterop/CStructVar { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val distortionCoef // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.distortionCoef|{}distortionCoef[100]
+        final fun <get-distortionCoef>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.distortionCoef.<get-distortionCoef>|<get-distortionCoef>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=16) */
+    final val position // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.position|{}position[100]
+        final fun <get-position>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.position.<get-position>|<get-position>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=56) */
+    final val rotation // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.rotation|{}rotation[100]
+        final fun <get-rotation>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/FloatVarOf<kotlin/Float>> // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.rotation.<get-rotation>|<get-rotation>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=68) */
+
+    final var focalX // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.focalX|{}focalX[100]
+        final fun <get-focalX>(): kotlin/Float // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.focalX.<get-focalX>|<get-focalX>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-focalX>(kotlin/Float) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.focalX.<set-focalX>|<set-focalX>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var focalY // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.focalY|{}focalY[100]
+        final fun <get-focalY>(): kotlin/Float // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.focalY.<get-focalY>|<get-focalY>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-focalY>(kotlin/Float) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.focalY.<set-focalY>|<set-focalY>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var format // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.format|{}format[100]
+        final fun <get-format>(): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.format.<get-format>|<get-format>(){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+        final fun <set-format>(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconImageDataFormat) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.format.<set-format>|<set-format>(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconImageDataFormat){}[100] /* native-layout: CStruct.MemberAt(offset=104) */
+    final var imageData // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageData|{}imageData[100]
+        final fun <get-imageData>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>? // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageData.<get-imageData>|<get-imageData>(){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+        final fun <set-imageData>(kotlinx.cinterop/CPointer<kotlinx.cinterop/UByteVarOf<kotlin/UByte>>?) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageData.<set-imageData>|<set-imageData>(kotlinx.cinterop.CPointer<kotlinx.cinterop.UByteVarOf<kotlin.UByte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=96) */
+    final var imageHeight // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageHeight|{}imageHeight[100]
+        final fun <get-imageHeight>(): kotlin/Int // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageHeight.<get-imageHeight>|<get-imageHeight>(){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+        final fun <set-imageHeight>(kotlin/Int) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageHeight.<set-imageHeight>|<set-imageHeight>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=52) */
+    final var imageWidth // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageWidth|{}imageWidth[100]
+        final fun <get-imageWidth>(): kotlin/Int // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageWidth.<get-imageWidth>|<get-imageWidth>(){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+        final fun <set-imageWidth>(kotlin/Int) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.imageWidth.<set-imageWidth>|<set-imageWidth>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=48) */
+    final var principalX // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.principalX|{}principalX[100]
+        final fun <get-principalX>(): kotlin/Float // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.principalX.<get-principalX>|<get-principalX>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-principalX>(kotlin/Float) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.principalX.<set-principalX>|<set-principalX>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var principalY // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.principalY|{}principalY[100]
+        final fun <get-principalY>(): kotlin/Float // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.principalY.<get-principalY>|<get-principalY>(){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+        final fun <set-principalY>(kotlin/Float) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.principalY.<set-principalY>|<set-principalY>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=12) */
+    final var timestamp // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.timestamp|{}timestamp[100]
+        final fun <get-timestamp>(): kotlin/Long // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.timestamp.<get-timestamp>|<get-timestamp>(){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+        final fun <set-timestamp>(kotlin/Long) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.timestamp.<set-timestamp>|<set-timestamp>(kotlin.Long){}[100] /* native-layout: CStruct.MemberAt(offset=88) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=112) */
+}
+
+final class platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo : kotlinx.cinterop/CStructVar { // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final var audioFile // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.audioFile|{}audioFile[100]
+        final fun <get-audioFile>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.audioFile.<get-audioFile>|<get-audioFile>(){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+        final fun <set-audioFile>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.audioFile.<set-audioFile>|<set-audioFile>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=8) */
+    final var latitude // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.latitude|{}latitude[100]
+        final fun <get-latitude>(): kotlin/Float // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.latitude.<get-latitude>|<get-latitude>(){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+        final fun <set-latitude>(kotlin/Float) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.latitude.<set-latitude>|<set-latitude>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=4) */
+    final var longitude // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.longitude|{}longitude[100]
+        final fun <get-longitude>(): kotlin/Float // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.longitude.<get-longitude>|<get-longitude>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-longitude>(kotlin/Float) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.longitude.<set-longitude>|<set-longitude>(kotlin.Float){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var modelFile // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.modelFile|{}modelFile[100]
+        final fun <get-modelFile>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.modelFile.<get-modelFile>|<get-modelFile>(){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+        final fun <set-modelFile>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.modelFile.<set-modelFile>|<set-modelFile>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100] /* native-layout: CStruct.MemberAt(offset=16) */
+    final var modelFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.modelFormat|{}modelFormat[100]
+        final fun <get-modelFormat>(): platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.modelFormat.<get-modelFormat>|<get-modelFormat>(){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+        final fun <set-modelFormat>(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconOutputFormat) // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.modelFormat.<set-modelFormat>|<set-modelFormat>(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconOutputFormat){}[100] /* native-layout: CStruct.MemberAt(offset=24) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=8, size=32) */
+}
+
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_DEVICE_NOT_SUPPORT // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_DEVICE_NOT_SUPPORT|{}SPATIAL_RECON_STATUS_DEVICE_NOT_SUPPORT[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_DEVICE_NOT_SUPPORT>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_DEVICE_NOT_SUPPORT.<get-SPATIAL_RECON_STATUS_DEVICE_NOT_SUPPORT>|<get-SPATIAL_RECON_STATUS_DEVICE_NOT_SUPPORT>(){}[100]
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_EXCEEDS_MAXIMUM // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_EXCEEDS_MAXIMUM|{}SPATIAL_RECON_STATUS_EXCEEDS_MAXIMUM[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_EXCEEDS_MAXIMUM>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_EXCEEDS_MAXIMUM.<get-SPATIAL_RECON_STATUS_EXCEEDS_MAXIMUM>|<get-SPATIAL_RECON_STATUS_EXCEEDS_MAXIMUM>(){}[100]
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_FAILED // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_FAILED|{}SPATIAL_RECON_STATUS_FAILED[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_FAILED>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_FAILED.<get-SPATIAL_RECON_STATUS_FAILED>|<get-SPATIAL_RECON_STATUS_FAILED>(){}[100]
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_INVALID_FRAME_DATA // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_INVALID_FRAME_DATA|{}SPATIAL_RECON_STATUS_INVALID_FRAME_DATA[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_INVALID_FRAME_DATA>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_INVALID_FRAME_DATA.<get-SPATIAL_RECON_STATUS_INVALID_FRAME_DATA>|<get-SPATIAL_RECON_STATUS_INVALID_FRAME_DATA>(){}[100]
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_INVALID_WORK_PATH // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_INVALID_WORK_PATH|{}SPATIAL_RECON_STATUS_INVALID_WORK_PATH[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_INVALID_WORK_PATH>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_INVALID_WORK_PATH.<get-SPATIAL_RECON_STATUS_INVALID_WORK_PATH>|<get-SPATIAL_RECON_STATUS_INVALID_WORK_PATH>(){}[100]
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_BUILDING // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_BUILDING|{}SPATIAL_RECON_STATUS_STAGE_BUILDING[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_STAGE_BUILDING>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_BUILDING.<get-SPATIAL_RECON_STATUS_STAGE_BUILDING>|<get-SPATIAL_RECON_STATUS_STAGE_BUILDING>(){}[100]
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_NOT_FINISHED // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_NOT_FINISHED|{}SPATIAL_RECON_STATUS_STAGE_NOT_FINISHED[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_STAGE_NOT_FINISHED>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_NOT_FINISHED.<get-SPATIAL_RECON_STATUS_STAGE_NOT_FINISHED>|<get-SPATIAL_RECON_STATUS_STAGE_NOT_FINISHED>(){}[100]
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_NOT_INITIALIZED // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_NOT_INITIALIZED|{}SPATIAL_RECON_STATUS_STAGE_NOT_INITIALIZED[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_STAGE_NOT_INITIALIZED>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_STAGE_NOT_INITIALIZED.<get-SPATIAL_RECON_STATUS_STAGE_NOT_INITIALIZED>|<get-SPATIAL_RECON_STATUS_STAGE_NOT_INITIALIZED>(){}[100]
+final const val platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_SUCCESS // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_SUCCESS|{}SPATIAL_RECON_STATUS_SUCCESS[100]
+    final fun platform.SpatialReconKit.SpatialRecon/<get-SPATIAL_RECON_STATUS_SUCCESS>(): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/SPATIAL_RECON_STATUS_SUCCESS.<get-SPATIAL_RECON_STATUS_SUCCESS>|<get-SPATIAL_RECON_STATUS_SUCCESS>(){}[100]
+
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_CreateSession(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType, kotlin/String?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/HMS_SpatialRecon_Session>>>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_CreateSession|HMS_SpatialRecon_CreateSession(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconModelType;kotlin.String?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.HMS_SpatialRecon_Session>>>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_CreateSession(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/CPointerVarOf<kotlinx.cinterop/CPointer<cnames.structs/HMS_SpatialRecon_Session>>>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_CreateSession|HMS_SpatialRecon_CreateSession(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconModelType;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.CPointerVarOf<kotlinx.cinterop.CPointer<cnames.structs.HMS_SpatialRecon_Session>>>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DestroySession(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DestroySession|HMS_SpatialRecon_DestroySession(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_GetProgress(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/FloatVarOf<kotlin/Float>>?, kotlinx.cinterop/CValuesRef<platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconStage.Var>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_GetProgress|HMS_SpatialRecon_GetProgress(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.FloatVarOf<kotlin.Float>>?;kotlinx.cinterop.CValuesRef<platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconStage.Var>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_GetRefinedFrame(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?, kotlin/Int, kotlinx.cinterop/CValuesRef<platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_GetRefinedFrame|HMS_SpatialRecon_GetRefinedFrame(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?;kotlin.Int;kotlinx.cinterop.CValuesRef<platform.SpatialReconKit.SpatialRecon.HMS_SpatialRecon_DataFrame>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_IsSupport(platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconModelType): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_IsSupport|HMS_SpatialRecon_IsSupport(platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconModelType){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_PauseSession(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_PauseSession|HMS_SpatialRecon_PauseSession(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_PushARFrame(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?, kotlinx.cinterop/CValuesRef<cnames.structs/AREngine_ARSession>?, kotlinx.cinterop/CValuesRef<cnames.structs/AREngine_ARFrame>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_PushARFrame|HMS_SpatialRecon_PushARFrame(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?;kotlinx.cinterop.CValuesRef<cnames.structs.AREngine_ARSession>?;kotlinx.cinterop.CValuesRef<cnames.structs.AREngine_ARFrame>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_PushFrame(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?, kotlinx.cinterop/CValuesRef<platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_DataFrame>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_PushFrame|HMS_SpatialRecon_PushFrame(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?;kotlinx.cinterop.CValuesRef<platform.SpatialReconKit.SpatialRecon.HMS_SpatialRecon_DataFrame>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_RegisterNGCallbackFunc(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function2<kotlin/UInt, kotlinx.cinterop/CPointer<out kotlinx.cinterop/CPointed>?, kotlin/Unit>>>?, kotlinx.cinterop/CValuesRef<*>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_RegisterNGCallbackFunc|HMS_SpatialRecon_RegisterNGCallbackFunc(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function2<kotlin.UInt,kotlinx.cinterop.CPointer<out|kotlinx.cinterop.CPointed>?,kotlin.Unit>>>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ResumeSession(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ResumeSession|HMS_SpatialRecon_ResumeSession(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_SaveResultToFile(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?, kotlinx.cinterop/CValuesRef<platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlin/UInt, kotlin/Unit>>>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_SaveResultToFile|HMS_SpatialRecon_SaveResultToFile(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?;kotlinx.cinterop.CValuesRef<platform.SpatialReconKit.SpatialRecon.HMS_SpatialRecon_ModelWriteInfo>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlin.UInt,kotlin.Unit>>>?){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_SetRunningMode(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?, platform.SpatialReconKit.SpatialRecon/HMS_SpatialReconRunningMode): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_SetRunningMode|HMS_SpatialRecon_SetRunningMode(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?;platform.SpatialReconKit.SpatialRecon.HMS_SpatialReconRunningMode){}[100]
+final fun platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_StartSession(kotlinx.cinterop/CValuesRef<cnames.structs/HMS_SpatialRecon_Session>?, kotlinx.cinterop/CValuesRef<platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_ModelWriteInfo>?, kotlinx.cinterop/CPointer<kotlinx.cinterop/CFunction<kotlin/Function1<kotlin/UInt, kotlin/Unit>>>?): kotlin/UInt // platform.SpatialReconKit.SpatialRecon/HMS_SpatialRecon_StartSession|HMS_SpatialRecon_StartSession(kotlinx.cinterop.CValuesRef<cnames.structs.HMS_SpatialRecon_Session>?;kotlinx.cinterop.CValuesRef<platform.SpatialReconKit.SpatialRecon.HMS_SpatialRecon_ModelWriteInfo>?;kotlinx.cinterop.CPointer<kotlinx.cinterop.CFunction<kotlin.Function1<kotlin.UInt,kotlin.Unit>>>?){}[100]

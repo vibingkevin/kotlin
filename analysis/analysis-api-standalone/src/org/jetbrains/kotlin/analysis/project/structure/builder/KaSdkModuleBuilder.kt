@@ -10,7 +10,6 @@ import com.intellij.openapi.project.Project
 import org.jetbrains.kotlin.analysis.api.KaImplementationDetail
 import org.jetbrains.kotlin.analysis.api.impl.base.util.LibraryUtils
 import org.jetbrains.kotlin.analysis.api.projectStructure.KaLibraryModule
-import org.jetbrains.kotlin.analysis.api.standalone.StandaloneWorkaroundApi
 import java.nio.file.Path
 import kotlin.contracts.ExperimentalContracts
 import kotlin.contracts.InvocationKind
@@ -28,12 +27,10 @@ public class KtSdkModuleBuilder(
     }
 }
 
-@OptIn(ExperimentalContracts::class, StandaloneWorkaroundApi::class)
+@OptIn(ExperimentalContracts::class)
 public inline fun KaModuleContainerBuilder.buildKtSdkModule(init: KtSdkModuleBuilder.() -> Unit): KaLibraryModule {
     contract {
         callsInPlace(init, InvocationKind.EXACTLY_ONCE)
     }
-    val builder = KtSdkModuleBuilder(coreApplicationEnvironment, project)
-    builder.libraryScopeConstructionMode = libraryScopeConstructionMode
-    return builder.apply(init).build()
+    return KtSdkModuleBuilder(coreApplicationEnvironment, project).apply(init).build()
 }

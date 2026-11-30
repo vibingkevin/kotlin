@@ -1,0 +1,16 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.AVSource>
+final fun platform.AVCodecKit.AVSource/OH_AVSource_CreateWithDataSource(kotlinx.cinterop/CValuesRef<platform.AVCodecKit.CodecBase/OH_AVDataSource>?): kotlinx.cinterop/CPointer<cnames.structs/OH_AVSource>? // platform.AVCodecKit.AVSource/OH_AVSource_CreateWithDataSource|OH_AVSource_CreateWithDataSource(kotlinx.cinterop.CValuesRef<platform.AVCodecKit.CodecBase.OH_AVDataSource>?){}[100]
+final fun platform.AVCodecKit.AVSource/OH_AVSource_CreateWithDataSourceExt(kotlinx.cinterop/CValuesRef<platform.AVCodecKit.CodecBase/OH_AVDataSourceExt>?, kotlinx.cinterop/CValuesRef<*>?): kotlinx.cinterop/CPointer<cnames.structs/OH_AVSource>? // platform.AVCodecKit.AVSource/OH_AVSource_CreateWithDataSourceExt|OH_AVSource_CreateWithDataSourceExt(kotlinx.cinterop.CValuesRef<platform.AVCodecKit.CodecBase.OH_AVDataSourceExt>?;kotlinx.cinterop.CValuesRef<*>?){}[100]
+final fun platform.AVCodecKit.AVSource/OH_AVSource_CreateWithFD(kotlin/Int, kotlin/Long, kotlin/Long): kotlinx.cinterop/CPointer<cnames.structs/OH_AVSource>? // platform.AVCodecKit.AVSource/OH_AVSource_CreateWithFD|OH_AVSource_CreateWithFD(kotlin.Int;kotlin.Long;kotlin.Long){}[100]
+final fun platform.AVCodecKit.AVSource/OH_AVSource_CreateWithURI(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlinx.cinterop/CPointer<cnames.structs/OH_AVSource>? // platform.AVCodecKit.AVSource/OH_AVSource_CreateWithURI|OH_AVSource_CreateWithURI(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final fun platform.AVCodecKit.AVSource/OH_AVSource_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVSource>?): kotlin/UInt // platform.AVCodecKit.AVSource/OH_AVSource_Destroy|OH_AVSource_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVSource>?){}[100]
+final fun platform.AVCodecKit.AVSource/OH_AVSource_GetCustomMetadataFormat(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVSource>?): kotlinx.cinterop/CPointer<cnames.structs/OH_AVFormat>? // platform.AVCodecKit.AVSource/OH_AVSource_GetCustomMetadataFormat|OH_AVSource_GetCustomMetadataFormat(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVSource>?){}[100]
+final fun platform.AVCodecKit.AVSource/OH_AVSource_GetSourceFormat(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVSource>?): kotlinx.cinterop/CPointer<cnames.structs/OH_AVFormat>? // platform.AVCodecKit.AVSource/OH_AVSource_GetSourceFormat|OH_AVSource_GetSourceFormat(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVSource>?){}[100]
+final fun platform.AVCodecKit.AVSource/OH_AVSource_GetTrackFormat(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVSource>?, kotlin/UInt): kotlinx.cinterop/CPointer<cnames.structs/OH_AVFormat>? // platform.AVCodecKit.AVSource/OH_AVSource_GetTrackFormat|OH_AVSource_GetTrackFormat(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVSource>?;kotlin.UInt){}[100]

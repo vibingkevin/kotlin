@@ -1,7 +1,43 @@
 {
   "1": {
+    "neg": {
+      "1": [
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "type alias cannot expand to visibility-inaccessible type",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/declarations/type-alias/p-1/neg/1.2.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main"
+        },
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 3,
+          "description": "mutually recursive and self-referential type alias expansion is forbidden",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/declarations/type-alias/p-1/neg/1.1.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main"
+        }
+      ]
+    },
     "pos": {
       "1": [
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 2,
+          "description": "type alias for function type and generic type alias with two parameters compile successfully",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/declarations/type-alias/p-1/pos/1.2.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main"
+        },
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 3,
+          "description": "type aliases for concrete, generic, and type-parameterized names are usable in function signatures",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/declarations/type-alias/p-1/pos/1.1.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "main"
+        },
         {
           "specVersion": "0.1-464",
           "casesNumber": 3,
@@ -17,6 +53,21 @@
           "path": "compiler/tests-spec/testData/diagnostics/linked/overload-resolution/building-the-overload-candidate-set-ocs/call-without-an-explicit-receiver/p-5/pos/4.6.kt",
           "unexpectedBehaviour": false,
           "linkType": "primary"
+        }
+      ]
+    }
+  },
+  "25": {
+    "pos": {
+      "25": [
+        {
+          "specVersion": "1.9-rfc+0.1",
+          "casesNumber": 1,
+          "description": "typealias can be imported and used as a type short name across packages type inference",
+          "path": "compiler/tests-spec/testData/diagnostics/linked/combine-test/packages-and-imports/importing/p-25/pos/25.1.kt",
+          "unexpectedBehaviour": false,
+          "linkType": "primary",
+          "helpers": "checkType"
         }
       ]
     }

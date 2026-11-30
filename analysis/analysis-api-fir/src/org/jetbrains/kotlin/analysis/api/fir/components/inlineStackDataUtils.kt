@@ -20,7 +20,6 @@ import org.jetbrains.kotlin.fir.expressions.*
 import org.jetbrains.kotlin.fir.references.toResolvedCallableSymbol
 import org.jetbrains.kotlin.fir.resolve.substitution.substitutorByMap
 import org.jetbrains.kotlin.fir.resolve.toSymbol
-import org.jetbrains.kotlin.fir.resolve.typeParameterSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirTypeParameterSymbol
 import org.jetbrains.kotlin.fir.symbols.impl.FirValueParameterSymbol
 import org.jetbrains.kotlin.fir.types.*
@@ -168,7 +167,7 @@ private fun collectInlineLambdaParameters(
         override fun visitPropertyAccessExpression(propertyAccessExpression: FirPropertyAccessExpression) {
             propertyAccessExpression.acceptChildren(this)
             val valueParam = propertyAccessExpression.toResolvedCallableSymbol() as? FirValueParameterSymbol ?: return
-            if (valueParam.isInlinable(session)) unsubstitutedInlineLambdaParameters.add(valueParam)
+            if (valueParam.fir.isInlinable(session)) unsubstitutedInlineLambdaParameters.add(valueParam)
         }
     })
 }

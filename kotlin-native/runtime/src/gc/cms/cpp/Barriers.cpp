@@ -10,8 +10,8 @@
 
 #include "GCImpl.hpp"
 #include "Memory.h"
-#include "mm/ThreadData.hpp"
-#include "mm/ThreadRegistry.hpp"
+#include "ThreadData.hpp"
+#include "ThreadRegistry.hpp"
 
 using namespace kotlin;
 

@@ -2,7 +2,6 @@ depends = AVFAudio AVFoundation AppKit ApplicationServices AudioToolbox CFCGType
 language = Objective-C
 package = platform.PhotosUI
 modules = PhotosUI
-apiNotesSwiftName = true
 
 compilerOpts = -framework PhotosUI
 linkerOpts = -framework PhotosUI

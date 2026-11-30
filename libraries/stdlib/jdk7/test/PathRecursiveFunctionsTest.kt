@@ -376,16 +376,12 @@ class PathRecursiveFunctionsTest : AbstractPathTest() {
                 assertEquals("1/3", source.relativePathString(src))
                 OnErrorResult.SKIP_SUBTREE
             }) { source, target ->
-                @IgnorableReturnValue
-                fun copySourceToTarget() = source.copyToIgnoringExistingDirectory(target, followLinks = false)
-
-                if (source.relativePathString(src) == "7.txt") {
-                    val exception = assertFailsWith<java.nio.file.AccessDeniedException> {
-                        copySourceToTarget()
-                    }
+                try {
+                    source.copyToIgnoringExistingDirectory(target, followLinks = false)
+                } catch (exception: Throwable) {
+                    assertIs<java.nio.file.AccessDeniedException>(exception)
                     assertEquals(source.toString(), exception.file)
-                } else {
-                    copySourceToTarget()
+                    assertEquals("7.txt", source.relativePathString(src))
                 }
                 CopyActionResult.CONTINUE
             }

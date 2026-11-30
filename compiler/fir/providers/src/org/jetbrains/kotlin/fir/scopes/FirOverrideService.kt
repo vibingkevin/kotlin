@@ -5,17 +5,14 @@
 
 package org.jetbrains.kotlin.fir.scopes
 
-import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.descriptors.Visibilities
 import org.jetbrains.kotlin.fir.FirSession
 import org.jetbrains.kotlin.fir.FirSessionComponent
 import org.jetbrains.kotlin.fir.declarations.FirNamedFunction
 import org.jetbrains.kotlin.fir.declarations.FirProperty
 import org.jetbrains.kotlin.fir.declarations.FirVariable
-import org.jetbrains.kotlin.fir.declarations.utils.equalityBoundTypeOfParameter
 import org.jetbrains.kotlin.fir.declarations.utils.hasExplicitBackingField
 import org.jetbrains.kotlin.fir.declarations.utils.visibility
-import org.jetbrains.kotlin.fir.languageVersionSettings
 import org.jetbrains.kotlin.fir.resolve.transformers.ReturnTypeCalculator
 import org.jetbrains.kotlin.fir.scopes.impl.FirTypeIntersectionScopeContext.ResultOfIntersection
 import org.jetbrains.kotlin.fir.scopes.impl.buildSubstitutorForOverridesCheck
@@ -25,8 +22,6 @@ import org.jetbrains.kotlin.fir.types.ConeFlexibleType
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
 import org.jetbrains.kotlin.fir.types.typeContext
 import org.jetbrains.kotlin.types.AbstractTypeChecker
-import org.jetbrains.kotlin.types.TypeCheckerState
-import org.jetbrains.kotlin.util.OperatorNameConventions
 
 class FirOverrideService(val session: FirSession) : FirSessionComponent {
 
@@ -156,16 +151,7 @@ class FirOverrideService(val session: FirSession) : FirSessionComponent {
         return when (aFir) {
             is FirNamedFunction -> {
                 require(bFir is FirNamedFunction) { "b is " + bFir.javaClass }
-
-                when (aFir.name) {
-                    OperatorNameConventions.EQUALS if session.languageVersionSettings.supportsFeature(LanguageFeature.StrictEquals) -> {
-                        when (val byEqualityBound = typeCheckerState.compareByEqualityBoundType(aFir, bFir)) {
-                            null -> null
-                            else -> merge(byEqualityBound >= 0, byEqualityBound <= 0, byVisibilityAndType)
-                        }
-                    }
-                    else -> byVisibilityAndType
-                }
+                byVisibilityAndType
             }
 
             is FirVariable -> {
@@ -187,26 +173,6 @@ class FirOverrideService(val session: FirSession) : FirSessionComponent {
             }
 
             else -> throw IllegalArgumentException("Unexpected callable: " + aFir.javaClass)
-        }
-    }
-
-    private fun TypeCheckerState.compareByEqualityBoundType(firA: FirNamedFunction, firB: FirNamedFunction): Int? {
-        val aBound = firA.equalityBoundTypeOfParameter
-        val bBound = firB.equalityBoundTypeOfParameter
-        return when {
-            aBound == null && bBound == null -> 0
-            aBound == null -> -1
-            bBound == null -> 1
-            else -> {
-                val aIsSubtype = AbstractTypeChecker.isSubtypeOf(this, aBound, bBound)
-                val bIsSubtype = AbstractTypeChecker.isSubtypeOf(this, bBound, aBound)
-                when {
-                    aIsSubtype && bIsSubtype -> 0
-                    aIsSubtype -> 1
-                    bIsSubtype -> -1
-                    else -> null
-                }
-            }
         }
     }
 }

@@ -5,16 +5,18 @@
 
 package org.jetbrains.kotlinx.atomicfu.runners
 
+import org.jetbrains.kotlin.config.LanguageFeature
 import org.jetbrains.kotlin.konan.test.blackbox.support.NativeTestSupport.createSimpleTestRunSettings
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.CustomKlibs
-import org.jetbrains.kotlin.konan.test.diagnostics.AbstractLightTreeNativeDiagnosticsWithBackendTestBase
+import org.jetbrains.kotlin.konan.test.diagnostics.AbstractNativeDiagnosticsWithBackendWithInlinedFunInKlibTestBase
 import org.jetbrains.kotlin.test.builders.TestConfigurationBuilder
+import org.jetbrains.kotlin.test.directives.LanguageSettingsDirectives.LANGUAGE
 import org.jetbrains.kotlin.utils.bind
 import org.junit.jupiter.api.extension.BeforeEachCallback
 import org.junit.jupiter.api.extension.ExtensionContext
 import org.junit.jupiter.api.extension.RegisterExtension
 
-open class AbstractAtomicfuNativeDiagnosticTest : AbstractLightTreeNativeDiagnosticsWithBackendTestBase() {
+open class AbstractAtomicfuNativeWithInlinedFunInKlibDiagnosticTest : AbstractNativeDiagnosticsWithBackendWithInlinedFunInKlibTestBase() {
     private lateinit var extensionContext: ExtensionContext
 
     @RegisterExtension
@@ -25,6 +27,12 @@ open class AbstractAtomicfuNativeDiagnosticTest : AbstractLightTreeNativeDiagnos
     override fun configure(builder: TestConfigurationBuilder) {
         super.configure(builder)
         with(builder) {
+            defaultDirectives {
+                LANGUAGE with listOf(
+                    "+${LanguageFeature.IrIntraModuleInlinerBeforeKlibSerialization.name}",
+                    "+${LanguageFeature.IrCrossModuleInlinerBeforeKlibSerialization.name}"
+                )
+            }
             useConfigurators(::AtomicfuEnvironmentConfigurator)
             useCustomRuntimeClasspathProviders(
                 ::AtomicfuNativeRuntimeClasspathProvider.bind(

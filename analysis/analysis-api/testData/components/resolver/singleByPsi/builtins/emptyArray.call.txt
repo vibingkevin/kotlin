@@ -1,5 +1,5 @@
 KtNameReferenceExpression(31,41): 'emptyArray'
-  KaSimpleCallResolutionSuccess:
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []

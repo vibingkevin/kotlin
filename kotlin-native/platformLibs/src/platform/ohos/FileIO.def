@@ -1,0 +1,7 @@
+package = platform.CoreFileKit.FileIO
+headers = filemanagement/environment/error_code.h filemanagement/file_uri/error_code.h filemanagement/fileio/error_code.h filemanagement/fileio/oh_fileio.h filemanagement/fileshare/error_code.h
+headerFilter = filemanagement/environment/error_code.h filemanagement/file_uri/error_code.h filemanagement/fileio/** filemanagement/fileshare/error_code.h
+linkerOpts = -lohfileio
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

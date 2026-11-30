@@ -6,8 +6,6 @@
 package org.jetbrains.kotlin.fir.declarations
 
 import org.jetbrains.kotlin.config.AnalysisFlags
-import org.jetbrains.kotlin.config.LanguageFeature
-import org.jetbrains.kotlin.config.LanguageVersion
 import org.jetbrains.kotlin.config.LanguageVersionSettings
 import org.jetbrains.kotlin.config.ReturnValueCheckerMode
 import org.jetbrains.kotlin.fir.FirSession
@@ -112,6 +110,7 @@ abstract class FirMustUseReturnValueStatusComponent : FirSessionComponent {
     private class Default : FirMustUseReturnValueStatusComponent() {
         private val mustUseReturnValueLikeAnnotations: Set<ClassId> = setOf(
             StandardClassIds.Annotations.MustUseReturnValues,
+            ClassId(StandardClassIds.BASE_KOTLIN_PACKAGE, Name.identifier("MustUseReturnValue")), // Pre-2.3.0 name, can be deleted later.
             ClassId(errorPronePackageFqName, Name.identifier("CheckReturnValue")),
             ClassId(FqName("org.jetbrains.annotations"), Name.identifier("CheckReturnValue")),
             ClassId(FqName("org.springframework.lang"), Name.identifier("CheckReturnValue")),
@@ -119,8 +118,7 @@ abstract class FirMustUseReturnValueStatusComponent : FirSessionComponent {
             ClassId(FqName("edu.umd.cs.findbugs.annotations"), Name.identifier("CheckReturnValue")),
         )
 
-        private fun List<ClassId>?.hasMustUseReturnValueLikeAnnotation(): Boolean =
-            this.orEmpty().any { it in mustUseReturnValueLikeAnnotations }
+        private fun List<ClassId>?.hasMustUseReturnValueLikeAnnotation() = this.orEmpty().any { it in mustUseReturnValueLikeAnnotations }
 
         override fun computeMustUseReturnValueForJavaCallable(
             session: FirSession,
@@ -231,5 +229,3 @@ abstract class FirMustUseReturnValueStatusComponent : FirSessionComponent {
 }
 
 val FirSession.mustUseReturnValueStatusComponent: FirMustUseReturnValueStatusComponent by FirSession.sessionComponentAccessor()
-
-fun LanguageVersionSettings.rvcEnabledOrStable(): Boolean = this.supportsFeature(LanguageFeature.ReturnValueCheckerIsStable) || this.getFlag(AnalysisFlags.returnValueCheckerMode) != ReturnValueCheckerMode.DISABLED

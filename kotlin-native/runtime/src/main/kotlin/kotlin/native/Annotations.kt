@@ -140,7 +140,7 @@ public actual annotation class CName(actual val externName: String = "", actual 
 public actual annotation class ObjCName(actual val name: String = "", actual val swiftName: String = "", actual val exact: Boolean = false)
 
 /**
- * Instructs the Kotlin compiler to generate a NS_CLOSED_ENUM typedef for the annotated enum class. The name of the generated type will
+ * Instructs the Kotlin compiler to generate a NS_ENUM typedef for the annotated enum class. The name of the generated type will
  * be the name of the enum type with "NSEnum" appended. This name can be overridden with the "name" parameter, which is treated
  * as an exact name. Additionally, a separate name for Swift can be specified using the swiftName parameter.
  * For Objective-C, the enum literals will always be prefixed with the type name, always capitalizing the first character of the entry
@@ -154,8 +154,8 @@ public actual annotation class ObjCName(actual val name: String = "", actual val
 @SinceKotlin("2.3")
 public actual annotation class ObjCEnum(actual val name: String = "", actual val swiftName: String = "") {
     /**
-     * This annotation affects the names of the generated NS_CLOSED_ENUM enumerators. It overrides the implied enum entry name and an enum
-     * entry name set via @ObjCName. A separate name for Swift can be specified via the swiftName parameter. An EntryName annotation will
+     * This annotation affects the names of the generated NS_ENUM enumerators. It overrides the implied enum entry name and an enum entry
+     * name set via @ObjCName. A separate name for Swift can be specified via the swiftName parameter. An EntryName annotation will
      * always override the Swift name implied or set by other means, even if swiftName is not set explicitly. This annotation does
      * not override the prefix implied or set by ObjCEnum.
      */
@@ -222,3 +222,24 @@ public actual annotation class RefinesInSwift
 @ExperimentalObjCRefinement
 @SinceKotlin("1.8")
 public actual annotation class ShouldRefineInSwift
+
+/**
+ * Meta-annotation that instructs the Kotlin compiler to remove the annotated class, function or property
+ * from the public C API (native symbol export / C adapter).
+ */
+@Target(AnnotationTarget.ANNOTATION_CLASS)
+@Retention(AnnotationRetention.BINARY)
+@MustBeDocumented
+@ExperimentalNativeApi
+public actual annotation class HidesFromC
+
+/**
+ * Instructs the Kotlin compiler to remove this class, function or property from the public C API.
+ */
+@HidesFromC
+@Target(AnnotationTarget.PROPERTY, AnnotationTarget.FUNCTION, AnnotationTarget.CLASS)
+@Retention(AnnotationRetention.BINARY)
+@MustBeDocumented
+@ExperimentalNativeApi
+public actual annotation class HiddenFromC
+

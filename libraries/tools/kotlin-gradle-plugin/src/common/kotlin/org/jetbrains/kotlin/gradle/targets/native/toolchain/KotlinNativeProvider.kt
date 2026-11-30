@@ -10,6 +10,7 @@ import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.Optional
 import org.jetbrains.kotlin.commonizer.KonanDistribution
 import org.jetbrains.kotlin.gradle.dsl.NativeCacheKind
 import org.jetbrains.kotlin.gradle.internal.properties.nativeProperties
@@ -34,6 +35,10 @@ internal sealed class KotlinNativeProvider(project: Project) {
 
     @get:Internal
     val toolchainEnabled: Provider<Boolean> = project.nativeProperties.isToolchainEnabled
+
+    @get:Optional
+    @get:Input
+    val dependenciesUrl: Provider<String?> = project.nativeProperties.dependenciesUrl
 
     @get:Internal
     //Using DirectoryProperty causes the native directory to be included in the configuration cache input.
@@ -111,7 +116,9 @@ internal class KotlinNativeFromToolchainProvider(
                         NativeCompilerDownloader.getDependencyNameWithOsAndVersion(project)
                 }
             }
-        }.zip(kotlinNativeBundleBuildService) { nativeVersion, nativeBundleService ->
+        }.zip(dependenciesUrl.orElse("")) { nativeVersion, dependenciesUrl ->
+            nativeVersion to dependenciesUrl?.takeIf { it.isNotEmpty() }
+        }.zip(kotlinNativeBundleBuildService) { (nativeVersion, dependenciesUrl), nativeBundleService ->
             nativeBundleService.setupKotlinNativePlatformLibraries(
                 objects,
                 konanTargetsWithNativeCacheKind,
@@ -122,6 +129,7 @@ internal class KotlinNativeFromToolchainProvider(
                 nativeJvmArgs,
                 actualNativeHomeDirectory,
                 konanDataDir,
+                dependenciesUrl,
             )
             nativeVersion
         }
@@ -129,13 +137,17 @@ internal class KotlinNativeFromToolchainProvider(
     @get:Input
     val kotlinNativeDependencies: Provider<Set<String>> =
         kotlinNativeBundleVersion
-            .zip(bundleDirectory) { _, bundleDir ->
+            .zip(bundleDirectory.zip(dependenciesUrl.orElse("")) { bundleDir, url ->
+                bundleDir to url?.takeIf { it.isNotEmpty() }
+            }) { _, bundleAndUrl ->
+                val (bundleDir, dependenciesUrl) = bundleAndUrl
                 if (toolchainEnabled.get() && enableDependenciesDownloading) {
                     kotlinNativeBundleBuildService.get()
                         .downloadNativeDependencies(
                             File(bundleDir),
                             konanDataDir.orNull,
                             konanTargets,
+                            dependenciesUrl,
                         )
                 } else {
                     emptySet()

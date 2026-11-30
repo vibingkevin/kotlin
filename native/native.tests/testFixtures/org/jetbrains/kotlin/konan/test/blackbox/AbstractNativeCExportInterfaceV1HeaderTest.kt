@@ -17,6 +17,7 @@ import org.jetbrains.kotlin.test.TestDataAssertions
 import org.junit.jupiter.api.Tag
 import java.nio.file.Path
 import kotlin.io.path.exists
+import kotlin.io.path.listDirectoryEntries
 import kotlin.io.path.nameWithoutExtension
 
 @Tag("cexport")
@@ -29,6 +30,9 @@ abstract class AbstractNativeCExportInterfaceV1HeaderTest() : AbstractNativeSimp
         val goldenDataHeaderFile = resolveTargetSpecificGoldenDataFile(path)
 
         val moduleName: String = path.nameWithoutExtension
+        val entryPointFiles = path.parent
+            .listDirectoryEntries("$moduleName.entrypoints.*.txt")
+            .sorted()
         val module = TestModule.Exclusive(moduleName, emptySet(), emptySet(), emptySet())
         module.files += TestFile.createCommitted(path.toFile(), module)
 
@@ -41,9 +45,9 @@ abstract class AbstractNativeCExportInterfaceV1HeaderTest() : AbstractNativeSimp
                 "-opt-in", "kotlinx.cinterop.ExperimentalForeignApi",
                 "-opt-in", "kotlin.native.internal.InternalForKotlinNative",
                 "-opt-in", "kotlin.experimental.ExperimentalObjCRefinement",
-                "-XXLanguage:+CompanionBlocks",
-                "-XXLanguage:+CompanionExtensions",
                 "-Xbinary=cInterfaceMode=v1",
+            ) + if (entryPointFiles.isEmpty()) emptyList() else listOf(
+                "-Xbinary=cExportEntryPointsPath=${entryPointFiles.joinToString(";") { it.toAbsolutePath().toString() }}"
             )),
             nominalPackageName = PackageName(moduleName),
             checks = TestRunChecks.Default(testRunSettings.get<Timeouts>().executionTimeout),

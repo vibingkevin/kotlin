@@ -111,17 +111,14 @@ public typealias outerInterface = any main.OUTSIDE_PROTO
 public typealias sealedClass = main.SEALED
 public protocol OUTSIDE_PROTO: KotlinRuntime.KotlinBase, main._OUTSIDE_PROTO {
 }
-@objc(_main_OUTSIDE_PROTO)
+@objc(_OUTSIDE_PROTO)
 public protocol _OUTSIDE_PROTO {
 }
 public protocol __OUTSIDE_PROTO: KotlinRuntimeSupport._KotlinBridgeable {
 }
 open class ABSTRACT_CLASS: KotlinRuntime.KotlinBase {
-    public init() {
-        precondition(Self.self != main.ABSTRACT_CLASS.self, "main.ABSTRACT_CLASS is an abstract class and cannot be instantiated directly")
-        let __kt = _kotlinAllocInstanceForSwiftSubclass(Self.self)
-        super.init(__externalRCRefUnsafe: __kt, options: .asBoundBridge);
-        { __root___ABSTRACT_CLASS_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer__(__kt); return () }()
+    package init() {
+        fatalError()
     }
     package override init(
         __externalRCRefUnsafe: Swift.UnsafeMutableRawPointer?,
@@ -431,12 +428,7 @@ public final class OBJECT_WITH_INTERFACE_INHERITANCE: KotlinRuntime.KotlinBase, 
 }
 open class OPEN_CLASS: KotlinRuntime.KotlinBase {
     public init() {
-         let __kt: Swift.UnsafeMutableRawPointer!
-         if Self.self == main.OPEN_CLASS.self {
-             __kt = __root___OPEN_CLASS_init_allocate()
-         } else {
-             __kt = _kotlinAllocInstanceForSwiftSubclass(Self.self)
-         }
+        let __kt = __root___OPEN_CLASS_init_allocate()
         super.init(__externalRCRefUnsafe: __kt, options: .asBoundBridge);
         { __root___OPEN_CLASS_init_initialize__TypesOfArguments__Swift_UnsafeMutableRawPointer__(__kt); return () }()
     }
@@ -482,10 +474,7 @@ open class SEALED: KotlinRuntime.KotlinBase {
         super.init(__externalRCRefUnsafe: __externalRCRefUnsafe, options: options);
     }
     open func sealedType() -> main.SEALED_SealedType {
-        switch self {
-        case let value as main.SEALED.O: .o(.init(value))
-        default: fatalError("missing sealedType for \(self)")
-        }
+        fatalError("must implement sealedType in subclass")
     }
 }
 public var block: main.closure {
@@ -496,19 +485,37 @@ public var block: main.closure {
         }()
     }
     set {
-        return { __root___block_set__TypesOfArguments__U2829202D_U20Swift_Void__(Unmanaged.passRetained((newValue as () -> Swift.Void) as AnyObject).toOpaque()); return () }()
+        return { __root___block_set__TypesOfArguments__U2829202D_U20Swift_Void__({
+            let originalBlock: () -> Swift.Void = newValue
+            return {
+                let _result = originalBlock()
+                return { _result; return true }()
+            }
+        }()); return () }()
     }
 }
 public func consume_closure(
     block: @escaping main.closure
 ) -> Swift.Void {
-    return { __root___consume_closure__TypesOfArguments__U2829202D_U20Swift_Void__(Unmanaged.passRetained((block as () -> Swift.Void) as AnyObject).toOpaque()); return () }()
+    return { __root___consume_closure__TypesOfArguments__U2829202D_U20Swift_Void__({
+        let originalBlock: () -> Swift.Void = block
+        return {
+            let _result = originalBlock()
+            return { _result; return true }()
+        }
+    }()); return () }()
 }
 public func deeper_closure_typealiase(
     block: @escaping main.deeper_closure_typealias
 ) -> main.deeper_closure_typealias {
     return {
-        let pointerToBlock = KotlinRuntime.KotlinBase(__externalRCRefUnsafe: __root___deeper_closure_typealiase__TypesOfArguments__U2829202D_U20Swift_Void__(Unmanaged.passRetained((block as () -> Swift.Void) as AnyObject).toOpaque()), options: .asBestFittingWrapper)!
+        let pointerToBlock = KotlinRuntime.KotlinBase(__externalRCRefUnsafe: __root___deeper_closure_typealiase__TypesOfArguments__U2829202D_U20Swift_Void__({
+        let originalBlock: () -> Swift.Void = block
+        return {
+            let _result = originalBlock()
+            return { _result; return true }()
+        }
+    }()), options: .asBestFittingWrapper)!
         return { return { main_internal_functional_type_caller_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__(pointerToBlock.__externalRCRef()!); return () }() }
     }()
 }
@@ -523,15 +530,12 @@ public func produce_closure() -> main.closure {
         return { return { main_internal_functional_type_caller_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__(pointerToBlock.__externalRCRef()!); return () }() }
     }()
 }
-@_documentation(visibility: internal)
 extension main.OUTSIDE_PROTO where Self : main.__OUTSIDE_PROTO {
 }
 extension main.OUTSIDE_PROTO {
 }
-@_documentation(visibility: internal)
 extension KotlinRuntimeSupport._KotlinExistential: main.OUTSIDE_PROTO, main.__OUTSIDE_PROTO where Wrapped : main._OUTSIDE_PROTO {
 }
-@_documentation(visibility: internal)
 extension KotlinRuntimeSupport._KotlinExistentialPenBox: main._OUTSIDE_PROTO {
 }
 extension ExportedKotlinPackages.typealiases.inner {
@@ -567,9 +571,4 @@ extension ExportedKotlinPackages.typealiases {
             super.init(__externalRCRefUnsafe: __externalRCRefUnsafe, options: options);
         }
     }
-}
-@_cdecl("main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__")
-package func main_internal_functional_type_callee_SwiftU2EVoid__TypesOfArguments__Swift_UnsafeMutableRawPointer__(_ pointerToClosure: Swift.UnsafeMutableRawPointer) -> Swift.Bool {
-    let _result: Swift.Void = (Unmanaged<AnyObject>.fromOpaque(pointerToClosure).takeUnretainedValue() as! () -> Swift.Void)()
-    return { _result; return true }()
 }

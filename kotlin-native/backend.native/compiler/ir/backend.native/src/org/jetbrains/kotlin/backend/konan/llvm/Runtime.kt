@@ -1,5 +1,5 @@
 /*
- * Copyright 2010-2026 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
+ * Copyright 2010-2018 JetBrains s.r.o. Use of this source code is governed by the Apache 2.0 license
  * that can be found in the LICENSE file.
  */
 
@@ -13,6 +13,7 @@ import org.jetbrains.kotlin.ir.declarations.IrFunction
 
 internal interface RuntimeAware {
     val runtime: Runtime
+    val enableStackmap: Boolean
 }
 
 internal class Runtime(
@@ -22,7 +23,7 @@ internal class Runtime(
 ) {
     val llvmModule: LLVMModuleRef = parseBitcodeFile(phaseContext, phaseContext.diagnosticReporter, llvmContext, bitcodeFile)
     val calculatedLLVMTypes: MutableMap<IrType, LLVMTypeRef> = HashMap()
-    val addedLLVMExternalFunctions: MutableMap<IrFunction, LlvmFunction> = HashMap()
+    val addedLLVMExternalFunctions: MutableMap<IrFunction, LlvmCallable> = HashMap()
 
     private fun getStructTypeOrNull(name: String, isClass: Boolean = false) =
             LLVMGetTypeByName(llvmModule, "${if (isClass) "class" else "struct"}.$name")
@@ -40,7 +41,15 @@ internal class Runtime(
     private fun createOpaqueStructType(name: String): LLVMTypeRef =
             LLVMStructCreateNamed(llvmContext, name) ?: error("failed to create struct $name")
 
+    /** Native/runtime pointer. It must never become a GC-managed reference. */
     val pointerType = LLVMPointerTypeInContext(llvmContext, 0)!!
+
+    /**
+     * Kotlin object-reference type: AS1 with StackMap enabled, AS0 otherwise.
+     * The CPF kObjHeaderRef alias delegates here; both names refer to this same LLVM type.
+     * Keep this separate from pointerType, which is always an AS0 native/runtime pointer.
+     */
+    val objectPointerType = LLVMPointerTypeInContext(llvmContext, if (phaseContext.config.enableStackmap) 1 else 0)!!
     val typeInfoType = getStructType("TypeInfo")
     val extendedTypeInfoType = getStructType("ExtendedTypeInfo")
     val writableTypeInfoType = getStructTypeOrNull("WritableTypeInfo")

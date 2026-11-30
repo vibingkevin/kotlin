@@ -6,9 +6,9 @@
 package org.jetbrains.kotlin.script.examples.jvm.simple.test
 
 import org.jetbrains.kotlin.script.examples.jvm.simple.host.evalFile
-import org.junit.jupiter.api.Assertions
-import org.junit.jupiter.api.Test
+import org.junit.Assert
 import java.io.File
+import org.junit.Test
 import kotlin.script.experimental.api.ResultWithDiagnostics
 
 class SimpleTest {
@@ -17,9 +17,9 @@ class SimpleTest {
     fun testSimple() {
         val res = evalFile(File("testData/hello.simplescript.kts"))
 
-        Assertions.assertTrue(
-            res is ResultWithDiagnostics.Success,
-            "test failed:\n  ${res.reports.joinToString("\n  ") { it.message + if (it.exception == null) "" else ": ${it.exception}" }}"
+        Assert.assertTrue(
+            "test failed:\n  ${res.reports.joinToString("\n  ") { it.message + if (it.exception == null) "" else ": ${it.exception}" }}",
+            res is ResultWithDiagnostics.Success
         )
     }
 
@@ -27,11 +27,10 @@ class SimpleTest {
     fun testError() {
         val res = evalFile(File("testData/error.simplescript.kts"))
 
-        Assertions.assertTrue(
-            res is ResultWithDiagnostics.Failure && res.reports.any { it.message.contains("Unresolved reference 'abracadabra'.") },
+        Assert.assertTrue(
             "test failed - expecting a failure with the message \"Unresolved reference 'abracadabra'.\" but received " +
                     (if (res is ResultWithDiagnostics.Failure) "failure" else "success") +
-                    ":\n  ${res.reports.joinToString("\n  ") { it.message + if (it.exception == null) "" else ": ${it.exception}" }}"
-        )
+                    ":\n  ${res.reports.joinToString("\n  ") { it.message + if (it.exception == null) "" else ": ${it.exception}" }}",
+            res is ResultWithDiagnostics.Failure && res.reports.any { it.message.contains("Unresolved reference 'abracadabra'.") })
     }
 }

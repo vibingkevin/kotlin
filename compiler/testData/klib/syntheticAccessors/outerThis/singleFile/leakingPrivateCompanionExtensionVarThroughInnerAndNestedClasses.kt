@@ -1,4 +1,4 @@
-// LANGUAGE: +CompanionBlocks +CompanionExtensions
+// LANGUAGE: +CompanionBlocksAndExtensions
 class Outer {
     inner class Inner {
         internal inline fun internalInlineGetter() = o

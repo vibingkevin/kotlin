@@ -1,31 +1,13 @@
 val testO: String /* by */
-  field = provideDelegate(/* <this> = MyClass(value = "O"), */ host = null, p = KProperty0<String>(
-    /* bound = */ [],
-    /* getter = */    local fun(): String {
-      return <get-testO>()
-    }
-  )
-)
+  field = provideDelegate(/* <this> = MyClass(value = "O"), */ host = null, p = ::testO)
   get(): String {
-    return getValue(/* <this> = #testO$delegate, */ receiver = null, p = KProperty0<String>(
-      /* bound = */ [],
-      /* getter = */      local fun(): String {
-        return <get-testO>()
-      }
-    )
-)
+    return getValue(/* <this> = #testO$delegate, */ receiver = null, p = ::testO)
   }
 
 val testK: String /* by */
   field = "K"
   get(): String {
-    return getValue(/* <this> = #testK$delegate, */ receiver = null, p = KProperty0<String>(
-      /* bound = */ [],
-      /* getter = */      local fun(): String {
-        return <get-testK>()
-      }
-    )
-)
+    return getValue(/* <this> = #testK$delegate, */ receiver = null, p = ::testK)
   }
 
 val testOK: String

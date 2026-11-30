@@ -7,12 +7,11 @@ package org.jetbrains.kotlin.abi.tools.tests
 
 import org.jetbrains.kotlin.abi.tools.KlibDump
 import org.jetbrains.kotlin.abi.tools.KlibTarget
-import org.junit.jupiter.api.io.TempDir
-import java.io.File
+import org.junit.Rule
+import org.junit.Test
+import org.junit.rules.TemporaryFolder
 import java.io.FileNotFoundException
-import java.nio.file.Files
 import java.util.*
-import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
@@ -142,7 +141,7 @@ private val rawMultitargetDump = """
 
     // Library unique name: <stdlib>
     // Platform: NATIVE
-    // Native targets: android_arm32, android_arm64, android_x64, android_x86, ios_arm64, ios_simulator_arm64, ios_x64, linux_arm32_hfp, linux_arm64, linux_x64, macos_arm64, macos_x64, mingw_x64, tvos_arm64, tvos_simulator_arm64, tvos_x64, watchos_arm64, watchos_device_arm64, watchos_simulator_arm64, watchos_x64
+    // Native targets: android_arm32, android_arm64, android_x64, android_x86, ios_arm64, ios_simulator_arm64, ios_x64, linux_arm32_hfp, linux_arm64, linux_x64, macos_arm64, macos_x64, mingw_x64, tvos_arm64, tvos_simulator_arm64, tvos_x64, watchos_arm32, watchos_arm64, watchos_device_arm64, watchos_simulator_arm64, watchos_x64
     // Compiler version: 2.0.255-SNAPSHOT
     // ABI version: 1.8.0
     abstract interface kotlin/Annotation // kotlin/Annotation|null[0]
@@ -150,7 +149,7 @@ private val rawMultitargetDump = """
 
 private val mergedMultitargetDump = """
     // Klib ABI Dump
-    // Targets: [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, linuxArm32Hfp, linuxArm64, linuxX64, macosArm64, macosX64, mingwX64, tvosArm64, tvosSimulatorArm64, tvosX64, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, watchosX64]
+    // Targets: [androidNativeArm32, androidNativeArm64, androidNativeX64, androidNativeX86, iosArm64, iosSimulatorArm64, iosX64, linuxArm32Hfp, linuxArm64, linuxX64, macosArm64, macosX64, mingwX64, tvosArm64, tvosSimulatorArm64, tvosX64, watchosArm32, watchosArm64, watchosDeviceArm64, watchosSimulatorArm64, watchosX64]
     // Rendering settings:
     // - Signature version: 2
     // - Show manifest properties: true
@@ -177,12 +176,9 @@ private val mergedMultitargetDumpFiltered = """
 
 // Note that some cases are already covered in KlibDumpSamples.kt and not duplicated here
 class KlibDumpTest {
-    @field:TempDir
-    lateinit var tmpFolder: File
-
-    private fun File.newFile(): File {
-        return Files.createTempFile(this.toPath(), null, null).toFile()
-    }
+    @JvmField
+    @Rule
+    var tmpFolder = TemporaryFolder()
 
     @Test
     fun emptyDump() {
@@ -199,35 +195,35 @@ class KlibDumpTest {
     @Test
     fun loadFromNonExistingFile() {
         assertFailsWith<FileNotFoundException> {
-            AbiToolsImpl.loadKlibDump(tmpFolder.resolve(UUID.randomUUID().toString()))
+            AbiToolsImpl.loadKlibDump(tmpFolder.root.resolve(UUID.randomUUID().toString()))
         }
         assertFailsWith<FileNotFoundException> {
-            AbiToolsImpl.createKlibDump().merge(tmpFolder.resolve(UUID.randomUUID().toString()))
+            AbiToolsImpl.createKlibDump().merge(tmpFolder.root.resolve(UUID.randomUUID().toString()))
         }
         assertFailsWith<FileNotFoundException> {
-            AbiToolsImpl.loadKlibDump(tmpFolder.resolve(UUID.randomUUID().toString()))
+            AbiToolsImpl.loadKlibDump(tmpFolder.root.resolve(UUID.randomUUID().toString()))
         }
         assertFailsWith<FileNotFoundException> {
-            AbiToolsImpl.createKlibDump().mergeFromKlib(tmpFolder.resolve(UUID.randomUUID().toString()))
+            AbiToolsImpl.createKlibDump().mergeFromKlib(tmpFolder.root.resolve(UUID.randomUUID().toString()))
         }
     }
 
     @Test
     fun loadKlibFromNonKlib() {
-        assertFailsWith<IllegalArgumentException> { AbiToolsImpl.loadKlibDump(tmpFolder) }
+        assertFailsWith<IllegalArgumentException> { AbiToolsImpl.loadKlibDump(tmpFolder.root) }
         assertFailsWith<IllegalArgumentException> { AbiToolsImpl.loadKlibDump(tmpFolder.newFile()) }
 
-        assertFailsWith<IllegalStateException> { AbiToolsImpl.createKlibDump().also { it.mergeFromKlib(tmpFolder) } }
+        assertFailsWith<IllegalStateException> { AbiToolsImpl.createKlibDump().also { it.mergeFromKlib(tmpFolder.root) } }
         assertFailsWith<IllegalStateException> { AbiToolsImpl.createKlibDump().also { it.mergeFromKlib(tmpFolder.newFile()) } }
     }
 
     @Test
     fun loadFromDirectory() {
         assertFailsWith<IllegalArgumentException> {
-            AbiToolsImpl.loadKlibDump(tmpFolder)
+            AbiToolsImpl.loadKlibDump(tmpFolder.root)
         }
         assertFailsWith<IllegalArgumentException> {
-            AbiToolsImpl.createKlibDump().merge(tmpFolder)
+            AbiToolsImpl.createKlibDump().merge(tmpFolder.root)
         }
     }
 
@@ -291,22 +287,22 @@ class KlibDumpTest {
     @Test
     fun loadMultitargetDump() {
         val dump = AbiToolsImpl.loadKlibDump(rawMultitargetDump)
-        assertEquals(20, dump.targets.size)
+        assertEquals(21, dump.targets.size)
         assertEquals(mergedMultitargetDump, buildString { dump.print(this) })
 
         val mergedDump = AbiToolsImpl.loadKlibDump(mergedMultitargetDump)
-        assertEquals(20, mergedDump.targets.size)
+        assertEquals(21, mergedDump.targets.size)
         assertEquals(mergedMultitargetDump, buildString { mergedDump.print(this) })
     }
 
     @Test
     fun mergeMultitargetDump() {
         val dump = AbiToolsImpl.createKlibDump().also { it.merge(rawMultitargetDump) }
-        assertEquals(20, dump.targets.size)
+        assertEquals(21, dump.targets.size)
         assertEquals(mergedMultitargetDump, buildString { dump.print(this) })
 
         val mergedDump = AbiToolsImpl.createKlibDump().also { it.merge(mergedMultitargetDump) }
-        assertEquals(20, mergedDump.targets.size)
+        assertEquals(21, mergedDump.targets.size)
         assertEquals(mergedMultitargetDump, buildString { mergedDump.print(this) })
     }
 

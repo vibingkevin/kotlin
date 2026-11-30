@@ -32,7 +32,6 @@ internal fun collectGeneralConfigurationTimeMetrics(
     isProjectIsolationEnabled: Boolean,
     isProjectIsolationRequested: Boolean,
     isConfigurationCacheRequested: Boolean,
-    isBuildCacheUsed: Boolean
 ): MetricContainer {
     val configurationTimeMetrics = MetricContainer()
 
@@ -61,7 +60,6 @@ internal fun collectGeneralConfigurationTimeMetrics(
 
         configurationTimeMetrics.put(BooleanMetrics.GRADLE_CONFIGURATION_CACHE_ENABLED, isConfigurationCacheRequested)
         configurationTimeMetrics.put(BooleanMetrics.GRADLE_PROJECT_ISOLATION_ENABLED, isProjectIsolationRequested)
-        configurationTimeMetrics.put(BooleanMetrics.GRADLE_BUILD_CACHE_USED, isBuildCacheUsed)
     }
     configurationTimeMetrics.put(NumericalMetrics.STATISTICS_VISIT_ALL_PROJECTS_OVERHEAD, statisticOverhead)
 
@@ -93,7 +91,6 @@ internal fun collectProjectConfigurationTimeMetrics(
                     "kapt" -> {
                         configurationTimeMetrics.put(BooleanMetrics.ENABLED_KAPT, true)
                         for (dependency in dependencies) {
-                            if (dependency is ProjectDependency) continue //access projectDependency leads to a broken configuration cache for Gradle 8
                             when (dependency.group) {
                                 "com.google.dagger" -> configurationTimeMetrics.put(BooleanMetrics.ENABLED_DAGGER, true)
                                 "com.android.databinding" -> configurationTimeMetrics.put(BooleanMetrics.ENABLED_DATABINDING, true)
@@ -258,3 +255,4 @@ private fun reportLibrariesVersions(
         }
     }
 }
+

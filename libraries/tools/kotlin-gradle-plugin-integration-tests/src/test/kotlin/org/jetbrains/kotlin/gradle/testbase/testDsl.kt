@@ -40,11 +40,6 @@ import java.nio.file.Paths
 import kotlin.io.path.*
 import kotlin.test.assertTrue
 import kotlin.test.fail
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
-
-private const val defaultGradleDaemonMemoryLimitInMb = 2048
-private const val defaultKotlinDaemonMemoryLimitInMb = 512
 
 /**
  * Create a new test project.
@@ -54,8 +49,6 @@ private const val defaultKotlinDaemonMemoryLimitInMb = 512
  * @param [buildJdk] path to JDK build should run with. *Note* Only append to 'gradle.properties'!
  * @param [enableKotlinDaemonMemoryLimitInMb] limit max heap size for Kotlin Daemon.
  * `null` enables the default limit inherited from the Gradle process.
- * @param [kotlinDaemonIdleTimeout] idle timeout after which the Kotlin Daemon shuts down.
- * `null` leaves the timeout unconfigured.
  */
 @OptIn(EnvironmentalVariablesOverride::class)
 fun KGPBaseTest.project(
@@ -66,9 +59,8 @@ fun KGPBaseTest.project(
     enableOfflineMode: Boolean = false,
     addHeapDumpOptions: Boolean = true,
     enableGradleDebug: EnableGradleDebug = EnableGradleDebug.AUTO,
-    enableGradleDaemonMemoryLimitInMb: Int? = defaultGradleDaemonMemoryLimitInMb,
-    enableKotlinDaemonMemoryLimitInMb: Int? = defaultKotlinDaemonMemoryLimitInMb,
-    kotlinDaemonIdleTimeout: Duration? = 1.minutes,
+    enableGradleDaemonMemoryLimitInMb: Int? = 1024,
+    enableKotlinDaemonMemoryLimitInMb: Int? = 1024,
     projectPathAdditionalSuffix: String = "",
     buildJdk: File? = null,
     localRepoDir: Path? = defaultLocalRepo(gradleVersion),
@@ -83,8 +75,10 @@ fun KGPBaseTest.project(
         projectPathAdditionalSuffix,
     )
     projectPath.addDefaultSettingsToSettingsGradle(
+        gradleVersion,
         dependencyManagement,
         localRepoDir,
+        buildOptions.isolatedProjects.toBooleanFlag(gradleVersion)
     )
     projectPath.enableCacheRedirector()
     projectPath.enableAndroidSdk()
@@ -109,8 +103,6 @@ fun KGPBaseTest.project(
         enableGradleDebug = enableGradleDebug,
         enableGradleDaemonMemoryLimitInMb = enableGradleDaemonMemoryLimitInMb,
         enableKotlinDaemonMemoryLimitInMb = enableKotlinDaemonMemoryLimitInMb,
-        kotlinDaemonIdleTimeout = kotlinDaemonIdleTimeout,
-        addHeapDumpOptions = addHeapDumpOptions,
         environmentVariables = environmentVariables,
         counter = KGPBaseTest.counter.get(),
     )
@@ -148,9 +140,8 @@ fun KGPBaseTest.nativeProject(
     dependencyManagement: DependencyManagement = DependencyManagement.DefaultDependencyManagement(),
     addHeapDumpOptions: Boolean = true,
     enableGradleDebug: EnableGradleDebug = EnableGradleDebug.AUTO,
-    enableGradleDaemonMemoryLimitInMb: Int? = defaultGradleDaemonMemoryLimitInMb,
-    enableKotlinDaemonMemoryLimitInMb: Int? = defaultKotlinDaemonMemoryLimitInMb,
-    kotlinDaemonIdleTimeout: Duration? = 1.minutes,
+    enableGradleDaemonMemoryLimitInMb: Int? = 1024,
+    enableKotlinDaemonMemoryLimitInMb: Int? = 1024,
     projectPathAdditionalSuffix: String = "",
     buildJdk: File? = null,
     localRepoDir: Path? = null,
@@ -169,7 +160,6 @@ fun KGPBaseTest.nativeProject(
         enableGradleDebug = enableGradleDebug,
         enableGradleDaemonMemoryLimitInMb = enableGradleDaemonMemoryLimitInMb,
         enableKotlinDaemonMemoryLimitInMb = enableKotlinDaemonMemoryLimitInMb,
-        kotlinDaemonIdleTimeout = kotlinDaemonIdleTimeout,
         projectPathAdditionalSuffix = projectPathAdditionalSuffix,
         buildJdk = buildJdk,
         localRepoDir = localRepoDir,
@@ -293,15 +283,17 @@ private fun TestProject.buildWithAction(
             enableOfflineMode = enableOfflineMode,
             enableGradleDaemonMemoryLimitInMb = enableGradleDaemonMemoryLimitInMb,
             enableKotlinDaemonMemoryLimitInMb = enableKotlinDaemonMemoryLimitInMb,
-            kotlinDaemonIdleTimeout = kotlinDaemonIdleTimeout,
-            addHeapDumpOptions = addHeapDumpOptions,
             connectSubprocessVMToDebugger = connectSubprocessVMToDebugger,
             gradleVersion = gradleVersion,
             kotlinDaemonDebugPort = kotlinDaemonDebugPort
         )
         val gradleRunnerForBuild = gradleRunner
             .also { if (forwardBuildOutput) it.forwardOutput() }
-            .withEnvironment(environmentVariables.resolve())
+            .withEnvironment(
+                if (environmentVariables.environmentalVariables.isNotEmpty()) {
+                    System.getenv() + environmentVariables.environmentalVariables
+                } else null
+            )
             .withDebug(runWithDebug && !connectSubprocessVMToDebugger)
             .withArguments(allBuildArguments)
 
@@ -384,8 +376,6 @@ fun <T> TestProject.buildModel(
         enableOfflineMode = enableOfflineMode,
         enableGradleDaemonMemoryLimitInMb = enableGradleDaemonMemoryLimitInMb,
         enableKotlinDaemonMemoryLimitInMb = enableKotlinDaemonMemoryLimitInMb,
-        kotlinDaemonIdleTimeout = kotlinDaemonIdleTimeout,
-        addHeapDumpOptions = addHeapDumpOptions,
         connectSubprocessVMToDebugger = enableGradleDebug.toBooleanFlag(),
         gradleVersion = gradleVersion,
         kotlinDaemonDebugPort = kotlinDaemonDebugPort
@@ -560,48 +550,15 @@ open class GradleProject(
 }
 
 /**
- * You need at least Gradle "7.0" for supporting environment variables with Gradle runner.
- *
- * [environmentProvider] receives the environment of the current process and returns the complete environment
- * for the build, e.g. `EnvironmentalVariables { it - "CI" }`. The default `null` inherits the environment
- * of the current process unchanged. To add or override variables on top of the current environment,
- * use the secondary constructors taking a map or pairs.
+ * You need at least Gradle "7.0" for supporting environment variables with Gradle runner
  */
 class EnvironmentalVariables @EnvironmentalVariablesOverride constructor(
-    private val environmentProvider: ((systemEnvironment: Map<String, String>) -> Map<String, String>)? = null,
+    val environmentalVariables: Map<String, String> = emptyMap(),
 ) {
-    val overridingEnvironmentVariablesInstantiationBacktrace: Throwable? =
-        if (environmentProvider != null) Throwable() else null
-
-    /**
-     * Adds [environmentalVariables] on top of the environment of the current process.
-     */
-    @EnvironmentalVariablesOverride
-    constructor(environmentalVariables: Map<String, String>) : this(
-        // An empty map must not count as an override: it would force a forked daemon and disable `withDebug`
-        if (environmentalVariables.isEmpty()) null else ({ systemEnvironment -> systemEnvironment + environmentalVariables })
-    )
+    val overridingEnvironmentVariablesInstantiationBacktrace: Throwable? = if (environmentalVariables.isNotEmpty()) Throwable() else null
 
     @EnvironmentalVariablesOverride
-    constructor(vararg environmentalVariables: Pair<String, String>) : this(mapOf(*environmentalVariables))
-
-    /**
-     * The complete environment for the build, or `null` to inherit the environment of the current process.
-     */
-    fun resolve(): Map<String, String>? = environmentProvider?.invoke(System.getenv())
-
-    /**
-     * Variables that are added or changed compared to the environment of the current process,
-     * i.e. what has to be passed to a child process that inherits the current environment.
-     * Variables removed by [environmentProvider] cannot be expressed this way and are not included.
-     */
-    val environmentalVariables: Map<String, String>
-        get() {
-            val systemEnvironment = System.getenv()
-            return environmentProvider?.invoke(systemEnvironment)
-                ?.filter { (key, value) -> systemEnvironment[key] != value }
-                .orEmpty()
-        }
+    constructor(vararg environmentVariables: Pair<String, String>) : this(mapOf(*environmentVariables))
 }
 
 @RequiresOptIn("Environmental variables override may lead to interference of parallel builds")
@@ -618,8 +575,6 @@ class TestProject(
     val enableOfflineMode: Boolean,
     val enableGradleDaemonMemoryLimitInMb: Int?,
     val enableKotlinDaemonMemoryLimitInMb: Int?,
-    val kotlinDaemonIdleTimeout: Duration?,
-    val addHeapDumpOptions: Boolean,
     val enableGradleDebug: EnableGradleDebug,
     /**
      * A port to debug the Kotlin daemon at.
@@ -674,12 +629,11 @@ class TestProject(
         otherProjectName: String,
         pathPrefix: String,
         newProjectName: String = otherProjectName,
-        configure: GradleProject.() -> Unit = {},
     ) {
         val otherProjectPath = "$pathPrefix/$otherProjectName".testProjectPath
         otherProjectPath.copyRecursively(projectPath.resolve(newProjectName))
 
-        projectPath.resolve(newProjectName).addDefaultSettingsToSettingsGradle()
+        projectPath.resolve(newProjectName).addDefaultSettingsToSettingsGradle(gradleVersion)
 
         if (settingsGradle.exists()) {
             settingsGradle.append(
@@ -696,7 +650,6 @@ class TestProject(
                 """.trimIndent()
             )
         }
-        subProject(newProjectName).configure()
     }
 
     /**
@@ -719,21 +672,13 @@ private fun commonBuildSetup(
     enableOfflineMode: Boolean,
     enableGradleDaemonMemoryLimitInMb: Int?,
     enableKotlinDaemonMemoryLimitInMb: Int?,
-    kotlinDaemonIdleTimeout: Duration?,
-    addHeapDumpOptions: Boolean,
     connectSubprocessVMToDebugger: Boolean,
     gradleVersion: GradleVersion,
     kotlinDaemonDebugPort: Int? = null,
 ): List<String> {
-    val gradleJvmOptions = collectGradleJvmOptions(
-        buildOptions.gradleDaemonMemoryLimitInMb ?: enableGradleDaemonMemoryLimitInMb,
-        buildOptions.fileLeaksReportFile,
-        connectSubprocessVMToDebugger,
-        addHeapDumpOptions,
-    )
-    val kotlinDaemonJvmArgs = collectKotlinJvmArgs(
-        buildOptions.kotlinDaemonMemoryLimitInMb ?: enableKotlinDaemonMemoryLimitInMb, kotlinDaemonDebugPort
-    )
+    val gradleJvmOptions =
+        collectGradleJvmOptions(enableGradleDaemonMemoryLimitInMb, buildOptions.fileLeaksReportFile, connectSubprocessVMToDebugger)
+    val kotlinDaemonJvmArgs = collectKotlinJvmArgs(enableKotlinDaemonMemoryLimitInMb, kotlinDaemonDebugPort)
 
     /**
      * Encloses each argument into double quotes to properly handle values with whitespaces based on [enclose] value
@@ -754,11 +699,6 @@ private fun commonBuildSetup(
                 // Decreasing Gradle daemon idle timeout to 1 min from default 3 hours.
                 // This should help with OOM on CI when agents do not have enough free memory available.
                 "-Dorg.gradle.daemon.idletimeout=60000",
-
-                // Decrease lifetime of Kotlin daemon
-                kotlinDaemonIdleTimeout?.let {
-                    "-Dkotlin.daemon.options=\"autoshutdownIdleSeconds=${it.inWholeSeconds}\""
-                },
                 if (gradleJvmOptions.isNotEmpty()) {
                     "-Dorg.gradle.jvmargs=${gradleJvmOptions.joinToJvmArgsString()}"
                 } else null,
@@ -795,19 +735,16 @@ private fun jdkToolchainConfiguration(gradleVersion: GradleVersion): List<String
 
 private fun collectGradleJvmOptions(
     enableGradleDaemonMemoryLimitInMb: Int?,
-    useFileLeakDetectorToFile: Path?,
+    useFileLeakDetectorToFile: File?,
     connectSubprocessVMToDebugger: Boolean,
-    addHeapDumpOptions: Boolean,
 ): List<String> = buildList {
     if (useFileLeakDetectorToFile != null) {
-        val fileLeakDetector = System.getProperty("fileLeakDetectorJar")
-        add("-javaagent:${fileLeakDetector}=trace=${useFileLeakDetectorToFile.absolutePathString()}")
+        val fileLeakDetector = File("src/test/resources/common/file-leak-detector-1.18-jar-with-dependencies.jar")
+        add("-javaagent:${fileLeakDetector.absolutePath}=trace=${useFileLeakDetectorToFile.absolutePath}")
     }
     // Limiting Gradle daemon heap size to reduce memory pressure on CI agents
     if (enableGradleDaemonMemoryLimitInMb != null) {
-        add("-XX:+UseG1GC")
         add("-Xmx${enableGradleDaemonMemoryLimitInMb}m")
-        addAll(heapShrinkingJvmOptions)
     }
     /**
      * This mode is used to debug the target project when the target project has environment variables. There should be someone listening
@@ -817,29 +754,6 @@ private fun collectGradleJvmOptions(
     if (connectSubprocessVMToDebugger) {
         add("-agentlib:jdwp=transport=dt_socket,server=n,suspend=n,address=${EnableGradleDebug.LOOPBACK_IP}:${EnableGradleDebug.PORT_FOR_DEBUGGING_KGP_IT_WITH_ENVS}")
     }
-
-    if (addHeapDumpOptions) {
-        addAll(heapDumpJvmOptions())
-    }
-
-    addJacocoRuntimeIfEnabled()
-}
-
-private fun MutableList<String>.addJacocoRuntimeIfEnabled() {
-    val testCoverageEnabled = System.getProperty("kgp.jacoco.enabled").toBoolean()
-    if (!testCoverageEnabled) return
-
-    val jacocoRuntimeJar = System.getProperty("jacocoRuntimeJar") ?: return
-    val jacocoDestFile = System.getProperty("jacocoDestFile") ?: return
-
-    // Offline instrumentation: probes are already embedded in bytecode.
-    // Add JaCoCo runtime to boot classpath so probes can reach it from any classloader.
-    add("-Xbootclasspath/a:$jacocoRuntimeJar")
-    // configure jacoco output instead of default task name files
-    add("-Djacoco-agent.destfile=${jacocoDestFile}")
-    // explicitly configure file strategy, it matches the defaults
-    add("-Djacoco-agent.append=true")
-    add("-Djacoco-agent.output=file")
 }
 
 private fun collectKotlinJvmArgs(
@@ -849,7 +763,6 @@ private fun collectKotlinJvmArgs(
     if (enableKotlinDaemonMemoryLimitInMb != null) {
         // Limiting Kotlin daemon heap size to reduce memory pressure on CI agents
         add("-Xmx${enableKotlinDaemonMemoryLimitInMb}m")
-        addAll(heapShrinkingJvmOptions)
     }
     if (kotlinDaemonDebugPort != null) {
         // Note that we pass "server=n", meaning that we'll need to let the debugger start listening at this port first *before* the
@@ -858,12 +771,6 @@ private fun collectKotlinJvmArgs(
         add("-agentlib:jdwp=transport=dt_socket,server=n,suspend=y,address=$kotlinDaemonDebugPort")
     }
 }
-
-private val heapShrinkingJvmOptions = listOf(
-    "-Xms64m",
-    "-XX:MinHeapFreeRatio=10",
-    "-XX:MaxHeapFreeRatio=30",
-)
 
 
 private fun TestProject.withBuildSummary(
@@ -932,16 +839,26 @@ private fun setupProjectFromTestResources(
 private val String.testProjectPath: Path get() = Paths.get("src", "test", "resources", "testProject", this)
 
 internal fun Path.addDefaultSettingsToSettingsGradle(
+    gradleVersion: GradleVersion,
     dependencyManagement: DependencyManagement = DependencyManagement.DefaultDependencyManagement(),
     localRepo: Path? = null,
+    projectIsolationEnabled: Boolean = false,
 ) {
     addPluginManagementToSettings()
     when (dependencyManagement) {
         is DependencyManagement.DefaultDependencyManagement -> {
-            addDependencyManagementToSettings(
-                additionalDependencyRepositories = dependencyManagement.additionalRepos,
-                localRepo = localRepo
-            )
+            // we cannot switch to dependencyManagement before Gradle 8.1 because of KT-65708
+            if (gradleVersion < GradleVersion.version(TestVersions.Gradle.G_8_1) && !projectIsolationEnabled) {
+                addDependencyRepositoriesToBuildScript(
+                    additionalDependencyRepositories = dependencyManagement.additionalRepos,
+                    localRepo = localRepo
+                )
+            } else {
+                addDependencyManagementToSettings(
+                    additionalDependencyRepositories = dependencyManagement.additionalRepos,
+                    localRepo = localRepo
+                )
+            }
         }
         is DependencyManagement.DisabledDependencyManagement -> {}
     }
@@ -1305,18 +1222,13 @@ internal fun Path.enableCacheRedirector() {
 }
 
 private fun GradleProject.addHeapDumpOptions() {
+    val heapDumpPath = Path(System.getProperty("user.dir")).resolve("build").absolute().normalize().invariantSeparatorsPathString
     addPropertyToGradleProperties(
         propertyName = "org.gradle.jvmargs",
-        heapDumpJvmOptions(quotePath = true).associateBy { it.substringBefore('=') },
-    )
-}
-
-private fun heapDumpJvmOptions(quotePath: Boolean = false): List<String> {
-    val heapDumpPath = Path(System.getProperty("user.dir")).resolve("build").absolute().normalize().invariantSeparatorsPathString
-    val formattedHeapDumpPath = if (quotePath) "\"$heapDumpPath\"" else heapDumpPath
-    return listOf(
-        "-XX:+HeapDumpOnOutOfMemoryError",
-        "-XX:HeapDumpPath=$formattedHeapDumpPath",
+        mapOf(
+            "-XX:+HeapDumpOnOutOfMemoryError" to "-XX:+HeapDumpOnOutOfMemoryError",
+            "-XX:HeapDumpPath" to "-XX:HeapDumpPath=\"$heapDumpPath\""
+        ),
     )
 }
 

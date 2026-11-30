@@ -15,15 +15,10 @@ import org.jetbrains.kotlin.backend.konan.serialization.TrivialGettersSerializer
 import org.jetbrains.kotlin.backend.konan.util.compilerFingerprint
 import org.jetbrains.kotlin.backend.konan.util.runtimeFingerprint
 import org.jetbrains.kotlin.konan.config.cachedLibraryDependenciesFingerprint
+import org.jetbrains.kotlin.konan.file.File
+import org.jetbrains.kotlin.konan.library.javaFile
 import org.jetbrains.kotlin.konan.target.HostManager
 import org.jetbrains.kotlin.library.isNativeStdlib
-import java.io.File
-import kotlin.io.path.ExperimentalPathApi
-import kotlin.io.path.bufferedWriter
-import kotlin.io.path.deleteRecursively
-import kotlin.io.path.exists
-import kotlin.io.path.writeBytes
-import kotlin.io.path.writeLines
 import kotlin.random.Random
 
 private fun NativeGenerationState.generateCacheMetadata(): CacheMetadata {
@@ -37,8 +32,13 @@ private fun NativeGenerationState.generateCacheMetadata(): CacheMetadata {
             host = HostManager.host,
             target = config.target,
             compilerFingerprint = config.distribution.compilerFingerprint,
+            icSymbolCache = config.cacheInvalidationMode,
             runtimeFingerprint = runtimeFingerprint,
-            dependenciesFingerprint = config.configuration.cachedLibraryDependenciesFingerprint?.let { FingerprintHash.fromString(it) },
+            dependenciesFingerprint = if (config.recordCachePartialLinkage && context.cachePartialLinkage.detected)
+                config.cachePartialLinkageDependenciesFingerprint
+            else config.configuration.cachedLibraryDependenciesFingerprint?.let { FingerprintHash.fromString(it) },
+            exportsFingerprint = if (config.recordCacheLibraryContracts && !context.cachePartialLinkage.detected)
+                CacheLibraryContracts.exports(config.libraryToCache!!.klib, config.cacheSymbolContracts) else null,
     )
 }
 
@@ -46,9 +46,8 @@ internal class CacheStorage(private val generationState: NativeGenerationState) 
     private val outputFiles = generationState.outputFiles
 
     companion object {
-        @OptIn(ExperimentalPathApi::class)
         fun renameOutput(outputFiles: OutputFiles, overwrite: Boolean) {
-            if (outputFiles.mainFile.exists()) {
+            if (outputFiles.mainFile.exists) {
                 if (!overwrite) {
                     outputFiles.tempCacheDirectory!!.deleteRecursively()
                     return
@@ -56,11 +55,11 @@ internal class CacheStorage(private val generationState: NativeGenerationState) 
                 // For caches the output file is a directory. It might be already created,
                 // we have to delete it in order for the next renaming operation to succeed.
                 val tempDirectoryForRemoval = File(outputFiles.mainFileName + "-to-remove" + Random.nextLong())
-                if (!outputFiles.mainFile.toFile().renameTo(tempDirectoryForRemoval))
+                if (!outputFiles.mainFile.renameTo(tempDirectoryForRemoval))
                     return
                 tempDirectoryForRemoval.deleteRecursively()
             }
-            if (!outputFiles.tempCacheDirectory!!.toFile().renameTo(outputFiles.mainFile.toFile()))
+            if (!outputFiles.tempCacheDirectory!!.renameTo(outputFiles.mainFile))
                 outputFiles.tempCacheDirectory.deleteRecursively()
         }
     }
@@ -78,7 +77,7 @@ internal class CacheStorage(private val generationState: NativeGenerationState) 
     }
 
     private fun saveMetadata() {
-        outputFiles.cacheMetadata!!.bufferedWriter().use {
+        outputFiles.cacheMetadata!!.javaFile().bufferedWriter().use {
             CacheMetadataSerializer.serialize(it, generationState.generateCacheMetadata())
         }
     }
@@ -86,6 +85,18 @@ internal class CacheStorage(private val generationState: NativeGenerationState) 
     private fun saveCacheBitcodeDependencies() {
         outputFiles.bitcodeDependenciesFile!!.writeLines(
                 DependenciesSerializer.serialize(generationState.dependenciesTracker.immediateBitcodeDependencies))
+        if (generationState.config.recordCachePartialLinkage) {
+            val bin = java.nio.file.Paths.get(outputFiles.bitcodeDependenciesFile.absolutePath).parent
+            if (generationState.context.cachePartialLinkage.detected) {
+                // Publish the opt-out with the cache binary. No symbol sidecar is used for a PL cache.
+                java.nio.file.Files.createFile(bin.resolve(CachePartialLinkage.MARKER_FILE))
+            } else if (generationState.config.recordCacheSymbols) {
+                val strategy = generationState.cacheDeserializationStrategy as
+                        org.jetbrains.kotlin.backend.konan.serialization.CacheDeserializationStrategy.SingleFile
+                generationState.dependenciesTracker.saveCacheSymbolDependencies(
+                        bin.resolve(CacheSymbolDependencies.FILE_NAME), CacheSupport.cacheFileId(strategy.fqName, strategy.filePath))
+            }
+        }
     }
 
     private fun saveInlineFunctionBodies() {

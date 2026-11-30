@@ -29,13 +29,13 @@ KtProperty(82,107): 'val FOO: MyClass = TODO()'
   null
 
 KtTypeReference(91,98): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtUserType(91,98): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -43,14 +43,13 @@ KtUserType(91,98): 'MyClass'
 KtNameReferenceExpression(91,98): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtCallExpression(101,107): 'TODO()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -58,8 +57,7 @@ KtCallExpression(101,107): 'TODO()'
 KtNameReferenceExpression(101,105): 'TODO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -80,25 +78,25 @@ KtSuperTypeList(167,176): 'MyClass()'
   null
 
 KtSuperTypeCallEntry(167,176): 'MyClass()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): MyClass
     ]
 
 KtConstructorCalleeExpression(167,174): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): MyClass
     ]
 
 KtTypeReference(167,174): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtUserType(167,174): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -106,8 +104,7 @@ KtUserType(167,174): 'MyClass'
 KtNameReferenceExpression(167,174): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -128,13 +125,13 @@ KtParameter(221,227): 'x: Int'
   null
 
 KtTypeReference(224,227): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(224,227): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -142,8 +139,7 @@ KtUserType(224,227): 'Int'
 KtNameReferenceExpression(224,227): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -161,13 +157,13 @@ KtParameter(251,261): 'x: MyClass'
   null
 
 KtTypeReference(254,261): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtUserType(254,261): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -175,8 +171,7 @@ KtUserType(254,261): 'MyClass'
 KtNameReferenceExpression(254,261): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -200,13 +195,13 @@ KtParameter(278,282): 'x: X'
   null
 
 KtTypeReference(281,282): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtUserType(281,282): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
@@ -214,20 +209,19 @@ KtUserType(281,282): 'X'
 KtNameReferenceExpression(281,282): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtTypeReference(285,286): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtUserType(285,286): 'X'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
@@ -235,14 +229,13 @@ KtUserType(285,286): 'X'
 KtNameReferenceExpression(285,286): 'X'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       X
     ]
 
 KtCallExpression(289,295): 'TODO()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -250,8 +243,7 @@ KtCallExpression(289,295): 'TODO()'
 KtNameReferenceExpression(289,293): 'TODO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/TODO(): kotlin.Nothing
     ]
@@ -263,13 +255,13 @@ KtNamedFunction(297,640): 'fun MyClass.foo() {'
   null
 
 KtTypeReference(301,308): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
 
 KtUserType(301,308): 'MyClass'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -277,8 +269,7 @@ KtUserType(301,308): 'MyClass'
 KtNameReferenceExpression(301,308): 'MyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass
     ]
@@ -290,7 +281,7 @@ KtBlockExpression(315,640): '{'
   null
 
 KtCallExpression(321,341): 'expectInt(MAX_VALUE)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectInt(x: kotlin.Int): kotlin.Unit
     ]
@@ -298,8 +289,7 @@ KtCallExpression(321,341): 'expectInt(MAX_VALUE)'
 KtNameReferenceExpression(321,330): 'expectInt'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectInt(x: kotlin.Int): kotlin.Unit
     ]
@@ -313,14 +303,13 @@ KtValueArgument(331,340): 'MAX_VALUE'
 KtNameReferenceExpression(331,340): 'MAX_VALUE'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val MAX_VALUE: kotlin.Int
     ]
 
 KtCallExpression(347,365): 'expectMyClass(FOO)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -328,8 +317,7 @@ KtCallExpression(347,365): 'expectMyClass(FOO)'
 KtNameReferenceExpression(347,360): 'expectMyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -343,14 +331,13 @@ KtValueArgument(361,364): 'FOO'
 KtNameReferenceExpression(361,364): 'FOO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val FOO: MyClass
     ]
 
 KtCallExpression(370,392): 'expectMyClass(id(FOO))'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -358,8 +345,7 @@ KtCallExpression(370,392): 'expectMyClass(id(FOO))'
 KtNameReferenceExpression(370,383): 'expectMyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -371,7 +357,7 @@ KtValueArgument(384,391): 'id(FOO)'
   null
 
 KtCallExpression(384,391): 'id(FOO)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -379,8 +365,7 @@ KtCallExpression(384,391): 'id(FOO)'
 KtNameReferenceExpression(384,386): 'id'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -394,14 +379,13 @@ KtValueArgument(387,390): 'FOO'
 KtNameReferenceExpression(387,390): 'FOO'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val FOO: MyClass
     ]
 
 KtCallExpression(398,430): 'expectMyClass(FOR_TYPE_MISMATCH)'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -410,8 +394,7 @@ KtCallExpression(398,430): 'expectMyClass(FOR_TYPE_MISMATCH)'
 KtNameReferenceExpression(398,411): 'expectMyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -426,14 +409,13 @@ KtValueArgument(412,429): 'FOR_TYPE_MISMATCH'
 KtNameReferenceExpression(412,429): 'FOR_TYPE_MISMATCH'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val FOR_TYPE_MISMATCH: kotlin.String
     ]
 
 KtCallExpression(435,471): 'expectMyClass(id(FOR_TYPE_MISMATCH))'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -442,8 +424,7 @@ KtCallExpression(435,471): 'expectMyClass(id(FOR_TYPE_MISMATCH))'
 KtNameReferenceExpression(435,448): 'expectMyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -456,7 +437,7 @@ KtValueArgument(449,470): 'id(FOR_TYPE_MISMATCH)'
   null
 
 KtCallExpression(449,470): 'id(FOR_TYPE_MISMATCH)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -464,8 +445,7 @@ KtCallExpression(449,470): 'id(FOR_TYPE_MISMATCH)'
 KtNameReferenceExpression(449,451): 'id'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -479,14 +459,13 @@ KtValueArgument(452,469): 'FOR_TYPE_MISMATCH'
 KtNameReferenceExpression(452,469): 'FOR_TYPE_MISMATCH'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val FOR_TYPE_MISMATCH: kotlin.String
     ]
 
 KtCallExpression(477,495): 'expectMyClass(Bar)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -494,8 +473,7 @@ KtCallExpression(477,495): 'expectMyClass(Bar)'
 KtNameReferenceExpression(477,490): 'expectMyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -509,14 +487,13 @@ KtValueArgument(491,494): 'Bar'
 KtNameReferenceExpression(491,494): 'Bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.Bar
     ]
 
 KtCallExpression(500,522): 'expectMyClass(id(Bar))'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -524,8 +501,7 @@ KtCallExpression(500,522): 'expectMyClass(id(Bar))'
 KtNameReferenceExpression(500,513): 'expectMyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -537,7 +513,7 @@ KtValueArgument(514,521): 'id(Bar)'
   null
 
 KtCallExpression(514,521): 'id(Bar)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -545,8 +521,7 @@ KtCallExpression(514,521): 'id(Bar)'
 KtNameReferenceExpression(514,516): 'id'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -560,14 +535,13 @@ KtValueArgument(517,520): 'Bar'
 KtNameReferenceExpression(517,520): 'Bar'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.Bar
     ]
 
 KtCallExpression(528,558): 'expectMyClass(ForTypeMismatch)'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -576,8 +550,7 @@ KtCallExpression(528,558): 'expectMyClass(ForTypeMismatch)'
 KtNameReferenceExpression(528,541): 'expectMyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -592,14 +565,13 @@ KtValueArgument(542,557): 'ForTypeMismatch'
 KtNameReferenceExpression(542,557): 'ForTypeMismatch'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.ForTypeMismatch
     ]
 
 KtCallExpression(563,597): 'expectMyClass(id(ForTypeMismatch))'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -608,8 +580,7 @@ KtCallExpression(563,597): 'expectMyClass(id(ForTypeMismatch))'
 KtNameReferenceExpression(563,576): 'expectMyClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       /expectMyClass(x: MyClass): kotlin.Unit
     ]
@@ -622,7 +593,7 @@ KtValueArgument(577,596): 'id(ForTypeMismatch)'
   null
 
 KtCallExpression(577,596): 'id(ForTypeMismatch)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -630,8 +601,7 @@ KtCallExpression(577,596): 'id(ForTypeMismatch)'
 KtNameReferenceExpression(577,579): 'id'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /id(x: X): X
     ]
@@ -645,14 +615,13 @@ KtValueArgument(580,595): 'ForTypeMismatch'
 KtNameReferenceExpression(580,595): 'ForTypeMismatch'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /MyClass.ForTypeMismatch
     ]
 
 KtDotQualifiedExpression(603,638): 'JavaClass.expectJavaClass(INSTANCE)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /JavaClass.expectJavaClass(j: JavaClass!): kotlin.Unit
     ]
@@ -660,14 +629,13 @@ KtDotQualifiedExpression(603,638): 'JavaClass.expectJavaClass(INSTANCE)'
 KtNameReferenceExpression(603,612): 'JavaClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /JavaClass
     ]
 
 KtCallExpression(613,638): 'expectJavaClass(INSTANCE)'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /JavaClass.expectJavaClass(j: JavaClass!): kotlin.Unit
     ]
@@ -675,8 +643,7 @@ KtCallExpression(613,638): 'expectJavaClass(INSTANCE)'
 KtNameReferenceExpression(613,628): 'expectJavaClass'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /JavaClass.expectJavaClass(j: JavaClass!): kotlin.Unit
     ]
@@ -690,8 +657,7 @@ KtValueArgument(629,637): 'INSTANCE'
 KtNameReferenceExpression(629,637): 'INSTANCE'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: Used
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       var INSTANCE: JavaClass!
     ]

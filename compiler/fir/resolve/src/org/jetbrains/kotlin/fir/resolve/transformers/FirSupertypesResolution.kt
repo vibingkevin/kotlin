@@ -11,6 +11,7 @@ import kotlinx.collections.immutable.toPersistentList
 import org.jetbrains.kotlin.KtFakeSourceElementKind
 import org.jetbrains.kotlin.KtSourceElement
 import org.jetbrains.kotlin.config.AnalysisFlags
+import org.jetbrains.kotlin.fakeElement
 import org.jetbrains.kotlin.fir.*
 import org.jetbrains.kotlin.fir.declarations.*
 import org.jetbrains.kotlin.fir.declarations.utils.classId
@@ -127,15 +128,8 @@ private class FirApplySupertypesTransformer(
     }
 
     private fun applyResolvedSupertypesToClass(firClass: FirClass) {
-        val resolvedSupertypeRefs = supertypeComputationSession.getResolvedSupertypeRefs(firClass)
-        // Extensions may add supertypes even when every existing supertype was already resolved (i.e. implicit Enum<E> supertype).
-        // KT-88578
-        val hasGeneratedSupertypes = resolvedSupertypeRefs.size != firClass.superTypeRefs.size
-        if (
-            hasGeneratedSupertypes ||
-            firClass.superTypeRefs.any { it !is FirResolvedTypeRef || it is FirImplicitBuiltinTypeRef }
-        ) {
-            val supertypeRefs = resolvedSupertypeRefs
+        if (firClass.superTypeRefs.any { it !is FirResolvedTypeRef || it is FirImplicitBuiltinTypeRef }) {
+            val supertypeRefs = supertypeComputationSession.getResolvedSupertypeRefs(firClass)
                 .map { supertypeComputationSession.expandTypealiasInPlace(it, session) }
             firClass.replaceSuperTypeRefs(supertypeRefs)
         }
@@ -598,7 +592,7 @@ open class FirSupertypeResolverVisitor(
     }
 }
 
-private fun createErrorTypeRef(sourceElement: KtSourceElement?, message: String, kind: DiagnosticKind): FirErrorTypeRef = buildErrorTypeRef {
+private fun createErrorTypeRef(sourceElement: KtSourceElement?, message: String, kind: DiagnosticKind) = buildErrorTypeRef {
     source = sourceElement
     diagnostic = ConeSimpleDiagnostic(message, kind)
 }

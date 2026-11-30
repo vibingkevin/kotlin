@@ -46,7 +46,7 @@ object FirInapplicableLateinitChecker : FirPropertyChecker(MppCheckerKind.Common
             reporter.reportError(declaration.source, "is not allowed on delegated properties")
         }
 
-        if (declaration.returnTypeRef.coneType.canBeNull()) {
+        if (declaration.returnTypeRef.coneType.canBeNull(context.session)) {
             reporter.reportError(declaration.source, "is not allowed on properties of a type with nullable upper bound")
         }
 
@@ -71,7 +71,7 @@ object FirInapplicableLateinitChecker : FirPropertyChecker(MppCheckerKind.Common
         }
 
         if (declaration.contextParameters.isNotEmpty()) {
-            reporter.reportError(declaration.source, "is not allowed on properties with context parameters")
+            reporter.reportError(declaration.source, "is not allowed on properties with context receivers")
         }
 
         if (declaration.isAbstract) {
@@ -94,8 +94,8 @@ object FirInapplicableLateinitChecker : FirPropertyChecker(MppCheckerKind.Common
         }
     }
 
-    private fun FirProperty.hasGetter(): Boolean = getter != null && getter !is FirDefaultPropertyGetter
-    private fun FirProperty.hasSetter(): Boolean = setter != null && setter !is FirDefaultPropertySetter
+    private fun FirProperty.hasGetter() = getter != null && getter !is FirDefaultPropertyGetter
+    private fun FirProperty.hasSetter() = setter != null && setter !is FirDefaultPropertySetter
 
     context(context: CheckerContext)
     private fun DiagnosticReporter.reportError(source: KtSourceElement?, target: String) {

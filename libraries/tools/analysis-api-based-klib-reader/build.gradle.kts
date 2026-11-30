@@ -6,9 +6,11 @@ import org.jetbrains.kotlin.konan.target.HostManager
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 sourceSets {
@@ -27,7 +29,7 @@ kotlin {
 projectTests {
     testData(isolated, "testData")
 
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         val testProjectKlib = configurations.create("testProjectKlib") {
             attributes {
                 attribute(Usage.USAGE_ATTRIBUTE, objects.named(KotlinUsages.KOTLIN_API))

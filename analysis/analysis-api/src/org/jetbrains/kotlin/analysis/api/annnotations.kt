@@ -154,9 +154,7 @@ public annotation class KaSpiExtensionPoint
 /**
  * Marks a component-based API as obsolete. Such APIs are already migrated to the new context-parameter-based API but preserved for comparability.
  *
- * The old API could be marked as obsolete even if the new one is still experimental.
- *
  * @see org.jetbrains.kotlin.analysis.api.session.analyze
  */
-@Target(AnnotationTarget.CLASS, AnnotationTarget.FUNCTION, AnnotationTarget.PROPERTY)
+@Target(AnnotationTarget.CLASS)
 internal annotation class KaObsoleteComponentApi

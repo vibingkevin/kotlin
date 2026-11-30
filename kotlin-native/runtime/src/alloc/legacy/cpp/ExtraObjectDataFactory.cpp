@@ -5,8 +5,8 @@
 
 #include "ExtraObjectDataFactory.hpp"
 
-#include "mm/GlobalData.hpp"
-#include "mm/ThreadData.hpp"
+#include "GlobalData.hpp"
+#include "ThreadData.hpp"
 
 using namespace kotlin;
 

@@ -1,68 +1,68 @@
 KtFile: 'companionBlockViaTypeAlias.kt'
   null
 
-KtPackageDirective(51,63): 'package test'
+KtPackageDirective(43,55): 'package test'
   null
 
-KtNameReferenceExpression(59,63): 'test'
+KtNameReferenceExpression(51,55): 'test'
   null
 
-KtImportList(63,63): ''
+KtImportList(55,55): ''
   null
 
-KtClass(65,139): 'class C {'
+KtClass(57,131): 'class C {'
   null
 
-KtClassBody(73,139): '{'
+KtClassBody(65,131): '{'
   null
 
-KtCompanionBlock(79,137): 'companion {'
+KtCompanionBlock(71,129): 'companion {'
   null
 
-KtDeclarationModifierList(79,88): 'companion'
+KtDeclarationModifierList(71,80): 'companion'
   null
 
-KtClassBody(89,137): '{'
+KtClassBody(81,129): '{'
   null
 
-KtNamedFunction(99,111): 'fun foo() {}'
+KtNamedFunction(91,103): 'fun foo() {}'
   null
 
-KtParameterList(106,108): '()'
+KtParameterList(98,100): '()'
   null
 
-KtBlockExpression(109,111): '{}'
+KtBlockExpression(101,103): '{}'
   null
 
-KtProperty(120,131): 'val bar = 1'
+KtProperty(112,123): 'val bar = 1'
   null
 
-KtConstantExpression(130,131): '1'
+KtConstantExpression(122,123): '1'
   null
 
-KtTypeAlias(141,157): 'typealias TA = C'
+KtTypeAlias(133,149): 'typealias TA = C'
   null
 
-KtTypeReference(156,157): 'C'
+KtTypeReference(148,149): 'C'
   null
 
-KtUserType(156,157): 'C'
+KtUserType(148,149): 'C'
   null
 
-KtNameReferenceExpression(156,157): 'C'
+KtNameReferenceExpression(148,149): 'C'
   null
 
-KtNamedFunction(159,211): 'fun usage() {'
+KtNamedFunction(151,203): 'fun usage() {'
   null
 
-KtParameterList(168,170): '()'
+KtParameterList(160,162): '()'
   null
 
-KtBlockExpression(171,211): '{'
+KtBlockExpression(163,203): '{'
   null
 
-KtDotQualifiedExpression(177,185): 'TA.foo()'
-  KaSimpleCallResolutionSuccess:
+KtDotQualifiedExpression(169,177): 'TA.foo()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -81,11 +81,11 @@ KtDotQualifiedExpression(177,185): 'TA.foo()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(177,179): 'TA'
+KtNameReferenceExpression(169,171): 'TA'
   null
 
-KtCallExpression(180,185): 'foo()'
-  KaSimpleCallResolutionSuccess:
+KtCallExpression(172,177): 'foo()'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -104,8 +104,8 @@ KtCallExpression(180,185): 'foo()'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtNameReferenceExpression(180,183): 'foo'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(172,175): 'foo'
+  KaCallResolutionSuccess:
     call = KaSimpleFunctionCall:
       contextArgumentMapping = {}
       contextArguments = []
@@ -124,11 +124,11 @@ KtNameReferenceExpression(180,183): 'foo'
       typeArgumentsMapping = {}
       valueArgumentMapping = {}
 
-KtValueArgumentList(183,185): '()'
+KtValueArgumentList(175,177): '()'
   null
 
-KtDotQualifiedExpression(190,196): 'TA.bar'
-  KaSimpleCallResolutionSuccess:
+KtDotQualifiedExpression(182,188): 'TA.bar'
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaExplicitReceiverValue:
@@ -147,11 +147,11 @@ KtDotQualifiedExpression(190,196): 'TA.bar'
         callableId = test/C.bar
       typeArgumentsMapping = {}
 
-KtNameReferenceExpression(190,192): 'TA'
+KtNameReferenceExpression(182,184): 'TA'
   null
 
-KtNameReferenceExpression(193,196): 'bar'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(185,188): 'bar'
+  KaCallResolutionSuccess:
     call = KaSimpleVariableAccessCall:
       contextArguments = []
       dispatchReceiver = KaExplicitReceiverValue:
@@ -170,8 +170,8 @@ KtNameReferenceExpression(193,196): 'bar'
         callableId = test/C.bar
       typeArgumentsMapping = {}
 
-KtCallableReferenceExpression(202,209): 'TA::foo'
-  KaSimpleCallResolutionSuccess:
+KtCallableReferenceExpression(194,201): 'TA::foo'
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = KaExplicitReceiverValue:
@@ -188,11 +188,11 @@ KtCallableReferenceExpression(202,209): 'TA::foo'
         callableId = test/C.foo
       typeArgumentsMapping = {}
 
-KtNameReferenceExpression(202,204): 'TA'
+KtNameReferenceExpression(194,196): 'TA'
   null
 
-KtNameReferenceExpression(206,209): 'foo'
-  KaSimpleCallResolutionSuccess:
+KtNameReferenceExpression(198,201): 'foo'
+  KaCallResolutionSuccess:
     call = KaCallableReferenceCall:
       contextArguments = []
       dispatchReceiver = KaExplicitReceiverValue:

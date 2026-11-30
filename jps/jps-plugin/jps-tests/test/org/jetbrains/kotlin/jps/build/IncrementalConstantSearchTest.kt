@@ -16,36 +16,28 @@
 
 package org.jetbrains.kotlin.jps.build
 
-import org.junit.jupiter.api.Test
-
 class IncrementalConstantSearchTest : AbstractIncrementalJpsTest() {
-    @Test
     fun testJavaConstantChangedUsedInKotlin() {
-        runTest("jps/jps-plugin/testData/incremental/custom/javaConstantChangedUsedInKotlin/")
+        doTest("jps/jps-plugin/testData/incremental/custom/javaConstantChangedUsedInKotlin/")
     }
 
-    @Test
     fun testJavaConstantUnchangedUsedInKotlin() {
-        runTest("jps/jps-plugin/testData/incremental/custom/javaConstantUnchangedUsedInKotlin/")
+        doTest("jps/jps-plugin/testData/incremental/custom/javaConstantUnchangedUsedInKotlin/")
     }
 
-    @Test
     fun testKotlinConstantChangedUsedInJava() {
-        runTest("jps/jps-plugin/testData/incremental/custom/kotlinConstantChangedUsedInJava/")
+        doTest("jps/jps-plugin/testData/incremental/custom/kotlinConstantChangedUsedInJava/")
     }
 
-    @Test
     fun testKotlinJvmFieldChangedUsedInJava() {
-        runTest("jps/jps-plugin/testData/incremental/custom/kotlinJvmFieldChangedUsedInJava/")
+        doTest("jps/jps-plugin/testData/incremental/custom/kotlinJvmFieldChangedUsedInJava/")
     }
 
-    @Test
     fun testKotlinConstantUnchangedUsedInJava() {
-        runTest("jps/jps-plugin/testData/incremental/custom/kotlinConstantUnchangedUsedInJava/")
+        doTest("jps/jps-plugin/testData/incremental/custom/kotlinConstantUnchangedUsedInJava/")
     }
 
-    @Test
     fun testKotlinJvmFieldUnchangedUsedInJava() {
-        runTest("jps/jps-plugin/testData/incremental/custom/kotlinJvmFieldUnchangedUsedInJava/")
+        doTest("jps/jps-plugin/testData/incremental/custom/kotlinJvmFieldUnchangedUsedInJava/")
     }
 }

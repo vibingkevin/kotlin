@@ -19,7 +19,6 @@ import org.jetbrains.kotlin.backend.jvm.ir.*
 import org.jetbrains.kotlin.builtins.StandardNames
 import org.jetbrains.kotlin.config.ApiVersion
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
-import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.ir.IrStatement
 import org.jetbrains.kotlin.ir.UNDEFINED_OFFSET
 import org.jetbrains.kotlin.ir.builders.*
@@ -245,45 +244,49 @@ internal class JvmInlineClassLowering(private val context: JvmBackendContext) : 
     override fun visitFunctionAccess(expression: IrFunctionAccessExpression): IrExpression {
         val function = expression.symbol.owner
         val replacement = context.inlineClassReplacements.getReplacementFunction(function) ?: return super.visitFunctionAccess(expression)
-        return when (replacement) {
-            is IrConstructor -> {
-                when (expression) {
-                    is IrDelegatingConstructorCall ->
-                        IrDelegatingConstructorCallImpl.fromSymbolOwner(
-                            expression.startOffset, expression.endOffset, expression.type, replacement.symbol, expression.typeArguments.size
-                        ).apply {
-                            buildReplacement(expression)
-                            arguments.add(IrConstImpl.constNull(UNDEFINED_OFFSET, UNDEFINED_OFFSET, context.irBuiltIns.nothingNType))
-                        }
-                    is IrEnumConstructorCall ->
-                        IrEnumConstructorCallImpl(
-                            expression.startOffset, expression.endOffset, expression.type, replacement.symbol, expression.typeArguments.size
-                        ).apply {
-                            buildReplacement(expression)
-                            arguments.add(IrConstImpl.constNull(UNDEFINED_OFFSET, UNDEFINED_OFFSET, context.irBuiltIns.nothingNType))
-                        }
-                    else ->
-                        IrConstructorCallImpl.fromSymbolOwner(
-                            expression.startOffset, expression.endOffset, expression.type, replacement.symbol, expression.origin
-                        ).apply {
-                            buildReplacement(expression)
-                            arguments.add(IrConstImpl.constNull(UNDEFINED_OFFSET, UNDEFINED_OFFSET, context.irBuiltIns.nothingNType))
-                        }
-                }
+
+        if (replacement is IrConstructor) {
+            checkNonExposedConstructor(replacement)
+
+            return when (expression) {
+                is IrDelegatingConstructorCall ->
+                    IrDelegatingConstructorCallImpl.fromSymbolOwner(
+                        expression.startOffset, expression.endOffset, expression.type, replacement.symbol, expression.typeArguments.size
+                    ).apply {
+                        buildReplacement(expression)
+                        arguments.add(IrConstImpl.constNull(UNDEFINED_OFFSET, UNDEFINED_OFFSET, context.irBuiltIns.nothingNType))
+                    }
+                is IrEnumConstructorCall ->
+                    IrEnumConstructorCallImpl(
+                        expression.startOffset, expression.endOffset, expression.type, replacement.symbol, expression.typeArguments.size
+                    ).apply {
+                        buildReplacement(expression)
+                        arguments.add(IrConstImpl.constNull(UNDEFINED_OFFSET, UNDEFINED_OFFSET, context.irBuiltIns.nothingNType))
+                    }
+                else ->
+                    IrConstructorCallImpl.fromSymbolOwner(
+                        expression.startOffset, expression.endOffset, expression.type, replacement.symbol, expression.origin
+                    ).apply {
+                        buildReplacement(expression)
+                        arguments.add(IrConstImpl.constNull(UNDEFINED_OFFSET, UNDEFINED_OFFSET, context.irBuiltIns.nothingNType))
+                    }
             }
-            is IrSimpleFunction -> {
-                IrCallImpl(
-                    startOffset = expression.startOffset,
-                    endOffset = expression.endOffset,
-                    type = function.returnType.substitute(expression.typeSubstitutionMap),
-                    symbol = replacement.symbol,
-                    typeArgumentsCount = replacement.typeParameters.size,
-                    origin = expression.origin,
-                    superQualifierSymbol = (expression as? IrCall)?.superQualifierSymbol
-                ).apply {
-                    buildReplacement(expression)
-                }
-            }
+        }
+
+        require(replacement is IrSimpleFunction) {
+            "Expected ${function.render()} to be replaced by simple function, but got ${replacement.render()}"
+        }
+
+        return IrCallImpl(
+            startOffset = expression.startOffset,
+            endOffset = expression.endOffset,
+            type = function.returnType.substitute(expression.typeSubstitutionMap),
+            symbol = replacement.symbol,
+            typeArgumentsCount = replacement.typeParameters.size,
+            origin = expression.origin,
+            superQualifierSymbol = (expression as? IrCall)?.superQualifierSymbol
+        ).apply {
+            buildReplacement(expression)
         }
     }
 
@@ -304,9 +307,10 @@ internal class JvmInlineClassLowering(private val context: JvmBackendContext) : 
         }
     }
 
-    // There are two kinds of exposed constructors - one is for inline classes
-    private fun createExposedConstructor(constructor: IrConstructor, original: IrConstructor): IrConstructor =
-        constructor.parentAsClass.factory.buildConstructor {
+    private fun createExposedConstructor(constructor: IrConstructor, original: IrConstructor): IrConstructor {
+        checkNonExposedConstructor(constructor)
+
+        return constructor.parentAsClass.factory.buildConstructor {
             updateFrom(constructor)
             isPrimary = false
         }.apply {
@@ -323,26 +327,14 @@ internal class JvmInlineClassLowering(private val context: JvmBackendContext) : 
                 }
             }
         }
+    }
 
-    // The other - of ordinary classes
-    private fun createOrdinaryClassExposedConstructor(constructor: IrConstructor): IrConstructor =
-        constructor.parentAsClass.factory.buildConstructor {
-            updateFrom(constructor)
-            isPrimary = false
-        }.apply {
-            copyFunctionSignatureFrom(constructor)
-            parameters.forEach { it.defaultValue = null }
-            // Only exposed declarations should be annotated with @JvmExposeBoxed in bytecode
-            annotations = constructor.annotations.withJvmExposeBoxedAnnotation(constructor, context)
-            constructor.annotations = constructor.annotations.withoutJvmExposeBoxedAnnotation()
-            body = context.createIrBuilder(this.symbol).irBlockBody(this) {
-                +irDelegatingConstructorCall(constructor).apply {
-                    for ([index, param] in parameters.withIndex()) {
-                        arguments[index] = irGet(param)
-                    }
-                }
-            }
+    // The constructor should be already lowered, which means that it has BoxingMarker as the last parameter.
+    private fun checkNonExposedConstructor(constructor: IrConstructor) {
+        require(constructor.isNonExposedConstructorOfOrdinaryClass()) {
+            "Expected lowered non-exposed constructor, but got ${constructor.render()}"
         }
+    }
 
     private fun createExposedNoArgConstructor(constructor: IrConstructor, original: IrConstructor): IrConstructor? {
         // No-arg constructor is already generated by version overloading
@@ -350,6 +342,7 @@ internal class JvmInlineClassLowering(private val context: JvmBackendContext) : 
 
         // No inline class - nothing to expose
         if (original.parameters.none { it.type.isInlineClassType() }) return null
+        checkNonExposedConstructor(constructor)
 
         // We generate no-arg constructor if all parameters have default value
         // Unless one of the parameters is an inline class
@@ -544,28 +537,19 @@ internal class JvmInlineClassLowering(private val context: JvmBackendContext) : 
             if (irConstructor.shouldBeExposedByAnnotationOrFlag(context)) {
                 addValueParameter {
                     origin = INLINE_CLASS_CONSTRUCTOR_SYNTHETIC_PARAMETER
-                    name = Name.identifier($$"$nonExposedMarker")
+                    name = Name.identifier("\$null")
                     type = context.symbols.boxingConstructorMarkerClass.defaultType
                 }
             }
             // Only exposed declarations should be annotated with @JvmExposeBoxed in bytecode
             annotations = irConstructor.annotations.withoutJvmExposeBoxedAnnotation()
-            // A Valhalla value class has a strict backing field (JEP 401), which must be assigned before super().
-            val fieldInitBeforeSuper = valueClass.isKotlinValhallaValueClass(context.config.languageVersionSettings)
             body = context.createIrBuilder(this.symbol).irBlockBody(this) {
-                val superCall = irDelegatingConstructorCall(context.irBuiltIns.anyClass.owner.constructors.single())
-                val fieldInit = irSetField(
+                +irDelegatingConstructorCall(context.irBuiltIns.anyClass.owner.constructors.single())
+                +irSetField(
                     irGet(valueClass.thisReceiver!!),
                     getInlineClassBackingField(valueClass),
                     irGet(this@apply.parameters[0])
                 )
-                if (fieldInitBeforeSuper) {
-                    +fieldInit
-                    +superCall
-                } else {
-                    +superCall
-                    +fieldInit
-                }
             }
         }
 
@@ -743,70 +727,61 @@ internal class JvmInlineClassLowering(private val context: JvmBackendContext) : 
             return null
         }
 
-        return when (val replacement = replacements.getReplacementFunction(function)) {
-            null -> {
+        val replacement = replacements.getReplacementFunction(function)
+
+        if (replacement == null) {
+            if (function is IrConstructor) {
+                val constructorReplacement = replacements.getReplacementForRegularClassConstructor(function)
+                if (constructorReplacement != null) {
+                    addBindingsFor(function, constructorReplacement)
+                    return transformFlattenedConstructor(function, constructorReplacement)
+                }
+            }
+            function.transformChildrenVoid()
+            // Non-mangled functions can override mangled functions under some conditions, e.g., a function
+            // `fun f(): Nothing` can override a function `fun f(): UInt`. The former is not mangled, while
+            // the latter is.
+            //
+            // This is a potential problem for bridge generation, where we have to ensure that the overridden
+            // symbols are always up to date. Right now they might not be since we lower each file independently
+            // and since deserialized declarations are not mangled at all.
+            if (function is IrSimpleFunction) {
+                function.overriddenSymbols = replacements.replaceOverriddenSymbols(function)
+            }
+            return null
+        } else if (replacement is IrConstructor) {
+            require(function is IrConstructor) {
+                "Expected ${replacement.render()} to be a replacement of constructor, but got ${function.render()}"
+            }
+            addBindingsFor(function, replacement)
+            val declarations = transformFlattenedConstructor(function, replacement)
+            return declarations + if (function.shouldBeExposed()) {
+                listOfNotNull(
+                    createExposedConstructor(replacement, function),
+                    createExposedNoArgConstructor(replacement, function),
+                )
+            } else {
+                emptyList()
+            }
+        }
+
+        require(replacement is IrSimpleFunction) {
+            "Expected ${function.render()} to be replaced by simple function, but got ${replacement.render()}"
+        }
+
+        if (function is IrSimpleFunction && function.overriddenSymbols.any { it.owner.parentAsClass.isFun }) {
+            // If fun interface methods are already mangled, do not mangle them twice.
+            val suffix = function.hashSuffix()
+            if (suffix != null && function.name.asString().endsWith(suffix)) {
                 function.transformChildrenVoid()
-
-                if (function is IrConstructor && function.constructedClass.modality == Modality.SEALED) {
-                    // A sealed class constructor is never exposed - sealed class cannot be instantiated by itself.
-                    function.annotations = function.annotations.withoutJvmExposeBoxedAnnotation()
-                }
-
-                if (function is IrConstructor && function.shouldBeExposed()) {
-                    if (function.parameters.filter { it.type.isInlineClassType() }.all { it.type.isBoxedInlineClassType() }) {
-                        // If all inline class types of exposed ordinary class constructor are boxed,
-                        // the constructor is already exposed - no need to duplicate it.
-                        // However, since it is exposed constructor, propagate @JvmExposeBoxed to it
-                        function.annotations = function.annotations.withJvmExposeBoxedAnnotation(function, context)
-                        return null
-                    }
-
-                    return listOf(function, createOrdinaryClassExposedConstructor(function))
-                }
-
-                // Non-mangled functions can override mangled functions under some conditions, e.g., a function
-                // `fun f(): Nothing` can override a function `fun f(): UInt`. The former is not mangled, while
-                // the latter is.
-                //
-                // This is a potential problem for bridge generation, where we have to ensure that the overridden
-                // symbols are always up to date. Right now they might not be since we lower each file independently
-                // and since deserialized declarations are not mangled at all.
-                if (function is IrSimpleFunction) {
-                    function.overriddenSymbols = replacements.replaceOverriddenSymbols(function)
-                }
-                null
+                return null
             }
-            is IrConstructor -> {
-                require(function is IrConstructor) {
-                    "Expected ${replacement.render()} to be a replacement of constructor, but got ${function.render()}"
-                }
-                addBindingsFor(function, replacement)
-                val declarations = transformFlattenedConstructor(function, replacement)
-                declarations + if (function.shouldBeExposed()) {
-                    listOfNotNull(
-                        createExposedConstructor(replacement, function),
-                        createExposedNoArgConstructor(replacement, function),
-                    )
-                } else {
-                    emptyList()
-                }
-            }
-            is IrSimpleFunction -> {
-                if (function is IrSimpleFunction && function.overriddenSymbols.any { it.owner.parentAsClass.isFun }) {
-                    // If fun interface methods are already mangled, do not mangle them twice.
-                    val suffix = function.hashSuffix()
-                    if (suffix != null && function.name.asString().endsWith(suffix)) {
-                        function.transformChildrenVoid()
-                        return null
-                    }
-                }
+        }
 
-                addBindingsFor(function, replacement)
-                when (function) {
-                    is IrSimpleFunction -> transformSimpleFunctionFlat(function, replacement)
-                    is IrConstructor -> transformSecondaryConstructorFlat(function, replacement)
-                }
-            }
+        addBindingsFor(function, replacement)
+        return when (function) {
+            is IrSimpleFunction -> transformSimpleFunctionFlat(function, replacement)
+            is IrConstructor -> transformSecondaryConstructorFlat(function, replacement)
         }
     }
 
@@ -884,7 +859,11 @@ internal class JvmInlineClassLowering(private val context: JvmBackendContext) : 
         if (target is IrFunction) {
             val suffix = target.hashSuffix()
             if (suffix == null || !target.name.asString().endsWith(suffix)) {
-                replacements.getReplacementFunction(target)?.let { expression.returnTargetSymbol = it.symbol }
+                val replacement = replacements.getReplacementFunction(target)
+                    ?: if (target is IrConstructor) replacements.getReplacementForRegularClassConstructor(target) else null
+                if (replacement != null) {
+                    expression.returnTargetSymbol = replacement.symbol
+                }
             }
         }
         return super.visitReturn(expression)
@@ -970,7 +949,15 @@ internal class JvmInlineClassLowering(private val context: JvmBackendContext) : 
         if (expression.needsDummySignature) return super.visitRawFunctionReference(expression)
         val function = expression.symbol.owner
 
-        val replacement = replacements.getReplacementFunction(function) ?: return super.visitRawFunctionReference(expression)
+        fun getReflectionReplacement(): IrFunction? {
+            replacements.getReplacementFunction(function)?.let { return it }
+            if (function is IrConstructor) {
+                replacements.getReplacementForRegularClassConstructor(function)?.let { return it }
+            }
+            return null
+        }
+
+        val replacement = getReflectionReplacement() ?: return super.visitRawFunctionReference(expression)
         expression.symbol = replacement.symbol
         return super.visitRawFunctionReference(expression)
     }

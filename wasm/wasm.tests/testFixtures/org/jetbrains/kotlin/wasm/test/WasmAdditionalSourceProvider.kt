@@ -56,11 +56,9 @@ class WasmAdditionalSourceProvider(testServices: TestServices) : AdditionalSourc
         testModuleStructure: TestModuleStructure
     ): List<TestFile> {
         if (WasmEnvironmentConfigurationDirectives.NO_COMMON_FILES in module.directives) return emptyList()
-        if (module.allDependencies.isNotEmpty() &&
-            // This optimization (don't add additional files to modules with dependencies) should not be done
-            // for tests which golden data depends on sourcemaps, for ex, stepping tests.
-            WasmEnvironmentConfigurationDirectives.GENERATE_SOURCE_MAP !in module.directives
-        ) {
+        // For multiplatform projects, add the files only to common modules with no dependencies.
+        if (module.languageVersionSettings.supportsFeature(LanguageFeature.MultiPlatformProjects) &&
+            module.allDependencies.isNotEmpty()) {
             return emptyList()
         }
         return getAdditionalGlobalFiles() + getAdditionalLocalFiles(module.files.first().originalFile.parent)

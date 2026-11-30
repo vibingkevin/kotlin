@@ -2,9 +2,11 @@ import org.jetbrains.kotlin.gradle.utils.NativeCompilerDownloader
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 description = "Kotlin KLIB Library Commonizer"
@@ -60,7 +62,7 @@ dependencies {
     testRuntimeOnly(libs.junit.platform.launcher)
 }
 
-val runCommonizer = tasks.register("runCommonizer", JavaExec::class) {
+val runCommonizer by tasks.registering(JavaExec::class) {
     classpath(configurations.compileOnly, sourceSets.main.get().runtimeClasspath)
     mainClass = "org.jetbrains.kotlin.commonizer.cli.CommonizerCLI"
 }
@@ -71,7 +73,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         // Use the bootstrap K/N stdlib for compiling test code samples.
         val nativeDistributionDownloader = NativeCompilerDownloader(project).also { it.downloadIfNeeded() }
         val compilerDirectory = project.layout.dir(providers.provider { nativeDistributionDownloader.compilerDirectory })

@@ -7,37 +7,39 @@ package org.jetbrains.kotlin.backend.konan
 
 import com.google.common.base.StandardSystemProperty
 import com.intellij.openapi.project.Project
-import org.jetbrains.kotlin.backend.common.LoadedNativeKlibs
 import org.jetbrains.kotlin.backend.common.linkage.partial.partialLinkageConfig
 import org.jetbrains.kotlin.backend.konan.ir.BridgesPolicy
 import org.jetbrains.kotlin.backend.konan.objcexport.ObjCEntryPoints
 import org.jetbrains.kotlin.backend.konan.objcexport.readObjCEntryPoints
 import org.jetbrains.kotlin.backend.konan.serialization.PartialCacheInfo
-import org.jetbrains.kotlin.backend.konan.serialization.loadNativeKlibs
 import org.jetbrains.kotlin.backend.konan.util.reportCompilationErrorAndThrow
 import org.jetbrains.kotlin.backend.konan.util.systemCacheRootDirectory
 import org.jetbrains.kotlin.backend.konan.util.toObsoleteKind
 import org.jetbrains.kotlin.cli.CliDiagnostics
 import org.jetbrains.kotlin.cli.report
+import org.jetbrains.kotlin.cli.reportInfo
 import org.jetbrains.kotlin.config.*
 import org.jetbrains.kotlin.config.nativeBinaryOptions.*
 import org.jetbrains.kotlin.config.nativeBinaryOptions.SanitizerKind
 import org.jetbrains.kotlin.config.nativeBinaryOptions.UnitSuspendFunctionObjCExport
 import org.jetbrains.kotlin.io.readProperties
 import org.jetbrains.kotlin.konan.config.*
+import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.konan.library.isExplicitlySpecifiedByUserInCLIArgument
 import org.jetbrains.kotlin.konan.target.*
+import org.jetbrains.kotlin.library.isNativeStdlib
 import org.jetbrains.kotlin.library.KotlinLibrary
-import org.jetbrains.kotlin.library.metadata.resolver.KotlinLibraryResolveResult
+import org.jetbrains.kotlin.library.metadata.isCInteropLibrary
+import org.jetbrains.kotlin.library.uniqueName
 import org.jetbrains.kotlin.native.resolve.KonanLibrariesResolveSupport
 import org.jetbrains.kotlin.utils.KotlinNativePaths
 import java.nio.file.Files
-import java.nio.file.Path
 import java.nio.file.Paths
 import java.util.Properties
 import kotlin.io.path.Path
-import kotlin.io.path.isDirectory
-import kotlin.io.path.name
+
+internal fun supportsDistributedThinLto(host: KonanTarget): Boolean =
+        host == KonanTarget.MACOS_ARM64 || host == KonanTarget.LINUX_X64
 
 class NativeSecondStageCompilationConfig(
         val project: Project,
@@ -94,7 +96,6 @@ class NativeSecondStageCompilationConfig(
     private val platformManager = PlatformManager(distribution)
     internal val targetManager = platformManager.targetManager(configuration.konanTarget)
     override val target = targetManager.target
-
     internal val phaseConfig = configuration.phaseConfig!!
 
     // See https://youtrack.jetbrains.com/issue/KT-67692.
@@ -106,6 +107,33 @@ class NativeSecondStageCompilationConfig(
             ?: target.family.isAppleFamily // Default is true for Apple targets.
     val generateDebugTrampoline = debug && configuration.generateDebugTrampoline
     val optimizationsEnabled = configuration.optimization
+    internal val icSymbolCache = CacheSymbolDependencies.isEnabled(
+            target, true, configuration.get(NativeConfigurationKeys.IC_SYMBOL_CACHE_ENABLED) ?: true)
+    internal val useSymbolCache = icSymbolCache && configuration.incrementalCompilation
+    // Missing metadata is not assumed compatible when switching invalidation strategies.
+    internal val cacheInvalidationMode: Boolean?
+        get() = if (CacheSymbolDependencies.isEnabled(target, true)) icSymbolCache else null
+    internal val recordCachePartialLinkage: Boolean
+        get() = recordCacheSymbols
+
+    internal val recordCacheLibraryContracts: Boolean
+        get() = icSymbolCache && produce.isCache && !producePerFileCache &&
+                libraryToCache?.klib?.let { !it.isCInteropLibrary() && it !in cacheDistributionLibraries } == true
+
+    // Cache-building child compilations do not inherit the parent's IC switch.
+    internal val recordCacheSymbols: Boolean
+        get() = icSymbolCache && producePerFileCache &&
+                libraryToCache?.klib?.isNativeStdlib == false
+
+    internal val cacheSymbolContracts by lazy { CacheSymbolDependencies.Contracts(resolvedLibraries.getFullList()) }
+    internal val cachePartialLinkageDependenciesFingerprint by lazy {
+        CacheLibraryContracts.contentDependenciesFingerprint(libraryToCache!!.klib,
+                resolvedLibraries.getFullList().associateBy { it.uniqueName },
+                { it in cacheDistributionLibraries }, mutableMapOf())
+    }
+    internal val cacheDistributionLibraries by lazy {
+        CacheSymbolDependencies.DistributionLibraries(java.nio.file.Paths.get(distribution.klib))
+    }
 
     val smallBinary: Boolean = run {
         val explicit = configuration.get(BinaryOptions.smallBinary)
@@ -117,13 +145,38 @@ class NativeSecondStageCompilationConfig(
         }
         explicit ?: target.needSmallBinary()
     }
+
+    /**
+     * Explicit LLVM optimization level from `-Xbinary=llvmOptimizationLevel=...`.
+     * Currently only [LlvmBinaryOptimizationLevel.Os] is accepted; incompatible with debug builds.
+     */
+    val llvmOptimizationLevel: LlvmBinaryOptimizationLevel? = run {
+        val explicit = configuration.get(BinaryOptions.llvmOptimizationLevel) ?: return@run null
+        if (debug && explicit == LlvmBinaryOptimizationLevel.Os) {
+            configuration.report(
+                    CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                    "llvmOptimizationLevel=Os is not compatible with debug builds",
+            )
+            return@run null
+        }
+        // Both options can select the final LLVM size level (Os vs Oz). Prefer Os and keep building;
+        // smallBinary still applies to other effects such as inlineForPerformance.
+        if (explicit == LlvmBinaryOptimizationLevel.Os && smallBinary) {
+            configuration.report(
+                    CliDiagnostics.KONAN_ARGUMENT_WARNING,
+                    "Conflicting binary options: llvmOptimizationLevel=Os and smallBinary. " +
+                            "LLVM optimization level will use Os rather than Oz; other smallBinary capabilities remain unaffected.",
+            )
+        }
+        explicit
+    }
+
     val inlineForPerformance get() = !debug && !smallBinary
 
     val assertsEnabled = configuration.enableAssertions
 
     val sanitizer = configuration.get(BinaryOptions.sanitizer)?.takeIf {
         when {
-            it != SanitizerKind.THREAD -> "${it.name} sanitizer is not supported yet"
             produce == CompilerOutputKind.STATIC -> "${it.name} sanitizer is unsupported for static library"
             produce == CompilerOutputKind.FRAMEWORK && produceStaticFramework -> "${it.name} sanitizer is unsupported for static framework"
             it.toObsoleteKind() !in target.supportedSanitizers() -> "${it.name} sanitizer is unsupported on ${target.name}"
@@ -135,11 +188,199 @@ class NativeSecondStageCompilationConfig(
         return@takeIf true
     }
 
+    val splitBCfile: UInt by lazy { configuration.get(BinaryOptions.splitBCfile)?.takeIf {
+        when {
+            configuration.incrementalCompilation -> "splitBCfile is not supported with incremental compilation enabled"
+            // ThinLTO partitions on every OHOS target; this check only guards the llvm-split path.
+            target != KonanTarget.OHOS_ARM64 && !enableThinLTO -> "splitBCfile is not supported for ${target.name} target"
+            else -> null
+        }?.let { message ->
+            configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING, message)
+            return@takeIf false
+        }
+        return@takeIf true
+    } ?: 1u }
+
+    val llvmSplitPath: String
+        get() = configuration.get(BinaryOptions.llvmSplitPath) ?: "${platform.absoluteLlvmHome}/bin/llvm-split"
+
+    internal val thinLtoDistributor: String? by lazy {
+        val distributor = configuration.get(BinaryOptions.thinLtoDistributor)?.takeUnless { it.isBlank() }
+        if (distributor == null || !enableThinLTO) {
+            null
+        } else if (supportsDistributedThinLto(HostManager.host)) {
+            distributor
+        } else {
+            configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING,
+                    "Distributed ThinLTO requires a macos_arm64 or linux_x64 host; using local ThinLTO")
+            null
+        }
+    }
+
+    internal val thinLtoWorkerPath: String
+        get() = java.io.File(distribution.konanHome, "tools/konan-lto").path
+
+    private val thinLtoToolsDirectory: java.io.File
+        get() = java.io.File(distribution.konanHome, "tools")
+
+    internal val thinLtoPluginPath: String
+        get() = thinLtoToolsDirectory.resolve(
+                when {
+                    HostManager.hostIsMingw -> "KotlinThinLTO.dll"
+                    HostManager.hostIsMac -> "libKotlinThinLTO.dylib"
+                    else -> "libKotlinThinLTO.so"
+                }
+        ).path
+
+    internal val windowsThinLtoLinkerPath: String
+        get() = thinLtoToolsDirectory.resolve("konan-thin-lld.exe").path
+
+    /**
+     * LLVM pipeline level shared by the ThinLTO pre-link and backend pipelines. It follows the Full LTO
+     * pipeline: an explicit `llvmOptimizationLevel=Os` wins over `smallBinary` (Oz).
+     */
+    internal val thinLtoOptimizationFlag: String
+        get() = when {
+            llvmOptimizationLevel == LlvmBinaryOptimizationLevel.Os -> "Os"
+            smallBinary -> "Oz"
+            else -> "O3"
+        }
+
+    internal val thinLtoJobs: Int
+        get() = configuration.get(BinaryOptions.thinLtoJobs)?.toInt()?.takeIf { it > 0 } ?: 8
+
+    /**
+     * ThinLTO partition count. `splitBCfile` sets it on every OHOS target. The in-process split does not
+     * use llvm-split, so the arm64-only restriction of the non-ThinLTO bitcode split does not apply.
+     */
+    internal val thinLtoPartitions: Int
+        get() = configuration.get(BinaryOptions.splitBCfile)?.takeIf { it <= Int.MAX_VALUE.toUInt() }?.toInt()?.coerceAtLeast(1)
+                ?: thinLtoJobs
+
+    internal val enableThinLTO: Boolean by lazy {
+        val requested = configuration.get(BinaryOptions.enableThinLTO)
+        if (requested != true) return@lazy false
+        val reason = when {
+            target != KonanTarget.OHOS_ARM64 && target != KonanTarget.OHOS_X64 -> "requires ohos_arm64 or ohos_x64"
+            !optimizationsEnabled -> "requires an optimized build"
+            produce != CompilerOutputKind.PROGRAM && produce != CompilerOutputKind.DYNAMIC -> "requires a final program or dynamic library"
+            configuration.incrementalCompilation -> "does not support incremental compilation"
+            configuration.overrideClangOptions.isNotEmpty() -> "does not support overriding clang code generation options"
+            sanitizer != null || checkStateAtExternalCalls -> "does not support sanitizers or external-call checks"
+            llvmModulePasses != null || llvmLTOPasses != null -> "does not support custom LLVM pass pipelines"
+            else -> null
+        }
+        if (reason != null) {
+            configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING, "ThinLTO $reason; using Full LTO")
+        }
+        reason == null
+    }
+
+    // Only OHOS uses CPF LLVM. Keep the runtime build gate in CrtEnablement.kt aligned.
+    private val supportsPreciseStackmap
+        get() = target == KonanTarget.OHOS_ARM64
+
+    private fun missingCmcClosureFiles(): List<String> {
+        val natives = File(distribution.defaultNatives(target))
+        return listOf("cmc_gc.bc", "crt.bc", "crt_alloc.bc", "libcrt.so").filter { !natives.child(it).exists }
+    }
+
     private val defaultGC get() = GC.CONCURRENT_MARK_AND_SWEEP
-    val gc: GC
-        get() = configuration.get(BinaryOptions.gc) ?: defaultGC
+    val gc: GC by lazy {
+        val selected = configuration.get(BinaryOptions.gc) ?: defaultGC
+        when {
+            selected == GC.CONCURRENT_MARK_AND_COPY -> {
+                // Keep CMC even after ERROR. Returning defaultGC here would emit a CMS kexe
+                // after a recognized gc=cmc request. Do not fall back to the default collector.
+                if (!supportsPreciseStackmap) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=gc=cmc is only supported on ohos_arm64"
+                    )
+                }
+                if (!enableStackmap) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=gc=cmc requires enableStackmap=true; refusing CMS fallback"
+                    )
+                }
+                val missing = missingCmcClosureFiles()
+                if (missing.isNotEmpty()) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=gc=cmc selected but CMC/CRT closure is missing " +
+                                    "(${missing.joinToString()} under ${File(distribution.defaultNatives(target)).absolutePath}). " +
+                                    "Refusing to fall back to CMS."
+                    )
+                }
+                selected
+            }
+            enableStackmap && selected in setOf(GC.PARALLEL_MARK_CONCURRENT_SWEEP, GC.STOP_THE_WORLD_MARK_AND_SWEEP) -> {
+                configuration.report(
+                        CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                        "-Xbinary=gc=${selected.shortcut} is incompatible with precise stackmap (enableStackmap=true): " +
+                                "precise root scanning is only supported by cms/cmc"
+                )
+                defaultGC
+            }
+            else -> selected
+        }
+    }
+
+    val enableStackmap: Boolean by lazy {
+        val explicit = configuration.get(BinaryOptions.enableStackmap)
+        if (explicit == true && !supportsPreciseStackmap) {
+            configuration.report(
+                    CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                    "-Xbinary=enableStackmap=true is only supported on ohos_arm64"
+            )
+            false
+        } else {
+            explicit ?: supportsPreciseStackmap
+        }
+    }
+
+    val enableGcFastpath: Boolean by lazy {
+        val explicit = configuration.get(BinaryOptions.enableGcFastpath)
+        val supported = target == KonanTarget.OHOS_ARM64
+        if (explicit == true && !supported) {
+            configuration.report(
+                    CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                    "-Xbinary=enableGcFastpath=true is only supported on ohos_arm64"
+            )
+            false
+        } else {
+            explicit ?: supported
+        }
+    }
+
+    // DFX fp-unwind boundary verifier. The option is meaningful only for the
+    // precise-stackmap path and remains disabled unless explicitly requested.
+    val verifyKotlinStack: Boolean by lazy {
+        val explicit = configuration.get(BinaryOptions.verifyKotlinStack)
+        if (!enableStackmap) {
+            if (explicit == true) {
+                configuration.report(
+                        CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING,
+                        "-Xbinary=verifyKotlinStack=true requires precise stackmap (enableStackmap=true); the verifier is disabled."
+                )
+            }
+            false
+        } else {
+            explicit ?: false
+        }
+    }
+
     val runtimeAssertsMode: RuntimeAssertsMode get() = configuration.get(BinaryOptions.runtimeAssertionsMode) ?: RuntimeAssertsMode.IGNORE
     val checkStateAtExternalCalls: Boolean get() = configuration.get(BinaryOptions.checkStateAtExternalCalls) ?: false
+
+    val printModule: Boolean get() = configuration.get(BinaryOptions.printModule) ?: false
+
+    val codesizeOpt: Boolean get() = configuration.get(BinaryOptions.codesizeOpt) ?: true
+
+    val printToOhosHiLog: Boolean
+        get() = configuration.get(BinaryOptions.printToOhosHiLog) ?: (produce != CompilerOutputKind.PROGRAM)
+
     private val defaultDisableMmap get() = target.family == Family.MINGW || !pagedAllocator
     val disableMmap: Boolean by lazy {
         when (configuration.get(BinaryOptions.disableMmap)) {
@@ -169,6 +410,54 @@ class NativeSecondStageCompilationConfig(
 
     val runtimeLogsEnabled: Boolean by lazy {
         configuration.runtimeLogs != null
+    }
+
+    val emitStdlib: Boolean get() = configuration.get(BinaryOptions.emitStdlib) ?: false
+
+    val emitRuntime: Boolean get() = configuration.get(BinaryOptions.emitRuntime) ?: false
+
+    val emitRuntimeOpt: RuntimeEmissionMode
+        get() = configuration.get(BinaryOptions.emitRuntimeOpt)
+                ?: when {
+                    configuration.get(BinaryOptions.emitRuntime) == true -> RuntimeEmissionMode.RUNTIME
+                    moduleIncludeOnly.isNotEmpty() -> RuntimeEmissionMode.NORUNTIME
+                    else -> RuntimeEmissionMode.ALL
+                }
+    
+    val moduleIncludes: Map<String, List<String>>
+        get() = configuration.get(BinaryOptions.moduleIncludes)?: emptyMap()
+
+    val forceExportInternalSymbolNames: List<String>
+        get() = configuration.get(BinaryOptions.forceExportInternalSymbolNames) ?: emptyList()
+
+    val runtimeName: String
+        get() = configuration.get(BinaryOptions.runtimeName) ?: "runtime"
+
+    val stdlibName: String
+        get() = configuration.get(BinaryOptions.stdlibName) ?: "std"
+
+    val outputModule: String?
+        get() = configuration.get(BinaryOptions.outputModule)
+
+    val moduleIncludeOnly: List<String>
+        get() {
+            if (emitStdlib) return listOf("stdlib")
+            val outputModule = configuration.get(BinaryOptions.outputModule) ?: return emptyList()
+            return moduleIncludes[outputModule] ?: emptyList()
+        }
+
+    fun isIncludedLibrary(libraryName: String?): Boolean {
+        val moduleIncludeOnly = moduleIncludeOnly
+        if (moduleIncludeOnly.isEmpty()) return true
+        if (libraryName == null) return false
+
+        if (emitStdlib) {
+            return libraryName == "stdlib" || libraryName.startsWith("org.jetbrains.kotlin.native.platform.")
+        }
+
+        return moduleIncludeOnly.any { include ->
+            libraryName == include
+        }
     }
 
     val runtimeLogs: Map<LoggingTag, LoggingLevel> by lazy {
@@ -300,9 +589,19 @@ class NativeSecondStageCompilationConfig(
     val objcEntryPoints: ObjCEntryPoints by lazy {
         configuration
                 .get(BinaryOptions.objcExportEntryPointsPath)
-                ?.let { Path(it).readObjCEntryPoints() }
+                ?.let(::readObjCEntryPoints)
                 ?: ObjCEntryPoints.ALL
     }
+
+    val cEntryPoints: ObjCEntryPoints by lazy {
+        configuration
+                .get(BinaryOptions.cExportEntryPointsPath)
+                ?.let(::readObjCEntryPoints)
+                ?: ObjCEntryPoints.ALL
+    }
+
+    val cEntryPointsFilteringEnabled: Boolean
+        get() = configuration.get(BinaryOptions.cExportEntryPointsPath) != null
 
     /**
      * Path to store ObjC selector to Kotlin signature mapping
@@ -326,6 +625,13 @@ class NativeSecondStageCompilationConfig(
             configuration.get(BinaryOptions.forceNativeThreadStateForFunctions)?.toSet()
                     ?: defaultForceNativeThreadStateForFunctions
 
+    val globalDataLazyInit: Boolean
+        get() = configuration.get(BinaryOptions.globalDataLazyInit)?.also {
+            if (!it) {
+                configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING, "Eager Global Data initialization is deprecated")
+            }
+        } ?: true
+
     private val defaultGenericSafeCasts = !optimizationsEnabled // For now disabled in -opt due to performance penalty.
     val genericSafeCasts: Boolean by lazy {
         configuration.get(BinaryOptions.genericSafeCasts)
@@ -337,6 +643,9 @@ class NativeSecondStageCompilationConfig(
     val pagedAllocator: Boolean by lazy {
         configuration.get(BinaryOptions.pagedAllocator) ?: defaultPagedAllocator
     }
+
+    val lockRegistry: Boolean
+        get() = configuration.get(BinaryOptions.lockRegistry) ?: false
 
     internal val bridgesPolicy: BridgesPolicy by lazy {
         if (genericSafeCasts) BridgesPolicy.BOX_UNBOX_CASTS else BridgesPolicy.BOX_UNBOX_ONLY
@@ -384,20 +693,25 @@ class NativeSecondStageCompilationConfig(
 
     internal val produceStaticFramework get() = configuration.staticFramework
 
-    val resolvedLibraries: KotlinLibraryResolveResult = KonanLibrariesResolveSupport(
-            configuration = configuration,
-            target = target,
-            distribution = distribution,
-            resolveManifestDependenciesLenient = true
-    ).resolvedLibraries
+    private val resolve = KonanLibrariesResolveSupport(
+            configuration, target, distribution, resolveManifestDependenciesLenient = true
+    )
+
+    val resolvedLibraries get() = resolve.resolvedLibraries
+
+    val includedLibraries: List<KotlinLibrary>
+        get() = getIncludedLibraries(
+                configuration.konanIncludedLibraries.map { Path(it) },
+                configuration,
+                resolve.resolvedLibraries
+        )
+
+    val exportedLibraries: List<KotlinLibrary>
+        get() = getExportedLibraries(configuration, resolve.resolvedLibraries, resolve.resolver.searchPathResolver, report = true)
 
     /**
      * Returns the list of libraries in reverse topological order.
      */
-    // TODO(KT-61096): This is a form of DCE to avoid loading ALL platform libraries from the Kotlin/Native distribution.
-    //  We should not use it. Instead, we should load all libraries, then run the IR linkage cycle and figure out which
-    //  platform libraries were actually not "touched" and filter them out. There should not be relevant `IrModuleFragment`s
-    //  down the pipeline after the IR linkage phase.
     fun librariesWithDependencies(): List<KotlinLibrary> {
         return resolvedLibraries.filterRoots {
             // Let's leave only those dependencies (roots) that have been explicitly specified by the used in compiler's CLI.
@@ -409,28 +723,11 @@ class NativeSecondStageCompilationConfig(
             // Later upon the subsequent `getFullList()` call, some of the implicit dependencies will be added. But only if they
             // are mentioned in `depends=` manifest property in root libraries. Which means only a small really required subset
             // of them will be added.
-            it.library.isExplicitlySpecifiedByUserInCLIArgument
+            it.library.isExplicitlySpecifiedByUserInCLIArgument && !purgeUserLibs
         }.getFullList()
     }
 
-    override val loadedKlibs = loadNativeKlibs(configuration, target).let { original ->
-        // Avoid having duplicates of the same `KotlinLibrary` loaded by the KLIB resolver and `KlibLoader`.
-        // TODO(KT-61096): Drop this `let { ... }` block when completely switching to `KlibLoader`.
-        // Note: The order of libraries is not important.
-        val canonicalPathToLibraryLoadedByKlibResolver: Map<Path, KotlinLibrary> = resolvedLibraries.getFullList().associateBy { it.canonicalPath }
-
-        val substituted = LoadedNativeKlibs(
-                all = original.all.map { canonicalPathToLibraryLoadedByKlibResolver.getValue(it.canonicalPath) },
-                friends = original.friends.map { canonicalPathToLibraryLoadedByKlibResolver.getValue(it.canonicalPath) },
-                exported = original.exported.map { canonicalPathToLibraryLoadedByKlibResolver.getValue(it.canonicalPath) },
-                included = original.included.map { canonicalPathToLibraryLoadedByKlibResolver.getValue(it.canonicalPath) },
-                toAddToCache = original.toAddToCache?.let { canonicalPathToLibraryLoadedByKlibResolver.getValue(it.canonicalPath) },
-        )
-
-        substituted
-    }
-
-    internal val externalDependenciesFile = configuration.externalDependencies?.let(::Path)
+    internal val externalDependenciesFile = configuration.externalDependencies?.let(::File)
 
     val fullExportedNamePrefix: String
         get() = configuration.fullExportedNamePrefix ?: implicitModuleName
@@ -441,11 +738,122 @@ class NativeSecondStageCompilationConfig(
     private val defaultAllocationMode
         get() = AllocationMode.CUSTOM
 
+    private val runtimeSwitchMemoryManagerEnabled
+        get() = configuration.get(NativeConfigurationKeys.RUNTIME_SWITCH_MEMORY_MANAGER) == true
+
     val allocationMode by lazy {
-        (configuration.allocationMode ?: defaultAllocationMode).also {
-            if (it == AllocationMode.CUSTOM && sanitizer != null && pagedAllocator) {
-                configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING, "Sanitizers are not useful with the paged allocator")
+        val explicitMode = configuration.allocationMode
+        val resolved = when {
+            runtimeSwitchMemoryManagerEnabled -> {
+                if (explicitMode != null && explicitMode != AllocationMode.CUSTOM) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=runtimeSwitchMemoryManager=true requires -Xallocator=custom"
+                    )
+                }
+                if (sanitizer != null && pagedAllocator) {
+                    configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING, "Sanitizers are not useful with the paged allocator")
+                }
+                AllocationMode.CUSTOM
             }
+            explicitMode == null -> {
+                val mode = if (gc == GC.CONCURRENT_MARK_AND_COPY) AllocationMode.CRT else defaultAllocationMode
+                if (mode == AllocationMode.CUSTOM && sanitizer != null && pagedAllocator) {
+                    configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING, "Sanitizers are not useful with the paged allocator")
+                }
+                mode
+            }
+            explicitMode == AllocationMode.STD -> AllocationMode.STD
+            explicitMode == AllocationMode.CRT -> {
+                if (!supportsPreciseStackmap) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xallocator=crt is only supported on ohos_arm64"
+                    )
+                    defaultAllocationMode
+                } else {
+                    AllocationMode.CRT
+                }
+            }
+            explicitMode == AllocationMode.CUSTOM -> {
+                if (sanitizer != null && pagedAllocator) {
+                    configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING, "Sanitizers are not useful with the paged allocator")
+                }
+                if (gc == GC.CONCURRENT_MARK_AND_COPY) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xallocator=crt must be enabled together with -Xbinary=gc=cmc"
+                    )
+                    AllocationMode.CRT
+                } else {
+                    AllocationMode.CUSTOM
+                }
+            }
+            else -> defaultAllocationMode
+        }
+        if (!runtimeSwitchMemoryManagerEnabled &&
+                (resolved == AllocationMode.CRT) != (gc == GC.CONCURRENT_MARK_AND_COPY)) {
+            configuration.report(
+                    CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                    "-Xallocator=crt must be enabled together with -Xbinary=gc=cmc"
+            )
+        }
+        resolved
+    }
+
+    val memoryManagerMode: MemoryManagerMode by lazy {
+        when {
+            runtimeSwitchMemoryManagerEnabled -> {
+                var invalid = false
+                if (!supportsPreciseStackmap) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=runtimeSwitchMemoryManager=true is only supported on ohos_arm64"
+                    )
+                    invalid = true
+                }
+                if (!enableStackmap) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=runtimeSwitchMemoryManager=true requires enableStackmap=true"
+                    )
+                    invalid = true
+                }
+                if (gc == GC.CONCURRENT_MARK_AND_COPY) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "Run-time switching of memory manager requires -Xbinary=gc={noop|stwms|pmcs|cms} to set a non-CMC backup GC"
+                    )
+                    invalid = true
+                }
+                if (!enableGcFastpath) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=runtimeSwitchMemoryManager=true requires enableGcFastpath=true"
+                    )
+                    invalid = true
+                }
+                if (invalid) MemoryManagerMode.NATIVE else MemoryManagerMode.RUNTIME_SWITCH
+            }
+            gc == GC.CONCURRENT_MARK_AND_COPY || allocationMode == AllocationMode.CRT -> {
+                if (!supportsPreciseStackmap) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=gc=cmc / -Xallocator=crt is only supported on ohos_arm64"
+                    )
+                    return@lazy MemoryManagerMode.NATIVE
+                }
+                if (!enableGcFastpath) {
+                    configuration.report(
+                            CliDiagnostics.KONAN_ARGUMENT_ERROR,
+                            "-Xbinary=gc=cmc / -Xallocator=crt requires enableGcFastpath=true"
+                    )
+                    MemoryManagerMode.NATIVE
+                } else {
+                    MemoryManagerMode.CRT
+                }
+            }
+            else -> MemoryManagerMode.NATIVE
         }
     }
 
@@ -492,6 +900,10 @@ class NativeSecondStageCompilationConfig(
     val enableReleaseBinaryCache: Boolean
         get() = configuration.get(BinaryOptions.enableReleaseBinaryCache) ?: false
 
+    internal val runtimeBitcodePath: String by lazy {
+        File(distribution.defaultNatives(target)).child("libruntime.bc").absolutePath
+    }
+
     internal val runtimeLinkageStrategy: RuntimeLinkageStrategy by lazy {
         // Intentionally optimize in debug mode only. See `RuntimeLinkageStrategy`.
         val defaultStrategy = if (debug) RuntimeLinkageStrategy.Optimize else RuntimeLinkageStrategy.Raw
@@ -522,7 +934,7 @@ class NativeSecondStageCompilationConfig(
         "Konan_main"
     }
 
-    internal val testDumpFile: Path? = configuration.testDumpOutputPath?.let(::Path)
+    internal val testDumpFile: File? = configuration.testDumpOutputPath?.let(::File)
 
     internal val useDebugInfoInNativeLibs = configuration.get(BinaryOptions.stripDebugInfoFromNativeLibs) == false
 
@@ -541,6 +953,40 @@ class NativeSecondStageCompilationConfig(
 
     // By default use the new C++ passes.
     val runLLVMPassesInCompiler = configuration.get(BinaryOptions.runLLVMPassesInCompiler) ?: false
+
+    /**
+     * IR-PGO mode from `-Xbinary=profile-generate[=<dir>]` / `-Xbinary=profile-use=<profdata>`.
+     * Supported only for OHOS arm64 Release (O3 / LTO O3) with the default optimization pipelines; ignored for non-Release builds.
+     */
+    val pgoMode: PgoMode = resolvePgoMode(
+            profileGenerate = configuration.get(BinaryOptions.profileGenerate),
+            profileUse = configuration.get(BinaryOptions.profileUse),
+            target = target,
+            optimizationsEnabled = optimizationsEnabled,
+            hasCustomLlvmPasses = llvmModulePasses != null || llvmLTOPasses != null,
+            // Do not read [isFinalBinary] here. Its FRAMEWORK branch touches [omitFrameworkBinary],
+            // which is declared later in this class; the lazy delegate is still null during this initializer.
+            isFinalBinary = produce in setOf(
+                    CompilerOutputKind.PROGRAM,
+                    CompilerOutputKind.DYNAMIC,
+                    CompilerOutputKind.STATIC,
+                    CompilerOutputKind.FRAMEWORK,
+                    CompilerOutputKind.TEST_BUNDLE,
+            ),
+            produceName = produce.name.lowercase(),
+            enableReleaseBinaryCache = enableReleaseBinaryCache,
+            splitBCfile = splitBCfile,
+            incrementalCompilation = configuration.incrementalCompilation,
+            warn = { message -> configuration.report(CliDiagnostics.KONAN_ARGUMENT_WARNING, message) },
+            fail = { message ->
+                configuration.report(CliDiagnostics.KONAN_ARGUMENT_ERROR, message)
+                throw KonanCompilationException()
+            },
+    ).also { mode ->
+        if (mode != PgoMode.Off) {
+            configuration.reportInfo(pgoModeInfoMessage(mode, llvmProfdata = "${platform.absoluteLlvmHome}/bin/llvm-profdata"))
+        }
+    }
 
     private fun StringBuilder.appendCommonCacheFlavor() {
         append(target.toString())
@@ -583,6 +1029,14 @@ class NativeSecondStageCompilationConfig(
             append("-allocator${allocationMode.name}")
         if (gc != defaultGC)
             append("-gc${gc.shortcut}")
+        if (memoryManagerMode != MemoryManagerMode.NATIVE)
+            append("-memory_manager${memoryManagerMode.name}")
+        // Preserve the prebuilt cache path for the default OHOS ON flavor;
+        // isolate only its explicitly disabled variant.
+        if (supportsPreciseStackmap && !enableStackmap)
+            append("-stackmapOFF")
+        if (target == KonanTarget.OHOS_ARM64 && !enableGcFastpath)
+            append("-gc_fastpathOFF")
         if (gcSchedulerType != defaultGCSchedulerType)
             append("-gc_scheduler${gcSchedulerType.name}")
         if (runtimeAssertsMode != RuntimeAssertsMode.IGNORE)
@@ -604,25 +1058,33 @@ class NativeSecondStageCompilationConfig(
     private val userCacheFlavorString = buildString {
         appendCommonCacheFlavor()
         append("-user")
+        // User and incremental caches contain collector-specific barrier calls and
+        // precise-stackmap address-space/metadata decisions. Never reuse them
+        // across CMS/CMC or StackMap ON/OFF configurations.
+        append("-gc${gc.shortcut}")
+        append("-stackmap${if (enableStackmap) "ON" else "OFF"}")
+        append("-gc_fastpath${if (enableGcFastpath) "ON" else "OFF"}")
+        if (memoryManagerMode != MemoryManagerMode.NATIVE)
+            append("-memory_manager${memoryManagerMode.name}")
         append("-pl")
         if (swiftExport)
             append("-swift_export")
     }
 
-    internal val systemCacheDirectory = Path(distribution.systemCacheRootDirectory.absolutePath).resolve(systemCacheFlavorString)
+    internal val systemCacheDirectory = File(distribution.systemCacheRootDirectory.absolutePath).child(systemCacheFlavorString)
 
     private val autoCacheRootDirectory = configuration.autoCacheDir?.let {
-        Path(it).apply {
-            if (!isDirectory()) configuration.reportCompilationErrorAndThrow("auto cache directory $this is not found or is not a directory")
+        File(it).apply {
+            if (!isDirectory) configuration.reportCompilationErrorAndThrow("auto cache directory $this is not found or is not a directory")
         }
-    } ?: Path(distribution.systemCacheRootDirectory.absolutePath)
-    internal val autoCacheDirectory = autoCacheRootDirectory.resolve(userCacheFlavorString)
+    } ?: File(distribution.systemCacheRootDirectory.absolutePath)
+    internal val autoCacheDirectory = autoCacheRootDirectory.child(userCacheFlavorString)
     private val incrementalCacheRootDirectory = configuration.incrementalCacheDir?.let {
-        Path(it).apply {
-            if (!isDirectory()) configuration.reportCompilationErrorAndThrow("incremental cache directory $this is not found or is not a directory")
+        File(it).apply {
+            if (!isDirectory) configuration.reportCompilationErrorAndThrow("incremental cache directory $this is not found or is not a directory")
         }
     }
-    internal val incrementalCacheDirectory = incrementalCacheRootDirectory?.resolve(userCacheFlavorString)
+    internal val incrementalCacheDirectory = incrementalCacheRootDirectory?.child(userCacheFlavorString)
     internal val dumpBuiltCachesTo = configuration.dumpBuiltCachesTo
 
     internal val ignoreCacheReason = when {
@@ -631,12 +1093,9 @@ class NativeSecondStageCompilationConfig(
         else -> null
     }
 
-    internal var cacheSupport: CacheSupport = createCacheSupport()
-        private set
-
-    private fun createCacheSupport() = CacheSupport(
+    internal val cacheSupport = CacheSupport(
             configuration = configuration,
-            allLibraries = resolvedLibraries.getFullList(), // Note: There is the need to have RTO of libs in certain cases inside CacheSupport.
+            resolvedLibraries = resolvedLibraries,
             ignoreCacheReason = ignoreCacheReason,
             systemCacheDirectory = systemCacheDirectory,
             autoCacheDirectory = autoCacheDirectory,
@@ -644,10 +1103,6 @@ class NativeSecondStageCompilationConfig(
             target = target,
             produce = produce
     )
-
-    internal fun reloadCacheSupport() {
-        cacheSupport = createCacheSupport()
-    }
 
     internal val cachedLibraries: CachedLibraries
         get() = cacheSupport.cachedLibraries
@@ -665,7 +1120,7 @@ class NativeSecondStageCompilationConfig(
             else
                 CachedLibraries.getCachedLibraryName(it.klib)
         }
-                ?: Path(outputPath).name
+                ?: File(outputPath).name
 
     /**
      * Do not compile binary when compiling framework.
@@ -735,6 +1190,9 @@ class NativeSecondStageCompilationConfig(
 
     val languageVersionSettings: LanguageVersionSettings
         get() = configuration.get(CommonConfigurationKeys.LANGUAGE_VERSION_SETTINGS)!!
+
+    val purgeUserLibs: Boolean
+        get() = configuration.konanPurgeUserLibs
 
     val isInteropStubs: Boolean
         get() = manifestProperties?.getProperty("interop") == "true"

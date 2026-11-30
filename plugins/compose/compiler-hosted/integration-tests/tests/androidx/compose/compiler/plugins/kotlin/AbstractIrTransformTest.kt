@@ -22,9 +22,9 @@ import org.intellij.lang.annotations.Language
 import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.util.dump
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.extension.RegisterExtension
-import org.junit.jupiter.api.io.TempDir
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.rules.TemporaryFolder
 import java.io.File
 
 internal const val TEST_RESOURCES_ROOT = "plugins/compose/compiler-hosted/integration-tests/testResources"
@@ -40,10 +40,12 @@ abstract class AbstractIrTransformTest : AbstractCodegenTest() {
         )
     }
 
-    @field:TempDir
-    lateinit var classesDirectory: File
+    @JvmField
+    @Rule
+    val classesDirectory = TemporaryFolder()
 
-    @RegisterExtension
+    @JvmField
+    @Rule
     val goldenTransformRule = GoldenTransformRule()
 
     fun verifyCrossModuleComposeIrTransform(
@@ -63,7 +65,7 @@ abstract class AbstractIrTransformTest : AbstractCodegenTest() {
             .also {
                 // Write the files to the class directory so they can be used by the next module
                 // and the application
-                it.writeToDir(classesDirectory)
+                it.writeToDir(classesDirectory.root)
             }
 
         verifyComposeIrTransform(
@@ -72,7 +74,7 @@ abstract class AbstractIrTransformTest : AbstractCodegenTest() {
             "",
             validator = validator,
             dumpTree = dumpTree,
-            additionalPaths = listOf(classesDirectory)
+            additionalPaths = listOf(classesDirectory.root)
         )
     }
 
@@ -92,7 +94,7 @@ abstract class AbstractIrTransformTest : AbstractCodegenTest() {
             .also {
                 // Write the files to the class directory so they can be used by the next module
                 // and the application
-                it.writeToDir(classesDirectory)
+                it.writeToDir(classesDirectory.root)
             }
 
         verifyGoldenComposeIrTransform(
@@ -100,7 +102,7 @@ abstract class AbstractIrTransformTest : AbstractCodegenTest() {
             "",
             validator = validator,
             dumpTree = dumpTree,
-            additionalPaths = listOf(classesDirectory)
+            additionalPaths = listOf(classesDirectory.root)
         )
     }
 

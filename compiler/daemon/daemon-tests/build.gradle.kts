@@ -2,19 +2,24 @@ description = "Kotlin Daemon Tests"
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
-    id("test-inputs-check")
+    id("project-tests-convention")
+    id("test-inputs-check-v2")
 }
 
 dependencies {
     testImplementation(kotlinStdlib())
+    testImplementation(kotlinTest("junit"))
     testImplementation(project(":kotlin-daemon"))
     testImplementation(project(":kotlin-daemon-client"))
+    testImplementation(libs.junit4)
     testImplementation(libs.junit.jupiter.api)
     testImplementation(testFixtures(project(":compiler:tests-integration")))
     testImplementation(intellijCore())
     testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.vintage.engine)
 }
 
 sourceSets {
@@ -23,7 +28,7 @@ sourceSets {
 }
 
 projectTests {
-    testTask {
+    testTask(jUnitMode = JUnitMode.JUnit5) {
         addClasspathProperty(testSourceSet.output.classesDirs, "kotlin.test.script.classpath")
         systemProperty("kotlin.daemon.custom.run.files.path.for.tests", "build/daemon")
     }
@@ -32,5 +37,4 @@ projectTests {
     withDist()
 
     testData(project(":compiler:tests-integration").isolated, "testData/integration/smoke/")
-    testData(project(":plugins:scripting:scripting-tests").isolated, "testData/cli/smoke/")
 }

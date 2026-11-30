@@ -38,9 +38,7 @@ fun StrongSkippingState(%composer: Composer?, %changed: Int) {
         }
       }
       get() {
-        return state%delegate.getValue(null, ::state {
-          fun state(): String }
-        )
+        return state%delegate.getValue(null, ::state%delegate)
       }
     }
     %composer.cache(false) {

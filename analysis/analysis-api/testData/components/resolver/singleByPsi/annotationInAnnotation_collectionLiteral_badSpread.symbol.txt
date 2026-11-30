@@ -1,5 +1,5 @@
 KtCallExpression(153,177): 'Annotation(["v1", "v2"])'
-  KaSimpleSymbolResolutionError:
+  KaSymbolResolutionError:
     candidateSymbols = [
       <constructor>(vararg strings: kotlin.String): Annotation
     ]

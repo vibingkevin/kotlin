@@ -11,35 +11,13 @@ import org.jetbrains.kotlin.analysis.api.KaSession
 import org.jetbrains.kotlin.analysis.api.internals.internals
 import org.jetbrains.kotlin.analysis.api.symbols.*
 import org.jetbrains.kotlin.psi.*
-import org.jetbrains.kotlin.resolution.KtResolvable
+import org.jetbrains.kotlin.resolution.*
 
 /**
  * Attempts to resolve a symbol for the given [KtResolvable].
  *
- * ### Usage Example:
- * ```kotlin
- * context(session: KaSession)
- * fun findSymbol(reference: KtNameReferenceExpression): KaSymbol? {
- *   val attempt = reference.tryResolveSymbols() ?: return null
- *   return attempt.fold(
- *     onSuccess = { symbols -> symbols.singleOrNull() },
- *     onFailure = { errors ->
- *       val name = reference.getReferencedName()
- *       errors.forEach { println("Cannot resolve '$name': ${it.diagnostic.defaultMessage}") }
- *       null
- *     },
- *   )
- * }
- * ```
- *
- * Returns a [KaSymbolResolutionAttempt] that describes either success ([KaSimpleSymbolResolutionSuccess]) or failure
- * ([KaSimpleSymbolResolutionError], or [KaCompoundSymbolResolutionError] for a compound call), or `null` when there is
- * nothing to resolve: the element carries no resolvable reference, such as a type reference to a dynamic or
- * intersection type, or the engine has no result for it, which broken code can cause.
- *
- * A non-null result describes the outcome of an actual resolution. Check it with [errors] or [isSuccessful] rather than
- * with a type check, which only covers simple attempts. A reported error may carry an empty
- * [candidateSymbols][KaSimpleSymbolResolutionError.candidateSymbols] list.
+ * Returns a [KaSymbolResolutionAttempt] that describes either success ([KaSymbolResolutionSuccess])
+ * or failure ([KaSymbolResolutionError]), or `null` if no result is available.
  *
  * In contract to [tryResolveCall], it could represent any [KaSymbol], not only [KaCallableSymbol].
  *
@@ -55,10 +33,11 @@ import org.jetbrains.kotlin.resolution.KtResolvable
  *
  * See [References and Calls](https://kotlin.github.io/analysis-api/references-and-calls.html) for a top-level overview.
  *
- * @see KaSimpleSymbolResolutionSuccess
- * @see KaSimpleSymbolResolutionError
+ * @see KaSymbolResolutionSuccess
+ * @see KaSymbolResolutionError
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 context(session: KaSession)
 public fun KtResolvable.tryResolveSymbols(): KaSymbolResolutionAttempt? {
     @OptIn(KaImplementationDetail::class)
@@ -71,88 +50,58 @@ public fun KtResolvable.tryResolveSymbols(): KaSymbolResolutionAttempt? {
  * Returns all resolved [KaSymbol]s if successful; otherwise, an empty list. Might contain multiple symbols
  * for a compound case
  *
- * In contract to [resolveSuccessfulCall], it could represent any [KaSymbol], not only [KaCallableSymbol].
+ * In contract to [resolveCall], it could represent any [KaSymbol], not only [KaCallableSymbol].
  *
- * In most cases, a not-null result of [resolveSuccessfulCall] will represent the same symbol. The only exceptions are:
+ * In most cases, a not-null result of [resolveCall] will represent the same symbol. The only exceptions are:
  * - [KtNameReferenceExpression]
  * - [KtOperationReferenceExpression]
  * - [KtEnumEntrySuperclassReferenceExpression]
  *
  * For which the behavior could be different depending on the context.
  *
- * The main idea is that [resolveSuccessfulSymbols] could represent more cases, so it prefers exactly the referenced symbol
+ * The main idea is that [resolveSymbols] could represent more cases, so it prefers exactly the referenced symbol
  * and not the parent call. For more details, see the mentioned elements.
  *
  * @see tryResolveSymbols
- * @see resolveSuccessfulSymbol
- * @see KaSimpleSymbolResolutionSuccess
+ * @see resolveSymbol
+ * @see KaSymbolResolutionSuccess
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 context(session: KaSession)
-public fun KtResolvable.resolveSuccessfulSymbols(): Collection<KaSymbol> {
+public fun KtResolvable.resolveSymbols(): Collection<KaSymbol> {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbols(this)
+    return internals.resolver.resolveSymbols(this)
 }
-
-/**
- * The former name of [resolveSuccessfulSymbols].
- *
- * @see resolveSuccessfulSymbols
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbols()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbols()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbols"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtResolvable.resolveSymbols(): Collection<KaSymbol> = resolveSuccessfulSymbols()
 
 /**
  * Resolves a single symbol for the given [KtResolvable].
  *
  * Returns the [KaSymbol] if there is exactly one target; otherwise, `null`
  *
- * In contract to [resolveSuccessfulCall], it could represent any [KaSymbol], not only [KaCallableSymbol].
+ * In contract to [resolveCall], it could represent any [KaSymbol], not only [KaCallableSymbol].
  *
- * In most cases, a not-null result of [resolveSuccessfulCall] will represent the same symbol. The only exceptions are:
+ * In most cases, a not-null result of [resolveCall] will represent the same symbol. The only exceptions are:
  * - [KtNameReferenceExpression]
  * - [KtOperationReferenceExpression]
  * - [KtEnumEntrySuperclassReferenceExpression]
  *
  * For which the behavior could be different depending on the context.
  *
- * The main idea is that [resolveSuccessfulSymbol] could represent more cases, so it prefers exactly the referenced symbol
+ * The main idea is that [resolveSymbol] could represent more cases, so it prefers exactly the referenced symbol
  * and not the parent call. For more details, see the mentioned elements.
  *
  * @see tryResolveSymbols
- * @see resolveSuccessfulSymbols
- * @see KaSimpleSymbolResolutionSuccess
+ * @see resolveSymbols
+ * @see KaSymbolResolutionSuccess
  */
 @KaExperimentalApi
+@OptIn(KtExperimentalApi::class)
 context(session: KaSession)
-public fun KtResolvable.resolveSuccessfulSymbol(): KaSymbol? {
+public fun KtResolvable.resolveSymbol(): KaSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtResolvable.resolveSuccessfulSymbol].
- *
- * @see KtResolvable.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtResolvable.resolveSymbol(): KaSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the constructor symbol of the annotation referenced by the given [KtAnnotationEntry].
@@ -166,36 +115,20 @@ public fun KtResolvable.resolveSymbol(): KaSymbol? = resolveSuccessfulSymbol()
  * fun foo() {}
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on the [KtAnnotationEntry] (`@Anno(42)`) returns the [KaConstructorSymbol] of `Anno`'s
+ * Calling `resolveSymbol()` on the [KtAnnotationEntry] (`@Anno(42)`) returns the [KaConstructorSymbol] of `Anno`'s
  * annotation constructor if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on annotation entries
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on annotation entries
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtAnnotationEntry.resolveSuccessfulSymbol(): KaConstructorSymbol? {
+public fun KtAnnotationEntry.resolveSymbol(): KaConstructorSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtAnnotationEntry.resolveSuccessfulSymbol].
- *
- * @see KtAnnotationEntry.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtAnnotationEntry.resolveSymbol(): KaConstructorSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the constructor symbol by the given [KtSuperTypeCallEntry].
@@ -209,36 +142,20 @@ public fun KtAnnotationEntry.resolveSymbol(): KaConstructorSymbol? = resolveSucc
  * //              ^^^^^^^
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on the [KtSuperTypeCallEntry] (`Base(1)`) returns the [KaConstructorSymbol] of `Base`'s
+ * Calling `resolveSymbol()` on the [KtSuperTypeCallEntry] (`Base(1)`) returns the [KaConstructorSymbol] of `Base`'s
  * constructor if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on supertype constructor calls
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on supertype constructor calls
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtSuperTypeCallEntry.resolveSuccessfulSymbol(): KaConstructorSymbol? {
+public fun KtSuperTypeCallEntry.resolveSymbol(): KaConstructorSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtSuperTypeCallEntry.resolveSuccessfulSymbol].
- *
- * @see KtSuperTypeCallEntry.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtSuperTypeCallEntry.resolveSymbol(): KaConstructorSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the constructor symbol referenced by the given [KtConstructorDelegationCall].
@@ -257,37 +174,21 @@ public fun KtSuperTypeCallEntry.resolveSymbol(): KaConstructorSymbol? = resolveS
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtConstructorDelegationCall] (either `this(...)` or `super(...)`) returns the
+ * Calling `resolveSymbol()` on a [KtConstructorDelegationCall] (either `this(...)` or `super(...)`) returns the
  * [KaConstructorSymbol] of the target constructor if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on constructor delegation calls
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on constructor delegation calls
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtConstructorDelegationCall.resolveSuccessfulSymbol(): KaConstructorSymbol? {
+public fun KtConstructorDelegationCall.resolveSymbol(): KaConstructorSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtConstructorDelegationCall.resolveSuccessfulSymbol].
- *
- * @see KtConstructorDelegationCall.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtConstructorDelegationCall.resolveSymbol(): KaConstructorSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the constructor symbol referenced by the given [KtConstructorDelegationReferenceExpression].
@@ -306,37 +207,21 @@ public fun KtConstructorDelegationCall.resolveSymbol(): KaConstructorSymbol? = r
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtConstructorDelegationReferenceExpression] (either `this` or `super`) returns the
+ * Calling `resolveSymbol()` on a [KtConstructorDelegationReferenceExpression] (either `this` or `super`) returns the
  * [KaConstructorSymbol] of the target constructor if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on constructor delegation calls
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on constructor delegation calls
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtConstructorDelegationReferenceExpression.resolveSuccessfulSymbol(): KaConstructorSymbol? {
+public fun KtConstructorDelegationReferenceExpression.resolveSymbol(): KaConstructorSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtConstructorDelegationReferenceExpression.resolveSuccessfulSymbol].
- *
- * @see KtConstructorDelegationReferenceExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtConstructorDelegationReferenceExpression.resolveSymbol(): KaConstructorSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the function symbol targeted by the given [KtCallElement].
@@ -352,36 +237,20 @@ public fun KtConstructorDelegationReferenceExpression.resolveSymbol(): KaConstru
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on the [KtCallElement] (`foo(42)`) returns the [KaFunctionSymbol] of `foo`
+ * Calling `resolveSymbol()` on the [KtCallElement] (`foo(42)`) returns the [KaFunctionSymbol] of `foo`
  * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on call elements
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on call elements
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtCallElement.resolveSuccessfulSymbol(): KaFunctionSymbol? {
+public fun KtCallElement.resolveSymbol(): KaFunctionSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtCallElement.resolveSuccessfulSymbol].
- *
- * @see KtCallElement.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtCallElement.resolveSymbol(): KaFunctionSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the callable symbol targeted by the given [KtCallableReferenceExpression].
@@ -395,36 +264,20 @@ public fun KtCallElement.resolveSymbol(): KaFunctionSymbol? = resolveSuccessfulS
  * //        ^^^^^
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on the [KtCallableReferenceExpression] (`::foo`) returns the [KaCallableSymbol] of `foo`
+ * Calling `resolveSymbol()` on the [KtCallableReferenceExpression] (`::foo`) returns the [KaCallableSymbol] of `foo`
  * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on callable reference expressions
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on callable reference expressions
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtCallableReferenceExpression.resolveSuccessfulSymbol(): KaCallableSymbol? {
+public fun KtCallableReferenceExpression.resolveSymbol(): KaCallableSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtCallableReferenceExpression.resolveSuccessfulSymbol].
- *
- * @see KtCallableReferenceExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtCallableReferenceExpression.resolveSymbol(): KaCallableSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the operator function symbol targeted by the given [KtArrayAccessExpression].
@@ -445,10 +298,10 @@ public fun KtCallableReferenceExpression.resolveSymbol(): KaCallableSymbol? = re
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtArrayAccessExpression] (`a[0]`) returns the [KaNamedFunctionSymbol] of the corresponding
+ * Calling `resolveSymbol()` on a [KtArrayAccessExpression] (`a[0]`) returns the [KaNamedFunctionSymbol] of the corresponding
  * `get`/`set` operator if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on array access operations.
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on array access operations.
  *
  * **Note**: the `get` call is prefered in the case of a compound assignent
  *
@@ -460,30 +313,14 @@ public fun KtCallableReferenceExpression.resolveSymbol(): KaCallableSymbol? = re
  * ```
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtArrayAccessExpression.resolveSuccessfulSymbol(): KaNamedFunctionSymbol? {
+public fun KtArrayAccessExpression.resolveSymbol(): KaNamedFunctionSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtArrayAccessExpression.resolveSuccessfulSymbol].
- *
- * @see KtArrayAccessExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtArrayAccessExpression.resolveSymbol(): KaNamedFunctionSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the function symbol targeted by the given [KtCollectionLiteralExpression].
@@ -498,37 +335,21 @@ public fun KtArrayAccessExpression.resolveSymbol(): KaNamedFunctionSymbol? = res
  * fun use() {}
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtCollectionLiteralExpression] (`[1, 2, 3]`) returns the [KaNamedFunctionSymbol]
+ * Calling `resolveSymbol()` on a [KtCollectionLiteralExpression] (`[1, 2, 3]`) returns the [KaNamedFunctionSymbol]
  * of the corresponding array factory (e.g., `arrayOf`, `intArrayOf`) if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on collection literal expressions
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on collection literal expressions
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtCollectionLiteralExpression.resolveSuccessfulSymbol(): KaNamedFunctionSymbol? {
+public fun KtCollectionLiteralExpression.resolveSymbol(): KaNamedFunctionSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtCollectionLiteralExpression.resolveSuccessfulSymbol].
- *
- * @see KtCollectionLiteralExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtCollectionLiteralExpression.resolveSymbol(): KaNamedFunctionSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the enum class symbol referenced by the given [KtEnumEntrySuperclassReferenceExpression].
@@ -542,39 +363,23 @@ public fun KtCollectionLiteralExpression.resolveSymbol(): KaNamedFunctionSymbol?
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtEnumEntrySuperclassReferenceExpression] returns the [KaNamedClassSymbol] of
+ * Calling `resolveSymbol()` on a [KtEnumEntrySuperclassReferenceExpression] returns the [KaNamedClassSymbol] of
  * the enclosing enum class if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
  * Mirrors how [KtNameReferenceExpression] prefers the class over the constructor: while the surrounding
- * super-type call ([resolveSuccessfulCall]) maps to the constructor, the reference itself denotes the class.
+ * super-type call ([resolveCall]) maps to the constructor, the reference itself denotes the class.
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on enum entry super-type references
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on enum entry super-type references
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtEnumEntrySuperclassReferenceExpression.resolveSuccessfulSymbol(): KaNamedClassSymbol? {
+public fun KtEnumEntrySuperclassReferenceExpression.resolveSymbol(): KaNamedClassSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtEnumEntrySuperclassReferenceExpression.resolveSuccessfulSymbol].
- *
- * @see KtEnumEntrySuperclassReferenceExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtEnumEntrySuperclassReferenceExpression.resolveSymbol(): KaNamedClassSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the declaration symbol targeted by the given [KtLabelReferenceExpression].
@@ -593,37 +398,21 @@ public fun KtEnumEntrySuperclassReferenceExpression.resolveSymbol(): KaNamedClas
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtLabelReferenceExpression] (`@action` and `@main`) returns the corresponding [KaDeclarationSymbol]
+ * Calling `resolveSymbol()` on a [KtLabelReferenceExpression] (`@action` and `@main`) returns the corresponding [KaDeclarationSymbol]
  * of the labeled declaration if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or
  * ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on label references
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on label references
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtLabelReferenceExpression.resolveSuccessfulSymbol(): KaDeclarationSymbol? {
+public fun KtLabelReferenceExpression.resolveSymbol(): KaDeclarationSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtLabelReferenceExpression.resolveSuccessfulSymbol].
- *
- * @see KtLabelReferenceExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtLabelReferenceExpression.resolveSymbol(): KaDeclarationSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the function symbol targeted by the given [KtReturnExpression].
@@ -644,37 +433,21 @@ public fun KtLabelReferenceExpression.resolveSymbol(): KaDeclarationSymbol? = re
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtReturnExpression] (`return` or `return@label`) returns the [KaFunctionSymbol] of the enclosing function
+ * Calling `resolveSymbol()` on a [KtReturnExpression] (`return` or `return@label`) returns the [KaFunctionSymbol] of the enclosing function
  * (for unlabeled returns) or of the labeled target (for `return@label`) if resolution succeeds; otherwise, it returns
  * `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on return expressions
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on return expressions
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtReturnExpression.resolveSuccessfulSymbol(): KaFunctionSymbol? {
+public fun KtReturnExpression.resolveSymbol(): KaFunctionSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtReturnExpression.resolveSuccessfulSymbol].
- *
- * @see KtReturnExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtReturnExpression.resolveSymbol(): KaFunctionSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the operator function symbol targeted by the given [KtWhenConditionInRange].
@@ -693,37 +466,21 @@ public fun KtReturnExpression.resolveSymbol(): KaFunctionSymbol? = resolveSucces
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtWhenConditionInRange] (`in 1..10` or `!in setOf(1, 2, 3)`) returns the [KaNamedFunctionSymbol]
+ * Calling `resolveSymbol()` on a [KtWhenConditionInRange] (`in 1..10` or `!in setOf(1, 2, 3)`) returns the [KaNamedFunctionSymbol]
  * of the labeled declaration if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on `in`/`!in`
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on `in`/`!in`
  * range conditions inside `when` entries
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtWhenConditionInRange.resolveSuccessfulSymbol(): KaNamedFunctionSymbol? {
+public fun KtWhenConditionInRange.resolveSymbol(): KaNamedFunctionSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtWhenConditionInRange.resolveSuccessfulSymbol].
- *
- * @see KtWhenConditionInRange.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtWhenConditionInRange.resolveSymbol(): KaNamedFunctionSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the callable symbol targeted by the given [KtDestructuringDeclarationEntry].
@@ -740,37 +497,21 @@ public fun KtWhenConditionInRange.resolveSymbol(): KaNamedFunctionSymbol? = reso
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtDestructuringDeclarationEntry] returns the [KaCallableSymbol] of the corresponding
+ * Calling `resolveSymbol()` on a [KtDestructuringDeclarationEntry] returns the [KaCallableSymbol] of the corresponding
  * `componentN` function (for positional destructuring) or the accessed property (for name-based destructuring)
  * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on destructuring declaration entries
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on destructuring declaration entries
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtDestructuringDeclarationEntry.resolveSuccessfulSymbol(): KaCallableSymbol? {
+public fun KtDestructuringDeclarationEntry.resolveSymbol(): KaCallableSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtDestructuringDeclarationEntry.resolveSuccessfulSymbol].
- *
- * @see KtDestructuringDeclarationEntry.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtDestructuringDeclarationEntry.resolveSymbol(): KaCallableSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the callable symbol targeted by the given [KtQualifiedExpression].
@@ -782,36 +523,20 @@ public fun KtDestructuringDeclarationEntry.resolveSymbol(): KaCallableSymbol? = 
  * //        ^________^
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on the [KtQualifiedExpression] (`str.length`) returns the [KaCallableSymbol] of `length`
+ * Calling `resolveSymbol()` on the [KtQualifiedExpression] (`str.length`) returns the [KaCallableSymbol] of `length`
  * if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on qualified expressions
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on qualified expressions
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtQualifiedExpression.resolveSuccessfulSymbol(): KaCallableSymbol? {
+public fun KtQualifiedExpression.resolveSymbol(): KaCallableSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtQualifiedExpression.resolveSuccessfulSymbol].
- *
- * @see KtQualifiedExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtQualifiedExpression.resolveSymbol(): KaCallableSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the constructor symbol referenced by the given [KtConstructorCalleeExpression].
@@ -825,36 +550,20 @@ public fun KtQualifiedExpression.resolveSymbol(): KaCallableSymbol? = resolveSuc
  * //              ^^^^
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on the [KtConstructorCalleeExpression] (`Base`) returns the [KaConstructorSymbol] of `Base`'s
+ * Calling `resolveSymbol()` on the [KtConstructorCalleeExpression] (`Base`) returns the [KaConstructorSymbol] of `Base`'s
  * constructor if resolution succeeds; otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on constructor callee expressions
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on constructor callee expressions
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtConstructorCalleeExpression.resolveSuccessfulSymbol(): KaConstructorSymbol? {
+public fun KtConstructorCalleeExpression.resolveSymbol(): KaConstructorSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtConstructorCalleeExpression.resolveSuccessfulSymbol].
- *
- * @see KtConstructorCalleeExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtConstructorCalleeExpression.resolveSymbol(): KaConstructorSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the declaration symbol referenced by the given [KtInstanceExpressionWithLabel].
@@ -882,37 +591,21 @@ public fun KtConstructorCalleeExpression.resolveSymbol(): KaConstructorSymbol? =
  * }
  * ```
  *
- * Calling `resolveSuccessfulSymbol()` on a [KtInstanceExpressionWithLabel] (`this` or `super`) returns the [KaDeclarationSymbol]
+ * Calling `resolveSymbol()` on a [KtInstanceExpressionWithLabel] (`this` or `super`) returns the [KaDeclarationSymbol]
  * of the referenced class, receiver, or other target declaration if resolution succeeds; otherwise, it returns `null`
  * (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on instance expressions
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on instance expressions
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtInstanceExpressionWithLabel.resolveSuccessfulSymbol(): KaDeclarationSymbol? {
+public fun KtInstanceExpressionWithLabel.resolveSymbol(): KaDeclarationSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtInstanceExpressionWithLabel.resolveSuccessfulSymbol].
- *
- * @see KtInstanceExpressionWithLabel.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtInstanceExpressionWithLabel.resolveSymbol(): KaDeclarationSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the classifier symbol referenced by the given [KtNullableType].
@@ -931,33 +624,17 @@ public fun KtInstanceExpressionWithLabel.resolveSymbol(): KaDeclarationSymbol? =
  * Unlike [KtUserType], a [KtNullableType] cannot stand for a package qualifier, so the result is always a
  * classifier when present.
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on nullable types
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on nullable types
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtNullableType.resolveSuccessfulSymbol(): KaClassifierSymbol? {
+public fun KtNullableType.resolveSymbol(): KaClassifierSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtNullableType.resolveSuccessfulSymbol].
- *
- * @see KtNullableType.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtNullableType.resolveSymbol(): KaClassifierSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the synthetic function class symbol referenced by the given [KtFunctionType].
@@ -975,33 +652,17 @@ public fun KtNullableType.resolveSymbol(): KaClassifierSymbol? = resolveSuccessf
  * Returns the [KaClassSymbol] of the corresponding `FunctionN`/`SuspendFunctionN` class (the receiver and
  * context parameters count as parameters towards the arity), or `null` if resolution fails.
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on function types
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on function types
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtFunctionType.resolveSuccessfulSymbol(): KaClassSymbol? {
+public fun KtFunctionType.resolveSymbol(): KaClassSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtFunctionType.resolveSuccessfulSymbol].
- *
- * @see KtFunctionType.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtFunctionType.resolveSymbol(): KaClassSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the classifier symbol referenced by the given [KtTypeReference].
@@ -1027,33 +688,17 @@ public fun KtFunctionType.resolveSymbol(): KaClassSymbol? = resolveSuccessfulSym
  * the inner qualifier chain is built from raw `KtUserType` nodes and is never wrapped in its own
  * type reference, so the result is always a classifier when present.
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on type references
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on type references
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtTypeReference.resolveSuccessfulSymbol(): KaClassifierSymbol? {
+public fun KtTypeReference.resolveSymbol(): KaClassifierSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtTypeReference.resolveSuccessfulSymbol].
- *
- * @see KtTypeReference.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtTypeReference.resolveSymbol(): KaClassifierSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the classifier symbol referenced by the given [KtClassLiteralExpression] (`Foo::class`).
@@ -1072,33 +717,17 @@ public fun KtTypeReference.resolveSymbol(): KaClassifierSymbol? = resolveSuccess
  * [KaClassifierSymbol] of the referenced class, type alias, or type parameter if resolution succeeds;
  * otherwise, it returns `null` (e.g., when unresolved or ambiguous).
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on class literal expressions
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on class literal expressions
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtClassLiteralExpression.resolveSuccessfulSymbol(): KaClassifierSymbol? {
+public fun KtClassLiteralExpression.resolveSymbol(): KaClassifierSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtClassLiteralExpression.resolveSuccessfulSymbol].
- *
- * @see KtClassLiteralExpression.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtClassLiteralExpression.resolveSymbol(): KaClassifierSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the classifier symbol referenced by the given [KtSuperTypeEntry] (the no-parens form `class Foo : Bar`).
@@ -1113,36 +742,20 @@ public fun KtClassLiteralExpression.resolveSymbol(): KaClassifierSymbol? = resol
  * Resolution delegates to the entry's [KtSuperTypeEntry.getTypeReference]. Returns the underlying
  * [KaClassifierSymbol] of the supertype if resolution succeeds; otherwise, it returns `null`.
  *
- * Companion to [KtSuperTypeCallEntry.resolveSuccessfulSymbol], which returns the [KaConstructorSymbol] for the
+ * Companion to [KtSuperTypeCallEntry.resolveSymbol], which returns the [KaConstructorSymbol] for the
  * `class Foo : Bar()` form.
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on supertype entries
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on supertype entries
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtSuperTypeEntry.resolveSuccessfulSymbol(): KaClassifierSymbol? {
+public fun KtSuperTypeEntry.resolveSymbol(): KaClassifierSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtSuperTypeEntry.resolveSuccessfulSymbol].
- *
- * @see KtSuperTypeEntry.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtSuperTypeEntry.resolveSymbol(): KaClassifierSymbol? = resolveSuccessfulSymbol()
 
 /**
  * Resolves the classifier symbol referenced by the given [KtDelegatedSuperTypeEntry] (`class Foo : Bar by baz`).
@@ -1158,30 +771,14 @@ public fun KtSuperTypeEntry.resolveSymbol(): KaClassifierSymbol? = resolveSucces
  * `by` clause, not the delegate expression. Returns the underlying [KaClassifierSymbol] if resolution succeeds;
  * otherwise, it returns `null`.
  *
- * This is a specialized counterpart of [KtResolvable.resolveSuccessfulSymbol] focused specifically on delegated supertype entries
+ * This is a specialized counterpart of [KtResolvable.resolveSymbol] focused specifically on delegated supertype entries
  *
  * @see tryResolveSymbols
- * @see KtResolvable.resolveSuccessfulSymbol
+ * @see KtResolvable.resolveSymbol
  */
 @KaExperimentalApi
 context(session: KaSession)
-public fun KtDelegatedSuperTypeEntry.resolveSuccessfulSymbol(): KaClassifierSymbol? {
+public fun KtDelegatedSuperTypeEntry.resolveSymbol(): KaClassifierSymbol? {
     @OptIn(KaImplementationDetail::class)
-    return internals.resolver.resolveSuccessfulSymbol(this)
+    return internals.resolver.resolveSymbol(this)
 }
-
-/**
- * The former name of [KtDelegatedSuperTypeEntry.resolveSuccessfulSymbol].
- *
- * @see KtDelegatedSuperTypeEntry.resolveSuccessfulSymbol
- */
-@Deprecated(
-    message = "Use 'resolveSuccessfulSymbol()' instead",
-    replaceWith = ReplaceWith(
-        expression = "resolveSuccessfulSymbol()",
-        imports = ["org.jetbrains.kotlin.analysis.api.resolution.resolveSuccessfulSymbol"],
-    ),
-)
-@KaExperimentalApi
-context(session: KaSession)
-public fun KtDelegatedSuperTypeEntry.resolveSymbol(): KaClassifierSymbol? = resolveSuccessfulSymbol()

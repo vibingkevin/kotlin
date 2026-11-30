@@ -22,8 +22,8 @@ import java.util.regex.Pattern;
 @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box")
 @TestDataPath("$PROJECT_ROOT")
 @Tag("atomicfu-native")
-@EnforcedHostTarget
-@UseExtTestCaseGroupProvider
+@EnforcedHostTarget()
+@UseExtTestCaseGroupProvider()
 public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
   private void run(String fileName) {
     runTest("plugins/atomicfu/atomicfu-compiler/testData/box/" + fileName);
@@ -38,8 +38,8 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
   @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box/atomic_extensions")
   @TestDataPath("$PROJECT_ROOT")
   @Tag("atomicfu-native")
-  @EnforcedHostTarget
-  @UseExtTestCaseGroupProvider
+  @EnforcedHostTarget()
+  @UseExtTestCaseGroupProvider()
   public class Atomic_extensions {
     private void run(String fileName) {
       runTest("plugins/atomicfu/atomicfu-compiler/testData/box/atomic_extensions/" + fileName);
@@ -78,12 +78,6 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
     @TestMetadata("ExtensionsTest.kt")
     public void testExtensionsTest() {
       run("ExtensionsTest.kt");
-    }
-
-    @Test
-    @TestMetadata("InlineExtensionProperties.kt")
-    public void testInlineExtensionProperties() {
-      run("InlineExtensionProperties.kt");
     }
 
     @Test
@@ -127,8 +121,8 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
   @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box/atomics_basic")
   @TestDataPath("$PROJECT_ROOT")
   @Tag("atomicfu-native")
-  @EnforcedHostTarget
-  @UseExtTestCaseGroupProvider
+  @EnforcedHostTarget()
+  @UseExtTestCaseGroupProvider()
   public class Atomics_basic {
     private void run(String fileName) {
       runTest("plugins/atomicfu/atomicfu-compiler/testData/box/atomics_basic/" + fileName);
@@ -218,12 +212,6 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
     }
 
     @Test
-    @TestMetadata("PlusMinus.kt")
-    public void testPlusMinus() {
-      run("PlusMinus.kt");
-    }
-
-    @Test
     @TestMetadata("ScopeTest.kt")
     public void testScopeTest() {
       run("ScopeTest.kt");
@@ -243,64 +231,11 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
   }
 
   @Nested
-  @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box/companion_blocks")
-  @TestDataPath("$PROJECT_ROOT")
-  @Tag("atomicfu-native")
-  @EnforcedHostTarget
-  @UseExtTestCaseGroupProvider
-  public class Companion_blocks {
-    private void run(String fileName) {
-      runTest("plugins/atomicfu/atomicfu-compiler/testData/box/companion_blocks/" + fileName);
-    }
-
-    @Test
-    public void testAllFilesPresentInCompanion_blocks() {
-      KtTestUtil.assertAllTestsPresentByMetadataWithExcluded(this.getClass(), new File("plugins/atomicfu/atomicfu-compiler/testData/box/companion_blocks"), Pattern.compile("^(.+)\\.kt$"), null, true);
-    }
-
-    @Test
-    @TestMetadata("ComanionTraces.kt")
-    public void testComanionTraces() {
-      run("ComanionTraces.kt");
-    }
-
-    @Test
-    @TestMetadata("CompanionBlockProperties.kt")
-    public void testCompanionBlockProperties() {
-      run("CompanionBlockProperties.kt");
-    }
-
-    @Test
-    @TestMetadata("CompanionExtensionProperties.kt")
-    public void testCompanionExtensionProperties() {
-      run("CompanionExtensionProperties.kt");
-    }
-
-    @Test
-    @TestMetadata("CompanionFunctions.kt")
-    public void testCompanionFunctions() {
-      run("CompanionFunctions.kt");
-    }
-
-    @Test
-    @TestMetadata("DelegatedCompanionProperties.kt")
-    public void testDelegatedCompanionProperties() {
-      run("DelegatedCompanionProperties.kt");
-    }
-
-    @Test
-    @TestMetadata("InlineExtensionProperties.kt")
-    public void testInlineExtensionProperties() {
-      run("InlineExtensionProperties.kt");
-    }
-  }
-
-  @Nested
   @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box/context_parameters")
   @TestDataPath("$PROJECT_ROOT")
   @Tag("atomicfu-native")
-  @EnforcedHostTarget
-  @UseExtTestCaseGroupProvider
+  @EnforcedHostTarget()
+  @UseExtTestCaseGroupProvider()
   public class Context_parameters {
     private void run(String fileName) {
       runTest("plugins/atomicfu/atomicfu-compiler/testData/box/context_parameters/" + fileName);
@@ -322,8 +257,8 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
   @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box/delegated")
   @TestDataPath("$PROJECT_ROOT")
   @Tag("atomicfu-native")
-  @EnforcedHostTarget
-  @UseExtTestCaseGroupProvider
+  @EnforcedHostTarget()
+  @UseExtTestCaseGroupProvider()
   public class Delegated {
     private void run(String fileName) {
       runTest("plugins/atomicfu/atomicfu-compiler/testData/box/delegated/" + fileName);
@@ -339,20 +274,14 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
     public void testDelegatedPropertiesTest() {
       run("DelegatedPropertiesTest.kt");
     }
-
-    @Test
-    @TestMetadata("InitializationOrderTest.kt")
-    public void testInitializationOrderTest() {
-      run("InitializationOrderTest.kt");
-    }
   }
 
   @Nested
   @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box/locks")
   @TestDataPath("$PROJECT_ROOT")
   @Tag("atomicfu-native")
-  @EnforcedHostTarget
-  @UseExtTestCaseGroupProvider
+  @EnforcedHostTarget()
+  @UseExtTestCaseGroupProvider()
   public class Locks {
     private void run(String fileName) {
       runTest("plugins/atomicfu/atomicfu-compiler/testData/box/locks/" + fileName);
@@ -380,8 +309,8 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
   @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box/top-level")
   @TestDataPath("$PROJECT_ROOT")
   @Tag("atomicfu-native")
-  @EnforcedHostTarget
-  @UseExtTestCaseGroupProvider
+  @EnforcedHostTarget()
+  @UseExtTestCaseGroupProvider()
   public class Top_level {
     private void run(String fileName) {
       runTest("plugins/atomicfu/atomicfu-compiler/testData/box/top-level/" + fileName);
@@ -399,12 +328,6 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
     }
 
     @Test
-    @TestMetadata("InvokeLoopFromInlineFun.kt")
-    public void testInvokeLoopFromInlineFun() {
-      run("InvokeLoopFromInlineFun.kt");
-    }
-
-    @Test
     @TestMetadata("TopLevelTest.kt")
     public void testTopLevelTest() {
       run("TopLevelTest.kt");
@@ -415,8 +338,8 @@ public class AtomicfuNativeTestGenerated extends AbstractNativeCodegenBoxTest {
   @TestMetadata("plugins/atomicfu/atomicfu-compiler/testData/box/trace")
   @TestDataPath("$PROJECT_ROOT")
   @Tag("atomicfu-native")
-  @EnforcedHostTarget
-  @UseExtTestCaseGroupProvider
+  @EnforcedHostTarget()
+  @UseExtTestCaseGroupProvider()
   public class Trace {
     private void run(String fileName) {
       runTest("plugins/atomicfu/atomicfu-compiler/testData/box/trace/" + fileName);

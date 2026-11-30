@@ -1,5 +1,4 @@
 KaJavaFieldSymbol:
-  anchorPsi: ClsFieldImpl
   annotations: []
   callableId: java/lang/String.value
   contextParameters: []
@@ -16,13 +15,10 @@ KaJavaFieldSymbol:
   modality: FINAL
   name: value
   origin: JAVA_LIBRARY
-  psi: ClsFieldImpl
-  realPsi: ClsFieldImpl
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
     type: kotlin/CharArray!
-  typeParameters: []
   visibility: PRIVATE
   getDispatchReceiver(): KaUsualClassType:
     annotations: []
@@ -35,7 +31,6 @@ KaJavaFieldSymbol:
   importableFqName: null
 
 KaJavaFieldSymbol:
-  anchorPsi: ClsFieldImpl
   annotations: []
   callableId: java/lang/String.hash
   contextParameters: []
@@ -52,14 +47,11 @@ KaJavaFieldSymbol:
   modality: FINAL
   name: hash
   origin: JAVA_LIBRARY
-  psi: ClsFieldImpl
-  realPsi: ClsFieldImpl
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: PRIVATE
   getDispatchReceiver(): KaUsualClassType:
     annotations: []
@@ -72,7 +64,6 @@ KaJavaFieldSymbol:
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.hash32
   contextParameters: []
@@ -96,8 +87,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: hash32
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -116,11 +105,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: hash32
   importableFqName: null
 
 KaJavaFieldSymbol:
-  anchorPsi: ClsFieldImpl
   annotations: []
   callableId: java/lang/String.hash32
   contextParameters: []
@@ -137,14 +124,11 @@ KaJavaFieldSymbol:
   modality: FINAL
   name: hash32
   origin: JAVA_LIBRARY
-  psi: ClsFieldImpl
-  realPsi: ClsFieldImpl
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
     typeArguments: []
     type: kotlin/Int
-  typeParameters: []
   visibility: PRIVATE
   getDispatchReceiver(): KaUsualClassType:
     annotations: []
@@ -157,14 +141,12 @@ KaJavaFieldSymbol:
   importableFqName: null
 
 KaSyntheticJavaPropertySymbol:
-  anchorPsi: null
   annotations: []
   backingFieldSymbol: null
   callableId: java/lang/String.length
   contextParameters: []
   contextReceivers: []
   getter: KaPropertyGetterSymbol:
-    anchorPsi: ClsMethodImpl
     annotations: []
     callableId: java/lang/String.length
     contextParameters: []
@@ -181,14 +163,11 @@ KaSyntheticJavaPropertySymbol:
     location: PROPERTY
     modality: OPEN
     origin: JAVA_SYNTHETIC_PROPERTY
-    psi: ClsMethodImpl
-    realPsi: null
     receiverParameter: null
     returnType: KaUsualClassType:
       annotations: []
       typeArguments: []
       type: kotlin/Int
-    typeParameters: []
     valueParameters: []
     visibility: PUBLIC
     getDispatchReceiver(): KaUsualClassType:
@@ -199,7 +178,6 @@ KaSyntheticJavaPropertySymbol:
     getContainingJvmClassName: java.lang.String
     getContainingModule: KaLibraryModule "SDK jdk"
     deprecation: null
-    javaMethodName: length
     importableFqName: null
   hasBackingField: true
   hasGetter: true
@@ -211,6 +189,7 @@ KaSyntheticJavaPropertySymbol:
   isExpect: false
   isExtension: false
   isExternal: false
+  isFromPrimaryConstructor: false
   isOverride: false
   isStatic: false
   isVal: true
@@ -220,8 +199,6 @@ KaSyntheticJavaPropertySymbol:
   modality: OPEN
   name: length
   origin: JAVA_SYNTHETIC_PROPERTY
-  psi: null
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -238,10 +215,11 @@ KaSyntheticJavaPropertySymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
+  javaGetterName: length
+  javaSetterName: null
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.isEmpty
   contextParameters: []
@@ -265,8 +243,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: isEmpty
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -285,11 +261,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: isEmpty
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.codePointAt
   contextParameters: []
@@ -313,8 +287,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: codePointAt
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -323,11 +295,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -345,15 +317,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: index
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -372,11 +340,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: codePointAt
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.codePointBefore
   contextParameters: []
@@ -400,8 +366,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: codePointBefore
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -410,11 +374,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -432,15 +396,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: index
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -459,11 +419,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: codePointBefore
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.codePointCount
   contextParameters: []
@@ -487,8 +445,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: codePointCount
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -497,11 +453,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -519,15 +475,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: beginIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -535,11 +487,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -557,15 +509,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: endIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -584,11 +532,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: codePointCount
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.offsetByCodePoints
   contextParameters: []
@@ -612,8 +558,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: offsetByCodePoints
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -622,11 +566,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -644,15 +588,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: index
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -660,11 +600,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -682,15 +622,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: codePointOffset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -709,11 +645,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: offsetByCodePoints
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.getChars
   contextParameters: []
@@ -737,8 +671,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: getChars
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -747,11 +679,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -769,14 +701,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: dst
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -784,11 +712,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -806,15 +734,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: dstBegin
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -833,11 +757,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: getChars
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.getChars
   contextParameters: []
@@ -861,8 +783,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: getChars
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -871,11 +791,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -893,15 +813,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: srcBegin
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -909,11 +825,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -931,15 +847,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: srcEnd
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -947,11 +859,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -969,14 +881,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: dst
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -984,11 +892,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1006,15 +914,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: dstBegin
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1033,11 +937,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: getChars
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: [
     kotlin/Deprecated(message = "Deprecated in Java")
       psi: null
@@ -1064,8 +966,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: getBytes
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1074,11 +974,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1096,15 +996,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: srcBegin
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1112,11 +1008,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1134,15 +1030,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: srcEnd
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1150,11 +1042,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1172,14 +1064,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: dst
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1187,11 +1075,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1209,15 +1097,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: dstBegin
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1236,11 +1120,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: KaDeprecation(level=WARNING, isPropagatedToOverrides=false)
   returnValueStatus: Unspecified
-  javaMethodName: getBytes
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.getBytes
   contextParameters: []
@@ -1264,8 +1146,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: getBytes
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -1273,11 +1153,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1295,14 +1175,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: charsetName
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1321,11 +1197,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: getBytes
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.getBytes
   contextParameters: []
@@ -1349,8 +1223,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: getBytes
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -1358,11 +1230,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1380,14 +1252,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: charset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: java/nio/charset/Charset!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1406,11 +1274,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: getBytes
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.getBytes
   contextParameters: []
@@ -1434,8 +1300,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: getBytes
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -1453,11 +1317,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: getBytes
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.equals
   contextParameters: []
@@ -1481,8 +1343,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: equals
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1491,11 +1351,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1513,15 +1373,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: anObject
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: @EnhancedNullability kotlin/Any?
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1540,11 +1396,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: equals
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.contentEquals
   contextParameters: []
@@ -1568,8 +1422,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: contentEquals
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1578,11 +1430,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1600,14 +1452,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: sb
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: java/lang/StringBuffer!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1626,11 +1474,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: contentEquals
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.contentEquals
   contextParameters: []
@@ -1654,8 +1500,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: contentEquals
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1664,11 +1508,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1686,14 +1530,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: cs
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharSequence!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1712,11 +1552,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: contentEquals
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.equalsIgnoreCase
   contextParameters: []
@@ -1740,8 +1578,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: equalsIgnoreCase
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1750,11 +1586,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1772,14 +1608,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: anotherString
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1798,11 +1630,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: equalsIgnoreCase
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.compareTo
   contextParameters: []
@@ -1826,8 +1656,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: compareTo
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1836,11 +1664,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1858,14 +1686,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: anotherString
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1884,11 +1708,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: compareTo
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.compareToIgnoreCase
   contextParameters: []
@@ -1912,8 +1734,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: compareToIgnoreCase
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -1922,11 +1742,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -1944,14 +1764,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: str
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -1970,11 +1786,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: compareToIgnoreCase
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.regionMatches
   contextParameters: []
@@ -1998,8 +1812,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: regionMatches
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2008,11 +1820,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2030,15 +1842,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: toffset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2046,11 +1854,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2068,14 +1876,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2083,11 +1887,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2105,15 +1909,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ooffset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2121,11 +1921,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2143,15 +1943,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: len
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2170,11 +1966,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: regionMatches
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.regionMatches
   contextParameters: []
@@ -2198,8 +1992,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: regionMatches
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2208,11 +2000,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2230,15 +2022,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ignoreCase
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Boolean
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2246,11 +2034,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2268,15 +2056,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: toffset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2284,11 +2068,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2306,14 +2090,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: other
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2321,11 +2101,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2343,15 +2123,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ooffset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2359,11 +2135,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2381,15 +2157,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: len
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2408,11 +2180,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: regionMatches
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.startsWith
   contextParameters: []
@@ -2436,8 +2206,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: startsWith
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2446,11 +2214,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2468,14 +2236,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: prefix
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2483,11 +2247,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2505,15 +2269,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: toffset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2532,11 +2292,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: startsWith
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.startsWith
   contextParameters: []
@@ -2560,8 +2318,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: startsWith
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2570,11 +2326,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2592,14 +2348,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: prefix
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2618,11 +2370,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: startsWith
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.endsWith
   contextParameters: []
@@ -2646,8 +2396,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: endsWith
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2656,11 +2404,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2678,14 +2426,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: suffix
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2704,11 +2448,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: endsWith
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.hashCode
   contextParameters: []
@@ -2732,8 +2474,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: hashCode
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2752,11 +2492,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: hashCode
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.indexOf
   contextParameters: []
@@ -2780,8 +2518,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: indexOf
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2790,11 +2526,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2812,15 +2548,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ch
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2839,11 +2571,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: indexOf
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.indexOf
   contextParameters: []
@@ -2867,8 +2597,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: indexOf
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -2877,11 +2605,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2899,15 +2627,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ch
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2915,11 +2639,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -2937,15 +2661,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: fromIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -2964,11 +2684,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: indexOf
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.indexOf
   contextParameters: []
@@ -2992,8 +2710,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: indexOf
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3002,11 +2718,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3024,14 +2740,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: str
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3050,11 +2762,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: indexOf
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.indexOf
   contextParameters: []
@@ -3078,8 +2788,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: indexOf
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3088,11 +2796,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3110,14 +2818,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: str
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3125,11 +2829,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3147,15 +2851,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: fromIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3174,11 +2874,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: indexOf
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.indexOfSupplementary
   contextParameters: []
@@ -3202,8 +2900,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: indexOfSupplementary
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3212,11 +2908,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3234,15 +2930,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ch
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3250,11 +2942,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3272,15 +2964,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: fromIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3299,11 +2987,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: indexOfSupplementary
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.lastIndexOf
   contextParameters: []
@@ -3327,8 +3013,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: lastIndexOf
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3337,11 +3021,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3359,15 +3043,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ch
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3386,11 +3066,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: lastIndexOf
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.lastIndexOf
   contextParameters: []
@@ -3414,8 +3092,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: lastIndexOf
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3424,11 +3100,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3446,15 +3122,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ch
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3462,11 +3134,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3484,15 +3156,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: fromIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3511,11 +3179,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: lastIndexOf
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.lastIndexOf
   contextParameters: []
@@ -3539,8 +3205,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: lastIndexOf
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3549,11 +3213,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3571,14 +3235,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: str
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3597,11 +3257,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: lastIndexOf
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.lastIndexOf
   contextParameters: []
@@ -3625,8 +3283,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: lastIndexOf
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3635,11 +3291,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3657,14 +3313,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: str
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3672,11 +3324,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3694,15 +3346,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: fromIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3721,11 +3369,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: lastIndexOf
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.lastIndexOfSupplementary
   contextParameters: []
@@ -3749,8 +3395,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: lastIndexOfSupplementary
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -3759,11 +3403,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3781,15 +3425,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: ch
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3797,11 +3437,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3819,15 +3459,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: fromIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3846,11 +3482,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: lastIndexOfSupplementary
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.substring
   contextParameters: []
@@ -3874,8 +3508,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: substring
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -3883,11 +3515,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3905,15 +3537,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: beginIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -3932,11 +3560,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: substring
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.substring
   contextParameters: []
@@ -3960,8 +3586,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: substring
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -3969,11 +3593,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -3991,15 +3615,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: beginIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4007,11 +3627,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4029,15 +3649,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: endIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4056,11 +3672,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: substring
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.subSequence
   contextParameters: []
@@ -4084,8 +3698,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: subSequence
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4094,11 +3706,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4116,15 +3728,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: beginIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4132,11 +3740,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4154,15 +3762,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: endIndex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4181,11 +3785,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: subSequence
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.concat
   contextParameters: []
@@ -4209,8 +3811,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: concat
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -4218,11 +3818,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4240,14 +3840,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: str
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4266,11 +3862,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: concat
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.replace
   contextParameters: []
@@ -4294,8 +3888,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: replace
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -4303,11 +3895,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4325,15 +3917,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: oldChar
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Char
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4341,11 +3929,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4363,15 +3951,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: newChar
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Char
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4390,11 +3974,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: replace
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.replace
   contextParameters: []
@@ -4418,8 +4000,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: replace
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -4427,11 +4007,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4449,14 +4029,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: target
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharSequence!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4464,11 +4040,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4486,14 +4062,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: replacement
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharSequence!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4512,11 +4084,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: replace
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.matches
   contextParameters: []
@@ -4540,8 +4110,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: matches
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4550,11 +4118,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4572,14 +4140,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: regex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4598,11 +4162,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: matches
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.contains
   contextParameters: []
@@ -4626,8 +4188,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: contains
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -4636,11 +4196,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4658,14 +4218,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: s
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharSequence!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4684,11 +4240,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: contains
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.replaceFirst
   contextParameters: []
@@ -4712,8 +4266,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: replaceFirst
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -4721,11 +4273,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4743,14 +4295,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: regex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4758,11 +4306,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4780,14 +4328,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: replacement
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4806,11 +4350,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: replaceFirst
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.replaceAll
   contextParameters: []
@@ -4834,8 +4376,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: replaceAll
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -4843,11 +4383,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4865,14 +4405,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: regex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4880,11 +4416,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4902,14 +4438,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: replacement
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -4928,11 +4460,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: replaceAll
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.split
   contextParameters: []
@@ -4956,8 +4486,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: split
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -4965,11 +4493,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -4987,14 +4515,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: regex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5002,11 +4526,11 @@ KaNamedFunctionSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5024,15 +4548,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: limit
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5051,11 +4571,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: split
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.split
   contextParameters: []
@@ -5079,8 +4597,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: split
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -5088,11 +4604,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5110,14 +4626,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: regex
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5136,11 +4648,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: split
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.toLowerCase
   contextParameters: []
@@ -5164,8 +4674,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toLowerCase
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -5173,11 +4681,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5195,14 +4703,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: locale
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: java/util/Locale!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5221,11 +4725,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: toLowerCase
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.toLowerCase
   contextParameters: []
@@ -5249,8 +4751,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toLowerCase
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -5268,11 +4768,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: toLowerCase
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.toUpperCase
   contextParameters: []
@@ -5296,8 +4794,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toUpperCase
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -5305,11 +4801,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5327,14 +4823,10 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: locale
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: java/util/Locale!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5353,11 +4845,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: toUpperCase
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.toUpperCase
   contextParameters: []
@@ -5381,8 +4871,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toUpperCase
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -5400,11 +4888,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: toUpperCase
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.trim
   contextParameters: []
@@ -5428,8 +4914,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: trim
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -5447,11 +4931,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: trim
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.toString
   contextParameters: []
@@ -5475,8 +4957,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toString
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5495,11 +4975,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: toString
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.toCharArray
   contextParameters: []
@@ -5523,8 +5001,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: toCharArray
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -5542,11 +5018,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: toCharArray
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.intern
   contextParameters: []
@@ -5570,8 +5044,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: intern
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaFlexibleType:
     annotations: []
@@ -5589,11 +5061,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: Unspecified
-  javaMethodName: intern
   importableFqName: null
 
 KaNamedFunctionSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: java/lang/String.get
   contextParameters: []
@@ -5617,8 +5087,6 @@ KaNamedFunctionSymbol:
   modality: OPEN
   name: get
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5627,11 +5095,11 @@ KaNamedFunctionSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5649,15 +5117,11 @@ KaNamedFunctionSymbol:
       modality: FINAL
       name: index
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5676,11 +5140,9 @@ KaNamedFunctionSymbol:
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
   returnValueStatus: MustUse
-  javaMethodName: get
   importableFqName: null
 
 KaNamedClassSymbol:
-  anchorPsi: ClsClassImpl
   annotations: []
   classId: java/lang/String.CaseInsensitiveComparator
   classKind: CLASS
@@ -5697,8 +5159,6 @@ KaNamedClassSymbol:
   modality: OPEN
   name: CaseInsensitiveComparator
   origin: JAVA_LIBRARY
-  psi: ClsClassImpl
-  realPsi: ClsClassImpl
   superTypes: [
     KaUsualClassType:
       annotations: []
@@ -5726,7 +5186,6 @@ KaNamedClassSymbol:
   importableFqName: java.lang.String.CaseInsensitiveComparator
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -5742,8 +5201,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5756,11 +5213,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -5776,8 +5231,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5786,11 +5239,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5808,14 +5261,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: original
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5828,11 +5277,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -5848,8 +5295,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5858,11 +5303,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5880,14 +5325,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: value
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5900,11 +5341,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -5920,8 +5359,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -5930,11 +5367,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5952,14 +5389,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: value
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -5967,11 +5400,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -5989,15 +5422,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: offset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6005,11 +5434,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6027,15 +5456,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: count
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6048,11 +5473,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -6068,8 +5491,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -6078,11 +5499,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6100,14 +5521,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: codePoints
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/IntArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6115,11 +5532,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6137,15 +5554,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: offset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6153,11 +5566,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6175,15 +5588,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: count
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6196,11 +5605,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: [
     kotlin/Deprecated(message = "Deprecated in Java")
       psi: null
@@ -6219,8 +5626,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -6229,11 +5634,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6251,14 +5656,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: ascii
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6266,11 +5667,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6288,15 +5689,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: hibyte
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6304,11 +5701,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6326,15 +5723,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: offset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6342,11 +5735,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6364,15 +5757,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: count
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6385,11 +5774,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: KaDeprecation(level=WARNING, isPropagatedToOverrides=false)
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: [
     kotlin/Deprecated(message = "Deprecated in Java")
       psi: null
@@ -6408,8 +5795,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -6418,11 +5803,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6440,14 +5825,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: ascii
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6455,11 +5836,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6477,15 +5858,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: hibyte
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6498,11 +5875,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: KaDeprecation(level=WARNING, isPropagatedToOverrides=false)
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -6518,8 +5893,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -6528,11 +5901,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6550,14 +5923,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: bytes
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6565,11 +5934,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6587,15 +5956,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: offset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6603,11 +5968,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6625,15 +5990,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: length
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6641,11 +6002,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6663,14 +6024,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: charsetName
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6683,11 +6040,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -6703,8 +6058,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -6713,11 +6066,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6735,14 +6088,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: bytes
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6750,11 +6099,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6772,15 +6121,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: offset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6788,11 +6133,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6810,15 +6155,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: length
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6826,11 +6167,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6848,14 +6189,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: charset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: java/nio/charset/Charset!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6868,11 +6205,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -6888,8 +6223,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -6898,11 +6231,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6920,14 +6253,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: bytes
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6935,11 +6264,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -6957,14 +6286,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: charsetName
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/String!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -6977,11 +6302,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -6997,8 +6320,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -7007,11 +6328,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7029,14 +6350,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: bytes
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7044,11 +6361,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7066,14 +6383,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: charset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: java/nio/charset/Charset!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7086,11 +6399,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -7106,8 +6417,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -7116,11 +6425,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7138,14 +6447,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: bytes
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7153,11 +6458,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7175,15 +6480,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: offset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7191,11 +6492,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7213,15 +6514,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: length
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7234,11 +6531,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -7254,8 +6549,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -7264,11 +6557,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7286,14 +6579,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: bytes
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/ByteArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7306,11 +6595,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -7326,8 +6613,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -7336,11 +6621,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7358,14 +6643,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: buffer
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: java/lang/StringBuffer!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7378,11 +6659,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -7398,8 +6677,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -7408,11 +6685,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7430,14 +6707,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: builder
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: java/lang/StringBuilder!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7450,11 +6723,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: []
   callableId: null
   containingClassId: java/lang/String
@@ -7470,8 +6741,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -7480,11 +6749,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7502,14 +6771,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: value
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7517,11 +6782,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7539,15 +6804,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: share
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Boolean
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7560,11 +6821,9 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: null
-  javaMethodName: null
   importableFqName: java.lang.String
 
 KaConstructorSymbol:
-  anchorPsi: ClsMethodImpl
   annotations: [
     kotlin/Deprecated(message = "Deprecated in Java")
       psi: null
@@ -7583,8 +6842,6 @@ KaConstructorSymbol:
   location: CLASS
   modality: FINAL
   origin: JAVA_LIBRARY
-  psi: ClsMethodImpl
-  realPsi: null
   receiverParameter: null
   returnType: KaUsualClassType:
     annotations: []
@@ -7593,11 +6850,11 @@ KaConstructorSymbol:
   typeParameters: []
   valueParameters: [
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7615,15 +6872,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: offset
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7631,11 +6884,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7653,15 +6906,11 @@ KaConstructorSymbol:
       modality: FINAL
       name: count
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaUsualClassType:
         annotations: []
         typeArguments: []
         type: kotlin/Int
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7669,11 +6918,11 @@ KaConstructorSymbol:
       deprecation: null
       importableFqName: null
     KaValueParameterSymbol:
-      anchorPsi: ClsParameterImpl
       annotations: []
       callableId: null
       contextParameters: []
       contextReceivers: []
+      generatedPrimaryConstructorProperty: null
       hasDeclaredDefaultValue: false
       hasDefaultValue: false
       isActual: false
@@ -7691,14 +6940,10 @@ KaConstructorSymbol:
       modality: FINAL
       name: value
       origin: JAVA_LIBRARY
-      primaryConstructorProperty: null
-      psi: ClsParameterImpl
-      realPsi: null
       receiverParameter: null
       returnType: KaFlexibleType:
         annotations: []
         type: kotlin/CharArray!
-      typeParameters: []
       visibility: PUBLIC
       getContainingFileSymbol: null
       getContainingJvmClassName: java.lang.String
@@ -7711,5 +6956,4 @@ KaConstructorSymbol:
   getContainingJvmClassName: java.lang.String
   getContainingModule: KaLibraryModule "SDK jdk"
   deprecation: KaDeprecation(level=WARNING, isPropagatedToOverrides=false)
-  javaMethodName: null
   importableFqName: java.lang.String

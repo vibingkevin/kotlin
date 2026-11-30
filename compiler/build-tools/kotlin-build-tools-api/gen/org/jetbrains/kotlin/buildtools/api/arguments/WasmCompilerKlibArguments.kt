@@ -7,6 +7,7 @@ import kotlin.Boolean
 import kotlin.String
 import kotlin.jvm.JvmField
 import org.jetbrains.kotlin.buildtools.api.KotlinReleaseVersion
+import org.jetbrains.kotlin.buildtools.api.arguments.enums.WasmTarget
 
 /**
  * @since 2.4.20
@@ -57,6 +58,16 @@ public interface WasmCompilerKlibArguments : WasmCompilerArguments,
   }
 
   public companion object {
+    /**
+     * Set up the Wasm target (wasm-js or wasm-wasi).
+     *
+     * WARNING: this option is EXPERIMENTAL and it may be changed in the future without notice or may be removed entirely.
+     */
+    @JvmField
+    @ExperimentalCompilerArgument
+    public val X_WASM_TARGET: WasmCompilerKlibArgument<WasmTarget?> =
+        WasmCompilerKlibArgument("X_WASM_TARGET", KotlinReleaseVersion(2, 1, 20))
+
     /**
      * Enable support for 'KClass.qualifiedName'.
      *

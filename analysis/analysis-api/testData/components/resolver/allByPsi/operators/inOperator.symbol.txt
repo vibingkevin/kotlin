@@ -26,13 +26,13 @@ KtParameter(44,56): 'element: Int'
   null
 
 KtTypeReference(53,56): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtUserType(53,56): 'Int'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
@@ -40,20 +40,19 @@ KtUserType(53,56): 'Int'
 KtNameReferenceExpression(53,56): 'Int'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Int
     ]
 
 KtTypeReference(59,66): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
 
 KtUserType(59,66): 'Boolean'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -61,8 +60,7 @@ KtUserType(59,66): 'Boolean'
 KtNameReferenceExpression(59,66): 'Boolean'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       kotlin/Boolean
     ]
@@ -83,7 +81,7 @@ KtProperty(94,113): 'val c = Container()'
   null
 
 KtCallExpression(102,113): 'Container()'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       <constructor>(): Container
     ]
@@ -91,8 +89,7 @@ KtCallExpression(102,113): 'Container()'
 KtNameReferenceExpression(102,111): 'Container'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Container
     ]
@@ -101,7 +98,7 @@ KtValueArgumentList(111,113): '()'
   null
 
 KtBinaryExpression(118,124): '1 in c'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Container.contains(<dispatch receiver>: Container, element: kotlin.Int): kotlin.Boolean
     ]
@@ -112,8 +109,7 @@ KtConstantExpression(118,119): '1'
 KtOperationReferenceExpression(120,122): 'in'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Container.contains(<dispatch receiver>: Container, element: kotlin.Int): kotlin.Boolean
     ]
@@ -121,14 +117,13 @@ KtOperationReferenceExpression(120,122): 'in'
 KtNameReferenceExpression(123,124): 'c'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val c: Container
     ]
 
 KtBinaryExpression(129,136): '2 !in c'
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Container.contains(<dispatch receiver>: Container, element: kotlin.Int): kotlin.Boolean
     ]
@@ -139,8 +134,7 @@ KtConstantExpression(129,130): '2'
 KtOperationReferenceExpression(131,134): '!in'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: false
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       /Container.contains(<dispatch receiver>: Container, element: kotlin.Int): kotlin.Boolean
     ]
@@ -148,8 +142,7 @@ KtOperationReferenceExpression(131,134): '!in'
 KtNameReferenceExpression(135,136): 'c'
   isImplicitReferenceToCompanion: false
   contextSensitiveResolutionStatus: NotAvailable
-  lookupLocally: true
-  KaSimpleSymbolResolutionSuccess:
+  KaSymbolResolutionSuccess:
     symbols = [
       val c: Container
     ]

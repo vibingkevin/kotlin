@@ -11,4 +11,5 @@ import org.jetbrains.kotlin.konan.target.SanitizerKind as SanitizerKindObsolete
 internal fun SanitizerKind.toObsoleteKind(): SanitizerKindObsolete = when (this) {
     SanitizerKind.ADDRESS -> SanitizerKindObsolete.ADDRESS
     SanitizerKind.THREAD -> SanitizerKindObsolete.THREAD
+    SanitizerKind.HWADDRESS -> SanitizerKindObsolete.HWADDRESS
 }

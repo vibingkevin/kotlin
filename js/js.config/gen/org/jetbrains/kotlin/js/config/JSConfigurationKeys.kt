@@ -126,6 +126,9 @@ object JSConfigurationKeys {
     val DUMP_REACHABILITY_INFO_TO_FILE = CompilerConfigurationKey.create<String>("DUMP_REACHABILITY_INFO_TO_FILE")
 
     @JvmField
+    val FAKE_OVERRIDE_VALIDATOR = CompilerConfigurationKey.create<Boolean>("FAKE_OVERRIDE_VALIDATOR")
+
+    @JvmField
     val PROPERTY_LAZY_INITIALIZATION = CompilerConfigurationKey.create<Boolean>("PROPERTY_LAZY_INITIALIZATION")
 
     // Translate lambdas into inline anonymous functions.
@@ -189,13 +192,16 @@ object JSConfigurationKeys {
     val IC_CACHE_DIRECTORY = CompilerConfigurationKey.create<String>("IC_CACHE_DIRECTORY")
 
     @JvmField
+    val IC_CACHE_READ_ONLY = CompilerConfigurationKey.create<Boolean>("IC_CACHE_READ_ONLY")
+
+    @JvmField
+    val PRESERVE_IC_ORDER = CompilerConfigurationKey.create<Boolean>("PRESERVE_IC_ORDER")
+
+    @JvmField
     val IC_FILES_TO_LOAD = CompilerConfigurationKey.create<Set<String>>("IC_FILES_TO_LOAD")
 
     @JvmField
     val ADDITIONAL_EXPORTED_DECLARATION_NAMES = CompilerConfigurationKey.create<Set<FqName>>("ADDITIONAL_EXPORTED_DECLARATION_NAMES")
-
-    @JvmField
-    val EXPORT_UNTYPED_AS_UNKNOWN = CompilerConfigurationKey.create<Boolean>("EXPORT_UNTYPED_AS_UNKNOWN")
 
 }
 
@@ -315,6 +321,10 @@ var CompilerConfiguration.dumpReachabilityInfoToFile: String?
     get() = get(JSConfigurationKeys.DUMP_REACHABILITY_INFO_TO_FILE)
     set(value) { putIfNotNull(JSConfigurationKeys.DUMP_REACHABILITY_INFO_TO_FILE, value) }
 
+var CompilerConfiguration.fakeOverrideValidator: Boolean
+    get() = getBoolean(JSConfigurationKeys.FAKE_OVERRIDE_VALIDATOR)
+    set(value) { put(JSConfigurationKeys.FAKE_OVERRIDE_VALIDATOR, value) }
+
 var CompilerConfiguration.propertyLazyInitialization: Boolean
     get() = getBoolean(JSConfigurationKeys.PROPERTY_LAZY_INITIALIZATION)
     set(value) { put(JSConfigurationKeys.PROPERTY_LAZY_INITIALIZATION, value) }
@@ -383,6 +393,14 @@ var CompilerConfiguration.icCacheDirectory: String?
     get() = get(JSConfigurationKeys.IC_CACHE_DIRECTORY)
     set(value) { putIfNotNull(JSConfigurationKeys.IC_CACHE_DIRECTORY, value) }
 
+var CompilerConfiguration.icCacheReadOnly: Boolean
+    get() = getBoolean(JSConfigurationKeys.IC_CACHE_READ_ONLY)
+    set(value) { put(JSConfigurationKeys.IC_CACHE_READ_ONLY, value) }
+
+var CompilerConfiguration.preserveIcOrder: Boolean
+    get() = getBoolean(JSConfigurationKeys.PRESERVE_IC_ORDER)
+    set(value) { put(JSConfigurationKeys.PRESERVE_IC_ORDER, value) }
+
 var CompilerConfiguration.icFilesToLoad: Set<String>
     get() = getSet(JSConfigurationKeys.IC_FILES_TO_LOAD)
     set(value) { put(JSConfigurationKeys.IC_FILES_TO_LOAD, value) }
@@ -390,8 +408,4 @@ var CompilerConfiguration.icFilesToLoad: Set<String>
 var CompilerConfiguration.additionalExportedDeclarationNames: Set<FqName>
     get() = getSet(JSConfigurationKeys.ADDITIONAL_EXPORTED_DECLARATION_NAMES)
     set(value) { put(JSConfigurationKeys.ADDITIONAL_EXPORTED_DECLARATION_NAMES, value) }
-
-var CompilerConfiguration.exportUntypedAsUnknown: Boolean
-    get() = getBoolean(JSConfigurationKeys.EXPORT_UNTYPED_AS_UNKNOWN)
-    set(value) { put(JSConfigurationKeys.EXPORT_UNTYPED_AS_UNKNOWN, value) }
 

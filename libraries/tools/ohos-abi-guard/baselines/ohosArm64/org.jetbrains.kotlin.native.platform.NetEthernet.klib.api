@@ -1,0 +1,86 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.NetEthernet>
+final class platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val macInfoList // platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList.macInfoList|{}macInfoList[100]
+        final fun <get-macInfoList>(): kotlinx.cinterop/CPointer<platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo> // platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList.macInfoList.<get-macInfoList>|<get-macInfoList>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var macInfoListSize // platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList.macInfoListSize|{}macInfoListSize[100]
+        final fun <get-macInfoListSize>(): kotlin/Int // platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList.macInfoListSize.<get-macInfoListSize>|<get-macInfoListSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=16384) */
+        final fun <set-macInfoListSize>(kotlin/Int) // platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList.macInfoListSize.<set-macInfoListSize>|<set-macInfoListSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=16384) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=16388) */
+}
+
+final class platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ifaceName // platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo.ifaceName|{}ifaceName[100]
+        final fun <get-ifaceName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo.ifaceName.<get-ifaceName>|<get-ifaceName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+    final val macAddr // platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo.macAddr|{}macAddr[100]
+        final fun <get-macAddr>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo.macAddr.<get-macAddr>|<get-macAddr>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=256) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetEthernet/Ethernet_MacAddressInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=1, size=512) */
+}
+
+final class platform.NetworkKit.NetEthernet/Ethernet_NetAddr : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetEthernet/Ethernet_NetAddr|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val address // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.address|{}address[100]
+        final fun <get-address>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.address.<get-address>|<get-address>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=4) */
+
+    final var family // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.family|{}family[100]
+        final fun <get-family>(): kotlin/UByte // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.family.<get-family>|<get-family>(){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+        final fun <set-family>(kotlin/UByte) // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.family.<set-family>|<set-family>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=0) */
+    final var port // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.port|{}port[100]
+        final fun <get-port>(): kotlin/UShort // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.port.<get-port>|<get-port>(){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+        final fun <set-port>(kotlin/UShort) // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.port.<set-port>|<set-port>(kotlin.UShort){}[100] /* native-layout: CStruct.MemberAt(offset=2) */
+    final var prefixlen // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.prefixlen|{}prefixlen[100]
+        final fun <get-prefixlen>(): kotlin/UByte // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.prefixlen.<get-prefixlen>|<get-prefixlen>(){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+        final fun <set-prefixlen>(kotlin/UByte) // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.prefixlen.<set-prefixlen>|<set-prefixlen>(kotlin.UByte){}[100] /* native-layout: CStruct.MemberAt(offset=1) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetEthernet/Ethernet_NetAddr.Companion|null[100] /* native-layout: CStruct.VarType(align=2, size=260) */
+}
+
+final class platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val ifaceName // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.ifaceName|{}ifaceName[100]
+        final fun <get-ifaceName>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>> // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.ifaceName.<get-ifaceName>|<get-ifaceName>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+    final val netAddrInfo // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.netAddrInfo|{}netAddrInfo[100]
+        final fun <get-netAddrInfo>(): kotlinx.cinterop/CPointer<platform.NetworkKit.NetEthernet/Ethernet_NetAddr> // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.netAddrInfo.<get-netAddrInfo>|<get-netAddrInfo>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=256) */
+
+    final var netAddrInfoSize // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.netAddrInfoSize|{}netAddrInfoSize[100]
+        final fun <get-netAddrInfoSize>(): kotlin/Int // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.netAddrInfoSize.<get-netAddrInfoSize>|<get-netAddrInfoSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=8576) */
+        final fun <set-netAddrInfoSize>(kotlin/Int) // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.netAddrInfoSize.<set-netAddrInfoSize>|<set-netAddrInfoSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=8576) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=8580) */
+}
+
+final class platform.NetworkKit.NetEthernet/Ethernet_NetAddrList : kotlinx.cinterop/CStructVar { // platform.NetworkKit.NetEthernet/Ethernet_NetAddrList|null[100]
+    constructor <init>(kotlin.native.internal/NativePtr) // platform.NetworkKit.NetEthernet/Ethernet_NetAddrList.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+    final val netAddrList // platform.NetworkKit.NetEthernet/Ethernet_NetAddrList.netAddrList|{}netAddrList[100]
+        final fun <get-netAddrList>(): kotlinx.cinterop/CPointer<platform.NetworkKit.NetEthernet/Ethernet_NetAddrInfo> // platform.NetworkKit.NetEthernet/Ethernet_NetAddrList.netAddrList.<get-netAddrList>|<get-netAddrList>(){}[100] /* native-layout: CStruct.ArrayMemberAt(offset=0) */
+
+    final var netAddrListSize // platform.NetworkKit.NetEthernet/Ethernet_NetAddrList.netAddrListSize|{}netAddrListSize[100]
+        final fun <get-netAddrListSize>(): kotlin/Int // platform.NetworkKit.NetEthernet/Ethernet_NetAddrList.netAddrListSize.<get-netAddrListSize>|<get-netAddrListSize>(){}[100] /* native-layout: CStruct.MemberAt(offset=274560) */
+        final fun <set-netAddrListSize>(kotlin/Int) // platform.NetworkKit.NetEthernet/Ethernet_NetAddrList.netAddrListSize.<set-netAddrListSize>|<set-netAddrListSize>(kotlin.Int){}[100] /* native-layout: CStruct.MemberAt(offset=274560) */
+
+    final object Companion : kotlinx.cinterop/CStructVar.Type // platform.NetworkKit.NetEthernet/Ethernet_NetAddrList.Companion|null[100] /* native-layout: CStruct.VarType(align=4, size=274564) */
+}
+
+final const val platform.NetworkKit.NetEthernet/ETHERNET_MAX_NET_SIZE // platform.NetworkKit.NetEthernet/ETHERNET_MAX_NET_SIZE|{}ETHERNET_MAX_NET_SIZE[100]
+    final fun platform.NetworkKit.NetEthernet/<get-ETHERNET_MAX_NET_SIZE>(): kotlin/Int // platform.NetworkKit.NetEthernet/ETHERNET_MAX_NET_SIZE.<get-ETHERNET_MAX_NET_SIZE>|<get-ETHERNET_MAX_NET_SIZE>(){}[100]
+final const val platform.NetworkKit.NetEthernet/ETHERNET_MAX_STR_LEN // platform.NetworkKit.NetEthernet/ETHERNET_MAX_STR_LEN|{}ETHERNET_MAX_STR_LEN[100]
+    final fun platform.NetworkKit.NetEthernet/<get-ETHERNET_MAX_STR_LEN>(): kotlin/Int // platform.NetworkKit.NetEthernet/ETHERNET_MAX_STR_LEN.<get-ETHERNET_MAX_STR_LEN>|<get-ETHERNET_MAX_STR_LEN>(){}[100]
+
+final fun platform.NetworkKit.NetEthernet/OH_Ethernet_GetMacAddress(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetEthernet/Ethernet_MacAddrInfoList>?): kotlin/Int // platform.NetworkKit.NetEthernet/OH_Ethernet_GetMacAddress|OH_Ethernet_GetMacAddress(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetEthernet.Ethernet_MacAddrInfoList>?){}[100]
+final fun platform.NetworkKit.NetEthernet/OH_Ethernet_GetNetAddress(kotlinx.cinterop/CValuesRef<platform.NetworkKit.NetEthernet/Ethernet_NetAddrList>?): kotlin/Int // platform.NetworkKit.NetEthernet/OH_Ethernet_GetNetAddress|OH_Ethernet_GetNetAddress(kotlinx.cinterop.CValuesRef<platform.NetworkKit.NetEthernet.Ethernet_NetAddrList>?){}[100]

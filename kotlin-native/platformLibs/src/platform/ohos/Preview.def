@@ -1,0 +1,8 @@
+#from harmonysdk
+package = platform.PreviewKit.Preview
+headers = PreviewKit/file_cache_boost.h PreviewKit/open_file_boost.h PreviewKit/preview_kit.h
+headerFilter = PreviewKit/**
+linkerOpts = -lfile_cache_boost -lopen_file_boost
+language = C++
+compilerOpts = -std=c++17
+enableUndefinedApiProtection = true

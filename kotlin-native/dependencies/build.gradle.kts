@@ -8,40 +8,37 @@ import org.jetbrains.kotlin.konan.util.DependencyDirectories
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     id("native-dependencies-downloader")
     id("native-dependencies")
 }
 
 nativeDependenciesDownloader {
-    repositoryURL.set("https://cache-redirector.jetbrains.com/download.jetbrains.com/kotlin/native")
+    repositoryURL.set("https://cache-redirector.jetbrains.com/download.jetbrains.com/kotlin/native,https://maven.eazytec-cloud.com/nexus/repository/file-storage")
     // Keep this directory in sync with `NativeDependenciesPlugin.nativeDependenciesRoot`.
     dependenciesDirectory.set(DependencyDirectories.getDependenciesRoot(kotlinBuildProperties.konanDataDir))
-
+    hostTarget {}
     allTargets {}
 }
 
 /**
  * Download all dependencies.
  */
-val update = tasks.register("update") {
+val update by tasks.registering {
+    dependsOn(nativeDependencies.hostPlatformDependency)
     platformManager.allTargetsWithSanitizers.forEach {
         dependsOn(nativeDependencies.targetDependency(it))
     }
 }
 
 // TODO: This sort of task probably belongs to :kotlin-native
-val rmDotKonan = tasks.register("rmDotKonan", Delete::class) {
+val rmDotKonan by tasks.registering(Delete::class) {
     val dir = System.getenv("KONAN_DATA_DIR") ?: "${System.getProperty("user.home")}/.konan"
     delete(dir)
 }
 
-val llvmDevBinaryData = configurations.create("llvmDevBinaryData") {
-    isCanBeConsumed = true
-    isCanBeResolved = false
-}
-
-val hostXcode = configurations.create("hostXcode") {
+val llvmDevBinaryData by configurations.creating {
     isCanBeConsumed = true
     isCanBeResolved = false
 }
@@ -52,11 +49,5 @@ artifacts {
     add(llvmDevBinaryData.name, llvmDir) {
         type = "directory"
         builtBy(nativeDependencies.targetDependency())
-    }
-    nativeDependenciesDownloader.hostXcodeApp?.let { xcodeApp ->
-        add(hostXcode.name, xcodeApp) {
-            type = "directory"
-            builtBy(nativeDependencies.targetDependency())
-        }
     }
 }

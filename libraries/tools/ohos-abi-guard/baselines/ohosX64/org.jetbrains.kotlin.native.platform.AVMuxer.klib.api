@@ -1,0 +1,17 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.AVMuxer>
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_AddTrack(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMuxer>?, kotlinx.cinterop/CValuesRef<kotlinx.cinterop/IntVarOf<kotlin/Int>>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVFormat>?): kotlin/UInt // platform.AVCodecKit.AVMuxer/OH_AVMuxer_AddTrack|OH_AVMuxer_AddTrack(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMuxer>?;kotlinx.cinterop.CValuesRef<kotlinx.cinterop.IntVarOf<kotlin.Int>>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVFormat>?){}[100]
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_Create(kotlin/Int, kotlin/UInt): kotlinx.cinterop/CPointer<cnames.structs/OH_AVMuxer>? // platform.AVCodecKit.AVMuxer/OH_AVMuxer_Create|OH_AVMuxer_Create(kotlin.Int;kotlin.UInt){}[100]
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_Destroy(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMuxer>?): kotlin/UInt // platform.AVCodecKit.AVMuxer/OH_AVMuxer_Destroy|OH_AVMuxer_Destroy(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMuxer>?){}[100]
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_SetFormat(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMuxer>?, kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVFormat>?): kotlin/UInt // platform.AVCodecKit.AVMuxer/OH_AVMuxer_SetFormat|OH_AVMuxer_SetFormat(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMuxer>?;kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVFormat>?){}[100]
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_SetRotation(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMuxer>?, kotlin/Int): kotlin/UInt // platform.AVCodecKit.AVMuxer/OH_AVMuxer_SetRotation|OH_AVMuxer_SetRotation(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMuxer>?;kotlin.Int){}[100]
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_Start(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMuxer>?): kotlin/UInt // platform.AVCodecKit.AVMuxer/OH_AVMuxer_Start|OH_AVMuxer_Start(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMuxer>?){}[100]
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_Stop(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMuxer>?): kotlin/UInt // platform.AVCodecKit.AVMuxer/OH_AVMuxer_Stop|OH_AVMuxer_Stop(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMuxer>?){}[100]
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_WriteSample(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMuxer>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMemory>?, kotlinx.cinterop/CValue<platform.AVCodecKit.Core/OH_AVCodecBufferAttr>): kotlin/UInt // platform.AVCodecKit.AVMuxer/OH_AVMuxer_WriteSample|OH_AVMuxer_WriteSample(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMuxer>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMemory>?;kotlinx.cinterop.CValue<platform.AVCodecKit.Core.OH_AVCodecBufferAttr>){}[100]
+final fun platform.AVCodecKit.AVMuxer/OH_AVMuxer_WriteSampleBuffer(kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVMuxer>?, kotlin/UInt, kotlinx.cinterop/CValuesRef<cnames.structs/OH_AVBuffer>?): kotlin/UInt // platform.AVCodecKit.AVMuxer/OH_AVMuxer_WriteSampleBuffer|OH_AVMuxer_WriteSampleBuffer(kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVMuxer>?;kotlin.UInt;kotlinx.cinterop.CValuesRef<cnames.structs.OH_AVBuffer>?){}[100]

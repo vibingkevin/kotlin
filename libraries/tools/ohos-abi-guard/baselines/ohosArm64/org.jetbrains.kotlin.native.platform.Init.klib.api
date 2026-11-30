@@ -1,0 +1,10 @@
+// Klib ABI Dump
+// Targets: [ohosArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.Init>
+final fun platform.BasicServicesKit.Init/canIUse(kotlin/String?): kotlin/Boolean // platform.BasicServicesKit.Init/canIUse|canIUse(kotlin.String?){}[100]
+final fun platform.BasicServicesKit.Init/canIUse(kotlinx.cinterop/CValuesRef<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?): kotlin/Boolean // platform.BasicServicesKit.Init/canIUse|canIUse(kotlinx.cinterop.CValuesRef<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]

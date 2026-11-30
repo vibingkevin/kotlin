@@ -102,6 +102,7 @@ See the table of property names and values below.
 | `cacheMode`             | * `NO`: no caches <br/>* `STATIC_ONLY_DIST` (default): use only caches for libs from the distribution <br/>* `STATIC_EVERYWHERE`: use caches for libs from the distribution and generate caches for all produced KLIBs<br/>* `STATIC_PER_FILE_EVERYWHERE`: same as `STATIC_EVERYWHERE`, but use per-file caches. <br/>* `STATIC_USE_HEADERS_EVERYWHERE`: same as `STATIC_EVERYWHERE`, but use header caches <br/><br/>Note: Any cache mode that permits using caches can be enabled only when thread state checker is disabled.                                                                     |
 | `executionTimeout`      | Max permitted duration of each individual test execution in milliseconds                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `sanitizer`             | Run tests with sanitizer: `NONE` (default), `THREAD`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `splitBCfile`           | Bitcode split partition count for `-Xbinary=splitBCfile=N`. Default `1` (no split). Only effective for `ohos_arm64` without ThinLTO; incremental compilation or other targets fall back to `1` with a strong warning. With `enableThinLTO=true` it sets the ThinLTO partition count on every OHOS target (default: `thinLtoJobs`). Pass `N>1` (e.g. `-Pkn.splitBCfile=2`) to enable split. |
 | `sharedTestExecution`   | Controls how to run tests compiled into the same test executable: `false` (default) -- run executable many times, `true` -- run it once, parse the result to distinguish tests.                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `eagerGroupCreation`    | Group more tests into an executable: `false` (default), `true`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `xctest`                | Compile and run tests with XCTest: `false` (default), `true`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -182,6 +183,22 @@ To run all runtime unit tests on the host machine:
 
 Use `-Pgtest_filter=` to filter which tests to run (uses Google Test filter syntax).
 Use `-Pgtest_timeout=` to limit how much time each test executable can take (accepts values like `30s`, `1h15m20s`, and so on).
+
+We use [Google Test](https://github.com/google/googletest) to execute the runtime unit tests. The build automatically fetches
+the specified Google Test revision to `kotlin-native/runtime/googletest`. It is possible to manually modify the downloaded GTest sources for debug
+purposes; the build will not overwrite them by default.
+
+To forcibly redownload Google Test when running tests, use the corresponding project property:
+
+     ./gradlew :kotlin-native:runtime:hostRuntimeTests -Prefresh-gtest
+
+or run the `downloadGoogleTest` task directly with the `--refresh` CLI key:
+
+    ./gradlew :kotlin-native:downloadGoogleTest --refresh
+    
+To use a local GTest copy instead of the downloaded one, add the following line to `kotlin-native/runtime/build.gradle.kts`:
+
+    googletest.useLocalSources("<path to local GTest sources>")
 
 ## Debugging Kotlin/Native compiler
 

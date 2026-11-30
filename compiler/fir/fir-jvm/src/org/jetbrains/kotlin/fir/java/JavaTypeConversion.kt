@@ -13,9 +13,9 @@ import org.jetbrains.kotlin.fir.diagnostics.DiagnosticKind
 import org.jetbrains.kotlin.fir.java.enhancement.readOnlyToMutable
 import org.jetbrains.kotlin.fir.resolve.diagnostics.ConeUnresolvedNameError
 import org.jetbrains.kotlin.fir.resolve.toRegularClassSymbol
-import org.jetbrains.kotlin.fir.symbols.impl.ConeClassLikeLookupTagImpl
 import org.jetbrains.kotlin.fir.types.*
 import org.jetbrains.kotlin.fir.types.builder.buildResolvedTypeRef
+import org.jetbrains.kotlin.fir.types.impl.ConeTypeParameterTypeImpl
 import org.jetbrains.kotlin.fir.types.jvm.FirJavaTypeRef
 import org.jetbrains.kotlin.fir.types.jvm.buildJavaTypeRef
 import org.jetbrains.kotlin.load.java.structure.*
@@ -29,7 +29,7 @@ private fun ClassId.toConeFlexibleType(
     typeArguments: Array<out ConeTypeProjection>,
     typeArgumentsForUpper: Array<out ConeTypeProjection>,
     attributes: ConeAttributes
-): ConeFlexibleType = toLookupTag().run {
+) = toLookupTag().run {
     ConeFlexibleType(
         constructClassType(typeArguments, isMarkedNullable = false, attributes),
         constructClassType(typeArgumentsForUpper, isMarkedNullable = true, attributes),
@@ -100,16 +100,13 @@ private fun JavaType?.toConeTypeProjection(
             if (annotations.isNotEmpty()) {
                 addAll(this@toConeTypeProjection.convertAnnotationsToFir(session, source))
             }
-            if (!additionalAnnotations.isNullOrEmpty()) {
+
+            if (additionalAnnotations != null) {
                 addAll(additionalAnnotations.convertAnnotationsToFir(session, source))
             }
         }
 
-        if (convertedAnnotations.isNotEmpty()) {
-            ConeAttributes.create(listOf(CustomAnnotationTypeAttribute(convertedAnnotations)))
-        } else {
-            ConeAttributes.Empty
-        }
+        ConeAttributes.create(listOf(CustomAnnotationTypeAttribute(convertedAnnotations)))
     } else {
         ConeAttributes.Empty
     }
@@ -191,23 +188,6 @@ private fun JavaClassifierType.toConeKotlinTypeForFlexibleBound(
     source: KtSourceElement?,
     lowerBound: ConeLookupTagBasedType? = null
 ): ConeLookupTagBasedType {
-    fun buildTypeProjections(lookupTag: ConeClassLikeLookupTagImpl): Array<ConeTypeProjection> {
-        val typeParameterSymbols =
-            lookupTag.takeIf { mode != FirJavaTypeConversionMode.TYPE_PARAMETER_BOUND_FIRST_ROUND }
-                ?.toRegularClassSymbol(session)?.typeParameterSymbols
-        // Truncate type arguments to match the class's type parameter count when the source has
-        // more arguments than the class declares (wrong-arity type references in Java source).
-        val effectiveArgCount =
-            if (typeParameterSymbols != null) minOf(typeArguments.size, typeParameterSymbols.size) else typeArguments.size
-        return Array(effectiveArgCount) { index ->
-            // TODO: check this
-            val newMode = if (mode.insideAnnotation) FirJavaTypeConversionMode.DEFAULT else mode
-            val argument = typeArguments[index]
-            val variance = typeParameterSymbols?.getOrNull(index)?.fir?.variance ?: Variance.INVARIANT
-            argument.toConeTypeProjection(session, javaTypeParameterStack, variance, newMode, source)
-        }
-    }
-
     return when (val classifier = classifier) {
         is JavaClass -> {
             var classId = if (mode.insideAnnotation) {
@@ -236,7 +216,20 @@ private fun JavaClassifierType.toConeKotlinTypeForFlexibleBound(
                             ?: Array(classifier.allTypeParametersNumber()) { ConeStarProjection }
                     }
                 }
-                lookupTag != lowerBound?.lookupTag && typeArguments.isNotEmpty() -> buildTypeProjections(lookupTag)
+
+                lookupTag != lowerBound?.lookupTag && typeArguments.isNotEmpty() -> {
+                    val typeParameterSymbols =
+                        lookupTag.takeIf { mode != FirJavaTypeConversionMode.TYPE_PARAMETER_BOUND_FIRST_ROUND }
+                            ?.toRegularClassSymbol(session)?.typeParameterSymbols
+                    Array(typeArguments.size) { index ->
+                        // TODO: check this
+                        val newMode = if (mode.insideAnnotation) FirJavaTypeConversionMode.DEFAULT else mode
+                        val argument = typeArguments[index]
+                        val variance = typeParameterSymbols?.getOrNull(index)?.fir?.variance ?: Variance.INVARIANT
+                        argument.toConeTypeProjection(session, javaTypeParameterStack, variance, newMode, source)
+                    }
+                }
+
                 else -> lowerBound?.typeArguments
             }
 
@@ -246,7 +239,7 @@ private fun JavaClassifierType.toConeKotlinTypeForFlexibleBound(
         is JavaTypeParameter -> {
             val symbol = javaTypeParameterStack[classifier]
             if (symbol != null) {
-                ConeTypeParameterType(symbol.toLookupTag(), isMarkedNullable = lowerBound != null, attributes)
+                ConeTypeParameterTypeImpl(symbol.toLookupTag(), isMarkedNullable = lowerBound != null, attributes)
             } else {
                 ConeErrorType(ConeUnresolvedNameError(classifier.name))
             }

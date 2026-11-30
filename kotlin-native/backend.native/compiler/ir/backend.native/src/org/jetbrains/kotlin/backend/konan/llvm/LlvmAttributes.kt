@@ -6,7 +6,7 @@
 package org.jetbrains.kotlin.backend.konan.llvm
 
 import llvm.*
-import org.jetbrains.kotlin.backend.konan.NativeBackendContext
+import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.konan.target.Architecture
 import org.jetbrains.kotlin.konan.target.Family
 
@@ -15,7 +15,7 @@ import org.jetbrains.kotlin.konan.target.Family
  * Mimics parts of clang's `CodeGenModule::getDefaultFunctionAttributes`
  * that are required for Kotlin/Native compiler.
  */
-internal fun addDefaultLlvmFunctionAttributes(context: NativeBackendContext, llvmFunction: LLVMValueRef) {
+internal fun addDefaultLlvmFunctionAttributes(context: Context, llvmFunction: LLVMValueRef) {
     if (shouldEnforceFramePointer(context)) {
         // Note: this is default for clang on at least on iOS and macOS.
         enforceFramePointer(llvmFunction, context)
@@ -25,7 +25,7 @@ internal fun addDefaultLlvmFunctionAttributes(context: NativeBackendContext, llv
 /**
  * Set target cpu and its features to make LLVM generate correct machine code.
  */
-internal fun addTargetCpuAndFeaturesAttributes(context: NativeBackendContext, llvmFunction: LLVMValueRef) {
+internal fun addTargetCpuAndFeaturesAttributes(context: Context, llvmFunction: LLVMValueRef) {
     context.config.platform.targetCpu?.let {
         LLVMAddTargetDependentFunctionAttr(llvmFunction, "target-cpu", it)
     }
@@ -34,19 +34,20 @@ internal fun addTargetCpuAndFeaturesAttributes(context: NativeBackendContext, ll
     }
 }
 
-private fun shouldEnforceFramePointer(context: NativeBackendContext): Boolean {
+private fun shouldEnforceFramePointer(context: Context): Boolean {
     // TODO: do we still need it?
     if (!context.shouldOptimize()) {
         return true
     }
 
     return when (context.config.target.family) {
+        Family.OHOS -> true
         Family.OSX, Family.IOS, Family.WATCHOS, Family.TVOS -> context.shouldContainLocationDebugInfo()
         Family.LINUX, Family.MINGW, Family.ANDROID -> false
     }
 }
 
-private fun enforceFramePointer(llvmFunction: LLVMValueRef, context: NativeBackendContext) {
+private fun enforceFramePointer(llvmFunction: LLVMValueRef, context: Context) {
     val target = context.config.target
 
     // Matches Clang behaviour.
@@ -84,10 +85,14 @@ sealed class LlvmParameterAttribute(private val llvmAttributeName: String) : Llv
     object ZeroExt : LlvmParameterAttribute("zeroext")
 }
 
-sealed class LlvmFunctionAttribute(private val llvmAttributeName: String) : LlvmAttribute {
+sealed class LlvmFunctionAttribute(
+        private val llvmAttributeName: String,
+        internal val stringKey: String? = null,
+        internal val stringValue: String = llvmAttributeName,
+) : LlvmAttribute {
 
     override fun asAttributeKindId(): LLVMAttributeKindId = llvmAttributeKindIdCache.getOrPut(this) {
-        getLlvmAttributeKindId(llvmAttributeName)
+        if (stringKey != null) LLVMAttributeKindId(0) else getLlvmAttributeKindId(llvmAttributeName)
     }
 
     companion object {
@@ -98,8 +103,24 @@ sealed class LlvmFunctionAttribute(private val llvmAttributeName: String) : Llvm
     object NoReturn : LlvmFunctionAttribute("noreturn")
     object NoInline : LlvmFunctionAttribute("noinline")
     object AlwaysInline : LlvmFunctionAttribute("alwaysinline")
+    object OptimizeNone : LlvmFunctionAttribute("optnone")
     object SanitizeThread : LlvmFunctionAttribute("sanitize_thread")
     object Ssp : LlvmFunctionAttribute("ssp")
     object SspStrong : LlvmFunctionAttribute("sspstrong")
     object SspReq : LlvmFunctionAttribute("sspreq")
+    object ExportForCppRuntimeKFunc : LlvmFunctionAttribute(
+            llvmAttributeName = "export_for_cpp_runtime_k",
+            stringKey = "stubtype",
+    )
+    object KFunc : LlvmFunctionAttribute(
+            llvmAttributeName = "kfunc",
+            stringKey = "functype",
+    )
+    object K2N : LlvmFunctionAttribute(
+            llvmAttributeName = "k2n",
+            stringKey = "k2n",
+            stringValue = "",
+    )
+    object SanitizeAddress : LlvmFunctionAttribute("sanitize_address")
+    object SanitizeHWAddress : LlvmFunctionAttribute("sanitize_hwaddress")
 }

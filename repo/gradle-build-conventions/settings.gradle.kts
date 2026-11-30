@@ -38,11 +38,8 @@ plugins {
     id("kotlin-bootstrap")
     id("develocity")
     id("jvm-toolchain-provisioning")
+    id("kotlin-daemon-config")
     id("cache-redirector")
-}
-
-gradle.lifecycle.beforeProject {
-    group = "org.jetbrains.kotlin"
 }
 
 dependencyResolutionManagement {
@@ -70,21 +67,17 @@ include(":binary-compatibility-extended")
 include(":gradle-plugins-documentation")
 include(":gradle-plugins-common")
 include(":kgp-npm-tooling-helper")
-include(":kgp-jacoco-plugins")
 include(":d8-configuration")
 // TODO: uncomment after bootstrap
 // include(":swc-configuration")
 include(":foreign-class-usage-checker")
 include(":binaryen-configuration")
 include(":nodejs-configuration")
-include(":wasmtime-configuration")
 include(":test-data-manager-convention")
 include(":utilities")
-include(":jvm-toolchains-convention")
 include(":test-federation-convention")
 include(":repo-test-fixtures")
 include(":java-flight-recorder")
-include(":test-coverage-convention")
-include(":test-inputs-check")
-include(":file-leak-detector-downloader")
-include(":intellij-patched-fat-jar")
+include(":test-inputs-check-v2")
+include(":benchmark-report")
+

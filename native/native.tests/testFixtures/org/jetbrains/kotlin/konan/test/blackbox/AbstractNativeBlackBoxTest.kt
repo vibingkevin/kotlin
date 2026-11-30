@@ -8,6 +8,8 @@ package org.jetbrains.kotlin.konan.test.blackbox
 import com.intellij.testFramework.TestDataFile
 import org.jetbrains.kotlin.cli.common.arguments.allowTestsOnlyLanguageFeatures
 import org.jetbrains.kotlin.codegen.forTestCompile.ForTestCompileRuntime
+import org.jetbrains.kotlin.konan.target.Family
+import org.jetbrains.kotlin.konan.test.blackbox.support.ClassLevelProperty
 import org.jetbrains.kotlin.konan.test.blackbox.support.NativeBlackBoxTestSupport
 import org.jetbrains.kotlin.konan.test.blackbox.support.PackageName
 import org.jetbrains.kotlin.konan.test.blackbox.support.TestCaseId
@@ -17,20 +19,22 @@ import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRun
 import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRunProvider
 import org.jetbrains.kotlin.konan.test.blackbox.support.runner.TestRunners.createProperTestRunner
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.ExternalSourceTransformersProvider
+import org.jetbrains.kotlin.konan.test.blackbox.support.settings.ForcedNoopTestRunner
+import org.jetbrains.kotlin.konan.test.blackbox.support.settings.KotlinNativeTargets
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.TestRunSettings
+import org.jetbrains.kotlin.native.executors.OhosDeviceApiLevel
 import org.jetbrains.kotlin.konan.test.blackbox.support.util.ExternalSourceTransformers
 import org.jetbrains.kotlin.konan.test.blackbox.support.util.TreeNode
 import org.jetbrains.kotlin.konan.test.blackbox.support.util.joinPackageNames
 import org.jetbrains.kotlin.konan.test.blackbox.support.util.prependPackageName
 import org.jetbrains.kotlin.test.services.JUnit5Assertions.fail
-import org.jetbrains.kotlin.testFederation.MustRunOnChangesInNative
+import org.junit.jupiter.api.Assumptions
 import org.junit.jupiter.api.DynamicNode
 import org.junit.jupiter.api.DynamicTest.dynamicTest
 import org.junit.jupiter.api.extension.ExtendWith
 import java.io.File
 
 @ExtendWith(NativeBlackBoxTestSupport::class)
-@MustRunOnChangesInNative
 abstract class AbstractNativeBlackBoxTest : ExternalSourceTransformersProvider {
     lateinit var testRunSettings: TestRunSettings
     lateinit var testRunProvider: TestRunProvider
@@ -116,8 +120,28 @@ abstract class AbstractNativeBlackBoxTest : ExternalSourceTransformersProvider {
         }
 
     private fun performTestRun(testRun: TestRun) {
+        maybeSkipForOhosApiRequirement(testRun)
         val testRunner = createProperTestRunner(testRun, testRunSettings)
         testRunner.run()
+    }
+
+    /**
+     * Option B (compile then skip run): when `// REQUIRES_OHOS_API: N` is set and the connected
+     * OHOS device's API level is lower than N, abort execution via JUnit Assumptions so the case
+     * shows as SKIPPED after a successful compile.
+     */
+    private fun maybeSkipForOhosApiRequirement(testRun: TestRun) {
+        // Compile-only: compile kexe but do not run; skip hdc device API probe (REQUIRES_OHOS_API is for runtime).
+        if (testRunSettings.get<ForcedNoopTestRunner>().value) return
+        val required = testRun.testCase.requiresOhosApi ?: return
+        val testTarget = testRunSettings.get<KotlinNativeTargets>().testTarget
+        if (testTarget.family != Family.OHOS) return
+        val deviceId = System.getProperty(ClassLevelProperty.OHOS_DEVICE_ID.propertyName)
+        val deviceApi = OhosDeviceApiLevel.resolve(deviceId)
+        Assumptions.assumeTrue(deviceApi >= required) {
+            "REQUIRES_OHOS_API=$required but device API=$deviceApi" +
+                (deviceId?.let { " (deviceId=$it)" } ?: "")
+        }
     }
 
     override fun getSourceTransformers(testDataFile: File): ExternalSourceTransformers? = null

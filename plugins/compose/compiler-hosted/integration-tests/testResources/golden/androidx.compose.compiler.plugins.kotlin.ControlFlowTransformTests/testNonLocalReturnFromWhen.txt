@@ -45,61 +45,49 @@ fun Test(%composer: Composer?, %changed: Int) {
   }
 }
 internal object ComposableSingletons%TestKt {
-  val lambda%-222111391: Function2<Composer, Int, Unit>?
-    get() {
-      if (field == null) {
-        field = composableLambdaInstance(<>, false) { %composer: Composer?, %changed: Int ->
-          sourceInformation(%composer, "C:Test.kt")
-          if (%composer.shouldExecute(%changed and 0b0011 != 0b0010, %changed and 0b0001)) {
-            if (isTraceInProgress()) {
-              traceEventStart(<>, %changed, -1, <>)
-            }
-            Unit
-            if (isTraceInProgress()) {
-              traceEventEnd()
-            }
-          } else {
-            %composer.skipToGroupEnd()
-          }
-        }
+  val lambda%-222111391: Function2<Composer, Int, Unit> = composableLambdaInstance(<>, false) { %composer: Composer?, %changed: Int ->
+    sourceInformation(%composer, "C:Test.kt")
+    if (%composer.shouldExecute(%changed and 0b0011 != 0b0010, %changed and 0b0001)) {
+      if (isTraceInProgress()) {
+        traceEventStart(<>, %changed, -1, <>)
       }
-      return field
-    }
-  val lambda%682646544: Function2<Composer, Int, Unit>?
-    get() {
-      if (field == null) {
-        field = composableLambdaInstance(<>, false) { %composer: Composer?, %changed: Int ->
-          sourceInformation(%composer, "C:Test.kt")
-          if (%composer.shouldExecute(%changed and 0b0011 != 0b0010, %changed and 0b0001)) {
-            if (isTraceInProgress()) {
-              traceEventStart(<>, %changed, -1, <>)
-            }
-            val value = <block>{
-              val tmp0_group = failed.fold({
-                val tmp1_return = "Ok"
-                tmp1_return
-              }
-              ) { it: Exception ->
-                %composer.startReplaceGroup(<>)
-                sourceInformation(%composer, "invalid source info at 1: 'CN(it)*11@361L10:Test.kt'")
-                Wrapper(ComposableSingletons%TestKt.lambda%-222111391, %composer, 0b0110)
-                %composer.endReplaceGroup()
-                if (isTraceInProgress()) {
-                  traceEventEnd()
-                }
-                return@composableLambdaInstance
-                %composer.endReplaceGroup()
-              }
-              tmp0_group
-            }
-            if (isTraceInProgress()) {
-              traceEventEnd()
-            }
-          } else {
-            %composer.skipToGroupEnd()
-          }
-        }
+      Unit
+      if (isTraceInProgress()) {
+        traceEventEnd()
       }
-      return field
+    } else {
+      %composer.skipToGroupEnd()
     }
+  }
+  val lambda%682646544: Function2<Composer, Int, Unit> = composableLambdaInstance(<>, false) { %composer: Composer?, %changed: Int ->
+    sourceInformation(%composer, "C:Test.kt")
+    if (%composer.shouldExecute(%changed and 0b0011 != 0b0010, %changed and 0b0001)) {
+      if (isTraceInProgress()) {
+        traceEventStart(<>, %changed, -1, <>)
+      }
+      val value = <block>{
+        val tmp0_group = failed.fold({
+          val tmp1_return = "Ok"
+          tmp1_return
+        }
+        ) { it: Exception ->
+          %composer.startReplaceGroup(<>)
+          sourceInformation(%composer, "invalid source info at 1: 'CN(it)*11@361L10:Test.kt'")
+          Wrapper(ComposableSingletons%TestKt.lambda%-222111391, %composer, 0b0110)
+          %composer.endReplaceGroup()
+          if (isTraceInProgress()) {
+            traceEventEnd()
+          }
+          return@composableLambdaInstance
+          %composer.endReplaceGroup()
+        }
+        tmp0_group
+      }
+      if (isTraceInProgress()) {
+        traceEventEnd()
+      }
+    } else {
+      %composer.skipToGroupEnd()
+    }
+  }
 }

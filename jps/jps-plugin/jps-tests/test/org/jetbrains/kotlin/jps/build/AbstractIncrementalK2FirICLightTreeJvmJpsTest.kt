@@ -19,7 +19,7 @@ abstract class AbstractIncrementalK2FirICLightTreeJvmJpsTest(
             arguments.languageVersion = "2.0"
         }
         additionalCommandLineArguments = additionalCommandLineArguments + listOf(
-            @Suppress("DEPRECATION") K2JVMCompilerArguments::useFirIC.cliArgument,
+            K2JVMCompilerArguments::useFirIC.cliArgument,
             @Suppress("DEPRECATION") K2JVMCompilerArguments::useFirLT.cliArgument,
         )
         super.updateCommandLineArguments(arguments)

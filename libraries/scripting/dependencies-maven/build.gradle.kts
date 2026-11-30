@@ -2,9 +2,12 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     id("common-configuration")
+    id("test-federation-convention")
     id("com.autonomousapps.dependency-analysis")
     kotlin("jvm")
 }
+
+project.updateJvmTarget("1.8")
 
 dependencies {
     implementation(kotlinStdlib())
@@ -18,12 +21,7 @@ dependencies {
     implementation(libs.apache.commons.io)
 
     testImplementation(projectTests(":kotlin-scripting-dependencies"))
-
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter.api)
-    testRuntimeOnly(libs.junit.jupiter.engine)
-    testRuntimeOnly(libs.junit.platform.launcher)
-
+    testImplementation(libs.junit4)
     testRuntimeOnly("org.slf4j:slf4j-nop:1.7.36")
     testImplementation(commonDependency("org.jetbrains.kotlin:kotlin-reflect")) { isTransitive = false }
     testImplementation(libs.kotlinx.coroutines.core)
@@ -53,10 +51,6 @@ sourceSets {
 
 tasks.withType<KotlinJvmCompile>().configureEach {
     compilerOptions.freeCompilerArgs.add("-Xallow-kotlin-package")
-}
-
-tasks.test {
-    useJUnitPlatform()
 }
 
 publish()

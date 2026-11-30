@@ -1,0 +1,50 @@
+// Klib ABI Dump
+// Targets: [ohosX64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <org.jetbrains.kotlin.native.platform.OH_BatteryInfo>
+final enum class platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType : kotlin/Enum<platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType>, kotlinx.cinterop/CEnum { // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType|null[100]
+    enum entry PLUGGED_TYPE_AC // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.PLUGGED_TYPE_AC|null[100]
+    enum entry PLUGGED_TYPE_BUTT // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.PLUGGED_TYPE_BUTT|null[100]
+    enum entry PLUGGED_TYPE_NONE // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.PLUGGED_TYPE_NONE|null[100]
+    enum entry PLUGGED_TYPE_USB // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.PLUGGED_TYPE_USB|null[100]
+    enum entry PLUGGED_TYPE_WIRELESS // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.PLUGGED_TYPE_WIRELESS|null[100]
+
+    final val entries // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.entries|#static{}entries[100]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType> // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.entries.<get-entries>|<get-entries>#static(){}[100]
+    final val value // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.value|{}value[100]
+        final fun <get-value>(): kotlin/UInt // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.value.<get-value>|<get-value>(){}[100]
+
+    final fun valueOf(kotlin/String): platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.valueOf|valueOf#static(kotlin.String){}[100]
+    final fun values(): kotlin/Array<platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType> // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.values|values#static(){}[100]
+
+    final class Var : kotlinx.cinterop/CEnumVar { // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.Var|null[100]
+        constructor <init>(kotlin.native.internal/NativePtr) // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.Var.<init>|<init>(kotlin.native.internal.NativePtr){}[100]
+
+        final var value // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.Var.value|{}value[100]
+            final fun <get-value>(): platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.Var.value.<get-value>|<get-value>(){}[100]
+            final fun <set-value>(platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType) // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.Var.value.<set-value>|<set-value>(platform.BasicServicesKit.OH_BatteryInfo.BatteryInfo_BatteryPluggedType){}[100]
+
+        final object Companion : kotlinx.cinterop/CPrimitiveVar.Type // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.Var.Companion|null[100] /* native-layout: CEnumVarTypeSize(size=4) */
+    }
+
+    final object Companion { // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.Companion|null[100]
+        final fun byValue(kotlin/UInt): platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType // platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType.Companion.byValue|byValue(kotlin.UInt){}[100]
+    }
+}
+
+final var platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_CAPACITY // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_CAPACITY|{}COMMON_EVENT_KEY_CAPACITY[100]
+    final fun platform.BasicServicesKit.OH_BatteryInfo/<get-COMMON_EVENT_KEY_CAPACITY>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_CAPACITY.<get-COMMON_EVENT_KEY_CAPACITY>|<get-COMMON_EVENT_KEY_CAPACITY>(){}[100]
+    final fun platform.BasicServicesKit.OH_BatteryInfo/<set-COMMON_EVENT_KEY_CAPACITY>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_CAPACITY.<set-COMMON_EVENT_KEY_CAPACITY>|<set-COMMON_EVENT_KEY_CAPACITY>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_CHARGE_STATE // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_CHARGE_STATE|{}COMMON_EVENT_KEY_CHARGE_STATE[100]
+    final fun platform.BasicServicesKit.OH_BatteryInfo/<get-COMMON_EVENT_KEY_CHARGE_STATE>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_CHARGE_STATE.<get-COMMON_EVENT_KEY_CHARGE_STATE>|<get-COMMON_EVENT_KEY_CHARGE_STATE>(){}[100]
+    final fun platform.BasicServicesKit.OH_BatteryInfo/<set-COMMON_EVENT_KEY_CHARGE_STATE>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_CHARGE_STATE.<set-COMMON_EVENT_KEY_CHARGE_STATE>|<set-COMMON_EVENT_KEY_CHARGE_STATE>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+final var platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_PLUGGED_TYPE // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_PLUGGED_TYPE|{}COMMON_EVENT_KEY_PLUGGED_TYPE[100]
+    final fun platform.BasicServicesKit.OH_BatteryInfo/<get-COMMON_EVENT_KEY_PLUGGED_TYPE>(): kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>? // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_PLUGGED_TYPE.<get-COMMON_EVENT_KEY_PLUGGED_TYPE>|<get-COMMON_EVENT_KEY_PLUGGED_TYPE>(){}[100]
+    final fun platform.BasicServicesKit.OH_BatteryInfo/<set-COMMON_EVENT_KEY_PLUGGED_TYPE>(kotlinx.cinterop/CPointer<kotlinx.cinterop/ByteVarOf<kotlin/Byte>>?) // platform.BasicServicesKit.OH_BatteryInfo/COMMON_EVENT_KEY_PLUGGED_TYPE.<set-COMMON_EVENT_KEY_PLUGGED_TYPE>|<set-COMMON_EVENT_KEY_PLUGGED_TYPE>(kotlinx.cinterop.CPointer<kotlinx.cinterop.ByteVarOf<kotlin.Byte>>?){}[100]
+
+final fun platform.BasicServicesKit.OH_BatteryInfo/OH_BatteryInfo_GetCapacity(): kotlin/Int // platform.BasicServicesKit.OH_BatteryInfo/OH_BatteryInfo_GetCapacity|OH_BatteryInfo_GetCapacity(){}[100]
+final fun platform.BasicServicesKit.OH_BatteryInfo/OH_BatteryInfo_GetPluggedType(): platform.BasicServicesKit.OH_BatteryInfo/BatteryInfo_BatteryPluggedType // platform.BasicServicesKit.OH_BatteryInfo/OH_BatteryInfo_GetPluggedType|OH_BatteryInfo_GetPluggedType(){}[100]
