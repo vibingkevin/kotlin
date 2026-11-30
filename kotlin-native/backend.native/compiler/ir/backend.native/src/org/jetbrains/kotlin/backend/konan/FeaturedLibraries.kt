@@ -5,14 +5,17 @@
 
 package org.jetbrains.kotlin.backend.konan
 
+import org.jetbrains.kotlin.backend.konan.util.reportCompilationErrorAndThrow
 import org.jetbrains.kotlin.cli.CliDiagnostics
 import org.jetbrains.kotlin.cli.report
 import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.descriptors.ModuleDescriptor
 import org.jetbrains.kotlin.konan.config.exportedLibraries
+import org.jetbrains.kotlin.konan.config.librariesToCover
 import org.jetbrains.kotlin.konan.file.File
 import org.jetbrains.kotlin.konan.library.isImplicitlyLoadedFromKotlinNativeDistribution
 import org.jetbrains.kotlin.library.KotlinLibrary
+import org.jetbrains.kotlin.library.LenientUnresolvedLibrary
 import org.jetbrains.kotlin.library.SearchPathResolver
 import org.jetbrains.kotlin.library.metadata.*
 import org.jetbrains.kotlin.library.metadata.resolver.KotlinLibraryResolveResult
@@ -46,6 +49,28 @@ internal fun getExportedLibraries(
         resolver,
         if (report) FeaturedLibrariesReporter.forExportedLibraries(configuration) else FeaturedLibrariesReporter.Silent,
         allowDefaultLibs = false
+)
+
+internal fun getCoveredLibraries(
+    configuration: CompilerConfiguration,
+    resolvedLibraries: KotlinLibraryResolveResult,
+    resolver: SearchPathResolver<KotlinLibrary>,
+    report: Boolean,
+): List<KotlinLibrary> = getFeaturedLibraries(
+        configuration.librariesToCover.map { path ->
+            val message = "Cannot resolve the library specified with '-Xlibrary-to-cover': $path. " +
+                    "Make sure the path points to a valid Kotlin/Native library."
+            val library = try {
+                // Use the same search roots as -library, but own the diagnostic for missing inputs.
+                resolver.resolve(LenientUnresolvedLibrary(path))
+            } catch (failure: java.io.IOException) {
+                configuration.reportCompilationErrorAndThrow("$message ${failure.message}")
+            }
+            (library ?: configuration.reportCompilationErrorAndThrow(message)).path
+        }.toSet(),
+        resolvedLibraries,
+        if (report) FeaturedLibrariesReporter.forCoveredLibraries(configuration) else FeaturedLibrariesReporter.Silent,
+        allowDefaultLibs = false,
 )
 
 internal fun getIncludedLibraries(
@@ -122,10 +147,18 @@ private sealed class FeaturedLibrariesReporter {
 
     private class CoveredLibraryReporter(configuration: CompilerConfiguration): BaseReporter(configuration) {
         override fun illegalKindMessage(kind: String, libraryName: String): String =
-            "Cannot provide the code coverage for the $kind library $libraryName."
+            "Cannot generate code coverage for the $kind library $libraryName. " +
+                    "The library will be ignored by '-Xlibrary-to-cover'."
 
         override fun notIncludedLibraryMessageTitle(): String =
-            "The code coverage is enabled for the following libraries, but they are not included to the build:"
+            "The following libraries are specified with '-Xlibrary-to-cover' but are not included in the current link. " +
+                    "Coverage information will not be generated for them:"
+
+        override fun reportNotIncludedLibraries(includedLibraries: List<KotlinLibrary>, remainingFeaturedLibraries: Set<Path>) {
+            configuration.report(CliDiagnostics.KONAN_ARGUMENT_STRONG_WARNING,
+                    "${notIncludedLibraryMessageTitle()} ${remainingFeaturedLibraries.joinToString()}  " +
+                            "Add these libraries to the link with '-library' if they should be covered.")
+        }
     }
 
     companion object {

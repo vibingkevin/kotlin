@@ -96,6 +96,7 @@ class LinkerArguments(
     val kind: LinkerOutputKind,
     val outputDsymBundle: String,
     val sanitizer: SanitizerKind? = null,
+    val needsProfileLibrary: Boolean = false,
 )
 
 // TODO: This is for compatibility with CompileToExecutable.kt. Remove after advancing the bootstrap.
@@ -107,11 +108,13 @@ fun LinkerFlags.finalLinkCommands(
     debug: Boolean, kind: LinkerOutputKind,
     outputDsymBundle: String, mimallocEnabled: Boolean,
     sanitizer: SanitizerKind? = null,
+    needsProfileLibrary: Boolean = false,
 ): List<Command> = with(this) {
     LinkerArguments(
         TempFiles(),
         objectFiles, executable, staticLibraries = libraries, dynamicLibraries = emptyList(), linkerArgs, optimize, debug, kind, outputDsymBundle,
-        sanitizer
+        sanitizer,
+        needsProfileLibrary,
     ).finalLinkCommands()
 }
 
@@ -273,12 +276,30 @@ class OhosLinker(targetProperties: OhosConfigurables) : LinkerFlags(targetProper
             +librariesArgs
             +dynamicLibraries
             +linkerArgs
+            if (needsProfileLibrary) {
+                +(provideCompilerRtLibrary("profile")
+                    ?: error("LLVM profile runtime was not found for $target"))
+                +"-u__llvm_profile_runtime"
+            }
             +linkerKonanFlags
             if (sanitizer != null) {
                 +"$targetLib/clang_rt.crtend.o"
             }
             +"$crtPrefix/crtn.o"
         })
+    }
+
+    override fun provideCompilerRtLibrary(libraryName: String, isDynamic: Boolean): String? {
+        require(!isDynamic) { "Dynamic compiler-rt libraries are unsupported on OHOS" }
+        val targetLibDir = when (target) {
+            KonanTarget.OHOS_X64 -> "x86_64-linux-ohos"
+            KonanTarget.OHOS_ARM64 -> "aarch64-linux-ohos"
+            else -> return null
+        }
+        val targetLib = "$absoluteTargetToolchain/lib/clang/$llvmVersion/lib/$targetLibDir"
+        val ohosLib = File("$targetLib/libclang_rt.$libraryName.a")
+        if (ohosLib.exists) return ohosLib.absolutePath
+        return super.provideCompilerRtLibrary(libraryName, isDynamic)
     }
 }
 
@@ -551,6 +572,10 @@ class GccBasedLinker(targetProperties: GccConfigurables)
             +staticLibraries
             +dynamicLibraries
             +linkerArgs
+            if (needsProfileLibrary) {
+                +provideCompilerRtLibrary("profile")!!
+                +"-u__llvm_profile_runtime"
+            }
             // See explanation about `-u__llvm_profile_runtime` here:
             // https://github.com/llvm/llvm-project/blob/21e270a479a24738d641e641115bce6af6ed360a/llvm/lib/Transforms/Instrumentation/InstrProfiling.cpp#L930
             +linkerKonanFlags
@@ -621,6 +646,10 @@ class MingwLinker(targetProperties: MingwConfigurables)
             if (dynamic) +linkerDynamicFlags
             +librariesArgs
             +linkerArgs
+            if (needsProfileLibrary) {
+                +provideCompilerRtLibrary("profile")!!
+                +"-u__llvm_profile_runtime"
+            }
             +linkerKonanFlags.filterNot { it in skipDefaultArguments }
             +additionalArguments
         }

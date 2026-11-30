@@ -313,6 +313,18 @@ object NativeConfigurationKeys {
     @JvmField
     val NATIVE_DEBUGINFO_MINIFY = CompilerConfigurationKey.create<Boolean>("NATIVE_DEBUGINFO_MINIFY")
 
+    // Emit LLVM source-based code coverage for the current module.
+    @JvmField
+    val COVERAGE = CompilerConfigurationKey.create<Boolean>("COVERAGE")
+
+    // Libraries for which to emit LLVM source-based code coverage.
+    @JvmField
+    val LIBRARIES_TO_COVER = CompilerConfigurationKey.create<List<String>>("LIBRARIES_TO_COVER")
+
+    // Path template for raw profile output (profraw).
+    @JvmField
+    val PROFRAW_PATH = CompilerConfigurationKey.create<String>("PROFRAW_PATH")
+
 }
 
 var CompilerConfiguration.bundleId: String?
@@ -647,3 +659,14 @@ var CompilerConfiguration.nativeDebuginfoMinify: Boolean
     get() = getBoolean(NativeConfigurationKeys.NATIVE_DEBUGINFO_MINIFY)
     set(value) { put(NativeConfigurationKeys.NATIVE_DEBUGINFO_MINIFY, value) }
 
+var CompilerConfiguration.coverageEnabled: Boolean
+    get() = getBoolean(NativeConfigurationKeys.COVERAGE)
+    set(value) { put(NativeConfigurationKeys.COVERAGE, value) }
+
+var CompilerConfiguration.librariesToCover: List<String>
+    get() = getList(NativeConfigurationKeys.LIBRARIES_TO_COVER)
+    set(value) { put(NativeConfigurationKeys.LIBRARIES_TO_COVER, value) }
+
+var CompilerConfiguration.profrawPath: String?
+    get() = get(NativeConfigurationKeys.PROFRAW_PATH)
+    set(value) { put(NativeConfigurationKeys.PROFRAW_PATH, requireNotNull(value) { "nullable values are not allowed" }) }

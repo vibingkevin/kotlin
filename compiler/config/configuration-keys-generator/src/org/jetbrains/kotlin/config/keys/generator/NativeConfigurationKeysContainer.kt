@@ -97,4 +97,7 @@ object NativeConfigurationKeysContainer : KeysContainer("org.jetbrains.kotlin.ko
     val LLVM_MODULE_PASSES by key<String>("LLVM passes to run instead of module optimization pipeline.")
     val LLVM_LTO_PASSES by key<String>("LLVM passes to run instead of LTO optimization pipeline.")
     val NATIVE_DEBUGINFO_MINIFY by key<Boolean>("native debuginfo minify option")
+    val COVERAGE by key<Boolean>("Emit LLVM source-based code coverage for the current module.")
+    val LIBRARIES_TO_COVER by key<List<String>>("Libraries for which to emit LLVM source-based code coverage.")
+    val PROFRAW_PATH by key<String>("Path template for raw profile output (profraw).")
 }

@@ -71,7 +71,9 @@ class CacheSupport(
         autoCacheDirectory: File,
         incrementalCacheDirectory: File?,
         target: KonanTarget,
-        val produce: CompilerOutputKind
+        val produce: CompilerOutputKind,
+        private val coverageFingerprints: Map<KotlinLibrary, String> = emptyMap(),
+        private val cacheOutputAlreadyFlavored: Boolean = false,
 ) {
     private val allLibraries = resolvedLibraries.getFullList()
 
@@ -97,7 +99,9 @@ class CacheSupport(
     internal fun tryGetImplicitOutput(cacheDeserializationStrategy: CacheDeserializationStrategy?): String? {
         val libraryToCache = libraryToCache ?: return null
         // Put the resulting library in the first cache directory.
-        val cacheDirectory = implicitCacheDirectories.firstOrNull() ?: return null
+        val base = implicitCacheDirectories.firstOrNull() ?: return null
+        val cacheDirectory = if (cacheOutputAlreadyFlavored) base else
+            coverageCacheDirectory(base, coverageFingerprints[libraryToCache.klib])
         val singleFileStrategy = cacheDeserializationStrategy as? CacheDeserializationStrategy.SingleFile
         val baseLibraryCacheDirectory = cacheDirectory.child(
                 if (singleFileStrategy == null)
@@ -138,6 +142,9 @@ class CacheSupport(
                 autoCacheDirectory = autoCacheDirectory,
                 autoCacheableFrom = if (ignoreCachedLibraries) emptyList() else autoCacheableFrom,
                 libraryToCache = configuration.konanLibraryToAddToCache?.let { getLibrary(Path(it)) },
+                coverageFingerprints = coverageFingerprints,
+                preFlavoredCacheDirectories = if (cacheOutputAlreadyFlavored)
+                    configuration[NativeConfigurationKeys.CACHE_DIRECTORIES]!!.toSet() else emptySet(),
         )
     }
 

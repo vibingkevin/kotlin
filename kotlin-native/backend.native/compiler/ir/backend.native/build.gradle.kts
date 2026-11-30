@@ -76,7 +76,10 @@ tasks.withType<KotlinJvmCompile>().configureEach {
 
 sourceSets {
     "main" { projectDefault() }
-    "test" { projectDefault() }
+    "test" {
+        projectDefault()
+        resources.srcDir("test/resources")
+    }
 }
 
 // Keep the K2R helper manifest in sync with both AArch64 assembly providers.

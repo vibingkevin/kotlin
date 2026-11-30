@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.konan.test.blackbox.AbstractNativeSimpleTest
 import org.jetbrains.kotlin.konan.test.blackbox.generateTestCaseWithSingleModule
 import org.jetbrains.kotlin.konan.test.blackbox.support.*
 import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.ExecutableCompilation
+import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.NativeTestCoverage
 import org.jetbrains.kotlin.konan.test.blackbox.support.compilation.TestCompilationArtifact
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.*
 import org.jetbrains.kotlin.konan.test.blackbox.support.settings.Binaries
@@ -47,7 +48,8 @@ class KonanDriverTest : AbstractNativeSimpleTest() {
         vararg args: String,
         timeout: Duration = konancTimeout,
         setJavaHome: Boolean = true,
-    ): RunProcessResult = runProcess(konanc.absolutePath, *args) {
+    ): RunProcessResult = runProcess(konanc.absolutePath,
+        *NativeTestCoverage.compilerArguments(arrayOf(*args), targets.hostTarget)) {
         this.timeout = timeout
         if (setJavaHome) {
             // Other tests run compiler in-process, using the current JDK.

@@ -42,3 +42,5 @@ include_directories(${LLVM_INCLUDE_DIRS})
 include_directories(${SRC_DIR}/main/include)
 
 add_library(libllvmext ${SRC_DIR}/main/cpp/CoverageMappingC.cpp ${SRC_DIR}/main/cpp/CAPIExtensions.cpp)
+llvm_map_components_to_libnames(llvm_libs coverage)
+target_link_libraries(libllvmext PRIVATE ${llvm_libs})

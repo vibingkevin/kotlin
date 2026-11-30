@@ -140,7 +140,7 @@ nativeInteropPlugin {
         } else {
             error("Unsupported host platform")
         }
-        llvmLibs.split(" ").mapTo(this) {
+        (listOf("-lLLVMCoverage") + llvmLibs.split(" ")).mapTo(this) {
             val name = it.removePrefix("-l")
             if (PlatformInfo.isWindows()) {
                 "$cpfLlvmHome/lib/lib$name.a"

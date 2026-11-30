@@ -165,6 +165,27 @@ The default value is 1.""",
         }
 
     @Argument(
+        value = "-Xcoverage",
+        description = "Emit LLVM source-based code coverage for the current module.",
+    )
+    var coverage: Boolean = false
+        set(value) {
+            checkFrozen()
+            field = value
+        }
+
+    @Argument(
+        value = "-Xcoverage-file",
+        valueDescription = "<path>",
+        description = "Save coverage profile to the given file path.",
+    )
+    var coverageFile: String? = null
+        set(value) {
+            checkFrozen()
+            field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
         value = "-Xdebug-info-version",
         description = "Generate debug info of the given version (1, 2).",
     )
@@ -439,6 +460,18 @@ This library must be one of the ones passed with '-library'.""",
         set(value) {
             checkFrozen()
             field = if (value.isNullOrEmpty()) null else value
+        }
+
+    @Argument(
+        value = "-Xlibrary-to-cover",
+        valueDescription = "<path>",
+        description = """Emit LLVM source-based code coverage for the given library.
+The library must be one of the ones passed with '-library'.""",
+    )
+    var coveredLibraries: Array<String> = emptyArray()
+        set(value) {
+            checkFrozen()
+            field = value
         }
 
     @Argument(

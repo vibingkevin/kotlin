@@ -299,15 +299,20 @@ abstract class BasicCompilation<A : TestCompilationArtifact>(
         return result
     }
 
-    fun getCompilerArgs() = buildArgs {
-        applyCommonArgs()
-        applySpecificArgs(this)
-        applyDependencies(this)
-        applyFreeArgs()
-        applyCompilerPlugins()
-        applyModuleName()
-        applySources()
-        applyPrintToOhosHiLogDisabledForAllNativeTests()
+    fun getCompilerArgs(): Array<String> {
+        val arguments = buildArgs {
+            applyCommonArgs()
+            applySpecificArgs(this)
+            applyDependencies(this)
+            applyFreeArgs()
+            applyCompilerPlugins()
+            applyModuleName()
+            applySources()
+            applyPrintToOhosHiLogDisabledForAllNativeTests()
+        }
+        return if (expectedArtifact is Executable || expectedArtifact is BinaryLibrary || expectedArtifact is ObjCFramework) {
+            NativeTestCoverage.compilerArguments(arguments, targets.testTarget)
+        } else arguments
     }
 }
 

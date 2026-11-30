@@ -21,6 +21,7 @@ internal data class LinkerPhaseInput(
         val outputFiles: OutputFiles,
         val tempFiles: TempFiles,
         val resolvedCacheBinaries: ResolvedCacheBinaries,
+        val isCoverageEnabled: Boolean = false,
 )
 
 internal val LinkerPhase = createSimpleNamedCompilerPhase<NativeBackendPhaseContext, LinkerPhaseInput>(
@@ -31,6 +32,7 @@ internal val LinkerPhase = createSimpleNamedCompilerPhase<NativeBackendPhaseCont
             linkerOutput = input.outputKind,
             outputFiles = input.outputFiles,
             tempFiles = input.tempFiles,
+            isCoverageEnabled = input.isCoverageEnabled,
     )
     val commands = linker.linkCommands(
             input.outputFile,

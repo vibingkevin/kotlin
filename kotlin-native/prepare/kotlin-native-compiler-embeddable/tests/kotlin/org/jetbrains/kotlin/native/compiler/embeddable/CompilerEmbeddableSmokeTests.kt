@@ -4,6 +4,7 @@
  */
 package org.jetbrains.kotlin.native.compiler.embeddable
 
+import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -40,6 +41,50 @@ class CompilerSmokeTest {
     fun testSmoke() {
         val [out, code] = runCompiler("-e", "smoke.main", File("testData/projects/smoke/Smoke.kt").absolutePath)
         assertEquals(0, code, "compilation failed: $out\n")
+    }
+
+    @Test
+    fun testOhosCoverageSharedLibrary() {
+        val nativeHome = File(System.getProperty("kotlin.native.home"))
+        assumeTrue("Requires an OHOS ARM64 cross distribution",
+            nativeHome.resolve("konan/targets/ohos_arm64/native").isDirectory)
+        val source = _workingDir.newFile("Coverage.kt").apply {
+            writeText("""
+                private fun flag(value: Int): Boolean = value > 0
+
+                inline fun withValue(value: String?, block: (String) -> Int): Int =
+                    value?.let(block) ?: 0
+
+                fun coverageEntry(value: String?, number: Int): Int {
+                    return try {
+                        when (true) {
+                            flag(number), (number < -1 && value != null) ->
+                                withValue(value) { it.length }
+                            else -> -1
+                        }
+                    } finally {
+                        var remaining = number
+                        while (remaining > 0) remaining--
+                    }
+                }
+            """.trimIndent())
+        }
+
+        for ((name, flags, expectedMapping) in listOf(
+            Triple("coverageDebug", listOf("-g", "-Xcoverage"), true),
+            Triple("coverageRelease", listOf("-opt", "-Xcoverage"), true),
+            Triple("ordinaryDebug", listOf("-g"), false),
+        )) {
+            val output = _workingDir.root.resolve(name)
+            val (log, exitCode) = runCompiler(
+                "-target", "ohos_arm64", "-produce", "dynamic", "-o", output.absolutePath,
+                *flags.toTypedArray(), source.absolutePath,
+            )
+            assertEquals(0, exitCode, "$name compilation failed: $log")
+            val elf = output.resolveSibling("lib$name.so").readBytes().toString(Charsets.ISO_8859_1)
+            assertEquals(expectedMapping, "__llvm_covmap" in elf, "$name coverage mapping table")
+            assertEquals(expectedMapping, "__llvm_covfun" in elf, "$name function coverage records")
+        }
     }
 
     private fun createProcess(vararg cmd: String, projectDir: File): Process {

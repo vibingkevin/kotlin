@@ -29,6 +29,8 @@ fun KonanTarget.pointerBits() = when (architecture) {
     Architecture.ARM32 -> 32
 }
 
+fun KonanTarget.supportsCodeCoverage(): Boolean = family == Family.OHOS
+
 fun KonanTarget.supportsLibBacktrace(): Boolean =
     this.family.isAppleFamily ||
             this.family == Family.LINUX ||

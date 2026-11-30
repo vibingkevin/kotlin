@@ -57,6 +57,7 @@ import org.jetbrains.kotlin.backend.konan.llvm.getFunctions
 import org.jetbrains.kotlin.backend.konan.llvm.name
 import org.jetbrains.kotlin.backend.konan.llvm.parseBitcodeFile
 import org.jetbrains.kotlin.backend.konan.llvm.verifyModule
+import org.jetbrains.kotlin.backend.konan.llvm.coverage.runCoveragePass
 import org.jetbrains.kotlin.backend.konan.optimizations.RemoveRedundantSafepointsPass
 import org.jetbrains.kotlin.config.nativeBinaryOptions.SanitizerKind
 import org.jetbrains.kotlin.util.PerformanceManager
@@ -217,6 +218,12 @@ internal val PrintBitcodePhase = createSimpleNamedCompilerPhase<NativeBackendPha
         op = { _, llvmModule -> LLVMDumpModule(llvmModule) }
 )
 
+internal val CoveragePhase = createSimpleNamedCompilerPhase<NativeGenerationState, Unit>(
+        name = "Coverage",
+        postactions = getDefaultLlvmModuleActions(),
+        op = { context, _ -> runCoveragePass(context) },
+)
+
 internal fun <T : BitcodePostProcessingContext> PhaseEngine<T>.runBitcodePostProcessing() {
     val optimizationConfig = createLTOFinalPipelineConfig(
             context,
@@ -250,6 +257,9 @@ internal fun <T : BitcodePostProcessingContext> PhaseEngine<T>.runBitcodePostPro
             SanitizerKind.HWADDRESS -> it.runAndMeasurePhase(HWASanSanitizerPhase, module)
             null -> {}
         }
+    }
+    (context as? NativeGenerationState)?.takeIf { it.coverage.enabled }?.let { state ->
+        newEngine(state) { it.runAndMeasurePhase(CoveragePhase) }
     }
     if (context.config.enableThinLTO) return
     runAndMeasurePhase(RemoveRedundantSafepointsPhase)

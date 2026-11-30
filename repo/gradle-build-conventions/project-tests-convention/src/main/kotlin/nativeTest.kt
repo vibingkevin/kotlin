@@ -79,6 +79,12 @@ private open class NativeArgsProvider @Inject constructor(
     requirePlatformLibs: Boolean,
 ) : CommandLineArgumentProvider {
     @get:Input
+    protected val nativeCoverageEnabled = providers.gradleProperty("kotlin.native.coverage").map { value ->
+        value.toBooleanStrictOrNull()
+            ?: throw GradleException("kotlin.native.coverage must be true or false, but was '$value'")
+    }.orElse(false)
+
+    @get:Input
     @get:Optional
     protected val testTarget = providers.testProperty(TEST_TARGET)
 
@@ -275,6 +281,7 @@ private open class NativeArgsProvider @Inject constructor(
     override fun asArguments(): Iterable<String> {
         val customKlibs = customTestDependencies.files + xcTestConfiguration.files
         return listOfNotNull(
+            "-Dkotlin.native.coverage=${nativeCoverageEnabled.get()}",
             "-D${KOTLIN_NATIVE_HOME.fullName}=${internalNativeHomeDir.get().absolutePath}",
             "-D${COMPILER_CLASSPATH.fullName}=${compilerClasspath.files.takeIf { it.isNotEmpty() }?.joinToString(File.pathSeparator) { it.absolutePath }}",
             "-D${COMPILER_PLUGINS.fullName}=${compilerPluginDependencies.files.joinToString(File.pathSeparator) { it.absolutePath }}".takeIf { !compilerPluginDependencies.isEmpty },

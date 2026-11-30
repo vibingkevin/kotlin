@@ -551,6 +551,7 @@ internal fun <C : NativeBackendPhaseContext> PhaseEngine<C>.compileAndLink(
             outputFiles,
             temporaryFiles,
             cacheBinaries,
+            isCoverageEnabled = context.config.isCoverageEnabled,
     )
     runAndMeasurePhase(LinkerPhase, linkerPhaseInput)
     if (context.config.produce.isCache) {

@@ -57,6 +57,7 @@ internal class Linker(
     private val linkerOutput: LinkerOutputKind,
     private val outputFiles: OutputFiles,
     private val tempFiles: TempFiles,
+    private val isCoverageEnabled: Boolean = false,
 ) {
     private val platform = config.platform
     private val linker = platform.linker
@@ -258,6 +259,7 @@ internal class Linker(
                     kind = linkerOutput,
                     outputDsymBundle = outputFiles.symbolicInfoFile,
                     sanitizer = config.sanitizer?.toObsoleteKind(),
+                    needsProfileLibrary = isCoverageEnabled,
             ).finalLinkCommands().map { command ->
                 val distributor = config.thinLtoDistributor
                 if (config.enableThinLTO && HostManager.hostIsMingw) {

@@ -10,6 +10,7 @@ import org.jetbrains.kotlin.resolveEnableStackmap
 import org.jetbrains.kotlin.resolveLlvmUtility
 import org.jetbrains.kotlin.bitcode.CompileToBitcodeExtension
 import org.jetbrains.kotlin.cacheFlavor
+import org.jetbrains.kotlin.cpp.ClangFrontend
 import org.jetbrains.kotlin.cpp.CompileToExecutable
 import org.jetbrains.kotlin.cpp.RunGTest
 import org.jetbrains.kotlin.cpp.CppUsage
@@ -100,6 +101,19 @@ val unpackGoogletest = tasks.register<Sync>("unpackGoogletest") {
 }
 
 val targetList = enabledTargets(extensions.getByType<PlatformManager>())
+
+val nativeCoverageEnabled = providers.gradleProperty("kotlin.native.coverage")
+        .map { value ->
+            value.toBooleanStrictOrNull()
+                    ?: error("kotlin.native.coverage must be true or false, but was '$value'")
+        }
+        .orElse(false)
+
+tasks.withType<CompileToExecutable>().configureEach {
+    coverageEnabled.set(nativeCoverageEnabled.zip(target) { enabled, konanTarget ->
+        enabled && (konanTarget == KonanTarget.OHOS_ARM64 || konanTarget == KonanTarget.OHOS_X64)
+    })
+}
 
 // The stdlib is one KLIB shared by all targets, so its precise-stack flavour
 // follows the global switch rather than a per-target property.
@@ -1389,3 +1403,13 @@ cacheableTargetNames.forEach { targetName ->
 }
 
 // endregion
+
+// Apply after module-specific compiler flags: several C runtime modules replace
+// defaultCompilerArgs, so adding coverage only to those defaults misses them.
+tasks.withType<ClangFrontend>().configureEach {
+    arguments.addAll(nativeCoverageEnabled.zip(targetName) { enabled, name ->
+        if (enabled && name in setOf("ohos_arm64", "ohos_x64")) {
+            listOf("-fprofile-instr-generate", "-fcoverage-mapping")
+        } else emptyList()
+    })
+}

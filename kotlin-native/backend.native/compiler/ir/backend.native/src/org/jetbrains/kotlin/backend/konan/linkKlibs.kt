@@ -194,6 +194,7 @@ private fun LinkKlibsContext.createIrLinker(moduleDescriptor: ModuleDescriptor, 
 }
 
 private fun LinkKlibsContext.deserializeDependencies(moduleDescriptor: ModuleDescriptor, linker: KonanIrLinker) {
+    val coveredLibraryPaths = config.coveredLibraries.map { it.path }.toSet()
     // context.config.librariesWithDependencies could change at each iteration.
     var dependenciesCount = 0
     while (true) {
@@ -217,6 +218,11 @@ private fun LinkKlibsContext.deserializeDependencies(moduleDescriptor: ModuleDes
                 linker.deserializeHeadersWithInlineBodies(dependency, kotlinLibrary)
             else if (isFullyCachedLibrary)
                 linker.deserializeOnlyHeaderModule(dependency, kotlinLibrary)
+            else if (kotlinLibrary != null && kotlinLibrary.path in coveredLibraryPaths)
+                // Lazy linkage only loads referenced declarations. Coverage must also
+                // retain zero-hit functions from explicitly selected libraries; DCE's
+                // coverage roots cannot preserve declarations that were never loaded.
+                linker.deserializeFullModule(dependency, kotlinLibrary)
             else
                 linker.deserializeIrModuleHeader(dependency, kotlinLibrary, dependency.name.asString())
         }

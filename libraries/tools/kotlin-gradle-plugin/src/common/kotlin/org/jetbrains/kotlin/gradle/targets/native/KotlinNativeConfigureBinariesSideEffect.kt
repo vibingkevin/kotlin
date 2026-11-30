@@ -13,6 +13,7 @@ import org.gradle.api.plugins.BasePlugin
 import org.gradle.api.tasks.Exec
 import org.gradle.language.base.plugins.LifecycleBasePlugin
 import org.jetbrains.kotlin.gradle.internal.attributes.setAttributeTo
+import org.jetbrains.kotlin.gradle.internal.properties.nativeProperties
 import org.jetbrains.kotlin.gradle.plugin.*
 import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider
 import org.jetbrains.kotlin.gradle.plugin.PropertiesProvider.Companion.kotlinPropertiesProvider
@@ -23,6 +24,7 @@ import org.jetbrains.kotlin.gradle.plugin.statistics.KotlinNativeCacheMetrics
 import org.jetbrains.kotlin.gradle.plugin.statistics.NativeLinkTaskMetrics
 import org.jetbrains.kotlin.gradle.targets.KotlinTargetSideEffect
 import org.jetbrains.kotlin.gradle.targets.native.toolchain.chooseKotlinNativeProvider
+import org.jetbrains.kotlin.gradle.targets.native.tasks.OhosCoverageReport
 import org.jetbrains.kotlin.gradle.tasks.ExternalDependenciesBuilder
 import org.jetbrains.kotlin.gradle.tasks.KotlinNativeLink
 import org.jetbrains.kotlin.gradle.tasks.dependsOn
@@ -30,9 +32,26 @@ import org.jetbrains.kotlin.gradle.tasks.locateOrRegisterTask
 import org.jetbrains.kotlin.gradle.tasks.registerTask
 import org.jetbrains.kotlin.gradle.utils.*
 import org.jetbrains.kotlin.konan.target.CompilerOutputKind
+import org.jetbrains.kotlin.konan.target.Family
 
 internal val KotlinNativeConfigureBinariesSideEffect = KotlinTargetSideEffect<KotlinNativeTarget> { target ->
     val project = target.project
+
+    val coverageReport = if (target.konanTarget.family == Family.OHOS) {
+        project.registerTask<OhosCoverageReport>(lowerCamelCaseName("report", target.name, "Coverage")) { task ->
+            task.group = "verification"
+            task.description = "Retrieves an OHOS profile optionally and generates an LLVM coverage HTML report for '${target.name}'."
+            task.nativeHome.fileProvider(project.nativeProperties.actualNativeHomeDirectory)
+            task.konanDataDirectory.set(project.nativeProperties.konanDataDir.map { it?.absolutePath ?: "" })
+            task.konanTargetName.set(target.konanTarget.name)
+            task.reportDirectory.set(project.layout.buildDirectory.dir("reports/coverage/${target.name}"))
+            task.sourceDirectory.set(project.rootProject.layout.projectDirectory)
+            task.bundleName.set(project.providers.gradleProperty("ohosCoverage.bundleName"))
+            task.deviceId.set(project.providers.gradleProperty("ohosCoverage.deviceId"))
+            task.binaryPath.set(project.providers.gradleProperty("ohosCoverage.binary").map { project.file(it).absolutePath })
+            task.hdcExecutable.set(project.providers.environmentVariable("HDC").orElse("hdc"))
+        }
+    } else null
 
     target.compilations.all {
         // Create configurations eagerly to prevent issues when a configuration created during task materialization
@@ -68,6 +87,10 @@ internal val KotlinNativeConfigureBinariesSideEffect = KotlinTargetSideEffect<Ko
     }
 
     project.launchInStage(KotlinPluginLifecycle.Stage.AfterEvaluateBuildscript) {
+        // Snapshot paths at configuration time; do not retain the target model in the report action
+        // or introduce a link dependency that could replace the binary used on the device.
+        val coverageBinaryPaths = target.binaries.filterIsInstance<SharedLibrary>().map { it.outputFile.absolutePath }
+        coverageReport?.configure { it.binaryPaths.set(coverageBinaryPaths) }
         target.binaries.forEach { binary ->
             project.tasks.named(binary.compilation.binariesTaskName).configure { binariesTask ->
                 binariesTask.dependsOn(binary.linkTaskName)

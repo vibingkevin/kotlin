@@ -11,6 +11,7 @@ import org.jetbrains.kotlin.backend.common.compilationException
 import org.jetbrains.kotlin.backend.common.ir.isUnconditional
 import org.jetbrains.kotlin.backend.common.lower.coroutines.getOrCreateFunctionWithContinuationStub
 import org.jetbrains.kotlin.backend.konan.*
+import org.jetbrains.kotlin.backend.konan.llvm.coverage.LLVMCoverageInstrumentation
 import org.jetbrains.kotlin.backend.konan.cexport.CAdapterCodegen
 import org.jetbrains.kotlin.backend.konan.cexport.CAdapterExportedElements
 import org.jetbrains.kotlin.backend.konan.cgen.CBridgeOrigin
@@ -416,6 +417,8 @@ internal class CodeGeneratorVisitor(
     override fun visitModuleFragment(declaration: IrModuleFragment) {
         context.log{"visitModule                    : ${ir2string(declaration)}"}
 
+        generationState.coverage.collectRegions(declaration)
+
         initializeCachedBoxes(generationState)
         declaration.acceptChildrenVoid(this)
 
@@ -691,6 +694,11 @@ internal class CodeGeneratorVisitor(
         constructor(llvmFunction: LlvmCallable, functionGenerationContext: FunctionGenerationContext) :
                 this(functionGenerationContext, null, llvmFunction)
 
+        val coverageInstrumentation: LLVMCoverageInstrumentation? =
+                generationState.coverage.tryGetInstrumentation(declaration) { function, args ->
+                    functionGenerationContext.call(function, args)
+                }
+
         override fun genReturn(target: IrSymbolOwner, value: LLVMValueRef?) {
             if (declaration == null || target == declaration) {
                 if ((target as IrSimpleFunction).returnsUnit()) {
@@ -824,6 +832,9 @@ internal class CodeGeneratorVisitor(
                     declaration.location(start = true),
                     declaration.location(start = false)) {
                 using(FunctionScope(declaration, this)) {
+                    // The collector assigns the function-body region counter 0. Record it at
+                    // function entry so llvm-cov can report function execution as well as lines.
+                    recordCoverage(body)
                     val parameterScope = ParameterScope(declaration, functionGenerationContext)
                     using(parameterScope) usingParameterScope@{
                         using(VariableScope()) usingVariableScope@{
@@ -931,8 +942,26 @@ internal class CodeGeneratorVisitor(
 
     //-------------------------------------------------------------------------//
 
+    private fun recordCoverage(irElement: IrElement) {
+        val scope = currentCodeContext.functionScope()
+        if (scope is FunctionScope) {
+            scope.coverageInstrumentation?.instrumentIrElement(irElement)
+        }
+    }
+
+    private fun hasBranchCoverage(irElement: IrElement): Boolean {
+        val scope = currentCodeContext.functionScope() as? FunctionScope ?: return false
+        return scope.coverageInstrumentation?.hasBranchCoverage(irElement) == true
+    }
+
+    private fun recordBranchCoverage(irElement: IrElement, trueOutcome: Boolean) {
+        val scope = currentCodeContext.functionScope() as? FunctionScope ?: return
+        scope.coverageInstrumentation?.instrumentBranch(irElement, trueOutcome)
+    }
+
     private fun evaluateExpression(value: IrExpression, resultSlot: LLVMValueRef? = null): LLVMValueRef {
         updateBuilderDebugLocation(value)
+        recordCoverage(value)
         return when (value) {
             is IrTypeOperatorCall -> evaluateTypeOperator(value, resultSlot)
             is IrCall -> evaluateCall(value, resultSlot)
@@ -966,7 +995,10 @@ internal class CodeGeneratorVisitor(
     private fun generateStatement(statement: IrStatement) {
         when (statement) {
             is IrExpression -> evaluateExpression(statement)
-            is IrVariable -> generateVariable(statement)
+            is IrVariable -> {
+                recordCoverage(statement)
+                generateVariable(statement)
+            }
             else -> TODO(ir2string(statement))
         }
     }
@@ -1254,7 +1286,9 @@ internal class CodeGeneratorVisitor(
                 functionGenerationContext.basicBlock("when_case", it.startLocation, it.endLocation).apply { functionGenerationContext.positionAtEnd(this) }
             val bbNext = if (it.isUnconditional() || it == expression.branches.last()) null else
                 functionGenerationContext.basicBlock("when_next", it.startLocation, it.endLocation).apply { functionGenerationContext.positionAtEnd(this) }
-            BranchCaseNextInfo(it, bbCase, bbNext, resultSlot)
+            val bbFalse = if (it.isUnconditional() || !hasBranchCoverage(it)) null else
+                functionGenerationContext.basicBlock("when_branch_false", it.startLocation, it.endLocation)
+            BranchCaseNextInfo(it, bbCase, bbNext, bbFalse, resultSlot)
         }
         // Now, exit basic block can be positioned after all blocks of WHEN expression
         val whenEmittingContext = WhenEmittingContext(expression, lastBBOfWhenCases = functionGenerationContext.currentBlock)
@@ -1283,20 +1317,45 @@ internal class CodeGeneratorVisitor(
     }
 
     private data class BranchCaseNextInfo(val branch: IrBranch, val bbCase: LLVMBasicBlockRef?, val bbNext: LLVMBasicBlockRef?,
+                                          val bbFalse: LLVMBasicBlockRef?,
                                           val resultSlot: LLVMValueRef?)
 
     private fun generateWhenCase(whenEmittingContext: WhenEmittingContext, branchCaseNextInfo: BranchCaseNextInfo) {
         with(branchCaseNextInfo) {
             if (!branch.isUnconditional()) {
                 val condition = evaluateExpression(branch.condition)
-                functionGenerationContext.condBr(condition, bbCase, bbNext ?: whenEmittingContext.bbExit.value)
+                functionGenerationContext.condBr(condition, bbCase, bbFalse ?: bbNext ?: whenEmittingContext.bbExit.value)
                 functionGenerationContext.positionAtEnd(bbCase!!)
             }
+            // A source condition can become constant true during lowering, for
+            // example when specializing a reified type test. The collector can
+            // still assign it an outcome counter.
+            recordBranchCoverage(branch, trueOutcome = true)
             val brResult = evaluateExpression(branch.result, resultSlot)
             if (!functionGenerationContext.isAfterTerminator()) {
+                // A right operand in a short circuit can appear as the result of
+                // either a conditional (&&) or an unconditional (||) IR branch.
+                if (branch.result.type.isBoolean() && hasBranchCoverage(branch.result)) {
+                    val bbTrue = functionGenerationContext.basicBlock("coverage_alternative_true", branch.startLocation, branch.endLocation)
+                    val bbFalse = functionGenerationContext.basicBlock("coverage_alternative_false", branch.startLocation, branch.endLocation)
+                    val bbJoin = functionGenerationContext.basicBlock("coverage_alternative_join", branch.startLocation, branch.endLocation)
+                    functionGenerationContext.condBr(brResult, bbTrue, bbFalse)
+                    functionGenerationContext.positionAtEnd(bbTrue)
+                    recordBranchCoverage(branch.result, trueOutcome = true)
+                    functionGenerationContext.br(bbJoin)
+                    functionGenerationContext.positionAtEnd(bbFalse)
+                    recordBranchCoverage(branch.result, trueOutcome = false)
+                    functionGenerationContext.br(bbJoin)
+                    functionGenerationContext.positionAtEnd(bbJoin)
+                }
                 if (whenEmittingContext.needsPhi)
                     functionGenerationContext.assignPhis(whenEmittingContext.resultPhi.value to brResult)
                 functionGenerationContext.br(whenEmittingContext.bbExit.value)
+            }
+            if (bbFalse != null) {
+                functionGenerationContext.positionAtEnd(bbFalse)
+                recordBranchCoverage(branch, trueOutcome = false)
+                functionGenerationContext.br(bbNext ?: whenEmittingContext.bbExit.value)
             }
             if (bbNext != null)
                 functionGenerationContext.positionAtEnd(bbNext)
@@ -1308,15 +1367,30 @@ internal class CodeGeneratorVisitor(
         val loopScope = LoopScope(loop)
         using(loopScope) {
             val loopBody = functionGenerationContext.basicBlock("while_loop", loop.startLocation)
+            val hasBranchCounters = hasBranchCoverage(loop)
+            val loopTrueEdge = if (hasBranchCounters) functionGenerationContext.basicBlock("while_coverage_true", loop.startLocation) else loopBody
+            val loopFalseEdge = if (hasBranchCounters) functionGenerationContext.basicBlock("while_coverage_false", loop.endLocation) else loopScope.loopExit
             functionGenerationContext.br(loopScope.loopCheck)
 
             functionGenerationContext.positionAtEnd(loopScope.loopCheck)
             val condition = evaluateExpression(loop.condition)
-            functionGenerationContext.condBr(condition, loopBody, loopScope.loopExit)
+            functionGenerationContext.condBr(condition, loopTrueEdge, loopFalseEdge)
+
+            if (hasBranchCounters) {
+                functionGenerationContext.positionAtEnd(loopTrueEdge)
+                recordBranchCoverage(loop, trueOutcome = true)
+                functionGenerationContext.br(loopBody)
+                functionGenerationContext.positionAtEnd(loopFalseEdge)
+                recordBranchCoverage(loop, trueOutcome = false)
+                functionGenerationContext.br(loopScope.loopExit)
+            }
 
             functionGenerationContext.positionAtEnd(loopBody)
             call(llvm.Kotlin_mm_safePointWhileLoopBody, emptyList())
-            loop.body?.generate()
+            loop.body?.let { body ->
+                // generate() reaches evaluateExpression(), which records this region once.
+                body.generate()
+            }
 
             functionGenerationContext.br(loopScope.loopCheck)
             functionGenerationContext.positionAtEnd(loopScope.loopExit)
@@ -1332,16 +1406,31 @@ internal class CodeGeneratorVisitor(
         val loopScope = LoopScope(loop)
         using(loopScope) {
             val loopBody = functionGenerationContext.basicBlock("do_while_loop", loop.body?.startLocation ?: loop.startLocation)
+            val hasBranchCounters = hasBranchCoverage(loop)
+            val loopTrueEdge = if (hasBranchCounters) functionGenerationContext.basicBlock("do_while_coverage_true", loop.condition.startLocation) else loopBody
+            val loopFalseEdge = if (hasBranchCounters) functionGenerationContext.basicBlock("do_while_coverage_false", loop.endLocation) else loopScope.loopExit
             functionGenerationContext.br(loopBody)
 
             functionGenerationContext.positionAtEnd(loopBody)
             call(llvm.Kotlin_mm_safePointWhileLoopBody, emptyList())
-            loop.body?.generate()
+            loop.body?.let { body ->
+                // generate() reaches evaluateExpression(), which records this region once.
+                body.generate()
+            }
             functionGenerationContext.br(loopScope.loopCheck)
 
             functionGenerationContext.positionAtEnd(loopScope.loopCheck)
             val condition = evaluateExpression(loop.condition)
-            functionGenerationContext.condBr(condition, loopBody, loopScope.loopExit)
+            functionGenerationContext.condBr(condition, loopTrueEdge, loopFalseEdge)
+
+            if (hasBranchCounters) {
+                functionGenerationContext.positionAtEnd(loopTrueEdge)
+                recordBranchCoverage(loop, trueOutcome = true)
+                functionGenerationContext.br(loopBody)
+                functionGenerationContext.positionAtEnd(loopFalseEdge)
+                recordBranchCoverage(loop, trueOutcome = false)
+                functionGenerationContext.br(loopScope.loopExit)
+            }
 
             functionGenerationContext.positionAtEnd(loopScope.loopExit)
         }
@@ -2166,6 +2255,7 @@ internal class CodeGeneratorVisitor(
     private fun evaluateReturnableBlock(value: IrReturnableBlock, resultSlot: LLVMValueRef?): LLVMValueRef {
         context.log{"evaluateReturnableBlock         : ${value.statements.forEach { ir2string(it) }}"}
 
+        // [evaluateExpression] already called [recordCoverage] for this block; inner statements instrument separately.
         val returnableBlockScope = ReturnableBlockScope(value, resultSlot)
         using(returnableBlockScope) {
             using(VariableScope()) {
@@ -2790,7 +2880,16 @@ internal class CodeGeneratorVisitor(
     private fun appendLlvmUsed(name: String, args: List<LLVMValueRef>) {
         if (args.isEmpty()) return
 
-        val llvmUsedGlobal = codegen.staticData.placeGlobalArray(name, llvm.pointerType, args.map { constPointer(it) })
+        // Preserve any existing appending array contributed by another producer.
+        // Pending coverage anchors are retained later, at the LLVM pass entry.
+        val existing = if (generationState.coverage.enabled) LLVMGetNamedGlobal(llvm.module, name) else null
+        val initializer = existing?.let { LLVMGetInitializer(it) }
+        val previous = initializer?.let { array ->
+            (0 until LLVMGetNumOperands(array)).map { LLVMGetOperand(array, it)!! }
+        }.orEmpty()
+        existing?.let { LLVMDeleteGlobal(it) }
+        val llvmUsedGlobal = codegen.staticData.placeGlobalArray(name, llvm.pointerType,
+                (previous + args).distinct().map { constPointer(it) })
 
         LLVMSetLinkage(llvmUsedGlobal.llvmGlobal, LLVMLinkage.LLVMAppendingLinkage)
         LLVMSetSection(llvmUsedGlobal.llvmGlobal, "llvm.metadata")
