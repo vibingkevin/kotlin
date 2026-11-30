@@ -846,6 +846,42 @@ The default value is 1.""".asReleaseDependent()
     }
 
     compilerArgument {
+        name = "Xcoverage"
+        compilerName = "coverage"
+        description = "Emit LLVM source-based code coverage for the current module.".asReleaseDependent()
+        valueType = BooleanType.defaultFalse
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_21,
+        )
+    }
+
+    compilerArgument {
+        name = "Xlibrary-to-cover"
+        compilerName = "coveredLibraries"
+        description = """Emit LLVM source-based code coverage for the given library.
+The library must be one of the ones passed with '-library'.""".asReleaseDependent()
+        valueType = StringArrayType.defaultNull
+        valueDescription = "<path>".asReleaseDependent()
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_21,
+        )
+    }
+
+    compilerArgument {
+        name = "Xcoverage-file"
+        compilerName = "coverageFile"
+        description = "Save coverage profile to the given file path.".asReleaseDependent()
+        valueType = StringType.defaultNull
+        valueDescription = "<path>".asReleaseDependent()
+
+        lifecycle(
+            introducedVersion = KotlinReleaseVersion.v2_4_21,
+        )
+    }
+
+    compilerArgument {
         name = "Xno-objc-generics"
         description = "Disable generics support for framework header.".asReleaseDependent()
         valueType = BooleanType.defaultFalse

@@ -3,6 +3,7 @@
 // that can be found in the license/LICENSE.txt file.
 
 #include "CAPIExtensions.h"
+#include "CoverageMappingC.h"
 
 #include "KotlinPlugin.h"
 #include "PassesProfileHandler.h"
@@ -206,6 +207,9 @@ LLVMErrorRef LLVMKotlinRunPasses(LLVMModuleRef M, const char *Passes,
   // https://github.com/Kotlin/llvm-project/blob/0fa53d5183ec3c0654631d719dd6dfa7a270ca98/llvm/lib/Passes/PassBuilderBindings.cpp#L47
   TargetMachine *Machine = unwrap(TM);
   Module *Mod = unwrap(M);
+
+  // The anchors must be live before GlobalDCE and other optimizing passes.
+  retainCoverageProfileAnchors(*Mod);
 
   std::unique_lock Exclusive(RunPassesCommandLineMutex, std::defer_lock);
   std::shared_lock Shared(RunPassesCommandLineMutex, std::defer_lock);

@@ -709,6 +709,16 @@ class NativeSecondStageCompilationConfig(
     val exportedLibraries: List<KotlinLibrary>
         get() = getExportedLibraries(configuration, resolve.resolvedLibraries, resolve.resolver.searchPathResolver, report = true)
 
+    val shouldCoverSources: Boolean
+        get() = configuration.coverageEnabled
+
+    val coveredLibraries: List<KotlinLibrary> by lazy {
+        getCoveredLibraries(configuration, resolve.resolvedLibraries, resolve.resolver.searchPathResolver, report = true)
+    }
+
+    val isCoverageEnabled: Boolean
+        get() = shouldCoverSources || configuration.librariesToCover.isNotEmpty()
+
     /**
      * Returns the list of libraries in reverse topological order.
      */
@@ -954,6 +964,22 @@ class NativeSecondStageCompilationConfig(
     // By default use the new C++ passes.
     val runLLVMPassesInCompiler = configuration.get(BinaryOptions.runLLVMPassesInCompiler) ?: false
 
+    internal val coverageCacheSettings: NativeCoverageCacheSettings by lazy {
+        configuration[NativeCoverageCacheSettings.KEY] ?: NativeCoverageCacheSettings(
+                shouldCoverSources,
+                configuration.konanIncludedLibraries + listOfNotNull(configuration.konanLibraryToAddToCache),
+                coveredLibraries.map { it.path.toString() },
+        )
+    }
+
+    internal val coverageCacheFingerprints: Map<KotlinLibrary, String> by lazy {
+        val libraries = resolvedLibraries.getFullList()
+        val byName = libraries.associateBy { it.uniqueName }
+        libraries.mapNotNull { library ->
+            coverageCacheSettings.fingerprintFor(library, byName)?.let { library to it }
+        }.toMap()
+    }
+
     /**
      * IR-PGO mode from `-Xbinary=profile-generate[=<dir>]` / `-Xbinary=profile-use=<profdata>`.
      * Supported only for OHOS arm64 Release (O3 / LTO O3) with the default optimization pipelines; ignored for non-Release builds.
@@ -1101,7 +1127,9 @@ class NativeSecondStageCompilationConfig(
             autoCacheDirectory = autoCacheDirectory,
             incrementalCacheDirectory = incrementalCacheDirectory,
             target = target,
-            produce = produce
+            produce = produce,
+            coverageFingerprints = coverageCacheFingerprints,
+            cacheOutputAlreadyFlavored = configuration[NativeCoverageCacheSettings.KEY] != null,
     )
 
     internal val cachedLibraries: CachedLibraries

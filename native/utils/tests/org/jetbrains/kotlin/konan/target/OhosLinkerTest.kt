@@ -31,6 +31,64 @@ import java.nio.file.Path
 class OhosLinkerTest {
 
     @Test
+    fun `coverage is available only for OHOS targets`() {
+        assertTrue(KonanTarget.OHOS_ARM64.supportsCodeCoverage())
+        assertTrue(KonanTarget.OHOS_X64.supportsCodeCoverage())
+        assertFalse(KonanTarget.LINUX_ARM64.supportsCodeCoverage())
+        assertFalse(KonanTarget.MACOS_ARM64.supportsCodeCoverage())
+    }
+
+    @Test
+    fun `ordinary OHOS linking does not require the profile archive`(@TempDir directory: Path) {
+        val linker = OhosLinker(StubOhosConfigurables(KonanTarget.OHOS_ARM64, directory.toFile()))
+        val args = linker.finalLinkCommands(
+            objectFiles = listOf("input.o"), executable = "out.so", libraries = emptyList(),
+            linkerArgs = emptyList(), optimize = false, debug = true,
+            kind = LinkerOutputKind.DYNAMIC_LIBRARY, outputDsymBundle = "", mimallocEnabled = false,
+        ).single().args
+
+        assertFalse("-u__llvm_profile_runtime" in args)
+        assertFalse(args.any { it.endsWith("libclang_rt.profile.a") })
+    }
+
+    @Test
+    fun `coverage uses the resolved profile runtime for both architectures`(@TempDir directory: Path) {
+        for (target in listOf(KonanTarget.OHOS_ARM64, KonanTarget.OHOS_X64)) {
+            val base = directory.resolve(target.name).toFile()
+            val config = StubOhosConfigurables(target, base)
+            val runtime = File(base, "toolchain/lib/clang/19/lib/${config.libDir}/libclang_rt.profile.a")
+            runtime.parentFile.mkdirs()
+            runtime.writeText("")
+            val linker = OhosLinker(config)
+            val args = linker.finalLinkCommands(
+                objectFiles = listOf("input.o"), executable = "out.so", libraries = emptyList(),
+                linkerArgs = emptyList(), optimize = false, debug = true,
+                kind = LinkerOutputKind.DYNAMIC_LIBRARY, outputDsymBundle = "", mimallocEnabled = false,
+                needsProfileLibrary = true,
+            ).single().args
+            assertEquals(runtime.absolutePath, linker.provideCompilerRtLibrary("profile"))
+            assertTrue(runtime.absolutePath in args)
+            assertTrue("-u__llvm_profile_runtime" in args)
+        }
+    }
+
+    @Test
+    fun `missing coverage runtime reports target before executing linker`(@TempDir directory: Path) {
+        for (target in listOf(KonanTarget.OHOS_ARM64, KonanTarget.OHOS_X64)) {
+            val linker = OhosLinker(StubOhosConfigurables(target, directory.resolve(target.name).toFile()))
+            val error = org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException::class.java) {
+                linker.finalLinkCommands(
+                    objectFiles = listOf("input.o"), executable = "out.kexe", libraries = emptyList(),
+                    linkerArgs = emptyList(), optimize = false, debug = true,
+                    kind = LinkerOutputKind.EXECUTABLE, outputDsymBundle = "", mimallocEnabled = false,
+                    needsProfileLibrary = true,
+                )
+            }
+            assertEquals("LLVM profile runtime was not found for $target", error.message)
+        }
+    }
+
+    @Test
     fun `ohos arm64 link command uses aarch64 lib dirs`(@TempDir tempDir: Path) {
         val args = ohosLinkCommandArgs(StubOhosConfigurables(KonanTarget.OHOS_ARM64, tempDir.toFile()))
         assertTrue(args.any { it.contains("aarch64-linux-ohos") })

@@ -7,6 +7,7 @@ package org.jetbrains.kotlin.backend.konan.optimizations
 
 import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.backend.konan.lower.bridgeTarget
+import org.jetbrains.kotlin.backend.konan.llvm.coverage.coverageFiles
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.IrStatement
 import org.jetbrains.kotlin.ir.declarations.*
@@ -22,6 +23,7 @@ internal fun dce(
         irModule: IrModuleFragment,
         moduleDFG: ModuleDFG,
 ): Set<IrSimpleFunction> {
+    val coveredFiles = coverageFiles(context, irModule)
     val callGraph = CallGraphBuilder(
             context,
             irModule,
@@ -29,6 +31,7 @@ internal fun dce(
             // Do not devirtualize anything to keep the graph smaller (albeit less precise which is fine for DCE).
             devirtualizedCallSitesUnfoldFactor = -1,
             nonDevirtualizedCallSitesUnfoldFactor = -1,
+            coverageRootFiles = coveredFiles,
     ).build()
     val referencedFunctions = mutableSetOf<IrSimpleFunction>()
 
@@ -56,6 +59,9 @@ internal fun dce(
         }
 
         override fun visitSimpleFunction(declaration: IrSimpleFunction) {
+            // Inline definitions may have no DFG node or physical LLVM function,
+            // but their user source must still be represented when never called.
+            if (declaration.isInline && declaration.fileOrNull in coveredFiles) referencedFunctions.add(declaration)
             // TODO: Generalize somehow, not that graceful.
             if (declaration.name == OperatorNameConventions.INVOKE
                     && declaration.parent.let { it is IrClass && it.defaultType.isFunction() }) {

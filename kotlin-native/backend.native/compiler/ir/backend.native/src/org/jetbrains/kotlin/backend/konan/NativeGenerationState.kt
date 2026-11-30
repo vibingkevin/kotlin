@@ -13,6 +13,7 @@ import org.jetbrains.kotlin.backend.konan.driver.BasicNativeBackendPhaseContext
 import org.jetbrains.kotlin.backend.konan.driver.NativeBackendPhaseContext
 import org.jetbrains.kotlin.backend.konan.driver.utilities.LlvmIrHolder
 import org.jetbrains.kotlin.backend.konan.llvm.*
+import org.jetbrains.kotlin.backend.konan.llvm.coverage.CoverageManager
 import org.jetbrains.kotlin.backend.konan.llvm.runtime.RuntimeModule
 import org.jetbrains.kotlin.backend.konan.llvm.runtime.RuntimeModulesConfig
 import org.jetbrains.kotlin.backend.konan.objcexport.ObjCExport
@@ -66,6 +67,8 @@ internal class NativeGenerationState(
 ) : BasicNativeBackendPhaseContext(config), BackendContextHolder, LlvmIrHolder, BitcodePostProcessingContext {
     val outputFile = outputFiles.mainFileName
 
+    val coverage by lazy { CoverageManager(this) }
+
     var klibHash: FingerprintHash = FingerprintHash(Hash128Bits(0U, 0U))
 
     val inlineFunctionBodies = mutableListOf<SerializedInlineFunctionReference>()
@@ -87,7 +90,11 @@ internal class NativeGenerationState(
 
     override val llvmContext = run {
         loadLlvmStubsForTarget(config.configuration.konanHome, config.target)
-        LLVMContextCreate()!!
+        LLVMContextCreate()!!.also { llvmContext ->
+            // Local SSA/block names are not symbols or DWARF variable names. Avoid
+            // serializing their large symbol tables in fully instrumented modules.
+            if (config.isCoverageEnabled) LLVMContextSetDiscardValueNames(llvmContext, 1)
+        }
     }
     val runtime by runtimeDelegate
     override val llvm by llvmDelegate

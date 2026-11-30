@@ -78,6 +78,7 @@ nativeInteropPlugin {
         llvmLibs.split(" ").mapTo(this) {
             "${nativeDependencies.llvmPath}/lib/${lib(it.removePrefix("-l"))}"
         }
+        add("${nativeDependencies.llvmPath}/lib/${lib("LLVMCoverage")}")
     })
 }
 

@@ -6,6 +6,8 @@ import org.jetbrains.kotlin.backend.common.descriptors.synthesizedName
 import org.jetbrains.kotlin.backend.common.lower.*
 import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.backend.konan.NativeGenerationState
+import org.jetbrains.kotlin.backend.konan.llvm.coverage.coverageCoroutineEntry
+import org.jetbrains.kotlin.backend.konan.llvm.coverage.coverageOwnsStateMachine
 import org.jetbrains.kotlin.descriptors.Modality
 import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.IrStatement
@@ -154,6 +156,10 @@ internal class NativeSuspendFunctionsLowering(
             argumentToPropertiesMap: Map<IrValueParameter, IrField>,
     ) {
         val originalBody = transformingFunction.body!!
+        if (context.config.isCoverageEnabled && transformingFunction is IrSimpleFunction) {
+            stateMachineFunction.coverageCoroutineEntry = transformingFunction
+            transformingFunction.coverageOwnsStateMachine = true
+        }
 
         val [thisReceiver, resultArgument] = stateMachineFunction.parameters.also { check(it.size == 2) }
 

@@ -620,11 +620,14 @@ class CacheBuilder(
                 (!isExternal || (library.isNativeStdlib && config.perFileCacheForStdlib)) &&
                 !(library.isNativeStdlib && config.optimizationsEnabled)
 
+        val coverageFingerprint = config.coverageCacheFingerprints[library]
         val libraryCacheDirectory = when {
-            library.isImplicitlyLoadedFromKotlinNativeDistribution || library.isNativeStdlib -> config.systemCacheDirectory
+            library.isImplicitlyLoadedFromKotlinNativeDistribution || library.isNativeStdlib ->
+                coverageCacheDirectory(config.systemCacheDirectory, coverageFingerprint)
             isExternal -> CachedLibraries.computeLibraryCacheDirectory(
-                    config.autoCacheDirectory, library, uniqueNameToLibrary, uniqueNameToHash)
-            else -> config.incrementalCacheDirectory!!
+                    coverageCacheDirectory(config.autoCacheDirectory, coverageFingerprint),
+                    library, uniqueNameToLibrary, uniqueNameToHash)
+            else -> coverageCacheDirectory(config.incrementalCacheDirectory!!, coverageFingerprint)
         }
         val libraryCache = libraryCacheDirectory.child(
                 if (makePerFileCache)
@@ -819,6 +822,7 @@ class CacheBuilder(
             )
 
             setupCommonOptionsForCaches(config)
+            config.coverageCacheSettings.configureCache(this, libraryPath, dependencies.map { it.path.absolutePathString() })
             konanProducedArtifactKind = CompilerOutputKind.STATIC_CACHE
             // CHECK_DEPENDENCIES is computed based on outputKind, which is overwritten in the line above
             // So we have to change CHECK_DEPENDENCIES accordingly, otherwise they might not be downloaded (see KT-67547)

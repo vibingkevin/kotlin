@@ -141,6 +141,9 @@ open class CompileToExecutable @Inject constructor(
     @get:Input
     val target: Property<KonanTarget> = objectFactory.property(KonanTarget::class.java)
 
+    @get:Input
+    val coverageEnabled: Property<Boolean> = objectFactory.property(Boolean::class.java).convention(false)
+
     /**
      * Sanitizer for which to compile.
      */
@@ -215,11 +218,19 @@ open class CompileToExecutable @Inject constructor(
             SanitizerKind.THREAD -> listOf("-fsanitize=thread")
         }
 
-        val linkCommands = platformManager.platform(target.get()).linker.finalLinkCommands(
+        val linker = platformManager.platform(target.get()).linker
+        // Use linker arguments rather than the newer finalLinkCommands parameter: these
+        // build tools are compiled against the bootstrap compiler's native-utils API.
+        val profileRuntimeArgs = if (coverageEnabled.get()) {
+            val library = linker.provideCompilerRtLibrary("profile")
+                ?: error("LLVM profile runtime was not found for ${target.get()}")
+            listOf(library, "-u__llvm_profile_runtime")
+        } else emptyList()
+        val linkCommands = linker.finalLinkCommands(
                 listOf(compilerOutputFile.asFile.get().absolutePath),
                 outputFile.asFile.get().absolutePath,
                 listOf(),
-                linkerArgs.get(),
+                linkerArgs.get() + profileRuntimeArgs,
                 optimize = false,
                 debug = true,
                 kind = LinkerOutputKind.EXECUTABLE,

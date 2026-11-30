@@ -12,6 +12,8 @@ import org.jetbrains.kotlin.backend.konan.DirectedGraph
 import org.jetbrains.kotlin.backend.konan.DirectedGraphNode
 import org.jetbrains.kotlin.backend.konan.Context
 import org.jetbrains.kotlin.ir.declarations.IrModuleFragment
+import org.jetbrains.kotlin.ir.declarations.IrFile
+import org.jetbrains.kotlin.ir.util.fileOrNull
 
 internal class CallGraphNode(val graph: CallGraph, val symbol: DataFlowIR.FunctionSymbol.Declared)
     : DirectedGraphNode<DataFlowIR.FunctionSymbol.Declared> {
@@ -59,7 +61,8 @@ internal class CallGraphBuilder(
         val irModule: IrModuleFragment,
         val moduleDFG: ModuleDFG,
         val devirtualizedCallSitesUnfoldFactor: Int,
-        val nonDevirtualizedCallSitesUnfoldFactor: Int
+        val nonDevirtualizedCallSitesUnfoldFactor: Int,
+        private val coverageRootFiles: Set<IrFile> = emptySet(),
 ) {
     private val directEdges = mutableMapOf<DataFlowIR.FunctionSymbol.Declared, CallGraphNode>()
     private val reversedEdges = mutableMapOf<DataFlowIR.FunctionSymbol.Declared, MutableList<DataFlowIR.FunctionSymbol.Declared>>()
@@ -72,7 +75,12 @@ internal class CallGraphBuilder(
     private val functionStack = mutableListOf<HandleFunctionParams>()
 
     fun build(): CallGraph {
-        val rootSet = DevirtualizationAnalysis.computeRootSet(context, irModule, moduleDFG)
+        val rootSet = DevirtualizationAnalysis.computeRootSet(context, irModule, moduleDFG).toMutableSet()
+        if (coverageRootFiles.isNotEmpty()) {
+            // Keep selected zero-hit functions and their transitive callees, without
+            // disabling DCE for unrelated runtime/dependency code.
+            rootSet.addAll(moduleDFG.functions.keys.filter { it.irFunction?.fileOrNull in coverageRootFiles })
+        }
         rootSet.forEach { handleRoot(it) }
 
         while (functionStack.isNotEmpty()) {

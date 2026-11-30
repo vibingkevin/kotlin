@@ -12,6 +12,7 @@ import org.jetbrains.kotlin.backend.konan.CacheSupport.Companion.cacheFileId
 import org.jetbrains.kotlin.backend.konan.serialization.*
 import org.jetbrains.kotlin.cli.CliDiagnostics
 import org.jetbrains.kotlin.cli.report
+import org.jetbrains.kotlin.cli.reportLog
 import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.io.canonicalPathString
 import org.jetbrains.kotlin.konan.config.filesToCache
@@ -53,6 +54,8 @@ class CachedLibraries(
         autoCacheDirectory: File,
         autoCacheableFrom: List<File>,
         private val libraryToCache: KotlinLibrary?,
+        private val coverageFingerprints: Map<KotlinLibrary, String> = emptyMap(),
+        private val preFlavoredCacheDirectories: Set<String> = emptySet(),
 ) {
     enum class Kind { DYNAMIC, STATIC, HEADER }
 
@@ -239,10 +242,6 @@ class CachedLibraries(
     private val uniqueNameToLibrary = allLibraries.associateBy { it.uniqueName }
     private val uniqueNameToHash = mutableMapOf<String, FingerprintHash>()
 
-    private val cacheNameToImplicitDirMapping: Map<String, File> =
-            implicitCacheDirectories.flatMap { dir -> dir.listFilesOrEmpty.map { it.name to it } }
-                    .toMap()
-
     private fun KotlinLibrary.trySelectCacheAt(dirBuilder: (String) -> File?) =
             sequenceOf(getPerFileCachedLibraryName(this), getCachedLibraryName(this))
                     .map(dirBuilder)
@@ -252,15 +251,29 @@ class CachedLibraries(
     private val allCaches: Map<KotlinLibrary, Cache> = allLibraries.mapNotNull { library ->
         val explicitPath = explicitCaches[library]
 
-        val cache = if (explicitPath != null) {
-            File(explicitPath).trySelectCacheFor(library)
-                    ?: error("No cache found for library ${library.path} at $explicitPath")
-        } else {
+        val explicitCache = explicitPath?.let {
+            (File(it).trySelectCacheFor(library)
+                    ?: error("No cache found for library ${library.path} at $it"))
+        }
+        val cache = explicitCache ?: run {
             val libraryPath = library.path.canonicalPathString()
-            library.trySelectCacheAt { cacheNameToImplicitDirMapping[it] }
+            // Preserve the existing per-file-before-monolithic preference and the
+            // last-directory-wins priority of the former implicit-directory index.
+            sequenceOf(getPerFileCachedLibraryName(library), getCachedLibraryName(library)).flatMap { cacheName ->
+                implicitCacheDirectories.asReversed().asSequence().map { directory ->
+                    // Only the explicitly supplied internal output root is already flavored.
+                    // Never fall back to an ordinary cache when the covered flavor is absent.
+                    if (directory.absolutePath in preFlavoredCacheDirectories) directory
+                    else coverageCacheDirectory(directory, coverageFingerprints[library])
+                }.mapNotNull { directory ->
+                    directory.child(cacheName).trySelectCacheFor(library)
+                }
+            }.firstOrNull()
                     ?: autoCacheDirectory.takeIf { autoCacheableFrom.any { libraryPath.startsWith(it.canonicalPath) } }
                             ?.let {
-                                val dir = computeLibraryCacheDirectory(it, library, uniqueNameToLibrary, uniqueNameToHash)
+                                val dir = computeLibraryCacheDirectory(
+                                        coverageCacheDirectory(it, coverageFingerprints[library]),
+                                        library, uniqueNameToLibrary, uniqueNameToHash)
                                 library.trySelectCacheAt { cacheName -> dir.child(cacheName) }
                             }
         }
